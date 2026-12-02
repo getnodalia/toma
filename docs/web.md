@@ -49,7 +49,7 @@ panic on `wasm32-unknown-unknown` (use `toma_engine::temp_dir`, `web_time`, or a
 | export on a worker thread | `toma_export::Exporter`: the export advances one frame per step from `Session::pump_jobs`, 30 ms per UI frame; progress shows in the header like on the desktop |
 | `std::fs` (`FsServices`) | `fs::WebServices`: a virtual file table. Picked/dropped files are `File` handles (never copied); files the app writes are kept in memory and offered as downloads |
 | file dialogs | File System Access `showOpenFilePicker` where available, else `<input type=file>`; drop files anywhere on the page |
-| crash-recovery journal | OPFS: `recovery/snapshot.fcproj` every 5 s while there are unsaved changes, plus copies of imported media in `media/`; the next visit reopens the snapshot |
+| crash-recovery journal | OPFS: `recovery/snapshot.toma` every 5 s while there are unsaved changes, plus copies of imported media in `media/`; the next visit reopens the snapshot |
 | cpal output | WebAudio `AudioWorklet` |
 | VideoToolbox & co. | WebCodecs `VideoDecoder` |
 | TCP control channel / MCP | `window.toma` (below) |
@@ -122,7 +122,7 @@ with the method's `result`, errors reject.
 | `toma.screenshot(params)` | `{pngBase64, width, height}` of the canvas (or `{panel}`), and the same PNG as `data` |
 | `toma.importFiles(files)` | import `File` / `FileList` / `File[]`; resolves `{items, errors, paths}` |
 | `toma.importUrl(url, name?)` | fetch a URL and import it (tests) |
-| `toma.openProject(fileOrUrl)` | open a `.fcproj` |
+| `toma.openProject(fileOrUrl)` | open a `.toma` |
 | `toma.files()` | the virtual files: `{path, size, kind}` |
 | `toma.readFile(path)` | a file's bytes (`Uint8Array`), e.g. an export |
 | `toma.info()` | backend, compositor, isolation, OPFS, WebCodecs support and counters, start-up time |

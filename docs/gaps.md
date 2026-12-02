@@ -172,7 +172,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 ## G9. Windows and Linux at run time
 
 - **Have:** files given at launch (terminal, Open With, file associations) open whatever the case
-  of `.fcproj` and are made absolute, and arguments that are not Unicode no longer stop the start;
+  of `.toma` and are made absolute, and arguments that are not Unicode no longer stop the start;
   `toma-cli import` stores no Windows `\\?\` paths (#850).
 - **Missing:** routine runtime testing off macOS. Linux playback stutter (#617), Wayland title
   bar (#433), case-sensitive extensions (#593), "Report an issue" link (#642), Windows bins cannot

@@ -9,7 +9,7 @@
 //!   parent, or a parent on another origin, there is no bridge: the normal app with downloads.
 //! - `toma:ready` once the app is running and listening; send a file now. Toma reads
 //!   bytes, so it says `file: false` and a host sends `bytes`.
-//! - `toma:open` (from the host): `{ name, bytes }`. A `.fcproj` opens like a project picked
+//! - `toma:open` (from the host): `{ name, bytes }`. A `.toma` opens like a project picked
 //!   with File › Open or dropped on the page; any other file imports like a dropped one. Over
 //!   [`MAX_OPEN_BYTES`] (512 MiB), or a project over [`PROJECT_OPEN_MAX`] (256 MiB, the whole-file
 //!   read), refused before any byte is copied; anything malformed is a message in the app's

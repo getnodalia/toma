@@ -174,7 +174,7 @@ fn editing_next_to_a_refused_stored_path_uses_the_generated_media_folder() {
         Ok(())
     })
     .unwrap();
-    s.media.add_stored_paths([url.clone()], Some(&format!("{dir}/p.fcproj")));
+    s.media.add_stored_paths([url.clone()], Some(&format!("{dir}/p.toma")));
     let e = s.execute("tts.edit", json!({"clip": c0.id.0, "text": "Hi. And more."})).unwrap();
     let path = e["path"].as_str().unwrap();
     assert!(!path.starts_with("jar:") && std::path::Path::new(path).is_file(), "{path}");

@@ -47,6 +47,6 @@ Reproduction: download the four NASA files (the "~medium" MP4 renditions; the Fi
   caption track from the transcript, markers), build_fixups.py A, build4.py (Color Grading grades, motion/exposure keyframes,
   Essential Sound types, essentialSound.generateDucking on the music), build_fixups.py B, build5.py (liftoff shot as hero),
   build_fixups.py C (In/Out 00:00:46:15-00:01:34:00, Render In to Out). The resulting project is
-  target/demo-media/Apollo 11 - Tranquility.fcproj. Capture: setup_ui.py 77.5 (Color workspace, Effect Controls tab, bins
+  target/demo-media/Apollo 11 - Tranquility.toma. Capture: setup_ui.py 77.5 (Color workspace, Effect Controls tab, bins
   expanded, timeline fit, Full playback resolution), then final_shot.py <out.png> 76.9 0.6 (plays from 00:01:16:27 and grabs
   the window 0.6 s in, so the meters are live), then downscale to 2400 px wide.

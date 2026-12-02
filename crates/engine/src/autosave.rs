@@ -2,11 +2,11 @@
 //!
 //! **Auto Save** (Premiere behaviour, Preferences ▸ Auto Save): every *interval* minutes, if the
 //! project changed since the last auto-save, a copy is written to the `Auto-Save` folder next to the
-//! project as `<name>-YYYY-MM-DD_HH-MM-SS.fcproj`, keeping at most *Maximum Project Versions* files.
+//! project as `<name>-YYYY-MM-DD_HH-MM-SS.toma`, keeping at most *Maximum Project Versions* files.
 //! Optionally the project file itself is saved too.
 //!
 //! **Recovery journal** (Toma addition): while the project has unsaved changes, a snapshot is
-//! written to `<data dir>/Recovery/<session>/snapshot.fcproj` shortly after each change (debounced,
+//! written to `<data dir>/Recovery/<session>/snapshot.toma` shortly after each change (debounced,
 //! and at least every *N* seconds while edits keep coming). Each running app holds an OS lock on
 //! `<session>/lock`; when the process dies (crash, `kill -9`, power cut) the lock is released, so on
 //! the next launch any session directory whose lock can be taken and that holds a snapshot is a
@@ -527,7 +527,7 @@ pub fn unix_now() -> i64 {
 
 // ------------------------------------------------------------------ recovery candidates
 
-/// Snapshot meta written next to `snapshot.fcproj`.
+/// Snapshot meta written next to `snapshot.toma`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct JournalMeta {
@@ -555,7 +555,16 @@ pub struct RecoveryCandidate {
     pub meta: JournalMeta,
 }
 
-const SNAPSHOT: &str = "snapshot.fcproj";
+const SNAPSHOT: &str = "snapshot.toma";
+/// The snapshot name before project files were renamed: a session that crashed under an older
+/// build still has one, and it is recovered like any other.
+const OLDER_SNAPSHOT: &str = "snapshot.fcproj";
+
+/// The snapshot file of a session folder, current or older.
+fn snapshot_in(dir: &Path) -> PathBuf {
+    let current = dir.join(SNAPSHOT);
+    if current.is_file() { current } else { dir.join(OLDER_SNAPSHOT) }
+}
 const META: &str = "session.json";
 const LOCK: &str = "lock";
 
@@ -585,7 +594,7 @@ pub fn scan_candidates(data_dir: &Path, skip: Option<&Path>) -> Vec<RecoveryCand
         if !dir.is_dir() || Some(dir.as_path()) == skip || !lock_is_stale(&dir) {
             continue;
         }
-        let snap = dir.join(SNAPSHOT);
+        let snap = snapshot_in(&dir);
         if !snap.is_file() {
             // Empty leftover dirs (clean exit, or a crash before the first snapshot).
             let _ = fs::remove_dir_all(&dir);
@@ -602,7 +611,7 @@ pub fn scan_candidates(data_dir: &Path, skip: Option<&Path>) -> Vec<RecoveryCand
 
 /// Load a candidate's snapshot.
 pub fn load_candidate(c: &RecoveryCandidate) -> Result<toma_format::Loaded, String> {
-    let b = toma_media::reader::read_regular_file_bounded(&c.dir.join(SNAPSHOT), toma_format::MAX_PROJECT_BYTES)
+    let b = toma_media::reader::read_regular_file_bounded(&snapshot_in(&c.dir), toma_format::MAX_PROJECT_BYTES)
         .map_err(|e| format!("{}: {e}", c.dir.display()))?;
     toma_format::decode(&b).map_err(|e| e.to_string())
 }
@@ -1185,7 +1194,7 @@ mod worker_failure_tests {
         s.poll_persistence();
         s.poll_persistence();
         assert_eq!(failure_toasts(s), 0, "later handoffs must not repeat the failure");
-        let path = dir.join("manual.fcproj");
+        let path = dir.join("manual.toma");
         s.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
         assert!(!s.is_dirty());
         let loaded = toma_format::decode(&fs::read(&path).unwrap()).unwrap();
@@ -1222,7 +1231,7 @@ mod worker_failure_tests {
                 s.execute("sequence.addEdit", json!({"seconds": 2.0})).unwrap();
             }
             "clean" => {
-                s.execute("file.saveAs", json!({"path": dir.join("initial.fcproj").to_string_lossy()})).unwrap();
+                s.execute("file.saveAs", json!({"path": dir.join("initial.toma").to_string_lossy()})).unwrap();
             }
             "prefs" => {
                 s.execute("prefs.set", json!({"key": "autoSave.maxVersions", "value": 3})).unwrap();

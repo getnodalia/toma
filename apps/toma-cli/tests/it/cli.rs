@@ -110,7 +110,7 @@ fn private_dir(prefix: &str) -> std::path::PathBuf {
 /// A project in a new folder of its own.
 fn lock_test_project(tag: &str) -> (std::path::PathBuf, String) {
     let dir = private_dir(&format!("fc-cli-lock-{tag}"));
-    let proj = dir.join("p.fcproj").to_str().unwrap().to_string();
+    let proj = dir.join("p.toma").to_str().unwrap().to_string();
     json_out(&cli(&["--demo", "--save-as", &proj, "exec", "file.newBin", "name=start"]));
     (dir, proj)
 }
@@ -167,7 +167,7 @@ fn parallel_saves_keep_every_edit() {
 fn a_save_in_place_waits_for_the_lock_then_edits_the_latest_project() {
     let (dir, proj) = lock_test_project("wait");
     for save in [&["--save"][..], &["--save-as", proj.as_str()]] {
-        let held = hold_lock(&dir, "p.fcproj");
+        let held = hold_lock(&dir, "p.toma");
         let before = std::fs::read(&proj).unwrap();
         let name = format!("name=waited-{}", save.len());
         let args = [&["--project", proj.as_str()][..], save, &["exec", "file.newBin", &name]].concat();
@@ -192,10 +192,10 @@ fn a_save_in_place_waits_for_the_lock_then_edits_the_latest_project() {
 #[test]
 fn a_symlinked_project_keeps_its_lock_after_a_save() {
     let (dir, proj) = lock_test_project("symlink");
-    let link = dir.join("link.fcproj");
+    let link = dir.join("link.toma");
     std::os::unix::fs::symlink(&proj, &link).unwrap();
     for name in ["name=first", "name=second"] {
-        let held = hold_lock(&dir, "link.fcproj");
+        let held = hold_lock(&dir, "link.toma");
         let mut child = start_waiting_run(&["--project", link.to_str().unwrap(), "--save", "exec", "file.newBin", name]);
         drop(held);
         assert!(child.wait().unwrap().success(), "{name}");
@@ -206,8 +206,8 @@ fn a_symlinked_project_keeps_its_lock_after_a_save() {
 #[test]
 fn runs_that_do_not_save_in_place_ignore_the_lock() {
     let (dir, proj) = lock_test_project("ignore");
-    let other = dir.join("other.fcproj").to_str().unwrap().to_string();
-    let _held = hold_lock(&dir, "p.fcproj");
+    let other = dir.join("other.toma").to_str().unwrap().to_string();
+    let _held = hold_lock(&dir, "p.toma");
     let cases: [&[&str]; 3] = [
         &["--project", &proj, "inspect", "project"],
         &["--project", &proj, "exec", "file.newBin", "name=copy-only"],
@@ -236,10 +236,10 @@ fn runs_that_do_not_save_in_place_ignore_the_lock() {
 #[test]
 fn a_missing_project_gets_no_lock_file_and_keeps_its_error() {
     let (dir, _) = lock_test_project("missing");
-    let gone = dir.join("gone.fcproj").to_str().unwrap().to_string();
+    let gone = dir.join("gone.toma").to_str().unwrap().to_string();
     let plain = cli(&["--project", &gone, "inspect", "project"]);
     assert_eq!(plain.status.code(), Some(1));
-    let other = dir.join("other.fcproj").to_str().unwrap().to_string();
+    let other = dir.join("other.toma").to_str().unwrap().to_string();
     // saving in place, saving elsewhere, or not saving: the error is the one opening gives
     for save in [&["--save"][..], &["--save-as", gone.as_str()], &["--save-as", other.as_str()], &[]] {
         let args = [&["--project", gone.as_str()][..], save, &["exec", "file.newBin", "name=copy-only"]].concat();
@@ -247,8 +247,8 @@ fn a_missing_project_gets_no_lock_file_and_keeps_its_error() {
         assert_eq!(o.status.code(), Some(1), "{save:?}");
         assert_eq!(String::from_utf8_lossy(&o.stderr), String::from_utf8_lossy(&plain.stderr), "{save:?}");
     }
-    assert!(!dir.join(".gone.fcproj.lock").exists());
-    assert!(!dir.join("other.fcproj").exists());
+    assert!(!dir.join(".gone.toma.lock").exists());
+    assert!(!dir.join("other.toma").exists());
     // --project with --bridge stays a usage error.
     assert_eq!(cli(&["--bridge", "127.0.0.1:1", "--project", &gone, "--save", "exec", "file.newBin", "name=copy-only"]).status.code(), Some(2));
     let _ = std::fs::remove_dir_all(&dir);
@@ -257,7 +257,7 @@ fn a_missing_project_gets_no_lock_file_and_keeps_its_error() {
 #[test]
 fn exec_save_as_then_reopen() {
     let dir = private_dir("fc-cli");
-    let proj = dir.join("p.fcproj");
+    let proj = dir.join("p.toma");
     let p = proj.to_str().unwrap();
     json_out(&cli(&["--demo", "exec", "file.newBin", "name=CLI Selects", "--save-as", p]));
     let tree = json_out(&cli(&["--project", p, "inspect", "project"]));
@@ -315,7 +315,7 @@ fn run_waits_for_an_export_on_its_last_line() {
 #[test]
 fn single_frame_in_out_export_warns_in_json_and_stderr() {
     let dir = private_dir("fc-cli-single-frame");
-    let project = dir.join("marked.fcproj");
+    let project = dir.join("marked.toma");
     let script = dir.join("marks.jsonl");
     std::fs::write(&script, "{\"id\":\"markers.markIn\",\"params\":{\"frame\":12}}\n{\"id\":\"markers.markOut\",\"params\":{\"frame\":12}}\n").unwrap();
     let setup = cli(&["--demo", "--save-as", project.to_str().unwrap(), "run", script.to_str().unwrap()]);
@@ -525,7 +525,7 @@ fn run_with_closed_stdout(args: &[&str], script: &[u8]) -> Output {
 #[test]
 fn closed_stdout_still_runs_the_script_and_saves() {
     let dir = private_dir("fc-cli-pipe");
-    let proj = dir.join("p.fcproj");
+    let proj = dir.join("p.toma");
     let p = proj.to_str().unwrap();
     let script = b"{\"id\":\"file.newBin\",\"params\":{\"name\":\"Piped One\"}}\n{\"id\":\"file.newBin\",\"params\":{\"name\":\"Piped Two\"}}\n";
     let out = run_with_closed_stdout(&["--demo", "--save-as", p, "run", "-"], script);
@@ -570,7 +570,7 @@ fn render_rejects_bad_numbers() {
 fn export_with_missing_media_fails_unless_allowed() {
     let dir = private_dir("fc-cli-1054");
     let f = |n: &str| dir.join(n).to_str().unwrap().to_string();
-    let (still, proj) = (f("still.png"), f("p.fcproj"));
+    let (still, proj) = (f("still.png"), f("p.toma"));
     let o = cli(&["--demo", "render", "--seconds", "1", "--scale", "0.1", "--out", &still]);
     assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
     json_out(&cli(&["exec", "file.newSequence", "name=s", "width=64", "height=36", "fps=24", "--save-as", &proj]));

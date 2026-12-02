@@ -12,7 +12,7 @@
 //! const {data} = await toma.screenshot()            // the canvas as PNG (base64; also `pngBase64`)
 //! await toma.importUrl("/clip.mp4")                   // fetch + import (tests)
 //! await toma.importFiles(input.files)                 // File / FileList / File[]
-//! await toma.openProject(file)                        // .fcproj File or URL
+//! await toma.openProject(file)                        // .toma File or URL
 //! toma.files(); await toma.readFile("/exports/a.mp4"); toma.info()
 //! ```
 //!

@@ -391,7 +391,7 @@ fn camera_long_gop_two_audio_tracks_trim_dissolve_to_prores() {
     let src = src.to_string_lossy().into_owned();
     let dir = Scratch::new("camera");
     let data = dir.path("data");
-    let project = dir.path("camera.fcproj");
+    let project = dir.path("camera.toma");
     {
         let mut m = Mcp::start(&data);
         let imported = m.tool("media_import", json!({"paths": [src]}));

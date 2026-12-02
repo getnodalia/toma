@@ -10,6 +10,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub use toma_format::{is_project_extension, is_project_path};
 pub mod aaf_omf;
 pub mod autosave;
 pub mod captions;

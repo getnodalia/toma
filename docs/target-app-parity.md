@@ -117,7 +117,7 @@ agent-hours to close the area to Premiere, sequential.
 | Colour | 8% | ~90% | ~70% | 40–70 | Color Grading complete incl. scopes, LUTs, colour management, HDR export. Color Grading on the GPU covers basic, creative and vignette only; HDR-aware Color Grading maths, macOS EDR display, D-Log M; a Color Grading report (#628) | |
 | Graphics, titles, captions | 8% | ~85% | ~65% | 50–90 | Text engine with shaping and bidi, shapes, gradients (#514), our `.fcgt` templates (`.mogrt` refused by design), rolls / crawls, all caption formats. Arabic titles reported broken (#395); no 608/708 embedding in the video stream; speech-to-text off in release builds | |
 | Export and delivery | 8% | ~80% | ~65% | 60–110 | H.264 (own encoder), HEVC through hardware only, ProRes, DNxHR, APV, MXF OP1a / OP-Atom, image sequences, GIF, WAV / AIFF, presets, queue, GPU export rendering (#421). Missing: AV1, MPEG-2 / DVD / Blu-ray, DCP, JPEG 2000 / XS MXF, AS-10 / AS-11, XDCAM HD, EXR / DPX / Targa sequences, MP3, AAC-only audio, ProRes 4444 in the UI (#342), interlaced, smart render; bitrate target missed (#371) | [file-format-parity.md](file-format-parity.md) |
-| Project files and interchange | 8% | ~70% | ~45% | 90–160 | `.fcproj` with migrations, auto-save, recovery; FCP7 XML, FCPXML, AAF, OMF, EDL, OTIO, ALE. **Premiere's own `.prproj` cannot be opened** (the main beta blocker); AAF / OMF never validated in Media Composer / Pro Tools; XML import of a Premiere sequence took 97 s (#461) | [file-format-parity.md](file-format-parity.md) |
+| Project files and interchange | 8% | ~70% | ~45% | 90–160 | `.toma` with migrations, auto-save, recovery; FCP7 XML, FCPXML, AAF, OMF, EDL, OTIO, ALE. **Premiere's own `.prproj` cannot be opened** (the main beta blocker); AAF / OMF never validated in Media Composer / Pro Tools; XML import of a Premiere sequence took 97 s (#461) | [file-format-parity.md](file-format-parity.md) |
 | Preferences and project management | 4% | ~80% | ~65% | 20–40 | 16 Settings categories, most wired; Project Manager, proxies, Link Media; Media Manager limits (#411); images as proxies (#451) | |
 | **Features, weighted** | 100% | **~86%** | **~64%** | **740–1,290** | | |
 
@@ -259,7 +259,7 @@ interchange and pro formats.
 | Music and volume | 10% | 75% | Clip volume, fades, meters; device issues off macOS |
 | Playback | 10% | 70% | Smooth on current Macs; lag / CPU reports on 0.5.0 (#523, #525) |
 | Export MP4 with the default preset | 10% | 80% | Own H.264 + AAC, Quick Export |
-| Save and reopen | 5% | 85% | `.fcproj`, auto-save, recovery prompt |
+| Save and reopen | 5% | 85% | `.toma`, auto-save, recovery prompt |
 | **Weighted depth** | 100% | **80.0%** | |
 
 Discounts a beginner actually hits:

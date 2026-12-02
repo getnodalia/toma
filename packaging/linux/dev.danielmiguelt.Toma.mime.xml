@@ -7,6 +7,8 @@
     <comment>Toma project</comment>
     <sub-class-of type="application/json"/>
     <icon name="dev.danielmiguelt.Toma"/>
+    <glob pattern="*.toma"/>
+    <!-- projects saved before the rename -->
     <glob pattern="*.fcproj"/>
   </mime-type>
 </mime-info>

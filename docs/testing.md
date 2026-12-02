@@ -289,7 +289,7 @@ Not covered headless: `ui.screenshot` (needs a real viewport), the wgpu monitor 
 runs the CPU texture path), audio output, and wall-clock playback advance (kittest frames do not
 advance real time). Playing sound is covered without a device: `play_ahead` tests drive the
 mixed-ahead ring with a wall-clock device (order, underruns stay in time, mixer panic, stop), and
-`cargo run --release -p toma-ui-egui --example bench_audio -- <project.fcproj>` plays a real
+`cargo run --release -p toma-ui-egui --example bench_audio -- <project.toma>` plays a real
 project's sequences through a simulated 48 kHz device and counts dropouts, mixing in the callback
 (`direct`, as before) against mixing ahead (`ahead`). Use `Driver` for new UI regressions: `d.exec(command, params)`,
 `d.ok(method, params)`, `d.frames(n)`.

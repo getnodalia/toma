@@ -29,7 +29,7 @@ macOS.
 cargo run --release -p toma                      # desktop app with the demo project
 cargo run --release -p toma -- --empty           # start without the demo project
 cargo run --release -p toma -- --control 9876    # plus the JSON-lines control server
-cargo run --release -p toma -- a.mp4 b.wav       # import media (or open a .fcproj)
+cargo run --release -p toma -- a.mp4 b.wav       # import media (or open a .toma)
 cargo run --release -p toma-cli -- commands      # list engine commands
 cargo run --release -p toma-cli -- render --demo --seconds 3 --out frame.png
 cargo run --release -p toma-cli -- mcp --demo    # headless MCP server on stdio

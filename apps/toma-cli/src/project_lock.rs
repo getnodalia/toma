@@ -98,7 +98,7 @@ mod tests {
     /// its paths are spelt and whatever it saves.
     #[test]
     fn a_missing_project_stops_the_run_before_anything_opens_it() {
-        let name = format!("fc-cli-gone-{}.fcproj", std::process::id());
+        let name = format!("fc-cli-gone-{}.toma", std::process::id());
         let gone = std::env::temp_dir().join(&name);
         let gone = gone.to_str().unwrap();
         let alias = std::env::temp_dir().join(".").join(&name);
@@ -106,9 +106,9 @@ mod tests {
         let dotted = format!("./{name}");
         // in a folder that doesn't exist either, so no part of either spelling can be resolved
         let new_dir = std::env::temp_dir().join(format!("fc-cli-new-dir-{}", std::process::id()));
-        let in_new_dir = new_dir.join("p.fcproj");
+        let in_new_dir = new_dir.join("p.toma");
         let in_new_dir = in_new_dir.to_str().unwrap();
-        let in_new_dir_alias = new_dir.join(".").join("p.fcproj");
+        let in_new_dir_alias = new_dir.join(".").join("p.toma");
         let in_new_dir_alias = in_new_dir_alias.to_str().unwrap();
         for list in [
             &["--project", gone, "--save", "exec"][..],
@@ -116,7 +116,7 @@ mod tests {
             &["--project", gone, "--save-as", alias, "exec"],
             &["--project", &name, "--save-as", &dotted, "exec"],
             &["--project", in_new_dir, "--save-as", in_new_dir_alias, "exec"],
-            &["--project", gone, "--save-as", "other.fcproj", "exec"],
+            &["--project", gone, "--save-as", "other.toma", "exec"],
             &["--project", gone, "exec"],
         ] {
             let error = saved_in_place(&args(list)).unwrap_err();
@@ -128,8 +128,8 @@ mod tests {
 
     #[test]
     fn the_lock_sits_next_to_the_project() {
-        assert_eq!(lock_path(Path::new("/a/b/p.fcproj")), Path::new("/a/b/.p.fcproj.lock"));
-        assert_eq!(lock_path(Path::new("p.fcproj")), Path::new(".p.fcproj.lock"));
+        assert_eq!(lock_path(Path::new("/a/b/p.toma")), Path::new("/a/b/.p.toma.lock"));
+        assert_eq!(lock_path(Path::new("p.toma")), Path::new(".p.toma.lock"));
     }
 
     #[test]

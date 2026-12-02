@@ -219,7 +219,7 @@ fn previews_survive_save_and_open() {
     render_tint(&mut s, a);
     let folder = tmp("save-project");
     std::fs::create_dir_all(&folder).unwrap();
-    let path = folder.join("Film.fcproj").to_string_lossy().to_string();
+    let path = folder.join("Film.toma").to_string_lossy().to_string();
     s.execute("file.save", json!({"path": path})).unwrap();
     // the unsaved project's previews moved next to the project
     assert_eq!(s.previews.dir().unwrap(), folder.join("Toma Previews").join("Film"));
@@ -236,7 +236,7 @@ fn saving_without_previews_creates_no_previews_folder() {
     let mut s = Session::default();
     let folder = tmp("save-empty");
     std::fs::create_dir_all(&folder).unwrap();
-    let path = folder.join("Film.fcproj").to_string_lossy().to_string();
+    let path = folder.join("Film.toma").to_string_lossy().to_string();
     s.execute("file.save", json!({"path": path})).unwrap();
     assert_eq!(s.previews.dir().unwrap(), folder.join("Toma Previews").join("Film"));
     assert!(!folder.join("Toma Previews").exists());

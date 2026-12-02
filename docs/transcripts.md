@@ -7,7 +7,7 @@ the control channel and MCP agents can do the same.
 
 ## Model
 
-- A **transcript** belongs to a media item (`Project::transcripts`, saved in the `.fcproj` since
+- A **transcript** belongs to a media item (`Project::transcripts`, saved in the `.toma` since
   schema v9). It lists **words** with media-time bounds (`Tick`s), an optional speaker index and a
   confidence, plus the speaker names and the language. Because the times are media time, the
   transcript stays valid however the clip is trimmed, moved, sped up or reused.
