@@ -85,3 +85,7 @@ web-sys = { version = "0.3", features = [
     "Window",
     "WritableStream",
 ] }
+
+# The native test target compiles `src/hostmode.rs` by path, which names the older project extensions.
+[dev-dependencies]
+toma-format = { workspace = true }
