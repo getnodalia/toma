@@ -252,8 +252,8 @@ fn save_as_adds_the_project_extension_and_asks_before_replacing_what_that_names(
     assert!(!dir.join("cut").exists());
     assert_eq!(d.app().session.path.as_deref(), Some(s(&dir.join("cut.toma")).as_str()));
     // another extension keeps it and adds ours; an upper-case `.TOMA` is kept as typed
-    save_as(&mut d, s(&dir.join("a.toma")));
-    assert!(dir.join("a.toma.toma").is_file());
+    save_as(&mut d, s(&dir.join("a.mp4")));
+    assert!(dir.join("a.mp4.toma").is_file());
     save_as(&mut d, s(&dir.join("UPPER.TOMA")));
     assert!(dir.join("UPPER.TOMA").is_file());
     assert!(d.app().overwrite_prompt_path().is_none());
