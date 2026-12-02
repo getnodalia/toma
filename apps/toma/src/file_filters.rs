@@ -57,7 +57,8 @@ mod tests {
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     #[test]
     fn camera_files_are_visible_in_every_capitalization() {
-        let filters: Vec<_> = extensions(&["mp4", "mov", "m2ts", "wav", "toma", "fcproj"]).iter().map(|ext| glob::Pattern::new(&format!("*.{ext}")).unwrap()).collect();
+        let filters: Vec<_> =
+            extensions(&["mp4", "mov", "m2ts", "wav", "toma", "fcproj"]).iter().map(|ext| glob::Pattern::new(&format!("*.{ext}")).unwrap()).collect();
         for name in ["camera.mp4", "camera.MP4", "camera.Mp4", "clip.MOV", "clip.moV", "take.M2TS", "sound.WaV", "Edit.FCPROJ", "Edit.FcProj"] {
             assert!(filters.iter().any(|f| f.matches(name)), "the picker hides {name}");
         }

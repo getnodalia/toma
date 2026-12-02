@@ -289,15 +289,9 @@ mod tests {
         assert_eq!(with_save_extension("/edits/cut.", &project), "/edits/cut.toma");
         assert_eq!(with_save_extension("/edits/a.mp4", &project), "/edits/a.mp4.toma");
         assert_eq!(with_save_extension("/edits/v1.2 final", &project), "/edits/v1.2 final.toma");
-        for kept in [
-            "/edits/cut.toma",
-            "/edits/CUT.TOMA",
-            "/edits/cut.fcproj",
-            "/edits/CUT.FCPROJ",
-            "/edits/Cut.FcProj",
-            r"C:\Edits\cut.toma",
-            r"C:\Edits\cut.fcproj",
-        ] {
+        for kept in
+            ["/edits/cut.toma", "/edits/CUT.TOMA", "/edits/cut.fcproj", "/edits/CUT.FCPROJ", "/edits/Cut.FcProj", r"C:\Edits\cut.toma", r"C:\Edits\cut.fcproj"]
+        {
             assert_eq!(with_save_extension(kept, &project), kept);
         }
         // any of several extensions is kept; none gets the first

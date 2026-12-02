@@ -269,7 +269,8 @@ mod tests {
     /// imported as a media file instead of opened (#850).
     #[test]
     fn a_project_is_recognised_whatever_the_case_of_its_extension() {
-        for p in ["cut.toma", "CUT.TOMA", "Cut.ToMa", "/edits/a b.toma", r"C:\Edits\CUT.TOMA", "cut.fcproj", "CUT.FCPROJ", "Cut.FcProj", r"C:\Edits\CUT.FCPROJ"] {
+        for p in ["cut.toma", "CUT.TOMA", "Cut.ToMa", "/edits/a b.toma", r"C:\Edits\CUT.TOMA", "cut.fcproj", "CUT.FCPROJ", "Cut.FcProj", r"C:\Edits\CUT.FCPROJ"]
+        {
             assert!(is_project(p), "{p}");
         }
         for p in ["cut.mp4", "toma", "fcproj", "a.toma.mov", "a.tomax", "a.fcproj.mov", "a.fcprojx", ""] {
