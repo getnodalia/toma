@@ -11,6 +11,7 @@ rust-version = "1.95"
 repository = "https://github.com/getnodalia/toma"
 
 [workspace.dependencies]
+nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "9f6840e101ee411be1e8e2105f797dbe593b37fe" }
 nodalia-psd = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "1e42a2c6ab95b950f52fe047c3b8b9136eec7c43" }
 # Shared bounded classic TIFF directory traversal.
 nodalia-tiff = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "c3f2dc0503aa35a7e50415101c09af685dccd765" }
