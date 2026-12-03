@@ -612,6 +612,8 @@ pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
     v.widgets.open.bg_fill = t.hover;
     v.widgets.open.weak_bg_fill = t.hover;
     ctx.set_visuals(v);
+    // Lists and side bars stop at their ends: no stretching past the top or bottom on a trackpad.
+    ctx.all_styles_mut(|s| s.spacing.scroll.kinetic.rubber_band = false);
     ctx.global_style_mut(|s| {
         s.spacing.item_spacing = egui::vec2(6.0, 4.0);
         s.spacing.button_padding = egui::vec2(8.0, 3.0);
