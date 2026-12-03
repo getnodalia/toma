@@ -82,6 +82,30 @@
         <string>dev.danielmiguelt.toma.project</string>
       </array>
     </dict>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>Video</string>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>LSHandlerRank</key>
+      <string>Alternate</string>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>mp4</string>
+        <string>m4v</string>
+        <string>mov</string>
+        <string>mkv</string>
+        <string>webm</string>
+        <string>avi</string>
+        <string>mxf</string>
+        <string>ts</string>
+        <string>mpg</string>
+        <string>mpeg</string>
+        <string>3gp</string>
+      </array>
+      <key>CFBundleTypeIconFile</key>
+      <string>Toma</string>
+    </dict>
   </array>
 
   <!-- Toma's own format. -->

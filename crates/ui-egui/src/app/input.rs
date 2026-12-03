@@ -38,6 +38,25 @@ impl TomaApp {
     /// file opens instead, as File ▸ Open would (asking first about unsaved changes, #3843).
     fn import_dropped(&mut self, ctx: &egui::Context, dropped: &[egui::DroppedFileHandle], pointer: Option<(egui::Pos2, egui::ViewportId)>) {
         let paths: Vec<String> = dropped.iter().map(|f| f.path()).filter(|p| p.exists()).map(|p| p.to_string_lossy().to_string()).collect();
+        self.open_or_import(ctx, paths, pointer);
+    }
+
+    /// Files the file manager handed to this running Toma (double-click, Open With, a second launch
+    /// that named files): bring the window forward, then open a project or import media exactly as a
+    /// drop onto the window would, but without a pointer, so media lands in the bin.
+    pub(super) fn handle_external_opens(&mut self, ctx: &egui::Context) {
+        let Some(poll) = self.hooks.poll_open_files.as_mut() else { return };
+        let paths: Vec<String> = poll().into_iter().filter(|p| p.exists()).map(|p| p.to_string_lossy().to_string()).collect();
+        if paths.is_empty() {
+            return;
+        }
+        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+        self.open_or_import(ctx, paths, None);
+    }
+
+    /// Open the first project among `paths`, else import them all (folders as bins).
+    fn open_or_import(&mut self, ctx: &egui::Context, paths: Vec<String>, pointer: Option<(egui::Pos2, egui::ViewportId)>) {
         if let Some(project) = paths.iter().find(|p| is_project_file(p)) {
             // one project is open at a time: the rest of the drop is not imported into either
             let _ = crate::menus::invoke(self, ctx, "file.open", json!({"path": project}));

@@ -51,6 +51,7 @@ mod native_windows_ui;
 mod nest_editing_ui;
 mod nest_rendering_ui;
 mod nested_ui;
+mod open_from_file_manager_ui;
 mod open_project_prompt_ui;
 mod panels_ui;
 mod par_ui;

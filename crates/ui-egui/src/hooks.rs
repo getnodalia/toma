@@ -80,6 +80,10 @@ pub struct HostHooks {
     /// (macOS: `orderFrontRegardless`). Without it the app only requests a repaint: it never
     /// activates itself for an agent, because the user's keystrokes would land here.
     pub raise_without_focus: Option<Box<dyn FnMut()>>,
+    /// The files the file manager asked this running app to open since the last call (a double-click
+    /// in Finder or Explorer, Open With, a second launch that only named files). The app opens the
+    /// project or imports the media as a drop onto the window would.
+    pub poll_open_files: Option<Box<dyn FnMut() -> Vec<std::path::PathBuf>>>,
     /// Open a file in its default application, or (`true`) reveal it in the file manager (Edit ▸
     /// Edit Original, Help ▸ Reveal Log Files).
     pub open_path: Option<Box<dyn FnMut(&str, bool) -> Result<(), String>>>,

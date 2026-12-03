@@ -112,6 +112,17 @@ fn main() -> eframe::Result {
             std::process::exit(2);
         }
     };
+    // Files the file manager opens with Toma: a second launch that only names files hands them to
+    // the running Toma; on macOS, Finder's open-documents event reaches the running one too. Kept
+    // for the whole process (it owns the single-instance socket), and off for automation runs,
+    // side-by-side profiles and the copy started again after a graphics panic.
+    let opener = match nodalia_open::Config::new(APP_ID)
+        .hand_over(launch.control_port.is_none() && launch.data_dir.is_none() && std::env::var_os(RELAUNCHED).is_none())
+        .start(std::env::args_os().skip(1))
+    {
+        nodalia_open::Launch::Forwarded => return Ok(()),
+        nodalia_open::Launch::Run(opener) => std::rc::Rc::new(opener),
+    };
     let data_root = launch.data_dir.clone().or_else(default_data_dir);
     let log_dir = data_root.as_ref().map(|d| d.join(logging::LOG_DIR));
     log::info!("Toma {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH);
@@ -167,7 +178,7 @@ fn main() -> eframe::Result {
         // Before eframe creates the wgpu instance (e.g. no OpenGL on Windows, see graphics.rs).
         graphics::apply(&mut options, graphics.mode(), backend_override);
         let app_created = Arc::new(AtomicBool::new(false));
-        let creator = app_creator(launch.clone(), graphics.clone(), Arc::clone(&app_created));
+        let creator = app_creator(launch.clone(), graphics.clone(), Arc::clone(&app_created), std::rc::Rc::clone(&opener));
         let run = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| eframe::run_native("Toma", options, creator)));
         let app_created = app_created.load(Ordering::Relaxed);
         let result = match run {
@@ -314,7 +325,12 @@ fn native_options(agent: bool, nodalia_frame: bool) -> eframe::NativeOptions {
 
 /// Creates the app once eframe has its window and graphics device; sets `created` when it runs,
 /// and confirms the graphics mode once two frames have painted.
-fn app_creator(launch: Launch, graphics: graphics::GraphicsStart, created: Arc<AtomicBool>) -> eframe::AppCreator<'static> {
+fn app_creator(
+    launch: Launch,
+    graphics: graphics::GraphicsStart,
+    created: Arc<AtomicBool>,
+    opener: std::rc::Rc<nodalia_open::Opener>,
+) -> eframe::AppCreator<'static> {
     let Launch { control_port, control_input_only, files, demo, startup_flag, recover, data_dir, graphics: _ } = launch;
     Box::new(move |cc| {
         toma_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
@@ -383,6 +399,11 @@ fn app_creator(launch: Launch, graphics: graphics::GraphicsStart, created: Arc<A
             }
         }
         let mut app = TomaApp::new(session);
+        {
+            let ctx = cc.egui_ctx.clone();
+            opener.set_wake(move || ctx.request_repaint());
+            app.hooks.poll_open_files = Some(Box::new(move || opener.take_files()));
+        }
         app.set_startup_update_check(true);
         app.graphics_notice = notice;
         if recover == Some(false) {
