@@ -1,6 +1,6 @@
 [package]
 name = "toma-format"
-description = "Toma .fcproj files: schema versions + migrations, atomic saves, auto-save naming and rotation"
+description = "Toma .toma project files (and older .fcproj ones): schema versions + migrations, atomic saves, auto-save naming and rotation"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

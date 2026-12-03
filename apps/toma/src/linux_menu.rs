@@ -336,7 +336,7 @@ mod tests {
         vec![
             item("edit.undo", "Undo", &["Edit"], true),
             item("file.new_doc", "New_Doc", &["File"], true),
-            item("file.openRecent.0", "a.fcproj", &["File", "Open Recent"], true),
+            item("file.openRecent.0", "a.toma", &["File", "Open Recent"], true),
             item("file.clearRecent", "Clear", &["File", "Open Recent"], false),
             item("file.save", "Save", &["File"], true),
             item("nowhere", "Lost", &["Nowhere"], true),

@@ -4,7 +4,7 @@ Caption files and caption burn-in for Toma (layer L2: depends on `toma-time`,
 `toma-color`, `toma-project`, `toma-text` and nodalia-libs' `nodalia-captions`).
 
 The caption *model* (caption tracks in a sequence, captions, track style) lives in
-`toma-project` (`caption.rs`) because it is part of the `.fcproj` document. This crate
+`toma-project` (`caption.rs`) because it is part of the `.toma` document. This crate
 converts caption files to and from caption tracks, and draws captions.
 
 ## Formats

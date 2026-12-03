@@ -135,7 +135,7 @@ pub fn show_revert(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     open && (!r.should_close() || ctx.input(|i| i.pointer.any_down()))
 }
 
-/// "“cut.fcproj” already exists in “edits”. Do you want to replace it?" for a save dialog's answer
+/// "“cut.toma” already exists in “edits”. Do you want to replace it?" for a save dialog's answer
 /// that names an existing file once its extension was added (drawn after every other dialog, so
 /// it stays on top). Escape cancels.
 pub fn show_overwrite(app: &mut TomaApp, ctx: &egui::Context) {

@@ -222,7 +222,7 @@ pub fn route(app: &mut TomaApp, ctx: &egui::Context, id: &str, params: &Value) -
             let (filter, ext, name) = if id == "file.exportAle" {
                 (tl!("Avid Log Exchange"), "ale", format!("{}.ale", app.session.project.name))
             } else {
-                (tl!("Toma Project"), "fcproj", tlf!("{name} Selection.fcproj", name = app.session.project.name))
+                (tl!("Toma Project"), "toma", tlf!("{name} Selection.toma", name = app.session.project.name))
             };
             let mut p = params.clone();
             if !p.is_object() {

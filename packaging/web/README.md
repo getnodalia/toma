@@ -84,7 +84,7 @@ downloading them. The two sides talk `postMessage` with plain window messages th
 | Message | Direction | Fields |
 |---|---|---|
 | `toma:ready` | app → page | `version`, `appVersion`: the app is running and listening; send a file now |
-| `toma:open` | page → app | `name`, `bytes` (an `ArrayBuffer` or `Uint8Array`): a `.fcproj` opens like File › Open, anything else imports like a file dropped on the page. Over 512 MiB or malformed: refused with a message in the app, nothing crashes |
+| `toma:open` | page → app | `name`, `bytes` (an `ArrayBuffer` or `Uint8Array`): a `.toma` opens like File › Open, anything else imports like a file dropped on the page. Over 512 MiB or malformed: refused with a message in the app, nothing crashes |
 | `toma:save` | app → page | `name`, `saveAs`, `bytes` (a transferred `ArrayBuffer`): every file the app would otherwise download — Save, Save As, Save a Copy, video / frame / audio exports, captions, interchange (AAF, OMF, EDL, markers), extracted audio, the schema backup. The page stores it and reports failures itself. `saveAs` says whether the file becomes the document's file — the project the next Save writes: `true` when the app adopts the file and the page didn't already have it as the document (Save As, and the first Save of a project the page never sent); `false` for a Save of the document under its own name and for every copy (Save a Copy, exports, the schema backup beside an upgraded project) |
 | `toma:dirty` | app → page | `dirty`: unsaved changes appeared or went away |
 | `toma:failed` | app → page | `error`: the app couldn't start (no WebGPU or WebGL2, for example) |
@@ -127,7 +127,7 @@ canvas.addEventListener("toma:ready", async () => {
   // The app is listening; hand it a project now, if you have one.
   const bytes = await projectBytes(); // an ArrayBuffer or Uint8Array
   canvas.dispatchEvent(new CustomEvent("toma:open", {
-    detail: { name: "Trailer.fcproj", bytes },
+    detail: { name: "Trailer.toma", bytes },
   }));
 });
 

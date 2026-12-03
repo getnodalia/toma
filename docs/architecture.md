@@ -150,7 +150,7 @@ EffectInstance
 - **Effect definitions are data.** `project::effect::effect_defs()` lists every video effect,
   audio effect and transition with its parameter schema. The Effects panel tree, the Effect
   Controls rows and the parameter docs agents see are all generated from it.
-- **Project files** (`.fcproj`) are the project serialised as JSON. Saves are atomic: write a
+- **Project files** (`.toma`) are the project serialised as JSON. Saves are atomic: write a
   temporary sibling file, then rename it over the target.
 
 ## 4. Command system (`toma-engine`)

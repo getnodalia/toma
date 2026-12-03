@@ -307,10 +307,10 @@ mod tests {
         let token = "0123456789abcdef".repeat(4);
         b.token = Some(token.clone());
         b.call("ui.inspect", json!({})).await.unwrap();
-        b.execute("file.saveAs", json!({"path": "/owner/project.fcproj"})).await.unwrap();
+        b.execute("file.saveAs", json!({"path": "/owner/project.toma"})).await.unwrap();
         let seen = seen.lock().await;
         assert_eq!(seen.len(), 2);
         assert!(seen.iter().all(|request| request["token"] == token));
-        assert_eq!(seen[1]["params"]["params"]["path"], "/owner/project.fcproj");
+        assert_eq!(seen[1]["params"]["params"]["path"], "/owner/project.toma");
     }
 }
