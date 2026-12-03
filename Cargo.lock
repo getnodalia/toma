@@ -3619,6 +3619,15 @@ version = "0.1.0"
 source = "git+https://github.com/getnodalia/foundation?rev=25fc44ee6cb9179ef0641fdb5e2c4003592d865f#25fc44ee6cb9179ef0641fdb5e2c4003592d865f"
 
 [[package]]
+name = "nodalia-global-menu"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
+dependencies = [
+ "serde",
+ "zbus",
+]
+
+[[package]]
 name = "nodalia-i18n"
 version = "0.1.0"
 source = "git+https://github.com/getnodalia/foundation?rev=25fc44ee6cb9179ef0641fdb5e2c4003592d865f#25fc44ee6cb9179ef0641fdb5e2c4003592d865f"
@@ -6668,6 +6677,7 @@ dependencies = [
  "log",
  "muda",
  "nodalia-control-protocol",
+ "nodalia-global-menu",
  "nodalia-open",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -6675,7 +6685,6 @@ dependencies = [
  "open",
  "pollster 1.0.1",
  "rfd",
- "serde",
  "serde_json",
  "sys-locale",
  "toma-engine",
