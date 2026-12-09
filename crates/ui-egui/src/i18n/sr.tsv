@@ -2880,7 +2880,7 @@
 	Click a key on the keyboard to see its shortcuts	Кликните на тастер на тастатури да видите његове пречице
 	Assign {key} to {command}	Додели {key} команди {command}
 	Conflict: {key} is assigned to {commands} ({ctx})	Сукоб: {key} је додељен за {commands} ({ctx})
-	 and 	и 
+	 and 	и
 	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Кликните на ћелију Пречица неке команде и притисните тастере да јој доделите пречицу; + додаје још једну пречицу.
 	Cleared {n} shortcut(s) of {command}	Уклоњено пречица за команду {command}: {n}
 	No export preset named `{name}`	Нема предефинисане поставке за извоз под називом `{name}`

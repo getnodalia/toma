@@ -2880,7 +2880,7 @@
 	Click a key on the keyboard to see its shortcuts	Nhấp vào một phím trên bàn phím để xem các phím tắt của nó
 	Assign {key} to {command}	Gán {key} cho {command}
 	Conflict: {key} is assigned to {commands} ({ctx})	Xung đột: {key} đã được gán cho {commands} ({ctx})
-	 and 	và 
+	 and 	và
 	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Nhấp vào ô Phím tắt của một lệnh rồi nhấn phím để gán; dấu + thêm một phím tắt khác.
 	Cleared {n} shortcut(s) of {command}	Đã xóa {n} phím tắt của {command}
 	No export preset named `{name}`	Không có bộ đặt sẵn xuất nào tên `{name}`

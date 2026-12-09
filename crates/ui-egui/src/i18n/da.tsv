@@ -1107,7 +1107,7 @@
 	Post-Fader	Post-fader
 	Remove Effect	Fjern effekt
 	Fill the slots above first	Udfyld pladserne ovenfor først
-	pre 	præ 
+	pre 	præ
 	Pre-Fader	Pre-fader
 	Mute Send	Slå send fra
 	Remove Send	Fjern send
@@ -2880,7 +2880,7 @@
 	Click a key on the keyboard to see its shortcuts	Klik på en tast på tastaturet for at se dens genveje
 	Assign {key} to {command}	Tildel {key} til {command}
 	Conflict: {key} is assigned to {commands} ({ctx})	Konflikt: {key} er tildelt {commands} ({ctx})
-	 and 	og 
+	 and 	og
 	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Klik på en kommandos genvejscelle og tryk på taster for at tildele den; + tilføjer endnu en genvej.
 	Cleared {n} shortcut(s) of {command}	Ryddede {n} genvej(e) for {command}
 	No export preset named `{name}`	Ingen eksportforudindstilling med navnet `{name}`

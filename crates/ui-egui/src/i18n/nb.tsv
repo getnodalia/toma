@@ -1107,7 +1107,7 @@
 	Post-Fader	Etter fader
 	Remove Effect	Fjern effekt
 	Fill the slots above first	Fyll sporene ovenfor først
-	pre 	pre 
+	pre 	pre
 	Pre-Fader	Før fader
 	Mute Send	Demp sending
 	Remove Send	Fjern sending
@@ -2880,7 +2880,7 @@
 	Click a key on the keyboard to see its shortcuts	Klikk på en tast på tastaturet for å se hurtigtastene den har
 	Assign {key} to {command}	Tilordne {key} til {command}
 	Conflict: {key} is assigned to {commands} ({ctx})	Konflikt: {key} er tilordnet {commands} ({ctx})
-	 and 	og 
+	 and 	og
 	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Klikk på Hurtigtast-cellen til en kommando og trykk taster for å tilordne; + legger til en ny hurtigtast.
 	Cleared {n} shortcut(s) of {command}	Fjernet {n} hurtigtast(er) for {command}
 	No export preset named `{name}`	Ingen eksportforhåndsinnstilling med navnet `{name}`
