@@ -1,0 +1,3837 @@
+# Dutch (nl) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	Over Toma
+	Add Audio Submix Track	Audiosubmixspoor toevoegen
+	Add Caption at Playhead	Ondertitel toevoegen bij afspeelkop
+	Add Chapter Marker…	Hoofdstukmarkering toevoegen…
+	Add Edit	Bewerking toevoegen
+	Add Edit to All Tracks	Bewerking toevoegen aan alle sporen
+	Add Flash Cue Marker…	Flash-cuemarkering toevoegen…
+	Add Frame Hold	Framestilstand toevoegen
+	Add Guide…	Hulplijn toevoegen…
+	Add Marker	Markering toevoegen
+	Add New Caption Track…	Nieuw ondertitelspoor toevoegen…
+	Add Range Marker	Bereikmarkering toevoegen
+	Add Range Marker to In and Out	Bereikmarkering toevoegen op In en Uit
+	Add Tracks…	Sporen toevoegen…
+	Adjustment Layer…	Aanpassingslaag…
+	Align to Selection	Uitlijnen op selectie
+	Align to Video Frame	Uitlijnen op videoframe
+	Align to Video Frame as Group	Als groep uitlijnen op videoframe
+	All Panels	Alle panelen
+	Alpha	Alfa
+	Appearance	Weergave
+	Appearance…	Weergave…
+	Apply Audio Transition	Audio-overgang toepassen
+	Apply Default Transitions to Selection	Standaardovergangen toepassen op selectie
+	Apply Video Transition	Video-overgang toepassen
+	Arrange	Schikken
+	Nodalia Website	Nodalia-website
+	Assembly	Assemblage
+	Attach Proxies…	Proxy's koppelen…
+	Audio Channels…	Audiokanalen…
+	Audio Clip Mixer	Audioclipmixer
+	Audio Gain…	Audiogain…
+	Audio Hardware…	Audiohardware…
+	Audio In	Audio-invoer
+	Audio Meters	Audiometers
+	Audio Options	Audio-opties
+	Audio Out	Audio-uitvoer
+	Audio Track Mixer	Audiosporenmixer
+	Audio Waveform	Audiogolfvorm
+	Auto Save…	Automatisch opslaan…
+	Automate to Sequence…	Automatisch naar sequentie…
+	Bars and Tone…	Kleurenbalken en toon…
+	Bin	Map
+	Bin From Selection	Map uit selectie
+	Black Video…	Zwarte video…
+	Blue	Blauw
+	Bottom	Onder
+	Breakout to Mono	Opsplitsen naar mono
+	Bring Forward	Naar voren
+	Bring to Front	Naar voorgrond
+	Brown	Bruin
+	Captions	Ondertitels
+	Captions and Graphics	Ondertitels en graphics
+	Captions…	Ondertitels…
+	Caribbean	Caribisch
+	Center at Cut	Centreren op snede
+	Start at Cut	Beginnen bij snede
+	End at Cut	Eindigen bij snede
+	Custom Start	Aangepast begin
+	Center Horizontally	Horizontaal centreren
+	Center Vertically	Verticaal centreren
+	Cerulean	Hemelsblauw
+	Clear	Wissen
+	Clear Guides	Hulplijnen wissen
+	Clear In	Inpunt wissen
+	Clear In and Out	In- en uitpunt wissen
+	Clear Markers	Markeringen wissen
+	Clear Out	Uitpunt wissen
+	Clear Selected Marker	Geselecteerde markering wissen
+	Close	Sluiten
+	Close All Other Projects	Alle andere projecten sluiten
+	Close All Projects	Alle projecten sluiten
+	Close Gap	Opening dichten
+	Close Project	Project sluiten
+	Color Management…	Kleurbeheer…
+	Color Matte…	Kleurmatte…
+	Comparison View	Vergelijkingsweergave
+	Composite Video	Composietvideo
+	Consolidate Duplicates	Duplicaten consolideren
+	Copy	Kopiëren
+	Copy Paste Includes Sequence Markers	Kopiëren en plakken omvat sequentiemarkeringen
+	Create Captions from Transcript…	Ondertitels maken van transcript…
+	Create Multi-Camera Source Sequence…	Multicamera-bronsequentie maken…
+	Create Proxies…	Proxy's maken…
+	Cut	Knippen
+	Darkest	Donkerste
+	Delete Render Files	Renderbestanden verwijderen
+	Delete Render Files In to Out	Renderbestanden van In tot Uit verwijderen
+	Delete Tracks…	Sporen verwijderen…
+	Delete Transcript	Transcript verwijderen
+	Demo Footage	Demomateriaal
+	Demo Project	Demoproject
+	Sample Film Project	Voorbeeldfilmproject
+	Deselect All	Alles deselecteren
+	Detach Proxies	Proxy's ontkoppelen
+	Display Mode	Weergavemodus
+	Distribute	Verdelen
+	Distribute Horizontally	Horizontaal verdelen
+	Distribute Space Horizontally	Ruimte horizontaal verdelen
+	Distribute Space Vertically	Ruimte verticaal verdelen
+	Distribute Vertically	Verticaal verdelen
+	Duplicate	Dupliceren
+	Dynamic Audio Waveforms	Dynamische audiogolfvormen
+	Edit	Bewerken
+	Edit Offline…	Offline bewerken…
+	Edit Original	Origineel bewerken
+	Edit Subclip…	Subclip bewerken…
+	Editing	Bewerken
+	Effect Controls	Effectbesturing
+	Effects	Effecten
+	Ellipse	Ellips
+	Enable	Inschakelen
+	Enable Remix	Remix inschakelen
+	Essential Graphics	Essential Graphics
+	Essential Sound	Essential Sound
+	Events	Gebeurtenissen
+	Export	Exporteren
+	Export As Motion Graphics Template…	Exporteren als Motion Graphics-sjabloon…
+	Extract	Extraheren
+	Extract Audio	Audio extraheren
+	Field Options…	Veldopties…
+	File	Bestand
+	File…	Bestand…
+	Fill frame	Frame vullen
+	Toma Help…	Toma Help…
+	Toma on GitHub	Toma op GitHub
+	Toma on getnodalia.com	Toma op getnodalia.com
+	Find Next	Volgende zoeken
+	Find…	Zoeken…
+	Fit	Passend maken
+	Fit to frame	Passend in frame
+	Flatten	Samenvoegen tot één laag
+	Forest	Bos
+	Frame Blending	Frames overvloeien
+	Frame Hold Options…	Opties voor framestilstand…
+	Frame Sampling	Framebemonstering
+	From Bin	Uit map
+	From Source Monitor	Uit bronmonitor
+	From Source Monitor, Match Frame	Uit bronmonitor, frame afstemmen
+	From file…	Uit bestand…
+	Full	Volledig
+	Generate Audio Waveform	Audiogolfvorm genereren
+	Get Media File Properties for	Eigenschappen van mediabestand ophalen voor
+	Go to Gap	Naar opening gaan
+	Go to In	Naar In gaan
+	Go to Next Caption Segment	Naar volgend ondertitelsegment gaan
+	Go to Next Marker	Naar volgende markering gaan
+	Go to Out	Naar Uit gaan
+	Go to Previous Caption Segment	Naar vorig ondertitelsegment gaan
+	Go to Previous Marker	Naar vorige markering gaan
+	Go to Split	Naar splitsing gaan
+	Graphics and Titles	Graphics en titels
+	Graphics…	Graphics…
+	Green	Groen
+	Group	Groeperen
+	Guide Templates	Hulplijnsjablonen
+	Help	Help
+	Hide All Caption Tracks	Alle ondertitelsporen verbergen
+	High Quality Playback	Afspelen in hoge kwaliteit
+	History	Geschiedenis
+	Delete Redoable Actions	Opnieuw te doen acties verwijderen
+	Clear History	Geschiedenis wissen
+	Delete the dimmed actions after the current state? They cannot be redone.	De gedimde acties na de huidige status verwijderen? Ze kunnen niet opnieuw worden uitgevoerd.
+	Import From	Importeren uit
+	Import Image Sequence…	Beeldreeks importeren…
+	Import from Media Browser	Importeren uit Mediabrowser
+	Import…	Importeren…
+	Info	Info
+	Ingest Settings…	Ingest-instellingen…
+	Insert	Invoegen
+	Insert Frame Hold Segment	Framestilstandsegment invoegen
+	Install Motion Graphics Template…	Motion Graphics-sjabloon installeren…
+	Interpret Footage…	Beeldmateriaal interpreteren…
+	Join the Nodalia Discord…	Word lid van de Nodalia Discord…
+	Keyboard Shortcuts…	Sneltoetsen…
+	Label	Label
+	Labels…	Labels…
+	Language	Taal
+	Lavender	Lavendel
+	Learning	Leren
+	Left	Links
+	Libraries	Bibliotheken
+	Lift	Liften
+	Light	Licht
+	Link	Koppeling
+	Link Media…	Media koppelen…
+	Refresh Changed Media	Gewijzigde media vernieuwen
+	Linked Selection	Gekoppelde selectie
+	Lock Guides	Hulplijnen vergrendelen
+	Color Grading	Kleurgradering
+	Video Scopes	Videoscopes
+	Magnification	Vergroting
+	Make Offline…	Offline zetten…
+	Make Subclip…	Subclip maken…
+	Make Subsequence	Subsequentie maken
+	Manage Guides…	Hulplijnen beheren…
+	Mark Clip	Clip markeren
+	Mark In	Inpunt markeren
+	Mark Out	Uitpunt markeren
+	Mark Selection	Selectie markeren
+	Mark Split	Splitsing markeren
+	Markers	Markeringen
+	Match Frame	Frame afstemmen
+	Media Analysis & Transcription…	Media-analyse en transcriptie…
+	Media Browser	Mediabrowser
+	Media Cache…	Mediacache…
+	Media…	Media…
+	Medium	Gemiddeld
+	Memory…	Geheugen…
+	Merge Clips…	Clips samenvoegen…
+	Metadata	Metagegevens
+	Modify	Wijzigen
+	Motion Graphics Template…	Motion Graphics-sjabloon…
+	Multi-Camera	Multicamera
+	Multi-Camera View	Multicamera-weergave
+	Nest…	Nesten…
+	New	Nieuw
+	New Layer	Nieuwe laag
+	New Project Panel	Nieuw paneel Project
+	Next in Sequence	Volgende in sequentie
+	Next in Track	Volgende in spoor
+	Normalize Mix Track…	Mixspoor normaliseren…
+	Offline File…	Offline bestand…
+	Open Project…	Project openen…
+	Open Recent	Recent geopend
+	Clear Recent Files	Recente bestanden wissen
+	Recent	Recent
+	Optical Flow	Optische stroming
+	Overwrite	Overschrijven
+	Paste	Plakken
+	Paste Attributes…	Kenmerken plakken…
+	Paste Insert	Plakken en invoegen
+	Paused Resolution	Resolutie bij pauze
+	Playback Resolution	Afspeelresolutie
+	Playback…	Afspelen…
+	Plugins…	Plug-ins…
+	Polygon	Veelhoek
+	Preferences	Voorkeuren
+	Previous in Sequence	Vorige in sequentie
+	Previous in Track	Vorige in spoor
+	Program	Programma
+	Progress	Voortgang
+	Project	Project
+	Project Manager…	Projectbeheer…
+	Project Settings	Projectinstellingen
+	Project…	Project…
+	Properties	Eigenschappen
+	Purple	Paars
+	Reconnect Full Resolution Media…	Media met volledige resolutie opnieuw verbinden…
+	Recover Unsaved Changes…	Niet-opgeslagen wijzigingen herstellen…
+	Rectangle	Rechthoek
+	Red	Rood
+	Redo	Opnieuw
+	Reference Monitor	Referentiemonitor
+	Remix	Remixen
+	Remix Properties…	Remix-eigenschappen…
+	Remove Attributes…	Kenmerken verwijderen…
+	Remove Filler Words	Stopwoorden verwijderen
+	Remove Pauses	Pauzes verwijderen
+	Remove Unused	Ongebruikte verwijderen
+	Rename…	Hernoemen…
+	Render Audio	Audio renderen
+	Render Effects In to Out	Effecten renderen van In tot Uit
+	Render In to Out	Renderen van In tot Uit
+	Render Selection	Selectie renderen
+	Replace Fonts in Projects…	Lettertypen in projecten vervangen…
+	Replace With Clip	Vervangen door clip
+	Report an Issue…	Probleem melden…
+	Reset All Parameters	Alle parameters herstellen
+	Reset Duration	Duur herstellen
+	Reset to Saved Layout	Opgeslagen indeling herstellen
+	Restore Captions from Source Clip	Ondertitels uit bronclip herstellen
+	Reveal Log Files…	Logbestanden tonen…
+	Reverse Match Frame	Omgekeerd overeenkomend frame
+	Revert	Terugzetten
+	Revert Remix	Remix ongedaan maken
+	Review	Beoordelen
+	Right	Rechts
+	Ripple Delete	Ripple-verwijdering
+	Ripple Delete Head Frame	Ripple-verwijdering van beginframe
+	Ripple Sequence Markers	Sequentiemarkeringen rippelen
+	Rose	Roze
+	Safe Margins	Veilige marges
+	Save	Opslaan
+	Save All	Alles opslaan
+	Save As…	Opslaan als…
+	Save Guides as Template…	Hulplijnen opslaan als sjabloon…
+	Save a Copy…	Kopie opslaan…
+	Save as Template…	Opslaan als sjabloon…
+	Scale to Frame Size	Schalen naar framegrootte
+	Scene Edit Detection…	Scènebewerkingsdetectie…
+	Scratch Disks…	Werkschijven…
+	Search Bin	Zoekmap
+	Select	Selecteren
+	Select All	Alles selecteren
+	Select All Matching	Alle overeenkomende selecteren
+	Select Label Group	Labelgroep selecteren
+	Select Next Graphic	Volgende graphic selecteren
+	Select Next Layer	Volgende laag selecteren
+	Select Previous Graphic	Vorige graphic selecteren
+	Select Previous Layer	Vorige laag selecteren
+	Selection Follows Playhead	Selectie volgt afspeelkop
+	Selection as Toma Project…	Selectie als Toma-project…
+	Selection…	Selectie…
+	Send Backward	Naar achteren
+	Send to Back	Naar achtergrond
+	Sequence	Sequentie
+	Sequence From Clip	Sequentie van clip
+	Sequence Settings…	Sequentie-instellingen…
+	Sequence…	Sequentie…
+	Show Active Caption Tracks Only	Alleen actieve ondertitelsporen tonen
+	Show All Caption Tracks	Alle ondertitelsporen tonen
+	Show All Marker Colors	Alle markeringskleuren tonen
+	Show Duplicate Frame Markers	Markeringen voor dubbele frames tonen
+	Show Guides	Hulplijnen tonen
+	Show Rulers	Linialen tonen
+	Show Through Edits	Doorsneden tonen
+	Simplify Sequence…	Sequentie vereenvoudigen…
+	Snap in Program Monitor	Magnetisch uitlijnen in programmamonitor
+	Snap in Timeline	Magnetisch uitlijnen in tijdlijn
+	Source	Bron
+	Source Settings…	Broninstellingen…
+	Speed/Duration…	Snelheid/duur…
+	Synchronize…	Synchroniseren…
+	System Compatibility Report…	Rapport over systeemcompatibiliteit…
+	Tan	Beige
+	Teal	Blauwgroen
+	Text	Tekst
+	Time Interpolation	Tijdinterpolatie
+	Timecode	Tijdcode
+	Timecode…	Timecode…
+	Timeline	Tijdlijn
+	Timeline…	Tijdlijn…
+	Toggle Proxies	Proxy's in-/uitschakelen
+	Tools	Gereedschappen
+	Top	Boven
+	Transcribe Sequence…	Sequentie transcriberen…
+	Transcribe…	Transcriberen…
+	Transcript	Transcript
+	Transparency Grid	Transparantieraster
+	Transparent Video…	Transparante video…
+	Trim Edit	Trimbewerking
+	Trim…	Trimmen…
+	Undo	Ongedaan maken
+	Ungroup	Groepering opheffen
+	Universal Counting Leader…	Universele aftelleader…
+	Update Metadata…	Metagegevens bijwerken…
+	Upgrade Caption to Graphic	Ondertitel upgraden naar graphic
+	Upgrade to Source Graphic	Upgraden naar brongraphic
+	Vertical Text	Verticale tekst
+	Video In	Video-invoer
+	Video Options	Video-opties
+	Video Out	Video-uitvoer
+	Video and Audio Waveform Split	Gesplitste video- en audiogolfvorm
+	View	Weergave
+	Violet	Violet
+	Window	Venster
+	Workspaces	Werkruimten
+	Yellow	Geel
+	Zoom In	Inzoomen
+	Zoom Out	Uitzoomen
+	Zoom to Sequence	Zoomen naar sequentie
+	Home	Home
+	Import	Importeren
+	{name} - Edited	{name} - Bewerkt
+	Full screen	Volledig scherm
+	Volume	Volume
+	Master volume: use the Audio Track Mixer	Mastervolume: gebruik de audiosporenmixer
+	Search	Zoeken
+	Quick Export	Snel exporteren
+	Join the Nodalia Discord (discord.gg/artcraft)	Word lid van de Nodalia Discord (discord.gg/artcraft)
+	Cancel	Annuleren
+	OK	OK
+	Interpret Footage	Beeldmateriaal interpreteren
+	Color Management · {n} item	Kleurbeheer · {n} item
+	Color Management · {n} items	Kleurbeheer · {n} items
+	Media colour space (from file metadata): {detected}	Kleurruimte van media (uit bestandsmetagegevens): {detected}
+	Override media colour space:	Kleurruimte van media overschrijven:
+	Use file metadata	Bestandsmetagegevens gebruiken
+	Sequence Color Management	Kleurbeheer van sequentie
+	Working Color Space	Werkkleurruimte
+	Wide gamut color (composite in BT.2020)	Kleur met breed gamut (samenstellen in BT.2020)
+	Auto tone map media (HDR and log into SDR)	Media automatisch tonemappen (HDR en log naar SDR)
+	Audio Gain	Audiogain
+	Set Gain to:	Gain instellen op:
+	Adjust Gain by:	Gain aanpassen met:
+	Normalize Max Peak to:	Maximale piek normaliseren naar:
+	Normalize All Peaks to:	Alle pieken normaliseren naar:
+	Peak Amplitude: {peak}	Piekamplitude: {peak}
+	Standard	Standaard
+	Adaptive	Adaptief
+	Mono	Mono
+	Stereo	Stereo
+	Add Tracks	Sporen toevoegen
+	Amount	Hoeveelheid
+	Placement	Plaatsing
+	Track type	Sporttype
+	Add video tracks	Videosporen toevoegen
+	Add audio tracks	Audiosporen toevoegen
+	Add audio submix tracks	Audiosubmixsporen toevoegen
+	After {name}	Na {name}
+	Before First Track	Vóór eerste spoor
+	Delete Tracks	Sporen verwijderen
+	Video Tracks	Videosporen
+	Audio Tracks	Audiosporen
+	Delete Video Tracks	Videosporen verwijderen
+	Delete Audio Tracks	Audiosporen verwijderen
+	All Empty Tracks	Alle lege sporen
+	Caption Tracks	Ondertitelsporen
+	Delete Caption Tracks	Ondertitelsporen verwijderen
+	Delete Caption Track	Ondertitelspoor verwijderen
+	Delete Empty Caption Tracks	Lege ondertitelsporen verwijderen
+	Version {version}	Versie {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	Een clean-room, volledig in Rust geschreven niet-lineaire video-editor. Onderdeel van de Nodalia-familie.
+	Join the Nodalia Discord	Word lid van de Nodalia Discord
+	Source code on GitHub	Broncode op GitHub
+	Report an issue	Een probleem melden
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Lettertypen: Inter, Noto Serif en JetBrains Mono (SIL OFL 1.1).
+	just now	zojuist
+	{n} s ago	{n} sec. geleden
+	{n} min ago	{n} min. geleden
+	{n} h ago	{n} uur geleden
+	All Events	Alle gebeurtenissen
+	Warnings and Errors	Waarschuwingen en fouten
+	Errors Only	Alleen fouten
+	Clear All	Alles wissen
+	No events.	Geen gebeurtenissen.
+	Show finished jobs	Voltooide taken tonen
+	Cancelled	Geannuleerd
+	Failed: {e}	Mislukt: {e}
+	Done	Gereed
+	No background jobs.	Geen achtergrondtaken.
+	Recover Unsaved Changes	Niet-opgeslagen wijzigingen herstellen
+	Untitled	Naamloos
+	Toma was closed while “{name}” had unsaved changes.	Toma is gesloten terwijl “{name}” niet-opgeslagen wijzigingen had.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma is onverwacht gestopt terwijl “{name}” niet-opgeslagen wijzigingen had.
+	Recover unsaved changes from {when}?	Niet-opgeslagen wijzigingen van {when} herstellen?
+	The project had not been saved yet.	Het project was nog niet opgeslagen.
+	{n} sessions have unsaved changes:	{n} sessies hebben niet-opgeslagen wijzigingen:
+	Discard	Negeren
+	Recover	Herstellen
+	Not Now	Niet nu
+	Are you sure you want to discard your changes to '{file}'?	Weet u zeker dat u uw wijzigingen in '{file}' wilt verwerpen?
+	Replace File	Bestand vervangen
+	“{file}” already exists in “{folder}”. Do you want to replace it?	“{file}” bestaat al in “{folder}”. Wilt u het vervangen?
+	Replace	Vervangen
+	Yes	Ja
+	No	Nee
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Voeg media toe aan uw project. Sleep bestanden of mappen ergens in het venster, of kies hieronder een bron.
+	Browse files…	Bestanden zoeken…
+	Movies, audio and stills from disk	Films, audio en stilstaande beelden van schijf
+	Demo footage	Demomateriaal
+	Six procedural 1080p clips with sound	Zes procedurele 1080p-clips met geluid
+	Sample film	Voorbeeldfilm
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Le Voyage dans la Lune (1902), bewerkt met sneden, kleurcorrecties, titels en muziek
+	Bars and Tone	Kleurenbalken en toon
+	SMPTE HD bars with 1 kHz reference tone	SMPTE HD-balken met referentietoon van 1 kHz
+	Community	Community
+	Join us on Discord	Doe mee op Discord
+	OMF Export Settings	OMF-exportinstellingen
+	AAF Export Settings	AAF-exportinstellingen
+	OMF Title:	OMF-titel:
+	Mixdown video	Video mixdown
+	Audio:	Audio:
+	Encapsulate	Insluiten
+	Separate Audio	Audio apart
+	Embed	Insluiten
+	Separate Files	Aparte bestanden
+	Link to Media	Koppelen aan media
+	Audio File Format:	Audiobestandsindeling:
+	Sample Rate:	Samplefrequentie:
+	Bits per Sample:	Bits per sample:
+	Rendering:	Renderen:
+	Trim audio files	Audiobestanden trimmen
+	Handle Frames:	Handvatframes:
+	Render audio clip effects	Effecten van audioclips renderen
+	Breakout to mono	Opsplitsen naar mono
+	Exported {path}	{path} geëxporteerd
+	Select a clip to view its metadata.	Selecteer een clip om de metagegevens te bekijken.
+	Clip: {name}	Clip: {name}
+	Open	Openen
+	(no sequence)	(geen sequentie)
+	Show or hide {color} markers	{color} markeringen tonen of verbergen
+	Marker	Markering
+	{tc}  Chapter	{tc}  Hoofdstuk
+	No markers. Press M to add one.	Geen markeringen. Druk op M om er een toe te voegen.
+	All markers are hidden by the colour filter.	Alle markeringen zijn verborgen door het kleurfilter.
+	Type:	Type:
+	Video:	Video:
+	Codec:	Codec:
+	Duration:	Duur:
+	Settings:	Instellingen:
+	Playhead:	Afspeelkop:
+	Video {n}:	Video {n}:
+	Audio {n}:	Audio {n}:
+	UI:	Interface:
+	{fps} fps · {n} frames queued	{fps} fps · {n} frames in wachtrij
+	{panel} — coming in a later milestone	{panel} — komt in een latere mijlpaal
+	Close Panel	Paneel sluiten
+	Close Other Timeline Panels	Andere tijdlijnpanelen sluiten
+	Close All	Alles sluiten
+	Maximize Frame	Frame maximaliseren
+	Restore Frame	Frame herstellen
+	Restore Workspace	Werkruimte herstellen
+	Reveal Sequence in Project	Sequentie tonen in project
+	Video Thumbnails	Videominiaturen
+	Audio Waveforms	Audiogolfvormen
+	Work Area Bar	Werkgebiedbalk
+	Start: {tc}	Begin: {tc}
+	End: {tc}	Einde: {tc}
+	Duration: {tc}	Duur: {tc}
+	Delete Preset	Preset verwijderen
+	Export Preset…	Voorinstelling exporteren…
+	Import Presets…	Presets importeren…
+	Effect presets	Effectpresets
+	Save Preset	Preset opslaan
+	Name:	Naam:
+	Type	Type
+	Scale	Schaal
+	Anchor to In Point	Verankeren aan inpunt
+	Anchor to Out Point	Verankeren aan uitpunt
+	Without keyframes	Zonder keyframes
+	Description:	Beschrijving:
+	Saved preset “{name}”	Preset “{name}” opgeslagen
+	Current duration {seconds} s	Huidige duur {seconds} sec.
+	Remix Properties	Remix-eigenschappen
+	Target Duration:	Doelduur:
+	Segments:	Segmenten:
+	Fewer · More	Minder · Meer
+	Variations:	Variaties:
+	Remixed to {seconds} s	Geremixt naar {seconds} sec.
+	{mode} · no clip	{mode} · geen clip
+	{mode} · no sequence	{mode} · geen sequentie
+	Remove Row	Rij verwijderen
+	Add a timecode row	Een timecoderij toevoegen
+	Panner	Panner
+	Mute	Dempen
+	Send {n} Level	Send-niveau {n}
+	Show Keyframes	Keyframes tonen
+	Clip Keyframes	Clipkeyframes
+	Track Keyframes	Spoorkeyframes
+	Delete	Verwijderen
+	Untitled Workspace	Naamloze werkruimte
+	New Workspace	Nieuwe werkruimte
+	Edit Workspaces	Werkruimten bewerken
+	Rename	Hernoemen
+	Restore Original	Origineel herstellen
+	Search effects	Effecten zoeken
+	Apply to Selected Clips	Toepassen op geselecteerde clips
+	Metadata Display	Metagegevensweergave
+	Save As New View Preset	Opslaan als nieuwe weergavepreset
+	Manage Saved View Presets	Opgeslagen weergavepresets beheren
+	Freeform View Options	Opties voor vrije weergave
+	Save Arrangement	Indeling opslaan
+	Saves the view, columns, sort, thumbnail and font size.	Slaat de weergave, kolommen, sortering, miniatuur en lettergrootte op.
+	Grid spacing:	Rasterafstand:
+	Default clip size:	Standaardclipgrootte:
+	Snap to grid	Uitlijnen op raster
+	Show clip names	Clipnamen tonen
+	Show durations	Duren tonen
+	Show:	Tonen:
+	Search fields	Zoekvelden
+	Project Metadata	Projectmetagegevens
+	Add Property…	Eigenschap toevoegen…
+	Column order	Kolomvolgorde
+	{n}. (empty)	{n}. (leeg)
+	Restore	Herstellen
+	Overwrite with Current View	Overschrijven met huidige weergave
+	Graphics text search arrives with M10.1–M10.2	Zoeken in graphicstekst komt met M10.1–M10.2
+	Open a sequence to work with captions	Open een sequentie om met ondertitels te werken
+	Add captions	Ondertitels toevoegen
+	Create a caption track or import a caption file.	Maak een ondertitelspoor of importeer een ondertitelbestand.
+	Create new caption track	Nieuw ondertitelspoor maken
+	Import captions file…	Ondertitelbestand importeren…
+	New {format} track	Nieuw {format}-spoor
+	Add caption at playhead	Ondertitel toevoegen bij afspeelkop
+	Split caption at playhead	Ondertitel splitsen bij afspeelkop
+	Merge selected captions	Geselecteerde ondertitels samenvoegen
+	Delete selected captions	Geselecteerde ondertitels verwijderen
+	No captions on this track. Press + to add one at the playhead.	Geen ondertitels op dit spoor. Druk op + om er een toe te voegen bij de afspeelkop.
+	No matching captions.	Geen overeenkomende ondertitels.
+	Open a sequence to see its transcript	Open een sequentie om het transcript te zien
+	Transcribe sequence	Sequentie transcriberen
+	Speech-to-text turns the dialogue into editable text.	Spraak-naar-tekst zet de dialoog om in bewerkbare tekst.
+	This build has no speech-to-text; import a transcript with transcript.set.	Deze build heeft geen spraak-naar-tekst; importeer een transcript met transcript.set.
+	Transcribe	Transcriberen
+	Extract selected text	Geselecteerde tekst extraheren
+	Lift selected text	Geselecteerde tekst liften
+	Remove filler words	Stopwoorden verwijderen
+	Create captions	Ondertitels maken
+	Speaker	Spreker
+	Box	Vak
+	Align	Uitlijnen
+	Align left	Links uitlijnen
+	Align center	Midden uitlijnen
+	Align right	Rechts uitlijnen
+	Position	Positie
+	Position: top	Positie: boven
+	Position: middle	Positie: midden
+	Position: bottom	Positie: onder
+	(gap)	(opening)
+	Out: {name}	Uit: {name}
+	In: {name}	In: {name}
+	Play Around Edit (Space loops, Shift+K once)	Afspelen rond bewerking (spatie herhaalt, Shift+K eenmaal)
+	Trim Backward Many	Veel terug trimmen
+	Trim Backward	Terug trimmen
+	Apply Default Transitions	Standaardovergangen toepassen
+	Apply Default Transitions to Selection (Shift+D)	Standaardovergangen toepassen op selectie (Shift+D)
+	Trim Forward	Vooruit trimmen
+	Trim Forward Many	Veel vooruit trimmen
+	Exit Trim Mode	Trimmodus verlaten
+	Voice-over record (right-click: Voice-Over Record Settings…)	Voice-over opnemen (rechtsklik: Instellingen voor voice-over-opname…)
+	Voice-Over Record Settings…	Instellingen voor voice-over-opname…
+	Recording voice-over…	Voice-over opnemen…
+	Voice-over recorded: {p}	Voice-over opgenomen: {p}
+	Voice-over recording stopped (nothing recorded)	Voice-over-opname gestopt (niets opgenomen)
+	Post-roll	Post-roll
+	● Recording	● Opnemen
+	Voice-Over Record Settings	Instellingen voor voice-over-opname
+	Source:	Bron:
+	Default Input	Standaardinvoer
+	Input:	Invoer:
+	Channel {n}	Kanaal {n}
+	Countdown Sound Cues	Geluidssignalen voor aftellen
+	Pre-roll:	Pre-roll:
+	 seconds	seconden
+	Post-roll:	Post-roll:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	Afspelen begint de pre-roll vóór de afspeelkop (of het inpunt); als In/Uit is gemarkeerd, begint en eindigt de opname daar.
+	Effect	Effect
+	Clip Fx Editor	Clip-fx-editor
+	Track Fx Editor	Spoor-fx-editor
+	Master Gain	Hoofdgain
+	Reset	Herstellen
+	Band {n}	Band {n}
+	Solo	Solo
+	Bypass	Bypass
+	Thr	Drs
+	Ratio	Verhouding
+	Att	Att
+	Rel	Rel
+	Gain	Gain
+	Output Gain	Uitvoergain
+	Limiter	Limiter
+	Link Channels	Kanalen koppelen
+	Limiter Threshold	Limiterdrempel
+	Limiter Release	Limiter-release
+	Auto Gate	Automatische gate
+	Threshold	Drempel
+	Attack	Attack
+	Release	Release
+	Hold	Hold
+	Compressor	Compressor
+	Auto Makeup	Automatische make-up
+	Makeup	Make-up
+	Expander	Expander
+	Soft Clip	Soft clip
+	(no sequences)	(geen sequenties)
+	(no clips)	(geen clips)
+	Show Transport Controls	Transportbediening tonen
+	Loop	Herhalen
+	Multi-Camera Audio Follows Video	Multicamera-audio volgt video
+	Multi-Camera Record	Multicamera-opname
+	Multi-Camera Selection Top Down	Multicamera-selectie van boven naar beneden
+	Show Multi-Camera Preview Monitor	Multicamera-voorvertoningsmonitor tonen
+	Auto-Adjust Multi-Camera Playback Quality	Afspeelkwaliteit van multicamera automatisch aanpassen
+	Transmit Multi-Camera View	Multicamera-weergave verzenden
+	Multi-Camera Layout	Multicamera-indeling
+	Automatic	Automatisch
+	Edit Cameras…	Camera's bewerken…
+	Add Marker (M)	Markering toevoegen (M)
+	Mark In (I)	Inpunt markeren (I)
+	Mark Out (O)	Uitpunt markeren (O)
+	Go to In (Shift+I)	Naar In gaan (Shift+I)
+	Step Back 1 Frame (Left)	1 frame terug (links)
+	Play-Stop Toggle (Space)	Afspelen/stoppen (spatie)
+	Step Forward 1 Frame (Right)	1 frame vooruit (rechts)
+	Go to Out (Shift+O)	Naar Uit gaan (Shift+O)
+	Insert (,)	Invoegen (,)
+	Overwrite (.)	Overschrijven (.)
+	Export Frame (Shift+E)	Frame exporteren (Shift+E)
+	Lift (;)	Liften (;)
+	Extract (')	Extraheren (')
+	Export Frame: use Export mode (M6)	Frame exporteren: gebruik de exportmodus (M6)
+	Button Editor	Knoppeneditor
+	More transport controls	Meer transportbediening
+	Multi-Camera Record on	Multicamera-opname aan
+	Multi-Camera Record off	Multicamera-opname uit
+	{first} - Merged	{first} - Samengevoegd
+	{first} Multicam	{first} Multicam
+	In Points	Inpunten
+	Out Points	Uitpunten
+	Clip Marker	Clipmarkering
+	Audio	Audio
+	Merge Clips	Clips samenvoegen
+	Create Multi-Camera Source Sequence	Multicamera-bronsequentie maken
+	Synchronize Clips	Clips synchroniseren
+	Clip Name:	Clipnaam:
+	Sequence Name:	Sequentienaam:
+	{n} clip(s): {names}	{n} clip(s): {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	{n} clip(s) geselecteerd; de clip op het referentiespoor blijft staan.
+	Synchronize Point	Synchronisatiepunt
+	Ignore Hours	Uren negeren
+	first marker	eerste markering
+	Offset Audio by:	Audio verschuiven met:
+	Offset:	Offset:
+	 frames	frames
+	Reference track:	Referentiespoor:
+	lowest (V1…)	laagste (V1…)
+	Remove Audio from AV Clip	Audio uit AV-clip verwijderen
+	Camera 1	Camera 1
+	All Cameras	Alle camera's
+	Switch Audio	Audio omschakelen
+	Camera Names	Cameranamen
+	Clip Names	Clipnamen
+	Enumerate Cameras	Camera's nummeren
+	Camera Angle Metadata	Metagegevens van camerahoek
+	Move source clips to Processed Clips bin	Bronclips naar de map Verwerkte clips verplaatsen
+	Synchronized {n} clip group(s)	{n} clipgroep(en) gesynchroniseerd
+	Merged clip created	Samengevoegde clip gemaakt
+	Multi-camera source sequence with {n} camera(s)	Multicamera-bronsequentie met {n} camera('s)
+	No multi-camera clip at the playhead	Geen multicamera-clip op de afspeelkop
+	Camera {n} — {name}	Camera {n} — {name}
+	Page {page} of {pages}	Pagina {page} van {pages}
+	Previous page	Vorige pagina
+	Next page	Volgende pagina
+	Multi-Camera Record On/Off (0)	Multicamera-opname aan/uit (0)
+	Record	Opnemen
+	Edit Cameras	Camera's bewerken
+	Cameras shown in the Multi-Camera view (uncheck to hide).	Camera's die in de multicamera-weergave worden getoond (schakel uit om te verbergen).
+	Recorded {n} multi-camera cut(s)	{n} multicamera-snede(n) opgenomen
+	Clamp Signal	Signaal begrenzen
+	Presets	Voorinstellingen
+	Parade ({kind})	Parade ({kind})
+	Waveform ({kind})	Golfvorm ({kind})
+	Parade Type	Paradetype
+	Waveform Type	Golfvormtype
+	Vectorscope Targets	Vectorscoopdoelen
+	Colour Space	Kleurruimte
+	Brightness	Helderheid
+	Signal Scale	Signaalschaal
+	Histogram	Histogram
+	Paste Attributes	Kenmerken plakken
+	Remove Attributes	Kenmerken verwijderen
+	New Offline File	Nieuw offline bestand
+	Nested Sequence Name	Naam van geneste sequentie
+	Make Subclip	Subclip maken
+	Edit Subclip	Subclip bewerken
+	Modify Clip: Audio Channels	Clip wijzigen: audiokanalen
+	Modify Clip: Timecode	Clip wijzigen: timecode
+	Frame Hold Options	Opties voor framestilstand
+	Field Options	Veldopties
+	Save Project	Project opslaan
+	Motion	Beweging
+	Opacity	Dekking
+	Time Remapping	Tijdremapping
+	Channel Volume	Kanaalvolume
+	In Point	Inpunt
+	Out Point	Uitpunt
+	Playhead	Afspeelkop
+	Source Timecode	Brontimecode
+	Sequence Time	Sequentietijd
+	Video Attributes	Videokenmerken
+	Audio Attributes	Audiokenmerken
+	No effects	Geen effecten
+	Scale Attribute Times	Tijden van kenmerken schalen
+	File Name:	Bestandsnaam:
+	Tape Name:	Bandnaam:
+	Contains:	Bevat:
+	Video	Video
+	Width:	Breedte:
+	Height:	Hoogte:
+	Frame Rate:	Framesnelheid:
+	Media Start:	Mediabegin:
+	Subclip: {name}	Subclip: {name}
+	Start:	Begin:
+	End:	Einde:
+	Restrict Trims To Subclip Boundaries	Trims beperken tot subclipgrenzen
+	Convert to Master Clip	Omzetten naar masterclip
+	Clip Channel Format:	Kanaalindeling van clip:
+	Number of Audio Clips:	Aantal audioclips:
+	Media Source Channels	Mediabronkanalen
+	Ch. {n}	Kan. {n}
+	Clip {n}	Clip {n}
+	Source channels the selected audio clips play:	Bronkanalen die de geselecteerde audioclips afspelen:
+	Set Timecode:	Timecode instellen:
+	Use the file's timecode	Timecode van het bestand gebruiken
+	Hold On	Stilzetten op
+	Timecode:	Timecode:
+	Hold Filters	Filters vasthouden
+	Reverse Field Dominance	Veldvoorrang omkeren
+	Processing Options	Verwerkingsopties
+	None	Geen
+	Always Deinterlace	Altijd deïnterlacen
+	Flicker Removal	Flikkerverwijdering
+	Save changes to “{project_name}” before closing?	Wijzigingen in “{project_name}” opslaan voordat u sluit?
+	Don't Save	Niet opslaan
+	All media is online.	Alle media is online.
+	{name} (copy)	{name} (kopie)
+	Offline	Offline
+	Missing	Ontbreekt
+	Link Media	Media koppelen
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} clip(s) kunnen hun media niet vinden. Zoek ze op, doorzoek een map of laat ze offline.
+	Clip Name	Clipnaam
+	File Name	Bestandsnaam
+	File Path	Bestandspad
+	Status	Status
+	Match file properties:	Bestandseigenschappen vergelijken:
+	File Extension	Bestandsextensie
+	Clip ID (fingerprint)	Clip-ID (vingerafdruk)
+	Duration	Duur
+	Media Start	Mediabegin
+	Frame Size / Rate	Framegrootte/-snelheid
+	Align Timecode	Timecode uitlijnen
+	Relink others automatically	Overige automatisch opnieuw koppelen
+	Search in:	Zoeken in:
+	Browse…	Bladeren…
+	A file dialog is already open	Er is al een bestandsdialoogvenster geopend
+	Exact name matches only	Alleen exacte naamovereenkomsten
+	No candidates yet — Search a folder or Locate the file.	Nog geen kandidaten — doorzoek een map of zoek het bestand op.
+	✔ same file	✔ hetzelfde bestand
+	✔ matches	✔ komt overeen
+	✖ different file	✖ ander bestand
+	Preview	Voorvertoning
+	Offline All	Alles offline zetten
+	Locate…	Zoeken…
+	Linked {n} clip(s)	{n} clip(s) gekoppeld
+	Nothing found with that name.	Niets gevonden met die naam.
+	Make Offline	Offline zetten
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	{n} geselecteerde clip(s) offline zetten. Hun clips tonen het offline-scherm totdat u ze opnieuw koppelt.
+	Media files remain on disk	Mediabestanden blijven op de schijf staan
+	Media files are deleted	Mediabestanden worden verwijderd
+	Create Proxies	Proxy's maken
+	{n} clip(s) selected.	{n} clip(s) geselecteerd.
+	Format and size	Indeling en grootte
+	Destination	Bestemming
+	Next to the original media, in a Proxies folder	Naast de originele media, in een map Proxies
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	Proxy's worden op de achtergrond gemaakt en gekoppeld zodra ze klaar zijn. Exporteren gebruikt altijd media met volledige resolutie.
+	Creating {n} proxy file(s)…	{n} proxybestand(en) maken…
+	Project Manager	Projectbeheer
+	Sequences	Sequenties
+	Resulting Project	Resulterend project
+	Collect Files and Copy to New Location	Bestanden verzamelen en naar nieuwe locatie kopiëren
+	Consolidate and Transcode	Consolideren en transcoderen
+	Options	Opties
+	Exclude Unused Clips	Ongebruikte clips uitsluiten
+	Include Handles:	Handvatten opnemen:
+	Include Proxies	Proxy's opnemen
+	Include Preview Files	Voorvertoningsbestanden opnemen
+	Destination Path	Doelpad
+	Disk space: original {original} · resulting {result} ({n} files)	Schijfruimte: origineel {original} · resultaat {result} ({n} bestanden)
+	Disk space: —	Schijfruimte: —
+	Calculate	Berekenen
+	Project Manager: writing {path}	Projectbeheer: {path} wordt geschreven
+	Timeline: (no sequences)	Tijdlijn: (geen sequenties)
+	Browse	Bladeren
+	Select audio clips, then click a preset to apply it.	Selecteer audioclips en klik op een preset om deze toe te passen.
+	{name} (user)	{name} (gebruiker)
+	Select audio clips to edit them here	Selecteer audioclips om ze hier te bewerken
+	Multiple Clips Selected	Meerdere clips geselecteerd
+	The selected clips have different audio types. Assign one type to edit them together.	De geselecteerde clips hebben verschillende audiotypen. Wijs één type toe om ze samen te bewerken.
+	Assign an audio type to the selection:	Wijs een audiotype toe aan de selectie:
+	Clear Audio Type	Audiotype wissen
+	Preset:	Voorinstelling:
+	(Custom)	(Aangepast)
+	Preset name	Presetnaam
+	Reduce Noise	Ruis verminderen
+	Reduce Rumble	Gerommel verminderen
+	DeHum	DeHum
+	DeEss	DeEss
+	Reduce Reverb	Galm verminderen
+	Dynamics	Dynamiek
+	EQ	EQ
+	Enhance Speech	Spraak verbeteren
+	Low Tone	Lage toon
+	High Tone	Hoge toon
+	Mix	Mix
+	Reverb	Galm
+	Stereo Width	Stereobreedte
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Muziek opnieuw mixen naar een doelduur is nog niet beschikbaar. Trim de clip en voeg in plaats daarvan een crossfade toe.
+	Pan	Pan
+	Auto-Match	Automatisch afstemmen
+	Not matched yet	Nog niet afgestemd
+	Matches each of the {n} clips on its own.	Stemt elk van de {n} clips afzonderlijk af.
+	Duck against:	Wegduiken voor:
+	Untagged	Niet getagd
+	Sensitivity	Gevoeligheid
+	Reduce By	Verlagen met
+	Fades	Fades
+	Generate Keyframes	Keyframes genereren
+	Clip Volume	Clipvolume
+	(no clip selected)	(geen clip geselecteerd)
+	Master · {name}	Master · {name}
+	Add Color Grading to clip	Kleurcorrectie aan clip toevoegen
+	Input LUT	Invoer-LUT
+	Color	Kleur
+	Temperature	Temperatuur
+	Tint	Tint
+	Saturation	Verzadiging
+	Exposure	Belichting
+	Contrast	Contrast
+	Highlights	Hooglichten
+	Shadows	Schaduwen
+	Whites	Witten
+	Blacks	Zwarten
+	HDR	HDR
+	HDR White	HDR-wit
+	HDR Specular	HDR-spiegelend
+	Look	Look
+	Look LUT	Look-LUT
+	Intensity	Intensiteit
+	Adjustments	Aanpassingen
+	Faded Film	Vervaagde film
+	Sharpen	Verscherpen
+	Vibrance	Levendigheid
+	RGB Curves	RGB-curven
+	HDR Range	HDR-bereik
+	Hue Saturation Curves	Tint-verzadigingscurven
+	Hue vs Sat	Tint vs verz.
+	Hue vs Hue	Tint vs tint
+	Hue vs Luma	Tint vs luma
+	Luma vs Sat	Luma vs verz.
+	Sat vs Sat	Verz. vs verz.
+	Midtones	Middentonen
+	Key	Key
+	Hue	Tint
+	Hue Range	Tintbereik
+	Saturation Min	Min. verzadiging
+	Luma Min	Min. luma
+	Luma Max	Max. luma
+	Soften	Verzachten
+	Show Mask	Masker tonen
+	Off	Uit
+	Color/Gray	Kleur/grijs
+	Color/Black	Kleur/zwart
+	White/Black	Wit/zwart
+	Refine	Verfijnen
+	Denoise	Ruisreductie
+	Blur	Vervagen
+	Correction	Correctie
+	Hue Shift	Tintverschuiving
+	Midpoint	Middelpunt
+	Roundness	Rondheid
+	Feather	Verzachten
+	LUT	LUT
+	Color Match	Kleurafstemming
+	Reference	Referentie
+	Face Detection (protect skin tones)	Gezichtsdetectie (huidtinten beschermen)
+	Apply Match	Afstemming toepassen
+	Create ellipse mask	Ellipsmasker maken
+	Create 4-point polygon mask	Veelhoekmasker met 4 punten maken
+	Free draw bezier	Vrij tekenen met bézier
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Klik in de programmamonitor om maskerpunten te plaatsen (sleep voor curven); klik op het eerste punt of druk op Enter om te sluiten
+	Delete Mask	Masker verwijderen
+	Inverted	Omgekeerd
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Slepen: verplaatsen · Alt-klik: vloeiend/hoek · Cmd-klik: verwijderen
+	Track selected mask backward	Geselecteerd masker achteruit volgen
+	Track selected mask backward 1 frame	Geselecteerd masker 1 frame achteruit volgen
+	Track selected mask forward 1 frame	Geselecteerd masker 1 frame vooruit volgen
+	Track selected mask forward	Geselecteerd masker vooruit volgen
+	Stop tracking	Volgen stoppen
+	Tracking method: {method}	Volgmethode: {method}
+	Composite	Composiet
+	Comparison	Vergelijking
+	Video and Waveform	Video en golfvorm
+	System Default	Systeemstandaard
+	Default location	Standaardlocatie
+	Font family	Lettertypefamilie
+	Label Colors	Labelkleuren
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	Gedecodeerde frames bewaard voor de monitors en miniaturen: {used} van {budget}.
+	Toma keeps the rest of the RAM free for other applications.	Toma houdt de rest van het RAM vrij voor andere programma's.
+	not available in this session	niet beschikbaar in deze sessie
+	Currently: {loc} — {files} file(s), {size}	Momenteel: {loc} — {files} bestand(en), {size}
+	 ({ch} output channels)	({ch} uitvoerkanalen)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Programma links → apparaatuitvoer {l}, rechts → apparaatuitvoer {r}{dev}. Uitvoeren buiten de kanalen van het apparaat vallen terug op 1 en 2.
+	Auto-saves go to: {dir}	Automatisch opgeslagen bestanden gaan naar: {dir}
+	Recovery copy: {dir}	Herstelkopie: {dir}
+	Last auto-save {a} · last recovery copy {j}	Laatst automatisch opgeslagen {a} · laatste herstelkopie {j}
+	Last auto-save {a}	Laatst automatisch opgeslagen {a}
+	Last recovery copy {j}	Laatste herstelkopie {j}
+	Remove Media Cache Files	Mediacachebestanden verwijderen
+	Deleted {n} file(s), {size}.	{n} bestand(en) verwijderd, {size}.
+	Reset…	Herstellen…
+	Source · {name}	Bron · {name}
+	Reset Effect	Effect herstellen
+	Reset Parameter	Parameter herstellen
+	Save Preset…	Voorinstelling opslaan…
+	Custom Setup	Aangepaste instelling
+	Edit…	Bewerken…
+	Show graphs	Grafieken tonen
+	Toggle animation	Animatie in-/uitschakelen
+	Eyedropper (pick a color from the Program monitor)	Pipet (kies een kleur uit de programmamonitor)
+	Eyedropper: no picture to sample	Pipet: geen beeld om te bemonsteren
+	Add/Remove Keyframe	Keyframe toevoegen/verwijderen
+	Linear	Lineair
+	Bezier	Bézier
+	Auto Bezier	Automatische bézier
+	Continuous Bezier	Doorlopende bézier
+	Ease In	Ease in
+	Ease Out	Ease uit
+	Select a clip to grade	Selecteer een clip om te corrigeren
+	Select a clip to see its properties	Selecteer een clip om de eigenschappen te zien
+	Anchor point	Ankerpunt
+	Rotation	Rotatie
+	Level	Niveau
+	Speed {n}%	Snelheid {n}%
+	Value	Waarde
+	Velocity	Snelheid
+	Default	Standaard
+	Custom ({n} points)	Aangepast ({n} punten)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Selecteer een graphic-clip of gebruik het gereedschap Tekst (T) in de programmamonitor
+	Create new graphic	Nieuwe graphic maken
+	New Text Layer	Nieuwe tekstlaag
+	New Text	Nieuwe tekst
+	New Rectangle	Nieuwe rechthoek
+	New Ellipse	Nieuwe ellips
+	Delete Layer	Laag verwijderen
+	Select a layer to edit its properties.	Selecteer een laag om de eigenschappen te bewerken.
+	Align Left	Links uitlijnen
+	Align Center Horizontally	Horizontaal centreren
+	Align Right	Rechts uitlijnen
+	Align Top	Boven uitlijnen
+	Align Center Vertically	Verticaal centreren
+	Align Bottom	Onder uitlijnen
+	Font	Lettertype
+	Font Style	Lettertypestijl
+	Font Size	Lettertypegrootte
+	Alignment	Uitlijning
+	Left Align Text	Tekst links uitlijnen
+	Center Align Text	Tekst centreren
+	Right Align Text	Tekst rechts uitlijnen
+	Justify	Uitvullen
+	Tracking	Spatiëring
+	Leading	Regelafstand
+	Baseline Shift	Basislijnverschuiving
+	Text Box Width	Breedte tekstvak
+	Style	Stijl
+	Faux Bold	Valse vetgedrukt
+	Faux Italic	Valse cursief
+	All Caps	Alle hoofdletters
+	Small Caps	Kleine kapitalen
+	Underline	Onderstrepen
+	Strikethrough	Doorhalen
+	OpenType	OpenType
+	Kerning	Kerning
+	Ligatures	Ligaturen
+	Shape	Vorm
+	Size	Grootte
+	Corner Radius	Hoekradius
+	Polygon Sides	Zijden van veelhoek
+	Fill	Vulling
+	Stroke	Lijn
+	Stroke 2	Lijn 2
+	Background	Achtergrond
+	   Opacity	Dekking
+	   Size	Grootte
+	   Corner Radius	Hoekradius
+	Shadow	Schaduw
+	   Angle	Hoek
+	   Distance	Afstand
+	   Blur	Vervaging
+	Search templates	Sjablonen zoeken
+	All Categories	Alle categorieën
+	Install…	Installeren…
+	Install Motion Graphics Template (.fcgt)	Motion Graphics-sjabloon installeren (.fcgt)
+	No templates match.	Geen sjablonen gevonden.
+	{category} · My Template	{category} · Mijn sjabloon
+	Apply	Toepassen
+	Remove	Verwijderen
+	{n} editable properties	{n} bewerkbare eigenschappen
+	   Template: {name}	Sjabloon: {name}
+	Intro Duration	Duur intro
+	Outro Duration	Duur outro
+	Roll	Rol
+	Start Off Screen	Beginnen buiten beeld
+	End Off Screen	Eindigen buiten beeld
+	Preroll	Preroll
+	Postroll	Postroll
+	Video Frame	Videoframe
+	Pin To	Vastzetten aan
+	Pinned Edges	Vastgezette randen
+	Toma Graphics Template	Toma-graphicssjabloon
+	{n} Font	{n} lettertype
+	{n} Size	{n} grootte
+	{n} Color	{n} kleur
+	{n} Position	{n} positie
+	Show {n}	{n} tonen
+	My Templates	Mijn sjablonen
+	Export As Motion Graphics Template	Exporteren als Motion Graphics-sjabloon
+	Category:	Categorie:
+	Editable properties:	Bewerkbare eigenschappen:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	Opgeslagen als Toma-graphicssjabloon (.fcgt) in uw sjablonenmap.
+	Exported graphics template to {path}	Graphicssjabloon geëxporteerd naar {path}
+	Replace Fonts in Projects	Lettertypen in projecten vervangen
+	Fonts used in the project:	In het project gebruikte lettertypen:
+	{f} (missing)	{f} (ontbreekt)
+	Replace:	Vervangen:
+	Replaced {n} font uses	{n} lettertypegebruiken vervangen
+	Show/Hide Effects and Sends	Effecten en sends tonen/verbergen
+	Audio Track Mixer menu	Menu Audiosporenmixer
+	Show/Hide Tracks…	Sporen tonen/verbergen…
+	Meter Input(s) Only	Alleen invoer meten
+	Show/Hide Tracks	Sporen tonen/verbergen
+	Show All	Alles tonen
+	Post-Fader	Post-fader
+	Remove Effect	Effect verwijderen
+	Fill the slots above first	Vul eerst de bovenstaande slots
+	pre 	pre 
+	Pre-Fader	Pre-fader
+	Mute Send	Send dempen
+	Remove Send	Send verwijderen
+	New Submix	Nieuwe submix
+	Pan / balance (drag; double-click: centre)	Pan/balans (slepen; dubbelklikken: midden)
+	Solo safe	Solo-veilig
+	Enable track for recording	Spoor inschakelen voor opname
+	Volume (drag; double-click: 0 dB)	Volume (slepen; dubbelklikken: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	5.1-panner (sleep de puck; dubbelklikken: voor midden)
+	Center	Midden
+	Go to In Point	Naar inpunt gaan
+	Go to Out Point	Naar uitpunt gaan
+	Play In to Out	Afspelen van In tot Uit
+	Record (voice-over on the record-enabled track)	Opnemen (voice-over op het spoor dat is ingeschakeld voor opname)
+	Write keyframes	Keyframes schrijven
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Er is iets misgegaan bij het tekenen van het venster. Uw project is nog geopend; sla het voor de zekerheid op.
+	Continue	Doorgaan
+	Go Back	Terug
+	Go Forward	Vooruit
+	Up One Level	Eén niveau omhoog
+	File Types Displayed	Weergegeven bestandstypen
+	List View	Lijstweergave
+	Thumbnail View	Miniatuurweergave
+	Ingest	Ingest
+	Open Ingest Settings	Ingest-instellingen openen
+	Import as Image Sequence	Importeren als beeldreeks
+	{sel} of {total} items selected	{sel} van {total} items geselecteerd
+	{total} items	{total} items
+	Cannot open {dir}: {e}	Kan {dir} niet openen: {e}
+	Favorites	Favorieten
+	Local Drives	Lokale schijven
+	Network	Netwerk
+	Recent Directories	Recente mappen
+	  (none)	(geen)
+	Remove from Favorites	Verwijderen uit favorieten
+	Add to Favorites	Toevoegen aan favorieten
+	Clear Recent Directories	Recente mappen wissen
+	Open In Source Monitor	Openen in bronmonitor
+	Reveal in Finder	Weergeven in Finder
+	Edit Columns…	Kolommen bewerken…
+	Hover Scrub	Hover-scrub
+	New Media Browser Panel	Nieuw paneel Mediabrowser
+	Create Folder For Imported Projects	Map maken voor geïmporteerde projecten
+	Allow Duplicate Media During Project Import	Dubbele media toestaan bij projectimport
+	Refresh	Vernieuwen
+	Edit Columns	Kolommen bewerken
+	Guides	Hulplijnen
+	(no audio)	(geen audio)
+	Generating waveform…	Golfvorm genereren…
+	Reference  {tc}	Referentie  {tc}
+	Set	Instellen
+	Set the reference to the playhead	Referentie instellen op de afspeelkop
+	Reference: next frame	Referentie: volgend frame
+	Reference: previous frame	Referentie: vorig frame
+	RGBA Channels	RGBA-kanalen
+	Add Guide	Hulplijn toevoegen
+	Save Guides as Template	Hulplijnen opslaan als sjabloon
+	Manage Guides	Hulplijnen beheren
+	Orientation:	Oriëntatie:
+	Vertical	Verticaal
+	Horizontal	Horizontaal
+	Position:	Positie:
+	No saved guide templates.	Geen opgeslagen hulplijnsjablonen.
+	Project: {name}	Project: {name}
+	Bin: {name}	Map: {name}
+	Up one level	Eén niveau omhoog
+	Video Usage: {vu}  Audio Usage: {au}	Videogebruik: {vu}  Audiogebruik: {au}
+	Icon View	Pictogramweergave
+	Freeform View	Vrije weergave
+	Sort Icons	Pictogrammen sorteren
+	Clear (Delete)	Wissen (Delete)
+	New Item	Nieuw item
+	New Bin	Nieuwe map
+	Find	Zoeken
+	Automate to Sequence	Automatisch naar sequentie
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Selecteer één clip (of een gekoppelde clip) in de tijdlijn, of één item in het paneel Project, om te hernoemen
+	User Order	Gebruikersvolgorde
+	Descending	Aflopend
+	Refresh Project	Project vernieuwen
+	Reveal Project in Finder…	Project tonen in Finder…
+	New Bin From Selection	Nieuwe map uit selectie
+	New Search Bin	Nieuwe zoekmap
+	New Project Shortcut	Nieuwe projectsnelkoppeling
+	List	Lijst
+	Icon	Pictogram
+	Freeform	Vrij
+	Preview Area	Voorvertoningsgebied
+	Thumbnails	Miniaturen
+	Thumbnails show effects applied	Miniaturen tonen toegepaste effecten
+	Thumbnail controls for all pointing devices	Miniatuurbediening voor alle aanwijsapparaten
+	Refresh Sort Order	Sorteervolgorde vernieuwen
+	Metadata Display…	Metagegevensweergave…
+	Save Current View Preset	Huidige weergavepreset opslaan
+	Restore View Preset	Weergavepreset herstellen
+	Project View Preset {n}	Projectweergavepreset {n}
+	Freeform View Options…	Opties voor vrije weergave…
+	Media missing	Media ontbreekt
+	Unreadable	Onleesbaar
+	Open in Source Monitor	Openen in bronmonitor
+	Open in Timeline	Openen in tijdlijn
+	New Sequence From Clip	Nieuwe sequentie van clip
+	Set Poster Frame	Posterframe instellen
+	Proxy	Proxy
+	Open in Place	Ter plaatse openen
+	Open in New Tab	Openen in nieuw tabblad
+	Open in New Window	Openen in nieuw venster
+	{n} items	{n} items
+	Stack	Stapelen
+	Unstack	Stapeling opheffen
+	Clip Size	Clipgrootte
+	Larger	Groter
+	Smaller	Kleiner
+	Align to Grid	Uitlijnen op raster
+	Reset to Grid	Terugzetten op raster
+	Save Arrangement…	Indeling opslaan…
+	Restore Arrangement	Indeling herstellen
+	Delete Arrangement	Indeling verwijderen
+	Drop media here to create sequence.	Sleep media hierheen om een sequentie te maken.
+	Double-click a sequence in the Project panel to open it here.	Dubbelklik op een sequentie in het paneel Project om deze hier te openen.
+	Open Demo Project	Demoproject openen
+	Insert and overwrite sequences as nests or individual clips	Sequenties invoegen en overschrijven als nesten of afzonderlijke clips
+	Snap in Timeline (S)	Magnetisch uitlijnen in tijdlijn (S)
+	Caption track options	Opties voor ondertitelspoor
+	Timeline Display Settings	Weergave-instellingen voor tijdlijn
+	Show Video Thumbnails	Videominiaturen tonen
+	Head	Begin
+	Head and Tail	Begin en einde
+	Continuous	Doorlopend
+	Show Audio Waveform	Audiogolfvorm tonen
+	Expand All Tracks	Alle sporen uitvouwen
+	Minimize All Tracks	Alle sporen minimaliseren
+	Unrendered: should play back in real time	Niet gerenderd: moet in realtime kunnen worden afgespeeld
+	Unrendered: render to play back in real time	Niet gerenderd: renderen om in realtime af te spelen
+	Rendered preview	Gerenderde voorvertoning
+	✓ Enable	✓ Inschakelen
+	Unlink	Koppeling opheffen
+	(Default)	(Standaard)
+	(RGB) Gamma	(RGB) Gamma
+	(RGB) Input Black Level	(RGB) Zwartniveau invoer
+	(RGB) Input White Level	(RGB) Witniveau invoer
+	(RGB) Output Black Level	(RGB) Zwartniveau uitvoer
+	(RGB) Output White Level	(RGB) Witniveau uitvoer
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	10-bits zwartpunt
+	10 Bit White Point	10-bits witpunt
+	105mm Prime	105mm-primelens
+	29.97 fps Drop-Frame	29,97 fps drop-frame
+	29.97 fps Non Drop-Frame	29,97 fps non-drop-frame
+	35mm Prime	35mm-primelens
+	3D Roll	3D-rol
+	3D Rotate	3D-rotatie
+	3D Spin	3D-draai
+	3D Spinback	3D-terugdraai
+	4-Color Gradient	Verloop met 4 kleuren
+	5.1 Media	5.1-media
+	5.1 Mixdown Type	5.1-downmixtype
+	50-300mm Zoom	50-300mm-zoomlens
+	59.94 fps Drop-Frame	59,94 fps drop-frame
+	59.94 fps Non Drop-Frame	59,94 fps non-drop-frame
+	ASC CDL	ASC CDL
+	Accessible color contrast	Toegankelijk kleurcontrast
+	Animate zoom, scrolling and menus	Zoomen, scrollen en menu's animeren
+	Action-Safe Margin	Marge voor actieveilig gebied
+	Active Monitor	Actieve monitor
+	Add	Toevoegen
+	Add tracks automatically when editing source clips onto the Timeline	Sporen automatisch toevoegen bij het bewerken van bronclips in de tijdlijn
+	Place files dropped onto the Timeline directly on the Timeline	Op de tijdlijn gesleepte bestanden rechtstreeks in de tijdlijn plaatsen
+	1 file	1 bestand
+	{n} files	{n} bestanden
+	Additional Scale	Extra schaal
+	Additive Dissolve	Additieve overgang
+	Additive Dissolve (Legacy)	Additieve overgang (verouderd)
+	Adjust	Aanpassen
+	Advanced	Geavanceerd
+	Aggressive	Agressief
+	Align and Transform	Uitlijnen en transformeren
+	All lines	Alle lijnen
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	Toestaan dat het selectiegereedschap Roll- en Ripple-trims kiest zonder modifier-toets
+	Allow current tool to change trim type of previously selected edit point	Toestaan dat het huidige gereedschap het trimtype van een eerder geselecteerd bewerkingspunt wijzigt
+	Allow duplicate media during project import	Dubbele media toestaan bij projectimport
+	Alpha Adjust	Alfa-aanpassing
+	Alpha Blurriness	Alfa-onscherpte
+	Alpha Channel	Alfakanaal
+	Alpha Glow	Alfagloed
+	Always import embedded CEA-708 closed captions with wide aspect.	Ingebedde CEA-708-ondertitels altijd importeren met breed beeldformaat.
+	Always override audio tags	Audiotags altijd overschrijven
+	Ambience	Omgevingsgeluid
+	Ambience Intensity	Intensiteit omgevingsgeluid
+	Ambience Light Color	Lichtkleur omgeving
+	Amount of Noise	Hoeveelheid ruis
+	Amount to Decolor	Mate van ontkleuring
+	Amount to Tint	Mate van kleurtint
+	Amplifier	Versterker
+	Amplify	Versterken
+	Amplitude	Amplitude
+	Amplitude and Compression	Amplitude en compressie
+	Analog	Analoog
+	Analog Delay	Analoge delay
+	Analyze all imported media to search for visuals or audio	Alle geïmporteerde media analyseren om te zoeken naar beeld of audio
+	Anamorphic	Anamorfisch
+	Anchor	Anker
+	Anchor Point	Ankerpunt
+	Angle	Hoek
+	Animation	Animatie
+	Anti-aliasing Quality	Anti-aliasingkwaliteit
+	Anti-flicker Filter	Anti-flickerfilter
+	Antialiasing for Best Quality	Anti-aliasing voor beste kwaliteit
+	Asymmetry	Asymmetrie
+	At Startup	Bij opstarten
+	At playback end, return to beginning when restarting playback	Aan het einde van het afspelen teruggaan naar het begin bij opnieuw afspelen
+	Attempt to force hardware to document sample rate	Proberen de hardware te dwingen tot de samplefrequentie van het document
+	Audio Codec	Audiocodec
+	Audio Duration	Audioduur
+	Audio Effects	Audio-effecten
+	Audio Hardware	Audiohardware
+	Audio In Point	Audio-inpunt
+	Audio Info	Audio-info
+	Audio Out Point	Audio-uitpunt
+	Audio Samples	Audiosamples
+	Audio Time Units	Audiotijdeenheden
+	Audio Transition Default Duration	Standaardduur audio-overgang
+	Audio Transitions	Audio-overgangen
+	Audio Usage	Audiogebruik
+	Auto	Automatisch
+	Auto Align	Automatisch uitlijnen
+	Auto Reframe	Automatisch herkaderen
+	Auto Save	Automatisch opslaan
+	Auto Save also saves the current project(s)	Automatisch opslaan slaat ook het huidige project of de huidige projecten op
+	Auto-tag audio types in the timeline	Audiotypen in de tijdlijn automatisch taggen
+	Auto-transcribe all imported clips	Alle geïmporteerde clips automatisch transcriberen
+	Auto-transcribe only clips in sequences	Alleen clips in sequenties automatisch transcriberen
+	Automatch Time	Automatische tijdafstemming
+	Automatic Click Remover	Automatische klikverwijdering
+	Automatically Hide Dependent Clips	Afhankelijke clips automatisch verbergen
+	Automatically Save Every	Automatisch opslaan elke
+	Automatically delete cache files older than	Cachebestanden automatisch verwijderen die ouder zijn dan
+	Automatically delete oldest cache files when cache exceeds	Oudste cachebestanden automatisch verwijderen wanneer de cache groter wordt dan
+	Automatically refresh growing files	Groeiende bestanden automatisch vernieuwen
+	Automatically resume playback for growing files in Source Monitor	Afspelen van groeiende bestanden in de bronmonitor automatisch hervatten
+	Automatically save projects	Projecten automatisch opslaan
+	Automatically transcribe clips	Clips automatisch transcriberen
+	Automation Keyframe Optimization	Optimalisatie van automatiseringskeyframes
+	Background Color	Achtergrondkleur
+	Background Corner Radius	Hoekradius achtergrond
+	Background Opacity	Dekking achtergrond
+	Background Size	Achtergrondgrootte
+	Background fill	Achtergrondvulling
+	Balance	Balans
+	Balanced Voice	Gebalanceerde stem
+	Band 1	Band 1
+	Band 2	Band 2
+	Band 3	Band 3
+	Band 4	Band 4
+	Band 5	Band 5
+	Band Pass	Banddoorlaat
+	Band Slide	Bandschuif
+	Band Stop	Bandstop
+	Bandpass	Banddoorlaat
+	Barn Doors	Klapdeuren
+	Basic	Basis
+	Basic 3D	Basis-3D
+	Basic Correction	Basiscorrectie
+	Bass	Bas
+	Behind	Erachter
+	Bessel	Bessel
+	Bevel Alpha	Afschuining-alfa
+	Bevel join	Afgeschuinde verbinding
+	Binauralizer - Ambisonics	Binauralizer - Ambisonics
+	Bins	Mappen
+	Black	Zwart
+	Black & White	Zwart-wit
+	Black Input Level	Zwartniveau invoer
+	Black and white	Zwart-wit
+	Black and white with crushed blacks and strong contrast	Zwart-wit met platgedrukte zwartwaarden en sterk contrast
+	Bleach Bypass	Bleach Bypass
+	Bleach-bypass style: desaturated with hard contrast	Bleach-bypassstijl: ontzadigd met hard contrast
+	Blend	Mengen
+	Blend Mode	Overvloeimodus
+	Blend With Original	Mengen met origineel
+	Blending Mode	Overvloeimodus
+	Block Dissolve	Blokoplossing
+	Block Height	Blokhoogte
+	Block Motion	Blokbeweging
+	Block Size	Blokgrootte
+	Block Width	Blokbreedte
+	Blocks	Blokken
+	Blue Blurriness	Blauwonscherpte
+	Blue Curve	Blauwcurve
+	Blue Offset	Blauwverschuiving
+	Blue Power	Blauwmacht
+	Blue Slope	Blauwhelling
+	Blue-Blue	Blauw-blauw
+	Blue-Const	Blauw-constant
+	Blue-Green	Blauw-groen
+	Blue-Red	Blauw-rood
+	Blur & Sharpen	Vervagen en verscherpen
+	Blur Amount	Vervagingsmate
+	Blur Angle	Vervagingshoek
+	Blur Dimensions	Vervagingsdimensies
+	Blur Dissolve	Vervagingsovergang
+	Blur Layer	Vervagingslaag
+	Blur Length	Vervagingslengte
+	Blurriness	Onscherpte
+	Bokeh Blur	Bokeh-vervaging
+	Boost	Boost
+	Border	Rand
+	Border Color	Randkleur
+	Border Width	Randbreedte
+	Borders	Randen
+	Bottom Center	Onder midden
+	Bottom Left	Linksonder
+	Bottom Right	Rechtsonder
+	Bounce	Stuiteren
+	Branching	Vertakking
+	Bright	Helder
+	Bright Air	Heldere lucht
+	Bright Studio	Helder studiogeluid
+	Brightness & Contrast	Helderheid en contrast
+	British Stack	Brits stack
+	Brush Hardness	Penseelhardheid
+	Brush Opacity	Penseeldekking
+	Brush Position	Penseelpositie
+	Brush Size	Penseelgrootte
+	Brush Spacing (secs)	Penseelafstand (sec.)
+	Brush Strokes	Penseelstreken
+	Bubbles	Bellen
+	Bulge	Uitstulping
+	Bulge Smoother	Uitstulpingsverzachting
+	Bump Height	Reliëfhoogte
+	Burn Alpha	Alfa doorbranden
+	Burn Chroma	Chroma doorbranden
+	Burn Color	Kleur doorbranden
+	Butt cap	Vlakke lijneinden
+	Butterworth	Butterworth
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Analyseresultaten cachen voor hergebruik
+	Camera Angle	Camerahoek
+	Camera Blur	Cameravervaging
+	Camera Shake	Camerabeving
+	Capitalisation	Hoofdlettergebruik
+	Cathedral	Kathedraal
+	Cell Pattern	Celpatroon
+	Center Channel Pan	Panning middenkanaal
+	Center Gradient	Verloopmidden
+	Center Input	Invoer midden
+	Center Out	Midden naar buiten
+	Center Point (Latitude)	Middelpunt (breedtegraad)
+	Center Point (Longitude)	Middelpunt (lengtegraad)
+	Center Split	Gesplitst vanuit het midden
+	Center of Sphere	Midden van bol
+	Cents	Cents
+	Change to Color	Wijzigen in kleur
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	Wijzigingen worden na elke bewerking even later op de achtergrond gekopieerd. Als Toma onverwacht stopt, worden ze bij de volgende start aangeboden.
+	Channel	Kanaal
+	Channel Blur	Kanaalvervaging
+	Channel Mix	Kanaalmix
+	Channel Mixer	Kanaalmixer
+	Chaos	Chaos
+	Chebyshev	Chebyshev
+	Checker Wipe	Dambordwisseling
+	Checkerboard	Dambord
+	Chinese	Chinees
+	Choke	Choke
+	Chorus	Chorus
+	Chorus/Flanger	Chorus/flanger
+	Chroma	Chroma
+	Chroma Leak	Chromalek
+	Chromatic Aberration (Blue)	Chromatische aberratie (blauw)
+	Chromatic Aberration (Green)	Chromatische aberratie (groen)
+	Chromatic Aberration (Red)	Chromatische aberratie (rood)
+	Cineon Converter	Cineon-converter
+	Circle	Cirkel
+	Clarity	Duidelijkheid
+	Clean Combo	Schone combinatie
+	Clean Up Noisy Dialogue	Rumoerige dialoog opschonen
+	Clear Muddiness	Dofheid wegnemen
+	Client	Klant
+	Clip	Clip
+	Clip Level	Clipniveau
+	Clipping	Clipping
+	Clock Wipe	Klokwisseling
+	Clock Wipe (Legacy)	Klokwisseling (verouderd)
+	Clockwise	Met de klok mee
+	Clone	Klonen
+	Closed Captions	Ondertitels
+	Color & Alpha	Kleur en alfa
+	Color 1	Kleur 1
+	Color 2	Kleur 2
+	Color 3	Kleur 3
+	Color 4	Kleur 4
+	Color Balance	Kleurbalans
+	Color Burn	Kleur doorbranden
+	Color Channel	Kleurkanaal
+	Color Correction	Kleurcorrectie
+	Color Distortion	Kleurvervorming
+	Color Dodge	Kleur tegenhouden
+	Color Emboss	Kleurreliëf
+	Color Key	Kleurkey
+	Color Pass	Kleur doorlaten
+	Color Replace	Kleur vervangen
+	Color Space	Kleurruimte
+	Color Theme	Kleurthema
+	Color To Leave	Te behouden kleur
+	Color Tolerance	Kleurtolerantie
+	Color Wheels & Match	Kleurenwielen en afstemming
+	Colorize	Inkleuren
+	Columns	Kolommen
+	Comment	Opmerking
+	Complexity	Complexiteit
+	Composite In Back	Samenstellen achter
+	Composite In Front	Samenstellen voor
+	Composite Using	Samenstellen met
+	Composite on Original	Samenstellen op origineel
+	Compound Blur	Samengestelde vervaging
+	Compression Before Clipping	Compressie vóór clipping
+	Constant Gain	Constante gain
+	Constant Power	Constant vermogen
+	Conversion Type	Conversietype
+	Convolution Reverb	Convolutiegalm
+	Cool Blue	Koel blauw
+	Cool, desaturated and punchy	Koel, ontzadigd en krachtig
+	Core Width	Kernbreedte
+	Corner	Hoek
+	Corner Pin	Hoekpen
+	Count	Aantal
+	Counter-clockwise	Tegen de klok in
+	Crash Recovery	Herstel na crash
+	Crawl Left	Kruipen naar links
+	Crawl Right	Kruipen naar rechts
+	Create folder for imported projects	Map maken voor geïmporteerde projecten
+	Creative	Creatief
+	Crop	Bijsnijden
+	Crop Less <-> Smooth More	Minder bijsnijden <-> meer verzachten
+	Cross Displacement	Kruisverplaatsing
+	Cross Dissolve	Kruisoverloop
+	Cross Dissolve (Legacy)	Kruisoverloop (verouderd)
+	Cross Zoom	Kruiszoom
+	Cross Zoom (Legacy)	Kruiszoom (verouderd)
+	Crossfade	Crossfade
+	Crossovers	Crossovers
+	Crystallize	Kristalliseren
+	Crystals	Kristallen
+	Cube Spin	Kubusdraai
+	Curl Radius	Krulstraal
+	Current Time	Huidige tijd
+	Cursor	Cursor
+	Curvature	Kromming
+	Curve	Curve
+	Curves	Curven
+	Custom	Aangepast
+	Custom Color	Aangepaste kleur
+	Cutoff	Afsnijfrequentie
+	Cyan-teal shadows and warm highlights with a little more contrast	Cyaan-groenblauwe schaduwen en warme hoge lichten met iets meer contrast
+	Cycle (in Revolutions)	Cyclus (in omwentelingen)
+	Cycle Evolution	Cyclusevolutie
+	Damping	Demping
+	Damping HF	Demping HF
+	Damping LF	Demping LF
+	Dark	Donker
+	Darken	Donkerder
+	Darker Color	Donkerdere kleur
+	Date Created	Aanmaakdatum
+	Date Modified	Wijzigingsdatum
+	Day for night: darker, cooler and less saturated	Dag voor nacht: donkerder, koeler en minder verzadigd
+	DeEsser	DeEsser
+	DeHummer	DeHummer
+	DeNoise	DeNoise
+	DeReverb	DeReverb
+	Decay	Verval
+	Decay Time (RT60)	Vervaltijd (RT60)
+	Default Audio Tracks	Standaard audiosporen
+	Default Emoji font	Standaardlettertype voor emoji
+	Default Media Scaling	Standaardschaling van media
+	Default Output	Standaarduitvoer
+	Default closed caption font	Standaardlettertype voor ondertitels
+	Default language	Standaardtaal
+	Default paragraph direction	Standaard alinearichting
+	Default subtitle and text font	Standaardlettertype voor ondertitels en tekst
+	Delay	Delay
+	Delay 1	Delay 1
+	Delay 2	Delay 2
+	Delay 3	Delay 3
+	Delay 4	Delay 4
+	Delay and Echo	Delay en echo
+	Delete files older than	Bestanden verwijderen die ouder zijn dan
+	Delete oldest files when the cache exceeds	Oudste bestanden verwijderen wanneer de cache groter wordt dan
+	Delete…	Verwijderen…
+	Depth	Diepte
+	Desaturate	Ontzadigen
+	Description	Beschrijving
+	Detail Amplitude	Detailamplitude
+	Detail Level	Detailniveau
+	Detailed Analysis	Gedetailleerde analyse
+	Device Class	Apparaatklasse
+	Dialogue	Dialoog
+	Diamond	Ruit
+	Difference	Verschil
+	Dimensions	Afmetingen
+	Dimmed	Gedimd
+	Dip to Black	Overgang naar zwart
+	Dip to Black (Legacy)	Overgang naar zwart (verouderd)
+	Dip to Color	Overgang naar kleur
+	Dip to White	Overgang naar wit
+	Dip to White (Legacy)	Overgang naar wit (verouderd)
+	Direction	Richting
+	Directional	Richtinggevoelig
+	Directional Blur	Richtingsvervaging
+	Directional Blur (Legacy)	Richtingsvervaging (verouderd)
+	Disable video output when in the background	Video-uitvoer uitschakelen wanneer op de achtergrond
+	Disperse	Verspreiden
+	Displacement	Verplaatsing
+	Display Color Management	Kleurbeheer van beeldscherm
+	Display Color Settings	Kleurinstellingen van beeldscherm
+	Display out of sync indicators for unlinked clips	Indicatoren voor niet-gesynchroniseerde clips tonen bij ontkoppelde clips
+	Dissolve	Overloop
+	Dissolve Blocks	Blokken oplossen
+	Distance	Afstand
+	Distance to Image	Afstand tot beeld
+	Distort	Vervormen
+	Distortion	Vervorming
+	Distortion Complexity	Complexiteit van vervorming
+	Distortion Rate	Vervormingssnelheid
+	Distortion Type	Vervormingstype
+	Divide	Delen
+	Do not delete cache files automatically	Cachebestanden niet automatisch verwijderen
+	Don't label speakers	Sprekers niet labelen
+	Double-click	Dubbelklik
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Conceptdecodering met verlaagde afspeelresolutie (H.264: sneller, sommige frames minder gefilterd)
+	Drive	Drive
+	Drop Shadow	Slagschaduw
+	Dry	Droog
+	Dry Out	Droog uit
+	Dry Up a Roomy Voice	Een galmende stem drogen
+	Duck Deep Under Dialogue	Diep onder dialoog wegduiken
+	Duck Under Dialogue	Onder dialoog wegduiken
+	Duck Under Voice and Effects	Onder stem en effecten wegduiken
+	Ducking	Ducking
+	Dutch	Nederlands
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	Dynamiekverwerking
+	Early Reflections	Vroege reflecties
+	Earthquake	Aardbeving
+	Ease In and Out	Ease in en uit
+	Easing	Easing
+	Echo	Echo
+	Echo Glow	Echogloed
+	Echo Operator	Echo-operator
+	Echo Time (seconds)	Echotijd (seconden)
+	Echoes	Echo's
+	Edge Color	Randkleur
+	Edge Feather	Randverzachting
+	Edge Glow	Randgloed
+	Edge Sharpness	Randscherpte
+	Edge Softness	Randzachtheid
+	Edge Thickness	Randdikte
+	Edge Thin	Rand dun
+	Edge Threshold	Randdrempel
+	Edge Type	Randtype
+	Edge Width	Randbreedte
+	Elliptical	Elliptisch
+	Emboss	Reliëf
+	Enable HSL Secondary	Secundaire HSL inschakelen
+	Enable External Video Output	Externe video-uitvoer inschakelen
+	Enable ProRes hardware accelerated encoding, if available	Hardwareversnelde ProRes-codering inschakelen, indien beschikbaar
+	Enable clip and XMP metadata linking	Koppeling van clip- en XMP-metagegevens inschakelen
+	Enable developer mode	Ontwikkelaarsmodus inschakelen
+	Enable hardware accelerated decoding (requires restart)	Hardwareversnelde decodering inschakelen (opnieuw opstarten vereist)
+	Enable language auto-detection	Automatische taaldetectie inschakelen
+	Enable proxies	Proxy's inschakelen
+	End Color	Eindkleur
+	End Point	Eindpunt
+	End of Ramp	Einde van verloop
+	Error	Fout
+	Evolution	Evolutie
+	Evolution Options	Evolutie-opties
+	Exciter Amount	Exciter-hoeveelheid
+	Exciter Mode	Exciter-modus
+	Exclusion	Uitsluiting
+	Exponential Fade	Exponentiële fade
+	Extended Dynamic Range Monitoring	Monitoring met uitgebreid dynamisch bereik
+	FFT Filter	FFT-filter
+	Fade	Fade
+	Fade Out	Uitfaden
+	Faded Matte	Vervaagde matte
+	Falloff	Afname
+	Far Away	Ver weg
+	Fast	Snel
+	Faster Motion	Snellere beweging
+	Feedback	Terugkoppeling
+	Feedback 1	Terugkoppeling 1
+	Feedback 2	Terugkoppeling 2
+	Feedback 3	Terugkoppeling 3
+	Feedback 4	Terugkoppeling 4
+	Feet + Frames 16mm	Voeten + frames 16 mm
+	Feet + Frames 35mm	Voeten + frames 35 mm
+	Female	Vrouw
+	File Size	Bestandsgrootte
+	Fill Background	Achtergrond vullen
+	Fill Color	Vulkleur
+	Fill Left with Right	Links vullen met rechts
+	Fill Point	Vulpunt
+	Fill Right with Left	Rechts vullen met links
+	Fill Selector	Vulselectie
+	Film Dissolve	Filmoverloop
+	Film Dissolve (Legacy)	Filmoverloop (verouderd)
+	Film Roll	Filmrol
+	Filter	Filter
+	Filter Frequency	Filterfrequentie
+	Filter Resonance	Filterresonantie
+	Filter and EQ	Filter en EQ
+	Final Delay	Eindvertraging
+	Find Edges	Randen zoeken
+	Flanger	Flanger
+	Flare	Lensflare
+	Flare Brightness	Flare-helderheid
+	Flare Center	Flare-midden
+	Flare Color	Flare-kleur
+	Flash	Flitser
+	Flicker	Flikkering
+	Flickers	Flikkeringen
+	Flip Motion	Flipbeweging
+	Flip Over	Omslaan
+	Float	Zwevend
+	Focus	Scherpstelling
+	Focus Blur	Focusonscherpte
+	Focus Point	Focuspunt
+	Focus Shape	Focusvorm
+	Focus Size	Focusgrootte
+	Fold Motion	Vouwbeweging
+	Foldback	Foldback
+	For color management parameters, go to the Settings tab in the Color Grading panel.	Voor parameters voor kleurbeheer gaat u naar het tabblad Instellingen in het paneel Kleurcorrectie.
+	Format	Indeling
+	Four Scopes (RGB, 8 bit)	Vier scopes (RGB, 8 bit)
+	Four Scopes (YUV, float, no clamp)	Vier scopes (YUV, float, zonder clamp)
+	Fractal Influence	Fractale invloed
+	Fractal Type	Fractaaltype
+	Frame	Frame
+	Frame Color	Framekleur
+	Frame Count	Aantal frames
+	Frame Layout	Frame-indeling
+	Frame Rate	Framesnelheid
+	Frame Width	Framebreedte
+	Frame cache for monitors and thumbnails	Framecache voor monitors en miniaturen
+	Frames	Frames
+	Framing	Framing
+	French	Frans
+	Frequency	Frequentie
+	From	Van
+	From East	Vanuit het oosten
+	From North	Vanuit het noorden
+	From South	Vanuit het zuiden
+	From West	Vanuit het westen
+	From the Left	Van links
+	From the Right	Van rechts
+	Front + LFE	Voor + LFE
+	Front + Rear	Voor + achter
+	Front + Rear + LFE	Voor + achter + LFE
+	Front Only	Alleen voor
+	Fuzz	Pluis
+	GB	GB
+	Gamma	Gamma
+	Gamma Correction	Gammacorrectie
+	Gamut Warning	Gamutwaarschuwing
+	Gamut Warning Color	Kleur van gamutwaarschuwing
+	Gap	Opening
+	Gap Color	Kleur van opening
+	Gaussian Blur	Gaussiaanse vervaging
+	Gaussian Blur (Legacy)	Gaussiaanse vervaging (verouderd)
+	General	Algemeen
+	Generate	Genereren
+	Generate Timecode	Timecode genereren
+	Generate waveforms and conform audio using multithreading	Golfvormen genereren en audio conformeren met multithreading
+	Generate waveforms automatically during import	Golfvormen automatisch genereren tijdens importeren
+	German	Duits
+	Ghosts	Spookbeelden
+	Glass	Glas
+	Glint	Glinstering
+	Glitch	Glitch
+	Glow	Gloed
+	Glow Brightness	Gloedhelderheid
+	Glow Color	Gloedkleur
+	Glow Only	Alleen gloed
+	Glow Radius	Gloedstraal
+	Glow Saturation	Gloedverzadiging
+	Glow Width	Gloedbreedte
+	Golden Hour	Gouden uur
+	Good	Goed
+	Gradient	Verloop
+	Gradient End	Verloopeinde
+	Gradient Layer	Verlooplaag
+	Gradient Placement	Verloopplaatsing
+	Gradient Scatter	Verloopspreiding
+	Gradient Shape	Verloopvorm
+	Gradient Start	Verloopbegin
+	Gradient Wipe	Verloopwisseling
+	Gradient Wipe (Legacy)	Verloopwisseling (verouderd)
+	Grain Size	Korrelgrootte
+	Graphic Equalizer (10 Bands)	Grafische equalizer (10 banden)
+	Graphic Equalizer (20 Bands)	Grafische equalizer (20 banden)
+	Graphic Equalizer (30 Bands)	Grafische equalizer (30 banden)
+	Graphics	Graphics
+	Green Blurriness	Groenonscherpte
+	Green Curve	Groencurve
+	Green Offset	Groenverschuiving
+	Green Power	Groenmacht
+	Green Slope	Groenhelling
+	Green-Blue	Groen-blauw
+	Green-Const	Groen-constant
+	Green-Green	Groen-groen
+	Green-Red	Groen-rood
+	Grid	Raster
+	Grow	Groeien
+	Growing Files	Groeiende bestanden
+	Grunge	Grunge
+	Grunge & Distort	Grunge en vervorming
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	HDR-graphics wit (nits)
+	HLS Vectorscope + Histogram	HLS-vectorscoop + histogram
+	HSL Secondary	Secundaire HSL
+	Hard	Hard
+	Hard Clip	Harde clipping
+	Hard Light	Hard licht
+	Hard Limiter	Harde limiter
+	Hard Mix	Harde menging
+	Hardware decoding	Hardwaredecodering
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardwaredecodering: Automatisch gebruikt de videodecoder van het systeem (VideoToolbox op macOS, Media Foundation op Windows, VA-API of NVDEC voor H.264 en HEVC op Linux) voor de streams die deze ondersteunt, en de eigen decoder van Toma voor al het andere of als de hardware faalt. Media die al geopend is, behoudt zijn decoder totdat deze opnieuw wordt geopend.
+	Head Size	Kopgrootte
+	Heart	Hart
+	Height	Hoogte
+	Hexagon	Zeshoek
+	Hide Back Face	Achterkant verbergen
+	Hide Toma	Toma verbergen
+	Hide Others	Andere verbergen
+	High	Hoog
+	High Cutoff	Hoge afsnijfrequentie
+	High Frequency Cut	Hoge frequentie afsnijden
+	High Frequency Damping	Demping hoge frequenties
+	High Pass	Hoogdoorlaat
+	High Shelf	Hoge shelf
+	High Shelf Gain	Versterking hoge shelf
+	High contrast with held highlights and deep shadows	Hoog contrast met behouden hoge lichten en diepe schaduwen
+	Highlight	Hoge lichten
+	Highlight Blue Balance	Blauwbalans hoge lichten
+	Highlight Brightness	Helderheid hoge lichten
+	Highlight Color	Hooglichtkleur
+	Highlight Green Balance	Groenbalans hoge lichten
+	Highlight Red Balance	Roodbalans hoge lichten
+	Highlight Rolloff	Roll-off hoge lichten
+	Highlight Threshold	Drempel hoge lichten
+	Highlight Tint	Tint hoge lichten
+	Highlights Lightness	Lichtheid hoge lichten
+	Highpass	Hoogdoorlaat
+	Hindi	Hindi
+	Hindi digits	Hindi-cijfers
+	Horizontal 16:9	Horizontaal 16:9
+	Horizontal Alignment	Horizontale uitlijning
+	Horizontal Blocks	Horizontale blokken
+	Horizontal Decentering	Horizontale decentrering
+	Horizontal Displacement	Horizontale verplaatsing
+	Horizontal Flip	Horizontaal spiegelen
+	Horizontal Margin	Horizontale marge
+	Horizontal and Vertical	Horizontaal en verticaal
+	Hue Center	Tintmiddelpunt
+	Hue Tolerance	Tinttolerantie
+	I/O Buffer Size	I/O-buffergrootte
+	Ignore Alpha	Alfa negeren
+	Image Control	Beeldbeheer
+	Immersive Video	Immersieve video
+	Import numbered stills as image sequences	Genummerde stilstaande beelden importeren als beeldreeksen
+	Impulse	Impuls
+	In a Room	In een kamer
+	In the Media Cache	In de mediacache
+	In the project	In het project
+	In/Out Duration	Duur tussen In en Uit
+	Include captions on import	Ondertitels meenemen bij importeren
+	Incoming	Inkomend
+	Indeterminate Media Timebase	Onbepaalde mediatijdbasis
+	Initial Delay	Beginvertraging
+	Inner	Binnen
+	Inner Radius	Binnenstraal
+	Input Boost	Invoerboost
+	Inset	Inzet
+	Inside	Binnen
+	Inside Color	Binnenkleur
+	Inter	Inter
+	Interior Room Tone	Kamertoon binnen
+	Internal Black Point	Intern zwartpunt
+	Internal White Point	Intern witpunt
+	Interpolation	Interpolatie
+	Intersect	Doorsnede
+	Inverse Falloff	Omgekeerde afname
+	Invert	Omkeren
+	Invert Alpha	Alfa omkeren
+	Invert Blur	Vervaging omkeren
+	Invert Fill	Vulling omkeren
+	Invert Gradient	Verloop omkeren
+	Invert Left	Links omkeren
+	Invert Right	Rechts omkeren
+	Iris	Iris
+	Iris Box	Irisvierkant
+	Iris Cross	Iriskruis
+	Iris Diamond	Irisruit
+	Iris Radius	Irisstraal
+	Iris Rotation	Irisrotatie
+	Iris Round	Irisrond
+	Iris Shape	Irisvorm
+	Italian	Italiaans
+	Japanese	Japans
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Samenvoegen over bewerkingen heen
+	Ripple Trim In	Ripple-trim begin
+	Ripple Trim Out	Ripple-trim einde
+	Roll Edit	Roll-bewerking
+	Trim In	Trim begin
+	Trim Out	Trim einde
+	Kaleidoscope	Caleidoscoop
+	Keep a recovery copy of unsaved changes	Herstelkopie van niet-opgeslagen wijzigingen bewaren
+	Key Color	Keykleur
+	Keying	Keying
+	Korean	Koreaans
+	Label Defaults	Labelstandaarden
+	Label speakers	Sprekers labelen
+	Labels	Labels
+	Large Hall	Grote zaal
+	Large Trim Offset	Grote trimverschuiving
+	Large Volume Adjustment	Grote volumeaanpassing
+	Latch	Latch
+	Layer Name	Laagnaam
+	Layers	Lagen
+	Leave Color	Kleur behouden
+	Left - Left	Links - links
+	Left - Right	Links - rechts
+	Left channel to device output	Linkerkanaal naar apparaatuitvoer
+	Left to Right	Links naar rechts
+	Left to right	Van links naar rechts
+	Legacy	Verouderd
+	Length	Lengte
+	Lens Blur	Lensonscherpte
+	Lens Distortion	Lensvervorming
+	Lens Flare	Lensschittering
+	Lens Type	Lenstype
+	Level 1	Niveau 1
+	Level 2	Niveau 2
+	Level 3	Niveau 3
+	Level 4	Niveau 4
+	Levels	Niveaus
+	Lifted blacks, softer contrast, muted colour	Opgetilde zwartwaarden, zachter contrast, gedempte kleuren
+	Light 1	Licht 1
+	Light 2	Licht 2
+	Light 3	Licht 3
+	Light 4	Licht 4
+	Light 5	Licht 5
+	Light Angle	Lichthoek
+	Light Color	Lichtkleur
+	Light Intensity	Lichtintensiteit
+	Light Leak	Lichtlek
+	Light Leaks	Lichtlekken
+	Light Sweep	Lichtveeg
+	Light Type	Lichttype
+	Lighten	Lichter
+	Lighter Color	Lichtere kleur
+	Lighting Effects	Belichtingseffecten
+	Lightning	Bliksem
+	Lights & Blurs	Lichten en vervagingen
+	Lights & Glows	Lichten en gloeden
+	Line Thickness	Lijndikte
+	Linear Burn	Lineair doordrukken
+	Linear Dodge (Add)	Lineair tegenhouden (toevoegen)
+	Linear Light	Lineair licht
+	Linear Ramp	Lineair verloop
+	Linear Wipe	Lineaire wisseling
+	Linear Wipe (Legacy)	Lineaire wisseling (verouderd)
+	Linear keyframe thinning	Lineaire keyframe-uitdunning
+	Linear to Log	Lineair naar log
+	Liquid Distortion	Vloeistofvervorming
+	Local Projects	Lokale projecten
+	Location	Locatie
+	Log Note	Lognotitie
+	Log to Linear	Log naar lineair
+	Log to Log	Log naar log
+	Logo Cutout	Logo-uitsnede
+	Long Shadow	Lange schaduw
+	Look-Ahead Time	Vooruitkijktijd
+	Loudness	Luidheid
+	Loudness Maximizer	Luidheidsmaximalisator
+	Loudness Meter	Luidheidsmeter
+	Louver	Jaloezie
+	Low	Laag
+	Low Frequency Cut	Lage frequentie afsnijden
+	Low Pass	Laagdoorlaat
+	Low Shelf	Lage shelf
+	Low Shelf Gain	Versterking lage shelf
+	Lower Left	Linksonder
+	Lower Right	Rechtsonder
+	Lowpass	Laagdoorlaat
+	Luma	Luma
+	Luma Curve	Lumacurve
+	Luma Fade	Lumafade
+	Luma Key	Lumakey
+	Luma Source	Lumabron
+	Luma and Chroma	Luma en chroma
+	Color Grading Presets	Presets voor kleurcorrectie
+	Luminance	Luminantie
+	Luminance Threshold	Luminantiedrempel
+	Luminosity	Luminositeit
+	MB	MB
+	Magenta	Magenta
+	Magnify	Vergroten
+	Magnify (Legacy)	Vergroten (verouderd)
+	Maintain pitch while shuttling	Toonhoogte behouden tijdens shuttlen
+	Major Radius	Grote straal
+	Male	Man
+	Mango	Mango
+	Map Black To	Zwart toewijzen aan
+	Map White To	Wit toewijzen aan
+	Maps full-range levels into 16–235 (video range) with a luma curve	Wijst niveaus met volledig bereik toe aan 16–235 (videobereik) met een lumacurve
+	Mask Only	Alleen masker
+	Master Amplitude	Hoofdamplitude
+	Mastering	Mastering
+	Match frame sets in point	Framesets op beginpunt laten overeenkomen
+	Matte	Matte
+	Matte Alpha	Matte-alfa
+	Matte Cleanup	Matte-opschoning
+	Matte Generation	Matte-generatie
+	Matte Luma	Matte-luma
+	Maximum	Maximum
+	Maximum Amplitude	Maximale amplitude
+	Maximum Block Size	Maximale blokgrootte
+	Maximum Blur	Maximale vervaging
+	Maximum Project Versions	Maximaal aantal projectversies
+	Maximum Reduction	Maximale reductie
+	Maximum Scale	Maximale schaal
+	Media	Media
+	Media Analysis	Media-analyse
+	Media Analysis & Transcription	Media-analyse en transcriptie
+	Media Cache	Mediacache
+	Media Cache Database	Mediacachedatabase
+	Media Cache Files	Mediacachebestanden
+	Media Cache Management	Mediacachebeheer
+	Media Duration	Mediaduur
+	Media End	Mediaeinde
+	Media Time	Mediatijd
+	Media Timecode	Mediatimecode
+	Media Type	Mediatype
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Media-analyses en transcripties worden in de map Mediacache opgeslagen. Opnieuw analyseren is niet nodig als de media in een ander project op deze computer wordt geïmporteerd.
+	Median	Mediaan
+	Medium Room	Middelgrote kamer
+	Memory	Geheugen
+	Metadata & Timecode Burn-in	Metagegevens en timecode inbranden
+	Method	Methode
+	Metrics Kerning	Metrische kerning
+	Mid	Midden
+	Mid Point	Middenpunt
+	Midtone Blue Balance	Blauwbalans middentonen
+	Midtone Green Balance	Groenbalans middentonen
+	Midtone Red Balance	Roodbalans middentonen
+	Midtones Lightness	Lichtheid middentonen
+	Minimum	Minimum
+	Minimum time	Minimale tijd
+	Minimum time interval thinning	Uitdunning op minimaal tijdsinterval
+	Minor Radius	Kleine straal
+	Mirror	Spiegelen
+	Mirror Alternate	Afwisselend spiegelen
+	Missing font replacement	Vervanging van ontbrekende lettertypen
+	Miter join	Verstekverbinding
+	Miter limit	Verstekgrens
+	Mixed Crystals	Gemengde kristallen
+	Mode	Modus
+	Modern High Gain	Modern hoge gain
+	Modulation	Modulatie
+	Modulation Rate	Modulatiesnelheid
+	Mono Media	Mono-media
+	Monochrome	Monochroom
+	Monochrome toned cyan-blue	Monochroom getint cyaanblauw
+	Monochrome toned warm brown	Monochroom getint warmbruin
+	Monoscopic	Monoscopisch
+	Monospace only	Alleen vaste breedte
+	More colour in the less saturated areas	Meer kleur in de minder verzadigde gebieden
+	Morph Cut	Morph Cut
+	Mosaic	Mozaïek
+	Mosaic (Legacy)	Mozaïek (verouderd)
+	Motion Blur	Bewegingsonscherpte
+	Motion Camera	Bewegingscamera
+	Motion Preset	Bewegingspreset
+	Motion Tween	Bewegings-tween
+	Move	Verplaatsen
+	Movie	Film
+	Movie (audio and video)	Film (audio en video)
+	Multiband Compressor	Multibandcompressor
+	Multichannel Mono Media	Meerkanaals mono-media
+	Multiply	Vermenigvuldigen
+	Multitap Delay	Multitap-delay
+	Music	Muziek
+	Mute input during timeline recording	Invoer dempen tijdens tijdlijnopname
+	Name	Naam
+	Narrow	Smal
+	Neon Color	Neonkleur
+	Neon Wipe	Neonwisseling
+	Next to original media files	Naast de originele mediabestanden
+	Night	Nacht
+	No Motion	Geen beweging
+	No Scroll	Geen scrollen
+	No plugins are installed. Changes will take effect the next time you start Toma.	Er zijn geen plug-ins geïnstalleerd. Wijzigingen worden van kracht de volgende keer dat u Toma start.
+	Noise	Ruis
+	Noise & Grain	Ruis en korrel
+	Noise (Legacy)	Ruis (verouderd)
+	Noise Level	Ruisniveau
+	Noise Reduction/Restoration	Ruisreductie/-herstel
+	Noise Type	Ruistype
+	Non-Additive Dissolve	Niet-additieve overgang
+	Normal	Normaal
+	Notch 1	Notch 1
+	Notch 2	Notch 2
+	Notch 3	Notch 3
+	Notch 4	Notch 4
+	Notch 5	Notch 5
+	Notch 6	Notch 6
+	Notch Filter	Notchfilter
+	Notch Width	Notchbreedte
+	Number Of Echoes	Aantal echo's
+	Number of Harmonics	Aantal harmonischen
+	Obsolete	Verouderd
+	Octagon	Achthoek
+	Offset	Verschuiving
+	Offset (Turbulence)	Verschuiving (turbulentie)
+	Offset From	Verschuiving vanaf
+	Offset To	Verschuiving tot
+	Omni	Omni
+	On	Aan
+	On Original Image	Op originele afbeelding
+	On Transparent	Op transparant
+	Open Air	Open lucht
+	Open Most Recent	Meest recente openen
+	Open in new window	Openen in een nieuw venster
+	Open in place	Ter plaatse openen
+	Open new tab	Nieuw tabblad openen
+	Opens up the shadows	Opent de schaduwen
+	Order	Volgorde
+	Orientation	Oriëntatie
+	Outer	Buitenste
+	Outgoing	Uitgaand
+	Output	Uitvoer
+	Output Mapping	Uitvoerkoppeling
+	Outside	Buiten
+	Outside Color	Buitenkleur
+	Overflow	Overloop
+	Overlay	Bedekken
+	Overshoot	Overshoot
+	Page Peel	Pagina afpellen
+	Page Scroll	Pagina scrollen
+	Page Turn	Pagina omslaan
+	Paint Bucket	Verfemmer
+	Paint On Black	Verven op zwart
+	Paint On Original Image	Verven op originele afbeelding
+	Paint On Transparent	Verven op transparant
+	Paint On White	Verven op wit
+	Paint Style	Verfstijl
+	Paint Surface	Verfoppervlak
+	Pan (Y Axis)	Pan (Y-as)
+	Panel Wipe	Paneelwisseling
+	Panels	Panelen
+	Panner - Ambisonics	Panner - Ambisonics
+	Parade	Parade
+	Parade (RGB)	Parade (RGB)
+	Parametric Equalizer	Parametrische equalizer
+	Passband Ripple	Passbandrimpel
+	Path	Pad
+	Path Points	Padpunten
+	Pause Media Encoder queue during playback	Media Encoder-wachtrij pauzeren tijdens het afspelen
+	Peak Frequency	Piekfrequentie
+	Peak Gain	Piekversterking
+	Pedestal	Pedestal
+	Pentagon	Vijfhoek
+	Per line	Per regel
+	Percent Blur	Percentage vervaging
+	Perspective	Perspectief
+	Phase Difference	Faseverschil
+	Phaser	Phaser
+	Phone Call	Telefoongesprek
+	Phosphor	Fosfor
+	Phosphor Color	Fosforkleur
+	Photocopy	Fotokopie
+	Photocopy Color	Fotokopiekleur
+	Pillow	Kussen
+	Pin All	Alles vastzetten
+	Pin Horizontal	Horizontaal vastzetten
+	Pin Light	Puntlicht
+	Pin Vertical	Verticaal vastzetten
+	Pinning	Vastzetten
+	Pitch Shifter	Toonhoogteverschuiver
+	Plate	Plaat
+	Plateau Wipe	Plateauwisseling
+	Plateaus	Plateaus
+	Plates	Platen
+	Play after rendering previews	Afspelen na renderen van voorvertoningen
+	Play audio while scrubbing in Source and Program Monitors	Audio afspelen tijdens scrubben in bron- en programmamonitors
+	Playback	Afspelen
+	Playhead position determines trim monitor loop playback	De positie van de afspeelkop bepaalt de lusweergave van de trimmonitor
+	Plugins	Plug-ins
+	Podcast Voice	Podcaststem
+	Point 1	Punt 1
+	Point 1 Color	Kleur van punt 1
+	Point 1 Latitude	Breedtegraad van punt 1
+	Point 1 Longitude	Lengtegraad van punt 1
+	Point 2	Punt 2
+	Point 2 Color	Kleur van punt 2
+	Point 2 Latitude	Breedtegraad van punt 2
+	Point 2 Longitude	Lengtegraad van punt 2
+	Point 3	Punt 3
+	Point 3 Color	Kleur van punt 3
+	Point 3 Latitude	Breedtegraad van punt 3
+	Point 3 Longitude	Lengtegraad van punt 3
+	Point 4	Punt 4
+	Point 5	Punt 5
+	Point 6	Punt 6
+	Point 7	Punt 7
+	Point 8	Punt 8
+	Points	Punten
+	Policy	Beleid
+	Pop Motion	Pop-beweging
+	Portuguese	Portugees
+	Position & Rotation	Positie en rotatie
+	Position Amount	Positiehoeveelheid
+	Position, Scale & Rotation	Positie, schaal en rotatie
+	Position, Scale, Rotation	Positie, schaal, rotatie
+	Posterize	Posteriseren
+	Posterize Time	Tijd posteriseren
+	Pre-Delay	Pre-delay
+	Prefix	Voorvoegsel
+	Presence Lift	Presence-boost
+	Preserve Luminosity	Lichtsterkte behouden
+	Preserve Scale	Schaal behouden
+	ProcAmp	ProcAmp
+	Projecting cap	Uitstekende eindkap
+	Projects	Projecten
+	Pull Motion	Trekbeweging
+	Pulls highlights and whites down	Haalt hooglichten en wittinten omlaag
+	Push	Duwen
+	Push (Legacy)	Duwen (verouderd)
+	Q	Q
+	RAM reserved for other applications	RAM gereserveerd voor andere toepassingen
+	RGB	RGB
+	RGB Split	RGB-splitsing
+	RGB-White	RGB-wit
+	Radial	Radiaal
+	Radial Blur	Radiale vervaging
+	Radial Ramp	Radiaal verloop
+	Radial Wipe	Radiale wisseling
+	Radial Wipe (Legacy)	Radiale wisseling (verouderd)
+	Radio Announcer	Radio-omroeper
+	Radio Voice	Radiostem
+	Radius	Straal
+	Ramp	Verloop
+	Ramp Shape	Verloopvorm
+	Random	Willekeurig
+	Random Seed	Willekeurige seed
+	Range	Bereik
+	Ray	Straal
+	Ray Color	Straalkleur
+	Ray Length	Straallengte
+	Rays	Stralen
+	Rays Only	Alleen stralen
+	Read	Lezen
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Vervaging van rood
+	Red Curve	Rode curve
+	Red Offset	Verschuiving van rood
+	Red Power	Kracht van rood
+	Red Slope	Helling van rood
+	Red-Blue	Rood-blauw
+	Red-Const	Rood-constant
+	Red-Green	Rood-groen
+	Red-Red	Rood-rood
+	Reduce Axis	As verkleinen
+	Reduce Interlace Flicker	Interlace-flikkering verminderen
+	Reflected	Gespiegeld
+	Reflection Angle	Reflectiehoek
+	Reflection Center	Reflectiemidden
+	Refraction	Refractie
+	Reframe Offset	Reframe-verschuiving
+	Reframe Zoom	Reframe-zoom
+	Refresh growing Files Every	Groeiende bestanden vernieuwen elke
+	Relaxed	Ontspannen
+	Release Time	Releasetijd
+	Relief	Reliëf
+	Remaining	Resterend
+	Remove Fringe	Franje verwijderen
+	Render Edit in Audition files to:	Edit in Audition-bestanden renderen naar:
+	Render audio when rendering video	Audio renderen bij het renderen van video
+	Repair	Herstellen
+	Repeat Edge Pixels	Randpixels herhalen
+	Replace Color	Kleur vervangen
+	Replace With Clip From Source Monitor	Vervangen door clip uit bronmonitor
+	Replicate	Repliceren
+	Responsive Design - Position	Responsive ontwerp - Positie
+	Responsive Design - Time	Responsive ontwerp - Tijd
+	Restore open sequences when opening projects	Geopende sequenties herstellen bij het openen van projecten
+	Result	Resultaat
+	Retro	Retro
+	Reveal Nested Sequence	Geneste sequentie tonen
+	Reveal Original Image	Originele afbeelding onthullen
+	Reveal in Project	In project tonen
+	Reverb Amount	Hoeveelheid reverb
+	Reverse	Omkeren
+	Right - Left	Rechts - links
+	Right - Right	Rechts - rechts
+	Right channel to device output	Rechterkanaal naar apparaatuitvoer
+	Right to left	Van rechts naar links
+	Ripple trim adds edits to keep both sides of trim in sync	Ripple-trimmen voegt bewerkingen toe om beide zijden van de trim synchroon te houden
+	Roll (Z Axis)	Roll (Z-as)
+	Room Size	Kamergrootte
+	Rotation Amount	Rotatiehoeveelheid
+	Roughen	Opruwen
+	Roughen Color	Opruwkleur
+	Roughen Edges	Randen opruwen
+	Round cap	Ronde eindkap
+	Round join	Ronde verbinding
+	Rounded Crop	Afgeronde uitsnede
+	Rows	Rijen
+	Russian	Russisch
+	Rusty	Roestig
+	Rusty Color	Roestkleur
+	SFX	SFX
+	Sample Rate	Samplefrequentie
+	Saturation at 50 %	Verzadiging bij 50 %
+	Save .cfa and .pek media cache files next to original media files when possible	.cfa- en .pek-mediacachebestanden indien mogelijk naast de originele mediabestanden opslaan
+	Scale (Degrees)	Schaal (graden)
+	Scale Amount	Schaalhoeveelheid
+	Scale From	Schalen vanaf
+	Scale Height	Schaalhoogte
+	Scale Match	Schaalovereenkomst
+	Scale To	Schalen tot
+	Scale Width	Schaalbreedte
+	Scale to frame size	Schalen naar framegrootte
+	Scan Lines	Scanlijnen
+	Scene	Scène
+	Scientific Filter	Wetenschappelijk filter
+	Scratch disk location for Captured Audio	Scratchdisklocatie voor opgenomen audio
+	Screen	Scherm
+	Seconds	Seconden
+	Segments	Segmenten
+	Semi-tones	Halve tonen
+	Sequence Name	Sequentienaam
+	Sequence Timecode	Sequentietimecode
+	Set focus on the Timeline when performing Insert/Overwrite edits	Focus op de tijdlijn zetten bij invoeg-/overschrijfbewerkingen
+	Set to frame size	Instellen op framegrootte
+	Setting	Instelling
+	Settings	Instellingen
+	Shadow Angle	Schaduwhoek
+	Shadow Blue Balance	Blauwbalans van schaduwen
+	Shadow Blur	Schaduwvervaging
+	Shadow Color	Schaduwkleur
+	Shadow Distance	Schaduwafstand
+	Shadow Green Balance	Groenbalans van schaduwen
+	Shadow Only	Alleen schaduw
+	Shadow Opacity	Schaduwdekking
+	Shadow Red Balance	Roodbalans van schaduwen
+	Shadow Size	Schaduwgrootte
+	Shadow Tint	Schaduwtint
+	Shadows Lightness	Helderheid van schaduwen
+	Shake	Schudden
+	Shape Dissolve	Vormoplossing
+	Shape Flow	Vormstroom
+	Shape Size	Vormgrootte
+	Shapes	Vormen
+	Shard Size	Scherfgrootte
+	Sharp Colors	Scherpe kleuren
+	Sharpen Amount	Hoeveelheid verscherping
+	Shift Center To	Midden verschuiven naar
+	Shift clips that overlap trim point during ripple trimming	Clips die het trimpunt overlappen verschuiven tijdens ripple-trimmen
+	Shot	Shot
+	Show "Project:" and "Bin:" in Project panel tab	„Project:” en „Bak:” tonen op het tabblad van het projectpaneel
+	Show Clip Mismatch Warning dialog	Dialoogvenster Waarschuwing clip komt niet overeen tonen
+	Show Event Indicator	Gebeurtenisindicator tonen
+	Show Focus Area	Focusgebied tonen
+	Show Home	Start tonen
+	Show Mask Tracker Preview	Voorvertoning van maskertracker tonen
+	Show Only Noise	Alleen ruis tonen
+	Show Open Dialog	Dialoogvenster Openen tonen
+	Show Project Load Error Dialog	Dialoogvenster Fout bij laden van project tonen
+	Show Rich Tool Tips	Uitgebreide tooltips tonen
+	Show Tool Tips	Tooltips tonen
+	Show Workspace Reset Warning dialog on double click	Waarschuwing voor herstellen van werkruimte tonen bij dubbelklikken
+	Show system compatibility issues at startup	Systeemcompatibiliteitsproblemen tonen bij het opstarten
+	Shrink	Krimpen
+	Shutter Angle	Sluiterhoek
+	Similarity	Gelijkenis
+	Simple Notch Filter	Eenvoudig notchfilter
+	Simple Parametric EQ	Eenvoudige parametrische EQ
+	Simple Text	Eenvoudige tekst
+	Single-band Compressor	Eenbands-compressor
+	Sinusoidal	Sinusvormig
+	Skew	Scheeftrekken
+	Skew Axis	Scheeftrekkingsas
+	Slats	Lamellen
+	Slice	Slice
+	Slices	Slices
+	Slide	Sliden
+	Slide (Legacy)	Sliden (verouderd)
+	Slope	Helling
+	Slow	Langzaam
+	Slower Motion	Tragere beweging
+	Small Room	Kleine kamer
+	Smart Limit	Slimme limiet
+	Smart Tools	Slimme gereedschappen
+	Smart quotes	Slimme aanhalingstekens
+	Smooth	Vloeiend
+	Smooth Motion	Vloeiende beweging
+	Smooth Scroll	Vloeiend scrollen
+	Smoothness	Vloeiendheid
+	Snap playhead in Timeline when Snap is enabled	Afspeelkop op de tijdlijn laten vastklikken wanneer Vastklikken is ingeschakeld
+	Soft	Zacht
+	Soft Clamp	Zachte begrenzing
+	Soft Edges (Best Quality)	Zachte randen (beste kwaliteit)
+	Soft Light	Zacht licht
+	Soft Wipe	Zachte wisseling
+	Soften Harshness	Hardheid verzachten
+	Softness	Zachtheid
+	Solarize	Solariseren
+	Solid Colors	Effen kleuren
+	Source Point	Bronpunt
+	Source Text	Brontekst
+	Spacer	Afstandhouder
+	Spanish	Spaans
+	Speaker Angle	Luidsprekerhoek
+	Speaker Labeling	Luidsprekerlabels
+	Special	Speciaal
+	Special Effects	Speciale effecten
+	Speech model	Spraakmodel
+	Speed	Snelheid
+	Spherize	Bolvorm
+	Spiky	Puntig
+	Spill	Spill
+	Spill Suppression	Spillonderdrukking
+	Spin	Draaiing
+	Spin Direction	Draairichting
+	Spin Motion	Draaibeweging
+	Split	Splitsen
+	Split (Legacy)	Splitsen (verouderd)
+	Spotlight	Spotlight
+	Spread	Spreiding
+	Spring Motion	Veerbeweging
+	Square	Vierkant
+	Square (Width Only)	Vierkant (alleen breedte)
+	Square 1:1	Vierkant 1:1
+	Stabilization	Stabilisatie
+	Stabilize Only	Alleen stabiliseren
+	Stabilize, Crop	Stabiliseren, bijsnijden
+	Stabilize, Crop, Auto-scale	Stabiliseren, bijsnijden, automatisch schalen
+	Stabilize, Synthesize Edges	Stabiliseren, randen synthetiseren
+	Stages	Fasen
+	Star	Ster
+	Star Wipe	Sterwisseling
+	Start Angle	Starthoek
+	Start Color	Startkleur
+	Start Point	Beginpunt
+	Start at 0	Beginnen bij 0
+	Start at 1	Beginnen bij 1
+	Start of Ramp	Begin van verloop
+	Start with an Empty Project	Beginnen met een leeg project
+	Starting Intensity	Beginintensiteit
+	Static Plates	Statische platen
+	Step forward/back many	Veel vooruit/achteruit stappen
+	Stereo Expand	Stereo uitbreiden
+	Stereo Expander	Stereo-expander
+	Stereo Imagery	Stereobeeld
+	Stereo Media	Stereomedia
+	Stereo Phasing	Stereofasering
+	Stereoscopic - Over/Under	Stereoscopisch - boven/onder
+	Stereoscopic - Side by Side	Stereoscopisch - naast elkaar
+	Still	Stilstaand beeld
+	Still Image Default Duration	Standaardduur van stilstaand beeld
+	Stone Church	Stenen kerk
+	Stopband Attenuation	Stopbanddemping
+	Straight Color	Rechte kleur
+	Strength	Sterkte
+	Stretch	Uitrekken
+	Stretch Gradient to Fit	Verloop uitrekken tot passend
+	Stretch Map to Fit	Map uitrekken tot passend
+	Stretch Width or Height	Breedte of hoogte uitrekken
+	Stretch Wipe	Uitrekwisseling
+	Stretch to Fit Frame	Uitrekken tot passend in frame
+	Stripe	Streep
+	Stripes	Strepen
+	Strobe Color	Stroboscoopkleur
+	Strobe Duration (secs)	Stroboscoopduur (sec.)
+	Strobe Light	Stroboscooplicht
+	Strobe Period (secs)	Stroboscoopperiode (sec.)
+	Stroke 2 Color	Kleur van streek 2
+	Stroke 2 Type	Type van streek 2
+	Stroke 2 Width	Breedte van streek 2
+	Stroke Angle	Streekhoek
+	Stroke Color	Streekkleur
+	Stroke Density	Streekdichtheid
+	Stroke Length	Streeklengte
+	Stroke Length (secs)	Streeklengte (sec.)
+	Stroke Only	Alleen streek
+	Stroke Randomness	Streekwillekeur
+	Stroke Type	Streektype
+	Stroke Width	Streekbreedte
+	Stroke line cap	Lijneinde van streek
+	Stroke line join	Lijnverbinding van streek
+	Studio Reverb	Studioreverb
+	Stylize	Stileren
+	Subclip End	Einde van subclip
+	Subclip Start	Begin van subclip
+	Subspace Warp	Subruimtevervorming
+	Subtitle	Ondertitel
+	Subtract	Aftrekken
+	Sum multichannel outputs to mono in Source Monitor	Meerkanaalsuitvoer in bronmonitor optellen tot mono
+	Super Narrow	Super smal
+	Surface Gloss	Oppervlakteglans
+	Surface Material	Oppervlaktemateriaal
+	Surround Reverb	Surroundreverb
+	Swap	Verwisselen
+	Swap Channels	Kanalen verwisselen
+	Swivel	Zwenken
+	Synthetic	Synthetisch
+	TV Power	TV-uitval
+	Tape	Tape
+	Tape Name	Bandnaam
+	Tape/Tube	Tape/buis
+	Target Aspect	Doelbeeldverhouding
+	Target Color	Doelkleur
+	Target Field of View	Doelgezichtsveld
+	Target Loudness	Doelluidheid
+	Teal & Orange	Teal en oranje
+	Telephone	Telefoon
+	Teletext	Teletekst
+	Template Properties	Sjabloon-eigenschappen
+	Text Animator	Tekstanimator
+	Text Color	Tekstkleur
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	De mediacache bevat rendervoorvertoningen van niet-opgeslagen projecten en andere bestanden die Toma opnieuw kan maken. Verwijderen is altijd veilig; Toma bouwt ze zo nodig opnieuw op.
+	Thickness	Dikte
+	Tile Gradient	Verloop tegelen
+	Tilt	Kanteling
+	Tilt (X Axis)	Kantelen (X-as)
+	Time	Tijd
+	Time and Pitch	Tijd en toonhoogte
+	Timecode Conversion	Timecodeconversie
+	Timeline Mouse Scrolling	Muisscrollen op tijdlijn
+	Timeline Playback Auto-Scrolling	Automatisch scrollen bij afspelen op tijdlijn
+	Tint Color	Tintkleur
+	To	Naar
+	Tolerance	Tolerantie
+	Tone	Toon
+	Top Center	Midden boven
+	Top Left	Linksboven
+	Top Right	Rechtsboven
+	Touch	Aanraking
+	Track Matte Key	Trackmatte-key
+	Transcription	Transcriptie
+	Transcription preferences	Transcriptievoorkeuren
+	Transform	Transformeren
+	Transformers	Transformers
+	Transience	Transiëntie
+	Transition Completion	Voltooiing van overgang
+	Transition Softness	Zachtheid van overgang
+	Transparency	Transparantie
+	Trash	Prullenbak
+	Travel Motion	Reisbeweging
+	Treble	Hoge tonen
+	Triangle	Driehoek
+	Trim	Trimmen
+	Tube	Buis
+	Tube-modeled Compressor	Buisgemodelleerde compressor
+	Tubular	Buisvormig
+	Turbulent	Turbulent
+	Turbulent Displace	Turbulente verplaatsing
+	Turbulent Sharp	Turbulent scherp
+	Turbulent Smooth	Turbulent vloeiend
+	Turbulent Smoother	Turbulent vloeiender
+	Tweed	Tweed
+	Twirl	Draaikolk
+	Twirl (Legacy)	Draaikolk (verouderd)
+	Twirl Center	Draaikolkmidden
+	Twirl Radius	Draaikolkstraal
+	Twist	Verdraaien
+	Twist Smoother	Verdraaiing afvlakken
+	Typewriter	Typemachine
+	Ultra Key	Ultra Key
+	Uniform Scale	Uniforme schaal
+	Uniform Spacing	Gelijkmatige spatiëring
+	Unsharp Mask	Onscherp masker
+	Update it at least every	Minstens bijwerken elke
+	Update timeline dynamically during ripple edits.	Tijdlijn dynamisch bijwerken tijdens ripple-bewerkingen.
+	Upper Frequency	Bovenste frequentie
+	Upper Left	Linksboven
+	Upper Right	Rechtsboven
+	Use Color Noise	Kleurruis gebruiken
+	Use End Color	Eindkleur gebruiken
+	Use File	Bestand gebruiken
+	Use Glow Color	Gloedkleur gebruiken
+	Use Media Source	Mediabron gebruiken
+	Use Tint Color	Tintkleur gebruiken
+	Utility	Hulpprogramma
+	VHS Damage	VHS-schade
+	VR Blur	VR-vervaging
+	VR Chroma Leaks	VR-chromalekken
+	VR Chromatic Aberrations	VR-chromatische aberraties
+	VR Color Gradients	VR-kleurverlopen
+	VR De-Noise	VR-ruisonderdrukking
+	VR Digital Glitch	VR digitale glitch
+	VR Fractal Noise	VR fractale ruis
+	VR Glow	VR-gloed
+	VR Gradient Wipe	VR-verloopwisseling
+	VR Iris Wipe	VR-irisfade
+	VR Light Leaks	VR-lichtlekken
+	VR Light Rays	VR-lichtstralen
+	VR Mobius Zoom	VR Möbius-zoom
+	VR Plane to Sphere	VR vlak naar bol
+	VR Projection	VR-projectie
+	VR Random Blocks	VR willekeurige blokken
+	VR Rotate Sphere	VR bol roteren
+	VR Sharpen	VR-verscherping
+	VR Spherical Blur	VR sferische vervaging
+	Validate Content Credentials on import	Content Credentials valideren bij importeren
+	Vectorscope (YUV)	Vectorscoop (YUV)
+	Vectorscope + Waveform YC	Vectorscoop + golfvorm YC
+	Vectorscope HLS	Vectorscoop HLS
+	Vectorscope YUV	Vectorscoop YUV
+	Venetian Blinds	Jaloezieën
+	Vertical 4:5	Verticaal 4:5
+	Vertical 9:16	Verticaal 9:16
+	Vertical Alignment	Verticale uitlijning
+	Vertical Blocks	Verticale blokken
+	Vertical Decentering	Verticaal decentreren
+	Vertical Displacement	Verticale verplaatsing
+	Vertical Flip	Verticaal spiegelen
+	Vertical Margin	Verticale marge
+	Very Narrow	Zeer smal
+	Video 1	Video 1
+	Video 2	Video 2
+	Video 3	Video 3
+	Video 4	Video 4
+	Video 5	Video 5
+	Video 6	Video 6
+	Video 7	Video 7
+	Video 8	Video 8
+	Video Codec	Videocodec
+	Video Duration	Videoduur
+	Video Effects	Video-effecten
+	Video In Point	Video-inpunt
+	Video Info	Video-info
+	Video Limiter	Videolimiter
+	Video Out Point	Video-uitpunt
+	Video Transition Default Duration	Standaardduur van videoovergang
+	Video Transitions	Video-overgangen
+	Video Usage	Videogebruik
+	Vignette	Vignettering
+	Vivid Light	Fel licht
+	Vocal Booth	Voicebooth
+	Vocal Enhancer	Stemverbeteraar
+	Voice	Stem
+	Voice in a Hall	Stem in een zaal
+	Volumetric Rays	Volumetrische stralen
+	Warm Film	Warme film
+	Warm Room	Warme kamer
+	Warm Voice	Warme stem
+	Warm print stock with gentle roll-off	Warm afdrukmateriaal met zachte roll-off
+	Warm, soft late-afternoon light	Warm, zacht licht van de late middag
+	Warning	Waarschuwing
+	Warp Stabilizer	Warp Stabilizer
+	Wave	Golf
+	Wave Height	Golfhoogte
+	Wave Speed	Golfsnelheid
+	Wave Warp	Golfvervorming
+	Wave Width	Golfbreedte
+	Waveform	Golfvorm
+	Waveform (Luma)	Golfvorm (luma)
+	Waveform (RGB)	Golfvorm (RGB)
+	Wavelength	Golflengte
+	Wet	Nat
+	Wet Out	Wet-uitvoer
+	When Opening a Project	Bij het openen van een project
+	Whip	Zweep
+	Whip (Legacy)	Zweep (verouderd)
+	Whisper base (balanced)	Whisper base (gebalanceerd)
+	Whisper small (most accurate)	Whisper small (meest nauwkeurig)
+	Whisper tiny (fastest)	Whisper tiny (snelst)
+	White	Wit
+	White Input Level	Witte invoerniveau
+	White Is High	Wit is hoog
+	Wide Outdoor	Wijd buiten
+	Widener	Verbreder
+	Width	Breedte
+	Wiggle	Wiebelen
+	Wipe	Wisseling
+	Wipe Angle	Wisselhoek
+	Wonder Glow	Wonder Glow
+	Wrap Back	Terugwikkelen
+	Write	Schrijven
+	Write XMP ID to files on import	XMP-ID naar bestanden schrijven bij importeren
+	Write clip markers to XMP	Clipmarkeringen naar XMP schrijven
+	Write-on	Opschrijven
+	X Rotation	X-rotatie
+	Y Rotation	Y-rotatie
+	YC	YC
+	YC no Chroma	YC zonder chroma
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Geelgroene hooglichten en blauw opgetilde schaduwen door gekruiste kanaalcurven
+	Z Position	Z-positie
+	Z Rotation	Z-rotatie
+	Zoom	Zoom
+	Zoom Amount	Zoomhoeveelheid
+	Zoom Blur	Zoomvervaging
+	Zoom Strength	Zoomsterkte
+	days	dagen
+	frames	frames
+	milliseconds	milliseconden
+	minute(s)	minuten
+	second(s)	seconden
+	seconds	seconden
+	AAF…	AAF…
+	Audio…	Audio…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Kleur…
+	EDL…	EDL…
+	Edit Workspaces…	Werkruimten bewerken…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	Algemeen…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	Wijzigingen in deze werkruimte opslaan
+	Save as New Workspace…	Opslaan als nieuwe werkruimte…
+	Create Search Bin	Zoekbak maken
+	Edit Offline File	Offlinebestand bewerken
+	Source Settings	Broninstellingen
+	Update Metadata	Metadata bijwerken
+	Automate To Sequence	Automatiseren naar sequentie
+	Scene Edit Detection	Scènebewerkingsdetectie
+	Analyze	Analyseren
+	Normalize Mix Track	Mixspoor normaliseren
+	Simplify Sequence	Sequentie vereenvoudigen
+	Simplify	Vereenvoudigen
+	Transcribe Sequence	Sequentie transcriberen
+	Save as Template	Opslaan als sjabloon
+	Flash Cue Marker	Flash-cuemarkering
+	System Compatibility Report	Systeemcompatibiliteitsrapport
+	no GPU adapter: the CPU compositor is used	geen GPU-adapter: de CPU-compositor wordt gebruikt
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Toma-project
+	{name} Selection.toma	Selectie {name}.toma
+	{name} (Simplified)	{name} (vereenvoudigd)
+	Find in:	Zoeken in:
+	Find:	Zoeken naar:
+	Search:	Zoeken:
+	Clip Names and Markers	Clipnamen en markeringen
+	Match:	Overeenkomst:
+	All	Alles
+	Any	Willekeurig
+	Case Sensitive	Hoofdlettergevoelig
+	Scratch Disks	Scratchdisks
+	Ingest Settings	Opname-instellingen
+	Captured and Generated:	Vastgelegd en gegenereerd:
+	Video Previews:	Videovoorvertoningen:
+	Audio Previews:	Audiovoorvertoningen:
+	Project Auto Save:	Automatisch opslaan van project:
+	Same as Project	Zelfde als project
+	Path: {path}	Pad: {path}
+	Transcode	Transcoderen
+	Copy and Create Proxies	Kopiëren en proxy's maken
+	Action:	Actie:
+	Destination:	Bestemming:
+	Next to the media	Naast de media
+	Video Rendering and Playback	Videorendering en -weergave
+	Renderer:	Renderer:
+	Display Format:	Weergaveformaat:
+	Milliseconds	Milliseconden
+	Capture	Opnemen
+	Capture Format:	Opnameformaat:
+	Action and Title Safe Areas	Veilige gebieden voor actie en titels
+	Title Safe Area	Veilig titelgebied
+	Action Safe Area	Veilig actiegebied
+	Total Duration	Totale duur
+	Average Data Rate	Gemiddelde datasnelheid
+	Colour	Kleur
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} kanaal/kanalen
+	Media Name:	Medianaam:
+	Scene:	Scène:
+	Shot/Take:	Shot/take:
+	Log Note:	Lognotitie:
+	Codec: {codec}	Codec: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	De metadata van de geselecteerde clip(s) ({n}) naar XMP-bestanden naast hun media schrijven?
+	Existing XMP files written by other applications are left unchanged.	Bestaande XMP-bestanden die door andere toepassingen zijn geschreven, blijven ongewijzigd.
+	To {name}	Naar {name}
+	Ordering:	Volgorde:
+	Sort Order	Sorteervolgorde
+	Selection Order	Selectievolgorde
+	Placement:	Plaatsing:
+	Sequentially	Opeenvolgend
+	At Unnumbered Markers	Bij ongenummerde markeringen
+	Method:	Methode:
+	Insert Edit	Invoegbewerking
+	Overwrite Edit	Overschrijfbewerking
+	Clip Overlap:	Clipoverlapping:
+	Frames per Still:	Frames per still:
+	Transitions	Overgangen
+	Apply Default Audio Transition	Standaard audio-overgang toepassen
+	Apply Default Video Transition	Standaard video-overgang toepassen
+	Ignore Options	Opties negeren
+	Ignore Audio	Audio negeren
+	Ignore Video	Video negeren
+	Apply a cut at each detected cut point	Een knip toepassen op elk gedetecteerd knippunt
+	Create a bin of subclips from each detected cut point	Een bak met subclips maken vanaf elk gedetecteerd knippunt
+	Create a clip marker at each detected cut point	Een clipmarkering maken op elk gedetecteerd knippunt
+	Sensitivity:	Gevoeligheid:
+	Normalize Mix Track to:	Mixspoor normaliseren naar:
+	Disabled clips	Uitgeschakelde clips
+	Empty tracks	Lege sporen
+	Gaps	Gaten
+	Video effects	Video-effecten
+	Audio effects	Audio-effecten
+	Text (graphics and captions)	Tekst (graphics en ondertitels)
+	Clips	Clips
+	Move clips to the lowest track possible	Clips naar het laagst mogelijke spoor verplaatsen
+	Keep:	Behouden:
+	Video and Audio	Video en audio
+	Video Only	Alleen video
+	Audio Only	Alleen audio
+	Language:	Taal:
+	Audio on track {t}	Audio op spoor {t}
+	Audio analysis:	Audioanalyse:
+	Recognize when different speakers are talking	Herkennen wanneer verschillende sprekers praten
+	Template Name:	Sjabloonnaam:
+	Comments:	Opmerkingen:
+	 (unavailable)	(niet beschikbaar)
+	Decoders	Decoders
+	Containers	Containers
+	Export formats	Exportformaten
+	Match {n} of {total}	Overeenkomst {n} van {total}
+	Saved template {path}	Sjabloon {path} opgeslagen
+	Scene Edit Detection: analysing in the background (see Progress)	Scènebewerkingsdetectie: wordt op de achtergrond geanalyseerd (zie Voortgang)
+	Delete Search Bin	Zoekbak verwijderen
+	 (removed from {list})	(verwijderd uit {list})
+	{key} can't be used as a shortcut	{key} kan niet als sneltoets worden gebruikt
+	Keyboard Shortcuts	Sneltoetsen
+	{active} (modified)	{active} (gewijzigd)
+	Loaded “{name}”	“{name}” geladen
+	My Shortcuts	Mijn sneltoetsen
+	Deleted preset “{active}”	Preset “{active}” verwijderd
+	Export…	Exporteren…
+	Exported to {path}	Geëxporteerd naar {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Exporteren: geen bestand gekozen (agents: shortcuts.export {path})
+	Imported “{name}”	“{name}” geïmporteerd
+	Import: no file chosen (agents: shortcuts.import {path})	Importeren: geen bestand gekozen (agents: shortcuts.import {path})
+	Keyboard: US (macOS)	Toetsenbord: US (macOS)
+	Keyboard: US	Toetsenbord: US
+	Save preset as:	Preset opslaan als:
+	Commands:	Opdrachten:
+	{panel} Panel	Paneel {panel}
+	Application shortcuts work whatever panel has focus	Toepassingssneltoetsen werken ongeacht welk paneel de focus heeft
+	Panel shortcuts override application shortcuts while that panel has focus	Paneelsneltoetsen gaan boven toepassingssneltoetsen zolang dat paneel de focus heeft
+	Modifier held / selected	Wijzigingstoets ingedrukt / geselecteerd
+	Search commands or keys	Zoek opdrachten of toetsen
+	Selected: {command}	Geselecteerd: {command}
+	Command	Opdracht
+	Shortcut	Sneltoets
+	Type a shortcut… (Esc cancels)	Typ een sneltoets… (Esc annuleert)
+	Add another shortcut	Nog een sneltoets toevoegen
+	No matching commands	Geen overeenkomende opdrachten
+	Key:	Toets:
+	Modifiers	Wijzigingstoetsen
+	Nothing is assigned to this key	Aan deze toets is niets toegewezen
+	Click a key on the keyboard to see its shortcuts	Klik op een toets op het toetsenbord om de sneltoetsen ervan te zien
+	Assign {key} to {command}	{key} toewijzen aan {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Conflict: {key} is toegewezen aan {commands} ({ctx})
+	 and 	en
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Klik op de cel Sneltoets van een opdracht en druk op toetsen om er een toe te wijzen; met + voeg je er nog een toe.
+	Cleared {n} shortcut(s) of {command}	{n} sneltoets(en) van {command} gewist
+	No export preset named `{name}`	Geen exportpreset met de naam `{name}`
+	Open a sequence to export	Open een sequentie om te exporteren
+	Destinations	Bestemmingen
+	Media File	Mediabestand
+	Queue ({n})	Wachtrij ({n})
+	Send exports here with Send to Queue, then start the queue.	Stuur exports hierheen met Naar wachtrij verzenden en start dan de wachtrij.
+	Ready	Gereed
+	Encoding {n}%	Coderen {n}%
+	Start Queue	Wachtrij starten
+	Stop	Stoppen
+	Clear Finished	Voltooide wissen
+	Not supported by Toma's encoders yet	Nog niet ondersteund door de encoders van Toma
+	Sequence name	Sequentienaam
+	Folder	Map
+	Preset	Voorinstelling
+	More presets…	Meer presets…
+	Multiplexer	Multiplexer
+	The sequence has no caption track.	De sequentie heeft geen ondertitelspoor.
+	Export Options	Exportopties
+	Burn Captions Into Video	Ondertitels in video inbranden
+	Create Sidecar File	Sidecarbestand maken
+	File Format	Bestandsformaat
+	SubRip Subtitle (.srt)	SubRip-ondertitel (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Titel
+	Creator	Maker
+	Copyright	Copyright
+	Image	Afbeelding
+	Frame Size	Framegrootte
+	Match Source	Bron aanhouden
+	Field Order	Veldvolgorde
+	Aspect	Beeldverhouding
+	Profile	Profiel
+	Bitrate Encoding	Bitratecodering
+	Target Bitrate	Doelbitrate
+	Adaptive ({bpp} bits per pixel)	Adaptief ({bpp} bits per pixel)
+	Maximum Bitrate	Maximale bitrate
+	Quality (CRF)	Kwaliteit (CRF)
+	Key Frame Distance	Keyframe-afstand
+	Quality	Kwaliteit
+	Render at Maximum Depth	Renderen met maximale diepte
+	Use Maximum Render Quality	Maximale rendelkwaliteit gebruiken
+	Export Audio	Audio exporteren
+	Audio Format	Audioformaat
+	Uncompressed (PCM)	Ongecomprimeerd (PCM)
+	Match Source ({seq_sr} Hz)	Bron aanhouden ({seq_sr} Hz)
+	Channels	Kanalen
+	Audio Bitrate	Audiobitrate
+	Sample Size	Monstergrootte
+	16 bit	16 bits
+	24 bit	24 bit
+	32 bit	32 bit
+	32 bit float	32 bits float
+	FLAC stores whole-number samples only	FLAC slaat alleen gehele samples op
+	MXF export writes integer PCM only	MXF-export schrijft alleen PCM met gehele getallen
+	Size / Opacity	Grootte / dekking
+	Image Overlay	Afbeeldingsoverlay
+	PNG or JPEG file	PNG- of JPEG-bestand
+	Name Overlay	Naamoverlay
+	Timecode Overlay	Timecodeoverlay
+	Luma Min / Max	Luma min./max.
+	Loudness Normalization	Luidheidsnormalisatie
+	True Peak Limit	True-peaklimiet
+	Audio only	Alleen audio
+	Scaling	Schaling
+	Scale To Fit	Schalen om te passen
+	Scale To Fill	Schalen om te vullen
+	Stretch To Fill	Uitrekken om te vullen
+	Summary	Samenvatting
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Sequentie, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Geschatte bestandsgrootte: {size}
+	Send to Queue	Naar wachtrij verzenden
+	Exporting {path}	{path} wordt geëxporteerd
+	Added to the export queue	Aan de exportwachtrij toegevoegd
+	Preset Manager	Voorinstellingenbeheer
+	Search presets	Presets zoeken
+	Favorites only	Alleen favorieten
+	Show in the Preset menu	In het Preset-menu tonen
+	User	Gebruiker
+	Save current settings as:	Huidige instellingen opslaan als:
+	Export presets	Exportpresets
+	Import: no file chosen (agents: export.presets.import {path})	Importeren: geen bestand gekozen (agents: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Exporteren: geen bestand gekozen (agents: export.presets.export {path, names})
+	Quick Export: open a sequence first	Snelexport: open eerst een sequentie
+	File Name & Location	Bestandsnaam en locatie
+	Quick Export: {path}	Snelexport: {path}
+	Graphics problem: switched to software compositing	Grafisch probleem: overgeschakeld op softwarematige compositie
+	GPU acceleration is unavailable; preview renders on the CPU	GPU-versnelling is niet beschikbaar; de voorvertoning wordt op de CPU gerenderd
+	Exporting	Exporteren
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Klik om te selecteren, of klik op een lege plek en sleep om met een selectiekader te selecteren. Gebruik Shift, Opt en Cmd voor andere opties.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Klik om alle clips rechts op alle sporen te selecteren. Shift-klik voor één spoor.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Klik om alle clips links op alle sporen te selecteren. Shift-klik voor één spoor.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Sleep een bewerkingspunt om te ripple-trimmen; latere clips schuiven mee zodat de ruimte gesloten blijft.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Sleep een bewerkingspunt om het te rollen: het uiteinde van de ene clip en het begin van de volgende verschuiven samen.
+	Drag an edge to change the clip's speed so it fills the new duration.	Sleep een rand om de snelheid van de clip te wijzigen zodat deze de nieuwe duur vult.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Sleep de rand van een muziekclip om die te remixen naar de nieuwe duur met muzikaal passende beats.
+	Click to split a clip. Shift-click to split all tracks.	Klik om een clip te splitsen. Shift-klik om alle sporen te splitsen.
+	Drag a clip to slip its source in/out without moving it.	Sleep een clip om de bron-in/uit te slippen zonder de clip te verplaatsen.
+	Drag a clip to slide it between its neighbours.	Sleep een clip om deze tussen zijn buren te sliden.
+	Drag to scroll the timeline.	Sleep om door de tijdlijn te scrollen.
+	Click to zoom in; Opt-click to zoom out.	Klik om in te zoomen; Opt-klik om uit te zoomen.
+	Toma hit an error	Toma is op een fout gestuit
+	Details: {path}	Details: {path}
+	Opened {url}	{url} geopend
+	(empty)	(leeg)
+	Step Back 1 Frame	Eén frame terug
+	Step Forward 1 Frame	Eén frame vooruit
+	Match Playhead	Afspeelkop afstemmen
+	Gang to Program	Koppelen aan programma
+	AAC Audio	AAC-audio
+	AAC Audio 48 kHz 320 kbps	AAC-audio 48 kHz 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	MPEG-4-audio (.m4a), stereo 48 kHz AAC-LC met 320 kbps
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	MPEG-audio (.mp3), joint stereo 48 kHz met 320 kbps
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16-bits
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, stereo 48 kHz 16-bits PCM
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24-bits
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, stereo 48 kHz 24-bits, lossless
+	FLAC (lossless)	FLAC (lossless)
+	Compression Level	Compressieniveau
+	0 fastest, 8 smallest	0 snelst, 8 kleinst
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Anamorf 2:1 (2,0)
+	Animated GIF	Geanimeerde GIF
+	Animated GIF 640×360	Geanimeerde GIF 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 met alfa
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Toepassing
+	Apply Guide Template	Gidssjabloon toepassen
+	Auto Save Now	Nu automatisch opslaan
+	Auto-Match Loudness	Luidheid automatisch afstemmen
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	OP-Atom in Avid-stijl: DNxHR HQ-beeldbestand plus één 24-bits 48 kHz PCM-bestand per kanaal (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	BMP-sequentie
+	Baseline	Basislijn
+	Begin Text Editing for a Graphic Layer	Tekstbewerking starten voor een graphic-laag
+	Begins With	Begint met
+	Blur In	Vervagen in
+	Blur Out	Vervagen uit
+	Brightens inside a feathered circular mask	Maakt helderder binnen een verzacht cirkelvormig masker
+	Broadcast	Broadcast
+	CBR	CBR
+	Cancel Dynamic Trim	Dynamisch trimmen annuleren
+	Cancel Queued Export	Wachtrij-export annuleren
+	Center Left	Midden links
+	Center Right	Midden rechts
+	Center align text	Tekst centreren
+	Change Mask	Masker wijzigen
+	Clear All Events	Alle gebeurtenissen wissen
+	Clear Edit Point Selection	Selectie van bewerkingspunt wissen
+	Clear Finished Exports	Voltooide exports wissen
+	Clear Poster Frame	Posterframe wissen
+	Close Bin	Bak sluiten
+	Close Sequence	Sequentie sluiten
+	Contains	Bevat
+	Cut to Camera 1	Naar camera 1 schakelen
+	Cut to Camera 2	Naar camera 2 schakelen
+	Cut to Camera 3	Naar camera 3 schakelen
+	Cut to Camera 4	Naar camera 4 schakelen
+	Cut to Camera 5	Naar camera 5 schakelen
+	Cut to Camera 6	Naar camera 6 schakelen
+	Cut to Camera 7	Naar camera 7 schakelen
+	Cut to Camera 8	Naar camera 8 schakelen
+	Cut to Camera 9	Naar camera 9 schakelen
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0,9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1,0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1,5)
+	Darkens outside a feathered oval mask	Maakt donkerder buiten een verzacht ovaal masker
+	Decrease Audio Tracks Height	Hoogte van audiosporen verkleinen
+	Decrease Clip Volume	Clipvolume verlagen
+	Decrease Clip Volume Many	Clipvolume sterk verlagen
+	Decrease Font Size by Five Units	Lettergrootte met vijf eenheden verkleinen
+	Decrease Font Size by One Unit	Lettergrootte met één eenheid verkleinen
+	Decrease Leading by Five Units	Regelafstand met vijf eenheden verkleinen
+	Decrease Leading by One Unit	Regelafstand met één eenheid verkleinen
+	Decrease Video Tracks Height	Hoogte van videosporen verkleinen
+	Delete Captions	Ondertitels verwijderen
+	Delete Graphic Layer	Graphic-laag verwijderen
+	Delete Guide Template	Gidssjabloon verwijderen
+	Delete Media Cache Files	Mediacachebestanden verwijderen
+	Discard Unsaved Changes	Niet-opgeslagen wijzigingen negeren
+	Does Not Contain	Bevat niet
+	Download Speech Model	Spraakmodel downloaden
+	Dynamic Trim Stop	Dynamisch trimmen stoppen
+	Edit Caption Text	Ondertiteltekst bewerken
+	Ellipse Tool	Gereedschap Ellips
+	Ends With	Eindigt op
+	Entire Source	Volledige bron
+	EssentialSound	Essentieel geluid
+	Export Frame	Frame exporteren
+	Extend Next Edit To Playhead	Volgende bewerking verlengen tot afspeelkop
+	Extend Previous Edit To Playhead	Vorige bewerking verlengen tot afspeelkop
+	Extend Selected Edit to Playhead	Geselecteerde bewerking verlengen tot afspeelkop
+	Extend Selection Down	Selectie omlaag uitbreiden
+	Extend Selection Left	Selectie naar links uitbreiden
+	Extend Selection Right	Selectie naar rechts uitbreiden
+	Extend Selection Up	Selectie omhoog uitbreiden
+	Fade In	Invoegen
+	Gaussian Blur from 0 to 60 over the last second	Gaussiaanse vervaging van 0 naar 60 gedurende de laatste seconde
+	Gaussian Blur from 60 to 0 over the first second	Gaussiaanse vervaging van 60 naar 0 gedurende de eerste seconde
+	Generate Ducking Keyframes	Ducking-keyframes genereren
+	Go to Next Edit Point	Naar volgend bewerkingspunt gaan
+	Go to Next Edit Point on Any Track	Naar volgend bewerkingspunt op elk spoor gaan
+	Go to Previous Edit Point	Naar vorig bewerkingspunt gaan
+	Go to Previous Edit Point on Any Track	Naar vorig bewerkingspunt op elk spoor gaan
+	Go to Selected Clip End	Naar einde van geselecteerde clip gaan
+	Go to Selected Clip Start	Naar begin van geselecteerde clip gaan
+	Go to Sequence End	Naar einde van sequentie gaan
+	Go to Sequence Start	Naar begin van sequentie gaan
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 voor videodeelsites, VBR 1 pass, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 pass, doel 20 Mbps, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 pass, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 voor videodeelsites, VBR 1 pass, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 pass, doel 60 Mbps, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 pass, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 staand voor korte sociale video's, geschaald tot vulling, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 met de framegrootte en -snelheid van de sequentie; 0,05 bits per pixel
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 met de framegrootte en -snelheid van de sequentie; 0,1 bits per pixel
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 met de framegrootte en -snelheid van de sequentie; bitrate past zich aan de framegrootte aan (0,2 bits per pixel)
+	HD Anamorphic 1080 (1.333)	HD anamorf 1080 (1,333)
+	Hand Tool	Handgereedschap
+	High Quality 1080p HD	Hoge kwaliteit 1080p HD
+	High Quality 2160p 4K	Hoge kwaliteit 2160p 4K
+	Image Sequence	Beeldsequentie
+	Increase Audio Tracks Height	Hoogte van audiosporen vergroten
+	Increase Clip Volume	Clipvolume verhogen
+	Increase Clip Volume Many	Clipvolume sterk verhogen
+	Increase Font Size by Five Units	Lettergrootte met vijf eenheden vergroten
+	Increase Font Size by One Unit	Lettergrootte met één eenheid vergroten
+	Increase Leading by Five Units	Regelafstand met vijf eenheden vergroten
+	Increase Leading by One Unit	Regelafstand met één eenheid vergroten
+	Increase Video Tracks Height	Hoogte van videosporen vergroten
+	Large blocks resolving to the picture over the first second	Grote blokken die in de eerste seconde het beeld vormen
+	Left align text	Tekst links uitlijnen
+	Looping GIF, 640×360 at 15 fps	Zich herhalende GIF, 640×360 met 15 fps
+	Lower First	Eerst lager
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8-bits 4:2:2), 24-bits 48 kHz PCM, begintimecode
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0,3 bits per pixel), 24-bits 48 kHz PCM
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, 24-bits 48 kHz PCM, begintimecode
+	Main	Main
+	Mark In (Hover Scrub)	In markeren (scrubben met aanwijzer)
+	Mark Out (Hover Scrub)	Uit markeren (scrubben met aanwijzer)
+	Masks	Maskers
+	Match Source – Adaptive High Bitrate	Bron aanhouden – adaptieve hoge bitrate
+	Match Source – Adaptive Low Bitrate	Bron aanhouden – adaptieve lage bitrate
+	Match Source – Adaptive Medium Bitrate	Bron aanhouden – adaptieve gemiddelde bitrate
+	Matches	Komt overeen met
+	Maximize or Restore Active Frame	Actief frame maximaliseren of herstellen
+	Maximize or Restore Frame Under Cursor	Frame onder de cursor maximaliseren of herstellen
+	Media Browser Settings	Instellingen van Media Browser
+	MediaBrowser	Mediabrowser
+	MediaCache	Mediacache
+	Merge Captions	Ondertitels samenvoegen
+	Mixer	Mixer
+	Mosaic In	Mozaïek in
+	Move All Audio Targets Down	Alle audiodoelen omlaag verplaatsen
+	Move All Audio Targets Up	Alle audiodoelen omhoog verplaatsen
+	Move All Video Targets Down	Alle videodoelen omlaag verplaatsen
+	Move All Video Targets Up	Alle videodoelen omhoog verplaatsen
+	Move Selection Down	Selectie omlaag verplaatsen
+	Move Selection End	Selectie naar het einde verplaatsen
+	Move Selection Home	Selectie naar het begin verplaatsen
+	Move Selection Left	Selectie naar links verplaatsen
+	Move Selection Page Down	Selectie een pagina omlaag verplaatsen
+	Move Selection Page Up	Selectie een pagina omhoog verplaatsen
+	Move Selection Right	Selectie naar rechts verplaatsen
+	Move Selection Up	Selectie omhoog verplaatsen
+	Multi-Camera Record On/Off Toggle	Multicameraopname aan/uit
+	Multicam	Multicam
+	Navigate to End of Segment	Naar einde van segment gaan
+	Navigate to Next Line	Naar volgende regel gaan
+	Navigate to Next Word	Naar volgend woord gaan
+	Navigate to Previous Line	Naar vorige regel gaan
+	Navigate to Previous Word	Naar vorig woord gaan
+	Navigate to Start of Segment	Naar begin van segment gaan
+	Navigation	Navigatie
+	Next Multi-Camera Page	Volgende multicamerapagina
+	Nudge Clip Selection Down	Clipselectie omlaag verschuiven
+	Nudge Clip Selection Left Five Frames	Clipselectie vijf frames naar links verschuiven
+	Nudge Clip Selection Left One Frame	Clipselectie een frame naar links verschuiven
+	Nudge Clip Selection Right Five Frames	Clipselectie vijf frames naar rechts verschuiven
+	Nudge Clip Selection Right One Frame	Clipselectie een frame naar rechts verschuiven
+	Nudge Clip Selection Up	Clipselectie omhoog verschuiven
+	Nudge Selected Object down by five	Geselecteerd object vijf omlaag verschuiven
+	Nudge Selected Object down by one	Geselecteerd object één omlaag verschuiven
+	Nudge Selected Object to left by five	Geselecteerd object vijf naar links verschuiven
+	Nudge Selected Object to left by one	Geselecteerd object één naar links verschuiven
+	Nudge Selected Object to right by five	Geselecteerd object vijf naar rechts verschuiven
+	Nudge Selected Object to right by one	Geselecteerd object één naar rechts verschuiven
+	Nudge Selected Object up by five	Geselecteerd object vijf omhoog verschuiven
+	Nudge Selected Object up by one	Geselecteerd object één omhoog verschuiven
+	Nudge Volume +1dB	Volume +1 dB verschuiven
+	Nudge Volume +3dB	Volume +3 dB verschuiven
+	Nudge Volume -1dB	Volume −1 dB verschuiven
+	Nudge Volume -3dB	Volume −3 dB verschuiven
+	Numbered BMP stills (24-bit)	Genummerde BMP-stills (24-bits)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	JPEG-sequentie
+	Targa Sequence	Targa-sequentie
+	DPX Sequence	DPX-sequentie
+	Numbered JPEG stills (quality 90)	Genummerde JPEG-stills (kwaliteit 90)
+	Numbered Targa stills (24-bit, uncompressed)	Genummerde Targa-stills (24-bits, ongecomprimeerd)
+	Numbered DPX stills (10-bit RGB)	Genummerde DPX-stills (10-bits RGB)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	OpenEXR-sequentie
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Genummerde OpenEXR-stills (half float, lineair, ongecomprimeerd)
+	Numbered PNG stills at the sequence's frame size	Genummerde PNG-stills in de framegrootte van de sequentie
+	Numbered TIFF stills (RGB, 8-bit)	Genummerde TIFF-stills (RGB, 8-bits)
+	Opacity 0 → 100 % over the first second	Dekking 0 → 100 % gedurende de eerste seconde
+	Opacity 100 → 0 % over the last second	Dekking 100 → 0 % gedurende de laatste seconde
+	Open Bin	Bak openen
+	Open Search	Zoeken openen
+	PNG	PNG
+	PNG Sequence	PNG-sequentie
+	Panel	Paneel
+	Pen Tool	Pengereedschap
+	PiP 35% Upper Right	PiP 35% rechtsboven
+	Picture-in-picture: 35 % scale in the upper right	Beeld-in-beeld: 35 % schaal rechtsboven
+	Play Around	Eromheen afspelen
+	Play In to Out with Preroll/Postroll	In tot Uit afspelen met preroll/postroll
+	Play from Playhead to Out Point	Afspelen van afspeelkop tot Uit-punt
+	Play/Stop	Afspelen/stoppen
+	Previous Multi-Camera Page	Vorige multicamerapagina
+	Progressive	Progressief
+	ProjectPanel	Projectpaneel
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10-bits 4:2:2), 24-bits 48 kHz PCM
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12-bits 4:2:2), 24-bits 48 kHz PCM
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8-bits 4:2:2), 24-bits 48 kHz PCM
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8-bits 4:2:2), 24-bits 48 kHz PCM
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8-bits 4:2:2), 24-bits 48 kHz PCM
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, 24-bits 48 kHz PCM
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, 24-bits 48 kHz PCM
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, 24-bits 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), 24-bits 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) met alfakanaal, 24-bits 48 kHz PCM
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), 24-bits 48 kHz PCM
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, 24-bits 48 kHz PCM
+	Quit Toma	Toma afsluiten
+	Rate Stretch Tool	Gereedschap Snelheid rekken
+	Razor Tool	Scheermesgereedschap
+	Rectangle Tool	Gereedschap Rechthoek
+	Remix Tool	Gereedschap Remix
+	Right align text	Tekst rechts uitlijnen
+	Ripple Edit Tool	Gereedschap Ripple-bewerking
+	Ripple Trim Next Edit to Playhead	Volgende bewerking tot afspeelkop ripple-trimmen
+	Ripple Trim Previous Edit to Playhead	Vorige bewerking tot afspeelkop ripple-trimmen
+	Rolling Edit Tool	Gereedschap Rolling-bewerking
+	Select Camera 1	Camera 1 selecteren
+	Select Camera 2	Camera 2 selecteren
+	Select Camera 3	Camera 3 selecteren
+	Select Camera 4	Camera 4 selecteren
+	Select Camera 5	Camera 5 selecteren
+	Select Camera 6	Camera 6 selecteren
+	Select Camera 7	Camera 7 selecteren
+	Select Camera 8	Camera 8 selecteren
+	Select Camera 9	Camera 9 selecteren
+	Select Clip at Playhead	Clip bij afspeelkop selecteren
+	Select Find Box	Zoekvak selecteren
+	Select Next Clip	Volgende clip selecteren
+	Select Next Panel	Volgend paneel selecteren
+	Select Previous Clip	Vorige clip selecteren
+	Select Previous Panel	Vorig paneel selecteren
+	Select to Next Line	Selecteren tot volgende regel
+	Select to Next Word	Selecteren tot volgend woord
+	Select to Previous Line	Selecteren tot vorige regel
+	Select to Previous Word	Selecteren tot vorig woord
+	Select to Segment End	Selecteren tot einde van segment
+	Select to Segment Start	Selecteren tot begin van segment
+	Selection Tool	Selectie-gereedschap
+	Set Comparison Reference	Vergelijkingsreferentie instellen
+	Set Creative Look	Creatieve look instellen
+	Set Input LUT	Invoer-LUT instellen
+	Set Project Panel View	Projectpaneelweergave instellen
+	Show Next Screen	Volgend scherm tonen
+	Show Previous Screen	Vorig scherm tonen
+	Show Program Transcript	Programmatranscriptie tonen
+	Shuttle Left	Shuttle naar links
+	Shuttle Right	Shuttle naar rechts
+	Shuttle Slow Left	Langzaam shuttle naar links
+	Shuttle Slow Right	Langzaam shuttle naar rechts
+	Shuttle Stop	Shuttle stoppen
+	Slide Clip Selection Left Five Frames	Clipselectie vijf frames naar links sliden
+	Slide Clip Selection Left One Frame	Clipselectie een frame naar links sliden
+	Slide Clip Selection Right Five Frames	Clipselectie vijf frames naar rechts sliden
+	Slide Clip Selection Right One Frame	Clipselectie een frame naar rechts sliden
+	Slide Tool	Gereedschap Slide
+	Slip Clip Selection Left Five Frames	Clipselectie vijf frames naar links slippen
+	Slip Clip Selection Left One Frame	Clipselectie een frame naar links slippen
+	Slip Clip Selection Right Five Frames	Clipselectie vijf frames naar rechts slippen
+	Slip Clip Selection Right One Frame	Clipselectie een frame naar rechts slippen
+	Slip Tool	Gereedschap Slip
+	Social Vertical 1080×1920	Sociaal verticaal 1080×1920
+	Soft Vignette	Zachte vignettering
+	Source In/Out	Bron In/Uit
+	Split Caption	Ondertitel splitsen
+	Square Pixels (1.0)	Vierkante pixels (1,0)
+	Stack Clips	Clips stapelen
+	Start Export Queue	Exportwachtrij starten
+	Start Voice-over Recording	Voice-overopname starten
+	Step Back Five Frames	Vijf frames terug
+	Step Back One Frame	Eén frame terug
+	Step Forward Five Frames	Vijf frames vooruit
+	Step Forward One Frame	Eén frame vooruit
+	Stop Export Queue	Exportwachtrij stoppen
+	Stop Multi-Camera Recording	Multicameraopname stoppen
+	Stop Voice-over Recording	Voice-overopname stoppen
+	Sync Voice-over Capture	Voice-overopname synchroniseren
+	TIFF	TIFF
+	TIFF Sequence	TIFF-sequentie
+	TextPanel	Tekstpaneel
+	Thumbnail Size Next	Volgende miniatuurgrootte
+	Thumbnail Size Previous	Vorige miniatuurgrootte
+	Toggle All Audio Targets	Alle audiodoelen in-/uitschakelen
+	Toggle All Source Audio	Alle bronaudio in-/uitschakelen
+	Toggle All Source Video	Alle bronvideo in-/uitschakelen
+	Toggle All Video Targets	Alle videodoelen in-/uitschakelen
+	Toggle Audio During Scrubbing	Audio tijdens scrubben in-/uitschakelen
+	Toggle Full Screen	Volledig scherm in-/uitschakelen
+	Toggle Mute for All Targeted Audio Tracks	Dempen van alle gerichte audiosporen in-/uitschakelen
+	Toggle Solo for All Targeted Audio Tracks	Solo van alle gerichte audiosporen in-/uitschakelen
+	Toggle Source/Program Monitor Focus	Focus op bron-/programmamonitor wisselen
+	Toggle Target Audio 1	Doel Audio 1 in-/uitschakelen
+	Toggle Target Audio 2	Doel Audio 2 in-/uitschakelen
+	Toggle Target Audio 3	Doel Audio 3 in-/uitschakelen
+	Toggle Target Audio 4	Doel Audio 4 in-/uitschakelen
+	Toggle Target Audio 5	Doel Audio 5 in-/uitschakelen
+	Toggle Target Audio 6	Doel Audio 6 in-/uitschakelen
+	Toggle Target Audio 7	Doel Audio 7 in-/uitschakelen
+	Toggle Target Audio 8	Doel Audio 8 in-/uitschakelen
+	Toggle Target Video 1	Doel Video 1 in-/uitschakelen
+	Toggle Target Video 2	Doel Video 2 in-/uitschakelen
+	Toggle Target Video 3	Doel Video 3 in-/uitschakelen
+	Toggle Target Video 4	Doel Video 4 in-/uitschakelen
+	Toggle Target Video 5	Doel Video 5 in-/uitschakelen
+	Toggle Target Video 6	Doel Video 6 in-/uitschakelen
+	Toggle Target Video 7	Doel Video 7 in-/uitschakelen
+	Toggle Target Video 8	Doel Video 8 in-/uitschakelen
+	Toggle Track Output for All Targeted Video Tracks	Spooruitvoer voor alle gerichte videosporen in-/uitschakelen
+	Toggle Trim Type	Trimtype wisselen
+	Toggle View	Weergave wisselen
+	Track Select Backward Tool	Gereedschap Spoorselectie achterwaarts
+	Track Select Forward Tool	Gereedschap Spoorselectie voorwaarts
+	Track Selected Mask	Spoor met geselecteerd masker
+	Trim Next Edit to Playhead	Volgende bewerking tot afspeelkop trimmen
+	Trim Previous Edit to Playhead	Vorige bewerking tot afspeelkop trimmen
+	Trimming	Trimmen
+	Type Tool	Type-gereedschap
+	Unstack Clips	Clips stapeling opheffen
+	Upper First	Eerst hoger
+	VBR, 1 pass	VBR, 1 pass
+	VBR, 2 pass	VBR, 2 pass
+	CRF (constant quality)	CRF (constante kwaliteit)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Voice-overopname
+	Voiceover	Voice-over
+	WAV, stereo 48 kHz 16-bit PCM	WAV, stereo 48 kHz 16-bits PCM
+	WAV, stereo 48 kHz 24-bit PCM	WAV, stereo 48 kHz 24-bits PCM
+	Warm Tint	Warme tint
+	Warm highlights, brown shadows	Warme hooglichten, bruine schaduwen
+	Waveform Audio	Waveform Audio
+	Waveform Audio 48 kHz 16-bit	Waveform Audio 48 kHz 16-bits
+	Waveform Audio 48 kHz 24-bit	Waveform Audio 48 kHz 24-bits
+	Web & Social	Web en sociaal
+	Work Area	Werkgebied
+	Write Automation	Automatisering schrijven
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Programmamonitor inzoomen tot 100%
+	Zoom Program Monitor to Fit	Programmamonitor aanpassen aan venster
+	Zoom Source Monitor to 100%	Bronmonitor inzoomen tot 100%
+	Zoom Source Monitor to Fit	Bronmonitor aanpassen aan venster
+	Zoom Tool	Zoomgereedschap
+	with:	met:
+	Interface Language	Interfacetaal
+	System Language	Systeemtaal
+	Cinematic	Cinematisch
+	Film Emulation	Filmemulatie
+	Technical	Technisch
+	Teal Shadows, Warm Skin	Teal-schaduwen, warme huid
+	Night Exterior	Nachtbuitenopname
+	Golden Dusk	Gouden schemering
+	Steel Blue	Staalblauw
+	Hard Sun	Harde zon
+	Faded Print	Vergeelde afdruk
+	Silver Retention	Zilverbehoud
+	Cross Processed	Kruisontwikkeld
+	Warm Negative	Warm negatief
+	Neutral Mono	Neutraal mono
+	Hard Mono	Hard mono
+	Sepia Tone	Sepiatint
+	Cold Mono	Koud mono
+	Lift Shadows	Schaduwen opheffen
+	Protect Highlights	Hooglichten beschermen
+	Half Saturation	Halve verzadiging
+	Boost Vibrance	Levendigheid versterken
+	Legal Range Squeeze	Samenpersing naar wettelijk bereik
+	A boxed label with a round pointer; move the label and the pointer follows.	Een omkaderd label met een ronde aanwijzer; verplaats het label en de aanwijzer volgt.
+	A rounded tag that fits its text, with a status dot.	Een afgeronde tag die zich aan de tekst aanpast, met een statuspunt.
+	A title on a rounded card with a soft shadow.	Een titel op een afgeronde kaart met een zachte schaduw.
+	Accent Color	Accentkleur
+	Bar Color	Balkkleur
+	Box Color	Kaderkleur
+	Box Opacity	Kaderdekking
+	Callout – Pointer	Callout – Aanwijzer
+	Callout – Tag	Callout – Tag
+	Callouts	Callouts
+	Credits	Generiek
+	Dot Color	Puntkleur
+	Heading	Kop
+	Large centred title, accent rule and subtitle.	Grote gecentreerde titel, accentlijn en ondertitel.
+	Lower Third – Rule	Lower third – Lijn
+	Lower Third – Slab	Lower third – Balk
+	Lower Thirds	Lower thirds
+	Name Color	Naamkleur
+	Name Size	Naamgrootte
+	Name and role on a coloured slab that widens with the name.	Naam en functie op een gekleurde balk die met de naam meegroeit.
+	Name over a thin rule that always matches the name's width.	Naam boven een dunne lijn die altijd even breed is als de naam.
+	Pointer Color	Aanwijzerkleur
+	Role	Functie
+	Rule Color	Lijnkleur
+	Show Dot	Punt tonen
+	Show Role	Functie tonen
+	Slab Color	Balkkleur
+	Tag Color	Tagkleur
+	Title Color	Titelkleur
+	Title Size	Titelgrootte
+	Title – Boxed	Titel – Omkaderd
+	Title – Centered	Titel – Gecentreerd
+	Titles	Titels
+	Select an item to preview it	Selecteer een item om het te bekijken
+	End Credits	Eindgenerieks
+	End Credits – Roll	Eindgenerieks – Rollend
+	Ticker – Crawl	Ticker – Kruipend
+	Centred credits that roll up from below the frame and leave at the top.	Gecentreerde generieks die van onder het beeld omhoogrollen en bovenaan verdwijnen.
+	A news-style line that crawls in from the right and leaves at the left.	Een nieuwsregel die van rechts binnenkruipt en links verdwijnt.
+	out	uit
+	in	in
+	The language changed but could not be saved: {e}	De taal is gewijzigd, maar kon niet worden opgeslagen: {e}
+	no Chinese font is installed on this system; the interface stays in English	er is geen Chinees lettertype geïnstalleerd op dit systeem; de interface blijft in het Engels
+	no Korean font is installed on this system; the interface stays in English	er is geen Koreaans lettertype geïnstalleerd op dit systeem; de interface blijft in het Engels
+	no Japanese font is installed on this system; the interface stays in English	er is geen Japans lettertype geïnstalleerd op dit systeem; de interface blijft in het Engels
+	Show	Tonen
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	Audio-uitvoer mislukt: afspelen zonder geluid (controleer Instellingen > Audiohardware)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	Audio-uitvoer reageert niet: afspelen zonder geluid (controleer Instellingen > Audiohardware)
+	Clip Speed / Duration	Clipsnelheid / -duur
+	Speed:	Snelheid:
+	Reverse Speed	Omgekeerde snelheid
+	Maintain Audio Pitch	Toonhoogte van audio behouden
+	Ripple Edit, Shifting Trailing Clips	Ripple-bewerking, volgende clips verschuiven
+	About	Over
+	Contributors	Bijdragers
+	Models	Modellen
+	Main (8-bit)	Main (8-bits)
+	Main 10 (10-bit, HDR)	Main 10 (10-bits, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8-bits; Main 10 voor HDR-sequenties)
+	Encoder	Encoder
+	Hardware (H.265 has no software encoder)	Hardware (H.265 heeft geen software-encoder)
+	Hardware (AV1 has no software encoder)	Hardware (AV1 heeft geen software-encoder)
+	Text Properties	Teksteigenschappen
+	Text Box Height	Hoogte tekstvak
+	Paragraph Text	Alineatekst
+	Point Text	Puntentekst
+	Text Layer Type	Type tekstlaag
+	Text Styling	Tekststijl
+	New Color Matte	Nieuw kleurvlak
+	Color Matte Color	Kleur van kleurvlak
+	Color:	Kleur:
+	 · {time} left	· nog {time}
+	Discard take	Opname verwerpen
+	Voice-over take discarded	Voice-overopname verworpen
+	Deselect All Project Items	Alle projectitems deselecteren
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	Alle projectitems selecteren
+	Vertical Type Tool	Gereedschap Verticale tekst
+	Go to previous keyframe	Naar vorige keyframe gaan
+	Go to next keyframe	Naar volgende keyframe gaan
+	Add keyframe	Keyframe toevoegen
+	Remove keyframe	Keyframe verwijderen
+	Turn on animation and add keyframe	Animatie inschakelen en keyframe toevoegen
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Klik om te selecteren, of klik op een lege plek en sleep om met een selectiekader te selecteren. Gebruik Shift, Alt en Ctrl voor andere opties.
+	Click to zoom in; Alt-click to zoom out.	Klik om in te zoomen; Alt-klik om uit te zoomen.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Slepen: verplaatsen · Alt-klik: vloeiend/hoek · Ctrl-klik: verwijderen
+	Drag inward to round the corners	Sleep naar binnen om de hoeken af te ronden
+	Include Alpha Channel	Alfakanaal opnemen
+	Sequence Settings	Sequentie-instellingen
+	Color Management	Kleurbeheer
+	VR Properties	VR-eigenschappen
+	Editing Mode:	Bewerkingsmodus:
+	Timebase:	Tijdbasis:
+	Frame Size:	Framegrootte:
+	Pixel Aspect Ratio:	Pixelaspectverhouding:
+	Fields:	Velden:
+	Channel Format:	Kanaalindeling:
+	Number of Channels:	Aantal kanalen:
+	Preview File Format:	Bestandsindeling van voorvertoning:
+	Working Color Space:	Werkkleurruimte:
+	Projection:	Projectie:
+	Layout:	Indeling:
+	Captured View:	Vastgelegde weergave:
+	Video Previews	Videovoorvertoningen
+	No Fields (Progressive Scan)	Geen velden (progressieve scan)
+	Custom ({ratio})	Aangepast ({ratio})
+	{rate} frames/second	{rate} frames/seconde
+	{rate} fps Drop-Frame Timecode	{rate} fps drop-frame-timecode
+	{rate} fps Non Drop-Frame Timecode	{rate} fps non-drop-frame-timecode
+	{rate} fps Timecode	{rate} fps timecode
+	horizontal	horizontaal
+	vertical	verticaal
+	Scale motion effects proportionally when changing frame size	Bewegingseffecten proportioneel schalen bij wijzigen van de framegrootte
+	Maximum Bit Depth	Maximale bitdiepte
+	Maximum Render Quality	Maximale rendelkwaliteit
+	Composite in Linear Color	Samenstellen in lineaire kleur
+	Auto Tone Map Media (HDR and log into SDR)	Media automatisch tone-mappen (HDR en log naar SDR)
+	Configure…	Configureren…
+	Not supported in Toma yet	Nog niet ondersteund in Toma
+	Toma always composites in linear light	Toma stelt altijd samen in lineair licht
+	Loop marked range	Gemarkeerd bereik herhalen
+	Play Source	Bron afspelen
+	Source Play/Stop	Bron afspelen/stoppen
+	Stop Source	Bron stoppen
+	New Sequence	Nieuwe sequentie
+	Tracks	Sporen
+	tracks	sporen
+	Clear Transition	Overgang wissen
+	Set Transition Duration	Duur van overgang instellen
+	Active	Actief
+	Appearance Mode	Weergavemodus
+	Dark Theme	Donker thema
+	Light Theme	Licht thema
+	Next Appearance Mode	Volgende weergavemodus
+	Sync with system	Synchroniseren met systeem
+	UI Scale	UI-schaal
+	Auto (system)	Automatisch (systeem)
+	In	In
+	Out	Uit
+	Export Markers as CSV…	Markeringen exporteren als CSV…
+	Fill Type	Vultype
+	Gradient Angle	Verloophoek
+	Linear Gradient	Lineair verloop
+	Solid	Effen
+	GPU Rendering	GPU-rendering
+	Composite on the GPU when available	Op de GPU samenstellen indien beschikbaar
+	Text to Speech	Tekst-naar-spraak
+	Edit Narration	Voorlezing bewerken
+	Dock Panel	Paneel vastzetten
+	Undock Panel	Paneel losmaken
+	Docking Action	Vastzetactie
+	Resize floating panel	Formaat van zwevend paneel wijzigen
+	Project Notes	Projectnotities
+	Get Project Notes	Projectnotities ophalen
+	Edit Project Notes	Projectnotities bewerken
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	Notities voor dit project: taken, instructies, framenummers… Worden met het project opgeslagen.
+	Use Effect Shutter Angle	Sluiterhoek van effect gebruiken
+	Appearance Settings…	Weergave-instellingen…
+	Add to favorites	Toevoegen aan favorieten
+	Remove from favorites	Verwijderen uit favorieten
+	Compression	Compressie
+	ZIP (1 scan line)	ZIP (1 scanlijn)
+	ZIP (16 scan lines)	ZIP (16 scanlijnen)
+	Safe graphics mode: {mode}	Veilige grafische modus: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	Een eerdere start is mislukt met de standaard grafische instellingen. Het bijwerken van het grafische stuurprogramma lost dit meestal op.
+	Use Default Graphics	Standaardafbeelding gebruiken
+	The default graphics are used from the next start.	Bij de volgende start wordt de standaardafbeelding gebruikt.
+	DirectX 12 only	Alleen DirectX 12
+	software rendering	softwarerendering
+	integrated GPU	geïntegreerde GPU
+	Label Color Presets	Voorinstellingen voor labelkleuren
+	{name} (Modified)	{name} (gewijzigd)
+	Revert to the preset's colors and names	Terug naar de kleuren en namen van de preset
+	Import a preset file…	Een presetbestand importeren…
+	Export the labels to a preset file…	De labels exporteren naar een presetbestand…
+	Show the presets folder	De presetmap tonen
+	Delete this preset	Deze preset verwijderen
+	Saves this session's log and shows it in your file manager.	Slaat het logboek van deze sessie op en toont het in je bestandsbeheer.
+	Shows a report on this computer.	Toont een rapport over deze computer.
+	Shows the version, community links and credits in a Toma window.	Toont de versie, communitylinks en vermeldingen in een Toma-venster.
+	Couldn't open your web browser	Kan je webbrowser niet openen
+	Open this address in your browser yourself:	Open dit adres zelf in je browser:
+	Reset Interface Zoom	Interfacezoom herstellen
+	Track Color	Spoorkleur
+	Open a sequence to search its graphics	Open een sequentie om de graphics ervan te doorzoeken
+	No text graphics in this sequence. Add text with the Type tool.	Geen tekstgraphics in deze sequentie. Voeg tekst toe met het gereedschap Tekst.
+	No matching text.	Geen overeenkomende tekst.
+	Edit Marker…	Markering bewerken…
+	In:	In:
+	Marker Color:	Markeringskleur:
+	Options:	Opties:
+	Comment Marker	Opmerkingsmarkering
+	Chapter Marker	Hoofdstukmarkering
+	Segmentation Marker	Segmentatiemarkering
+	Web Link	Weblink
+	Flash Cue Point	Flash-cuepunt
+	Invalid duration: {error}	Ongeldige duur: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) heeft een hardware-encoder nodig (NVENC op NVIDIA-GPU's, VideoToolbox op macOS); er is er geen gevonden op deze computer en Toma heeft nog geen software-H.265-encoder. Kies in plaats daarvan H.264 of ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 heeft een hardware-encoder nodig; er is er geen gevonden op deze computer en Toma heeft nog geen software-AV1-encoder.
+	Enter a positive duration within the supported speed range.	Voer een positieve duur in binnen het ondersteunde snelheidsbereik.
+	Show Video Names	Videonamen tonen
+	Show Audio Names	Audionamen tonen
+	Video Names	Videonamen
+	Audio Names	Audionamen
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	De controleserver is uitgeschakeld: TOMA_CONTROL_TOKEN moet 64 willekeurige hexadecimale tekens bevatten (zie docs/control-protocol.md)
+	Clip Mismatch Warning	Waarschuwing: clip komt niet overeen
+	This clip does not match the sequence settings.	Deze clip komt niet overeen met de sequentie-instellingen.
+	Clip: {settings}	Clip: {settings}
+	Sequence: {settings}	Sequentie: {settings}
+	Change the sequence to match the clip's settings?	De sequentie wijzigen zodat deze overeenkomt met de instellingen van de clip?
+	Change Sequence Settings	Sequentie-instellingen wijzigen
+	Keep Existing Settings	Bestaande instellingen behouden
+	Temporal Interpolation	Temporele interpolatie
+	Select items to clear	Selecteer items om te wissen
+	Opens in your web browser: {url}	Wordt geopend in je webbrowser: {url}
+	A range marker needs a positive duration	Een bereikmarkering heeft een positieve duur nodig
+	Add Custom Color	Aangepaste kleur toevoegen
+	Add and apply	Toevoegen en toepassen
+	Add color	Kleur toevoegen
+	Add custom color	Aangepaste kleur toevoegen
+	Add custom color…	Aangepaste kleur toevoegen…
+	Author	Auteur
+	Chapter	Hoofdstuk
+	Choose Color…	Kleur kiezen…
+	Choose color with system picker	Kleur kiezen met de systeemkleurkiezer
+	Color picker	Kleurkiezer
+	Color selected markers	Geselecteerde markeringen kleuren
+	Custom Color…	Aangepaste kleur…
+	Delete Marker	Markering verwijderen
+	Delete selected markers	Geselecteerde markeringen verwijderen
+	Edit Custom Color	Aangepaste kleur bewerken
+	Edit Marker	Markering bewerken
+	Edit color	Kleur bewerken
+	Editing or removing a swatch leaves assigned colors unchanged.	Het bewerken of verwijderen van een staal laat toegewezen kleuren ongewijzigd.
+	Enter six hex digits, for example FF80C0.	Voer zes hexadecimale cijfers in, bijvoorbeeld FF80C0.
+	Hex	Hex
+	Hex color	Hex-kleur
+	Manage Colors	Kleuren beheren
+	Manage Colors…	Kleuren beheren…
+	Marker owner is unavailable	Eigenaar van de markering is niet beschikbaar
+	No markers	Geen markeringen
+	No matching markers	Geen overeenkomende markeringen
+	No saved colors	Geen opgeslagen kleuren
+	No sequence open	Geen sequentie geopend
+	No source clip open	Geen bronclip geopend
+	Notes	Notities
+	Project Colors	Projectkleuren
+	Range marker	Bereikmarkering
+	Remove saved color	Opgeslagen kleur verwijderen
+	Save color	Kleur opslaan
+	Search markers	Markeringen zoeken
+	Search name, notes, author	Zoek op naam, notities, auteur
+	Select all	Alles selecteren
+	Select all visible markers	Alle zichtbare markeringen selecteren
+	Sequence: {name}	Sequentie: {name}
+	Source: {name}	Bron: {name}
+	Source: {name} (shared source markers)	Bron: {name} (gedeelde bronmarkeringen)
+	System color picker unavailable: {error}	Systeemkleurkiezer niet beschikbaar: {error}
+	Time is outside the supported range	Tijd valt buiten het ondersteunde bereik
+	{count} selected	{count} geselecteerd
+	Remove Custom Color	Aangepaste kleur verwijderen
+	Edit Markers	Markeringen bewerken
+	Delete Markers	Markeringen verwijderen
+	Marker changed or was removed. Reopen it to continue.	De markering is gewijzigd of verwijderd. Open deze opnieuw om verder te gaan.
+	URL	URL
+	Open Link	Link openen
+	Opens this address in your web browser	Opent dit adres in je webbrowser
+	Enter a valid HTTP or HTTPS URL without credentials	Voer een geldige HTTP- of HTTPS-URL in zonder inloggegevens
+	Previous	Vorige
+	Next	Volgende
+	Enter a valid HH:MM:SS:FF timecode	Voer een geldige timecode in als UU:MM:SS:FF
+	Open Presets Folder	Presetmap openen
+	Scan Presets Folder	Presetmap scannen
+	From preset file:	Uit presetbestand:
+	No presets folder: the app has no data directory	Geen presetmap: de app heeft geen gegevensmap
+	Imported {n} preset(s)	{n} preset(s) geïmporteerd
+	Imported {n} preset(s); {skipped} skipped	{n} preset(s) geïmporteerd; {skipped} overgeslagen
+	Imported {n} preset(s); {warnings} with unsupported parameters	{n} preset(s) geïmporteerd; {warnings} met niet-ondersteunde parameters
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	{n} preset(s) geïmporteerd; {skipped} overgeslagen, {warnings} met niet-ondersteunde parameters
+	Imported {n} preset(s); not imported: {error}	{n} preset(s) geïmporteerd; niet geïmporteerd: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Presetbibliotheek bijgewerkt: {imported} geladen, {removed} verwijderd
+	Preset library updated	Presetbibliotheek bijgewerkt
+	Preset library is up to date	Presetbibliotheek is up-to-date
+	High 10	High 10
+	10-bit color	10-bits kleur
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	Elk frame een keyframe (geschikt voor bewerking, grotere bestanden)
+	H.264 High 10 Master	H.264 High 10 Master
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bits 4:2:0) in de grootte van de sequentie, constante kwaliteit CRF 16, AAC 320 kbps; een 10-bits master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bits 4:2:0, elk frame een keyframe), CRF 12, AAC 320 kbps; een tussenformaat geschikt voor bewerking
+	List Color Grading Presets	Presets voor kleurcorrectie weergeven
+	Apply Color Grading Preset	Preset voor kleurcorrectie toepassen
+	Color Grading Preset Thumbnails	Miniaturen van presets voor kleurcorrectie
+	Toggle Color Grading Section	Sectie Kleurcorrectie in-/uitschakelen
+	Color Grading Section	Sectie Kleurcorrectie
+	Read Video Scopes	Videoscopes uitlezen
+	New project	Nieuw project
+	Open project…	Project openen…
+	Recent projects	Recente projecten
+	Import media	Media importeren
+	Main Menu	Hoofdmenu
+	Minimize	Minimaliseren
+	Maximize	Maximaliseren
+	Open-source video editing in pure Rust.	Open-source videobewerking in puur Rust.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	Onderdeel van Nodalia. MIT OR Apache-2.0. Lettertypen: Inter, Noto Serif en JetBrains Mono (SIL OFL 1.1). Pictogrammen: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	Zoekt naar een nieuwere Toma-versie en biedt aan om bij te werken.
+	This preference is not available yet.	Deze voorkeur is nog niet beschikbaar.
+	Project saved to {path}	Project opgeslagen in {path}
+	Copy of the project saved to {path}	Kopie van het project opgeslagen in {path}
+	Add Track	Spoor toevoegen
+	Delete Track	Spoor verwijderen
+	Set as Default Transition	Instellen als standaardovergang
+	Caption Export Settings	Exportinstellingen voor ondertitels
+	Caption Track	Ondertitelspoor
+	Exported {path} as {format}, from its file extension	{path} geëxporteerd als {format}, op basis van de bestandsextensie
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} bestaat al, dus er is niets geëxporteerd. Kies het bestand in het opslagvenster om het te vervangen.
+	Cube LUT	Cube-LUT
+	Export .cube…	.cube exporteren…
+	Exported {path}; not in the LUT: {effects}	{path} geëxporteerd; niet in de LUT: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Responsive ontwerp – Tijd remapt de laagkeyframes van de graphic; clipeffecten zoals Dekking en Beweging behouden de mediatijd
+	Ticked attributes are removed from the selected clips.	Aangevinkte attributen worden verwijderd uit de geselecteerde clips.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Indien ingeschakeld is GIF-transparantie aan/uit: alfa onder 128 is transparant; 128 en hoger is ondoorzichtig.
+	1 frame ({seconds} s)	1 frame ({seconds} s)
+	{frames} frames ({seconds} s)	{frames} frames ({seconds} s)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	Bron In/Uit is slechts 1 frame. Kies Volledige bron om de hele sequentie te exporteren.
+	Check for Updates…	Controleren op updates…
+	Delete Clips	Clips verwijderen
+	Desktop's own	Die van het bureaublad
+	Full Screen Program Monitor	Programmamonitor op volledig scherm
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 9:16 staand, geschaald tot vulling, VBR 1 pass, 10 Mbps, luidheid genormaliseerd naar −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 9:16 staand, geschaald tot vulling, VBR 1 pass, 12 Mbps, luidheid genormaliseerd naar −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 9:16 staand, geschaald tot vulling, VBR 1 pass, 8 Mbps, luidheid genormaliseerd naar −14 LUFS
+	Highlight Balance	Balans van hooglichten
+	Highlight Hue	Tint van hooglichten
+	Highlight Level	Niveau van hooglichten
+	Highlight Softness	Zachtheid van hooglichten
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	Heldere delen wegkeyen
+	Midtone Balance	Balans van middentonen
+	Midtone Hue	Tint van middentonen
+	Midtone Level	Niveau van middentonen
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	Beginpunt van werkgebiedbalk instellen
+	Set Work Area Bar Out Point	Eindpunt van werkgebiedbalk instellen
+	Shadow Balance	Balans van schaduwen
+	Shadow Hue	Tint van schaduwen
+	Shadow Level	Niveau van schaduwen
+	Shadow Softness	Zachtheid van schaduwen
+	Shadow Threshold	Drempel van schaduwen
+	Three-Way Color Corrector	Driewegs-kleurcorrector
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	Tijdnotatie
+	Tonal Range	Tonaal bereik
+	Window Controls	Vensterknoppen
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	Lower third – Minimaal
+	Lower Third – Split	Lower third – Gesplitst
+	Title – Opening	Titel – Opening
+	Title – Chapter	Titel – Hoofdstuk
+	Title – Quote	Titel – Citaat
+	Callout – Location	Callout – Locatie
+	Callout – Info Card	Callout – Infokaart
+	End Credits – Thank You	Eindgenerieks – Bedankt
+	A name and role beside a thin vertical rule, with no background.	Een naam en functie naast een dunne verticale lijn, zonder achtergrond.
+	Name on a dark slab with the role on a light one below; both widen with their text.	Naam op een donkere balk met de functie op een lichte balk eronder; beide worden breder met hun tekst.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	Een links uitgelijnde openingstitel met een kicker erboven, een korte lijn en een tagline.
+	A chapter card: small label, large number, short rule and the chapter name.	Een hoofdstukkaart: klein label, groot nummer, korte lijn en de hoofdstuknaam.
+	A centred quote in italics with a large opening mark and its author.	Een gecentreerd citaat in cursief met een groot openingsteken en de auteur.
+	A place name and a detail line on a rounded card with a marker dot.	Een plaatsnaam en een detailregel op een afgeronde kaart met een markeringspunt.
+	A heading and a short fact on a rounded card that fits its text.	Een kop en een kort feit op een afgeronde kaart die zich aan de tekst aanpast.
+	A still closing card: a thank-you, a short rule and a parting line.	Een stilstaande slotkaart: een bedankje, een korte lijn en een afscheidsregel.
+	Body	Hoofdtekst
+	Card Color	Kaartkleur
+	Details	Details
+	Kicker	Kicker
+	Mark Color	Markeringskleur
+	Message	Bericht
+	Message Size	Berichtgrootte
+	Name Slab Color	Kleur van naambalk
+	Number	Nummer
+	Place	Plaats
+	Quote	Citaat
+	Quote Color	Citaatkleur
+	Quote Size	Citaatgrootte
+	Role Color	Kleur van functie
+	Role Slab Color	Kleur van functiebalk
+	Tagline	Tagline
+	Add pause	Pauze toevoegen
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	Met Pauze toevoegen wordt [pause 1s] ingevoegd. Wijzig het getal voor een langere of kortere pauze, bijvoorbeeld [pause 500ms] of [pause 2s].
+	Add to timeline	Aan tijdlijn toevoegen
+	Basic voices (built in)	Basisstemmen (ingebouwd)
+	Cannot check export destination: {e}	Kan de exportbestemming niet controleren: {e}
+	Depth:	Diepte:
+	Download	Downloaden
+	Download natural voices ({mb} MB)…	Natuurlijke stemmen downloaden ({mb} MB)…
+	Download of the natural voices failed: {e}	Downloaden van de natuurlijke stemmen mislukt: {e}
+	Download the natural voices? {mb} MB, once.	De natuurlijke stemmen downloaden? {mb} MB, eenmalig.
+	Editing the selected narration	De geselecteerde voorlezing bewerken
+	Exported frame to {path}	Frame geëxporteerd naar {path}
+	Extra high	Extra hoog
+	Extra low	Extra laag
+	Format:	Indeling:
+	Frame time: {time}	Frametijd: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	Van {source} en github.com/cmusphinx/cmudict (uitspraken). Licentie: {licence}. Elk bestand wordt gecontroleerd aan de hand van een vastgezette SHA-256.
+	Hear this voice	Deze stem beluisteren
+	Import into project	In project importeren
+	Keep existing file	Bestaand bestand behouden
+	Narration added on an audio track	Voorlezing toegevoegd op een audiospoor
+	Narration added on {track}	Voorlezing toegevoegd op {track}
+	Narration updated	Voorlezing bijgewerkt
+	Natural voices	Natuurlijke stemmen
+	Natural voices installed	Natuurlijke stemmen geïnstalleerd
+	Natural voices need a one-time download.	Natuurlijke stemmen vereisen een eenmalige download.
+	New narration	Nieuwe voorlezing
+	Pace	Tempo
+	Path:	Pad:
+	Synthesizing narration…	Voorlezing wordt gesynthetiseerd…
+	Synthesizing…	Synthetiseren…
+	Text to Speech: {e}	Tekst-naar-spraak: {e}
+	This file already exists: {path}	Dit bestand bestaat al: {path}
+	Type what you want the voice to say	Typ wat de stem moet zeggen
+	Vocal pitch	Stemhoogte
+	{bits} Bit	{bits} bits
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (download)
+	Includes work by other open-source authors (see NOTICE).	Bevat werk van andere open-sourceauteurs (zie NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, geen telemetrie.
+	Part of the Nodalia suite of open creative tools.	Onderdeel van de Nodalia-suite van open creatieve tools.

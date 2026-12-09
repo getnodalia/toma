@@ -3868,3 +3868,6 @@
 	{name} (download)	{name} (téléchargement)
 	Temporal Interpolation	Interpolation temporelle
 	Select items to clear	Sélectionnez les éléments à effacer
+	Includes work by other open-source authors (see NOTICE).	Inclut des travaux d'autres auteurs open source (voir NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, sans télémétrie.
+	Part of the Nodalia suite of open creative tools.	Fait partie de la suite Nodalia d'outils créatifs ouverts.

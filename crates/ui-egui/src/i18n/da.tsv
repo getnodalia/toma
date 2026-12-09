@@ -1,0 +1,3837 @@
+# Danish (da) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	Om Toma
+	Add Audio Submix Track	Tilføj lydsubmixspor
+	Add Caption at Playhead	Tilføj undertekst ved afspilningshovedet
+	Add Chapter Marker…	Tilføj kapitelmarkør…
+	Add Edit	Tilføj klippunkt
+	Add Edit to All Tracks	Tilføj klippunkt på alle spor
+	Add Flash Cue Marker…	Tilføj Flash-cuemarkør…
+	Add Frame Hold	Tilføj fastfrysning af billede
+	Add Guide…	Tilføj hjælpelinje…
+	Add Marker	Tilføj markør
+	Add New Caption Track…	Tilføj nyt undertekstspor…
+	Add Range Marker	Tilføj områdemarkør
+	Add Range Marker to In and Out	Tilføj områdemarkør til start og slut
+	Add Tracks…	Tilføj spor…
+	Adjustment Layer…	Justeringslag…
+	Align to Selection	Juster til markering
+	Align to Video Frame	Justér til videobillede
+	Align to Video Frame as Group	Justér til videobillede som gruppe
+	All Panels	Alle paneler
+	Alpha	Alfa
+	Appearance	Udseende
+	Appearance…	Udseende…
+	Apply Audio Transition	Anvend lydovergang
+	Apply Default Transitions to Selection	Anvend standardovergange på markering
+	Apply Video Transition	Anvend videoovergang
+	Arrange	Arrangér
+	Nodalia Website	Nodalia-websted
+	Assembly	Samling
+	Attach Proxies…	Tilknyt proxyer…
+	Audio Channels…	Lydkanaler…
+	Audio Clip Mixer	Lydklipmixer
+	Audio Gain…	Lydforstærkning…
+	Audio Hardware…	Lydhardware…
+	Audio In	Lydinput
+	Audio Meters	Lydmålere
+	Audio Options	Lydindstillinger
+	Audio Out	Lydoutput
+	Audio Track Mixer	Lydsporsmixer
+	Audio Waveform	Lydbølgeform
+	Auto Save…	Automatisk gemning…
+	Automate to Sequence…	Automatisér til sekvens…
+	Bars and Tone…	Farvebjælker og tone…
+	Bin	Mappe
+	Bin From Selection	Mappe fra markering
+	Black Video…	Sort video…
+	Blue	Blå
+	Bottom	Nederst
+	Breakout to Mono	Opdel til mono
+	Bring Forward	Flyt fremad
+	Bring to Front	Placér forrest
+	Brown	Brun
+	Captions	Undertekster
+	Captions and Graphics	Undertekster og grafik
+	Captions…	Undertekster…
+	Caribbean	Caribisk
+	Center at Cut	Centrér ved klip
+	Start at Cut	Start ved klip
+	End at Cut	Slut ved klip
+	Custom Start	Brugerdefineret start
+	Center Horizontally	Centrér vandret
+	Center Vertically	Centrér lodret
+	Cerulean	Cerulean
+	Clear	Ryd
+	Clear Guides	Ryd hjælpelinjer
+	Clear In	Ryd startpunkt
+	Clear In and Out	Ryd start- og slutpunkt
+	Clear Markers	Ryd markører
+	Clear Out	Ryd slutpunkt
+	Clear Selected Marker	Ryd valgt markør
+	Close	Luk
+	Close All Other Projects	Luk alle andre projekter
+	Close All Projects	Luk alle projekter
+	Close Gap	Luk hul
+	Close Project	Luk projekt
+	Color Management…	Farvestyring…
+	Color Matte…	Farvebaggrund…
+	Comparison View	Sammenligningsvisning
+	Composite Video	Sammensat video
+	Consolidate Duplicates	Konsolidér dubletter
+	Copy	Kopiér
+	Copy Paste Includes Sequence Markers	Kopiering og indsættelse omfatter sekvensmarkører
+	Create Captions from Transcript…	Opret undertekster fra transskription…
+	Create Multi-Camera Source Sequence…	Opret multikamerakildesekvens…
+	Create Proxies…	Opret proxyer…
+	Cut	Klip
+	Darkest	Mørkeste
+	Delete Render Files	Slet renderingsfiler
+	Delete Render Files In to Out	Slet renderingsfiler fra start til slut
+	Delete Tracks…	Slet spor…
+	Delete Transcript	Slet transskription
+	Demo Footage	Demooptagelser
+	Demo Project	Demoprojekt
+	Sample Film Project	Eksempelfilmprojekt
+	Deselect All	Fravælg alle
+	Detach Proxies	Frakobl proxyer
+	Display Mode	Visningstilstand
+	Distribute	Fordel
+	Distribute Horizontally	Fordel vandret
+	Distribute Space Horizontally	Fordel afstand vandret
+	Distribute Space Vertically	Fordel afstand lodret
+	Distribute Vertically	Fordel lodret
+	Duplicate	Duplikér
+	Dynamic Audio Waveforms	Dynamiske lydbølgeformer
+	Edit	Redigér
+	Edit Offline…	Rediger offline…
+	Edit Original	Redigér original
+	Edit Subclip…	Rediger underklip…
+	Editing	Redigering
+	Effect Controls	Effektkontroller
+	Effects	Effekter
+	Ellipse	Ellipse
+	Enable	Aktivér
+	Enable Remix	Aktivér remix
+	Essential Graphics	Essential Graphics
+	Essential Sound	Essential Sound
+	Events	Hændelser
+	Export	Eksportér
+	Export As Motion Graphics Template…	Eksportér som skabelon til bevægelsesgrafik…
+	Extract	Udtræk
+	Extract Audio	Udtræk lyd
+	Field Options…	Feltindstillinger…
+	File	Filer
+	File…	Fil…
+	Fill frame	Udfyld billedet
+	Toma Help…	Toma-hjælp…
+	Toma on GitHub	Toma på GitHub
+	Toma on getnodalia.com	Toma på getnodalia.com
+	Find Next	Find næste
+	Find…	Find…
+	Fit	Tilpas
+	Fit to frame	Tilpas til billede
+	Flatten	Fladgør
+	Forest	Skov
+	Frame Blending	Billedblanding
+	Frame Hold Options…	Fastfrysningsindstillinger…
+	Frame Sampling	Billedsampling
+	From Bin	Fra mappe
+	From Source Monitor	Fra kildemonitor
+	From Source Monitor, Match Frame	Fra kildemonitor, match billede
+	From file…	Fra fil…
+	Full	Fuld
+	Generate Audio Waveform	Generér lydbølgeform
+	Get Media File Properties for	Hent mediefilegenskaber for
+	Go to Gap	Gå til hul
+	Go to In	Gå til start
+	Go to Next Caption Segment	Gå til næste undertekstsegment
+	Go to Next Marker	Gå til næste markør
+	Go to Out	Gå til slut
+	Go to Previous Caption Segment	Gå til forrige undertekstsegment
+	Go to Previous Marker	Gå til forrige markør
+	Go to Split	Gå til deling
+	Graphics and Titles	Grafik og titler
+	Graphics…	Grafik…
+	Green	Grøn
+	Group	Gruppér
+	Guide Templates	Hjælpelinjeskabeloner
+	Help	Hjælp
+	Hide All Caption Tracks	Skjul alle undertekstspor
+	High Quality Playback	Afspilning i høj kvalitet
+	History	Historik
+	Delete Redoable Actions	Slet handlinger, der kan gentages
+	Clear History	Ryd historik
+	Delete the dimmed actions after the current state? They cannot be redone.	Vil du slette de nedtonede handlinger efter den aktuelle tilstand? De kan ikke gentages.
+	Import From	Importér fra
+	Import Image Sequence…	Importér billedsekvens…
+	Import from Media Browser	Importér fra mediebrowser
+	Import…	Importér…
+	Info	Info
+	Ingest Settings…	Indlæsningsindstillinger…
+	Insert	Indsæt
+	Insert Frame Hold Segment	Indsæt fastfrysningssegment
+	Install Motion Graphics Template…	Installér skabelon til bevægelsesgrafik…
+	Interpret Footage…	Tolk materiale…
+	Join the Nodalia Discord…	Deltag i Nodalia Discord…
+	Keyboard Shortcuts…	Tastaturgenveje…
+	Label	Etiket
+	Labels…	Etiketter…
+	Language	Sprog
+	Lavender	Lavendel
+	Learning	Læring
+	Left	Venstre
+	Libraries	Biblioteker
+	Lift	Løft
+	Light	Lys
+	Link	Link
+	Link Media…	Link medier…
+	Refresh Changed Media	Opdatér ændrede medier
+	Linked Selection	Linket markering
+	Lock Guides	Lås hjælpelinjer
+	Color Grading	Farvegradering
+	Video Scopes	Videoskoper
+	Magnification	Forstørrelse
+	Make Offline…	Gør offline…
+	Make Subclip…	Opret underklip…
+	Make Subsequence	Opret delsekvens
+	Manage Guides…	Administrér hjælpelinjer…
+	Mark Clip	Marker klip
+	Mark In	Marker start
+	Mark Out	Marker slut
+	Mark Selection	Marker markering
+	Mark Split	Marker deling
+	Markers	Markører
+	Match Frame	Match billede
+	Media Analysis & Transcription…	Medieanalyse og transskription…
+	Media Browser	Mediebrowser
+	Media Cache…	Mediecache…
+	Media…	Medier…
+	Medium	Mellem
+	Memory…	Hukommelse…
+	Merge Clips…	Flet klip…
+	Metadata	Metadata
+	Modify	Rediger
+	Motion Graphics Template…	Skabelon til bevægelsesgrafik…
+	Multi-Camera	Multikamera
+	Multi-Camera View	Multikameravisning
+	Nest…	Indlejr…
+	New	Ny
+	New Layer	Nyt lag
+	New Project Panel	Nyt projektpanel
+	Next in Sequence	Næste i sekvens
+	Next in Track	Næste i spor
+	Normalize Mix Track…	Normalisér mixspor…
+	Offline File…	Offlinefil…
+	Open Project…	Åbn projekt…
+	Open Recent	Åbn seneste
+	Clear Recent Files	Ryd seneste filer
+	Recent	Seneste
+	Optical Flow	Optisk flow
+	Overwrite	Overskriv
+	Paste	Indsæt
+	Paste Attributes…	Indsæt attributter…
+	Paste Insert	Indsæt med indsættelse
+	Paused Resolution	Opløsning ved pause
+	Playback Resolution	Afspilningsopløsning
+	Playback…	Afspilning…
+	Plugins…	Plugins…
+	Polygon	Polygon
+	Preferences	Præferencer
+	Previous in Sequence	Forrige i sekvens
+	Previous in Track	Forrige i spor
+	Program	Program
+	Progress	Fremdrift
+	Project	Projekt
+	Project Manager…	Projektstyring…
+	Project Settings	Projektindstillinger
+	Project…	Projekt…
+	Properties	Egenskaber
+	Purple	Lilla
+	Reconnect Full Resolution Media…	Genopret forbindelse til medier i fuld opløsning…
+	Recover Unsaved Changes…	Gendan ikke-gemte ændringer…
+	Rectangle	Rektangel
+	Red	Rød
+	Redo	Gentag
+	Reference Monitor	Referencemonitor
+	Remix	Remix
+	Remix Properties…	Remix-egenskaber…
+	Remove Attributes…	Fjern attributter…
+	Remove Filler Words	Fjern fyldord
+	Remove Pauses	Fjern pauser
+	Remove Unused	Fjern ubrugte
+	Rename…	Omdøb…
+	Render Audio	Rendér lyd
+	Render Effects In to Out	Rendér effekter fra start til slut
+	Render In to Out	Rendér fra start til slut
+	Render Selection	Rendér markering
+	Replace Fonts in Projects…	Erstat skrifttyper i projekter…
+	Replace With Clip	Erstat med klip
+	Report an Issue…	Rapportér et problem…
+	Reset All Parameters	Nulstil alle parametre
+	Reset Duration	Nulstil varighed
+	Reset to Saved Layout	Nulstil til gemt layout
+	Restore Captions from Source Clip	Gendan undertekster fra kildeklip
+	Reveal Log Files…	Vis logfiler…
+	Reverse Match Frame	Omvendt match billede
+	Revert	Vend tilbage
+	Revert Remix	Fortryd remix
+	Review	Gennemse
+	Right	Højre
+	Ripple Delete	Slet med sammenfald
+	Ripple Delete Head Frame	Slet første billede med sammenfald
+	Ripple Sequence Markers	Sekvensmarkører med sammenfald
+	Rose	Rosa
+	Safe Margins	Sikre marginer
+	Save	Gem
+	Save All	Gem alle
+	Save As…	Gem som…
+	Save Guides as Template…	Gem hjælpelinjer som skabelon…
+	Save a Copy…	Gem en kopi…
+	Save as Template…	Gem som skabelon…
+	Scale to Frame Size	Skaler til billedstørrelse
+	Scene Edit Detection…	Scenegenkendelse…
+	Scratch Disks…	Arbejdsdiske…
+	Search Bin	Søg i mappe
+	Select	Markér
+	Select All	Markér alt
+	Select All Matching	Markér alle matchende
+	Select Label Group	Markér etiketgruppe
+	Select Next Graphic	Markér næste grafik
+	Select Next Layer	Markér næste lag
+	Select Previous Graphic	Markér forrige grafik
+	Select Previous Layer	Markér forrige lag
+	Selection Follows Playhead	Markering følger afspilningshoved
+	Selection as Toma Project…	Markering som Toma-projekt…
+	Selection…	Markering…
+	Send Backward	Flyt bagud
+	Send to Back	Placér bagest
+	Sequence	Sekvens
+	Sequence From Clip	Sekvens fra klip
+	Sequence Settings…	Sekvensindstillinger…
+	Sequence…	Sekvens…
+	Show Active Caption Tracks Only	Vis kun aktive undertekstspor
+	Show All Caption Tracks	Vis alle undertekstspor
+	Show All Marker Colors	Vis alle markørfarver
+	Show Duplicate Frame Markers	Vis markører for duplikerede billeder
+	Show Guides	Vis hjælpelinjer
+	Show Rulers	Vis linealer
+	Show Through Edits	Vis gennem klip
+	Simplify Sequence…	Forenkl sekvens…
+	Snap in Program Monitor	Fastgør i programmonitor
+	Snap in Timeline	Fastgør i tidslinje
+	Source	Kilde
+	Source Settings…	Kildeindstillinger…
+	Speed/Duration…	Hastighed/varighed…
+	Synchronize…	Synkroniser…
+	System Compatibility Report…	Rapport om systemkompatibilitet…
+	Tan	Gulbrun
+	Teal	Blågrøn
+	Text	Tekst
+	Time Interpolation	Tidsinterpolation
+	Timecode	Timecode
+	Timecode…	Timecode…
+	Timeline	Tidslinje
+	Timeline…	Tidslinje…
+	Toggle Proxies	Slå proxyer til/fra
+	Tools	Værktøjer
+	Top	Øverst
+	Transcribe Sequence…	Transskribér sekvens…
+	Transcribe…	Transskribér…
+	Transcript	Transskription
+	Transparency Grid	Gennemsigtighedsgitter
+	Transparent Video…	Transparent video…
+	Trim Edit	Trimredigering
+	Trim…	Trim…
+	Undo	Fortryd
+	Ungroup	Opdel gruppe
+	Universal Counting Leader…	Universel nedtællingsstart…
+	Update Metadata…	Opdatér metadata…
+	Upgrade Caption to Graphic	Opgradér undertekst til grafik
+	Upgrade to Source Graphic	Opgradér til kildegrafik
+	Vertical Text	Lodret tekst
+	Video In	Videoinput
+	Video Options	Videoindstillinger
+	Video Out	Videooutput
+	Video and Audio Waveform Split	Deling af video- og lydbølgeform
+	View	Vis
+	Violet	Violet
+	Window	Vindue
+	Workspaces	Arbejdsområder
+	Yellow	Gul
+	Zoom In	Zoom ind
+	Zoom Out	Zoom ud
+	Zoom to Sequence	Zoom til sekvens
+	Home	Hjem
+	Import	Importér
+	{name} - Edited	{name} – redigeret
+	Full screen	Fuld skærm
+	Volume	Volumen
+	Master volume: use the Audio Track Mixer	Mastervolumen: brug lydsmixeren
+	Search	Søg
+	Quick Export	Hurtig eksport
+	Join the Nodalia Discord (discord.gg/artcraft)	Deltag i Nodalia Discord (discord.gg/artcraft)
+	Cancel	Annullér
+	OK	OK
+	Interpret Footage	Tolk materiale
+	Color Management · {n} item	Farvestyring · {n} element
+	Color Management · {n} items	Farvestyring · {n} elementer
+	Media colour space (from file metadata): {detected}	Mediefarverum (fra filens metadata): {detected}
+	Override media colour space:	Tilsidesæt mediefarverum:
+	Use file metadata	Brug filens metadata
+	Sequence Color Management	Sekvensfarvestyring
+	Working Color Space	Arbejdsfarverum
+	Wide gamut color (composite in BT.2020)	Bred farveskala (sammensæt i BT.2020)
+	Auto tone map media (HDR and log into SDR)	Automatisk tonemapping af medier (HDR og log til SDR)
+	Audio Gain	Lydforstærkning
+	Set Gain to:	Indstil forstærkning til:
+	Adjust Gain by:	Juster forstærkning med:
+	Normalize Max Peak to:	Normalisér maks. peak til:
+	Normalize All Peaks to:	Normalisér alle peaks til:
+	Peak Amplitude: {peak}	Peakamplitude: {peak}
+	Standard	Standard
+	Adaptive	Adaptiv
+	Mono	Mono
+	Stereo	Stereo
+	Add Tracks	Tilføj spor
+	Amount	Mængde
+	Placement	Placering
+	Track type	Sportype
+	Add video tracks	Tilføj videospor
+	Add audio tracks	Tilføj lydspor
+	Add audio submix tracks	Tilføj lydsubmixspor
+	After {name}	Efter {name}
+	Before First Track	Før første spor
+	Delete Tracks	Slet spor
+	Video Tracks	Videospor
+	Audio Tracks	Lydspor
+	Delete Video Tracks	Slet videospor
+	Delete Audio Tracks	Slet lydspor
+	All Empty Tracks	Alle tomme spor
+	Caption Tracks	Undertekstspor
+	Delete Caption Tracks	Slet undertekstspor
+	Delete Caption Track	Slet undertekstspor
+	Delete Empty Caption Tracks	Slet tomme undertekstspor
+	Version {version}	Version {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	En ikke-lineær videoeditor i ren Rust, udviklet fra bunden. En del af Nodalia-familien.
+	Join the Nodalia Discord	Deltag i Nodalia Discord
+	Source code on GitHub	Kildekode på GitHub
+	Report an issue	Rapportér et problem
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Skrifttyper: Inter, Noto Serif og JetBrains Mono (SIL OFL 1.1).
+	just now	lige nu
+	{n} s ago	for {n} sek. siden
+	{n} min ago	for {n} min. siden
+	{n} h ago	for {n} t. siden
+	All Events	Alle hændelser
+	Warnings and Errors	Advarsler og fejl
+	Errors Only	Kun fejl
+	Clear All	Ryd alle
+	No events.	Ingen hændelser.
+	Show finished jobs	Vis afsluttede job
+	Cancelled	Annulleret
+	Failed: {e}	Mislykkedes: {e}
+	Done	Færdig
+	No background jobs.	Ingen baggrundsjob.
+	Recover Unsaved Changes	Gendan ikke-gemte ændringer
+	Untitled	Uden navn
+	Toma was closed while “{name}” had unsaved changes.	Toma blev lukket, mens “{name}” havde ikke-gemte ændringer.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma blev uventet afsluttet, mens “{name}” havde ikke-gemte ændringer.
+	Recover unsaved changes from {when}?	Gendan ikke-gemte ændringer fra {when}?
+	The project had not been saved yet.	Projektet var ikke blevet gemt endnu.
+	{n} sessions have unsaved changes:	{n} sessioner har ikke-gemte ændringer:
+	Discard	Kassér
+	Recover	Gendan
+	Not Now	Ikke nu
+	Are you sure you want to discard your changes to '{file}'?	Er du sikker på, at du vil kassere dine ændringer i ’{file}’?
+	Replace File	Erstat fil
+	“{file}” already exists in “{folder}”. Do you want to replace it?	“{file}” findes allerede i “{folder}”. Vil du erstatte den?
+	Replace	Erstat
+	Yes	Ja
+	No	Nej
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Tilføj medier til dit projekt. Slip filer eller mapper hvor som helst i vinduet, eller vælg en kilde nedenfor.
+	Browse files…	Gennemse filer…
+	Movies, audio and stills from disk	Film, lyd og stillbilleder fra disken
+	Demo footage	Demooptagelser
+	Six procedural 1080p clips with sound	Seks proceduregenererede 1080p-klip med lyd
+	Sample film	Eksempelfilm
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Rejsen til Månen (1902), redigeret med klip, gradering, titler og musik
+	Bars and Tone	Farvebjælker og tone
+	SMPTE HD bars with 1 kHz reference tone	SMPTE HD-farvebjælker med 1 kHz-referencetone
+	Community	Fællesskab
+	Join us on Discord	Mød os på Discord
+	OMF Export Settings	Indstillinger for OMF-eksport
+	AAF Export Settings	Indstillinger for AAF-eksport
+	OMF Title:	OMF-titel:
+	Mixdown video	Mixdown-video
+	Audio:	Lyd:
+	Encapsulate	Indkapsl
+	Separate Audio	Separat lyd
+	Embed	Integrér
+	Separate Files	Separate filer
+	Link to Media	Link til medier
+	Audio File Format:	Lydfilformat:
+	Sample Rate:	Samplingfrekvens:
+	Bits per Sample:	Bit pr. sample:
+	Rendering:	Rendering:
+	Trim audio files	Trim lydfiler
+	Handle Frames:	Håndtagsbilleder:
+	Render audio clip effects	Rendér lydklipeffekter
+	Breakout to mono	Opdel til mono
+	Exported {path}	Eksporterede {path}
+	Select a clip to view its metadata.	Vælg et klip for at se dets metadata.
+	Clip: {name}	Klip: {name}
+	Open	Åbn
+	(no sequence)	(ingen sekvens)
+	Show or hide {color} markers	Vis eller skjul {color} markører
+	Marker	Markør
+	{tc}  Chapter	{tc}  Kapitel
+	No markers. Press M to add one.	Ingen markører. Tryk på M for at tilføje en.
+	All markers are hidden by the colour filter.	Alle markører er skjult af farvefilteret.
+	Type:	Type:
+	Video:	Video:
+	Codec:	Codec:
+	Duration:	Varighed:
+	Settings:	Indstillinger:
+	Playhead:	Afspilningshoved:
+	Video {n}:	Video {n}:
+	Audio {n}:	Lyd {n}:
+	UI:	Brugerflade:
+	{fps} fps · {n} frames queued	{fps} fps · {n} billeder i kø
+	{panel} — coming in a later milestone	{panel} – kommer i en senere milepæl
+	Close Panel	Luk panel
+	Close Other Timeline Panels	Luk andre tidslinjepaneler
+	Close All	Luk alle
+	Maximize Frame	Maksimér ramme
+	Restore Frame	Gendan ramme
+	Restore Workspace	Gendan arbejdsområde
+	Reveal Sequence in Project	Vis sekvens i projekt
+	Video Thumbnails	Videominiaturer
+	Audio Waveforms	Lydbølgeformer
+	Work Area Bar	Arbejdsområdelinje
+	Start: {tc}	Start: {tc}
+	End: {tc}	Slut: {tc}
+	Duration: {tc}	Varighed: {tc}
+	Delete Preset	Slet forudindstilling
+	Export Preset…	Eksportér forudindstilling…
+	Import Presets…	Importér forudindstillinger…
+	Effect presets	Effektforudindstillinger
+	Save Preset	Gem forudindstilling
+	Name:	Navn:
+	Type	Tekst
+	Scale	Skalér
+	Anchor to In Point	Forankr til startpunkt
+	Anchor to Out Point	Forankr til slutpunkt
+	Without keyframes	Uden keyframes
+	Description:	Beskrivelse:
+	Saved preset “{name}”	Forudindstillingen “{name}” er gemt
+	Current duration {seconds} s	Nuværende varighed {seconds} s
+	Remix Properties	Remix-egenskaber
+	Target Duration:	Ønsket varighed:
+	Segments:	Segmenter:
+	Fewer · More	Færre · Flere
+	Variations:	Variationer:
+	Remixed to {seconds} s	Remixet til {seconds} s
+	{mode} · no clip	{mode} · intet klip
+	{mode} · no sequence	{mode} · ingen sekvens
+	Remove Row	Fjern række
+	Add a timecode row	Tilføj en timecode-række
+	Panner	Panorering
+	Mute	Slå lyden fra
+	Send {n} Level	Send {n} niveau
+	Show Keyframes	Vis keyframes
+	Clip Keyframes	Klipkeyframes
+	Track Keyframes	Sporkeyframes
+	Delete	Slet
+	Untitled Workspace	Unavngivet arbejdsområde
+	New Workspace	Nyt arbejdsområde
+	Edit Workspaces	Rediger arbejdsområder
+	Rename	Omdøb
+	Restore Original	Gendan original
+	Search effects	Søg efter effekter
+	Apply to Selected Clips	Anvend på valgte klip
+	Metadata Display	Visning af metadata
+	Save As New View Preset	Gem som ny visningsforudindstilling
+	Manage Saved View Presets	Administrér gemte visningsforudindstillinger
+	Freeform View Options	Indstillinger for fri visning
+	Save Arrangement	Gem arrangement
+	Saves the view, columns, sort, thumbnail and font size.	Gemmer visning, kolonner, sortering, miniaturer og skriftstørrelse.
+	Grid spacing:	Gitterafstand:
+	Default clip size:	Standardklipstørrelse:
+	Snap to grid	Fastgør til gitter
+	Show clip names	Vis klipnavne
+	Show durations	Vis varigheder
+	Show:	Vis:
+	Search fields	Søgefelter
+	Project Metadata	Projektmetadata
+	Add Property…	Tilføj egenskab…
+	Column order	Kolonnerækkefølge
+	{n}. (empty)	{n}. (tom)
+	Restore	Gendan
+	Overwrite with Current View	Overskriv med nuværende visning
+	Graphics text search arrives with M10.1–M10.2	Tekstsøgning i grafik kommer med M10.1–M10.2
+	Open a sequence to work with captions	Åbn en sekvens for at arbejde med undertekster
+	Add captions	Tilføj undertekster
+	Create a caption track or import a caption file.	Opret et undertekstspor, eller importér en undertekstfil.
+	Create new caption track	Opret nyt undertekstspor
+	Import captions file…	Importér undertekstfil…
+	New {format} track	Nyt {format}-spor
+	Add caption at playhead	Tilføj undertekst ved afspilningshovedet
+	Split caption at playhead	Opdel undertekst ved afspilningshovedet
+	Merge selected captions	Flet valgte undertekster
+	Delete selected captions	Slet valgte undertekster
+	No captions on this track. Press + to add one at the playhead.	Ingen undertekster på dette spor. Tryk på + for at tilføje en ved afspilningshovedet.
+	No matching captions.	Ingen matchende undertekster.
+	Open a sequence to see its transcript	Åbn en sekvens for at se dens transskription
+	Transcribe sequence	Transskribér sekvens
+	Speech-to-text turns the dialogue into editable text.	Tale til tekst omdanner dialogen til redigerbar tekst.
+	This build has no speech-to-text; import a transcript with transcript.set.	Denne version har ingen tale til tekst; importér en transskription med transcript.set.
+	Transcribe	Transskribér
+	Extract selected text	Udtræk valgt tekst
+	Lift selected text	Løft valgt tekst
+	Remove filler words	Fjern fyldord
+	Create captions	Opret undertekster
+	Speaker	Taler
+	Box	Boks
+	Align	Justér
+	Align left	Justér mod venstre
+	Align center	Justér mod midten
+	Align right	Justér mod højre
+	Position	Placering
+	Position: top	Position: øverst
+	Position: middle	Position: midten
+	Position: bottom	Position: nederst
+	(gap)	(hul)
+	Out: {name}	Slut: {name}
+	In: {name}	Start: {name}
+	Play Around Edit (Space loops, Shift+K once)	Afspil omkring redigering (mellemrum gentager, Shift+K én gang)
+	Trim Backward Many	Trim mange baglæns
+	Trim Backward	Trim baglæns
+	Apply Default Transitions	Anvend standardovergange
+	Apply Default Transitions to Selection (Shift+D)	Anvend standardovergange på markering (Shift+D)
+	Trim Forward	Trim fremad
+	Trim Forward Many	Trim mange fremad
+	Exit Trim Mode	Afslut trimtilstand
+	Voice-over record (right-click: Voice-Over Record Settings…)	Optag speak (højreklik: Indstillinger for optagelse af speak…)
+	Voice-Over Record Settings…	Indstillinger for optagelse af speak…
+	Recording voice-over…	Optager speak…
+	Voice-over recorded: {p}	Speak optaget: {p}
+	Voice-over recording stopped (nothing recorded)	Optagelse af speak stoppet (intet optaget)
+	Post-roll	Post-roll
+	● Recording	● Optager
+	Voice-Over Record Settings	Indstillinger for optagelse af speak
+	Source:	Kilde:
+	Default Input	Standardinput
+	Input:	Input:
+	Channel {n}	Kanal {n}
+	Countdown Sound Cues	Lydsignaler til nedtælling
+	Pre-roll:	Pre-roll:
+	 seconds	sekunder
+	Post-roll:	Post-roll:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	Afspilningen starter pre-roll før afspilningshovedet (eller startpunktet); hvis start/slut er markeret, starter og stopper optagelsen dér.
+	Effect	Effekt
+	Clip Fx Editor	Klip-Fx-editor
+	Track Fx Editor	Spor-Fx-editor
+	Master Gain	Mastergain
+	Reset	Nulstil
+	Band {n}	Bånd {n}
+	Solo	Solo
+	Bypass	Bypass
+	Thr	Tær.
+	Ratio	Forhold
+	Att	Att.
+	Rel	Frig.
+	Gain	Gain
+	Output Gain	Outputgain
+	Limiter	Limiter
+	Link Channels	Link kanaler
+	Limiter Threshold	Limitertærskel
+	Limiter Release	Limiterfrigivelse
+	Auto Gate	Automatisk gate
+	Threshold	Tærskel
+	Attack	Attack
+	Release	Release
+	Hold	Hold
+	Compressor	Kompressor
+	Auto Makeup	Automatisk makeup
+	Makeup	Makeup
+	Expander	Ekspander
+	Soft Clip	Blødt klip
+	(no sequences)	(ingen sekvenser)
+	(no clips)	(ingen klip)
+	Show Transport Controls	Vis transportkontroller
+	Loop	Gentag
+	Multi-Camera Audio Follows Video	Multikamera-lyd følger video
+	Multi-Camera Record	Multikameraoptagelse
+	Multi-Camera Selection Top Down	Multikameravalg oppefra og ned
+	Show Multi-Camera Preview Monitor	Vis multikamera-forhåndsvisningsmonitor
+	Auto-Adjust Multi-Camera Playback Quality	Juster multikameraafspilningskvalitet automatisk
+	Transmit Multi-Camera View	Send multikameravisning
+	Multi-Camera Layout	Multikameralayout
+	Automatic	Automatisk
+	Edit Cameras…	Rediger kameraer…
+	Add Marker (M)	Tilføj markør (M)
+	Mark In (I)	Marker start (I)
+	Mark Out (O)	Marker slut (O)
+	Go to In (Shift+I)	Gå til start (Shift+I)
+	Step Back 1 Frame (Left)	Et billede tilbage (Venstre)
+	Play-Stop Toggle (Space)	Afspil/stop (Mellemrum)
+	Step Forward 1 Frame (Right)	Et billede frem (Højre)
+	Go to Out (Shift+O)	Gå til slut (Shift+O)
+	Insert (,)	Indsæt (,)
+	Overwrite (.)	Overskriv (.)
+	Export Frame (Shift+E)	Eksportér billede (Shift+E)
+	Lift (;)	Løft (;)
+	Extract (')	Udtræk (')
+	Export Frame: use Export mode (M6)	Eksportér billede: brug eksporttilstand (M6)
+	Button Editor	Knapeditor
+	More transport controls	Flere transportkontroller
+	Multi-Camera Record on	Multikameraoptagelse til
+	Multi-Camera Record off	Multikameraoptagelse fra
+	{first} - Merged	{first} – flettet
+	{first} Multicam	{first} multikamera
+	In Points	Startpunkter
+	Out Points	Slutpunkter
+	Clip Marker	Klipmarkør
+	Audio	Lyd
+	Merge Clips	Flet klip
+	Create Multi-Camera Source Sequence	Opret multikamerakildesekvens
+	Synchronize Clips	Synkroniser klip
+	Clip Name:	Klipnavn:
+	Sequence Name:	Sekvensnavn:
+	{n} clip(s): {names}	{n} klip: {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	{n} klip valgt; klippet på referencesporet bliver, hvor det er.
+	Synchronize Point	Synkroniseringspunkt
+	Ignore Hours	Ignorer timer
+	first marker	første markør
+	Offset Audio by:	Forskyd lyd med:
+	Offset:	Forskydning:
+	 frames	billeder
+	Reference track:	Referencespor:
+	lowest (V1…)	laveste (V1…)
+	Remove Audio from AV Clip	Fjern lyd fra AV-klip
+	Camera 1	Kamera 1
+	All Cameras	Alle kameraer
+	Switch Audio	Skift lyd
+	Camera Names	Kameranavne
+	Clip Names	Klipnavne
+	Enumerate Cameras	Nummerér kameraer
+	Camera Angle Metadata	Kameravinkelmetadata
+	Move source clips to Processed Clips bin	Flyt kildeklip til mappen Behandlede klip
+	Synchronized {n} clip group(s)	{n} klipgrupper synkroniseret
+	Merged clip created	Flettet klip oprettet
+	Multi-camera source sequence with {n} camera(s)	Multikamerakildesekvens med {n} kameraer
+	No multi-camera clip at the playhead	Intet multikameraklip ved afspilningshovedet
+	Camera {n} — {name}	Kamera {n} – {name}
+	Page {page} of {pages}	Side {page} af {pages}
+	Previous page	Forrige side
+	Next page	Næste side
+	Multi-Camera Record On/Off (0)	Multikameraoptagelse til/fra (0)
+	Record	Optag
+	Edit Cameras	Rediger kameraer
+	Cameras shown in the Multi-Camera view (uncheck to hide).	Kameraer vist i multikameravisningen (fjern markeringen for at skjule).
+	Recorded {n} multi-camera cut(s)	{n} multikameraklip optaget
+	Clamp Signal	Begræns signal
+	Presets	Forudindstillinger
+	Parade ({kind})	Parade ({kind})
+	Waveform ({kind})	Bølgeform ({kind})
+	Parade Type	Paradetype
+	Waveform Type	Bølgeformstype
+	Vectorscope Targets	Vektorskopmål
+	Colour Space	Farverum
+	Brightness	Lysstyrke
+	Signal Scale	Signalskala
+	Histogram	Histogram
+	Paste Attributes	Indsæt attributter
+	Remove Attributes	Fjern attributter
+	New Offline File	Ny offlinefil
+	Nested Sequence Name	Navn på indlejret sekvens
+	Make Subclip	Opret underklip
+	Edit Subclip	Rediger underklip
+	Modify Clip: Audio Channels	Rediger klip: lydkanaler
+	Modify Clip: Timecode	Rediger klip: timecode
+	Frame Hold Options	Indstillinger for fastfrysning af billede
+	Field Options	Feltindstillinger
+	Save Project	Gem projekt
+	Motion	Bevægelse
+	Opacity	Opacitet
+	Time Remapping	Tidsomlægning
+	Channel Volume	Kanalvolumen
+	In Point	Startpunkt
+	Out Point	Slutpunkt
+	Playhead	Afspilningshoved
+	Source Timecode	Kildetimecode
+	Sequence Time	Sekvenstid
+	Video Attributes	Videoattributter
+	Audio Attributes	Lydattributter
+	No effects	Ingen effekter
+	Scale Attribute Times	Skaler attributtider
+	File Name:	Filnavn:
+	Tape Name:	Båndnavn:
+	Contains:	Indeholder:
+	Video	Video
+	Width:	Bredde:
+	Height:	Højde:
+	Frame Rate:	Billedfrekvens:
+	Media Start:	Mediestart:
+	Subclip: {name}	Underklip: {name}
+	Start:	Start:
+	End:	Slut:
+	Restrict Trims To Subclip Boundaries	Begræns trim til underklippets grænser
+	Convert to Master Clip	Konvertér til masterklip
+	Clip Channel Format:	Klipkanalformat:
+	Number of Audio Clips:	Antal lydklip:
+	Media Source Channels	Mediekildekanaler
+	Ch. {n}	Kan. {n}
+	Clip {n}	Klip {n}
+	Source channels the selected audio clips play:	Kildekanaler, som de valgte lydklip afspiller:
+	Set Timecode:	Angiv timecode:
+	Use the file's timecode	Brug filens timecode
+	Hold On	Fastfrys
+	Timecode:	Timecode:
+	Hold Filters	Fastfrysningsfiltre
+	Reverse Field Dominance	Omvend feltdominans
+	Processing Options	Behandlingsindstillinger
+	None	Ingen
+	Always Deinterlace	Fjern altid interlacing
+	Flicker Removal	Fjernelse af flimmer
+	Save changes to “{project_name}” before closing?	Gem ændringer i “{project_name}”, før det lukkes?
+	Don't Save	Gem ikke
+	All media is online.	Alle medier er online.
+	{name} (copy)	{name} (kopi)
+	Offline	Offline
+	Missing	Mangler
+	Link Media	Link medier
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} klip kan ikke finde deres medier. Find dem, søg i en mappe, eller lad dem være offline.
+	Clip Name	Klipnavn
+	File Name	Filnavn
+	File Path	Filsti
+	Status	Status
+	Match file properties:	Match filegenskaber:
+	File Extension	Filtypenavn
+	Clip ID (fingerprint)	Klip-id (fingeraftryk)
+	Duration	Varighed
+	Media Start	Mediestart
+	Frame Size / Rate	Billedstørrelse/-frekvens
+	Align Timecode	Justér timecode
+	Relink others automatically	Genlink øvrige automatisk
+	Search in:	Søg i:
+	Browse…	Gennemse…
+	A file dialog is already open	En fildialog er allerede åben
+	Exact name matches only	Kun nøjagtige navnematch
+	No candidates yet — Search a folder or Locate the file.	Ingen kandidater endnu – søg i en mappe, eller find filen.
+	✔ same file	✔ samme fil
+	✔ matches	✔ matcher
+	✖ different file	✖ anden fil
+	Preview	Forhåndsvisning
+	Offline All	Alle offline
+	Locate…	Find…
+	Linked {n} clip(s)	{n} klip linket
+	Nothing found with that name.	Intet fundet med det navn.
+	Make Offline	Gør offline
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	Gør {n} valgte klip offline. Deres klip viser offlineskærmen, indtil du linker dem igen.
+	Media files remain on disk	Mediefiler forbliver på disken
+	Media files are deleted	Mediefiler slettes
+	Create Proxies	Opret proxyer
+	{n} clip(s) selected.	{n} klip valgt.
+	Format and size	Format og størrelse
+	Destination	Destination
+	Next to the original media, in a Proxies folder	Ved siden af de originale medier i en mappe med navnet Proxies
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	Proxyer oprettes i baggrunden og tilknyttes, når de er færdige. Eksport bruger altid medier i fuld opløsning.
+	Creating {n} proxy file(s)…	Opretter {n} proxyfiler…
+	Project Manager	Projektstyring
+	Sequences	Sekvenser
+	Resulting Project	Resulterende projekt
+	Collect Files and Copy to New Location	Indsamlér filer og kopiér til ny placering
+	Consolidate and Transcode	Konsolidér og transkodér
+	Options	Indstillinger
+	Exclude Unused Clips	Udelad ubrugte klip
+	Include Handles:	Medtag håndtag:
+	Include Proxies	Medtag proxyer
+	Include Preview Files	Medtag forhåndsvisningsfiler
+	Destination Path	Destinationssti
+	Disk space: original {original} · resulting {result} ({n} files)	Diskplads: original {original} · resulterende {result} ({n} filer)
+	Disk space: —	Diskplads: —
+	Calculate	Beregn
+	Project Manager: writing {path}	Projektstyring: skriver {path}
+	Timeline: (no sequences)	Tidslinje: (ingen sekvenser)
+	Browse	Gennemse
+	Select audio clips, then click a preset to apply it.	Vælg lydklip, og klik derefter på en forudindstilling for at anvende den.
+	{name} (user)	{name} (bruger)
+	Select audio clips to edit them here	Vælg lydklip for at redigere dem her
+	Multiple Clips Selected	Flere klip valgt
+	The selected clips have different audio types. Assign one type to edit them together.	De valgte klip har forskellige lydtyper. Tildel én type for at redigere dem sammen.
+	Assign an audio type to the selection:	Tildel markeringen en lydtype:
+	Clear Audio Type	Ryd lydtype
+	Preset:	Forudindstilling:
+	(Custom)	(Brugerdefineret)
+	Preset name	Navn på forudindstilling
+	Reduce Noise	Reducer støj
+	Reduce Rumble	Reducer rumlen
+	DeHum	DeHum
+	DeEss	DeEss
+	Reduce Reverb	Reducer efterklang
+	Dynamics	Dynamik
+	EQ	EQ
+	Enhance Speech	Forbedr tale
+	Low Tone	Dyb tone
+	High Tone	Høj tone
+	Mix	Mix
+	Reverb	Efterklang
+	Stereo Width	Stereobredde
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Remix af musik til en målvarighed er endnu ikke tilgængeligt. Trim klippet, og tilføj en overgang i stedet.
+	Pan	Panorering
+	Auto-Match	Automatisk match
+	Not matched yet	Ikke matchet endnu
+	Matches each of the {n} clips on its own.	Matcher hvert af de {n} klip hver for sig.
+	Duck against:	Dæmp mod:
+	Untagged	Uden tag
+	Sensitivity	Følsomhed
+	Reduce By	Reducer med
+	Fades	Fades
+	Generate Keyframes	Generer keyframes
+	Clip Volume	Klipvolumen
+	(no clip selected)	(intet klip valgt)
+	Master · {name}	Master · {name}
+	Add Color Grading to clip	Tilføj farvegradering til klip
+	Input LUT	Input-LUT
+	Color	Farve
+	Temperature	Temperatur
+	Tint	Nuance
+	Saturation	Mætning
+	Exposure	Eksponering
+	Contrast	Kontrast
+	Highlights	Højlys
+	Shadows	Skygger
+	Whites	Hvide
+	Blacks	Sorte
+	HDR	HDR
+	HDR White	HDR-hvid
+	HDR Specular	HDR-specular
+	Look	Look
+	Look LUT	Look-LUT
+	Intensity	Intensitet
+	Adjustments	Justeringer
+	Faded Film	Falmet film
+	Sharpen	Skærp
+	Vibrance	Vibrance
+	RGB Curves	RGB-kurver
+	HDR Range	HDR-område
+	Hue Saturation Curves	Farvetone/mætningskurver
+	Hue vs Sat	Farvetone vs. mætning
+	Hue vs Hue	Farvetone vs. farvetone
+	Hue vs Luma	Farvetone vs. luma
+	Luma vs Sat	Luma vs. mætning
+	Sat vs Sat	Mætning vs. mætning
+	Midtones	Mellemtoner
+	Key	Key
+	Hue	Farvetone
+	Hue Range	Farvetoneområde
+	Saturation Min	Mætning min.
+	Luma Min	Luma min.
+	Luma Max	Luma maks.
+	Soften	Blødgør
+	Show Mask	Vis maske
+	Off	Fra
+	Color/Gray	Farve/grå
+	Color/Black	Farve/sort
+	White/Black	Hvid/sort
+	Refine	Forfin
+	Denoise	Støjreduktion
+	Blur	Sløring
+	Correction	Korrektion
+	Hue Shift	Farvetoneskift
+	Midpoint	Midtpunkt
+	Roundness	Rundhed
+	Feather	Udtoning
+	LUT	LUT
+	Color Match	Farvematch
+	Reference	Reference
+	Face Detection (protect skin tones)	Ansigtsgenkendelse (beskyt hudtoner)
+	Apply Match	Anvend match
+	Create ellipse mask	Opret ellipsemaske
+	Create 4-point polygon mask	Opret firepunktspolygonmaske
+	Free draw bezier	Frihåndsbézier
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Klik i programmonitoren for at placere maskepunkter (træk for kurver); klik på det første punkt, eller tryk på Enter for at lukke
+	Delete Mask	Slet maske
+	Inverted	Inverteret
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Træk: flyt · Alt-klik: glat/hjørne · Cmd-klik: slet
+	Track selected mask backward	Spor valgt maske baglæns
+	Track selected mask backward 1 frame	Spor valgt maske 1 billede baglæns
+	Track selected mask forward 1 frame	Spor valgt maske 1 billede fremad
+	Track selected mask forward	Spor valgt maske fremad
+	Stop tracking	Stop sporing
+	Tracking method: {method}	Sporingsmetode: {method}
+	Composite	Samlet
+	Comparison	Sammenligning
+	Video and Waveform	Video og bølgeform
+	System Default	Systemstandard
+	Default location	Standardplacering
+	Font family	Skrifttypefamilie
+	Label Colors	Etiketfarver
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	Afkodede billeder gemt til monitorer og miniaturer: {used} af {budget}.
+	Toma keeps the rest of the RAM free for other applications.	Toma holder resten af RAM ledigt til andre programmer.
+	not available in this session	ikke tilgængelig i denne session
+	Currently: {loc} — {files} file(s), {size}	Aktuelt: {loc} – {files} filer, {size}
+	 ({ch} output channels)	({ch} udgangskanaler)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Programmets venstre → enhedens udgang {l}, højre → enhedens udgang {r}{dev}. Udgange ud over enhedens kanaler falder tilbage til 1 og 2.
+	Auto-saves go to: {dir}	Automatiske gemninger placeres i: {dir}
+	Recovery copy: {dir}	Gendannelseskopi: {dir}
+	Last auto-save {a} · last recovery copy {j}	Seneste automatiske gemning {a} · seneste gendannelseskopi {j}
+	Last auto-save {a}	Seneste automatiske gemning {a}
+	Last recovery copy {j}	Seneste gendannelseskopi {j}
+	Remove Media Cache Files	Fjern mediecachefiler
+	Deleted {n} file(s), {size}.	{n} filer slettet, {size}.
+	Reset…	Nulstil…
+	Source · {name}	Kilde · {name}
+	Reset Effect	Nulstil effekt
+	Reset Parameter	Nulstil parameter
+	Save Preset…	Gem forudindstilling…
+	Custom Setup	Brugerdefineret opsætning
+	Edit…	Redigér…
+	Show graphs	Vis grafer
+	Toggle animation	Slå animation til/fra
+	Eyedropper (pick a color from the Program monitor)	Pipette (vælg en farve fra programmonitoren)
+	Eyedropper: no picture to sample	Pipette: intet billede at tage prøve fra
+	Add/Remove Keyframe	Tilføj/fjern keyframe
+	Linear	Lineær
+	Bezier	Bézier
+	Auto Bezier	Automatisk bézier
+	Continuous Bezier	Kontinuerlig bézier
+	Ease In	Ease In
+	Ease Out	Ease Out
+	Select a clip to grade	Vælg et klip for at farvegradere
+	Select a clip to see its properties	Vælg et klip for at se dets egenskaber
+	Anchor point	Ankerpunkt
+	Rotation	Rotation
+	Level	Niveau
+	Speed {n}%	Hastighed {n} %
+	Value	Værdi
+	Velocity	Hastighed
+	Default	Standard
+	Custom ({n} points)	Brugerdefineret ({n} punkter)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Vælg et grafikklip, eller brug Tekstværktøjet (T) på programmonitoren
+	Create new graphic	Opret ny grafik
+	New Text Layer	Nyt tekstlag
+	New Text	Ny tekst
+	New Rectangle	Nyt rektangel
+	New Ellipse	Ny ellipse
+	Delete Layer	Slet lag
+	Select a layer to edit its properties.	Vælg et lag for at redigere dets egenskaber.
+	Align Left	Venstrejustér
+	Align Center Horizontally	Centrér vandret
+	Align Right	Højrejustér
+	Align Top	Justér øverst
+	Align Center Vertically	Centrér lodret
+	Align Bottom	Justér nederst
+	Font	Skrifttype
+	Font Style	Skrifttypestil
+	Font Size	Skriftstørrelse
+	Alignment	Justering
+	Left Align Text	Venstrejustér tekst
+	Center Align Text	Centrér tekst
+	Right Align Text	Højrejustér tekst
+	Justify	Justér
+	Tracking	Tracking
+	Leading	Linjeafstand
+	Baseline Shift	Grundlinjeforskydning
+	Text Box Width	Tekstboksbredde
+	Style	Stil
+	Faux Bold	Falsk fed
+	Faux Italic	Falsk kursiv
+	All Caps	Alle versaler
+	Small Caps	Kapitæler
+	Underline	Understreget
+	Strikethrough	Gennemstreget
+	OpenType	OpenType
+	Kerning	Kerning
+	Ligatures	Ligaturer
+	Shape	Form
+	Size	Størrelse
+	Corner Radius	Hjørneradius
+	Polygon Sides	Polygonsider
+	Fill	Fyld
+	Stroke	Streg
+	Stroke 2	Streg 2
+	Background	Baggrund
+	   Opacity	Opacitet
+	   Size	Størrelse
+	   Corner Radius	Hjørneradius
+	Shadow	Skygge
+	   Angle	Vinkel
+	   Distance	Afstand
+	   Blur	Sløring
+	Search templates	Søg i skabeloner
+	All Categories	Alle kategorier
+	Install…	Installér…
+	Install Motion Graphics Template (.fcgt)	Installér skabelon til bevægelsesgrafik (.fcgt)
+	No templates match.	Ingen skabeloner matcher.
+	{category} · My Template	{category} · Min skabelon
+	Apply	Anvend
+	Remove	Fjern
+	{n} editable properties	{n} redigerbare egenskaber
+	   Template: {name}	Skabelon: {name}
+	Intro Duration	Intro-varighed
+	Outro Duration	Outro-varighed
+	Roll	Rul
+	Start Off Screen	Start uden for skærmen
+	End Off Screen	Slut uden for skærmen
+	Preroll	Preroll
+	Postroll	Postroll
+	Video Frame	Videobillede
+	Pin To	Fastgør til
+	Pinned Edges	Fastgjorte kanter
+	Toma Graphics Template	Toma-grafikskabelon
+	{n} Font	{n} skrifttype
+	{n} Size	{n} størrelse
+	{n} Color	{n} farve
+	{n} Position	{n} position
+	Show {n}	Vis {n}
+	My Templates	Mine skabeloner
+	Export As Motion Graphics Template	Eksportér som skabelon til bevægelsesgrafik
+	Category:	Kategori:
+	Editable properties:	Redigerbare egenskaber:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	Gemt som en Toma-grafikskabelon (.fcgt) i din skabelonmappe.
+	Exported graphics template to {path}	Grafikskabelon eksporteret til {path}
+	Replace Fonts in Projects	Erstat skrifttyper i projekter
+	Fonts used in the project:	Skrifttyper brugt i projektet:
+	{f} (missing)	{f} (mangler)
+	Replace:	Erstat:
+	Replaced {n} font uses	{n} skrifttypeanvendelser erstattet
+	Show/Hide Effects and Sends	Vis/skjul effekter og sends
+	Audio Track Mixer menu	Menu til lydsporsmixer
+	Show/Hide Tracks…	Vis/skjul spor…
+	Meter Input(s) Only	Mål kun input
+	Show/Hide Tracks	Vis/skjul spor
+	Show All	Vis alle
+	Post-Fader	Post-fader
+	Remove Effect	Fjern effekt
+	Fill the slots above first	Udfyld pladserne ovenfor først
+	pre 	præ 
+	Pre-Fader	Pre-fader
+	Mute Send	Slå send fra
+	Remove Send	Fjern send
+	New Submix	Ny submix
+	Pan / balance (drag; double-click: centre)	Panorering/balance (træk; dobbeltklik: midt)
+	Solo safe	Solo-sikker
+	Enable track for recording	Aktivér spor til optagelse
+	Volume (drag; double-click: 0 dB)	Lydstyrke (træk; dobbeltklik: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	5.1-panner (træk puk'en; dobbeltklik: front midt)
+	Center	Midt
+	Go to In Point	Gå til indpunkt
+	Go to Out Point	Gå til udpunkt
+	Play In to Out	Afspil ind til ud
+	Record (voice-over on the record-enabled track)	Optag (voiceover på det spor, der er aktiveret til optagelse)
+	Write keyframes	Skriv nøgleramme
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Noget gik galt under tegningen af vinduet. Dit projekt er stadig åbent; gem det for en sikkerheds skyld.
+	Continue	Fortsæt
+	Go Back	Tilbage
+	Go Forward	Frem
+	Up One Level	Et niveau op
+	File Types Displayed	Viste filtyper
+	List View	Listevisning
+	Thumbnail View	Miniaturvisning
+	Ingest	Indlæsning
+	Open Ingest Settings	Åbn indlæsningsindstillinger
+	Import as Image Sequence	Importér som billedsekvens
+	{sel} of {total} items selected	{sel} af {total} elementer valgt
+	{total} items	{total} elementer
+	Cannot open {dir}: {e}	Kan ikke åbne {dir}: {e}
+	Favorites	Favoritter
+	Local Drives	Lokale drev
+	Network	Netværk
+	Recent Directories	Seneste mapper
+	  (none)	(ingen)
+	Remove from Favorites	Fjern fra foretrukne
+	Add to Favorites	Føj til foretrukne
+	Clear Recent Directories	Ryd seneste mapper
+	Open In Source Monitor	Åbn i kildemonitor
+	Reveal in Finder	Vis i Finder
+	Edit Columns…	Rediger kolonner…
+	Hover Scrub	Hover-scrub
+	New Media Browser Panel	Nyt mediebrowserpanel
+	Create Folder For Imported Projects	Opret mappe til importerede projekter
+	Allow Duplicate Media During Project Import	Tillad dublerede medier ved projektimport
+	Refresh	Opdatér
+	Edit Columns	Rediger kolonner
+	Guides	Hjælpelinjer
+	(no audio)	(ingen lyd)
+	Generating waveform…	Genererer waveform…
+	Reference  {tc}	Reference  {tc}
+	Set	Angiv
+	Set the reference to the playhead	Angiv referencen til afspilningshovedet
+	Reference: next frame	Reference: næste billede
+	Reference: previous frame	Reference: forrige billede
+	RGBA Channels	RGBA-kanaler
+	Add Guide	Tilføj hjælpelinje
+	Save Guides as Template	Gem guides som skabelon
+	Manage Guides	Administrer guides
+	Orientation:	Orientering:
+	Vertical	Lodret
+	Horizontal	Vandret
+	Position:	Position:
+	No saved guide templates.	Ingen gemte guideskabeloner.
+	Project: {name}	Projekt: {name}
+	Bin: {name}	Mappe: {name}
+	Up one level	Et niveau op
+	Video Usage: {vu}  Audio Usage: {au}	Videobrug: {vu}  Lydbrug: {au}
+	Icon View	Ikonvisning
+	Freeform View	Frit layout
+	Sort Icons	Sortér ikoner
+	Clear (Delete)	Ryd (Slet)
+	New Item	Nyt element
+	New Bin	Ny mappe
+	Find	Find
+	Automate to Sequence	Automatisér til sekvens
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Vælg ét klip (eller et sammenkædet klip) på tidslinjen eller ét element i projektpanelet for at omdøbe
+	User Order	Brugerdefineret rækkefølge
+	Descending	Faldende
+	Refresh Project	Opdatér projekt
+	Reveal Project in Finder…	Vis projekt i Finder…
+	New Bin From Selection	Ny mappe fra markering
+	New Search Bin	Ny søgemappe
+	New Project Shortcut	Ny projektgenvej
+	List	Liste
+	Icon	Ikon
+	Freeform	Frit layout
+	Preview Area	Eksempelområde
+	Thumbnails	Miniaturer
+	Thumbnails show effects applied	Miniaturer viser anvendte effekter
+	Thumbnail controls for all pointing devices	Miniaturekontroller til alle pegeenheder
+	Refresh Sort Order	Opdatér sorteringsrækkefølge
+	Metadata Display…	Visning af metadata…
+	Save Current View Preset	Gem aktuel visningsforudindstilling
+	Restore View Preset	Gendan visningsforudindstilling
+	Project View Preset {n}	Projektvisningsforudindstilling {n}
+	Freeform View Options…	Indstillinger for frit layout…
+	Media missing	Medie mangler
+	Unreadable	Kan ikke læses
+	Open in Source Monitor	Åbn i kildemonitor
+	Open in Timeline	Åbn på tidslinjen
+	New Sequence From Clip	Ny sekvens fra klip
+	Set Poster Frame	Angiv plakatbillede
+	Proxy	Proxy
+	Open in Place	Åbn på stedet
+	Open in New Tab	Åbn i ny fane
+	Open in New Window	Åbn i nyt vindue
+	{n} items	{n} elementer
+	Stack	Stak
+	Unstack	Opløs stak
+	Clip Size	Klipstørrelse
+	Larger	Større
+	Smaller	Mindre
+	Align to Grid	Justér til gitter
+	Reset to Grid	Nulstil til gitter
+	Save Arrangement…	Gem arrangement…
+	Restore Arrangement	Gendan arrangement
+	Delete Arrangement	Slet arrangement
+	Drop media here to create sequence.	Slip medier her for at oprette en sekvens.
+	Double-click a sequence in the Project panel to open it here.	Dobbeltklik på en sekvens i projektpanelet for at åbne den her.
+	Open Demo Project	Åbn demoprojekt
+	Insert and overwrite sequences as nests or individual clips	Indsæt og overskriv sekvenser som indlejringer eller enkeltklip
+	Snap in Timeline (S)	Fastgør på tidslinjen (S)
+	Caption track options	Indstillinger for billedtekstspor
+	Timeline Display Settings	Visningsindstillinger for tidslinjen
+	Show Video Thumbnails	Vis videominiaturer
+	Head	Start
+	Head and Tail	Start og slutning
+	Continuous	Kontinuerlig
+	Show Audio Waveform	Vis lydbølgeform
+	Expand All Tracks	Udvid alle spor
+	Minimize All Tracks	Minimér alle spor
+	Unrendered: should play back in real time	Ikke gengivet: bør afspilles i realtid
+	Unrendered: render to play back in real time	Ikke gengivet: gengiv for at afspille i realtid
+	Rendered preview	Gengivet forhåndsvisning
+	✓ Enable	✓ Aktivér
+	Unlink	Fjern kobling
+	(Default)	(Standard)
+	(RGB) Gamma	(RGB) Gamma
+	(RGB) Input Black Level	(RGB) Sortniveau for input
+	(RGB) Input White Level	(RGB) Hvidniveau for input
+	(RGB) Output Black Level	(RGB) Sortniveau for output
+	(RGB) Output White Level	(RGB) Hvidniveau for output
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	10-bit sortpunkt
+	10 Bit White Point	10-bit hvidpunkt
+	105mm Prime	105 mm prime
+	29.97 fps Drop-Frame	29,97 fps drop frame
+	29.97 fps Non Drop-Frame	29,97 fps non-drop frame
+	35mm Prime	35 mm prime
+	3D Roll	3D-rulning
+	3D Rotate	3D-rotation
+	3D Spin	3D-spin
+	3D Spinback	3D-spin tilbage
+	4-Color Gradient	Gradient med 4 farver
+	5.1 Media	5.1-medie
+	5.1 Mixdown Type	5.1-nedmixningstype
+	50-300mm Zoom	50-300 mm zoom
+	59.94 fps Drop-Frame	59,94 fps drop frame
+	59.94 fps Non Drop-Frame	59,94 fps non-drop frame
+	ASC CDL	ASC CDL
+	Accessible color contrast	Tilgængelig farvekontrast
+	Animate zoom, scrolling and menus	Animér zoom, rulning og menuer
+	Action-Safe Margin	Margen for handlingssikkert område
+	Active Monitor	Aktiv monitor
+	Add	Tilføj
+	Add tracks automatically when editing source clips onto the Timeline	Tilføj automatisk spor, når kildeklip redigeres ind på tidslinjen
+	Place files dropped onto the Timeline directly on the Timeline	Placér filer, der slippes på tidslinjen, direkte på tidslinjen
+	1 file	1 fil
+	{n} files	{n} filer
+	Additional Scale	Ekstra skalering
+	Additive Dissolve	Additiv opløsning
+	Additive Dissolve (Legacy)	Additiv opløsning (ældre)
+	Adjust	Justér
+	Advanced	Avanceret
+	Aggressive	Aggressiv
+	Align and Transform	Justér og transformér
+	All lines	Alle linjer
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	Lad markeringsværktøjet vælge rul- og ripple-trimninger uden modifikatortast
+	Allow current tool to change trim type of previously selected edit point	Lad det aktuelle værktøj ændre trimtype for et tidligere valgt redigeringspunkt
+	Allow duplicate media during project import	Tillad dublerede medier ved projektimport
+	Alpha Adjust	Alfajustering
+	Alpha Blurriness	Alfauskarphed
+	Alpha Channel	Alfakanal
+	Alpha Glow	Alfaglød
+	Always import embedded CEA-708 closed captions with wide aspect.	Importér altid indlejrede CEA-708 closed captions med bredt billedformat.
+	Always override audio tags	Tilsidesæt altid lydtags
+	Ambience	Atmosfære
+	Ambience Intensity	Atmosfærens intensitet
+	Ambience Light Color	Atmosfærens lysfarve
+	Amount of Noise	Mængde af støj
+	Amount to Decolor	Mængde af affarvning
+	Amount to Tint	Mængde af tonefarve
+	Amplifier	Forstærker
+	Amplify	Forstærk
+	Amplitude	Amplitude
+	Amplitude and Compression	Amplitude og kompression
+	Analog	Analog
+	Analog Delay	Analog delay
+	Analyze all imported media to search for visuals or audio	Analysér alle importerede medier for at søge efter billeder eller lyd
+	Anamorphic	Anamorfisk
+	Anchor	Anker
+	Anchor Point	Ankerpunkt
+	Angle	Vinkel
+	Animation	Animation
+	Anti-aliasing Quality	Kvalitet af kantudjævning
+	Anti-flicker Filter	Anti-flimmerfilter
+	Antialiasing for Best Quality	Kantudjævning for bedste kvalitet
+	Asymmetry	Asymmetri
+	At Startup	Ved start
+	At playback end, return to beginning when restarting playback	Ved afspilningens slutning: gå tilbage til starten, når afspilningen genstartes
+	Attempt to force hardware to document sample rate	Forsøg at tvinge hardwaren til dokumentets samplerate
+	Audio Codec	Lydcodec
+	Audio Duration	Lydvarighed
+	Audio Effects	Lydeffekter
+	Audio Hardware	Lydhardware
+	Audio In Point	Lydens indpunkt
+	Audio Info	Lydinfo
+	Audio Out Point	Lydens udpunkt
+	Audio Samples	Lydsamples
+	Audio Time Units	Lydtidsenheder
+	Audio Transition Default Duration	Standardvarighed for lydovergange
+	Audio Transitions	Lydovergange
+	Audio Usage	Lydbrug
+	Auto	Auto
+	Auto Align	Autojustér
+	Auto Reframe	Automatisk omformatering
+	Auto Save	Automatisk gem
+	Auto Save also saves the current project(s)	Automatisk gem gemmer også de aktuelle projekter
+	Auto-tag audio types in the timeline	Tagg lydtyper automatisk på tidslinjen
+	Auto-transcribe all imported clips	Transskribér alle importerede klip automatisk
+	Auto-transcribe only clips in sequences	Transskribér kun klip i sekvenser automatisk
+	Automatch Time	Automatisk tidsmatch
+	Automatic Click Remover	Automatisk fjernelse af klik
+	Automatically Hide Dependent Clips	Skjul afhængige klip automatisk
+	Automatically Save Every	Gem automatisk hver
+	Automatically delete cache files older than	Slet automatisk cachefiler ældre end
+	Automatically delete oldest cache files when cache exceeds	Slet automatisk de ældste cachefiler, når cachen overstiger
+	Automatically refresh growing files	Opdatér voksende filer automatisk
+	Automatically resume playback for growing files in Source Monitor	Genoptag automatisk afspilning af voksende filer i kildemonitoren
+	Automatically save projects	Gem projekter automatisk
+	Automatically transcribe clips	Transskribér klip automatisk
+	Automation Keyframe Optimization	Optimering af automatiseringsnøgleramme
+	Background Color	Baggrundsfarve
+	Background Corner Radius	Hjørneradius for baggrund
+	Background Opacity	Baggrundens opacitet
+	Background Size	Baggrundsstørrelse
+	Background fill	Baggrundsfyld
+	Balance	Balance
+	Balanced Voice	Afbalanceret stemme
+	Band 1	Bånd 1
+	Band 2	Bånd 2
+	Band 3	Bånd 3
+	Band 4	Bånd 4
+	Band 5	Bånd 5
+	Band Pass	Båndpas
+	Band Slide	Båndglid
+	Band Stop	Båndstop
+	Bandpass	Båndpas
+	Barn Doors	Staldporte
+	Basic	Grundlæggende
+	Basic 3D	Grundlæggende 3D
+	Basic Correction	Grundlæggende korrektion
+	Bass	Bas
+	Behind	Bagved
+	Bessel	Bessel
+	Bevel Alpha	Affasning alfa
+	Bevel join	Skrå sammenføjning
+	Binauralizer - Ambisonics	Binauralizer – ambisonics
+	Bins	Mapper
+	Black	Sort
+	Black & White	Sort/hvid
+	Black Input Level	Inputniveau for sort
+	Black and white	Sort/hvid
+	Black and white with crushed blacks and strong contrast	Sort/hvid med knuste sorte toner og stærk kontrast
+	Bleach Bypass	Bleach Bypass
+	Bleach-bypass style: desaturated with hard contrast	Bleach-bypass-stil: affarvet med hård kontrast
+	Blend	Blanding
+	Blend Mode	Blandingstilstand
+	Blend With Original	Bland med original
+	Blending Mode	Blandingstilstand
+	Block Dissolve	Blokopløsning
+	Block Height	Blokhøjde
+	Block Motion	Blokbevægelse
+	Block Size	Blokstørrelse
+	Block Width	Blokbredde
+	Blocks	Blokke
+	Blue Blurriness	Blå uskarphed
+	Blue Curve	Blå kurve
+	Blue Offset	Blå forskydning
+	Blue Power	Blå potens
+	Blue Slope	Blå hældning
+	Blue-Blue	Blå-blå
+	Blue-Const	Blå-konstant
+	Blue-Green	Blå-grøn
+	Blue-Red	Blå-rød
+	Blur & Sharpen	Sløring og skærpning
+	Blur Amount	Slørmængde
+	Blur Angle	Sløringsvinkel
+	Blur Dimensions	Sløringsdimensioner
+	Blur Dissolve	Sløringsopløsning
+	Blur Layer	Sløringslag
+	Blur Length	Sløringslængde
+	Blurriness	Uskarphed
+	Bokeh Blur	Bokeh-sløring
+	Boost	Løft
+	Border	Kant
+	Border Color	Kantfarve
+	Border Width	Kantbredde
+	Borders	Kanter
+	Bottom Center	Nederst i midten
+	Bottom Left	Nederst til venstre
+	Bottom Right	Nederst til højre
+	Bounce	Hop
+	Branching	Forgrening
+	Bright	Lys
+	Bright Air	Lys luft
+	Bright Studio	Lyst studie
+	Brightness & Contrast	Lysstyrke og kontrast
+	British Stack	Britisk stak
+	Brush Hardness	Penselhårdhed
+	Brush Opacity	Penselopacitet
+	Brush Position	Penselposition
+	Brush Size	Penselstørrelse
+	Brush Spacing (secs)	Penselafstand (sek.)
+	Brush Strokes	Penselstrøg
+	Bubbles	Bobler
+	Bulge	Udbuling
+	Bulge Smoother	Blødere udbuling
+	Bump Height	Bumphøjde
+	Burn Alpha	Brænd alfa
+	Burn Chroma	Brænd chroma
+	Burn Color	Brænd farve
+	Butt cap	Flad ende
+	Butterworth	Butterworth
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Gem analyseresultater til genbrug
+	Camera Angle	Kameravinkel
+	Camera Blur	Kamerasløring
+	Camera Shake	Kamerarystelser
+	Capitalisation	Store bogstaver
+	Cathedral	Katedral
+	Cell Pattern	Cellemønster
+	Center Channel Pan	Panorering af centerkanal
+	Center Gradient	Gradientcenter
+	Center Input	Center-input
+	Center Out	Fra midten og ud
+	Center Point (Latitude)	Midtpunkt (breddegrad)
+	Center Point (Longitude)	Midtpunkt (længdegrad)
+	Center Split	Opdeling i midten
+	Center of Sphere	Kuglens centrum
+	Cents	Cent
+	Change to Color	Skift til farve
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	Ændringer kopieres i baggrunden et øjeblik efter hver redigering. Hvis Toma lukker uventet, tilbydes de, næste gang programmet starter.
+	Channel	Kanal
+	Channel Blur	Kanalsløring
+	Channel Mix	Kanalmix
+	Channel Mixer	Kanalmixer
+	Chaos	Kaos
+	Chebyshev	Chebyshev
+	Checker Wipe	Skakbrætvisker
+	Checkerboard	Skakbræt
+	Chinese	Kinesisk
+	Choke	Choke
+	Chorus	Chorus
+	Chorus/Flanger	Chorus/flanger
+	Chroma	Chroma
+	Chroma Leak	Chromalæk
+	Chromatic Aberration (Blue)	Kromatisk aberration (blå)
+	Chromatic Aberration (Green)	Kromatisk aberration (grøn)
+	Chromatic Aberration (Red)	Kromatisk aberration (rød)
+	Cineon Converter	Cineon-konverter
+	Circle	Cirkel
+	Clarity	Klarhed
+	Clean Combo	Ren combo
+	Clean Up Noisy Dialogue	Ryd op i støjende dialog
+	Clear Muddiness	Fjern uklarhed
+	Client	Klient
+	Clip	Klip
+	Clip Level	Klipniveau
+	Clipping	Clipping
+	Clock Wipe	Urvisker
+	Clock Wipe (Legacy)	Urvisker (ældre)
+	Clockwise	Med uret
+	Clone	Klon
+	Closed Captions	Closed captions
+	Color & Alpha	Farve og alfa
+	Color 1	Farve 1
+	Color 2	Farve 2
+	Color 3	Farve 3
+	Color 4	Farve 4
+	Color Balance	Farvebalance
+	Color Burn	Farvebrænding
+	Color Channel	Farvekanal
+	Color Correction	Farvekorrektion
+	Color Distortion	Farveforvrængning
+	Color Dodge	Farveudblænding
+	Color Emboss	Farverelief
+	Color Key	Farvenøgle
+	Color Pass	Farvepas
+	Color Replace	Farveerstatning
+	Color Space	Farverum
+	Color Theme	Farvetema
+	Color To Leave	Farve, der skal bevares
+	Color Tolerance	Farvetolerance
+	Color Wheels & Match	Farvehjul og match
+	Colorize	Farvelæg
+	Columns	Kolonner
+	Comment	Kommentar
+	Complexity	Kompleksitet
+	Composite In Back	Sammensæt bagved
+	Composite In Front	Sammensæt foran
+	Composite Using	Sammensæt ved hjælp af
+	Composite on Original	Sammensæt på original
+	Compound Blur	Sammensat sløring
+	Compression Before Clipping	Kompression før clipping
+	Constant Gain	Konstant forstærkning
+	Constant Power	Konstant effekt
+	Conversion Type	Konverteringstype
+	Convolution Reverb	Foldningsreverb
+	Cool Blue	Kold blå
+	Cool, desaturated and punchy	Kold, affarvet og kraftig
+	Core Width	Kernebredde
+	Corner	Hjørne
+	Corner Pin	Hjørnefastgørelse
+	Count	Antal
+	Counter-clockwise	Mod uret
+	Crash Recovery	Gendannelse efter nedbrud
+	Crawl Left	Rul til venstre
+	Crawl Right	Rul til højre
+	Create folder for imported projects	Opret mappe til importerede projekter
+	Creative	Kreativ
+	Crop	Beskær
+	Crop Less <-> Smooth More	Beskær mindre <-> glat mere
+	Cross Displacement	Krydsforskydning
+	Cross Dissolve	Krydsopløsning
+	Cross Dissolve (Legacy)	Krydsopløsning (ældre)
+	Cross Zoom	Krydszoom
+	Cross Zoom (Legacy)	Krydszoom (ældre)
+	Crossfade	Krydsudtoning
+	Crossovers	Delefiltre
+	Crystallize	Krystallisér
+	Crystals	Krystaller
+	Cube Spin	Terningrotation
+	Curl Radius	Krøllingsradius
+	Current Time	Aktuel tid
+	Cursor	Markør
+	Curvature	Krumning
+	Curve	Kurve
+	Curves	Kurver
+	Custom	Brugerdefineret
+	Custom Color	Brugerdefineret farve
+	Cutoff	Afskæring
+	Cyan-teal shadows and warm highlights with a little more contrast	Cyanblågrønne skygger og varme højlys med lidt mere kontrast
+	Cycle (in Revolutions)	Cyklus (i omdrejninger)
+	Cycle Evolution	Cyklusudvikling
+	Damping	Dæmpning
+	Damping HF	Dæmpning af høje frekvenser
+	Damping LF	Dæmpning af lave frekvenser
+	Dark	Mørk
+	Darken	Mørkere
+	Darker Color	Mørkere farve
+	Date Created	Oprettelsesdato
+	Date Modified	Ændringsdato
+	Day for night: darker, cooler and less saturated	Dag til nat: mørkere, køligere og mindre mættet
+	DeEsser	DeEsser
+	DeHummer	DeHummer
+	DeNoise	DeNoise
+	DeReverb	DeReverb
+	Decay	Henfald
+	Decay Time (RT60)	Henfaldstid (RT60)
+	Default Audio Tracks	Standardlydspor
+	Default Emoji font	Standardskrifttype til emojis
+	Default Media Scaling	Standardskalering af medier
+	Default Output	Standardoutput
+	Default closed caption font	Standardskrifttype til closed captions
+	Default language	Standardsprog
+	Default paragraph direction	Standardretning for afsnit
+	Default subtitle and text font	Standardskrifttype til undertekster og tekst
+	Delay	Forsinkelse
+	Delay 1	Forsinkelse 1
+	Delay 2	Forsinkelse 2
+	Delay 3	Forsinkelse 3
+	Delay 4	Forsinkelse 4
+	Delay and Echo	Forsinkelse og ekko
+	Delete files older than	Slet filer ældre end
+	Delete oldest files when the cache exceeds	Slet de ældste filer, når cachen overstiger
+	Delete…	Slet…
+	Depth	Dybde
+	Desaturate	Reducér farvemætning
+	Description	Beskrivelse
+	Detail Amplitude	Detaljeamplitude
+	Detail Level	Detaljeniveau
+	Detailed Analysis	Detaljeret analyse
+	Device Class	Enhedsklasse
+	Dialogue	Dialog
+	Diamond	Diamant
+	Difference	Forskel
+	Dimensions	Dimensioner
+	Dimmed	Nedtonet
+	Dip to Black	Udtoning til sort
+	Dip to Black (Legacy)	Udtoning til sort (ældre)
+	Dip to Color	Udtoning til farve
+	Dip to White	Udtoning til hvid
+	Dip to White (Legacy)	Udtoning til hvid (ældre)
+	Direction	Retning
+	Directional	Retningsbestemt
+	Directional Blur	Retningsbestemt sløring
+	Directional Blur (Legacy)	Retningsbestemt sløring (ældre)
+	Disable video output when in the background	Deaktivér videooutput, når programmet er i baggrunden
+	Disperse	Spred
+	Displacement	Forskydning
+	Display Color Management	Farvestyring af skærm
+	Display Color Settings	Farveindstillinger for skærm
+	Display out of sync indicators for unlinked clips	Vis indikatorer for manglende synkronisering for ikke-sammenkædede klip
+	Dissolve	Opløsning
+	Dissolve Blocks	Opløsningsblokke
+	Distance	Afstand
+	Distance to Image	Afstand til billedet
+	Distort	Forvræng
+	Distortion	Forvrængning
+	Distortion Complexity	Forvrængningens kompleksitet
+	Distortion Rate	Forvrængningshastighed
+	Distortion Type	Forvrængningstype
+	Divide	Divider
+	Do not delete cache files automatically	Slet ikke cachefiler automatisk
+	Don't label speakers	Mærk ikke talere
+	Double-click	Dobbeltklik
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Kladdedekodning ved reduceret afspilningsopløsning (H.264: hurtigere, nogle billeder filtreres mindre)
+	Drive	Drive
+	Drop Shadow	Slagskygge
+	Dry	Tør
+	Dry Out	Tør ud
+	Dry Up a Roomy Voice	Gør en rummelig stemme tørrere
+	Duck Deep Under Dialogue	Duck dybt under dialog
+	Duck Under Dialogue	Duck under dialog
+	Duck Under Voice and Effects	Duck under stemme og effekter
+	Ducking	Ducking
+	Dutch	Hollandsk
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	Dynamikbehandling
+	Early Reflections	Tidlige refleksioner
+	Earthquake	Jordskælv
+	Ease In and Out	Bløde ind- og udgange
+	Easing	Easing
+	Echo	Ekko
+	Echo Glow	Ekkoglød
+	Echo Operator	Ekkooperator
+	Echo Time (seconds)	Ekkotid (sekunder)
+	Echoes	Ekkoer
+	Edge Color	Kantfarve
+	Edge Feather	Kantblødgøring
+	Edge Glow	Kantglød
+	Edge Sharpness	Kantskarphed
+	Edge Softness	Kantblødhed
+	Edge Thickness	Kanttykkelse
+	Edge Thin	Tynd kant
+	Edge Threshold	Kanttærskel
+	Edge Type	Kanttype
+	Edge Width	Kantbredde
+	Elliptical	Elliptisk
+	Emboss	Relief
+	Enable HSL Secondary	Aktivér sekundær HSL
+	Enable External Video Output	Aktivér ekstern videooutput
+	Enable ProRes hardware accelerated encoding, if available	Aktivér hardwareaccelereret ProRes-kodning, hvis den er tilgængelig
+	Enable clip and XMP metadata linking	Aktivér kobling af klip- og XMP-metadata
+	Enable developer mode	Aktivér udviklertilstand
+	Enable hardware accelerated decoding (requires restart)	Aktivér hardwareaccelereret dekodning (kræver genstart)
+	Enable language auto-detection	Aktivér automatisk sprogregistrering
+	Enable proxies	Aktivér proxyer
+	End Color	Slutfarve
+	End Point	Slutpunkt
+	End of Ramp	Slutning på rampe
+	Error	Fejl
+	Evolution	Udvikling
+	Evolution Options	Udviklingsindstillinger
+	Exciter Amount	Exciter-mængde
+	Exciter Mode	Exciter-tilstand
+	Exclusion	Udelukkelse
+	Exponential Fade	Eksponentiel udtoning
+	Extended Dynamic Range Monitoring	Overvågning med udvidet dynamikområde
+	FFT Filter	FFT-filter
+	Fade	Udtoning
+	Fade Out	Udtoning ud
+	Faded Matte	Udtonet maske
+	Falloff	Aftagen
+	Far Away	Langt væk
+	Fast	Hurtig
+	Faster Motion	Hurtigere bevægelse
+	Feedback	Feedback
+	Feedback 1	Feedback 1
+	Feedback 2	Feedback 2
+	Feedback 3	Feedback 3
+	Feedback 4	Feedback 4
+	Feet + Frames 16mm	Fod + billeder 16 mm
+	Feet + Frames 35mm	Fod + billeder 35 mm
+	Female	Kvinde
+	File Size	Filstørrelse
+	Fill Background	Udfyld baggrund
+	Fill Color	Fyldfarve
+	Fill Left with Right	Udfyld venstre med højre
+	Fill Point	Fyldpunkt
+	Fill Right with Left	Udfyld højre med venstre
+	Fill Selector	Fyldvælger
+	Film Dissolve	Filmopløsning
+	Film Dissolve (Legacy)	Filmopløsning (ældre)
+	Film Roll	Filmrulle
+	Filter	Filter
+	Filter Frequency	Filterfrekvens
+	Filter Resonance	Filterresonans
+	Filter and EQ	Filter og EQ
+	Final Delay	Slutforsinkelse
+	Find Edges	Find kanter
+	Flanger	Flanger
+	Flare	Lysrefleks
+	Flare Brightness	Lysreflekses lysstyrke
+	Flare Center	Lysreflekses center
+	Flare Color	Lysreflekses farve
+	Flash	Flash
+	Flicker	Flimmer
+	Flickers	Flimren
+	Flip Motion	Vendebevægelse
+	Flip Over	Vend rundt
+	Float	Flydende
+	Focus	Fokus
+	Focus Blur	Fokussløring
+	Focus Point	Fokuspunkt
+	Focus Shape	Fokusform
+	Focus Size	Fokusstørrelse
+	Fold Motion	Foldebevægelse
+	Foldback	Foldback
+	For color management parameters, go to the Settings tab in the Color Grading panel.	Gå til fanen Indstillinger i panelet Farvegradering for at se parametre til farvestyring.
+	Format	Format
+	Four Scopes (RGB, 8 bit)	Fire scopes (RGB, 8 bit)
+	Four Scopes (YUV, float, no clamp)	Fire scopes (YUV, float, uden afskæring)
+	Fractal Influence	Fraktalindflydelse
+	Fractal Type	Fraktaltype
+	Frame	Ramme
+	Frame Color	Rammefarve
+	Frame Count	Antal billeder
+	Frame Layout	Billedlayout
+	Frame Rate	Billedrate
+	Frame Width	Rammebredde
+	Frame cache for monitors and thumbnails	Billedcache til monitorer og miniaturer
+	Frames	Billeder
+	Framing	Billedudsnit
+	French	Fransk
+	Frequency	Frekvens
+	From	Fra
+	From East	Fra øst
+	From North	Fra nord
+	From South	Fra syd
+	From West	Fra vest
+	From the Left	Fra venstre
+	From the Right	Fra højre
+	Front + LFE	Front + LFE
+	Front + Rear	Front + bag
+	Front + Rear + LFE	Front + bag + LFE
+	Front Only	Kun front
+	Fuzz	Fuzz
+	GB	GB
+	Gamma	Gamma
+	Gamma Correction	Gammakorrektion
+	Gamut Warning	Advarsel om farveområde
+	Gamut Warning Color	Farve til advarsel om farveområde
+	Gap	Mellemrum
+	Gap Color	Farve på mellemrum
+	Gaussian Blur	Gaussisk sløring
+	Gaussian Blur (Legacy)	Gaussisk sløring (ældre)
+	General	Generelt
+	Generate	Generér
+	Generate Timecode	Generér timecode
+	Generate waveforms and conform audio using multithreading	Generér waveforms og conform lyd med multithreading
+	Generate waveforms automatically during import	Generér waveforms automatisk under import
+	German	Tysk
+	Ghosts	Spøgelsesbilleder
+	Glass	Glas
+	Glint	Glimt
+	Glitch	Glitch
+	Glow	Glød
+	Glow Brightness	Glødlysstyrke
+	Glow Color	Glødefarve
+	Glow Only	Kun glød
+	Glow Radius	Glødradius
+	Glow Saturation	Glødemætning
+	Glow Width	Glødebredde
+	Golden Hour	Gylden time
+	Good	God
+	Gradient	Gradient
+	Gradient End	Gradientens slutning
+	Gradient Layer	Gradientlag
+	Gradient Placement	Gradientplacering
+	Gradient Scatter	Gradientspredning
+	Gradient Shape	Gradientform
+	Gradient Start	Gradientens start
+	Gradient Wipe	Gradientvisker
+	Gradient Wipe (Legacy)	Gradientvisker (ældre)
+	Grain Size	Kornstørrelse
+	Graphic Equalizer (10 Bands)	Grafisk equalizer (10 bånd)
+	Graphic Equalizer (20 Bands)	Grafisk equalizer (20 bånd)
+	Graphic Equalizer (30 Bands)	Grafisk equalizer (30 bånd)
+	Graphics	Grafik
+	Green Blurriness	Grøn uskarphed
+	Green Curve	Grøn kurve
+	Green Offset	Grøn forskydning
+	Green Power	Grøn potens
+	Green Slope	Grøn hældning
+	Green-Blue	Grøn-blå
+	Green-Const	Grøn-konstant
+	Green-Green	Grøn-grøn
+	Green-Red	Grøn-rød
+	Grid	Gitter
+	Grow	Vokse
+	Growing Files	Voksende filer
+	Grunge	Grunge
+	Grunge & Distort	Grunge og forvrængning
+	GuitarSuite	Guitarsuite
+	HDR Graphics White (Nits)	Hvid for HDR-grafik (nits)
+	HLS Vectorscope + Histogram	HLS-vektorskop + histogram
+	HSL Secondary	Sekundær HSL
+	Hard	Hård
+	Hard Clip	Hård afskæring
+	Hard Light	Hårdt lys
+	Hard Limiter	Hård begrænser
+	Hard Mix	Hård blanding
+	Hardware decoding	Hardwaredekodning
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardwaredekodning: Automatisk bruger systemets videodekoder (VideoToolbox på macOS, Media Foundation på Windows, VA-API eller NVDEC til H.264 og HEVC på Linux) til de streams, den understøtter, og Tomas egen dekoder til alt andet eller hvis hardwaren fejler. Medier, der allerede er åbne, beholder deres dekoder, indtil de åbnes igen.
+	Head Size	Hovedstørrelse
+	Heart	Hjerte
+	Height	Højde
+	Hexagon	Sekskant
+	Hide Back Face	Skjul bagsiden
+	Hide Toma	Skjul Toma
+	Hide Others	Skjul andre
+	High	Høj
+	High Cutoff	Høj afskæring
+	High Frequency Cut	Afskæring af høje frekvenser
+	High Frequency Damping	Dæmpning af høje frekvenser
+	High Pass	Højpas
+	High Shelf	Høj shelf
+	High Shelf Gain	Forstærkning i høj shelf
+	High contrast with held highlights and deep shadows	Høj kontrast med fastholdte højlys og dybe skygger
+	Highlight	Højlys
+	Highlight Blue Balance	Blå balance i højlys
+	Highlight Brightness	Lysstyrke i højlys
+	Highlight Color	Højlysfarve
+	Highlight Green Balance	Grøn balance i højlys
+	Highlight Red Balance	Rød balance i højlys
+	Highlight Rolloff	Afrulning af højlys
+	Highlight Threshold	Tærskel for højlys
+	Highlight Tint	Tone i højlys
+	Highlights Lightness	Lyshed i højlys
+	Highpass	Højpas
+	Hindi	Hindi
+	Hindi digits	Hindi-cifre
+	Horizontal 16:9	Vandret 16:9
+	Horizontal Alignment	Vandret justering
+	Horizontal Blocks	Vandrette blokke
+	Horizontal Decentering	Vandret decentrering
+	Horizontal Displacement	Vandret forskydning
+	Horizontal Flip	Vandret spejlvending
+	Horizontal Margin	Vandret margen
+	Horizontal and Vertical	Vandret og lodret
+	Hue Center	Farvetonecenter
+	Hue Tolerance	Farvetonetolerance
+	I/O Buffer Size	Størrelse på I/O-buffer
+	Ignore Alpha	Ignorer alfa
+	Image Control	Billedstyring
+	Immersive Video	Immersiv video
+	Import numbered stills as image sequences	Importér nummererede stillbilleder som billedsekvenser
+	Impulse	Impuls
+	In a Room	I et rum
+	In the Media Cache	I mediecachen
+	In the project	I projektet
+	In/Out Duration	Varighed ind/ud
+	Include captions on import	Inkluder billedtekster ved import
+	Incoming	Indgående
+	Indeterminate Media Timebase	Ubestemt tidsbase for medie
+	Initial Delay	Startforsinkelse
+	Inner	Indre
+	Inner Radius	Indre radius
+	Input Boost	Inputforstærkning
+	Inset	Indsat
+	Inside	Indvendig
+	Inside Color	Farve indeni
+	Inter	Inter
+	Interior Room Tone	Rumtone indendørs
+	Internal Black Point	Internt sortpunkt
+	Internal White Point	Internt hvidpunkt
+	Interpolation	Interpolation
+	Intersect	Skæring
+	Inverse Falloff	Omvendt aftagen
+	Invert	Invertér
+	Invert Alpha	Invertér alfa
+	Invert Blur	Invertér sløring
+	Invert Fill	Invertér fyld
+	Invert Gradient	Invertér gradient
+	Invert Left	Invertér venstre
+	Invert Right	Invertér højre
+	Iris	Iris
+	Iris Box	Irisboks
+	Iris Cross	Iriskryds
+	Iris Diamond	Irisdiamant
+	Iris Radius	Irisradius
+	Iris Rotation	Irisrotation
+	Iris Round	Iriscirkel
+	Iris Shape	Irisform
+	Italian	Italiensk
+	Japanese	Japansk
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Sammenføj gennem redigeringer
+	Ripple Trim In	Ripple-trim ind
+	Ripple Trim Out	Ripple-trim ud
+	Roll Edit	Rul redigering
+	Trim In	Trim ind
+	Trim Out	Trim ud
+	Kaleidoscope	Kaleidoskop
+	Keep a recovery copy of unsaved changes	Behold en gendannelseskopi af ugemte ændringer
+	Key Color	Nøglefarve
+	Keying	Keying
+	Korean	Koreansk
+	Label Defaults	Standardetiketter
+	Label speakers	Mærk talere
+	Labels	Etiketter
+	Large Hall	Stor sal
+	Large Trim Offset	Stor trimforskydning
+	Large Volume Adjustment	Stor lydstyrkejustering
+	Latch	Latch
+	Layer Name	Lagnavn
+	Layers	Lag
+	Leave Color	Bevar farve
+	Left - Left	Venstre – venstre
+	Left - Right	Venstre – højre
+	Left channel to device output	Venstre kanal til enhedens output
+	Left to Right	Venstre til højre
+	Left to right	Venstre mod højre
+	Legacy	Ældre
+	Length	Længde
+	Lens Blur	Linsesløring
+	Lens Distortion	Linseforvrængning
+	Lens Flare	Linseflare
+	Lens Type	Linsetype
+	Level 1	Niveau 1
+	Level 2	Niveau 2
+	Level 3	Niveau 3
+	Level 4	Niveau 4
+	Levels	Niveauer
+	Lifted blacks, softer contrast, muted colour	Løftede sorte toner, blødere kontrast, afdæmpede farver
+	Light 1	Lys 1
+	Light 2	Lys 2
+	Light 3	Lys 3
+	Light 4	Lys 4
+	Light 5	Lys 5
+	Light Angle	Lysvinkel
+	Light Color	Lysfarve
+	Light Intensity	Lysintensitet
+	Light Leak	Lyslæk
+	Light Leaks	Lyslæk
+	Light Sweep	Lysfejning
+	Light Type	Lystype
+	Lighten	Lysere
+	Lighter Color	Lysere farve
+	Lighting Effects	Lyseffekter
+	Lightning	Lyn
+	Lights & Blurs	Lys og sløring
+	Lights & Glows	Lys og glød
+	Line Thickness	Linjetykkelse
+	Linear Burn	Lineær brænding
+	Linear Dodge (Add)	Lineær lysning (addition)
+	Linear Light	Lineært lys
+	Linear Ramp	Lineær rampe
+	Linear Wipe	Lineær visker
+	Linear Wipe (Legacy)	Lineær visker (ældre)
+	Linear keyframe thinning	Lineær udtynding af nøgleramme
+	Linear to Log	Lineær til log
+	Liquid Distortion	Flydende forvrængning
+	Local Projects	Lokale projekter
+	Location	Placering
+	Log Note	Lognote
+	Log to Linear	Log til lineær
+	Log to Log	Log til log
+	Logo Cutout	Logoudskæring
+	Long Shadow	Lang skygge
+	Look-Ahead Time	Look-ahead-tid
+	Loudness	Lydstyrke
+	Loudness Maximizer	Lydstyrkemaksimerer
+	Loudness Meter	Lydstyrkemåler
+	Louver	Jalousi
+	Low	Lav
+	Low Frequency Cut	Afskæring af lave frekvenser
+	Low Pass	Lavpas
+	Low Shelf	Lav shelf
+	Low Shelf Gain	Forstærkning i lav shelf
+	Lower Left	Nederst til venstre
+	Lower Right	Nederst til højre
+	Lowpass	Lavpas
+	Luma	Luma
+	Luma Curve	Lumakurve
+	Luma Fade	Luma-udtoning
+	Luma Key	Luma-nøgle
+	Luma Source	Lumakilde
+	Luma and Chroma	Luma og chroma
+	Color Grading Presets	Forudindstillinger for farvegradering
+	Luminance	Luminans
+	Luminance Threshold	Luminanstærskel
+	Luminosity	Luminans
+	MB	MB
+	Magenta	Magenta
+	Magnify	Forstør
+	Magnify (Legacy)	Forstør (ældre)
+	Maintain pitch while shuttling	Bevar tonehøjde under shuttling
+	Major Radius	Stor radius
+	Male	Mand
+	Mango	Mango
+	Map Black To	Tilknyt sort til
+	Map White To	Tilknyt hvid til
+	Maps full-range levels into 16–235 (video range) with a luma curve	Afbilder niveauer i fuldt område til 16–235 (videoområde) med en lumakurve
+	Mask Only	Kun maske
+	Master Amplitude	Hovedamplitude
+	Mastering	Mastering
+	Match frame sets in point	Match billedsæt ind-punkt
+	Matte	Mat
+	Matte Alpha	Maske-alfa
+	Matte Cleanup	Maskeoprydning
+	Matte Generation	Maskegenerering
+	Matte Luma	Maske-luma
+	Maximum	Maksimum
+	Maximum Amplitude	Maksimal amplitude
+	Maximum Block Size	Maksimal blokstørrelse
+	Maximum Blur	Maksimal sløring
+	Maximum Project Versions	Maksimalt antal projektversioner
+	Maximum Reduction	Maksimal reduktion
+	Maximum Scale	Maksimal skalering
+	Media	Medie
+	Media Analysis	Medieanalyse
+	Media Analysis & Transcription	Medieanalyse og transskription
+	Media Cache	Mediecache
+	Media Cache Database	Mediecachedatabase
+	Media Cache Files	Mediecachefiler
+	Media Cache Management	Administration af mediecache
+	Media Duration	Mediets varighed
+	Media End	Mediets slutning
+	Media Time	Mediets tid
+	Media Timecode	Mediets timecode
+	Media Type	Medietype
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Medieanalyse og transskriptioner gemmes i mappen til mediecachen. Det er ikke nødvendigt at analysere igen, hvis mediet importeres i et andet projekt på denne computer.
+	Median	Median
+	Medium Room	Mellemstort rum
+	Memory	Hukommelse
+	Metadata & Timecode Burn-in	Indbrænding af metadata og timecode
+	Method	Metode
+	Metrics Kerning	Metrisk kerning
+	Mid	Midt
+	Mid Point	Midtpunkt
+	Midtone Blue Balance	Blå balance i mellemtoner
+	Midtone Green Balance	Grøn balance i mellemtoner
+	Midtone Red Balance	Rød balance i mellemtoner
+	Midtones Lightness	Lysstyrke i mellemtoner
+	Minimum	Minimum
+	Minimum time	Mindste tid
+	Minimum time interval thinning	Udtynding efter mindste tidsinterval
+	Minor Radius	Lille radius
+	Mirror	Spejl
+	Mirror Alternate	Spejl vekslende
+	Missing font replacement	Erstatning af manglende skrifttype
+	Miter join	Gering
+	Miter limit	Geringsgrænse
+	Mixed Crystals	Blandede krystaller
+	Mode	Tilstand
+	Modern High Gain	Moderne høj forstærkning
+	Modulation	Modulation
+	Modulation Rate	Modulationshastighed
+	Mono Media	Monomedie
+	Monochrome	Monokrom
+	Monochrome toned cyan-blue	Monokrom toning i cyanblå
+	Monochrome toned warm brown	Monokrom toning i varm brun
+	Monoscopic	Monoskopisk
+	Monospace only	Kun monospace
+	More colour in the less saturated areas	Mere farve i de mindre mættede områder
+	Morph Cut	Morph Cut
+	Mosaic	Mosaik
+	Mosaic (Legacy)	Mosaik (ældre)
+	Motion Blur	Bevægelsessløring
+	Motion Camera	Bevægelseskamera
+	Motion Preset	Bevægelsesforudindstilling
+	Motion Tween	Bevægelsestween
+	Move	Flyt
+	Movie	Film
+	Movie (audio and video)	Film (lyd og video)
+	Multiband Compressor	Flerbåndskompressor
+	Multichannel Mono Media	Flerkanals monomedie
+	Multiply	Multiplicér
+	Multitap Delay	Multitap-delay
+	Music	Musik
+	Mute input during timeline recording	Slå input fra under optagelse på tidslinjen
+	Name	Navn
+	Narrow	Smal
+	Neon Color	Neonfarve
+	Neon Wipe	Neonvisker
+	Next to original media files	Ved siden af de originale mediefiler
+	Night	Nat
+	No Motion	Ingen bevægelse
+	No Scroll	Ingen rulning
+	No plugins are installed. Changes will take effect the next time you start Toma.	Der er ingen plugins installeret. Ændringer træder i kraft, næste gang du starter Toma.
+	Noise	Støj
+	Noise & Grain	Støj og korn
+	Noise (Legacy)	Støj (ældre)
+	Noise Level	Støjniveau
+	Noise Reduction/Restoration	Støjreduktion/-restaurering
+	Noise Type	Støjtype
+	Non-Additive Dissolve	Ikke-additiv overtoning
+	Normal	Normal
+	Notch 1	Notch 1
+	Notch 2	Notch 2
+	Notch 3	Notch 3
+	Notch 4	Notch 4
+	Notch 5	Notch 5
+	Notch 6	Notch 6
+	Notch Filter	Notchfilter
+	Notch Width	Notchbredde
+	Number Of Echoes	Antal ekkoer
+	Number of Harmonics	Antal harmoniske
+	Obsolete	Forældet
+	Octagon	Ottekant
+	Offset	Forskydning
+	Offset (Turbulence)	Forskydning (turbulens)
+	Offset From	Forskydning fra
+	Offset To	Forskydning til
+	Omni	Omni
+	On	Til
+	On Original Image	På originalbilledet
+	On Transparent	På gennemsigtig
+	Open Air	Åbent rum
+	Open Most Recent	Åbn seneste
+	Open in new window	Åbn i nyt vindue
+	Open in place	Åbn på stedet
+	Open new tab	Åbn ny fane
+	Opens up the shadows	Åbner op for skyggerne
+	Order	Rækkefølge
+	Orientation	Orientering
+	Outer	Ydre
+	Outgoing	Udgående
+	Output	Output
+	Output Mapping	Outputtilknytning
+	Outside	Udvendig
+	Outside Color	Farve udenfor
+	Overflow	Overløb
+	Overlay	Overlejring
+	Overshoot	Overskydning
+	Page Peel	Sidevending
+	Page Scroll	Siderulning
+	Page Turn	Sidebladring
+	Paint Bucket	Malerspand
+	Paint On Black	Mal på sort
+	Paint On Original Image	Mal på originalbilledet
+	Paint On Transparent	Mal på gennemsigtig
+	Paint On White	Mal på hvid
+	Paint Style	Malestil
+	Paint Surface	Malefladen
+	Pan (Y Axis)	Panorér (Y-akse)
+	Panel Wipe	Panelvisker
+	Panels	Paneler
+	Panner - Ambisonics	Panner – ambisonics
+	Parade	Parade
+	Parade (RGB)	Parade (RGB)
+	Parametric Equalizer	Parametrisk equalizer
+	Passband Ripple	Ripple i passbånd
+	Path	Sti
+	Path Points	Stipunkter
+	Pause Media Encoder queue during playback	Sæt Media Encoder-køen på pause under afspilning
+	Peak Frequency	Topfrekvens
+	Peak Gain	Topforstærkning
+	Pedestal	Piedestal
+	Pentagon	Femkant
+	Per line	Pr. linje
+	Percent Blur	Procentvis sløring
+	Perspective	Perspektiv
+	Phase Difference	Faseforskel
+	Phaser	Phaser
+	Phone Call	Telefonopkald
+	Phosphor	Fosfor
+	Phosphor Color	Fosforfarve
+	Photocopy	Fotokopi
+	Photocopy Color	Fotokopifarve
+	Pillow	Pude
+	Pin All	Fastgør alle
+	Pin Horizontal	Fastgør vandret
+	Pin Light	Pin Light
+	Pin Vertical	Fastgør lodret
+	Pinning	Fastgørelse
+	Pitch Shifter	Pitch shifter
+	Plate	Plade
+	Plateau Wipe	Plateauvisker
+	Plateaus	Plateauer
+	Plates	Plader
+	Play after rendering previews	Afspil efter gengivelse af forhåndsvisninger
+	Play audio while scrubbing in Source and Program Monitors	Afspil lyd under scrubbing i kilde- og programmonitor
+	Playback	Afspilning
+	Playhead position determines trim monitor loop playback	Afspilningshovedets position bestemmer loopafspilning i trimmonitoren
+	Plugins	Plugins
+	Podcast Voice	Podcaststemme
+	Point 1	Punkt 1
+	Point 1 Color	Farve på punkt 1
+	Point 1 Latitude	Breddegrad for punkt 1
+	Point 1 Longitude	Længdegrad for punkt 1
+	Point 2	Punkt 2
+	Point 2 Color	Farve på punkt 2
+	Point 2 Latitude	Breddegrad for punkt 2
+	Point 2 Longitude	Længdegrad for punkt 2
+	Point 3	Punkt 3
+	Point 3 Color	Farve på punkt 3
+	Point 3 Latitude	Breddegrad for punkt 3
+	Point 3 Longitude	Længdegrad for punkt 3
+	Point 4	Punkt 4
+	Point 5	Punkt 5
+	Point 6	Punkt 6
+	Point 7	Punkt 7
+	Point 8	Punkt 8
+	Points	Punkter
+	Policy	Politik
+	Pop Motion	Pop-bevægelse
+	Portuguese	Portugisisk
+	Position & Rotation	Position og rotation
+	Position Amount	Positionsmængde
+	Position, Scale & Rotation	Position, skalering og rotation
+	Position, Scale, Rotation	Position, skalering, rotation
+	Posterize	Posteriser
+	Posterize Time	Posteriser tid
+	Pre-Delay	Pre-delay
+	Prefix	Præfiks
+	Presence Lift	Presence-løft
+	Preserve Luminosity	Bevar luminans
+	Preserve Scale	Bevar skalering
+	ProcAmp	ProcAmp
+	Projecting cap	Fremspringende ende
+	Projects	Projekter
+	Pull Motion	Trækbevægelse
+	Pulls highlights and whites down	Trækker højlys og hvide toner ned
+	Push	Skub
+	Push (Legacy)	Skub (ældre)
+	Q	Q
+	RAM reserved for other applications	RAM reserveret til andre programmer
+	RGB	RGB
+	RGB Split	RGB-opdeling
+	RGB-White	RGB-hvid
+	Radial	Radial
+	Radial Blur	Radial sløring
+	Radial Ramp	Radial rampe
+	Radial Wipe	Radial visker
+	Radial Wipe (Legacy)	Radial visker (ældre)
+	Radio Announcer	Radiovært
+	Radio Voice	Radiostemme
+	Radius	Radius
+	Ramp	Rampe
+	Ramp Shape	Rampeform
+	Random	Tilfældig
+	Random Seed	Tilfældigt frø
+	Range	Område
+	Ray	Stråle
+	Ray Color	Strålefarve
+	Ray Length	Strålelængde
+	Rays	Stråler
+	Rays Only	Kun stråler
+	Read	Læs
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Rød uskarphed
+	Red Curve	Rød kurve
+	Red Offset	Rød forskydning
+	Red Power	Rød potens
+	Red Slope	Rød hældning
+	Red-Blue	Rød-blå
+	Red-Const	Rød-konstant
+	Red-Green	Rød-grøn
+	Red-Red	Rød-rød
+	Reduce Axis	Reducér akse
+	Reduce Interlace Flicker	Reducér flimmer fra interlacing
+	Reflected	Spejlet
+	Reflection Angle	Refleksionsvinkel
+	Reflection Center	Refleksionscenter
+	Refraction	Brydning
+	Reframe Offset	Forskydning ved omformatering
+	Reframe Zoom	Zoom ved omformatering
+	Refresh growing Files Every	Opdatér voksende filer hver
+	Relaxed	Afslappet
+	Release Time	Release-tid
+	Relief	Relief
+	Remaining	Tilbage
+	Remove Fringe	Fjern kantfarve
+	Render Edit in Audition files to:	Gengiv Edit in Audition-filer til:
+	Render audio when rendering video	Gengiv lyd ved gengivelse af video
+	Repair	Reparér
+	Repeat Edge Pixels	Gentag kantpixel
+	Replace Color	Erstat farve
+	Replace With Clip From Source Monitor	Erstat med klip fra kildemonitoren
+	Replicate	Replikér
+	Responsive Design - Position	Responsivt design – position
+	Responsive Design - Time	Responsivt design – tid
+	Restore open sequences when opening projects	Gendan åbne sekvenser, når projekter åbnes
+	Result	Resultat
+	Retro	Retro
+	Reveal Nested Sequence	Vis indlejret sekvens
+	Reveal Original Image	Vis originalbillede
+	Reveal in Project	Vis i projekt
+	Reverb Amount	Rummængde
+	Reverse	Omvendt
+	Right - Left	Højre – venstre
+	Right - Right	Højre – højre
+	Right channel to device output	Højre kanal til enhedens output
+	Right to left	Højre mod venstre
+	Ripple trim adds edits to keep both sides of trim in sync	Ripple-trimning tilføjer redigeringer for at holde begge sider af trimningen synkroniseret
+	Roll (Z Axis)	Rul (Z-akse)
+	Room Size	Rumstørrelse
+	Rotation Amount	Rotationsmængde
+	Roughen	Gør ru
+	Roughen Color	Farve for ruhed
+	Roughen Edges	Ru kanter
+	Round cap	Rund ende
+	Round join	Rund sammenføjning
+	Rounded Crop	Afrundet beskæring
+	Rows	Rækker
+	Russian	Russisk
+	Rusty	Rusten
+	Rusty Color	Rustfarve
+	SFX	SFX
+	Sample Rate	Samplerate
+	Saturation at 50 %	Mætning ved 50 %
+	Save .cfa and .pek media cache files next to original media files when possible	Gem mediecachefilerne .cfa og .pek ved siden af de originale mediefiler, når det er muligt
+	Scale (Degrees)	Skalering (grader)
+	Scale Amount	Skaleringsmængde
+	Scale From	Skalér fra
+	Scale Height	Skalér højde
+	Scale Match	Skaleringsmatch
+	Scale To	Skalér til
+	Scale Width	Skalér bredde
+	Scale to frame size	Skalér til billedstørrelse
+	Scan Lines	Scanlinjer
+	Scene	Scene
+	Scientific Filter	Videnskabeligt filter
+	Scratch disk location for Captured Audio	Scratch-diskplacering til optaget lyd
+	Screen	Skærm
+	Seconds	Sekunder
+	Segments	Segmenter
+	Semi-tones	Halvtoner
+	Sequence Name	Sekvensnavn
+	Sequence Timecode	Sekvensens timecode
+	Set focus on the Timeline when performing Insert/Overwrite edits	Sæt fokus på tidslinjen ved indsættelse/overskrivning
+	Set to frame size	Angiv til billedstørrelse
+	Setting	Indstilling
+	Settings	Indstillinger
+	Shadow Angle	Skyggevinkel
+	Shadow Blue Balance	Blå balance i skygger
+	Shadow Blur	Skyggesløring
+	Shadow Color	Skyggefarve
+	Shadow Distance	Skyggeafstand
+	Shadow Green Balance	Grøn balance i skygger
+	Shadow Only	Kun skygge
+	Shadow Opacity	Skyggeopacitet
+	Shadow Red Balance	Rød balance i skygger
+	Shadow Size	Skyggestørrelse
+	Shadow Tint	Skyggetone
+	Shadows Lightness	Lysstyrke i skygger
+	Shake	Ryst
+	Shape Dissolve	Formopløsning
+	Shape Flow	Formflow
+	Shape Size	Formstørrelse
+	Shapes	Former
+	Shard Size	Splintstørrelse
+	Sharp Colors	Skarpe farver
+	Sharpen Amount	Skærpningsmængde
+	Shift Center To	Flyt centrum til
+	Shift clips that overlap trim point during ripple trimming	Flyt klip, der overlapper trimpunktet, under ripple-trimning
+	Shot	Optagelse
+	Show "Project:" and "Bin:" in Project panel tab	Vis “Projekt:” og “Mappe:” på fanen Projektpanel
+	Show Clip Mismatch Warning dialog	Vis dialogen Advarsel om klip, der ikke passer
+	Show Event Indicator	Vis hændelsesindikator
+	Show Focus Area	Vis fokusområde
+	Show Home	Vis Hjem
+	Show Mask Tracker Preview	Vis forhåndsvisning af maskesporing
+	Show Only Noise	Vis kun støj
+	Show Open Dialog	Vis dialogen Åbn
+	Show Project Load Error Dialog	Vis dialogen Fejl ved indlæsning af projekt
+	Show Rich Tool Tips	Vis udvidede værktøjstip
+	Show Tool Tips	Vis værktøjstips
+	Show Workspace Reset Warning dialog on double click	Vis dialogen Advarsel om nulstilling af arbejdsområde ved dobbeltklik
+	Show system compatibility issues at startup	Vis problemer med systemkompatibilitet ved start
+	Shrink	Formindsk
+	Shutter Angle	Lukkervinkel
+	Similarity	Lighed
+	Simple Notch Filter	Simpelt notchfilter
+	Simple Parametric EQ	Simpel parametrisk EQ
+	Simple Text	Simpel tekst
+	Single-band Compressor	Enkeltbåndskompressor
+	Sinusoidal	Sinusformet
+	Skew	Skævvridning
+	Skew Axis	Skævvridningsakse
+	Slats	Lameller
+	Slice	Udsnit
+	Slices	Udsnit
+	Slide	Glid
+	Slide (Legacy)	Glid (ældre)
+	Slope	Hældning
+	Slow	Langsom
+	Slower Motion	Langsommere bevægelse
+	Small Room	Lille rum
+	Smart Limit	Smart grænse
+	Smart Tools	Smarte værktøjer
+	Smart quotes	Smarte anførselstegn
+	Smooth	Glat
+	Smooth Motion	Glat bevægelse
+	Smooth Scroll	Jævn rulning
+	Smoothness	Glathed
+	Snap playhead in Timeline when Snap is enabled	Fastgør afspilningshoved på tidslinjen, når Fastgør er slået til
+	Soft	Blød
+	Soft Clamp	Blød begrænsning
+	Soft Edges (Best Quality)	Bløde kanter (bedste kvalitet)
+	Soft Light	Blødt lys
+	Soft Wipe	Blød visker
+	Soften Harshness	Dæmp hårdhed
+	Softness	Blødhed
+	Solarize	Solarisér
+	Solid Colors	Ensfarvede flader
+	Source Point	Kildepunkt
+	Source Text	Kildetekst
+	Spacer	Afstandsstykke
+	Spanish	Spansk
+	Speaker Angle	Højttalervinkel
+	Speaker Labeling	Mærkning af højttalere
+	Special	Special
+	Special Effects	Specialeffekter
+	Speech model	Talemodel
+	Speed	Hastighed
+	Spherize	Sfærisér
+	Spiky	Spids
+	Spill	Spill
+	Spill Suppression	Spill-undertrykkelse
+	Spin	Spin
+	Spin Direction	Spinretning
+	Spin Motion	Spinbevægelse
+	Split	Opdel
+	Split (Legacy)	Opdel (ældre)
+	Spotlight	Spotlys
+	Spread	Spredning
+	Spring Motion	Fjederbevægelse
+	Square	Kvadrat
+	Square (Width Only)	Kvadrat (kun bredde)
+	Square 1:1	Kvadrat 1:1
+	Stabilization	Stabilisering
+	Stabilize Only	Kun stabilisering
+	Stabilize, Crop	Stabilisér, beskær
+	Stabilize, Crop, Auto-scale	Stabilisér, beskær, autoskalér
+	Stabilize, Synthesize Edges	Stabilisér, syntetisér kanter
+	Stages	Trin
+	Star	Stjerne
+	Star Wipe	Stjernevisker
+	Start Angle	Startvinkel
+	Start Color	Startfarve
+	Start Point	Startpunkt
+	Start at 0	Start ved 0
+	Start at 1	Start ved 1
+	Start of Ramp	Start på rampe
+	Start with an Empty Project	Start med et tomt projekt
+	Starting Intensity	Startintensitet
+	Static Plates	Statiske plader
+	Step forward/back many	Gå mange trin frem/tilbage
+	Stereo Expand	Stereoudvidelse
+	Stereo Expander	Stereoudvider
+	Stereo Imagery	Stereobilleder
+	Stereo Media	Stereomedie
+	Stereo Phasing	Stereofasning
+	Stereoscopic - Over/Under	Stereoskopisk – over/under
+	Stereoscopic - Side by Side	Stereoskopisk – side om side
+	Still	Stillbillede
+	Still Image Default Duration	Standardvarighed for stillbilleder
+	Stone Church	Stenkirke
+	Stopband Attenuation	Dæmpning i spærreområdet
+	Straight Color	Direkte farve
+	Strength	Styrke
+	Stretch	Stræk
+	Stretch Gradient to Fit	Stræk gradient til tilpasning
+	Stretch Map to Fit	Stræk kort til tilpasning
+	Stretch Width or Height	Stræk bredde eller højde
+	Stretch Wipe	Strækvisker
+	Stretch to Fit Frame	Stræk til billedet
+	Stripe	Stribe
+	Stripes	Striber
+	Strobe Color	Stroboskopfarve
+	Strobe Duration (secs)	Stroboskopvarighed (sek.)
+	Strobe Light	Stroboskoplys
+	Strobe Period (secs)	Stroboskopperiode (sek.)
+	Stroke 2 Color	Farve på streg 2
+	Stroke 2 Type	Type på streg 2
+	Stroke 2 Width	Bredde på streg 2
+	Stroke Angle	Stregvinkel
+	Stroke Color	Stregfarve
+	Stroke Density	Stregtæthed
+	Stroke Length	Strøglængde
+	Stroke Length (secs)	Stregens længde (sek.)
+	Stroke Only	Kun streg
+	Stroke Randomness	Stregens tilfældighed
+	Stroke Type	Stregtype
+	Stroke Width	Strøgbredde
+	Stroke line cap	Endeform på stregens linje
+	Stroke line join	Sammenføjning af stregens linjer
+	Studio Reverb	Studiehal
+	Stylize	Stilisér
+	Subclip End	Underklippets slutning
+	Subclip Start	Underklippets start
+	Subspace Warp	Subspace-forvrængning
+	Subtitle	Undertekst
+	Subtract	Træk fra
+	Sum multichannel outputs to mono in Source Monitor	Sammenlæg flerkanalsoutput til mono i kildemonitoren
+	Super Narrow	Ekstra smal
+	Surface Gloss	Overfladeglans
+	Surface Material	Overflademateriale
+	Surround Reverb	Surroundklang
+	Swap	Byt
+	Swap Channels	Byt kanaler
+	Swivel	Drejning
+	Synthetic	Syntetisk
+	TV Power	TV-strøm
+	Tape	Bånd
+	Tape Name	Båndnavn
+	Tape/Tube	Bånd/rør
+	Target Aspect	Målformat
+	Target Color	Målfarve
+	Target Field of View	Målsynsfelt
+	Target Loudness	Mållydstyrke
+	Teal & Orange	Blågrøn og orange
+	Telephone	Telefon
+	Teletext	Tekst-tv
+	Template Properties	Skabelonegenskaber
+	Text Animator	Tekstanimator
+	Text Color	Tekstfarve
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	Mediecachen indeholder gengivelseseksempler fra ugemte projekter og andre filer, som Toma kan genskabe. Det er altid sikkert at slette dem; Toma genopbygger dem efter behov.
+	Thickness	Tykkelse
+	Tile Gradient	Gentag gradient
+	Tilt	Hældning
+	Tilt (X Axis)	Vip (X-akse)
+	Time	Tid
+	Time and Pitch	Tid og tonehøjde
+	Timecode Conversion	Timecode-konvertering
+	Timeline Mouse Scrolling	Musescrolling på tidslinjen
+	Timeline Playback Auto-Scrolling	Automatisk rulning ved afspilning på tidslinjen
+	Tint Color	Tonefarve
+	To	Til
+	Tolerance	Tolerance
+	Tone	Tone
+	Top Center	Øverst i midten
+	Top Left	Øverst til venstre
+	Top Right	Øverst til højre
+	Touch	Berøring
+	Track Matte Key	Spormaske-nøgle
+	Transcription	Transskription
+	Transcription preferences	Indstillinger for transskription
+	Transform	Transformér
+	Transformers	Transformere
+	Transience	Transienter
+	Transition Completion	Fuldførelse af overgang
+	Transition Softness	Overgangens blødhed
+	Transparency	Gennemsigtighed
+	Trash	Papirkurv
+	Travel Motion	Rejsebevægelse
+	Treble	Diskant
+	Triangle	Trekant
+	Trim	Trim
+	Tube	Rør
+	Tube-modeled Compressor	Rørmodelleret kompressor
+	Tubular	Rørformet
+	Turbulent	Turbulent
+	Turbulent Displace	Turbulent forskydning
+	Turbulent Sharp	Turbulent skarp
+	Turbulent Smooth	Turbulent blød
+	Turbulent Smoother	Turbulent blødere
+	Tweed	Tweed
+	Twirl	Hvirvel
+	Twirl (Legacy)	Hvirvel (ældre)
+	Twirl Center	Hvirvelcenter
+	Twirl Radius	Hvirvelradius
+	Twist	Vridning
+	Twist Smoother	Blødere vridning
+	Typewriter	Skrivemaskine
+	Ultra Key	Ultra Key
+	Uniform Scale	Ensartet skalering
+	Uniform Spacing	Ensartet afstand
+	Unsharp Mask	Uskarp maskering
+	Update it at least every	Opdatér mindst hver
+	Update timeline dynamically during ripple edits.	Opdatér tidslinjen dynamisk under ripple-redigering.
+	Upper Frequency	Øvre frekvens
+	Upper Left	Øverst til venstre
+	Upper Right	Øverst til højre
+	Use Color Noise	Brug farvestøj
+	Use End Color	Brug slutfarve
+	Use File	Brug fil
+	Use Glow Color	Brug glødefarve
+	Use Media Source	Brug mediekilde
+	Use Tint Color	Brug tonefarve
+	Utility	Værktøj
+	VHS Damage	VHS-skade
+	VR Blur	VR-sløring
+	VR Chroma Leaks	VR-kromalæk
+	VR Chromatic Aberrations	VR-kromatiske afvigelser
+	VR Color Gradients	VR-farvegradienter
+	VR De-Noise	VR-støjreduktion
+	VR Digital Glitch	VR-digital fejl
+	VR Fractal Noise	VR-fraktalstøj
+	VR Glow	VR-glød
+	VR Gradient Wipe	VR-gradientvisker
+	VR Iris Wipe	VR-irisvisker
+	VR Light Leaks	VR-lyslæk
+	VR Light Rays	VR-lysstråler
+	VR Mobius Zoom	VR-Möbius-zoom
+	VR Plane to Sphere	VR-plan til kugle
+	VR Projection	VR-projektion
+	VR Random Blocks	VR-tilfældige blokke
+	VR Rotate Sphere	VR-rotér kugle
+	VR Sharpen	VR-skærpning
+	VR Spherical Blur	VR-sfærisk sløring
+	Validate Content Credentials on import	Valider Content Credentials ved import
+	Vectorscope (YUV)	Vektorskop (YUV)
+	Vectorscope + Waveform YC	Vektorskop + waveform YC
+	Vectorscope HLS	Vektorskop HLS
+	Vectorscope YUV	Vektorskop YUV
+	Venetian Blinds	Persienner
+	Vertical 4:5	Lodret 4:5
+	Vertical 9:16	Lodret 9:16
+	Vertical Alignment	Lodret justering
+	Vertical Blocks	Lodrette blokke
+	Vertical Decentering	Lodret decentrering
+	Vertical Displacement	Lodret forskydning
+	Vertical Flip	Lodret spejlvending
+	Vertical Margin	Lodret margen
+	Very Narrow	Meget smal
+	Video 1	Video 1
+	Video 2	Video 2
+	Video 3	Video 3
+	Video 4	Video 4
+	Video 5	Video 5
+	Video 6	Video 6
+	Video 7	Video 7
+	Video 8	Video 8
+	Video Codec	Videocodec
+	Video Duration	Videovarighed
+	Video Effects	Videoeffekter
+	Video In Point	Videoens indpunkt
+	Video Info	Videoinfo
+	Video Limiter	Videobegrænser
+	Video Out Point	Videoens udpunkt
+	Video Transition Default Duration	Standardvarighed for videoovergange
+	Video Transitions	Videoovergange
+	Video Usage	Videobrug
+	Vignette	Vignet
+	Vivid Light	Levende lys
+	Vocal Booth	Vokalkabine
+	Vocal Enhancer	Vokalforstærker
+	Voice	Stemme
+	Voice in a Hall	Stemme i en sal
+	Volumetric Rays	Volumetriske stråler
+	Warm Film	Varm film
+	Warm Room	Varmt rum
+	Warm Voice	Varm stemme
+	Warm print stock with gentle roll-off	Varmt printmateriale med blød afrulning
+	Warm, soft late-afternoon light	Varmt, blødt lys sidst på eftermiddagen
+	Warning	Advarsel
+	Warp Stabilizer	Warp Stabilizer
+	Wave	Bølge
+	Wave Height	Bølgehøjde
+	Wave Speed	Bølgehastighed
+	Wave Warp	Bølgeforvrængning
+	Wave Width	Bølgebredde
+	Waveform	Waveform
+	Waveform (Luma)	Waveform (luma)
+	Waveform (RGB)	Waveform (RGB)
+	Wavelength	Bølgelængde
+	Wet	Vådt
+	Wet Out	Vådt output
+	When Opening a Project	Når et projekt åbnes
+	Whip	Svirp
+	Whip (Legacy)	Svirp (ældre)
+	Whisper base (balanced)	Whisper base (afbalanceret)
+	Whisper small (most accurate)	Whisper small (mest præcis)
+	Whisper tiny (fastest)	Whisper tiny (hurtigst)
+	White	Hvid
+	White Input Level	Inputniveau for hvid
+	White Is High	Hvid er høj
+	Wide Outdoor	Bredt udendørs
+	Widener	Udvider
+	Width	Bredde
+	Wiggle	Wiggle
+	Wipe	Visker
+	Wipe Angle	Viskervinkel
+	Wonder Glow	Wonder Glow
+	Wrap Back	Ombryd tilbage
+	Write	Skriv
+	Write XMP ID to files on import	Skriv XMP-id til filer ved import
+	Write clip markers to XMP	Skriv klipmarkører til XMP
+	Write-on	Skriv-på
+	X Rotation	X-rotation
+	Y Rotation	Y-rotation
+	YC	YC
+	YC no Chroma	YC uden chroma
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Gulgrønne højlys og blåløftede skygger fra krydsede kanalkurver
+	Z Position	Z-position
+	Z Rotation	Z-rotation
+	Zoom	Zoom
+	Zoom Amount	Zoommængde
+	Zoom Blur	Zoomsløring
+	Zoom Strength	Zoomstyrke
+	days	dage
+	frames	billeder
+	milliseconds	millisekunder
+	minute(s)	minut(ter)
+	second(s)	sekund(er)
+	seconds	sekunder
+	AAF…	AAF…
+	Audio…	Lyd…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Farve…
+	EDL…	EDL…
+	Edit Workspaces…	Rediger arbejdsområder…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	Generelt…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	Gem ændringer i dette arbejdsområde
+	Save as New Workspace…	Gem som nyt arbejdsområde…
+	Create Search Bin	Opret søgemappe
+	Edit Offline File	Rediger offlinefil
+	Source Settings	Kildeindstillinger
+	Update Metadata	Opdatér metadata
+	Automate To Sequence	Automatisér til sekvens
+	Scene Edit Detection	Registrering af sceneskift
+	Analyze	Analysér
+	Normalize Mix Track	Normalisér mixspor
+	Simplify Sequence	Forenkl sekvens
+	Simplify	Forenkl
+	Transcribe Sequence	Transskribér sekvens
+	Save as Template	Gem som skabelon
+	Flash Cue Marker	Flash-cuemarkør
+	System Compatibility Report	Rapport om systemkompatibilitet
+	no GPU adapter: the CPU compositor is used	ingen GPU-adapter: CPU-sammensætteren bruges
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Toma-projekt
+	{name} Selection.toma	{name} Markering.toma
+	{name} (Simplified)	{name} (forenklet)
+	Find in:	Find i:
+	Find:	Find:
+	Search:	Søg:
+	Clip Names and Markers	Klipnavne og markører
+	Match:	Match:
+	All	Alle
+	Any	Én eller flere
+	Case Sensitive	Forskel på store og små bogstaver
+	Scratch Disks	Scratch-diske
+	Ingest Settings	Indlæsningsindstillinger
+	Captured and Generated:	Optaget og genereret:
+	Video Previews:	Videoforhåndsvisninger:
+	Audio Previews:	Lydforhåndsvisninger:
+	Project Auto Save:	Automatisk gemning af projekt:
+	Same as Project	Samme som projektet
+	Path: {path}	Sti: {path}
+	Transcode	Transkod
+	Copy and Create Proxies	Kopiér og opret proxyer
+	Action:	Handling:
+	Destination:	Destination:
+	Next to the media	Ved siden af mediet
+	Video Rendering and Playback	Videogengivelse og afspilning
+	Renderer:	Gengiver:
+	Display Format:	Visningsformat:
+	Milliseconds	Millisekunder
+	Capture	Optag
+	Capture Format:	Optagelsesformat:
+	Action and Title Safe Areas	Handlings- og titelsikre områder
+	Title Safe Area	Titelsikkert område
+	Action Safe Area	Handlingssikkert område
+	Total Duration	Samlet varighed
+	Average Data Rate	Gennemsnitlig datahastighed
+	Colour	Farve
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} kanal(er)
+	Media Name:	Mediets navn:
+	Scene:	Scene:
+	Shot/Take:	Optagelse/take:
+	Log Note:	Lognote:
+	Codec: {codec}	Codec: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	Vil du skrive metadata for de valgte klip ({n}) til XMP-filer ved siden af deres medier?
+	Existing XMP files written by other applications are left unchanged.	Eksisterende XMP-filer skrevet af andre programmer ændres ikke.
+	To {name}	Til {name}
+	Ordering:	Rækkefølge:
+	Sort Order	Sorteringsrækkefølge
+	Selection Order	Valgrækkefølge
+	Placement:	Placering:
+	Sequentially	Fortløbende
+	At Unnumbered Markers	Ved unummererede markører
+	Method:	Metode:
+	Insert Edit	Indsæt redigering
+	Overwrite Edit	Overskriv redigering
+	Clip Overlap:	Klipoverlap:
+	Frames per Still:	Billeder pr. stillbillede:
+	Transitions	Overgange
+	Apply Default Audio Transition	Anvend standardlydovergang
+	Apply Default Video Transition	Anvend standardvideoovergang
+	Ignore Options	Ignorer indstillinger
+	Ignore Audio	Ignorer lyd
+	Ignore Video	Ignorer video
+	Apply a cut at each detected cut point	Foretag et klip ved hvert registreret klippunkt
+	Create a bin of subclips from each detected cut point	Opret en mappe med underklip fra hvert registreret klippunkt
+	Create a clip marker at each detected cut point	Opret en klipmarkør ved hvert registreret klippunkt
+	Sensitivity:	Følsomhed:
+	Normalize Mix Track to:	Normalisér mixspor til:
+	Disabled clips	Deaktiverede klip
+	Empty tracks	Tomme spor
+	Gaps	Mellemrum
+	Video effects	Videoeffekter
+	Audio effects	Lydeffekter
+	Text (graphics and captions)	Tekst (grafik og billedtekster)
+	Clips	Klip
+	Move clips to the lowest track possible	Flyt klip til det lavest mulige spor
+	Keep:	Behold:
+	Video and Audio	Video og lyd
+	Video Only	Kun video
+	Audio Only	Kun lyd
+	Language:	Sprog:
+	Audio on track {t}	Lyd på spor {t}
+	Audio analysis:	Lydanalyse:
+	Recognize when different speakers are talking	Genkend, når forskellige talere taler
+	Template Name:	Skabelonnavn:
+	Comments:	Kommentarer:
+	 (unavailable)	(ikke tilgængelig)
+	Decoders	Dekodere
+	Containers	Containere
+	Export formats	Eksportformater
+	Match {n} of {total}	Match {n} af {total}
+	Saved template {path}	Gemte skabelonen {path}
+	Scene Edit Detection: analysing in the background (see Progress)	Registrering af sceneskift: analyserer i baggrunden (se Fremgang)
+	Delete Search Bin	Slet søgemappe
+	 (removed from {list})	(fjernet fra {list})
+	{key} can't be used as a shortcut	{key} kan ikke bruges som genvej
+	Keyboard Shortcuts	Tastaturgenveje
+	{active} (modified)	{active} (ændret)
+	Loaded “{name}”	Indlæste “{name}”
+	My Shortcuts	Mine genveje
+	Deleted preset “{active}”	Slettede forudindstillingen “{active}”
+	Export…	Eksportér…
+	Exported to {path}	Eksporteret til {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Eksportér: ingen fil valgt (agenter: shortcuts.export {path})
+	Imported “{name}”	Importerede “{name}”
+	Import: no file chosen (agents: shortcuts.import {path})	Importér: ingen fil valgt (agenter: shortcuts.import {path})
+	Keyboard: US (macOS)	Tastatur: US (macOS)
+	Keyboard: US	Tastatur: US
+	Save preset as:	Gem forudindstilling som:
+	Commands:	Kommandoer:
+	{panel} Panel	Panelet {panel}
+	Application shortcuts work whatever panel has focus	Programgenveje virker uanset hvilket panel der har fokus
+	Panel shortcuts override application shortcuts while that panel has focus	Panelgenveje tilsidesætter programgenveje, mens panelet har fokus
+	Modifier held / selected	Modifikatortast holdt nede/valgt
+	Search commands or keys	Søg efter kommandoer eller taster
+	Selected: {command}	Valgt: {command}
+	Command	Kommando
+	Shortcut	Genvej
+	Type a shortcut… (Esc cancels)	Skriv en genvej… (Esc annullerer)
+	Add another shortcut	Tilføj en anden genvej
+	No matching commands	Ingen kommandoer passer
+	Key:	Tast:
+	Modifiers	Modifikatortaster
+	Nothing is assigned to this key	Der er ikke tildelt noget til denne tast
+	Click a key on the keyboard to see its shortcuts	Klik på en tast på tastaturet for at se dens genveje
+	Assign {key} to {command}	Tildel {key} til {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Konflikt: {key} er tildelt {commands} ({ctx})
+	 and 	og 
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Klik på en kommandos genvejscelle og tryk på taster for at tildele den; + tilføjer endnu en genvej.
+	Cleared {n} shortcut(s) of {command}	Ryddede {n} genvej(e) for {command}
+	No export preset named `{name}`	Ingen eksportforudindstilling med navnet `{name}`
+	Open a sequence to export	Åbn en sekvens for at eksportere
+	Destinations	Destinationer
+	Media File	Mediefil
+	Queue ({n})	Kø ({n})
+	Send exports here with Send to Queue, then start the queue.	Send eksport hertil med Send til kø, og start derefter køen.
+	Ready	Klar
+	Encoding {n}%	Koder {n} %
+	Start Queue	Start kø
+	Stop	Stop
+	Clear Finished	Ryd afsluttede
+	Not supported by Toma's encoders yet	Understøttes ikke af Tomas encodere endnu
+	Sequence name	Sekvensnavn
+	Folder	Mappe
+	Preset	Forudindstilling
+	More presets…	Flere forudindstillinger…
+	Multiplexer	Multiplexer
+	The sequence has no caption track.	Sekvensen har intet billedtekstspor.
+	Export Options	Eksportindstillinger
+	Burn Captions Into Video	Brænd billedtekster ind i videoen
+	Create Sidecar File	Opret sidecar-fil
+	File Format	Filformat
+	SubRip Subtitle (.srt)	SubRip-undertekster (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Titel
+	Creator	Skaber
+	Copyright	Ophavsret
+	Image	Billede
+	Frame Size	Billedstørrelse
+	Match Source	Match kilde
+	Field Order	Feltrækkefølge
+	Aspect	Format
+	Profile	Profil
+	Bitrate Encoding	Bitratekodning
+	Target Bitrate	Målbitrate
+	Adaptive ({bpp} bits per pixel)	Adaptiv ({bpp} bit pr. pixel)
+	Maximum Bitrate	Maksimal bitrate
+	Quality (CRF)	Kvalitet (CRF)
+	Key Frame Distance	Afstand mellem nøgleramme
+	Quality	Kvalitet
+	Render at Maximum Depth	Gengiv i maksimal dybde
+	Use Maximum Render Quality	Brug maksimal gengivelseskvalitet
+	Export Audio	Eksportér lyd
+	Audio Format	Lydformat
+	Uncompressed (PCM)	Ukomprimeret (PCM)
+	Match Source ({seq_sr} Hz)	Match kilde ({seq_sr} Hz)
+	Channels	Kanaler
+	Audio Bitrate	Lydbitrate
+	Sample Size	Samplestørrelse
+	16 bit	16 bit
+	24 bit	24 bit
+	32 bit	32 bit
+	32 bit float	32 bit float
+	FLAC stores whole-number samples only	FLAC gemmer kun heltalssamples
+	MXF export writes integer PCM only	MXF-eksport skriver kun heltals-PCM
+	Size / Opacity	Størrelse/opacitet
+	Image Overlay	Billedoverlejring
+	PNG or JPEG file	PNG- eller JPEG-fil
+	Name Overlay	Navneoverlejring
+	Timecode Overlay	Timecode-overlejring
+	Luma Min / Max	Min./maks. luma
+	Loudness Normalization	Lydstyrkenormalisering
+	True Peak Limit	True peak-grænse
+	Audio only	Kun lyd
+	Scaling	Skalering
+	Scale To Fit	Skalér til tilpasning
+	Scale To Fill	Skalér til udfyldning
+	Stretch To Fill	Stræk til udfyldning
+	Summary	Oversigt
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Sekvens, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Anslået filstørrelse: {size}
+	Send to Queue	Send til kø
+	Exporting {path}	Eksporterer {path}
+	Added to the export queue	Føjet til eksportkøen
+	Preset Manager	Forudindstillingsadministrator
+	Search presets	Søg i forudindstillinger
+	Favorites only	Kun favoritter
+	Show in the Preset menu	Vis i menuen Forudindstilling
+	User	Bruger
+	Save current settings as:	Gem aktuelle indstillinger som:
+	Export presets	Eksportforudindstillinger
+	Import: no file chosen (agents: export.presets.import {path})	Importér: ingen fil valgt (agenter: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Eksportér: ingen fil valgt (agenter: export.presets.export {path, names})
+	Quick Export: open a sequence first	Hurtig eksport: åbn først en sekvens
+	File Name & Location	Filnavn og placering
+	Quick Export: {path}	Hurtig eksport: {path}
+	Graphics problem: switched to software compositing	Grafikproblem: skiftede til softwaresammensætning
+	GPU acceleration is unavailable; preview renders on the CPU	GPU-acceleration er ikke tilgængelig; forhåndsvisningen gengives på CPU'en
+	Exporting	Eksporterer
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Klik for at vælge, eller klik i et tomt område og træk for at vælge med markeringsramme. Brug Shift, Opt og Cmd til andre muligheder.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Klik for at vælge alle klip til højre på alle spor. Shift-klik for ét enkelt spor.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Klik for at vælge alle klip til venstre på alle spor. Shift-klik for ét enkelt spor.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Træk et redigeringspunkt for at ripple-trimme; senere klip flyttes, så mellemrummet forbliver lukket.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Træk et redigeringspunkt for at rulle det: ud-punktet på det ene klip og ind-punktet på det næste flyttes sammen.
+	Drag an edge to change the clip's speed so it fills the new duration.	Træk i en kant for at ændre klippets hastighed, så det udfylder den nye varighed.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Træk i kanten af et musikklip for at remixe det til den nye varighed med musikalsk passende beats.
+	Click to split a clip. Shift-click to split all tracks.	Klik for at dele et klip. Shift-klik for at dele alle spor.
+	Drag a clip to slip its source in/out without moving it.	Træk et klip for at forskyde dets kilde-ind/ud uden at flytte selve klippet.
+	Drag a clip to slide it between its neighbours.	Træk et klip for at lade det glide mellem nabo-klippene.
+	Drag to scroll the timeline.	Træk for at rulle tidslinjen.
+	Click to zoom in; Opt-click to zoom out.	Klik for at zoome ind; Opt-klik for at zoome ud.
+	Toma hit an error	Toma stødte på en fejl
+	Details: {path}	Detaljer: {path}
+	Opened {url}	Åbnede {url}
+	(empty)	(tom)
+	Step Back 1 Frame	Gå 1 billede tilbage
+	Step Forward 1 Frame	Gå 1 billede frem
+	Match Playhead	Match afspilningshoved
+	Gang to Program	Kobl til program
+	AAC Audio	AAC-lyd
+	AAC Audio 48 kHz 320 kbps	AAC-lyd 48 kHz 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	MPEG-4-lyd (.m4a), stereo 48 kHz AAC-LC ved 320 kbps
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	MPEG-lyd (.mp3), joint stereo 48 kHz ved 320 kbps
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16-bit
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, stereo 48 kHz 16-bit PCM
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24-bit
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, stereo 48 kHz 24-bit, tabsfri
+	FLAC (lossless)	FLAC (tabsfri)
+	Compression Level	Komprimeringsniveau
+	0 fastest, 8 smallest	0 hurtigst, 8 mindst
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Anamorfisk 2:1 (2,0)
+	Animated GIF	Animeret GIF
+	Animated GIF 640×360	Animeret GIF 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 med alfa
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Program
+	Apply Guide Template	Anvend guideskabelon
+	Auto Save Now	Gem automatisk nu
+	Auto-Match Loudness	Automatisk lydstyrkematch
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	OP-Atom i Avid-stil: DNxHR HQ-billedfil plus én 24-bit 48 kHz PCM-fil pr. kanal (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	BMP-sekvens
+	Baseline	Baseline
+	Begin Text Editing for a Graphic Layer	Begynd tekstredigering for et grafiklag
+	Begins With	Begynder med
+	Blur In	Udtoning ind med sløring
+	Blur Out	Udtoning ud med sløring
+	Brightens inside a feathered circular mask	Lysner inden for en udtonet cirkulær maske
+	Broadcast	Broadcast
+	CBR	CBR
+	Cancel Dynamic Trim	Annullér dynamisk trimning
+	Cancel Queued Export	Annullér eksport i kø
+	Center Left	Midt til venstre
+	Center Right	Midt til højre
+	Center align text	Centrér tekst
+	Change Mask	Skift maske
+	Clear All Events	Ryd alle hændelser
+	Clear Edit Point Selection	Ryd valg af redigeringspunkt
+	Clear Finished Exports	Ryd afsluttede eksporter
+	Clear Poster Frame	Ryd plakatbillede
+	Close Bin	Luk mappe
+	Close Sequence	Luk sekvens
+	Contains	Indeholder
+	Cut to Camera 1	Klip til kamera 1
+	Cut to Camera 2	Klip til kamera 2
+	Cut to Camera 3	Klip til kamera 3
+	Cut to Camera 4	Klip til kamera 4
+	Cut to Camera 5	Klip til kamera 5
+	Cut to Camera 6	Klip til kamera 6
+	Cut to Camera 7	Klip til kamera 7
+	Cut to Camera 8	Klip til kamera 8
+	Cut to Camera 9	Klip til kamera 9
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0,9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1,0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1,5)
+	Darkens outside a feathered oval mask	Mørkner uden for en udtonet oval maske
+	Decrease Audio Tracks Height	Gør lydsporene lavere
+	Decrease Clip Volume	Sænk klippets lydstyrke
+	Decrease Clip Volume Many	Sænk klippets lydstyrke meget
+	Decrease Font Size by Five Units	Formindsk skriftstørrelse med fem enheder
+	Decrease Font Size by One Unit	Formindsk skriftstørrelse med én enhed
+	Decrease Leading by Five Units	Formindsk linjeafstand med fem enheder
+	Decrease Leading by One Unit	Formindsk linjeafstand med én enhed
+	Decrease Video Tracks Height	Gør videosporene lavere
+	Delete Captions	Slet billedtekster
+	Delete Graphic Layer	Slet grafiklag
+	Delete Guide Template	Slet guideskabelon
+	Delete Media Cache Files	Slet mediecachefiler
+	Discard Unsaved Changes	Kassér ugemte ændringer
+	Does Not Contain	Indeholder ikke
+	Download Speech Model	Download talemodel
+	Dynamic Trim Stop	Stop dynamisk trimning
+	Edit Caption Text	Rediger billedteksttekst
+	Ellipse Tool	Ellipseværktøj
+	Ends With	Slutter med
+	Entire Source	Hele kilden
+	EssentialSound	Essential Sound
+	Export Frame	Eksportér billede
+	Extend Next Edit To Playhead	Forlæng næste redigering til afspilningshoved
+	Extend Previous Edit To Playhead	Forlæng forrige redigering til afspilningshoved
+	Extend Selected Edit to Playhead	Forlæng valgt redigering til afspilningshoved
+	Extend Selection Down	Udvid markering nedad
+	Extend Selection Left	Udvid markering til venstre
+	Extend Selection Right	Udvid markering til højre
+	Extend Selection Up	Udvid markering opad
+	Fade In	Ton ind
+	Gaussian Blur from 0 to 60 over the last second	Gaussisk sløring fra 0 til 60 over det sidste sekund
+	Gaussian Blur from 60 to 0 over the first second	Gaussisk sløring fra 60 til 0 over det første sekund
+	Generate Ducking Keyframes	Generér ducking-nøgleramme
+	Go to Next Edit Point	Gå til næste redigeringspunkt
+	Go to Next Edit Point on Any Track	Gå til næste redigeringspunkt på ethvert spor
+	Go to Previous Edit Point	Gå til forrige redigeringspunkt
+	Go to Previous Edit Point on Any Track	Gå til forrige redigeringspunkt på ethvert spor
+	Go to Selected Clip End	Gå til slutningen af det valgte klip
+	Go to Selected Clip Start	Gå til starten af det valgte klip
+	Go to Sequence End	Gå til sekvensens slutning
+	Go to Sequence Start	Gå til sekvensens start
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 til videodelingssider, VBR 1 gennemløb, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 gennemløb, mål 20 Mbps, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 gennemløb, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 til videodelingssider, VBR 1 gennemløb, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 gennemløb, mål 60 Mbps, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 gennemløb, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 højformat til sociale kortvideoer, skaleret til udfyldning, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 i sekvensens billedstørrelse og -rate; 0,05 bit pr. pixel
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 i sekvensens billedstørrelse og -rate; 0,1 bit pr. pixel
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 i sekvensens billedstørrelse og -rate; bitraten tilpasses billedstørrelsen (0,2 bit pr. pixel)
+	HD Anamorphic 1080 (1.333)	HD anamorfisk 1080 (1,333)
+	Hand Tool	Håndværktøj
+	High Quality 1080p HD	1080p HD i høj kvalitet
+	High Quality 2160p 4K	2160p 4K i høj kvalitet
+	Image Sequence	Billedsekvens
+	Increase Audio Tracks Height	Gør lydsporene højere
+	Increase Clip Volume	Øg klippets lydstyrke
+	Increase Clip Volume Many	Øg klippets lydstyrke meget
+	Increase Font Size by Five Units	Forstør skriftstørrelse med fem enheder
+	Increase Font Size by One Unit	Forstør skriftstørrelse med én enhed
+	Increase Leading by Five Units	Øg linjeafstand med fem enheder
+	Increase Leading by One Unit	Øg linjeafstand med én enhed
+	Increase Video Tracks Height	Gør videosporene højere
+	Large blocks resolving to the picture over the first second	Store blokke, der opløses til billedet over det første sekund
+	Left align text	Venstrejustér tekst
+	Looping GIF, 640×360 at 15 fps	Gentagende GIF, 640×360 ved 15 fps
+	Lower First	Nedre felt først
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start-timecode
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0,3 bit pr. pixel), 24-bit 48 kHz PCM
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start-timecode
+	Main	Main
+	Mark In (Hover Scrub)	Markér ind (hover-scrub)
+	Mark Out (Hover Scrub)	Markér ud (hover-scrub)
+	Masks	Masker
+	Match Source – Adaptive High Bitrate	Match kilde – adaptiv høj bitrate
+	Match Source – Adaptive Low Bitrate	Match kilde – adaptiv lav bitrate
+	Match Source – Adaptive Medium Bitrate	Match kilde – adaptiv mellem bitrate
+	Matches	Matcher
+	Maximize or Restore Active Frame	Maksimér eller gendan aktiv ramme
+	Maximize or Restore Frame Under Cursor	Maksimér eller gendan ramme under markøren
+	Media Browser Settings	Indstillinger for mediebrowser
+	MediaBrowser	Mediebrowser
+	MediaCache	Mediecache
+	Merge Captions	Flet billedtekster
+	Mixer	Mixer
+	Mosaic In	Mosaik ind
+	Move All Audio Targets Down	Flyt alle lydmål ned
+	Move All Audio Targets Up	Flyt alle lydmål op
+	Move All Video Targets Down	Flyt alle videomål ned
+	Move All Video Targets Up	Flyt alle videomål op
+	Move Selection Down	Flyt markering ned
+	Move Selection End	Flyt markering til slutningen
+	Move Selection Home	Flyt markering til starten
+	Move Selection Left	Flyt markering til venstre
+	Move Selection Page Down	Flyt markering en side ned
+	Move Selection Page Up	Flyt markering en side op
+	Move Selection Right	Flyt markering til højre
+	Move Selection Up	Flyt markering op
+	Multi-Camera Record On/Off Toggle	Slå optagelse med flere kameraer til/fra
+	Multicam	Multikamera
+	Navigate to End of Segment	Gå til slutningen af segmentet
+	Navigate to Next Line	Gå til næste linje
+	Navigate to Next Word	Gå til næste ord
+	Navigate to Previous Line	Gå til forrige linje
+	Navigate to Previous Word	Gå til forrige ord
+	Navigate to Start of Segment	Gå til starten af segmentet
+	Navigation	Navigation
+	Next Multi-Camera Page	Næste multikamera-side
+	Nudge Clip Selection Down	Skub klipmarkering ned
+	Nudge Clip Selection Left Five Frames	Skub klipmarkering fem billeder til venstre
+	Nudge Clip Selection Left One Frame	Skub klipmarkering ét billede til venstre
+	Nudge Clip Selection Right Five Frames	Skub klipmarkering fem billeder til højre
+	Nudge Clip Selection Right One Frame	Skub klipmarkering ét billede til højre
+	Nudge Clip Selection Up	Skub klipmarkering op
+	Nudge Selected Object down by five	Skub det valgte objekt fem ned
+	Nudge Selected Object down by one	Skub det valgte objekt én ned
+	Nudge Selected Object to left by five	Skub det valgte objekt fem til venstre
+	Nudge Selected Object to left by one	Skub det valgte objekt én til venstre
+	Nudge Selected Object to right by five	Skub det valgte objekt fem til højre
+	Nudge Selected Object to right by one	Skub det valgte objekt én til højre
+	Nudge Selected Object up by five	Skub det valgte objekt fem op
+	Nudge Selected Object up by one	Skub det valgte objekt én op
+	Nudge Volume +1dB	Skub lydstyrke +1 dB
+	Nudge Volume +3dB	Skub lydstyrke +3 dB
+	Nudge Volume -1dB	Skub lydstyrke -1 dB
+	Nudge Volume -3dB	Skub lydstyrke -3 dB
+	Numbered BMP stills (24-bit)	Nummererede BMP-stillbilleder (24-bit)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	JPEG-sekvens
+	Targa Sequence	Targa-sekvens
+	DPX Sequence	DPX-sekvens
+	Numbered JPEG stills (quality 90)	Nummererede JPEG-stillbilleder (kvalitet 90)
+	Numbered Targa stills (24-bit, uncompressed)	Nummererede Targa-stillbilleder (24-bit, ukomprimeret)
+	Numbered DPX stills (10-bit RGB)	Nummererede DPX-stillbilleder (10-bit RGB)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	OpenEXR-sekvens
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Nummererede OpenEXR-stillbilleder (half float, lineær, ukomprimeret)
+	Numbered PNG stills at the sequence's frame size	Nummererede PNG-stillbilleder i sekvensens billedstørrelse
+	Numbered TIFF stills (RGB, 8-bit)	Nummererede TIFF-stillbilleder (RGB, 8-bit)
+	Opacity 0 → 100 % over the first second	Opacitet 0 → 100 % over det første sekund
+	Opacity 100 → 0 % over the last second	Opacitet 100 → 0 % over det sidste sekund
+	Open Bin	Åbn mappe
+	Open Search	Åbn søgning
+	PNG	PNG
+	PNG Sequence	PNG-sekvens
+	Panel	Panel
+	Pen Tool	Penværktøj
+	PiP 35% Upper Right	PiP 35 % øverst til højre
+	Picture-in-picture: 35 % scale in the upper right	Billede i billede: 35 % skala øverst til højre
+	Play Around	Afspil omkring
+	Play In to Out with Preroll/Postroll	Afspil ind til ud med preroll/postroll
+	Play from Playhead to Out Point	Afspil fra afspilningshoved til udpunkt
+	Play/Stop	Afspil/stop
+	Previous Multi-Camera Page	Forrige multikamera-side
+	Progressive	Progressiv
+	ProjectPanel	Projektpanel
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) med alfakanal, 24-bit 48 kHz PCM
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, 24-bit 48 kHz PCM
+	Quit Toma	Afslut Toma
+	Rate Stretch Tool	Værktøj til hastighedsstræk
+	Razor Tool	Barberbladsværktøj
+	Rectangle Tool	Rektangelværktøj
+	Remix Tool	Remix-værktøj
+	Right align text	Højrejustér tekst
+	Ripple Edit Tool	Ripple-redigeringsværktøj
+	Ripple Trim Next Edit to Playhead	Ripple-trim næste redigering til afspilningshoved
+	Ripple Trim Previous Edit to Playhead	Ripple-trim forrige redigering til afspilningshoved
+	Rolling Edit Tool	Rullende redigeringsværktøj
+	Select Camera 1	Vælg kamera 1
+	Select Camera 2	Vælg kamera 2
+	Select Camera 3	Vælg kamera 3
+	Select Camera 4	Vælg kamera 4
+	Select Camera 5	Vælg kamera 5
+	Select Camera 6	Vælg kamera 6
+	Select Camera 7	Vælg kamera 7
+	Select Camera 8	Vælg kamera 8
+	Select Camera 9	Vælg kamera 9
+	Select Clip at Playhead	Vælg klip ved afspilningshoved
+	Select Find Box	Vælg søgefelt
+	Select Next Clip	Vælg næste klip
+	Select Next Panel	Vælg næste panel
+	Select Previous Clip	Vælg forrige klip
+	Select Previous Panel	Vælg forrige panel
+	Select to Next Line	Markér til næste linje
+	Select to Next Word	Markér til næste ord
+	Select to Previous Line	Markér til forrige linje
+	Select to Previous Word	Markér til forrige ord
+	Select to Segment End	Markér til segmentets slutning
+	Select to Segment Start	Markér til segmentets start
+	Selection Tool	Markeringsværktøj
+	Set Comparison Reference	Angiv sammenligningsreference
+	Set Creative Look	Angiv kreativt look
+	Set Input LUT	Angiv input-LUT
+	Set Project Panel View	Angiv visning af projektpanel
+	Show Next Screen	Vis næste skærm
+	Show Previous Screen	Vis forrige skærm
+	Show Program Transcript	Vis programtransskription
+	Shuttle Left	Shuttle til venstre
+	Shuttle Right	Shuttle til højre
+	Shuttle Slow Left	Langsom shuttle til venstre
+	Shuttle Slow Right	Langsom shuttle til højre
+	Shuttle Stop	Stop shuttle
+	Slide Clip Selection Left Five Frames	Slide klipmarkering fem billeder til venstre
+	Slide Clip Selection Left One Frame	Slide klipmarkering ét billede til venstre
+	Slide Clip Selection Right Five Frames	Slide klipmarkering fem billeder til højre
+	Slide Clip Selection Right One Frame	Slide klipmarkering ét billede til højre
+	Slide Tool	Slide-værktøj
+	Slip Clip Selection Left Five Frames	Slip klipmarkering fem billeder til venstre
+	Slip Clip Selection Left One Frame	Slip klipmarkering ét billede til venstre
+	Slip Clip Selection Right Five Frames	Slip klipmarkering fem billeder til højre
+	Slip Clip Selection Right One Frame	Slip klipmarkering ét billede til højre
+	Slip Tool	Slip-værktøj
+	Social Vertical 1080×1920	Socialt lodret 1080×1920
+	Soft Vignette	Blød vignet
+	Source In/Out	Kilde ind/ud
+	Split Caption	Opdel billedtekst
+	Square Pixels (1.0)	Kvadratiske pixels (1,0)
+	Stack Clips	Stak klip
+	Start Export Queue	Start eksportkø
+	Start Voice-over Recording	Start optagelse af voiceover
+	Step Back Five Frames	Gå fem billeder tilbage
+	Step Back One Frame	Gå ét billede tilbage
+	Step Forward Five Frames	Gå fem billeder frem
+	Step Forward One Frame	Gå ét billede frem
+	Stop Export Queue	Stop eksportkø
+	Stop Multi-Camera Recording	Stop optagelse med flere kameraer
+	Stop Voice-over Recording	Stop optagelse af voiceover
+	Sync Voice-over Capture	Synkroniser voiceover-optagelse
+	TIFF	TIFF
+	TIFF Sequence	TIFF-sekvens
+	TextPanel	Tekstpanel
+	Thumbnail Size Next	Næste miniaturestørrelse
+	Thumbnail Size Previous	Forrige miniaturestørrelse
+	Toggle All Audio Targets	Skift alle lydmål
+	Toggle All Source Audio	Skift al kildelyd
+	Toggle All Source Video	Skift al kildevideo
+	Toggle All Video Targets	Skift alle videomål
+	Toggle Audio During Scrubbing	Skift lyd under scrubbing
+	Toggle Full Screen	Skift fuld skærm
+	Toggle Mute for All Targeted Audio Tracks	Skift afbryd lyd for alle målrettede lydspor
+	Toggle Solo for All Targeted Audio Tracks	Skift solo for alle målrettede lydspor
+	Toggle Source/Program Monitor Focus	Skift fokus mellem kilde- og programmonitor
+	Toggle Target Audio 1	Skift lydmål 1
+	Toggle Target Audio 2	Skift lydmål 2
+	Toggle Target Audio 3	Skift lydmål 3
+	Toggle Target Audio 4	Skift lydmål 4
+	Toggle Target Audio 5	Skift lydmål 5
+	Toggle Target Audio 6	Skift lydmål 6
+	Toggle Target Audio 7	Skift lydmål 7
+	Toggle Target Audio 8	Skift lydmål 8
+	Toggle Target Video 1	Skift videomål 1
+	Toggle Target Video 2	Skift videomål 2
+	Toggle Target Video 3	Skift videomål 3
+	Toggle Target Video 4	Skift videomål 4
+	Toggle Target Video 5	Skift videomål 5
+	Toggle Target Video 6	Skift videomål 6
+	Toggle Target Video 7	Skift videomål 7
+	Toggle Target Video 8	Skift videomål 8
+	Toggle Track Output for All Targeted Video Tracks	Skift sporoutput for alle målrettede videospor
+	Toggle Trim Type	Skift trimningstype
+	Toggle View	Skift visning
+	Track Select Backward Tool	Værktøj til sporvalg bagud
+	Track Select Forward Tool	Værktøj til sporvalg fremad
+	Track Selected Mask	Sporvalgsmaske
+	Trim Next Edit to Playhead	Trim næste redigering til afspilningshoved
+	Trim Previous Edit to Playhead	Trim forrige redigering til afspilningshoved
+	Trimming	Trimning
+	Type Tool	Tekstværktøj
+	Unstack Clips	Opløs stak af klip
+	Upper First	Øvre felt først
+	VBR, 1 pass	VBR, 1 gennemløb
+	VBR, 2 pass	VBR, 2 gennemløb
+	CRF (constant quality)	CRF (konstant kvalitet)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Optag voiceover
+	Voiceover	Voiceover
+	WAV, stereo 48 kHz 16-bit PCM	WAV, stereo 48 kHz 16-bit PCM
+	WAV, stereo 48 kHz 24-bit PCM	WAV, stereo 48 kHz 24-bit PCM
+	Warm Tint	Varm tone
+	Warm highlights, brown shadows	Varme højlys, brune skygger
+	Waveform Audio	Waveform-lyd
+	Waveform Audio 48 kHz 16-bit	Waveform-lyd 48 kHz 16-bit
+	Waveform Audio 48 kHz 24-bit	Waveform-lyd 48 kHz 24-bit
+	Web & Social	Web og sociale medier
+	Work Area	Arbejdsområde
+	Write Automation	Skriv automatisering
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Zoom programmonitor til 100 %
+	Zoom Program Monitor to Fit	Zoom programmonitor til tilpasning
+	Zoom Source Monitor to 100%	Zoom kildemonitor til 100 %
+	Zoom Source Monitor to Fit	Zoom kildemonitor til tilpasning
+	Zoom Tool	Zoomværktøj
+	with:	med:
+	Interface Language	Grænsefladesprog
+	System Language	Systemsprog
+	Cinematic	Filmisk
+	Film Emulation	Filmemulering
+	Technical	Teknisk
+	Teal Shadows, Warm Skin	Blågrønne skygger, varm hud
+	Night Exterior	Natteudendørs
+	Golden Dusk	Gylden skumring
+	Steel Blue	Stålblå
+	Hard Sun	Hård sol
+	Faded Print	Falmet print
+	Silver Retention	Sølvbevarelse
+	Cross Processed	Krydsfremkaldt
+	Warm Negative	Varm negativ
+	Neutral Mono	Neutral monokrom
+	Hard Mono	Hård monokrom
+	Sepia Tone	Sepiatone
+	Cold Mono	Kold monokrom
+	Lift Shadows	Løft skygger
+	Protect Highlights	Beskyt højlys
+	Half Saturation	Halv farvemætning
+	Boost Vibrance	Øg farvestyrke
+	Legal Range Squeeze	Komprimering til lovligt område
+	A boxed label with a round pointer; move the label and the pointer follows.	En indrammet etiket med en rund pil; flyt etiketten, og pilen følger med.
+	A rounded tag that fits its text, with a status dot.	Et afrundet mærke, der passer til teksten, med en statusprik.
+	A title on a rounded card with a soft shadow.	En titel på et afrundet kort med en blød skygge.
+	Accent Color	Accentfarve
+	Bar Color	Bjælkefarve
+	Box Color	Boksfarve
+	Box Opacity	Boksens opacitet
+	Callout – Pointer	Billedforklaring – pil
+	Callout – Tag	Billedforklaring – mærke
+	Callouts	Billedforklaringer
+	Credits	Rulletekster
+	Dot Color	Prikfarve
+	Heading	Overskrift
+	Large centred title, accent rule and subtitle.	Stor centreret titel, accentlinje og undertitel.
+	Lower Third – Rule	Nederste tredjedel – linje
+	Lower Third – Slab	Nederste tredjedel – plade
+	Lower Thirds	Nederste tredjedele
+	Name Color	Navnefarve
+	Name Size	Navnestørrelse
+	Name and role on a coloured slab that widens with the name.	Navn og rolle på en farvet plade, der bliver bredere med navnet.
+	Name over a thin rule that always matches the name's width.	Navn over en tynd linje, der altid passer til navnets bredde.
+	Pointer Color	Pilfarve
+	Role	Rolle
+	Rule Color	Linjefarve
+	Show Dot	Vis prik
+	Show Role	Vis rolle
+	Slab Color	Pladefarve
+	Tag Color	Mærkefarve
+	Title Color	Titelfarve
+	Title Size	Titelstørrelse
+	Title – Boxed	Titel – indrammet
+	Title – Centered	Titel – centreret
+	Titles	Titler
+	Select an item to preview it	Vælg et element for at få vist et eksempel
+	End Credits	Rulletekster
+	End Credits – Roll	Rulletekster – rullende
+	Ticker – Crawl	Nyhedsticker – løbende tekst
+	Centred credits that roll up from below the frame and leave at the top.	Centrerede rulletekster, der ruller op nedefra og forlader billedet foroven.
+	A news-style line that crawls in from the right and leaves at the left.	En nyhedslignende linje, der løber ind fra højre og forlader billedet til venstre.
+	out	ud
+	in	ind
+	The language changed but could not be saved: {e}	Sproget blev ændret, men kunne ikke gemmes: {e}
+	no Chinese font is installed on this system; the interface stays in English	der er ikke installeret nogen kinesisk skrifttype på dette system; brugerfladen forbliver på engelsk
+	no Korean font is installed on this system; the interface stays in English	der er ikke installeret nogen koreansk skrifttype på dette system; brugerfladen forbliver på engelsk
+	no Japanese font is installed on this system; the interface stays in English	der er ikke installeret nogen japansk skrifttype på dette system; brugerfladen forbliver på engelsk
+	Show	Vis
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	Lydudgangen fejlede: afspiller uden lyd (tjek Indstillinger > Lydhardware)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	Lydudgangen svarer ikke: afspiller uden lyd (tjek Indstillinger > Lydhardware)
+	Clip Speed / Duration	Klippets hastighed/varighed
+	Speed:	Hastighed:
+	Reverse Speed	Omvendt hastighed
+	Maintain Audio Pitch	Bevar lydens tonehøjde
+	Ripple Edit, Shifting Trailing Clips	Ripple-redigering, flytter efterfølgende klip
+	About	Om
+	Contributors	Bidragydere
+	Models	Modeller
+	Main (8-bit)	Main (8-bit)
+	Main 10 (10-bit, HDR)	Main 10 (10-bit, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8-bit; Main 10 til HDR-sekvenser)
+	Encoder	Encoder
+	Hardware (H.265 has no software encoder)	Hardware (H.265 har ingen softwareencoder)
+	Hardware (AV1 has no software encoder)	Hardware (AV1 har ingen softwareencoder)
+	Text Properties	Tekstegenskaber
+	Text Box Height	Tekstboksens højde
+	Paragraph Text	Afsnitstekst
+	Point Text	Punkttekst
+	Text Layer Type	Tekstlagstype
+	Text Styling	Tekstformatering
+	New Color Matte	Ny farvemaske
+	Color Matte Color	Farvemaskens farve
+	Color:	Farve:
+	 · {time} left	· {time} tilbage
+	Discard take	Kassér optagelse
+	Voice-over take discarded	Voiceover-optagelse kasseret
+	Deselect All Project Items	Fravælg alle projektelementer
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	Vælg alle projektelementer
+	Vertical Type Tool	Lodret tekstværktøj
+	Go to previous keyframe	Gå til forrige nøgleramme
+	Go to next keyframe	Gå til næste nøgleramme
+	Add keyframe	Tilføj nøgleramme
+	Remove keyframe	Fjern nøgleramme
+	Turn on animation and add keyframe	Slå animation til og tilføj nøgleramme
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Klik for at vælge, eller klik i et tomt område og træk for at vælge med markeringsramme. Brug Shift, Alt og Ctrl til andre muligheder.
+	Click to zoom in; Alt-click to zoom out.	Klik for at zoome ind; Alt-klik for at zoome ud.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Træk: flyt · Alt-klik: glat/hjørne · Ctrl-klik: slet
+	Drag inward to round the corners	Træk indad for at afrunde hjørnerne
+	Include Alpha Channel	Inkluder alfakanal
+	Sequence Settings	Sekvensindstillinger
+	Color Management	Farvestyring
+	VR Properties	VR-egenskaber
+	Editing Mode:	Redigeringstilstand:
+	Timebase:	Tidsbase:
+	Frame Size:	Billedstørrelse:
+	Pixel Aspect Ratio:	Pixelformat:
+	Fields:	Felter:
+	Channel Format:	Kanalformat:
+	Number of Channels:	Antal kanaler:
+	Preview File Format:	Filformat til forhåndsvisning:
+	Working Color Space:	Arbejdsfarverum:
+	Projection:	Projektion:
+	Layout:	Layout:
+	Captured View:	Optaget visning:
+	Video Previews	Videoforhåndsvisninger
+	No Fields (Progressive Scan)	Ingen felter (progressiv scanning)
+	Custom ({ratio})	Brugerdefineret ({ratio})
+	{rate} frames/second	{rate} billeder/sekund
+	{rate} fps Drop-Frame Timecode	{rate} fps drop frame-timecode
+	{rate} fps Non Drop-Frame Timecode	{rate} fps non-drop frame-timecode
+	{rate} fps Timecode	{rate} fps timecode
+	horizontal	vandret
+	vertical	lodret
+	Scale motion effects proportionally when changing frame size	Skalér bevægelseseffekter proportionalt, når billedstørrelsen ændres
+	Maximum Bit Depth	Maksimal bitdybde
+	Maximum Render Quality	Maksimal gengivelseskvalitet
+	Composite in Linear Color	Sammensæt i lineær farve
+	Auto Tone Map Media (HDR and log into SDR)	Automatisk tone mapping af medier (HDR og log til SDR)
+	Configure…	Konfigurer…
+	Not supported in Toma yet	Understøttes ikke i Toma endnu
+	Toma always composites in linear light	Toma sammensætter altid i lineært lys
+	Loop marked range	Gentag markeret område
+	Play Source	Afspil kilde
+	Source Play/Stop	Afspil/stop kilde
+	Stop Source	Stop kilde
+	New Sequence	Ny sekvens
+	Tracks	Spor
+	tracks	spor
+	Clear Transition	Ryd overgang
+	Set Transition Duration	Angiv overgangens varighed
+	Active	Aktiv
+	Appearance Mode	Udseendetilstand
+	Dark Theme	Mørkt tema
+	Light Theme	Lyst tema
+	Next Appearance Mode	Næste udseendetilstand
+	Sync with system	Synkronisér med systemet
+	UI Scale	Brugerflade-skalering
+	Auto (system)	Automatisk (system)
+	In	Ind
+	Out	Ud
+	Export Markers as CSV…	Eksportér markører som CSV…
+	Fill Type	Fyldtype
+	Gradient Angle	Gradientvinkel
+	Linear Gradient	Lineær gradient
+	Solid	Ensfarvet
+	GPU Rendering	GPU-gengivelse
+	Composite on the GPU when available	Sammensæt på GPU'en, når den er tilgængelig
+	Text to Speech	Tekst til tale
+	Edit Narration	Rediger fortælling
+	Dock Panel	Dok panel
+	Undock Panel	Frigør panel
+	Docking Action	Dokningshandling
+	Resize floating panel	Ændr størrelse på flydende panel
+	Project Notes	Projektnoter
+	Get Project Notes	Hent projektnoter
+	Edit Project Notes	Rediger projektnoter
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	Noter til dette projekt: opgaver, instruktioner, billednumre… Gemmes sammen med projektet.
+	Use Effect Shutter Angle	Brug effektens lukkervinkel
+	Appearance Settings…	Indstillinger for udseende…
+	Add to favorites	Føj til favoritter
+	Remove from favorites	Fjern fra favoritter
+	Compression	Komprimering
+	ZIP (1 scan line)	ZIP (1 scanlinje)
+	ZIP (16 scan lines)	ZIP (16 scanlinjer)
+	Safe graphics mode: {mode}	Sikker grafiktilstand: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	En tidligere start mislykkedes med standardgrafikken. Opdatering af grafikdriveren løser normalt dette.
+	Use Default Graphics	Brug standardgrafik
+	The default graphics are used from the next start.	Standardgrafikken bruges fra næste start.
+	DirectX 12 only	Kun DirectX 12
+	software rendering	softwaregengivelse
+	integrated GPU	integreret GPU
+	Label Color Presets	Forudindstillinger for etiketfarver
+	{name} (Modified)	{name} (ændret)
+	Revert to the preset's colors and names	Gendan forudindstillingens farver og navne
+	Import a preset file…	Importér en forudindstillingsfil…
+	Export the labels to a preset file…	Eksportér etiketterne til en forudindstillingsfil…
+	Show the presets folder	Vis mappen med forudindstillinger
+	Delete this preset	Slet denne forudindstilling
+	Saves this session's log and shows it in your file manager.	Gemmer denne sessions log og viser den i din filhåndtering.
+	Shows a report on this computer.	Viser en rapport om denne computer.
+	Shows the version, community links and credits in a Toma window.	Viser versionen, fællesskabslinks og bidragydere i et Toma-vindue.
+	Couldn't open your web browser	Kunne ikke åbne din webbrowser
+	Open this address in your browser yourself:	Åbn selv denne adresse i din browser:
+	Reset Interface Zoom	Nulstil zoom på brugerfladen
+	Track Color	Sporfarve
+	Open a sequence to search its graphics	Åbn en sekvens for at søge i dens grafik
+	No text graphics in this sequence. Add text with the Type tool.	Ingen tekstgrafik i denne sekvens. Tilføj tekst med Tekstværktøjet.
+	No matching text.	Ingen matchende tekst.
+	Edit Marker…	Rediger markør…
+	In:	Ind:
+	Marker Color:	Markørfarve:
+	Options:	Indstillinger:
+	Comment Marker	Kommentarmarkør
+	Chapter Marker	Kapitelmarkør
+	Segmentation Marker	Segmenteringsmarkør
+	Web Link	Weblink
+	Flash Cue Point	Flash-cuepunkt
+	Invalid duration: {error}	Ugyldig varighed: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) kræver en hardwareencoder (NVENC på NVIDIA-GPU'er, VideoToolbox på macOS); der blev ikke fundet nogen på denne maskine, og Toma har endnu ingen software-H.265-encoder. Vælg H.264 eller ProRes i stedet.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 kræver en hardwareencoder; der blev ikke fundet nogen på denne maskine, og Toma har endnu ingen software-AV1-encoder.
+	Enter a positive duration within the supported speed range.	Angiv en positiv varighed inden for det understøttede hastighedsområde.
+	Show Video Names	Vis videonavne
+	Show Audio Names	Vis lydnavne
+	Video Names	Videonavne
+	Audio Names	Lydnavne
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	Kontrolserveren er deaktiveret: TOMA_CONTROL_TOKEN skal indeholde 64 tilfældige hex-tegn (se docs/control-protocol.md)
+	Clip Mismatch Warning	Advarsel om klip, der ikke passer
+	This clip does not match the sequence settings.	Dette klip passer ikke til sekvensindstillingerne.
+	Clip: {settings}	Klip: {settings}
+	Sequence: {settings}	Sekvens: {settings}
+	Change the sequence to match the clip's settings?	Vil du ændre sekvensen, så den passer til klippets indstillinger?
+	Change Sequence Settings	Skift sekvensindstillinger
+	Keep Existing Settings	Behold eksisterende indstillinger
+	Temporal Interpolation	Tidsmæssig interpolation
+	Select items to clear	Vælg elementer, der skal ryddes
+	Opens in your web browser: {url}	Åbnes i din webbrowser: {url}
+	A range marker needs a positive duration	En områdemarkør kræver en positiv varighed
+	Add Custom Color	Tilføj brugerdefineret farve
+	Add and apply	Tilføj og anvend
+	Add color	Tilføj farve
+	Add custom color	Tilføj brugerdefineret farve
+	Add custom color…	Tilføj brugerdefineret farve…
+	Author	Forfatter
+	Chapter	Kapitel
+	Choose Color…	Vælg farve…
+	Choose color with system picker	Vælg farve med systemets farvevælger
+	Color picker	Farvevælger
+	Color selected markers	Farvelæg valgte markører
+	Custom Color…	Brugerdefineret farve…
+	Delete Marker	Slet markør
+	Delete selected markers	Slet valgte markører
+	Edit Custom Color	Rediger brugerdefineret farve
+	Edit Marker	Rediger markør
+	Edit color	Rediger farve
+	Editing or removing a swatch leaves assigned colors unchanged.	Redigering eller fjernelse af en farveprøve ændrer ikke tildelte farver.
+	Enter six hex digits, for example FF80C0.	Angiv seks hex-cifre, f.eks. FF80C0.
+	Hex	Hex
+	Hex color	Hex-farve
+	Manage Colors	Administrer farver
+	Manage Colors…	Administrer farver…
+	Marker owner is unavailable	Markørens ejer er ikke tilgængelig
+	No markers	Ingen markører
+	No matching markers	Ingen matchende markører
+	No saved colors	Ingen gemte farver
+	No sequence open	Ingen sekvens åben
+	No source clip open	Intet kildeklip åbent
+	Notes	Noter
+	Project Colors	Projektfarver
+	Range marker	Områdemarkør
+	Remove saved color	Fjern gemt farve
+	Save color	Gem farve
+	Search markers	Søg i markører
+	Search name, notes, author	Søg i navn, noter, forfatter
+	Select all	Vælg alle
+	Select all visible markers	Vælg alle synlige markører
+	Sequence: {name}	Sekvens: {name}
+	Source: {name}	Kilde: {name}
+	Source: {name} (shared source markers)	Kilde: {name} (delte kildemarkører)
+	System color picker unavailable: {error}	Systemets farvevælger er ikke tilgængelig: {error}
+	Time is outside the supported range	Tidspunktet er uden for det understøttede område
+	{count} selected	{count} valgt
+	Remove Custom Color	Fjern brugerdefineret farve
+	Edit Markers	Rediger markører
+	Delete Markers	Slet markører
+	Marker changed or was removed. Reopen it to continue.	Markøren blev ændret eller fjernet. Åbn den igen for at fortsætte.
+	URL	URL
+	Open Link	Åbn link
+	Opens this address in your web browser	Åbner denne adresse i din webbrowser
+	Enter a valid HTTP or HTTPS URL without credentials	Angiv en gyldig HTTP- eller HTTPS-URL uden loginoplysninger
+	Previous	Forrige
+	Next	Næste
+	Enter a valid HH:MM:SS:FF timecode	Angiv en gyldig HH:MM:SS:FF-timecode
+	Open Presets Folder	Åbn mappen med forudindstillinger
+	Scan Presets Folder	Scan mappen med forudindstillinger
+	From preset file:	Fra forudindstillingsfil:
+	No presets folder: the app has no data directory	Ingen mappe med forudindstillinger: appen har ingen datamappe
+	Imported {n} preset(s)	Importerede {n} forudindstilling(er)
+	Imported {n} preset(s); {skipped} skipped	Importerede {n} forudindstilling(er); {skipped} sprunget over
+	Imported {n} preset(s); {warnings} with unsupported parameters	Importerede {n} forudindstilling(er); {warnings} med ikke-understøttede parametre
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	Importerede {n} forudindstilling(er); {skipped} sprunget over, {warnings} med ikke-understøttede parametre
+	Imported {n} preset(s); not imported: {error}	Importerede {n} forudindstilling(er); ikke importeret: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Forudindstillingsbiblioteket er opdateret: {imported} indlæst, {removed} fjernet
+	Preset library updated	Forudindstillingsbiblioteket er opdateret
+	Preset library is up to date	Forudindstillingsbiblioteket er allerede ajour
+	High 10	High 10
+	10-bit color	10-bit farve
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	Hvert billede er en nøgleramme (velegnet til redigering, større filer)
+	H.264 High 10 Master	H.264 High 10-master
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bit 4:2:0) i sekvensens størrelse, konstant kvalitet CRF 16, AAC 320 kbps; en 10-bit-master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bit 4:2:0, hvert billede er en nøgleramme), CRF 12, AAC 320 kbps; et redigeringsvenligt mellemformat
+	List Color Grading Presets	Vis forudindstillinger for farvegradering
+	Apply Color Grading Preset	Anvend forudindstilling for farvegradering
+	Color Grading Preset Thumbnails	Miniaturer af forudindstillinger for farvegradering
+	Toggle Color Grading Section	Skift sektion for farvegradering
+	Color Grading Section	Sektion for farvegradering
+	Read Video Scopes	Aflæs videoscopes
+	New project	Nyt projekt
+	Open project…	Åbn projekt…
+	Recent projects	Seneste projekter
+	Import media	Importér medier
+	Main Menu	Hovedmenu
+	Minimize	Minimér
+	Maximize	Maksimér
+	Open-source video editing in pure Rust.	Open source-videoredigering i ren Rust.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	Del af Nodalia. MIT OR Apache-2.0. Skrifttyper: Inter, Noto Serif og JetBrains Mono (SIL OFL 1.1). Ikoner: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	Søger efter en nyere Toma-udgave og tilbyder at opdatere.
+	This preference is not available yet.	Denne indstilling er ikke tilgængelig endnu.
+	Project saved to {path}	Projektet er gemt i {path}
+	Copy of the project saved to {path}	Kopi af projektet er gemt i {path}
+	Add Track	Tilføj spor
+	Delete Track	Slet spor
+	Set as Default Transition	Angiv som standardovergang
+	Caption Export Settings	Eksportindstillinger for billedtekster
+	Caption Track	Billedtekstspor
+	Exported {path} as {format}, from its file extension	Eksporterede {path} som {format} ud fra filtypenavnet
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} findes allerede, så der blev ikke eksporteret noget. Vælg den i gemmedialogen for at erstatte den.
+	Cube LUT	Cube LUT
+	Export .cube…	Eksportér .cube…
+	Exported {path}; not in the LUT: {effects}	Eksporteret {path}; ikke i LUT'en: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Responsivt design – Tid ommapper grafikkens lagnøglebilleder; klipeffekter som Uigennemsigtighed og Bevægelse beholder mediernes tid
+	Ticked attributes are removed from the selected clips.	Markerede attributter fjernes fra de valgte klip.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Når det er aktiveret, er GIF-transparens til/fra: alfa under 128 er gennemsigtig; 128 og derover er uigennemsigtig.
+	1 frame ({seconds} s)	1 billede ({seconds} s)
+	{frames} frames ({seconds} s)	{frames} billeder ({seconds} s)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	Kilde ind/ud er kun 1 billede. Vælg Hele kilden for at eksportere hele sekvensen.
+	Check for Updates…	Søg efter opdateringer…
+	Delete Clips	Slet klip
+	Desktop's own	Skrivebordets egne
+	Full Screen Program Monitor	Programmonitor i fuld skærm
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 9:16 højformat, skaleret til udfyldning, VBR 1 gennemløb, 10 Mbps, lydstyrke normaliseret til −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 9:16 højformat, skaleret til udfyldning, VBR 1 gennemløb, 12 Mbps, lydstyrke normaliseret til −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 9:16 højformat, skaleret til udfyldning, VBR 1 gennemløb, 8 Mbps, lydstyrke normaliseret til −14 LUFS
+	Highlight Balance	Højlysbalance
+	Highlight Hue	Højlysnuance
+	Highlight Level	Højlysniveau
+	Highlight Softness	Højlysblødhed
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	Fjern lyse områder
+	Midtone Balance	Mellemtonebalance
+	Midtone Hue	Mellemtonenuance
+	Midtone Level	Mellemtoneniveau
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	Angiv arbejdsområdelinjens startpunkt
+	Set Work Area Bar Out Point	Angiv arbejdsområdelinjens slutpunkt
+	Shadow Balance	Skyggebalance
+	Shadow Hue	Skyggenuance
+	Shadow Level	Skyggeniveau
+	Shadow Softness	Skyggeblødhed
+	Shadow Threshold	Skyggetærskel
+	Three-Way Color Corrector	Tre-vejs farvekorrektion
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	Tidsformat
+	Tonal Range	Tonområde
+	Window Controls	Vinduesknapper
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	Nederste tredjedel – Minimal
+	Lower Third – Split	Nederste tredjedel – Delt
+	Title – Opening	Titel – Åbning
+	Title – Chapter	Titel – Kapitel
+	Title – Quote	Titel – Citat
+	Callout – Location	Callout – Sted
+	Callout – Info Card	Callout – Infokort
+	End Credits – Thank You	Rulletekster – Tak
+	A name and role beside a thin vertical rule, with no background.	Et navn og en rolle ved siden af en tynd lodret streg, uden baggrund.
+	Name on a dark slab with the role on a light one below; both widen with their text.	Navn på en mørk flade med rollen på en lys flade under; begge bliver bredere med teksten.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	En venstrejusteret åbningstitel med en overskrift over, en kort streg og en slagline.
+	A chapter card: small label, large number, short rule and the chapter name.	Et kapitelkort: lille etiket, stort tal, kort streg og kapitlets navn.
+	A centred quote in italics with a large opening mark and its author.	Et centreret citat i kursiv med et stort indledende anførselstegn og dets forfatter.
+	A place name and a detail line on a rounded card with a marker dot.	Et stednavn og en detaljelinje på et afrundet kort med en markørprik.
+	A heading and a short fact on a rounded card that fits its text.	En overskrift og et kort faktum på et afrundet kort, der tilpasser sig teksten.
+	A still closing card: a thank-you, a short rule and a parting line.	Et stillestående afslutningskort: en tak, en kort streg og en afsluttende linje.
+	Body	Brødtekst
+	Card Color	Kortfarve
+	Details	Detaljer
+	Kicker	Overskrift over
+	Mark Color	Markørfarve
+	Message	Besked
+	Message Size	Beskedstørrelse
+	Name Slab Color	Navneflade-farve
+	Number	Tal
+	Place	Sted
+	Quote	Citat
+	Quote Color	Citatfarve
+	Quote Size	Citatstørrelse
+	Role Color	Rollefarve
+	Role Slab Color	Rolleflade-farve
+	Tagline	Slagline
+	Add pause	Tilføj pause
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	Tilføj pause indsætter [pause 1s]. Ændr tallet for en længere eller kortere pause, f.eks. [pause 500ms] eller [pause 2s].
+	Add to timeline	Føj til tidslinjen
+	Basic voices (built in)	Grundlæggende stemmer (indbygget)
+	Cannot check export destination: {e}	Eksportmålet kan ikke kontrolleres: {e}
+	Depth:	Dybde:
+	Download	Download
+	Download natural voices ({mb} MB)…	Download naturlige stemmer ({mb} MB)…
+	Download of the natural voices failed: {e}	Download af de naturlige stemmer mislykkedes: {e}
+	Download the natural voices? {mb} MB, once.	Vil du downloade de naturlige stemmer? {mb} MB, én gang.
+	Editing the selected narration	Redigerer den valgte fortælling
+	Exported frame to {path}	Billede eksporteret til {path}
+	Extra high	Ekstra høj
+	Extra low	Ekstra lav
+	Format:	Format:
+	Frame time: {time}	Billedtid: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	Fra {source} og github.com/cmusphinx/cmudict (udtale). Licens: {licence}. Hver fil kontrolleres mod en fastlåst SHA-256.
+	Hear this voice	Hør denne stemme
+	Import into project	Importér til projekt
+	Keep existing file	Behold eksisterende fil
+	Narration added on an audio track	Fortælling tilføjet på et lydspor
+	Narration added on {track}	Fortælling tilføjet på {track}
+	Narration updated	Fortælling opdateret
+	Natural voices	Naturlige stemmer
+	Natural voices installed	Naturlige stemmer installeret
+	Natural voices need a one-time download.	Naturlige stemmer kræver en engangsdownload.
+	New narration	Ny fortælling
+	Pace	Tempo
+	Path:	Sti:
+	Synthesizing narration…	Syntetiserer fortælling…
+	Synthesizing…	Syntetiserer…
+	Text to Speech: {e}	Tekst til tale: {e}
+	This file already exists: {path}	Denne fil findes allerede: {path}
+	Type what you want the voice to say	Skriv, hvad stemmen skal sige
+	Vocal pitch	Stemmeleje
+	{bits} Bit	{bits} bit
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (download)
+	Includes work by other open-source authors (see NOTICE).	Indeholder arbejde af andre open source-forfattere (se NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, ingen telemetri.
+	Part of the Nodalia suite of open creative tools.	Del af Nodalia-pakken af åbne kreative værktøjer.

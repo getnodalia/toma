@@ -58,6 +58,27 @@ pub enum Language {
     /// Swedish.
     Sv,
     Tr,
+    /// Arabic, right to left (the egui fork lays out bidirectional text).
+    Ar,
+    Bg,
+    Da,
+    Fi,
+    /// Hebrew, right to left.
+    He,
+    Hu,
+    /// Georgian (Mkhedruli).
+    Ka,
+    /// Norwegian Bokmål; `no` and `nn` locales use it too.
+    Nb,
+    Nl,
+    Ro,
+    /// Serbian, Cyrillic script.
+    Sr,
+    /// Vietnamese (Latin with stacked diacritics).
+    Vi,
+    /// Traditional Chinese, persisted as `zh-tw`.
+    #[serde(rename = "zh-tw")]
+    ZhTw,
 }
 
 static JAPANESE: OnceLock<Catalog> = OnceLock::new();
@@ -76,9 +97,22 @@ static BOSNIAN: OnceLock<Catalog> = OnceLock::new();
 static CZECH: OnceLock<Catalog> = OnceLock::new();
 static SWEDISH: OnceLock<Catalog> = OnceLock::new();
 static TURKISH: OnceLock<Catalog> = OnceLock::new();
+static ARABIC: OnceLock<Catalog> = OnceLock::new();
+static BULGARIAN: OnceLock<Catalog> = OnceLock::new();
+static DANISH: OnceLock<Catalog> = OnceLock::new();
+static FINNISH: OnceLock<Catalog> = OnceLock::new();
+static HEBREW: OnceLock<Catalog> = OnceLock::new();
+static HUNGARIAN: OnceLock<Catalog> = OnceLock::new();
+static GEORGIAN: OnceLock<Catalog> = OnceLock::new();
+static NORWEGIAN: OnceLock<Catalog> = OnceLock::new();
+static DUTCH: OnceLock<Catalog> = OnceLock::new();
+static ROMANIAN: OnceLock<Catalog> = OnceLock::new();
+static SERBIAN: OnceLock<Catalog> = OnceLock::new();
+static VIETNAMESE: OnceLock<Catalog> = OnceLock::new();
+static CHINESE_TRADITIONAL: OnceLock<Catalog> = OnceLock::new();
 
 impl Language {
-    pub const ALL: [Self; 17] = [
+    pub const ALL: [Self; 30] = [
         Self::En,
         Self::Ja,
         Self::Es,
@@ -96,6 +130,19 @@ impl Language {
         Self::Sv,
         Self::Tr,
         Self::Bs,
+        Self::Ar,
+        Self::Bg,
+        Self::Da,
+        Self::Fi,
+        Self::He,
+        Self::Hu,
+        Self::Ka,
+        Self::Nb,
+        Self::Nl,
+        Self::Ro,
+        Self::Sr,
+        Self::Vi,
+        Self::ZhTw,
     ];
 
     /// BCP 47 tag for AccessKit and the web IME's hidden input. Keep the persisted spelling
@@ -119,6 +166,19 @@ impl Language {
             Self::Pl => "pl",
             Self::Sv => "sv",
             Self::Tr => "tr",
+            Self::Ar => "ar",
+            Self::Bg => "bg",
+            Self::Da => "da",
+            Self::Fi => "fi",
+            Self::He => "he",
+            Self::Hu => "hu",
+            Self::Ka => "ka",
+            Self::Nb => "nb",
+            Self::Nl => "nl",
+            Self::Ro => "ro",
+            Self::Sr => "sr",
+            Self::Vi => "vi",
+            Self::ZhTw => "zh-TW",
         }
     }
 
@@ -141,6 +201,19 @@ impl Language {
             Self::Pl => "Polski",
             Self::Sv => "Svenska",
             Self::Tr => "Türkçe",
+            Self::Ar => "العربية",
+            Self::Bg => "Български",
+            Self::Da => "Dansk",
+            Self::Fi => "Suomi",
+            Self::He => "עברית",
+            Self::Hu => "Magyar",
+            Self::Ka => "ქართული",
+            Self::Nb => "Norsk bokmål",
+            Self::Nl => "Nederlands",
+            Self::Ro => "Română",
+            Self::Sr => "Српски",
+            Self::Vi => "Tiếng Việt",
+            Self::ZhTw => "繁體中文",
         }
     }
 
@@ -163,6 +236,19 @@ impl Language {
             "pl" => Some(Self::Pl),
             "sv" => Some(Self::Sv),
             "tr" => Some(Self::Tr),
+            "ar" => Some(Self::Ar),
+            "bg" => Some(Self::Bg),
+            "da" => Some(Self::Da),
+            "fi" => Some(Self::Fi),
+            "he" => Some(Self::He),
+            "hu" => Some(Self::Hu),
+            "ka" => Some(Self::Ka),
+            "nb" => Some(Self::Nb),
+            "nl" => Some(Self::Nl),
+            "ro" => Some(Self::Ro),
+            "sr" => Some(Self::Sr),
+            "vi" => Some(Self::Vi),
+            "zh-tw" => Some(Self::ZhTw),
             _ => None,
         }
     }
@@ -175,9 +261,10 @@ impl Language {
     /// and Android runtimes report) the Indonesian one; any Italian (`it-IT`, `it-CH`, `it_IT.UTF-8`…)
     /// the Italian one; any Bosnian (`bs-BA`, `bs_BA.UTF-8`, `bs-Latn-BA`…) the Bosnian one; any Swedish (`sv-SE`, `sv-FI`, `sv_SE.UTF-8`…) the Swedish one; any Turkish (`tr`, `tr-TR`, `tr_TR.UTF-8`…) the Turkish one. Chinese gets the Simplified catalog
     /// only for Simplified locales (`zh`, `zh-CN`, `zh-SG`, `zh-Hans…`); Traditional ones (`zh-TW`,
-    /// `zh-HK`, `zh-MO`, `zh-Hant…`) are skipped.
+    /// `zh-HK`, `zh-MO`, `zh-Hant…`) get the Traditional catalog. Any Norwegian (`nb`, `no`, `nn`) gets
+    /// Bokmål, any Hebrew (`he`, and the legacy `iw`) the Hebrew one.
     pub fn from_locales(tags: &[String]) -> Self {
-        const PRIMARY: [(&str, Language); 17] = [
+        const PRIMARY: [(&str, Language); 32] = [
             ("en", Language::En),
             ("ja", Language::Ja),
             ("es", Language::Es),
@@ -195,6 +282,21 @@ impl Language {
             ("pl", Language::Pl),
             ("sv", Language::Sv),
             ("tr", Language::Tr),
+            ("ar", Language::Ar),
+            ("bg", Language::Bg),
+            ("da", Language::Da),
+            ("fi", Language::Fi),
+            ("he", Language::He),
+            ("iw", Language::He),
+            ("hu", Language::Hu),
+            ("ka", Language::Ka),
+            ("nb", Language::Nb),
+            ("no", Language::Nb),
+            ("nn", Language::Nb),
+            ("nl", Language::Nl),
+            ("ro", Language::Ro),
+            ("sr", Language::Sr),
+            ("vi", Language::Vi),
         ];
         tags.iter()
             .find_map(|tag| {
@@ -204,8 +306,11 @@ impl Language {
                     // the subtag after `zh` (a script or a region), if any; `.UTF-8` / `@x` end it
                     let rest = tag.get(primary.len()..).unwrap_or_default();
                     let sub = if rest.starts_with(['-', '_']) { parts.next().unwrap_or_default() } else { "" };
-                    let simplified = sub.is_empty() || ["cn", "sg", "hans"].iter().any(|s| sub.eq_ignore_ascii_case(s));
-                    return simplified.then_some(Language::ZhCn);
+                    let is = |list: &[&str]| list.iter().any(|s| sub.eq_ignore_ascii_case(s));
+                    if sub.is_empty() || is(&["cn", "sg", "hans"]) {
+                        return Some(Language::ZhCn);
+                    }
+                    return is(&["tw", "hk", "mo", "hant"]).then_some(Language::ZhTw);
                 }
                 PRIMARY.iter().find(|(code, _)| primary.eq_ignore_ascii_case(code)).map(|(_, l)| *l)
             })
@@ -232,6 +337,19 @@ impl Language {
             Self::Pl => "pl",
             Self::Sv => "sv",
             Self::Tr => "tr",
+            Self::Ar => "ar",
+            Self::Bg => "bg",
+            Self::Da => "da",
+            Self::Fi => "fi",
+            Self::He => "he",
+            Self::Hu => "hu",
+            Self::Ka => "ka",
+            Self::Nb => "nb",
+            Self::Nl => "nl",
+            Self::Ro => "ro",
+            Self::Sr => "sr",
+            Self::Vi => "vi",
+            Self::ZhTw => "zh-tw",
         }
     }
 
@@ -255,6 +373,19 @@ impl Language {
             Self::Pl => Some(POLISH.get_or_init(|| Catalog::parse(include_str!("i18n/pl.tsv")))),
             Self::Sv => Some(SWEDISH.get_or_init(|| Catalog::parse(include_str!("i18n/sv.tsv")))),
             Self::Tr => Some(TURKISH.get_or_init(|| Catalog::parse(include_str!("i18n/tr.tsv")))),
+            Self::Ar => Some(ARABIC.get_or_init(|| Catalog::parse(include_str!("i18n/ar.tsv")))),
+            Self::Bg => Some(BULGARIAN.get_or_init(|| Catalog::parse(include_str!("i18n/bg.tsv")))),
+            Self::Da => Some(DANISH.get_or_init(|| Catalog::parse(include_str!("i18n/da.tsv")))),
+            Self::Fi => Some(FINNISH.get_or_init(|| Catalog::parse(include_str!("i18n/fi.tsv")))),
+            Self::He => Some(HEBREW.get_or_init(|| Catalog::parse(include_str!("i18n/he.tsv")))),
+            Self::Hu => Some(HUNGARIAN.get_or_init(|| Catalog::parse(include_str!("i18n/hu.tsv")))),
+            Self::Ka => Some(GEORGIAN.get_or_init(|| Catalog::parse(include_str!("i18n/ka.tsv")))),
+            Self::Nb => Some(NORWEGIAN.get_or_init(|| Catalog::parse(include_str!("i18n/nb.tsv")))),
+            Self::Nl => Some(DUTCH.get_or_init(|| Catalog::parse(include_str!("i18n/nl.tsv")))),
+            Self::Ro => Some(ROMANIAN.get_or_init(|| Catalog::parse(include_str!("i18n/ro.tsv")))),
+            Self::Sr => Some(SERBIAN.get_or_init(|| Catalog::parse(include_str!("i18n/sr.tsv")))),
+            Self::Vi => Some(VIETNAMESE.get_or_init(|| Catalog::parse(include_str!("i18n/vi.tsv")))),
+            Self::ZhTw => Some(CHINESE_TRADITIONAL.get_or_init(|| Catalog::parse(include_str!("i18n/zh-tw.tsv")))),
         }
     }
 
@@ -499,6 +630,7 @@ mod bcp47_tests {
         assert_eq!(Language::En.bcp47(), "en");
         assert_eq!(Language::PtBr.bcp47(), "pt-BR");
         assert_eq!(Language::ZhCn.bcp47(), "zh-CN");
+        assert_eq!(Language::ZhTw.bcp47(), "zh-TW");
         for language in Language::ALL {
             let tag = language.bcp47();
             assert!(!tag.is_empty() && tag.is_ascii(), "{tag:?}");
@@ -527,6 +659,19 @@ mod feature_name_tests {
             ("tr", include_str!("i18n/tr.tsv")),
             ("uk", include_str!("i18n/uk.tsv")),
             ("zh-cn", include_str!("i18n/zh-cn.tsv")),
+            ("ar", include_str!("i18n/ar.tsv")),
+            ("bg", include_str!("i18n/bg.tsv")),
+            ("da", include_str!("i18n/da.tsv")),
+            ("fi", include_str!("i18n/fi.tsv")),
+            ("he", include_str!("i18n/he.tsv")),
+            ("hu", include_str!("i18n/hu.tsv")),
+            ("ka", include_str!("i18n/ka.tsv")),
+            ("nb", include_str!("i18n/nb.tsv")),
+            ("nl", include_str!("i18n/nl.tsv")),
+            ("ro", include_str!("i18n/ro.tsv")),
+            ("sr", include_str!("i18n/sr.tsv")),
+            ("vi", include_str!("i18n/vi.tsv")),
+            ("zh-tw", include_str!("i18n/zh-tw.tsv")),
         ];
         for (language, catalog) in catalogs {
             let (entries, errors) = super::catalog::parse_entries(catalog);

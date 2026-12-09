@@ -1,0 +1,3837 @@
+# Finnish (fi) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	Tietoja: Toma
+	Add Audio Submix Track	Lisää äänialimiksausraita
+	Add Caption at Playhead	Lisää tekstitys toistopään kohtaan
+	Add Chapter Marker…	Lisää lukumerkki…
+	Add Edit	Lisää leikkauskohta
+	Add Edit to All Tracks	Lisää leikkauskohta kaikille raidoille
+	Add Flash Cue Marker…	Lisää Flash-vihjemerkki…
+	Add Frame Hold	Lisää pysäytyskehys
+	Add Guide…	Lisää apuviiva…
+	Add Marker	Lisää merkki
+	Add New Caption Track…	Lisää uusi tekstitysraita…
+	Add Range Marker	Lisää aluemerkki
+	Add Range Marker to In and Out	Lisää aluemerkki alku- ja loppupisteeseen
+	Add Tracks…	Lisää raitoja…
+	Adjustment Layer…	Säätötaso…
+	Align to Selection	Tasaa valintaan
+	Align to Video Frame	Kohdista videokehykseen
+	Align to Video Frame as Group	Kohdista videokehykseen ryhmänä
+	All Panels	Kaikki paneelit
+	Alpha	Alfa
+	Appearance	Ulkoasu
+	Appearance…	Ulkoasu…
+	Apply Audio Transition	Käytä äänisiirtymää
+	Apply Default Transitions to Selection	Käytä oletussiirtymiä valintaan
+	Apply Video Transition	Käytä videosiirtymää
+	Arrange	Järjestä
+	Nodalia Website	Nodaliain verkkosivusto
+	Assembly	Kokoaminen
+	Attach Proxies…	Liitä välityskopiot…
+	Audio Channels…	Äänikanavat…
+	Audio Clip Mixer	Äänileikkeiden miksain
+	Audio Gain…	Äänen vahvistus…
+	Audio Hardware…	Äänilaitteisto…
+	Audio In	Äänen sisäänmeno
+	Audio Meters	Äänimittarit
+	Audio Options	Äänen asetukset
+	Audio Out	Äänen ulostulo
+	Audio Track Mixer	Ääniraitojen miksain
+	Audio Waveform	Ääniaaltomuoto
+	Auto Save…	Automaattitallennus…
+	Automate to Sequence…	Automatisoi sekvenssiksi…
+	Bars and Tone…	Palkit ja merkkiääni…
+	Bin	Lokero
+	Bin From Selection	Lokero valinnasta
+	Black Video…	Musta video…
+	Blue	Sininen
+	Bottom	Alhaalla
+	Breakout to Mono	Jaa monoksi
+	Bring Forward	Tuo eteenpäin
+	Bring to Front	Tuo eturintamaan
+	Brown	Ruskea
+	Captions	Tekstitykset
+	Captions and Graphics	Tekstitykset ja grafiikka
+	Captions…	Tekstitykset…
+	Caribbean	Karibia
+	Center at Cut	Keskitä leikkauskohtaan
+	Start at Cut	Aloita leikkauskohdasta
+	End at Cut	Lopeta leikkauskohtaan
+	Custom Start	Mukautettu alku
+	Center Horizontally	Keskitä vaakasuunnassa
+	Center Vertically	Keskitä pystysuunnassa
+	Cerulean	Sinikirkas
+	Clear	Tyhjennä
+	Clear Guides	Tyhjennä apuviivat
+	Clear In	Tyhjennä alku
+	Clear In and Out	Tyhjennä alku ja loppu
+	Clear Markers	Tyhjennä merkit
+	Clear Out	Tyhjennä loppu
+	Clear Selected Marker	Tyhjennä valittu merkki
+	Close	Sulje
+	Close All Other Projects	Sulje kaikki muut projektit
+	Close All Projects	Sulje kaikki projektit
+	Close Gap	Sulje aukko
+	Close Project	Sulje projekti
+	Color Management…	Värinhallinta…
+	Color Matte…	Värimatta…
+	Comparison View	Vertailunäkymä
+	Composite Video	Yhdistelmävideo
+	Consolidate Duplicates	Yhdistä kaksoiskappaleet
+	Copy	Kopioi
+	Copy Paste Includes Sequence Markers	Kopiointi ja liittäminen sisältää sekvenssimerkit
+	Create Captions from Transcript…	Luo tekstitykset transkriptiosta…
+	Create Multi-Camera Source Sequence…	Luo monikameralähdesekvenssi…
+	Create Proxies…	Luo välityskopiot…
+	Cut	Leikkaa
+	Darkest	Tummin
+	Delete Render Files	Poista renderöintitiedostot
+	Delete Render Files In to Out	Poista renderöintitiedostot alusta loppuun
+	Delete Tracks…	Poista raitoja…
+	Delete Transcript	Poista transkriptio
+	Demo Footage	Demomateriaali
+	Demo Project	Demoprojekti
+	Sample Film Project	Esimerkkielokuvaprojekti
+	Deselect All	Poista kaikkien valinta
+	Detach Proxies	Irrota välityskopiot
+	Display Mode	Näyttötila
+	Distribute	Jaa tasaisesti
+	Distribute Horizontally	Jaa tasavälein vaakasuunnassa
+	Distribute Space Horizontally	Jaa tila vaakasuunnassa
+	Distribute Space Vertically	Jaa tila pystysuunnassa
+	Distribute Vertically	Jaa tasavälein pystysuunnassa
+	Duplicate	Monista
+	Dynamic Audio Waveforms	Dynaamiset ääniaaltomuodot
+	Edit	Muokkaa
+	Edit Offline…	Muokkaa offline-tilassa…
+	Edit Original	Muokkaa alkuperäistä
+	Edit Subclip…	Muokkaa aliklippiä…
+	Editing	Muokkaus
+	Effect Controls	Tehosteiden hallinta
+	Effects	Tehosteet
+	Ellipse	Ellipsi
+	Enable	Ota käyttöön
+	Enable Remix	Ota uudelleenmiksaus käyttöön
+	Essential Graphics	Olennainen grafiikka
+	Essential Sound	Olennainen ääni
+	Events	Tapahtumat
+	Export	Vie
+	Export As Motion Graphics Template…	Vie liikegrafiikkamallina…
+	Extract	Poimi
+	Extract Audio	Poimi ääni
+	Field Options…	Kenttäasetukset…
+	File	Tiedosto
+	File…	Tiedosto…
+	Fill frame	Täytä kehys
+	Toma Help…	Toma-ohje…
+	Toma on GitHub	Toma GitHubissa
+	Toma on getnodalia.com	Toma osoitteessa getnodalia.com
+	Find Next	Etsi seuraava
+	Find…	Etsi…
+	Fit	Sovita
+	Fit to frame	Sovita kehykseen
+	Flatten	Litistä
+	Forest	Metsä
+	Frame Blending	Kehysten sekoitus
+	Frame Hold Options…	Pysäytyskehyksen asetukset…
+	Frame Sampling	Kehysten näytteenotto
+	From Bin	Lokerosta
+	From Source Monitor	Lähdemonitorista
+	From Source Monitor, Match Frame	Lähdemonitorista, täsmäytä kehys
+	From file…	Tiedostosta…
+	Full	Täysi
+	Generate Audio Waveform	Luo ääniaaltomuoto
+	Get Media File Properties for	Hae median tiedosto-ominaisuudet kohteelle
+	Go to Gap	Siirry aukkoon
+	Go to In	Siirry alkuun
+	Go to Next Caption Segment	Siirry seuraavaan tekstityssegmenttiin
+	Go to Next Marker	Siirry seuraavaan merkkiin
+	Go to Out	Siirry loppuun
+	Go to Previous Caption Segment	Siirry edelliseen tekstityssegmenttiin
+	Go to Previous Marker	Siirry edelliseen merkkiin
+	Go to Split	Siirry jakokohtaan
+	Graphics and Titles	Grafiikka ja otsikot
+	Graphics…	Grafiikka…
+	Green	Vihreä
+	Group	Ryhmitä
+	Guide Templates	Apuviivamallit
+	Help	Ohje
+	Hide All Caption Tracks	Piilota kaikki tekstitysraidat
+	High Quality Playback	Korkealaatuinen toisto
+	History	Historia
+	Delete Redoable Actions	Poista uudelleentehtävät toiminnot
+	Clear History	Tyhjennä historia
+	Delete the dimmed actions after the current state? They cannot be redone.	Poistetaanko himmennetyt toiminnot nykyisen tilan jälkeen? Niitä ei voi tehdä uudelleen.
+	Import From	Tuo lähteestä
+	Import Image Sequence…	Tuo kuvasarja…
+	Import from Media Browser	Tuo mediaselaimesta
+	Import…	Tuo…
+	Info	Tiedot
+	Ingest Settings…	Tuontiasetukset…
+	Insert	Lisää
+	Insert Frame Hold Segment	Lisää pysäytyskehyssegmentti
+	Install Motion Graphics Template…	Asenna liikegrafiikkamalli…
+	Interpret Footage…	Tulkitse kuvamateriaali…
+	Join the Nodalia Discord…	Liity Nodaliain Discordiin…
+	Keyboard Shortcuts…	Pikanäppäimet…
+	Label	Tunniste
+	Labels…	Tunnisteet…
+	Language	Kieli
+	Lavender	Laventeli
+	Learning	Oppiminen
+	Left	Vasen
+	Libraries	Kirjastot
+	Lift	Nosta
+	Light	Vaalea
+	Link	Linkki
+	Link Media…	Linkitä media…
+	Refresh Changed Media	Päivitä muuttunut media
+	Linked Selection	Linkitetty valinta
+	Lock Guides	Lukitse apuviivat
+	Color Grading	Väriluokitus
+	Video Scopes	Videokuvaajat
+	Magnification	Suurennus
+	Make Offline…	Aseta offline-tilaan…
+	Make Subclip…	Tee aliklippi…
+	Make Subsequence	Tee aliklippisekvenssi
+	Manage Guides…	Hallitse apuviivoja…
+	Mark Clip	Merkitse leike
+	Mark In	Merkitse alku
+	Mark Out	Merkitse loppu
+	Mark Selection	Merkitse valinta
+	Mark Split	Merkitse jakokohta
+	Markers	Merkit
+	Match Frame	Täsmäytä kehys
+	Media Analysis & Transcription…	Median analyysi ja transkriptio…
+	Media Browser	Mediaselain
+	Media Cache…	Mediavälimuisti…
+	Media…	Media…
+	Medium	Keskikokoinen
+	Memory…	Muisti…
+	Merge Clips…	Yhdistä leikkeet…
+	Metadata	Metatiedot
+	Modify	Muokkaa
+	Motion Graphics Template…	Liikegrafiikkamalli…
+	Multi-Camera	Monikamera
+	Multi-Camera View	Monikameranäkymä
+	Nest…	Sisäkkäistä…
+	New	Uusi
+	New Layer	Uusi taso
+	New Project Panel	Uusi projektipaneeli
+	Next in Sequence	Seuraava sekvenssissä
+	Next in Track	Seuraava raidalla
+	Normalize Mix Track…	Normalisoi miksausraita…
+	Offline File…	Offline-tiedosto…
+	Open Project…	Avaa projekti…
+	Open Recent	Avaa viimeisin
+	Clear Recent Files	Tyhjennä viimeisimmät tiedostot
+	Recent	Viimeisimmät
+	Optical Flow	Optinen virtaus
+	Overwrite	Korvaa
+	Paste	Liitä
+	Paste Attributes…	Liitä attribuutit…
+	Paste Insert	Liitä lisäämällä
+	Paused Resolution	Taukotilan tarkkuus
+	Playback Resolution	Toiston tarkkuus
+	Playback…	Toisto…
+	Plugins…	Laajennukset…
+	Polygon	Monikulmio
+	Preferences	Asetukset
+	Previous in Sequence	Edellinen sekvenssissä
+	Previous in Track	Edellinen raidalla
+	Program	Ohjelma
+	Progress	Edistyminen
+	Project	Projekti
+	Project Manager…	Projektinhallinta…
+	Project Settings	Projektin asetukset
+	Project…	Projekti…
+	Properties	Ominaisuudet
+	Purple	Violetti
+	Reconnect Full Resolution Media…	Yhdistä täyden resoluution media uudelleen…
+	Recover Unsaved Changes…	Palauta tallentamattomat muutokset…
+	Rectangle	Suorakulmio
+	Red	Punainen
+	Redo	Tee uudelleen
+	Reference Monitor	Vertailumonitori
+	Remix	Uudelleenmiksaus
+	Remix Properties…	Uudelleenmiksauksen ominaisuudet…
+	Remove Attributes…	Poista attribuutit…
+	Remove Filler Words	Poista täytesanat
+	Remove Pauses	Poista tauot
+	Remove Unused	Poista käyttämättömät
+	Rename…	Nimeä uudelleen…
+	Render Audio	Renderöi ääni
+	Render Effects In to Out	Renderöi tehosteet alusta loppuun
+	Render In to Out	Renderöi alusta loppuun
+	Render Selection	Renderöi valinta
+	Replace Fonts in Projects…	Korvaa fontit projekteissa…
+	Replace With Clip	Korvaa leikkeellä
+	Report an Issue…	Ilmoita ongelmasta…
+	Reset All Parameters	Palauta kaikki parametrit
+	Reset Duration	Palauta kesto
+	Reset to Saved Layout	Palauta tallennettuun asetteluun
+	Restore Captions from Source Clip	Palauta tekstitykset lähdeleikkeestä
+	Reveal Log Files…	Näytä lokitiedostot…
+	Reverse Match Frame	Käänteinen kehyksen täsmäytys
+	Revert	Palauta
+	Revert Remix	Peru uudelleenmiksaus
+	Review	Tarkistus
+	Right	Oikea
+	Ripple Delete	Ripple-poisto
+	Ripple Delete Head Frame	Ripple-poista alkukehys
+	Ripple Sequence Markers	Ripple-sekvenssimerkit
+	Rose	Ruusu
+	Safe Margins	Turva-alueet
+	Save	Tallenna
+	Save All	Tallenna kaikki
+	Save As…	Tallenna nimellä…
+	Save Guides as Template…	Tallenna apuviivat malliksi…
+	Save a Copy…	Tallenna kopio…
+	Save as Template…	Tallenna mallipohjana…
+	Scale to Frame Size	Skaalaa kehyksen kokoon
+	Scene Edit Detection…	Kohtausleikkausten tunnistus…
+	Scratch Disks…	Työlevyt…
+	Search Bin	Hae lokerosta
+	Select	Valitse
+	Select All	Valitse kaikki
+	Select All Matching	Valitse kaikki vastaavat
+	Select Label Group	Valitse tunnisteryhmä
+	Select Next Graphic	Valitse seuraava grafiikka
+	Select Next Layer	Valitse seuraava taso
+	Select Previous Graphic	Valitse edellinen grafiikka
+	Select Previous Layer	Valitse edellinen taso
+	Selection Follows Playhead	Valinta seuraa toistopäätä
+	Selection as Toma Project…	Valinta Toma-projektina…
+	Selection…	Valinta…
+	Send Backward	Vie taaksepäin
+	Send to Back	Vie taustalle
+	Sequence	Sekvenssi
+	Sequence From Clip	Sekvenssi leikkeestä
+	Sequence Settings…	Sekvenssin asetukset…
+	Sequence…	Sekvenssi…
+	Show Active Caption Tracks Only	Näytä vain aktiiviset tekstitysraidat
+	Show All Caption Tracks	Näytä kaikki tekstitysraidat
+	Show All Marker Colors	Näytä kaikki merkkien värit
+	Show Duplicate Frame Markers	Näytä kaksoiskehysten merkit
+	Show Guides	Näytä apuviivat
+	Show Rulers	Näytä viivaimet
+	Show Through Edits	Näytä leikkauskohtien läpi
+	Simplify Sequence…	Yksinkertaista sekvenssi…
+	Snap in Program Monitor	Tartu ohjelmamonitorissa
+	Snap in Timeline	Tartu aikajanalla
+	Source	Lähde
+	Source Settings…	Lähteen asetukset…
+	Speed/Duration…	Nopeus/kesto…
+	Synchronize…	Synkronoi…
+	System Compatibility Report…	Järjestelmän yhteensopivuusraportti…
+	Tan	Kellanruskea
+	Teal	Sinivihreä
+	Text	Teksti
+	Time Interpolation	Ajan interpolointi
+	Timecode	Aikakoodi
+	Timecode…	Aikakoodi…
+	Timeline	Aikajana
+	Timeline…	Aikajana…
+	Toggle Proxies	Ota välityskopiot käyttöön/pois
+	Tools	Työkalut
+	Top	Ylhäällä
+	Transcribe Sequence…	Transkriboi sekvenssi…
+	Transcribe…	Transkriboi…
+	Transcript	Transkriptio
+	Transparency Grid	Läpinäkyvyysruudukko
+	Transparent Video…	Läpinäkyvä video…
+	Trim Edit	Leikkausmuokkaus
+	Trim…	Leikkaa…
+	Undo	Kumoa
+	Ungroup	Pura ryhmitys
+	Universal Counting Leader…	Yleinen lähtölaskenta-alkuosa…
+	Update Metadata…	Päivitä metatiedot…
+	Upgrade Caption to Graphic	Päivitä tekstitys grafiikaksi
+	Upgrade to Source Graphic	Päivitä lähdegrafiikaksi
+	Vertical Text	Pystysuora teksti
+	Video In	Videon sisäänmeno
+	Video Options	Videon asetukset
+	Video Out	Videon ulostulo
+	Video and Audio Waveform Split	Videon ja äänen aaltomuodon jako
+	View	Näytä
+	Violet	Violetti
+	Window	Ikkuna
+	Workspaces	Työtilat
+	Yellow	Keltainen
+	Zoom In	Lähennä
+	Zoom Out	Loitonna
+	Zoom to Sequence	Zoomaa sekvenssiin
+	Home	Koti
+	Import	Tuo
+	{name} - Edited	{name} – muokattu
+	Full screen	Koko näyttö
+	Volume	Äänenvoimakkuus
+	Master volume: use the Audio Track Mixer	Pääänenvoimakkuus: käytä ääniraitojen miksaria
+	Search	Haku
+	Quick Export	Pikavienti
+	Join the Nodalia Discord (discord.gg/artcraft)	Liity Nodalia Discordiin (discord.gg/artcraft)
+	Cancel	Peruuta
+	OK	OK
+	Interpret Footage	Tulkitse kuvamateriaali
+	Color Management · {n} item	Värinhallinta · {n} kohde
+	Color Management · {n} items	Värinhallinta · {n} kohdetta
+	Media colour space (from file metadata): {detected}	Median väriavaruus (tiedoston metatiedoista): {detected}
+	Override media colour space:	Ohita median väriavaruus:
+	Use file metadata	Käytä tiedoston metatietoja
+	Sequence Color Management	Sekvenssin värinhallinta
+	Working Color Space	Työväriavaruus
+	Wide gamut color (composite in BT.2020)	Laaja värialue (yhdistely BT.2020:ssa)
+	Auto tone map media (HDR and log into SDR)	Tone mapping automaattisesti (HDR ja log SDR:ksi)
+	Audio Gain	Äänen vahvistus
+	Set Gain to:	Aseta vahvistukseksi:
+	Adjust Gain by:	Säädä vahvistusta:
+	Normalize Max Peak to:	Normalisoi suurin huippu arvoon:
+	Normalize All Peaks to:	Normalisoi kaikki huiput arvoon:
+	Peak Amplitude: {peak}	Huippuamplitudi: {peak}
+	Standard	Vakio
+	Adaptive	Mukautuva
+	Mono	Mono
+	Stereo	Stereo
+	Add Tracks	Lisää raitoja
+	Amount	Määrä
+	Placement	Sijoitus
+	Track type	Raidan tyyppi
+	Add video tracks	Lisää videoraitoja
+	Add audio tracks	Lisää ääniraitoja
+	Add audio submix tracks	Lisää äänialimiksausraitoja
+	After {name}	Raidan {name} jälkeen
+	Before First Track	Ennen ensimmäistä raitaa
+	Delete Tracks	Poista raitoja
+	Video Tracks	Videoraidat
+	Audio Tracks	Ääniraidat
+	Delete Video Tracks	Poista videoraidat
+	Delete Audio Tracks	Poista ääniraidat
+	All Empty Tracks	Kaikki tyhjät raidat
+	Caption Tracks	Tekstitysraidat
+	Delete Caption Tracks	Poista tekstitysraidat
+	Delete Caption Track	Poista tekstitysraita
+	Delete Empty Caption Tracks	Poista tyhjät tekstitysraidat
+	Version {version}	Versio {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	Puhtaasti Rustilla toteutettu epälineaarinen videoeditori, kehitetty puhtaalta pöydältä. Osa Nodalia-perhettä.
+	Join the Nodalia Discord	Liity Nodaliain Discordiin
+	Source code on GitHub	Lähdekoodi GitHubissa
+	Report an issue	Ilmoita ongelmasta
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Fontit: Inter, Noto Serif ja JetBrains Mono (SIL OFL 1.1).
+	just now	juuri nyt
+	{n} s ago	{n} s sitten
+	{n} min ago	{n} min sitten
+	{n} h ago	{n} h sitten
+	All Events	Kaikki tapahtumat
+	Warnings and Errors	Varoitukset ja virheet
+	Errors Only	Vain virheet
+	Clear All	Tyhjennä kaikki
+	No events.	Ei tapahtumia.
+	Show finished jobs	Näytä valmistuneet työt
+	Cancelled	Peruttu
+	Failed: {e}	Epäonnistui: {e}
+	Done	Valmis
+	No background jobs.	Ei taustatöitä.
+	Recover Unsaved Changes	Palauta tallentamattomat muutokset
+	Untitled	Nimetön
+	Toma was closed while “{name}” had unsaved changes.	Toma suljettiin, kun ”{name}” sisälsi tallentamattomia muutoksia.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma sulkeutui odottamatta, kun ”{name}” sisälsi tallentamattomia muutoksia.
+	Recover unsaved changes from {when}?	Palautetaanko tallentamattomat muutokset ajalta {when}?
+	The project had not been saved yet.	Projektia ei ollut vielä tallennettu.
+	{n} sessions have unsaved changes:	{n} istunnossa on tallentamattomia muutoksia:
+	Discard	Hylkää
+	Recover	Palauta
+	Not Now	Ei nyt
+	Are you sure you want to discard your changes to '{file}'?	Haluatko varmasti hylätä tiedostoon ”{file}” tekemäsi muutokset?
+	Replace File	Korvaa tiedosto
+	“{file}” already exists in “{folder}”. Do you want to replace it?	Tiedosto ”{file}” on jo olemassa kansiossa ”{folder}”. Haluatko korvata sen?
+	Replace	Korvaa
+	Yes	Kyllä
+	No	Ei
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Lisää mediaa projektiisi. Pudota tiedostoja tai kansioita mihin tahansa ikkunassa tai valitse lähde alta.
+	Browse files…	Selaa tiedostoja…
+	Movies, audio and stills from disk	Elokuvia, ääntä ja still-kuvia levyltä
+	Demo footage	Demomateriaali
+	Six procedural 1080p clips with sound	Kuusi proseduraalista 1080p-leikettä äänellä
+	Sample film	Esimerkkielokuva
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Matka kuuhun (1902), muokattu leikkauksin, väriluokituksin, otsikoin ja musiikilla
+	Bars and Tone	Palkit ja merkkiääni
+	SMPTE HD bars with 1 kHz reference tone	SMPTE HD -palkit ja 1 kHz:n vertailuääni
+	Community	Yhteisö
+	Join us on Discord	Liity Discordiin
+	OMF Export Settings	OMF-vientiasetukset
+	AAF Export Settings	AAF-vientiasetukset
+	OMF Title:	OMF-otsikko:
+	Mixdown video	Miksaa video
+	Audio:	Ääni:
+	Encapsulate	Kapseloi
+	Separate Audio	Erillinen ääni
+	Embed	Upota
+	Separate Files	Erilliset tiedostot
+	Link to Media	Linkitä mediaan
+	Audio File Format:	Äänitiedostomuoto:
+	Sample Rate:	Näytteenottotaajuus:
+	Bits per Sample:	Bittiä näytettä kohden:
+	Rendering:	Renderöinti:
+	Trim audio files	Leikkaa äänitiedostot
+	Handle Frames:	Reunavarakehykset:
+	Render audio clip effects	Renderöi äänileikkeiden tehosteet
+	Breakout to mono	Jaa monoksi
+	Exported {path}	Viety {path}
+	Select a clip to view its metadata.	Valitse leike nähdäksesi sen metatiedot.
+	Clip: {name}	Leike: {name}
+	Open	Avaa
+	(no sequence)	(ei sekvenssiä)
+	Show or hide {color} markers	Näytä tai piilota {color} merkit
+	Marker	Merkki
+	{tc}  Chapter	{tc}  Luku
+	No markers. Press M to add one.	Ei merkkejä. Lisää merkki painamalla M.
+	All markers are hidden by the colour filter.	Värisuodatin piilottaa kaikki merkit.
+	Type:	Tyyppi:
+	Video:	Video:
+	Codec:	Koodekki:
+	Duration:	Kesto:
+	Settings:	Asetukset:
+	Playhead:	Toistopää:
+	Video {n}:	Video {n}:
+	Audio {n}:	Ääni {n}:
+	UI:	Käyttöliittymä:
+	{fps} fps · {n} frames queued	{fps} fps · {n} kehystä jonossa
+	{panel} — coming in a later milestone	{panel} – tulossa myöhemmässä vaiheessa
+	Close Panel	Sulje paneeli
+	Close Other Timeline Panels	Sulje muut aikajanapaneelit
+	Close All	Sulje kaikki
+	Maximize Frame	Suurenna kehys
+	Restore Frame	Palauta kehys
+	Restore Workspace	Palauta työtila
+	Reveal Sequence in Project	Näytä sekvenssi projektissa
+	Video Thumbnails	Videon pikkukuvat
+	Audio Waveforms	Ääniaaltomuodot
+	Work Area Bar	Työaluepalkki
+	Start: {tc}	Alku: {tc}
+	End: {tc}	Loppu: {tc}
+	Duration: {tc}	Kesto: {tc}
+	Delete Preset	Poista esiasetus
+	Export Preset…	Vie esiasetus…
+	Import Presets…	Tuo esiasetukset…
+	Effect presets	Tehosteiden esiasetukset
+	Save Preset	Tallenna esiasetus
+	Name:	Nimi:
+	Type	Teksti
+	Scale	Skaalaa
+	Anchor to In Point	Ankkuroi alkupisteeseen
+	Anchor to Out Point	Ankkuroi loppupisteeseen
+	Without keyframes	Ilman avainkehyksiä
+	Description:	Kuvaus:
+	Saved preset “{name}”	Esiasetus ”{name}” tallennettu
+	Current duration {seconds} s	Nykyinen kesto {seconds} s
+	Remix Properties	Uudelleenmiksauksen ominaisuudet
+	Target Duration:	Tavoitekesto:
+	Segments:	Osat:
+	Fewer · More	Vähemmän · Enemmän
+	Variations:	Variaatiot:
+	Remixed to {seconds} s	Uudelleenmiksattu kestoon {seconds} s
+	{mode} · no clip	{mode} · ei leikettä
+	{mode} · no sequence	{mode} · ei sekvenssiä
+	Remove Row	Poista rivi
+	Add a timecode row	Lisää aikakoodirivi
+	Panner	Panoroija
+	Mute	Mykistä
+	Send {n} Level	Lähetyksen {n} taso
+	Show Keyframes	Näytä avainkehykset
+	Clip Keyframes	Leikkeen avainkehykset
+	Track Keyframes	Raidan avainkehykset
+	Delete	Poista
+	Untitled Workspace	Nimetön työtila
+	New Workspace	Uusi työtila
+	Edit Workspaces	Muokkaa työtiloja
+	Rename	Nimeä uudelleen
+	Restore Original	Palauta alkuperäinen
+	Search effects	Hae tehosteita
+	Apply to Selected Clips	Käytä valittuihin leikkeisiin
+	Metadata Display	Metatietojen näyttö
+	Save As New View Preset	Tallenna uutena näkymäesiasetuksena
+	Manage Saved View Presets	Hallitse tallennettuja näkymäesiasetuksia
+	Freeform View Options	Vapaamuotoisen näkymän asetukset
+	Save Arrangement	Tallenna järjestely
+	Saves the view, columns, sort, thumbnail and font size.	Tallentaa näkymän, sarakkeet, lajittelun, pikkukuvan ja fonttikoon.
+	Grid spacing:	Ruudukon väli:
+	Default clip size:	Leikkeen oletuskoko:
+	Snap to grid	Tartu ruudukkoon
+	Show clip names	Näytä leikkeiden nimet
+	Show durations	Näytä kestot
+	Show:	Näytä:
+	Search fields	Hakukentät
+	Project Metadata	Projektin metatiedot
+	Add Property…	Lisää ominaisuus…
+	Column order	Sarakkeiden järjestys
+	{n}. (empty)	{n}. (tyhjä)
+	Restore	Palauta
+	Overwrite with Current View	Korvaa nykyisellä näkymällä
+	Graphics text search arrives with M10.1–M10.2	Grafiikkatekstin haku tulee vaiheissa M10.1–M10.2
+	Open a sequence to work with captions	Avaa sekvenssi työskennelläksesi tekstitysten kanssa
+	Add captions	Lisää tekstitykset
+	Create a caption track or import a caption file.	Luo tekstitysraita tai tuo tekstitystiedosto.
+	Create new caption track	Luo uusi tekstitysraita
+	Import captions file…	Tuo tekstitystiedosto…
+	New {format} track	Uusi {format}-raita
+	Add caption at playhead	Lisää tekstitys toistopään kohtaan
+	Split caption at playhead	Jaa tekstitys toistopään kohdalta
+	Merge selected captions	Yhdistä valitut tekstitykset
+	Delete selected captions	Poista valitut tekstitykset
+	No captions on this track. Press + to add one at the playhead.	Tällä raidalla ei ole tekstityksiä. Lisää tekstitys toistopään kohtaan painamalla +.
+	No matching captions.	Ei hakua vastaavia tekstityksiä.
+	Open a sequence to see its transcript	Avaa sekvenssi nähdäksesi sen transkription
+	Transcribe sequence	Transkriboi sekvenssi
+	Speech-to-text turns the dialogue into editable text.	Puheentunnistus muuntaa dialogin muokattavaksi tekstiksi.
+	This build has no speech-to-text; import a transcript with transcript.set.	Tässä versiossa ei ole puheentunnistusta; tuo transkriptio komennolla transcript.set.
+	Transcribe	Transkriboi
+	Extract selected text	Poimi valittu teksti
+	Lift selected text	Nosta valittu teksti
+	Remove filler words	Poista täytesanat
+	Create captions	Luo tekstitykset
+	Speaker	Puhuja
+	Box	Laatikko
+	Align	Tasaa
+	Align left	Tasaa vasemmalle
+	Align center	Tasaa keskelle
+	Align right	Tasaa oikealle
+	Position	Sijainti
+	Position: top	Sijainti: ylhäällä
+	Position: middle	Sijainti: keskellä
+	Position: bottom	Sijainti: alhaalla
+	(gap)	(aukko)
+	Out: {name}	Loppu: {name}
+	In: {name}	Alku: {name}
+	Play Around Edit (Space loops, Shift+K once)	Toista leikkauskohdan ympäriltä (väli toistaa silmukkana, Shift+K kerran)
+	Trim Backward Many	Leikkaa taaksepäin useita
+	Trim Backward	Leikkaa taaksepäin
+	Apply Default Transitions	Käytä oletussiirtymiä
+	Apply Default Transitions to Selection (Shift+D)	Käytä oletussiirtymiä valintaan (Shift+D)
+	Trim Forward	Leikkaa eteenpäin
+	Trim Forward Many	Leikkaa eteenpäin useita
+	Exit Trim Mode	Poistu leikkaustilasta
+	Voice-over record (right-click: Voice-Over Record Settings…)	Selostuksen tallennus (napsauta hiiren kakkospainikkeella: Selostuksen tallennusasetukset…)
+	Voice-Over Record Settings…	Selostuksen tallennusasetukset…
+	Recording voice-over…	Tallennetaan selostusta…
+	Voice-over recorded: {p}	Selostus tallennettu: {p}
+	Voice-over recording stopped (nothing recorded)	Selostuksen tallennus pysäytetty (mitään ei tallennettu)
+	Post-roll	Jälkivieritys
+	● Recording	● Tallennetaan
+	Voice-Over Record Settings	Selostuksen tallennusasetukset
+	Source:	Lähde:
+	Default Input	Oletustulo
+	Input:	Tulo:
+	Channel {n}	Kanava {n}
+	Countdown Sound Cues	Lähtölaskennan äänimerkit
+	Pre-roll:	Esivieritys:
+	 seconds	sekuntia
+	Post-roll:	Jälkivieritys:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	Toisto alkaa esivierityksen verran ennen toistopäätä (tai alkupistettä); kun alku/loppu on merkitty, tallennus alkaa ja päättyy niiden kohdalla.
+	Effect	Tehoste
+	Clip Fx Editor	Leikkeen tehostemuokkain
+	Track Fx Editor	Raidan tehostemuokkain
+	Master Gain	Päävahvistus
+	Reset	Palauta
+	Band {n}	Kaista {n}
+	Solo	Solo
+	Bypass	Ohita
+	Thr	Kynn.
+	Ratio	Suhde
+	Att	Hyök.
+	Rel	Vapaut.
+	Gain	Vahvistus
+	Output Gain	Ulostulon vahvistus
+	Limiter	Rajoitin
+	Link Channels	Linkitä kanavat
+	Limiter Threshold	Rajoittimen kynnys
+	Limiter Release	Rajoittimen vapautus
+	Auto Gate	Automaattinen portti
+	Threshold	Kynnys
+	Attack	Hyökkäys
+	Release	Vapautus
+	Hold	Pito
+	Compressor	Kompressori
+	Auto Makeup	Automaattinen korjausvahvistus
+	Makeup	Korjausvahvistus
+	Expander	Laajennin
+	Soft Clip	Pehmeä leikkaus
+	(no sequences)	(ei sekvenssejä)
+	(no clips)	(ei leikkeitä)
+	Show Transport Controls	Näytä toisto-ohjaimet
+	Loop	Silmukka
+	Multi-Camera Audio Follows Video	Monikameraääni seuraa videota
+	Multi-Camera Record	Monikameratallennus
+	Multi-Camera Selection Top Down	Monikameravalinta ylhäältä alas
+	Show Multi-Camera Preview Monitor	Näytä monikameran esikatselumonitori
+	Auto-Adjust Multi-Camera Playback Quality	Säädä monikameratoiston laatua automaattisesti
+	Transmit Multi-Camera View	Lähetä monikameranäkymä
+	Multi-Camera Layout	Monikameran asettelu
+	Automatic	Automaattinen
+	Edit Cameras…	Muokkaa kameroita…
+	Add Marker (M)	Lisää merkki (M)
+	Mark In (I)	Merkitse alku (I)
+	Mark Out (O)	Merkitse loppu (O)
+	Go to In (Shift+I)	Siirry alkuun (Shift+I)
+	Step Back 1 Frame (Left)	Askel taakse 1 kehys (vasen)
+	Play-Stop Toggle (Space)	Toisto/pysäytys (väli)
+	Step Forward 1 Frame (Right)	Askel eteen 1 kehys (oikea)
+	Go to Out (Shift+O)	Siirry loppuun (Shift+O)
+	Insert (,)	Lisää (,)
+	Overwrite (.)	Korvaa (.)
+	Export Frame (Shift+E)	Vie kehys (Shift+E)
+	Lift (;)	Nosta (;)
+	Extract (')	Poimi (')
+	Export Frame: use Export mode (M6)	Vie kehys: käytä vientitilaa (M6)
+	Button Editor	Painikemuokkain
+	More transport controls	Lisää toisto-ohjaimia
+	Multi-Camera Record on	Monikameratallennus päällä
+	Multi-Camera Record off	Monikameratallennus pois
+	{first} - Merged	{first} – yhdistetty
+	{first} Multicam	{first} Multicam
+	In Points	Alkupisteet
+	Out Points	Loppupisteet
+	Clip Marker	Leikkeen merkki
+	Audio	Ääni
+	Merge Clips	Yhdistä leikkeet
+	Create Multi-Camera Source Sequence	Luo monikameralähdesekvenssi
+	Synchronize Clips	Synkronoi leikkeet
+	Clip Name:	Leikkeen nimi:
+	Sequence Name:	Sekvenssin nimi:
+	{n} clip(s): {names}	{n} leikettä: {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	{n} leikettä valittuna; viiteraidan leike pysyy paikallaan.
+	Synchronize Point	Synkronointipiste
+	Ignore Hours	Ohita tunnit
+	first marker	ensimmäinen merkki
+	Offset Audio by:	Siirrä ääntä:
+	Offset:	Siirtymä:
+	 frames	kehystä
+	Reference track:	Viiteraita:
+	lowest (V1…)	alin (V1…)
+	Remove Audio from AV Clip	Poista ääni AV-leikkeestä
+	Camera 1	Kamera 1
+	All Cameras	Kaikki kamerat
+	Switch Audio	Vaihda ääntä
+	Camera Names	Kameroiden nimet
+	Clip Names	Leikkeiden nimet
+	Enumerate Cameras	Numeroi kamerat
+	Camera Angle Metadata	Kamerakulman metatiedot
+	Move source clips to Processed Clips bin	Siirrä lähdeleikkeet Processed Clips -lokeroon
+	Synchronized {n} clip group(s)	Synkronoitu {n} leikeryhmää
+	Merged clip created	Yhdistetty leike luotu
+	Multi-camera source sequence with {n} camera(s)	Monikameralähdesekvenssi, {n} kameraa
+	No multi-camera clip at the playhead	Ei monikameraleikettä toistopään kohdalla
+	Camera {n} — {name}	Kamera {n} — {name}
+	Page {page} of {pages}	Sivu {page}/{pages}
+	Previous page	Edellinen sivu
+	Next page	Seuraava sivu
+	Multi-Camera Record On/Off (0)	Monikameratallennus päälle/pois (0)
+	Record	Tallenna
+	Edit Cameras	Muokkaa kameroita
+	Cameras shown in the Multi-Camera view (uncheck to hide).	Monikameranäkymässä näytettävät kamerat (poista valinta piilottaaksesi).
+	Recorded {n} multi-camera cut(s)	Tallennettu {n} monikameraleikkausta
+	Clamp Signal	Rajoita signaali
+	Presets	Esiasetukset
+	Parade ({kind})	Parade ({kind})
+	Waveform ({kind})	Aaltomuoto ({kind})
+	Parade Type	Paraden tyyppi
+	Waveform Type	Aaltomuodon tyyppi
+	Vectorscope Targets	Vektoriskoopin kohteet
+	Colour Space	Väriavaruus
+	Brightness	Kirkkaus
+	Signal Scale	Signaalin skaala
+	Histogram	Histogrammi
+	Paste Attributes	Liitä attribuutit
+	Remove Attributes	Poista attribuutit
+	New Offline File	Uusi offline-tiedosto
+	Nested Sequence Name	Sisäkkäisen sekvenssin nimi
+	Make Subclip	Tee aliklippi
+	Edit Subclip	Muokkaa aliklippiä
+	Modify Clip: Audio Channels	Muokkaa leikettä: äänikanavat
+	Modify Clip: Timecode	Muokkaa leikettä: aikakoodi
+	Frame Hold Options	Pysäytyskehyksen asetukset
+	Field Options	Kenttäasetukset
+	Save Project	Tallenna projekti
+	Motion	Liike
+	Opacity	Peittävyys
+	Time Remapping	Ajan uudelleenkartoitus
+	Channel Volume	Kanavan äänenvoimakkuus
+	In Point	Alkupiste
+	Out Point	Loppupiste
+	Playhead	Toistopää
+	Source Timecode	Lähteen aikakoodi
+	Sequence Time	Sekvenssin aika
+	Video Attributes	Videon attribuutit
+	Audio Attributes	Äänen attribuutit
+	No effects	Ei tehosteita
+	Scale Attribute Times	Skaalaa attribuuttien ajat
+	File Name:	Tiedostonimi:
+	Tape Name:	Nauhan nimi:
+	Contains:	Sisältää:
+	Video	Video
+	Width:	Leveys:
+	Height:	Korkeus:
+	Frame Rate:	Kuvataajuus:
+	Media Start:	Median alku:
+	Subclip: {name}	Aliklippi: {name}
+	Start:	Alku:
+	End:	Loppu:
+	Restrict Trims To Subclip Boundaries	Rajoita leikkaukset aliklipin rajoihin
+	Convert to Master Clip	Muunna pääleikkeeksi
+	Clip Channel Format:	Leikkeen kanavamuoto:
+	Number of Audio Clips:	Äänileikkeiden määrä:
+	Media Source Channels	Median lähdekanavat
+	Ch. {n}	Kan. {n}
+	Clip {n}	Leike {n}
+	Source channels the selected audio clips play:	Valittujen äänileikkeiden toistamat lähdekanavat:
+	Set Timecode:	Aseta aikakoodi:
+	Use the file's timecode	Käytä tiedoston aikakoodia
+	Hold On	Pidä päällä
+	Timecode:	Aikakoodi:
+	Hold Filters	Pysäytyssuodattimet
+	Reverse Field Dominance	Käännä kenttien hallitsevuus
+	Processing Options	Käsittelyasetukset
+	None	Ei mitään
+	Always Deinterlace	Poista lomitus aina
+	Flicker Removal	Välkynnän poisto
+	Save changes to “{project_name}” before closing?	Tallennetaanko projektin ”{project_name}” muutokset ennen sulkemista?
+	Don't Save	Älä tallenna
+	All media is online.	Kaikki media on online-tilassa.
+	{name} (copy)	{name} (kopio)
+	Offline	Offline
+	Missing	Puuttuu
+	Link Media	Linkitä media
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} leikkeen mediaa ei löydy. Paikanna ne, hae kansiosta tai jätä ne offline-tilaan.
+	Clip Name	Leikkeen nimi
+	File Name	Tiedostonimi
+	File Path	Tiedostopolku
+	Status	Tila
+	Match file properties:	Täsmäytä tiedoston ominaisuudet:
+	File Extension	Tiedostopääte
+	Clip ID (fingerprint)	Leikkeen tunnus (sormenjälki)
+	Duration	Kesto
+	Media Start	Median alku
+	Frame Size / Rate	Kehyskoko / -taajuus
+	Align Timecode	Kohdista aikakoodi
+	Relink others automatically	Linkitä muut automaattisesti
+	Search in:	Hae kohteesta:
+	Browse…	Selaa…
+	A file dialog is already open	Tiedostoikkuna on jo auki
+	Exact name matches only	Vain täsmälleen samannimiset
+	No candidates yet — Search a folder or Locate the file.	Ei vielä ehdokkaita – hae kansiosta tai paikanna tiedosto.
+	✔ same file	✔ sama tiedosto
+	✔ matches	✔ vastaa
+	✖ different file	✖ eri tiedosto
+	Preview	Esikatselu
+	Offline All	Aseta kaikki offline-tilaan
+	Locate…	Paikanna…
+	Linked {n} clip(s)	Linkitetty {n} leikettä
+	Nothing found with that name.	Sillä nimellä ei löytynyt mitään.
+	Make Offline	Aseta offline-tilaan
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	Aseta {n} valittua leikettä offline-tilaan. Niiden leikkeissä näkyy offline-kuva, kunnes linkität ne uudelleen.
+	Media files remain on disk	Mediatiedostot säilyvät levyllä
+	Media files are deleted	Mediatiedostot poistetaan
+	Create Proxies	Luo välityskopiot
+	{n} clip(s) selected.	{n} leikettä valittuna.
+	Format and size	Muoto ja koko
+	Destination	Kohde
+	Next to the original media, in a Proxies folder	Alkuperäisen median vieressä Proxies-kansiossa
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	Välityskopiot luodaan taustalla ja liitetään valmistuttuaan. Vienti käyttää aina täyden resoluution mediaa.
+	Creating {n} proxy file(s)…	Luodaan {n} välityskopiotiedostoa…
+	Project Manager	Projektinhallinta
+	Sequences	Sekvenssit
+	Resulting Project	Tuloksena oleva projekti
+	Collect Files and Copy to New Location	Kerää tiedostot ja kopioi uuteen sijaintiin
+	Consolidate and Transcode	Yhdistä ja transkoodaa
+	Options	Asetukset
+	Exclude Unused Clips	Jätä käyttämättömät leikkeet pois
+	Include Handles:	Sisällytä reunavarat:
+	Include Proxies	Sisällytä välityskopiot
+	Include Preview Files	Sisällytä esikatselutiedostot
+	Destination Path	Kohdepolku
+	Disk space: original {original} · resulting {result} ({n} files)	Levytila: alkuperäinen {original} · tuloksena {result} ({n} tiedostoa)
+	Disk space: —	Levytila: —
+	Calculate	Laske
+	Project Manager: writing {path}	Projektinhallinta: kirjoitetaan {path}
+	Timeline: (no sequences)	Aikajana: (ei sekvenssejä)
+	Browse	Selaa
+	Select audio clips, then click a preset to apply it.	Valitse äänileikkeitä ja käytä esiasetusta napsauttamalla sitä.
+	{name} (user)	{name} (käyttäjän)
+	Select audio clips to edit them here	Valitse äänileikkeitä muokataksesi niitä tässä
+	Multiple Clips Selected	Useita leikkeitä valittuna
+	The selected clips have different audio types. Assign one type to edit them together.	Valituilla leikkeillä on eri äänityyppejä. Määritä yksi tyyppi, jotta voit muokata niitä yhdessä.
+	Assign an audio type to the selection:	Määritä valinnalle äänityyppi:
+	Clear Audio Type	Tyhjennä äänityyppi
+	Preset:	Esiasetus:
+	(Custom)	(Mukautettu)
+	Preset name	Esiasetuksen nimi
+	Reduce Noise	Vähennä kohinaa
+	Reduce Rumble	Vähennä jyrinää
+	DeHum	DeHum
+	DeEss	DeEss
+	Reduce Reverb	Vähennä kaikua
+	Dynamics	Dynamiikka
+	EQ	Taajuuskorjain
+	Enhance Speech	Paranna puhetta
+	Low Tone	Matala sävy
+	High Tone	Korkea sävy
+	Mix	Miksaus
+	Reverb	Kaiku
+	Stereo Width	Stereon leveys
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Musiikin uudelleenmiksaus tavoitekestoon ei ole vielä käytettävissä. Leikkaa klippi ja lisää sen sijaan ristihäivytys.
+	Pan	Panorointi
+	Auto-Match	Automaattinen täsmäytys
+	Not matched yet	Ei vielä täsmäytetty
+	Matches each of the {n} clips on its own.	Täsmäyttää jokaisen {n} leikkeestä erikseen.
+	Duck against:	Painuta suhteessa:
+	Untagged	Ei tunnistetta
+	Sensitivity	Herkkyys
+	Reduce By	Vähennä
+	Fades	Häivytykset
+	Generate Keyframes	Luo avainkehykset
+	Clip Volume	Leikkeen äänenvoimakkuus
+	(no clip selected)	(ei leikettä valittuna)
+	Master · {name}	Master · {name}
+	Add Color Grading to clip	Lisää leikkeeseen värimääritys
+	Input LUT	Tulo-LUT
+	Color	Väri
+	Temperature	Lämpötila
+	Tint	Sävy
+	Saturation	Kylläisyys
+	Exposure	Valotus
+	Contrast	Kontrasti
+	Highlights	Korkeat valot
+	Shadows	Varjot
+	Whites	Valkoiset
+	Blacks	Mustat
+	HDR	HDR
+	HDR White	HDR-valkoinen
+	HDR Specular	HDR-kiilto
+	Look	Look
+	Look LUT	Look-LUT
+	Intensity	Voimakkuus
+	Adjustments	Säädöt
+	Faded Film	Haalistunut filmi
+	Sharpen	Terävöitä
+	Vibrance	Eloisuus
+	RGB Curves	RGB-käyrät
+	HDR Range	HDR-alue
+	Hue Saturation Curves	Sävyn ja kylläisyyden käyrät
+	Hue vs Sat	Sävy vs. kylläisyys
+	Hue vs Hue	Sävy vs. sävy
+	Hue vs Luma	Sävy vs. luma
+	Luma vs Sat	Luma vs. kylläisyys
+	Sat vs Sat	Kylläisyys vs. kylläisyys
+	Midtones	Keskisävyt
+	Key	Avain
+	Hue	Sävy
+	Hue Range	Sävyalue
+	Saturation Min	Kylläisyyden vähimmäisarvo
+	Luma Min	Luman vähimmäisarvo
+	Luma Max	Luman enimmäisarvo
+	Soften	Pehmennä
+	Show Mask	Näytä maski
+	Off	Pois
+	Color/Gray	Väri/harmaa
+	Color/Black	Väri/musta
+	White/Black	Valkoinen/musta
+	Refine	Tarkenna
+	Denoise	Kohinanpoisto
+	Blur	Sumennus
+	Correction	Korjaus
+	Hue Shift	Sävynsiirto
+	Midpoint	Keskipiste
+	Roundness	Pyöreys
+	Feather	Häivytys
+	LUT	LUT
+	Color Match	Värien täsmäytys
+	Reference	Viite
+	Face Detection (protect skin tones)	Kasvojentunnistus (suojaa ihonsävyt)
+	Apply Match	Käytä täsmäytys
+	Create ellipse mask	Luo ellipsimaski
+	Create 4-point polygon mask	Luo nelipisteinen monikulmiomaski
+	Free draw bezier	Vapaa Bézier-piirto
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Napsauta ohjelmamonitoria asettaaksesi maskipisteitä (vedä kaareville); sulje napsauttamalla ensimmäistä pistettä tai painamalla Enter
+	Delete Mask	Poista maski
+	Inverted	Käänteinen
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Vedä: siirrä · Alt-napsautus: pehmeä/kulma · Cmd-napsautus: poista
+	Track selected mask backward	Seuraa valittua maskia taaksepäin
+	Track selected mask backward 1 frame	Seuraa valittua maskia 1 kehys taaksepäin
+	Track selected mask forward 1 frame	Seuraa valittua maskia 1 kehys eteenpäin
+	Track selected mask forward	Seuraa valittua maskia eteenpäin
+	Stop tracking	Lopeta seuranta
+	Tracking method: {method}	Seurantatapa: {method}
+	Composite	Yhdistelmä
+	Comparison	Vertailu
+	Video and Waveform	Video ja aaltomuoto
+	System Default	Järjestelmän oletus
+	Default location	Oletussijainti
+	Font family	Fonttiperhe
+	Label Colors	Tunnisteiden värit
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	Monitoreille ja pikkukuville pidettävät dekoodatut kuvat: {used} / {budget}.
+	Toma keeps the rest of the RAM free for other applications.	Toma jättää loput RAM-muistista muiden sovellusten käyttöön.
+	not available in this session	ei käytettävissä tässä istunnossa
+	Currently: {loc} — {files} file(s), {size}	Tällä hetkellä: {loc} — {files} tiedostoa, {size}
+	 ({ch} output channels)	({ch} ulostulokanavaa)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Ohjelman vasen → laitteen ulostulo {l}, oikea → laitteen ulostulo {r}{dev}. Laitteen kanavamäärän ylittävät ulostulot palautuvat kanaviin 1 ja 2.
+	Auto-saves go to: {dir}	Automaattitallennukset tallennetaan: {dir}
+	Recovery copy: {dir}	Palautuskopio: {dir}
+	Last auto-save {a} · last recovery copy {j}	Viimeisin automaattitallennus {a} · viimeisin palautuskopio {j}
+	Last auto-save {a}	Viimeisin automaattitallennus {a}
+	Last recovery copy {j}	Viimeisin palautuskopio {j}
+	Remove Media Cache Files	Poista mediavälimuistin tiedostot
+	Deleted {n} file(s), {size}.	Poistettu {n} tiedostoa, {size}.
+	Reset…	Palauta…
+	Source · {name}	Lähde · {name}
+	Reset Effect	Palauta tehoste
+	Reset Parameter	Palauta parametri
+	Save Preset…	Tallenna esiasetus…
+	Custom Setup	Mukautettu asetus
+	Edit…	Muokkaa…
+	Show graphs	Näytä kuvaajat
+	Toggle animation	Animaatio päälle/pois
+	Eyedropper (pick a color from the Program monitor)	Pipetti (poimi väri ohjelmamonitorista)
+	Eyedropper: no picture to sample	Pipetti: ei kuvaa, josta näytteistää
+	Add/Remove Keyframe	Lisää/poista avainkehys
+	Linear	Lineaarinen
+	Bezier	Bézier
+	Auto Bezier	Automaattinen Bézier
+	Continuous Bezier	Jatkuva Bézier
+	Ease In	Pehmeä alku
+	Ease Out	Pehmeä loppu
+	Select a clip to grade	Valitse leike väriluokitusta varten
+	Select a clip to see its properties	Valitse leike nähdäksesi sen ominaisuudet
+	Anchor point	Ankkuripiste
+	Rotation	Kierto
+	Level	Taso
+	Speed {n}%	Nopeus {n} %
+	Value	Arvo
+	Velocity	Nopeus
+	Default	Oletus
+	Custom ({n} points)	Mukautettu ({n} pistettä)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Valitse grafiikkaleike tai käytä Teksti-työkalua (T) ohjelmamonitorissa
+	Create new graphic	Luo uusi grafiikka
+	New Text Layer	Uusi tekstitaso
+	New Text	Uusi teksti
+	New Rectangle	Uusi suorakulmio
+	New Ellipse	Uusi ellipsi
+	Delete Layer	Poista taso
+	Select a layer to edit its properties.	Valitse taso muokataksesi sen ominaisuuksia.
+	Align Left	Tasaa vasemmalle
+	Align Center Horizontally	Keskitä vaakasuunnassa
+	Align Right	Tasaa oikealle
+	Align Top	Tasaa ylös
+	Align Center Vertically	Keskitä pystysuunnassa
+	Align Bottom	Tasaa alas
+	Font	Fontti
+	Font Style	Fonttityyli
+	Font Size	Fonttikoko
+	Alignment	Tasaus
+	Left Align Text	Tasaa teksti vasemmalle
+	Center Align Text	Keskitä teksti
+	Right Align Text	Tasaa teksti oikealle
+	Justify	Tasaa molemmat reunat
+	Tracking	Seuranta
+	Leading	Riviväli
+	Baseline Shift	Perusviivan siirto
+	Text Box Width	Tekstilaatikon leveys
+	Style	Tyyli
+	Faux Bold	Keinotekoinen lihavointi
+	Faux Italic	Keinotekoinen kursivointi
+	All Caps	Kaikki isoilla
+	Small Caps	Kapiteelit
+	Underline	Alleviivaus
+	Strikethrough	Yliviivaus
+	OpenType	OpenType
+	Kerning	Parivälistys
+	Ligatures	Ligatuurit
+	Shape	Muoto
+	Size	Koko
+	Corner Radius	Kulman säde
+	Polygon Sides	Monikulmion sivut
+	Fill	Täyttö
+	Stroke	Viiva
+	Stroke 2	Viiva 2
+	Background	Tausta
+	   Opacity	Peittävyys
+	   Size	Koko
+	   Corner Radius	Kulman säde
+	Shadow	Varjo
+	   Angle	Kulma
+	   Distance	Etäisyys
+	   Blur	Sumennus
+	Search templates	Etsi malleja
+	All Categories	Kaikki luokat
+	Install…	Asenna…
+	Install Motion Graphics Template (.fcgt)	Asenna liikegrafiikkamalli (.fcgt)
+	No templates match.	Mikään malli ei vastaa hakua.
+	{category} · My Template	{category} · Oma malli
+	Apply	Käytä
+	Remove	Poista
+	{n} editable properties	{n} muokattavaa ominaisuutta
+	   Template: {name}	Malli: {name}
+	Intro Duration	Aloituksen kesto
+	Outro Duration	Lopetuksen kesto
+	Roll	Vieritys
+	Start Off Screen	Aloita ruudun ulkopuolelta
+	End Off Screen	Lopeta ruudun ulkopuolelle
+	Preroll	Esivieritys
+	Postroll	Jälkivieritys
+	Video Frame	Videokehys
+	Pin To	Kiinnitä kohteeseen
+	Pinned Edges	Kiinnitetyt reunat
+	Toma Graphics Template	Toma-grafiikkamalli
+	{n} Font	{n} fontti
+	{n} Size	{n} koko
+	{n} Color	{n} väri
+	{n} Position	{n} sijainti
+	Show {n}	Näytä {n}
+	My Templates	Omat mallit
+	Export As Motion Graphics Template	Vie liikegrafiikkamallina
+	Category:	Luokka:
+	Editable properties:	Muokattavat ominaisuudet:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	Tallennettu Toma-grafiikkamallina (.fcgt) mallikansioosi.
+	Exported graphics template to {path}	Grafiikkamalli viety kohteeseen {path}
+	Replace Fonts in Projects	Korvaa fontit projekteissa
+	Fonts used in the project:	Projektissa käytetyt fontit:
+	{f} (missing)	{f} (puuttuu)
+	Replace:	Korvaa:
+	Replaced {n} font uses	Korvattu {n} fontin käyttöä
+	Show/Hide Effects and Sends	Näytä/piilota tehosteet ja lähetykset
+	Audio Track Mixer menu	Ääniraidan miksaimen valikko
+	Show/Hide Tracks…	Näytä/piilota raidat…
+	Meter Input(s) Only	Mittaa vain tulot
+	Show/Hide Tracks	Näytä/piilota raidat
+	Show All	Näytä kaikki
+	Post-Fader	Vaimentimen jälkeen
+	Remove Effect	Poista tehoste
+	Fill the slots above first	Täytä ensin yllä olevat paikat
+	pre 	esi 
+	Pre-Fader	Ennen vaimenninta
+	Mute Send	Mykistä lähetys
+	Remove Send	Poista lähetys
+	New Submix	Uusi alimiksaus
+	Pan / balance (drag; double-click: centre)	Panorointi / balanssi (vedä; kaksoisnapsautus: keskelle)
+	Solo safe	Solo-suojaus
+	Enable track for recording	Ota raita käyttöön tallennusta varten
+	Volume (drag; double-click: 0 dB)	Äänenvoimakkuus (vedä; kaksoisnapsautus: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	5.1-panoroija (vedä nuppia; kaksoisnapsautus: etukeski)
+	Center	Keski
+	Go to In Point	Siirry alkupisteeseen
+	Go to Out Point	Siirry loppupisteeseen
+	Play In to Out	Toista alusta loppuun
+	Record (voice-over on the record-enabled track)	Tallenna (selostus tallennusvalmiille raidalle)
+	Write keyframes	Kirjoita avainkehykset
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Ikkunan piirtämisessä tapahtui virhe. Projektisi on edelleen auki; tallenna se varmuuden vuoksi.
+	Continue	Jatka
+	Go Back	Takaisin
+	Go Forward	Eteenpäin
+	Up One Level	Ylös yksi taso
+	File Types Displayed	Näytettävät tiedostotyypit
+	List View	Luettelonäkymä
+	Thumbnail View	Pikkukuvanäkymä
+	Ingest	Tuonti
+	Open Ingest Settings	Avaa tuontiasetukset
+	Import as Image Sequence	Tuo kuvasarjana
+	{sel} of {total} items selected	{sel}/{total} kohdetta valittu
+	{total} items	{total} kohdetta
+	Cannot open {dir}: {e}	Kohdetta {dir} ei voi avata: {e}
+	Favorites	Suosikit
+	Local Drives	Paikalliset asemat
+	Network	Verkko
+	Recent Directories	Viimeisimmät hakemistot
+	  (none)	(ei yhtään)
+	Remove from Favorites	Poista suosikeista
+	Add to Favorites	Lisää suosikkeihin
+	Clear Recent Directories	Tyhjennä viimeisimmät hakemistot
+	Open In Source Monitor	Avaa lähdemonitorissa
+	Reveal in Finder	Näytä Finderissa
+	Edit Columns…	Muokkaa sarakkeita…
+	Hover Scrub	Pyyhkäisyesikatselu
+	New Media Browser Panel	Uusi mediaselainpaneeli
+	Create Folder For Imported Projects	Luo kansio tuoduille projekteille
+	Allow Duplicate Media During Project Import	Salli päällekkäinen media projektin tuonnissa
+	Refresh	Päivitä
+	Edit Columns	Muokkaa sarakkeita
+	Guides	Apuviivat
+	(no audio)	(ei ääntä)
+	Generating waveform…	Luodaan aaltomuotoa…
+	Reference  {tc}	Viite  {tc}
+	Set	Aseta
+	Set the reference to the playhead	Aseta viite toistopään kohtaan
+	Reference: next frame	Viite: seuraava kehys
+	Reference: previous frame	Viite: edellinen kehys
+	RGBA Channels	RGBA-kanavat
+	Add Guide	Lisää apuviiva
+	Save Guides as Template	Tallenna apuviivat malliksi
+	Manage Guides	Hallitse apuviivoja
+	Orientation:	Suunta:
+	Vertical	Pystysuora
+	Horizontal	Vaakasuora
+	Position:	Sijainti:
+	No saved guide templates.	Ei tallennettuja apuviivamalleja.
+	Project: {name}	Projekti: {name}
+	Bin: {name}	Lokero: {name}
+	Up one level	Ylös yksi taso
+	Video Usage: {vu}  Audio Usage: {au}	Videon käyttö: {vu}  Äänen käyttö: {au}
+	Icon View	Kuvakenäkymä
+	Freeform View	Vapaamuotoinen näkymä
+	Sort Icons	Järjestä kuvakkeet
+	Clear (Delete)	Tyhjennä (Poista)
+	New Item	Uusi kohde
+	New Bin	Uusi lokero
+	Find	Etsi
+	Automate to Sequence	Automatisoi sekvenssiksi
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Valitse aikajanalta yksi leike (tai linkitetty leike) tai projektipaneelista yksi kohde nimetäksesi sen uudelleen
+	User Order	Käyttäjän järjestys
+	Descending	Laskeva
+	Refresh Project	Päivitä projekti
+	Reveal Project in Finder…	Näytä projekti Finderissa…
+	New Bin From Selection	Uusi lokero valinnasta
+	New Search Bin	Uusi hakulokero
+	New Project Shortcut	Uusi projektin pikakuvake
+	List	Luettelo
+	Icon	Kuvake
+	Freeform	Vapaamuotoinen
+	Preview Area	Esikatselualue
+	Thumbnails	Pikkukuvat
+	Thumbnails show effects applied	Pikkukuvissa näkyvät käytetyt tehosteet
+	Thumbnail controls for all pointing devices	Pikkukuvien säätimet kaikille osoitinlaitteille
+	Refresh Sort Order	Päivitä lajittelujärjestys
+	Metadata Display…	Metatietojen näyttö…
+	Save Current View Preset	Tallenna nykyisen näkymän esiasetus
+	Restore View Preset	Palauta näkymän esiasetus
+	Project View Preset {n}	Projektinäkymän esiasetus {n}
+	Freeform View Options…	Vapaamuotoisen näkymän asetukset…
+	Media missing	Media puuttuu
+	Unreadable	Lukukelvoton
+	Open in Source Monitor	Avaa lähdemonitorissa
+	Open in Timeline	Avaa aikajanalla
+	New Sequence From Clip	Uusi sekvenssi leikkeestä
+	Set Poster Frame	Aseta esikatselukehys
+	Proxy	Välityskopio
+	Open in Place	Avaa paikallaan
+	Open in New Tab	Avaa uudessa välilehdessä
+	Open in New Window	Avaa uudessa ikkunassa
+	{n} items	{n} kohdetta
+	Stack	Pino
+	Unstack	Pura pino
+	Clip Size	Leikkeen koko
+	Larger	Suurempi
+	Smaller	Pienempi
+	Align to Grid	Kohdista ruudukkoon
+	Reset to Grid	Palauta ruudukkoon
+	Save Arrangement…	Tallenna järjestely…
+	Restore Arrangement	Palauta järjestely
+	Delete Arrangement	Poista järjestely
+	Drop media here to create sequence.	Pudota media tähän luodaksesi sekvenssin.
+	Double-click a sequence in the Project panel to open it here.	Avaa sekvenssi tähän kaksoisnapsauttamalla sitä projektipaneelissa.
+	Open Demo Project	Avaa demoprojekti
+	Insert and overwrite sequences as nests or individual clips	Lisää ja korvaa sekvenssit sisäkkäisinä tai erillisinä leikkeinä
+	Snap in Timeline (S)	Tartu aikajanalla (S)
+	Caption track options	Tekstitysraidan asetukset
+	Timeline Display Settings	Aikajanan näyttöasetukset
+	Show Video Thumbnails	Näytä videon pikkukuvat
+	Head	Alku
+	Head and Tail	Alku ja loppu
+	Continuous	Jatkuva
+	Show Audio Waveform	Näytä ääniaaltomuoto
+	Expand All Tracks	Laajenna kaikki raidat
+	Minimize All Tracks	Pienennä kaikki raidat
+	Unrendered: should play back in real time	Renderöimätön: pitäisi toistua reaaliajassa
+	Unrendered: render to play back in real time	Renderöimätön: renderöi toistaaksesi reaaliajassa
+	Rendered preview	Renderöity esikatselu
+	✓ Enable	✓ Ota käyttöön
+	Unlink	Pura linkitys
+	(Default)	(Oletus)
+	(RGB) Gamma	(RGB) Gamma
+	(RGB) Input Black Level	(RGB) Tulon mustataso
+	(RGB) Input White Level	(RGB) Tulon valkotaso
+	(RGB) Output Black Level	(RGB) Ulostulon mustataso
+	(RGB) Output White Level	(RGB) Ulostulon valkotaso
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	10-bittinen mustapiste
+	10 Bit White Point	10-bittinen valkopiste
+	105mm Prime	105 mm kiinteä
+	29.97 fps Drop-Frame	29,97 fps pudotuskehys
+	29.97 fps Non Drop-Frame	29,97 fps ilman pudotuskehystä
+	35mm Prime	35 mm kiinteä
+	3D Roll	3D-vieritys
+	3D Rotate	3D-kierto
+	3D Spin	3D-pyöritys
+	3D Spinback	3D-takaisinpyöritys
+	4-Color Gradient	Nelivärinen liukuväri
+	5.1 Media	5.1-media
+	5.1 Mixdown Type	5.1-alasmiksauksen tyyppi
+	50-300mm Zoom	50–300 mm zoom
+	59.94 fps Drop-Frame	59,94 fps pudotuskehys
+	59.94 fps Non Drop-Frame	59,94 fps ilman pudotuskehystä
+	ASC CDL	ASC CDL
+	Accessible color contrast	Saavutettava värikontrasti
+	Animate zoom, scrolling and menus	Animoi zoomaus, vieritys ja valikot
+	Action-Safe Margin	Toimintaturva-alueen marginaali
+	Active Monitor	Aktiivinen monitori
+	Add	Lisää
+	Add tracks automatically when editing source clips onto the Timeline	Lisää raidat automaattisesti, kun lähdeleikkeitä muokataan aikajanalle
+	Place files dropped onto the Timeline directly on the Timeline	Sijoita aikajanalle pudotetut tiedostot suoraan aikajanalle
+	1 file	1 tiedosto
+	{n} files	{n} tiedostoa
+	Additional Scale	Lisäskaalaus
+	Additive Dissolve	Additiivinen häivytys
+	Additive Dissolve (Legacy)	Additiivinen häivytys (vanha)
+	Adjust	Säädä
+	Advanced	Lisäasetukset
+	Aggressive	Aggressiivinen
+	Align and Transform	Tasaa ja muunna
+	All lines	Kaikki rivit
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	Salli valintatyökalun valita Roll- ja Ripple-leikkaukset ilman muuntonäppäintä
+	Allow current tool to change trim type of previously selected edit point	Salli nykyisen työkalun vaihtaa aiemmin valitun leikkauskohdan leikkaustyyppiä
+	Allow duplicate media during project import	Salli päällekkäinen media projektin tuonnissa
+	Alpha Adjust	Alfa-säätö
+	Alpha Blurriness	Alfan sumeus
+	Alpha Channel	Alfakanava
+	Alpha Glow	Alfa-hehku
+	Always import embedded CEA-708 closed captions with wide aspect.	Tuo aina upotetut CEA-708-suljetut tekstitykset leveällä kuvasuhteella
+	Always override audio tags	Ohita aina äänitunnisteet
+	Ambience	Ympäristö
+	Ambience Intensity	Ympäristön voimakkuus
+	Ambience Light Color	Ympäristön valon väri
+	Amount of Noise	Kohinan määrä
+	Amount to Decolor	Värin poiston määrä
+	Amount to Tint	Sävytyksen määrä
+	Amplifier	Vahvistin
+	Amplify	Vahvista
+	Amplitude	Amplitudi
+	Amplitude and Compression	Amplitudi ja pakkaus
+	Analog	Analoginen
+	Analog Delay	Analoginen viive
+	Analyze all imported media to search for visuals or audio	Analysoi kaikki tuodut mediat visuaalisten tai äänisisältöjen hakua varten
+	Anamorphic	Anamorfinen
+	Anchor	Ankkuri
+	Anchor Point	Ankkuripiste
+	Angle	Kulma
+	Animation	Animaatio
+	Anti-aliasing Quality	Reunanpehmennyksen laatu
+	Anti-flicker Filter	Välkynnänestosuodin
+	Antialiasing for Best Quality	Reunanpehmennys parasta laatua varten
+	Asymmetry	Epäsymmetria
+	At Startup	Käynnistettäessä
+	At playback end, return to beginning when restarting playback	Kun toisto päättyy, palaa alkuun toiston käynnistyessä uudelleen
+	Attempt to force hardware to document sample rate	Yritä pakottaa laitteisto asiakirjan näytteenottotaajuuteen
+	Audio Codec	Äänikoodekki
+	Audio Duration	Äänen kesto
+	Audio Effects	Äänitehosteet
+	Audio Hardware	Äänilaitteisto
+	Audio In Point	Äänen alkupiste
+	Audio Info	Äänitiedot
+	Audio Out Point	Äänen loppupiste
+	Audio Samples	Ääninäytteet
+	Audio Time Units	Äänen aikayksiköt
+	Audio Transition Default Duration	Äänisiirtymän oletuskesto
+	Audio Transitions	Äänisiirtymät
+	Audio Usage	Äänen käyttö
+	Auto	Automaattinen
+	Auto Align	Automaattinen tasaus
+	Auto Reframe	Automaattinen kehystys
+	Auto Save	Automaattitallennus
+	Auto Save also saves the current project(s)	Automaattitallennus tallentaa myös nykyiset projektit
+	Auto-tag audio types in the timeline	Merkitse äänityypit aikajanalla automaattisesti
+	Auto-transcribe all imported clips	Transkriboi kaikki tuodut leikkeet automaattisesti
+	Auto-transcribe only clips in sequences	Transkriboi automaattisesti vain sekvenssien leikkeet
+	Automatch Time	Automaattinen aikasovitus
+	Automatic Click Remover	Automaattinen naksahdusten poisto
+	Automatically Hide Dependent Clips	Piilota riippuvaiset leikkeet automaattisesti
+	Automatically Save Every	Tallenna automaattisesti joka
+	Automatically delete cache files older than	Poista automaattisesti vanhemmat välimuistitiedostot kuin
+	Automatically delete oldest cache files when cache exceeds	Poista vanhimmat välimuistitiedostot automaattisesti, kun välimuisti ylittää
+	Automatically refresh growing files	Päivitä kasvavat tiedostot automaattisesti
+	Automatically resume playback for growing files in Source Monitor	Jatka kasvavien tiedostojen toistoa automaattisesti lähdemonitorissa
+	Automatically save projects	Tallenna projektit automaattisesti
+	Automatically transcribe clips	Transkriboi leikkeet automaattisesti
+	Automation Keyframe Optimization	Automaatioavainkehysten optimointi
+	Background Color	Taustaväri
+	Background Corner Radius	Taustan kulmasäde
+	Background Opacity	Taustan peittävyys
+	Background Size	Taustan koko
+	Background fill	Taustatäyttö
+	Balance	Tasapaino
+	Balanced Voice	Tasapainoinen ääni
+	Band 1	Kaista 1
+	Band 2	Kaista 2
+	Band 3	Kaista 3
+	Band 4	Kaista 4
+	Band 5	Kaista 5
+	Band Pass	Kaistanpäästö
+	Band Slide	Kaistan liuku
+	Band Stop	Kaistanesto
+	Bandpass	Kaistanpäästö
+	Barn Doors	Valoluukut
+	Basic	Perus
+	Basic 3D	Perus-3D
+	Basic Correction	Perussäätö
+	Bass	Basso
+	Behind	Takana
+	Bessel	Bessel
+	Bevel Alpha	Viisteen alfa
+	Bevel join	Viistetty liitos
+	Binauralizer - Ambisonics	Binauralisaattori – Ambisonics
+	Bins	Lokerot
+	Black	Musta
+	Black & White	Mustavalkoinen
+	Black Input Level	Mustan tulotaso
+	Black and white	Mustavalkoinen
+	Black and white with crushed blacks and strong contrast	Mustavalkoinen, murskatut mustat ja voimakas kontrasti
+	Bleach Bypass	Bleach Bypass
+	Bleach-bypass style: desaturated with hard contrast	Bleach bypass -tyyli: haalistettu ja kova kontrasti
+	Blend	Sekoitus
+	Blend Mode	Sekoitustila
+	Blend With Original	Sekoita alkuperäiseen
+	Blending Mode	Sekoitustila
+	Block Dissolve	Lohkohäivytys
+	Block Height	Lohkon korkeus
+	Block Motion	Lohkoliike
+	Block Size	Lohkon koko
+	Block Width	Lohkon leveys
+	Blocks	Lohkot
+	Blue Blurriness	Sinisen sumennus
+	Blue Curve	Sininen käyrä
+	Blue Offset	Sinisen siirtymä
+	Blue Power	Sinisen teho
+	Blue Slope	Sinisen kulmakerroin
+	Blue-Blue	Sininen-sininen
+	Blue-Const	Sininen-vakio
+	Blue-Green	Sininen-vihreä
+	Blue-Red	Sininen-punainen
+	Blur & Sharpen	Sumennus ja terävöitys
+	Blur Amount	Sumennuksen määrä
+	Blur Angle	Sumennuksen kulma
+	Blur Dimensions	Sumennuksen ulottuvuudet
+	Blur Dissolve	Sumennushäivytys
+	Blur Layer	Sumennustaso
+	Blur Length	Sumennuksen pituus
+	Blurriness	Sumeus
+	Bokeh Blur	Bokeh-sumennus
+	Boost	Vahvista
+	Border	Reunus
+	Border Color	Reunuksen väri
+	Border Width	Reunuksen leveys
+	Borders	Reunukset
+	Bottom Center	Alakeskellä
+	Bottom Left	Vasen alakulma
+	Bottom Right	Oikea alakulma
+	Bounce	Kimmoke
+	Branching	Haarautuminen
+	Bright	Kirkas
+	Bright Air	Kirkas ilma
+	Bright Studio	Kirkas studio
+	Brightness & Contrast	Kirkkaus ja kontrasti
+	British Stack	Brittiläinen stack
+	Brush Hardness	Siveltimen kovuus
+	Brush Opacity	Siveltimen peittävyys
+	Brush Position	Siveltimen sijainti
+	Brush Size	Siveltimen koko
+	Brush Spacing (secs)	Siveltimen välistys (s)
+	Brush Strokes	Siveltimenvedot
+	Bubbles	Kuplat
+	Bulge	Pullistuma
+	Bulge Smoother	Pullistuman pehmennys
+	Bump Height	Kohokuvion korkeus
+	Burn Alpha	Polta alfa
+	Burn Chroma	Polta kroma
+	Burn Color	Polta väri
+	Butt cap	Tasapääte
+	Butterworth	Butterworth
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Tallenna analyysitulokset uudelleenkäyttöä varten
+	Camera Angle	Kamerakulma
+	Camera Blur	Kamerasumennus
+	Camera Shake	Kameran tärinä
+	Capitalisation	Isot kirjaimet
+	Cathedral	Katedraali
+	Cell Pattern	Solukuvio
+	Center Channel Pan	Keskikanavan panorointi
+	Center Gradient	Keskustan liukuväri
+	Center Input	Keskitulo
+	Center Out	Keskeltä ulos
+	Center Point (Latitude)	Keskipiste (leveysaste)
+	Center Point (Longitude)	Keskipiste (pituusaste)
+	Center Split	Keskijako
+	Center of Sphere	Pallon keskipiste
+	Cents	Sentit
+	Change to Color	Muuta väriksi
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	Muutokset kopioidaan taustalla hetken kunkin muokkauksen jälkeen. Jos Toma sulkeutuu odottamatta, ne tarjotaan palautettaviksi seuraavalla käynnistyskerralla.
+	Channel	Kanava
+	Channel Blur	Kanavasumennus
+	Channel Mix	Kanavasekoitus
+	Channel Mixer	Kanavasekoitin
+	Chaos	Kaaos
+	Chebyshev	Tšebyšov
+	Checker Wipe	Shakkiruutupyyhkäisy
+	Checkerboard	Shakkiruutu
+	Chinese	kiina
+	Choke	Kuristus
+	Chorus	Kuoro
+	Chorus/Flanger	Kuoro/flanger
+	Chroma	Kroma
+	Chroma Leak	Kroman vuoto
+	Chromatic Aberration (Blue)	Kromaattinen aberraatio (sininen)
+	Chromatic Aberration (Green)	Kromaattinen aberraatio (vihreä)
+	Chromatic Aberration (Red)	Kromaattinen aberraatio (punainen)
+	Cineon Converter	Cineon-muunnin
+	Circle	Ympyrä
+	Clarity	Selkeys
+	Clean Combo	Puhdas yhdistelmä
+	Clean Up Noisy Dialogue	Siivoa kohiseva dialogi
+	Clear Muddiness	Poista sumeus
+	Client	Asiakas
+	Clip	Leike
+	Clip Level	Leiketaso
+	Clipping	Leikkautuminen
+	Clock Wipe	Kellopyyhkäisy
+	Clock Wipe (Legacy)	Kellopyyhkäisy (vanha)
+	Clockwise	Myötäpäivään
+	Clone	Kloonaa
+	Closed Captions	Suljetut tekstitykset
+	Color & Alpha	Väri ja alfa
+	Color 1	Väri 1
+	Color 2	Väri 2
+	Color 3	Väri 3
+	Color 4	Väri 4
+	Color Balance	Väritasapaino
+	Color Burn	Värin poltto
+	Color Channel	Värikanava
+	Color Correction	Värikorjaus
+	Color Distortion	Värivääristymä
+	Color Dodge	Värin kirkastus
+	Color Emboss	Värireliefi
+	Color Key	Väriavain
+	Color Pass	Värin läpipäästö
+	Color Replace	Värin korvaus
+	Color Space	Väriavaruus
+	Color Theme	Väriteema
+	Color To Leave	Jätettävä väri
+	Color Tolerance	Värin toleranssi
+	Color Wheels & Match	Värikehät ja täsmäytys
+	Colorize	Väritä
+	Columns	Sarakkeet
+	Comment	Kommentti
+	Complexity	Monimutkaisuus
+	Composite In Back	Yhdistä taakse
+	Composite In Front	Yhdistä eteen
+	Composite Using	Yhdistämisen perusta
+	Composite on Original	Yhdistä alkuperäiselle
+	Compound Blur	Yhdistelmäsumennus
+	Compression Before Clipping	Pakkaus ennen leikkautumista
+	Constant Gain	Vakiovahvistus
+	Constant Power	Vakioteho
+	Conversion Type	Muunnoksen tyyppi
+	Convolution Reverb	Konvoluutiokaiku
+	Cool Blue	Viileä sininen
+	Cool, desaturated and punchy	Viileä, haalistettu ja jykevä
+	Core Width	Ytimen leveys
+	Corner	Kulma
+	Corner Pin	Kulmakiinnitys
+	Count	Määrä
+	Counter-clockwise	Vastapäivään
+	Crash Recovery	Kaatumisesta palautuminen
+	Crawl Left	Vieritys vasemmalle
+	Crawl Right	Vieritys oikealle
+	Create folder for imported projects	Luo kansio tuoduille projekteille
+	Creative	Luova
+	Crop	Rajaa
+	Crop Less <-> Smooth More	Rajaa vähemmän <-> Tasoita enemmän
+	Cross Displacement	Ristisiirtymä
+	Cross Dissolve	Ristihäivytys
+	Cross Dissolve (Legacy)	Ristihäivytys (vanha)
+	Cross Zoom	Ristizoom
+	Cross Zoom (Legacy)	Ristizoom (vanha)
+	Crossfade	Ristihäivytys
+	Crossovers	Jakotaajuudet
+	Crystallize	Kiteytä
+	Crystals	Kiteet
+	Cube Spin	Kuution pyöritys
+	Curl Radius	Käyrän säde
+	Current Time	Nykyinen aika
+	Cursor	Kohdistin
+	Curvature	Kaarevuus
+	Curve	Käyrä
+	Curves	Käyrät
+	Custom	Mukautettu
+	Custom Color	Mukautettu väri
+	Cutoff	Rajataajuus
+	Cyan-teal shadows and warm highlights with a little more contrast	Syaanin ja sinivihreän varjot sekä lämpimät korkeat valot hieman suuremmalla kontrastilla
+	Cycle (in Revolutions)	Sykli (kierroksina)
+	Cycle Evolution	Syklin kehitys
+	Damping	Vaimennus
+	Damping HF	Vaimennus (korkeat taajuudet)
+	Damping LF	Vaimennus (matalat taajuudet)
+	Dark	Tumma
+	Darken	Tummenna
+	Darker Color	Tummempi väri
+	Date Created	Luontipäivämäärä
+	Date Modified	Muokkauspäivämäärä
+	Day for night: darker, cooler and less saturated	Päivä yöksi: tummempi, viileämpi ja vähemmän kylläinen
+	DeEsser	DeEsser
+	DeHummer	DeHummer
+	DeNoise	DeNoise
+	DeReverb	DeReverb
+	Decay	Häipyminen
+	Decay Time (RT60)	Häipymisaika (RT60)
+	Default Audio Tracks	Oletusäänaraidat
+	Default Emoji font	Emoji-oletusfontti
+	Default Media Scaling	Median oletusskaalaus
+	Default Output	Oletusulostulo
+	Default closed caption font	Suljettujen tekstitysten oletusfontti
+	Default language	Oletuskieli
+	Default paragraph direction	Kappaleen oletussuunta
+	Default subtitle and text font	Tekstityksen ja tekstin oletusfontti
+	Delay	Viive
+	Delay 1	Viive 1
+	Delay 2	Viive 2
+	Delay 3	Viive 3
+	Delay 4	Viive 4
+	Delay and Echo	Viive ja kaiku
+	Delete files older than	Poista tiedostot, jotka ovat vanhempia kuin
+	Delete oldest files when the cache exceeds	Poista vanhimmat tiedostot, kun välimuisti ylittää
+	Delete…	Poista…
+	Depth	Syvyys
+	Desaturate	Poista värikylläisyys
+	Description	Kuvaus
+	Detail Amplitude	Yksityiskohtien amplitudi
+	Detail Level	Yksityiskohtien taso
+	Detailed Analysis	Yksityiskohtainen analyysi
+	Device Class	Laiteluokka
+	Dialogue	Dialogi
+	Diamond	Vinoneliö
+	Difference	Erotus
+	Dimensions	Mitat
+	Dimmed	Himmennetty
+	Dip to Black	Häivytys mustaan
+	Dip to Black (Legacy)	Häivytys mustaan (vanha)
+	Dip to Color	Häivytys väriin
+	Dip to White	Häivytys valkoiseen
+	Dip to White (Legacy)	Häivytys valkoiseen (vanha)
+	Direction	Suunta
+	Directional	Suuntaava
+	Directional Blur	Suuntasumennus
+	Directional Blur (Legacy)	Suuntasumennus (vanha)
+	Disable video output when in the background	Poista videoulostulo käytöstä taustalla
+	Disperse	Hajota
+	Displacement	Siirtymä
+	Display Color Management	Näytön värinhallinta
+	Display Color Settings	Näytön väriasetukset
+	Display out of sync indicators for unlinked clips	Näytä synkronoinnin poikkeamat linkittämättömille leikkeille
+	Dissolve	Häivytys
+	Dissolve Blocks	Häivytyslohkot
+	Distance	Etäisyys
+	Distance to Image	Etäisyys kuvaan
+	Distort	Vääristä
+	Distortion	Vääristymä
+	Distortion Complexity	Vääristymän monimutkaisuus
+	Distortion Rate	Vääristymän nopeus
+	Distortion Type	Vääristymän tyyppi
+	Divide	Jako
+	Do not delete cache files automatically	Älä poista välimuistitiedostoja automaattisesti
+	Don't label speakers	Älä nimeä puhujia
+	Double-click	Kaksoisnapsauta
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Luonnosdekoodaus pienennetyllä toistoresoluutiolla (H.264: nopeampi, osa kuvista vähemmän suodatettu)
+	Drive	Ajo
+	Drop Shadow	Varjo
+	Dry	Kuiva
+	Dry Out	Kuivata
+	Dry Up a Roomy Voice	Kuivata kaikuisa ääni
+	Duck Deep Under Dialogue	Painuta syvälle dialogin alle
+	Duck Under Dialogue	Painuta dialogin alle
+	Duck Under Voice and Effects	Painuta äänen ja tehosteiden alle
+	Ducking	Painutus
+	Dutch	Hollanti
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	Dynamiikan käsittely
+	Early Reflections	Varhaiset heijastukset
+	Earthquake	Maanjäristys
+	Ease In and Out	Pehmeä alku ja loppu
+	Easing	Pehmennys
+	Echo	Kaiku
+	Echo Glow	Kaikuhehku
+	Echo Operator	Kaikuoperaattori
+	Echo Time (seconds)	Kaiun aika (sekuntia)
+	Echoes	Kaiut
+	Edge Color	Reunan väri
+	Edge Feather	Reunan häivytys
+	Edge Glow	Reunan hehku
+	Edge Sharpness	Reunan terävyys
+	Edge Softness	Reunan pehmeys
+	Edge Thickness	Reunan paksuus
+	Edge Thin	Reunan ohennus
+	Edge Threshold	Reunan kynnys
+	Edge Type	Reunan tyyppi
+	Edge Width	Reunan leveys
+	Elliptical	Elliptinen
+	Emboss	Kohokuviointi
+	Enable HSL Secondary	Ota HSL-toissijainen käyttöön
+	Enable External Video Output	Ota ulkoinen videoulostulo käyttöön
+	Enable ProRes hardware accelerated encoding, if available	Ota ProRes-laitteistokiihdytetty koodaus käyttöön, jos saatavilla
+	Enable clip and XMP metadata linking	Ota leikkeiden ja XMP-metatietojen linkitys käyttöön
+	Enable developer mode	Ota kehittäjätila käyttöön
+	Enable hardware accelerated decoding (requires restart)	Ota laitteistokiihdytetty dekoodaus käyttöön (vaatii uudelleenkäynnistyksen)
+	Enable language auto-detection	Ota kielen automaattinen tunnistus käyttöön
+	Enable proxies	Ota välityskopiot käyttöön
+	End Color	Loppuväri
+	End Point	Loppupiste
+	End of Ramp	Liukuvärin loppu
+	Error	Virhe
+	Evolution	Kehitys
+	Evolution Options	Kehityksen asetukset
+	Exciter Amount	Herätteen määrä
+	Exciter Mode	Herätteen tila
+	Exclusion	Poissulkeminen
+	Exponential Fade	Eksponentiaalinen häivytys
+	Extended Dynamic Range Monitoring	Laajennetun dynamiikka-alueen monitorointi
+	FFT Filter	FFT-suodin
+	Fade	Häivytys
+	Fade Out	Häivytys pois
+	Faded Matte	Himmennetty maski
+	Falloff	Vaimeneminen
+	Far Away	Kaukana
+	Fast	Nopea
+	Faster Motion	Nopeampi liike
+	Feedback	Takaisinkytkentä
+	Feedback 1	Takaisinkytkentä 1
+	Feedback 2	Takaisinkytkentä 2
+	Feedback 3	Takaisinkytkentä 3
+	Feedback 4	Takaisinkytkentä 4
+	Feet + Frames 16mm	Jalat + ruudut 16 mm
+	Feet + Frames 35mm	Jalat + ruudut 35 mm
+	Female	Nainen
+	File Size	Tiedostokoko
+	Fill Background	Täytä tausta
+	Fill Color	Täyttöväri
+	Fill Left with Right	Täytä vasen oikealla
+	Fill Point	Täyttöpiste
+	Fill Right with Left	Täytä oikea vasemmalla
+	Fill Selector	Täytön valitsin
+	Film Dissolve	Elokuvahäivytys
+	Film Dissolve (Legacy)	Elokuvahäivytys (vanha)
+	Film Roll	Filmirulla
+	Filter	Suodin
+	Filter Frequency	Suotimen taajuus
+	Filter Resonance	Suotimen resonanssi
+	Filter and EQ	Suodin ja taajuuskorjain
+	Final Delay	Loppuviive
+	Find Edges	Etsi reunat
+	Flanger	Flanger
+	Flare	Heijastus
+	Flare Brightness	Heijastuksen kirkkaus
+	Flare Center	Heijastuksen keskipiste
+	Flare Color	Heijastuksen väri
+	Flash	Salama
+	Flicker	Välke
+	Flickers	Välkkeet
+	Flip Motion	Käännön liike
+	Flip Over	Käännä ympäri
+	Float	Kelluva
+	Focus	Tarkennus
+	Focus Blur	Tarkennussumennus
+	Focus Point	Tarkennuspiste
+	Focus Shape	Tarkennuksen muoto
+	Focus Size	Tarkennuksen koko
+	Fold Motion	Taittoliike
+	Foldback	Takaisinkytkentä
+	For color management parameters, go to the Settings tab in the Color Grading panel.	Värinhallinnan parametrit löytyvät Värimäärityspaneelin Asetukset-välilehdeltä.
+	Format	Muoto
+	Four Scopes (RGB, 8 bit)	Neljä oskilloskooppia (RGB, 8 bit)
+	Four Scopes (YUV, float, no clamp)	Neljä oskilloskooppia (YUV, liukuluku, ei rajoitusta)
+	Fractal Influence	Fraktaalin vaikutus
+	Fractal Type	Fraktaalin tyyppi
+	Frame	Kehys
+	Frame Color	Kehyksen väri
+	Frame Count	Kehysten määrä
+	Frame Layout	Kehyksen asettelu
+	Frame Rate	Kuvataajuus
+	Frame Width	Kehyksen leveys
+	Frame cache for monitors and thumbnails	Kehysvälimuisti monitoreille ja pikkukuville
+	Frames	Kehykset
+	Framing	Kuvaus
+	French	Ranska
+	Frequency	Taajuus
+	From	Lähtökohta
+	From East	Idästä
+	From North	Pohjoisesta
+	From South	Etelästä
+	From West	Lännestä
+	From the Left	Vasemmalta
+	From the Right	Oikealta
+	Front + LFE	Etu + LFE
+	Front + Rear	Etu + taka
+	Front + Rear + LFE	Etu + taka + LFE
+	Front Only	Vain etu
+	Fuzz	Fuzz
+	GB	Gt
+	Gamma	Gamma
+	Gamma Correction	Gammakorjaus
+	Gamut Warning	Väriskaalan varoitus
+	Gamut Warning Color	Väriskaalan varoituksen väri
+	Gap	Väli
+	Gap Color	Aukon väri
+	Gaussian Blur	Gaussin sumennus
+	Gaussian Blur (Legacy)	Gaussin sumennus (vanha)
+	General	Yleiset
+	Generate	Luo
+	Generate Timecode	Luo aikakoodi
+	Generate waveforms and conform audio using multithreading	Luo aaltomuodot ja muotoile ääni monisäikeisesti
+	Generate waveforms automatically during import	Luo aaltomuodot automaattisesti tuonnin aikana
+	German	Saksa
+	Ghosts	Haamukuvat
+	Glass	Lasi
+	Glint	Kimallus
+	Glitch	Häiriö
+	Glow	Hehku
+	Glow Brightness	Hehkun kirkkaus
+	Glow Color	Hehkun väri
+	Glow Only	Vain hehku
+	Glow Radius	Hehkun säde
+	Glow Saturation	Hehkun kylläisyys
+	Glow Width	Hehkun leveys
+	Golden Hour	Kultainen hetki
+	Good	Hyvä
+	Gradient	Liukuväri
+	Gradient End	Liukuvärin loppu
+	Gradient Layer	Liukuväritaso
+	Gradient Placement	Liukuvärin sijoitus
+	Gradient Scatter	Liukuvärin hajonta
+	Gradient Shape	Liukuvärin muoto
+	Gradient Start	Liukuvärin alku
+	Gradient Wipe	Liukuvärin pyyhkäisy
+	Gradient Wipe (Legacy)	Liukuvärin pyyhkäisy (vanha)
+	Grain Size	Rakeen koko
+	Graphic Equalizer (10 Bands)	Graafinen taajuuskorjain (10 kaistaa)
+	Graphic Equalizer (20 Bands)	Graafinen taajuuskorjain (20 kaistaa)
+	Graphic Equalizer (30 Bands)	Graafinen taajuuskorjain (30 kaistaa)
+	Graphics	Grafiikka
+	Green Blurriness	Vihreän sumennus
+	Green Curve	Vihreä käyrä
+	Green Offset	Vihreän siirtymä
+	Green Power	Vihreän teho
+	Green Slope	Vihreän kulmakerroin
+	Green-Blue	Vihreä-sininen
+	Green-Const	Vihreä-vakio
+	Green-Green	Vihreä-vihreä
+	Green-Red	Vihreä-punainen
+	Grid	Ruudukko
+	Grow	Kasvata
+	Growing Files	Kasvavat tiedostot
+	Grunge	Grunge
+	Grunge & Distort	Grunge ja vääristymä
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	HDR-grafiikan valkoinen (nitiä)
+	HLS Vectorscope + Histogram	HLS-vektoriskooppi + histogrammi
+	HSL Secondary	HSL-toissijainen
+	Hard	Kova
+	Hard Clip	Kova leikkaus
+	Hard Light	Kova valo
+	Hard Limiter	Kova rajoitin
+	Hard Mix	Kova sekoitus
+	Hardware decoding	Laitteistodekoodaus
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Laitteistodekoodaus: Automaattinen käyttää järjestelmän videodekooderia (VideoToolbox macOS:ssä, Media Foundation Windowsissa, VA-API tai NVDEC H.264:lle ja HEVC:lle Linuxissa) tuetuille virroille ja Toman omaa dekooderia kaikelle muulle tai jos laitteisto epäonnistuu. Jo avattu media käyttää dekooderiaan, kunnes se avataan uudelleen.
+	Head Size	Pään koko
+	Heart	Sydän
+	Height	Korkeus
+	Hexagon	Kuusikulmio
+	Hide Back Face	Piilota takapuoli
+	Hide Toma	Piilota Toma
+	Hide Others	Piilota muut
+	High	Korkea
+	High Cutoff	Ylä-rajataajuus
+	High Frequency Cut	Korkeiden taajuuksien leikkaus
+	High Frequency Damping	Korkeiden taajuuksien vaimennus
+	High Pass	Ylipäästö
+	High Shelf	Ylähyllysuodin
+	High Shelf Gain	Ylähyllyn vahvistus
+	High contrast with held highlights and deep shadows	Korkea kontrasti, pidätetyt korkeat valot ja syvät varjot
+	Highlight	Korkeat valot
+	Highlight Blue Balance	Korkeiden valojen sinitasapaino
+	Highlight Brightness	Korkeiden valojen kirkkaus
+	Highlight Color	Korostuksen väri
+	Highlight Green Balance	Korkeiden valojen vihreätasapaino
+	Highlight Red Balance	Korkeiden valojen punatasapaino
+	Highlight Rolloff	Korkeiden valojen pehmeä lasku
+	Highlight Threshold	Korkeiden valojen kynnys
+	Highlight Tint	Korkeiden valojen sävy
+	Highlights Lightness	Korkeiden valojen vaaleus
+	Highpass	Ylipäästö
+	Hindi	Hindi
+	Hindi digits	Hindu-arabialaiset numerot
+	Horizontal 16:9	Vaakasuora 16:9
+	Horizontal Alignment	Vaakasuora tasaus
+	Horizontal Blocks	Vaakasuorat lohkot
+	Horizontal Decentering	Vaakasuora epäkeskisyys
+	Horizontal Displacement	Vaakasuora siirtymä
+	Horizontal Flip	Vaakasuora peilaus
+	Horizontal Margin	Vaakasuora marginaali
+	Horizontal and Vertical	Vaaka- ja pystysuunta
+	Hue Center	Sävyn keskikohta
+	Hue Tolerance	Sävyn toleranssi
+	I/O Buffer Size	Tulo/lähtö-puskurin koko
+	Ignore Alpha	Ohita alfa
+	Image Control	Kuvanhallinta
+	Immersive Video	Immersiivinen video
+	Import numbered stills as image sequences	Tuo numeroidut still-kuvat kuvasarjoina
+	Impulse	Impulssi
+	In a Room	Huoneessa
+	In the Media Cache	Mediavälimuistissa
+	In the project	Projektissa
+	In/Out Duration	Sisään/ulos-kesto
+	Include captions on import	Sisällytä tekstitykset tuonnin yhteydessä
+	Incoming	Saapuva
+	Indeterminate Media Timebase	Määrittämätön median aikaperusta
+	Initial Delay	Alkuviive
+	Inner	Sisäinen
+	Inner Radius	Sisäsäde
+	Input Boost	Tulon vahvistus
+	Inset	Upotus
+	Inside	Sisäpuoli
+	Inside Color	Sisäpuolen väri
+	Inter	Inter
+	Interior Room Tone	Sisätilan huoneääni
+	Internal Black Point	Sisäinen mustapiste
+	Internal White Point	Sisäinen valkopiste
+	Interpolation	Interpolointi
+	Intersect	Leikkaus
+	Inverse Falloff	Käänteinen vaimeneminen
+	Invert	Käännä
+	Invert Alpha	Käännä alfa
+	Invert Blur	Käännä sumennus
+	Invert Fill	Käännä täyttö
+	Invert Gradient	Käännä liukuväri
+	Invert Left	Käännä vasen
+	Invert Right	Käännä oikea
+	Iris	Iiris
+	Iris Box	Iiris, laatikko
+	Iris Cross	Iiris, risti
+	Iris Diamond	Iiris, vinoneliö
+	Iris Radius	Iiriksen säde
+	Iris Rotation	Iiriksen kierto
+	Iris Round	Iiris, pyöreä
+	Iris Shape	Iiriksen muoto
+	Italian	Italia
+	Japanese	Japani
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Yhdistä leikkauskohtien läpi
+	Ripple Trim In	Ripple-leikkaus alkuun
+	Ripple Trim Out	Ripple-leikkaus loppuun
+	Roll Edit	Roll-muokkaus
+	Trim In	Leikkaa alku
+	Trim Out	Leikkaa loppu
+	Kaleidoscope	Kaleidoskooppi
+	Keep a recovery copy of unsaved changes	Säilytä palautuskopio tallentamattomista muutoksista
+	Key Color	Avainväri
+	Keying	Avaus
+	Korean	korea
+	Label Defaults	Tunnisteiden oletukset
+	Label speakers	Nimeä puhujat
+	Labels	Tunnisteet
+	Large Hall	Suuri halli
+	Large Trim Offset	Suuri leikkauksen siirtymä
+	Large Volume Adjustment	Suuri äänenvoimakkuuden säätö
+	Latch	Lukitus
+	Layer Name	Tason nimi
+	Layers	Tasot
+	Leave Color	Jätä väri
+	Left - Left	Vasen – vasen
+	Left - Right	Vasen – oikea
+	Left channel to device output	Vasen kanava laitteen ulostuloon
+	Left to Right	Vasemmalta oikealle
+	Left to right	Vasemmalta oikealle
+	Legacy	Vanha
+	Length	Pituus
+	Lens Blur	Linssin sumennus
+	Lens Distortion	Linssin vääristymä
+	Lens Flare	Linssin heijastus
+	Lens Type	Linssin tyyppi
+	Level 1	Taso 1
+	Level 2	Taso 2
+	Level 3	Taso 3
+	Level 4	Taso 4
+	Levels	Tasot
+	Lifted blacks, softer contrast, muted colour	Nostetut mustat, pehmeämpi kontrasti, himmeät värit
+	Light 1	Valo 1
+	Light 2	Valo 2
+	Light 3	Valo 3
+	Light 4	Valo 4
+	Light 5	Valo 5
+	Light Angle	Valon kulma
+	Light Color	Valon väri
+	Light Intensity	Valon voimakkuus
+	Light Leak	Valovuoto
+	Light Leaks	Valovuodot
+	Light Sweep	Valonpyyhkäisy
+	Light Type	Valon tyyppi
+	Lighten	Vaalenna
+	Lighter Color	Vaaleampi väri
+	Lighting Effects	Valaistustehosteet
+	Lightning	Salama
+	Lights & Blurs	Valot ja sumennukset
+	Lights & Glows	Valot ja hehkut
+	Line Thickness	Viivan paksuus
+	Linear Burn	Lineaarinen poltto
+	Linear Dodge (Add)	Lineaarinen vaalennus (lisää)
+	Linear Light	Lineaarinen valo
+	Linear Ramp	Lineaarinen liukuväri
+	Linear Wipe	Lineaarinen pyyhkäisy
+	Linear Wipe (Legacy)	Lineaarinen pyyhkäisy (vanha)
+	Linear keyframe thinning	Lineaarinen avainkehysten harvennus
+	Linear to Log	Lineaarisesta logaritmiseen
+	Liquid Distortion	Nestemäinen vääristymä
+	Local Projects	Paikalliset projektit
+	Location	Sijainti
+	Log Note	Lokimuistiinpano
+	Log to Linear	Logaritmisesta lineaariseen
+	Log to Log	Logaritmisesta logaritmiseen
+	Logo Cutout	Logon leikkaus
+	Long Shadow	Pitkä varjo
+	Look-Ahead Time	Ennakointiaika
+	Loudness	Äänekkyys
+	Loudness Maximizer	Äänekkyyden maksimoija
+	Loudness Meter	Äänekkyysmittari
+	Louver	Säleikkö
+	Low	Matala
+	Low Frequency Cut	Matalien taajuuksien leikkaus
+	Low Pass	Alipäästö
+	Low Shelf	Alahyllysuodin
+	Low Shelf Gain	Alahyllyn vahvistus
+	Lower Left	Alavasen
+	Lower Right	Alaoikea
+	Lowpass	Alipäästö
+	Luma	Luma
+	Luma Curve	Lumakäyrä
+	Luma Fade	Luman häivytys
+	Luma Key	Luma-avain
+	Luma Source	Luman lähde
+	Luma and Chroma	Luma ja kroma
+	Color Grading Presets	Värimäärityksen esiasetukset
+	Luminance	Luminanssi
+	Luminance Threshold	Luminanssin kynnys
+	Luminosity	Luminanssi
+	MB	Mt
+	Magenta	Magenta
+	Magnify	Suurennus
+	Magnify (Legacy)	Suurennus (vanha)
+	Maintain pitch while shuttling	Säilytä äänenkorkeus pikakelauksessa
+	Major Radius	Pääsäde
+	Male	Mies
+	Mango	Mango
+	Map Black To	Kartoita musta arvoon
+	Map White To	Kartoita valkoinen arvoon
+	Maps full-range levels into 16–235 (video range) with a luma curve	Kartoittaa täysialueen tasot välille 16–235 (videoalue) lumakäyrällä
+	Mask Only	Vain maski
+	Master Amplitude	Pääamplitudi
+	Mastering	Masterointi
+	Match frame sets in point	Täsmäytä kehysjoukkojen alkupiste
+	Matte	Matta
+	Matte Alpha	Maskin alfa
+	Matte Cleanup	Maskin siivous
+	Matte Generation	Maskin luonti
+	Matte Luma	Maskin luma
+	Maximum	Enimmäis
+	Maximum Amplitude	Enimmäisamplitudi
+	Maximum Block Size	Suurin lohkokoko
+	Maximum Blur	Suurin sumennus
+	Maximum Project Versions	Projektiversioiden enimmäismäärä
+	Maximum Reduction	Suurin vähennys
+	Maximum Scale	Suurin skaalaus
+	Media	Media
+	Media Analysis	Median analyysi
+	Media Analysis & Transcription	Median analyysi ja transkriptio
+	Media Cache	Mediavälimuisti
+	Media Cache Database	Mediavälimuistin tietokanta
+	Media Cache Files	Mediavälimuistin tiedostot
+	Media Cache Management	Mediavälimuistin hallinta
+	Media Duration	Median kesto
+	Media End	Median loppu
+	Media Time	Median aika
+	Media Timecode	Median aikakoodi
+	Media Type	Median tyyppi
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Median analyysit ja transkriptiot tallennetaan Mediavälimuisti-kansioon. Uudelleenanalyysiä ei tarvita, jos media tuodaan toiseen projektiin tällä tietokoneella.
+	Median	Mediaani
+	Medium Room	Keskikokoinen huone
+	Memory	Muisti
+	Metadata & Timecode Burn-in	Metatietojen ja aikakoodin polttaminen kuvaan
+	Method	Menetelmä
+	Metrics Kerning	Metriikkaprofiilin kerning
+	Mid	Keski
+	Mid Point	Keskipiste
+	Midtone Blue Balance	Keskisävyjen sinitasapaino
+	Midtone Green Balance	Keskisävyjen vihreätasapaino
+	Midtone Red Balance	Keskisävyjen punatasapaino
+	Midtones Lightness	Keskisävyjen vaaleus
+	Minimum	Vähimmäis
+	Minimum time	Vähimmäisaika
+	Minimum time interval thinning	Vähimmäisaikavälin harvennus
+	Minor Radius	Sivuakseli
+	Mirror	Peilaa
+	Mirror Alternate	Vuorotteleva peilaus
+	Missing font replacement	Puuttuvan fontin korvaus
+	Miter join	Jiirausliitos
+	Miter limit	Jiirausraja
+	Mixed Crystals	Sekoitetut kiteet
+	Mode	Tila
+	Modern High Gain	Moderni suuri vahvistus
+	Modulation	Modulaatio
+	Modulation Rate	Modulaationopeus
+	Mono Media	Monomedia
+	Monochrome	Yksivärinen
+	Monochrome toned cyan-blue	Yksiväri, syaanin ja sinisen sävytys
+	Monochrome toned warm brown	Yksiväri, lämpimän ruskea sävytys
+	Monoscopic	Monoskooppinen
+	Monospace only	Vain tasalevyiset
+	More colour in the less saturated areas	Enemmän väriä vähemmän kylläisillä alueilla
+	Morph Cut	Morph Cut
+	Mosaic	Mosaiikki
+	Mosaic (Legacy)	Mosaiikki (vanha)
+	Motion Blur	Liikesumennus
+	Motion Camera	Liikekamera
+	Motion Preset	Liike-esiasetus
+	Motion Tween	Liikevälitys
+	Move	Siirrä
+	Movie	Elokuva
+	Movie (audio and video)	Elokuva (ääni ja video)
+	Multiband Compressor	Monikaistainen kompressori
+	Multichannel Mono Media	Monikanavainen monomedia
+	Multiply	Kerro
+	Multitap Delay	Monihaaraviive
+	Music	Musiikki
+	Mute input during timeline recording	Mykistä tulo aikajanan tallennuksen aikana
+	Name	Nimi
+	Narrow	Kapea
+	Neon Color	Neonväri
+	Neon Wipe	Neonpyyhkäisy
+	Next to original media files	Alkuperäisten mediatiedostojen vieressä
+	Night	Yö
+	No Motion	Ei liikettä
+	No Scroll	Ei vieritystä
+	No plugins are installed. Changes will take effect the next time you start Toma.	Laajennuksia ei ole asennettu. Muutokset tulevat voimaan, kun käynnistät Toman seuraavan kerran.
+	Noise	Kohina
+	Noise & Grain	Kohina ja rae
+	Noise (Legacy)	Kohina (vanha)
+	Noise Level	Kohinan taso
+	Noise Reduction/Restoration	Kohinanvaimennus/-restaurointi
+	Noise Type	Kohinan tyyppi
+	Non-Additive Dissolve	Ei-additiivinen häivytys
+	Normal	Normaali
+	Notch 1	Lovi 1
+	Notch 2	Lovi 2
+	Notch 3	Lovi 3
+	Notch 4	Lovi 4
+	Notch 5	Lovi 5
+	Notch 6	Lovi 6
+	Notch Filter	Lovisuodin
+	Notch Width	Lovan leveys
+	Number Of Echoes	Kaikujen määrä
+	Number of Harmonics	Harmonisten määrä
+	Obsolete	Vanhentunut
+	Octagon	Kahdeksankulmio
+	Offset	Siirtymä
+	Offset (Turbulence)	Siirtymä (turbulenssi)
+	Offset From	Siirtymä lähtökohdasta
+	Offset To	Siirtymä kohteeseen
+	Omni	Ympärisäteilevä
+	On	Päällä
+	On Original Image	Alkuperäisen kuvan päällä
+	On Transparent	Läpinäkyvällä
+	Open Air	Ulkoilma
+	Open Most Recent	Avaa viimeisin
+	Open in new window	Avaa uudessa ikkunassa
+	Open in place	Avaa paikallaan
+	Open new tab	Avaa uusi välilehti
+	Opens up the shadows	Avaa varjot
+	Order	Järjestys
+	Orientation	Suunta
+	Outer	Ulko
+	Outgoing	Lähtevä
+	Output	Ulostulo
+	Output Mapping	Ulostulon kartoitus
+	Outside	Ulkopuoli
+	Outside Color	Ulkopuolen väri
+	Overflow	Ylivuoto
+	Overlay	Peitto
+	Overshoot	Ylitys
+	Page Peel	Sivun kuoriutuminen
+	Page Scroll	Sivun vieritys
+	Page Turn	Sivun käännös
+	Paint Bucket	Maalisaavi
+	Paint On Black	Maalaa mustalle
+	Paint On Original Image	Maalaa alkuperäiselle kuvalle
+	Paint On Transparent	Maalaa läpinäkyvälle
+	Paint On White	Maalaa valkoiselle
+	Paint Style	Maalaustyyli
+	Paint Surface	Maalauspinta
+	Pan (Y Axis)	Panorointi (Y-akseli)
+	Panel Wipe	Paneelipyyhkäisy
+	Panels	Paneelit
+	Panner - Ambisonics	Panoroija – Ambisonics
+	Parade	Parade
+	Parade (RGB)	Parade (RGB)
+	Parametric Equalizer	Parametrinen taajuuskorjain
+	Passband Ripple	Päästökaistan aaltoilu
+	Path	Polku
+	Path Points	Polun pisteet
+	Pause Media Encoder queue during playback	Keskeytä Media Encoderin jono toiston ajaksi
+	Peak Frequency	Huipputaajuus
+	Peak Gain	Huippuvahvistus
+	Pedestal	Mustan taso (pedestal)
+	Pentagon	Viisikulmio
+	Per line	Riveittäin
+	Percent Blur	Sumennuksen prosentti
+	Perspective	Perspektiivi
+	Phase Difference	Vaihe-ero
+	Phaser	Phaser
+	Phone Call	Puhelu
+	Phosphor	Fosfori
+	Phosphor Color	Fosforin väri
+	Photocopy	Valokopio
+	Photocopy Color	Valokopion väri
+	Pillow	Tyyny
+	Pin All	Kiinnitä kaikki
+	Pin Horizontal	Kiinnitä vaakasuunnassa
+	Pin Light	Kiinnitysvalo
+	Pin Vertical	Kiinnitä pystysuunnassa
+	Pinning	Kiinnitys
+	Pitch Shifter	Äänenkorkeuden siirto
+	Plate	Levy
+	Plateau Wipe	Tasannepyyhkäisy
+	Plateaus	Tasanteet
+	Plates	Levyt
+	Play after rendering previews	Toista esikatseluiden renderöinnin jälkeen
+	Play audio while scrubbing in Source and Program Monitors	Toista ääni selatessa lähde- ja ohjelmamonitorissa
+	Playback	Toisto
+	Playhead position determines trim monitor loop playback	Toistopään sijainti määrää leikkausmonitorin silmukkatoiston
+	Plugins	Laajennukset
+	Podcast Voice	Podcast-ääni
+	Point 1	Piste 1
+	Point 1 Color	Pisteen 1 väri
+	Point 1 Latitude	Pisteen 1 leveysaste
+	Point 1 Longitude	Pisteen 1 pituusaste
+	Point 2	Piste 2
+	Point 2 Color	Pisteen 2 väri
+	Point 2 Latitude	Pisteen 2 leveysaste
+	Point 2 Longitude	Pisteen 2 pituusaste
+	Point 3	Piste 3
+	Point 3 Color	Pisteen 3 väri
+	Point 3 Latitude	Pisteen 3 leveysaste
+	Point 3 Longitude	Pisteen 3 pituusaste
+	Point 4	Piste 4
+	Point 5	Piste 5
+	Point 6	Piste 6
+	Point 7	Piste 7
+	Point 8	Piste 8
+	Points	Pisteet
+	Policy	Käytäntö
+	Pop Motion	Pop-liike
+	Portuguese	Portugali
+	Position & Rotation	Sijainti ja kierto
+	Position Amount	Sijainnin määrä
+	Position, Scale & Rotation	Sijainti, skaalaus ja kierto
+	Position, Scale, Rotation	Sijainti, skaalaus, kierto
+	Posterize	Posterisointi
+	Posterize Time	Aikaposterisointi
+	Pre-Delay	Esiviive
+	Prefix	Etuliite
+	Presence Lift	Läsnäolon korostus
+	Preserve Luminosity	Säilytä luminanssi
+	Preserve Scale	Säilytä skaalaus
+	ProcAmp	ProcAmp
+	Projecting cap	Ulkoneva pääte
+	Projects	Projektit
+	Pull Motion	Vetoliike
+	Pulls highlights and whites down	Vetää korkeat valot ja valkoiset alas
+	Push	Työntö
+	Push (Legacy)	Työntö (vanha)
+	Q	Q
+	RAM reserved for other applications	Muiden sovellusten käyttöön varattu RAM
+	RGB	RGB
+	RGB Split	RGB-jako
+	RGB-White	RGB-valkoinen
+	Radial	Säteittäinen
+	Radial Blur	Säteittäinen sumennus
+	Radial Ramp	Säteittäinen liukuväri
+	Radial Wipe	Säteittäinen pyyhkäisy
+	Radial Wipe (Legacy)	Säteittäinen pyyhkäisy (vanha)
+	Radio Announcer	Radiojuontaja
+	Radio Voice	Radioääni
+	Radius	Säde
+	Ramp	Liukuväri
+	Ramp Shape	Liukuvärin muoto
+	Random	Satunnainen
+	Random Seed	Satunnaissiemen
+	Range	Alue
+	Ray	Säde
+	Ray Color	Säteen väri
+	Ray Length	Säteen pituus
+	Rays	Säteet
+	Rays Only	Vain säteet
+	Read	Luku
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Punaisen sumennus
+	Red Curve	Punainen käyrä
+	Red Offset	Punaisen siirtymä
+	Red Power	Punaisen teho
+	Red Slope	Punaisen kulmakerroin
+	Red-Blue	Punainen-sininen
+	Red-Const	Punainen-vakio
+	Red-Green	Punainen-vihreä
+	Red-Red	Punainen-punainen
+	Reduce Axis	Pienennä akselia
+	Reduce Interlace Flicker	Vähennä lomitusvälkettä
+	Reflected	Peilattu
+	Reflection Angle	Heijastuskulma
+	Reflection Center	Heijastuksen keskipiste
+	Refraction	Taittuminen
+	Reframe Offset	Kehyksen siirtymä
+	Reframe Zoom	Kehyksen zoomaus
+	Refresh growing Files Every	Päivitä kasvavat tiedostot väliajoin
+	Relaxed	Rento
+	Release Time	Vapautusaika
+	Relief	Reliefi
+	Remaining	Jäljellä
+	Remove Fringe	Poista reunus
+	Render Edit in Audition files to:	Renderöi Audition-muokkaustiedostot kohteeseen:
+	Render audio when rendering video	Renderöi ääni videon renderöinnin yhteydessä
+	Repair	Korjaa
+	Repeat Edge Pixels	Toista reunapikselit
+	Replace Color	Korvaa väri
+	Replace With Clip From Source Monitor	Korvaa lähdemonitorin leikkeellä
+	Replicate	Monista
+	Responsive Design - Position	Responsiivinen suunnittelu – sijainti
+	Responsive Design - Time	Responsiivinen suunnittelu – aika
+	Restore open sequences when opening projects	Palauta avatut sekvenssit projektien avaamisen yhteydessä
+	Result	Tulos
+	Retro	Retro
+	Reveal Nested Sequence	Näytä sisäkkäinen sekvenssi
+	Reveal Original Image	Näytä alkuperäinen kuva
+	Reveal in Project	Näytä projektissa
+	Reverb Amount	Kaiun määrä
+	Reverse	Käänteinen
+	Right - Left	Oikea – vasen
+	Right - Right	Oikea – oikea
+	Right channel to device output	Oikea kanava laitteen ulostuloon
+	Right to left	Oikealta vasemmalle
+	Ripple trim adds edits to keep both sides of trim in sync	Ripple-leikkaus lisää leikkauskohtia, jotta leikkauksen molemmat puolet pysyvät synkronoituina
+	Roll (Z Axis)	Kierto (Z-akseli)
+	Room Size	Huoneen koko
+	Rotation Amount	Kierron määrä
+	Roughen	Karhennus
+	Roughen Color	Karhennuksen väri
+	Roughen Edges	Karhenna reunat
+	Round cap	Pyöristetty pääte
+	Round join	Pyöristetty liitos
+	Rounded Crop	Pyöristetty rajaus
+	Rows	Rivit
+	Russian	venäjä
+	Rusty	Ruosteinen
+	Rusty Color	Ruosteen väri
+	SFX	Äänitehosteet
+	Sample Rate	Näytteenottotaajuus
+	Saturation at 50 %	Kylläisyys 50 %:ssa
+	Save .cfa and .pek media cache files next to original media files when possible	Tallenna .cfa- ja .pek-mediavälimuistitiedostot alkuperäisten mediatiedostojen viereen, kun mahdollista
+	Scale (Degrees)	Skaalaus (astetta)
+	Scale Amount	Skaalauksen määrä
+	Scale From	Skaalaa lähtökohdasta
+	Scale Height	Skaalauksen korkeus
+	Scale Match	Skaalauksen vastaavuus
+	Scale To	Skaalaa kohteeseen
+	Scale Width	Skaalauksen leveys
+	Scale to frame size	Skaalaa kehyksen kokoon
+	Scan Lines	Pyyhkäisyviivat
+	Scene	Kohtaus
+	Scientific Filter	Tieteellinen suodatin
+	Scratch disk location for Captured Audio	Tallennuslevyn sijainti tallennetulle äänelle
+	Screen	Rasteri
+	Seconds	Sekuntia
+	Segments	Segmentit
+	Semi-tones	Puolisävelaskelta
+	Sequence Name	Sekvenssin nimi
+	Sequence Timecode	Sekvenssin aikakoodi
+	Set focus on the Timeline when performing Insert/Overwrite edits	Siirrä fokus aikajanalle lisäys- ja korvausmuokkauksissa
+	Set to frame size	Aseta kehyksen kokoon
+	Setting	Asetus
+	Settings	Asetukset
+	Shadow Angle	Varjon kulma
+	Shadow Blue Balance	Varjon sinitasapaino
+	Shadow Blur	Varjon sumennus
+	Shadow Color	Varjon väri
+	Shadow Distance	Varjon etäisyys
+	Shadow Green Balance	Varjon vihreätasapaino
+	Shadow Only	Vain varjo
+	Shadow Opacity	Varjon peittävyys
+	Shadow Red Balance	Varjon punatasapaino
+	Shadow Size	Varjon koko
+	Shadow Tint	Varjon sävy
+	Shadows Lightness	Varjojen vaaleus
+	Shake	Tärinä
+	Shape Dissolve	Muotohäivytys
+	Shape Flow	Muotovirtaus
+	Shape Size	Muodon koko
+	Shapes	Muodot
+	Shard Size	Sirpaleen koko
+	Sharp Colors	Terävät värit
+	Sharpen Amount	Terävöityksen määrä
+	Shift Center To	Siirrä keskipiste kohtaan
+	Shift clips that overlap trim point during ripple trimming	Siirrä leikkauskohdan päällekkäiset leikkeet ripple-leikkauksessa
+	Shot	Otos
+	Show "Project:" and "Bin:" in Project panel tab	Näytä ”Project:” ja ”Bin:” projektipaneelin välilehdessä
+	Show Clip Mismatch Warning dialog	Näytä leikkeiden epäsopivuusvaroituksen valintaikkuna
+	Show Event Indicator	Näytä tapahtumailmaisin
+	Show Focus Area	Näytä tarkennusalue
+	Show Home	Näytä aloitusnäkymä
+	Show Mask Tracker Preview	Näytä maskin seurannan esikatselu
+	Show Only Noise	Näytä vain kohina
+	Show Open Dialog	Näytä Avaa-valintaikkuna
+	Show Project Load Error Dialog	Näytä projektin latausvirheen valintaikkuna
+	Show Rich Tool Tips	Näytä laajennetut työkaluvihjeet
+	Show Tool Tips	Näytä työkaluvihjeet
+	Show Workspace Reset Warning dialog on double click	Näytä työtilan palautusvaroituksen valintaikkuna kaksoisnapsautuksella
+	Show system compatibility issues at startup	Näytä järjestelmän yhteensopivuusongelmat käynnistyksen yhteydessä
+	Shrink	Kutista
+	Shutter Angle	Suljinkulma
+	Similarity	Samankaltaisuus
+	Simple Notch Filter	Yksinkertainen lovisuodatin
+	Simple Parametric EQ	Yksinkertainen parametrinen taajuuskorjain
+	Simple Text	Yksinkertainen teksti
+	Single-band Compressor	Yksikaistainen kompressori
+	Sinusoidal	Sinimuotoinen
+	Skew	Vinouma
+	Skew Axis	Vinoumaakseli
+	Slats	Lamellit
+	Slice	Viipale
+	Slices	Viipaleet
+	Slide	Liuku
+	Slide (Legacy)	Liuku (vanha)
+	Slope	Kulmakerroin
+	Slow	Hidas
+	Slower Motion	Hitaampi liike
+	Small Room	Pieni huone
+	Smart Limit	Älykäs rajoitin
+	Smart Tools	Älytyökalut
+	Smart quotes	Älykkäät lainausmerkit
+	Smooth	Tasainen
+	Smooth Motion	Tasainen liike
+	Smooth Scroll	Tasainen vieritys
+	Smoothness	Pehmeys
+	Snap playhead in Timeline when Snap is enabled	Tartu toistopäähän aikajanalla, kun tarttuminen on käytössä
+	Soft	Pehmeä
+	Soft Clamp	Pehmeä rajoitus
+	Soft Edges (Best Quality)	Pehmeät reunat (paras laatu)
+	Soft Light	Pehmeä valo
+	Soft Wipe	Pehmeä pyyhkäisy
+	Soften Harshness	Pehmennä karheutta
+	Softness	Pehmeys
+	Solarize	Solarisaatio
+	Solid Colors	Yksiväriset
+	Source Point	Lähdepiste
+	Source Text	Lähdeteksti
+	Spacer	Välikappale
+	Spanish	Espanja
+	Speaker Angle	Kaiuttimen kulma
+	Speaker Labeling	Kaiuttimien nimeäminen
+	Special	Erikois
+	Special Effects	Erikoistehosteet
+	Speech model	Puhemalli
+	Speed	Nopeus
+	Spherize	Pallomaistus
+	Spiky	Piikikäs
+	Spill	Värivuoto
+	Spill Suppression	Värivuodon vaimennus
+	Spin	Pyöritys
+	Spin Direction	Pyörityssuunta
+	Spin Motion	Pyöritysliike
+	Split	Jaa
+	Split (Legacy)	Jako (vanha)
+	Spotlight	Valokeila
+	Spread	Levitys
+	Spring Motion	Jousiliike
+	Square	Neliö
+	Square (Width Only)	Neliö (vain leveys)
+	Square 1:1	Neliö 1:1
+	Stabilization	Vakautus
+	Stabilize Only	Vain vakautus
+	Stabilize, Crop	Vakauta, rajaa
+	Stabilize, Crop, Auto-scale	Vakauta, rajaa, skaalaa automaattisesti
+	Stabilize, Synthesize Edges	Vakauta, syntetisoi reunat
+	Stages	Vaiheet
+	Star	Tähti
+	Star Wipe	Tähtipyyhkäisy
+	Start Angle	Aloituskulma
+	Start Color	Aloitusväri
+	Start Point	Aloituspiste
+	Start at 0	Aloita nollasta
+	Start at 1	Aloita ykkösestä
+	Start of Ramp	Liukuvärin alku
+	Start with an Empty Project	Aloita tyhjällä projektilla
+	Starting Intensity	Alkuvoimakkuus
+	Static Plates	Staattiset levyt
+	Step forward/back many	Askella eteen/taakse useita
+	Stereo Expand	Stereon laajennus
+	Stereo Expander	Stereon laajennin
+	Stereo Imagery	Stereokuvaus
+	Stereo Media	Stereomedia
+	Stereo Phasing	Stereovaiheistus
+	Stereoscopic - Over/Under	Stereoskooppinen – päällekkäin
+	Stereoscopic - Side by Side	Stereoskooppinen – rinnakkain
+	Still	Pysäytyskuva
+	Still Image Default Duration	Pysäytyskuvan oletuskesto
+	Stone Church	Kivikirkko
+	Stopband Attenuation	Estokaistan vaimennus
+	Straight Color	Suora väri
+	Strength	Voimakkuus
+	Stretch	Venytä
+	Stretch Gradient to Fit	Venytä liukuväri sopivaksi
+	Stretch Map to Fit	Venytä kartta sopivaksi
+	Stretch Width or Height	Venytä leveyttä tai korkeutta
+	Stretch Wipe	Venytyspyyhkäisy
+	Stretch to Fit Frame	Venytä sopimaan kehykseen
+	Stripe	Raita
+	Stripes	Raidat
+	Strobe Color	Stroboskoopin väri
+	Strobe Duration (secs)	Stroboskoopin kesto (s)
+	Strobe Light	Stroboskooppivalo
+	Strobe Period (secs)	Stroboskoopin jakso (s)
+	Stroke 2 Color	Viivan 2 väri
+	Stroke 2 Type	Viivan 2 tyyppi
+	Stroke 2 Width	Viivan 2 leveys
+	Stroke Angle	Viivan kulma
+	Stroke Color	Viivan väri
+	Stroke Density	Viivan tiheys
+	Stroke Length	Vedon pituus
+	Stroke Length (secs)	Viivan pituus (s)
+	Stroke Only	Vain viiva
+	Stroke Randomness	Viivan satunnaisuus
+	Stroke Type	Viivan tyyppi
+	Stroke Width	Vedon leveys
+	Stroke line cap	Viivan pääte
+	Stroke line join	Viivan liitos
+	Studio Reverb	Studiokaiku
+	Stylize	Tyylittele
+	Subclip End	Aliklipin loppu
+	Subclip Start	Aliklipin alku
+	Subspace Warp	Aliavaruuden vääristymä
+	Subtitle	Tekstitys
+	Subtract	Vähennä
+	Sum multichannel outputs to mono in Source Monitor	Summaa monikanavaiset ulostulot monoksi lähdemonitorissa
+	Super Narrow	Erittäin kapea
+	Surface Gloss	Pinnan kiilto
+	Surface Material	Pinnan materiaali
+	Surround Reverb	Surround-kaiku
+	Swap	Vaihda
+	Swap Channels	Vaihda kanavat
+	Swivel	Kääntyvä
+	Synthetic	Synteettinen
+	TV Power	TV:n virta
+	Tape	Nauha
+	Tape Name	Nauhan nimi
+	Tape/Tube	Nauha/putki
+	Target Aspect	Kohteen kuvasuhde
+	Target Color	Kohdeväri
+	Target Field of View	Kohteen näkökenttä
+	Target Loudness	Kohdeäänekkyys
+	Teal & Orange	Turkoosi ja oranssi
+	Telephone	Puhelin
+	Teletext	Teksti-TV
+	Template Properties	Mallin ominaisuudet
+	Text Animator	Tekstianimaattori
+	Text Color	Tekstin väri
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	Mediavälimuisti sisältää tallentamattomien projektien renderöityjä esikatseluita ja muita tiedostoja, jotka Toma voi luoda uudelleen. Niiden poistaminen on aina turvallista; Toma rakentaa ne tarvittaessa uudelleen.
+	Thickness	Paksuus
+	Tile Gradient	Mosaiikkiliukuväri
+	Tilt	Kallistus
+	Tilt (X Axis)	Kallistus (X-akseli)
+	Time	Aika
+	Time and Pitch	Aika ja äänenkorkeus
+	Timecode Conversion	Aikakoodin muunnos
+	Timeline Mouse Scrolling	Aikajanan hiirellä vieritys
+	Timeline Playback Auto-Scrolling	Aikajanan toiston automaattinen vieritys
+	Tint Color	Sävyväri
+	To	Kohteeseen
+	Tolerance	Toleranssi
+	Tone	Sävy
+	Top Center	Ylä keskellä
+	Top Left	Vasen yläkulma
+	Top Right	Oikea yläkulma
+	Touch	Kosketus
+	Track Matte Key	Raitamaskiavain
+	Transcription	Transkriptio
+	Transcription preferences	Transkription asetukset
+	Transform	Muunna
+	Transformers	Muuntajat
+	Transience	Transientti
+	Transition Completion	Siirtymän valmistuminen
+	Transition Softness	Siirtymän pehmeys
+	Transparency	Läpinäkyvyys
+	Trash	Roskakori
+	Travel Motion	Matkaliike
+	Treble	Diskantti
+	Triangle	Kolmio
+	Trim	Leikkaa
+	Tube	Putki
+	Tube-modeled Compressor	Putkimallinnettu kompressori
+	Tubular	Putkimainen
+	Turbulent	Turbulentti
+	Turbulent Displace	Turbulentti siirtymä
+	Turbulent Sharp	Turbulentti terävä
+	Turbulent Smooth	Turbulentti pehmeä
+	Turbulent Smoother	Turbulentti pehmeämpi
+	Tweed	Tweed
+	Twirl	Pyörre
+	Twirl (Legacy)	Pyörre (vanha)
+	Twirl Center	Pyörteen keskipiste
+	Twirl Radius	Pyörteen säde
+	Twist	Kierre
+	Twist Smoother	Kierron pehmennys
+	Typewriter	Kirjoituskone
+	Ultra Key	Ultra Key
+	Uniform Scale	Tasainen skaalaus
+	Uniform Spacing	Tasainen välistys
+	Unsharp Mask	Epäterävä maski
+	Update it at least every	Päivitä vähintään joka
+	Update timeline dynamically during ripple edits.	Päivitä aikajana dynaamisesti ripple-muokkausten aikana.
+	Upper Frequency	Ylätaajuus
+	Upper Left	Ylävasen
+	Upper Right	Yläoikea
+	Use Color Noise	Käytä värikohinaa
+	Use End Color	Käytä loppuväriä
+	Use File	Käytä tiedostoa
+	Use Glow Color	Käytä hehkun väriä
+	Use Media Source	Käytä mediasta lähdettä
+	Use Tint Color	Käytä sävyväriä
+	Utility	Apuohjelma
+	VHS Damage	VHS-vaurio
+	VR Blur	VR-sumennus
+	VR Chroma Leaks	VR-värivuodot
+	VR Chromatic Aberrations	VR-kromaattiset poikkeamat
+	VR Color Gradients	VR-värigradientit
+	VR De-Noise	VR-kohinanpoisto
+	VR Digital Glitch	VR-digitaalinen häiriö
+	VR Fractal Noise	VR-fraktaalikohina
+	VR Glow	VR-hehku
+	VR Gradient Wipe	VR-liukuväripyyhkäisy
+	VR Iris Wipe	VR-iirispyyhkäisy
+	VR Light Leaks	VR-valovuodot
+	VR Light Rays	VR-valonsäteet
+	VR Mobius Zoom	VR-Möbius-zoom
+	VR Plane to Sphere	VR-taso pallolle
+	VR Projection	VR-projektio
+	VR Random Blocks	VR-satunnaiset lohkot
+	VR Rotate Sphere	VR-pallon kierto
+	VR Sharpen	VR-terävöitys
+	VR Spherical Blur	VR-pallomainen sumennus
+	Validate Content Credentials on import	Vahvista sisältöreferenssit tuonnin yhteydessä
+	Vectorscope (YUV)	Vektoriskooppi (YUV)
+	Vectorscope + Waveform YC	Vektoriskooppi + aaltomuoto YC
+	Vectorscope HLS	Vektoriskooppi HLS
+	Vectorscope YUV	Vektoriskooppi YUV
+	Venetian Blinds	Kaihtimet
+	Vertical 4:5	Pysty 4:5
+	Vertical 9:16	Pysty 9:16
+	Vertical Alignment	Pystysuora tasaus
+	Vertical Blocks	Pystylohkot
+	Vertical Decentering	Pystysuora epäkeskisyys
+	Vertical Displacement	Pystysuora siirtymä
+	Vertical Flip	Pystysuora peilaus
+	Vertical Margin	Pystysuora marginaali
+	Very Narrow	Erittäin kapea
+	Video 1	Video 1
+	Video 2	Video 2
+	Video 3	Video 3
+	Video 4	Video 4
+	Video 5	Video 5
+	Video 6	Video 6
+	Video 7	Video 7
+	Video 8	Video 8
+	Video Codec	Videokoodekki
+	Video Duration	Videon kesto
+	Video Effects	Videotehosteet
+	Video In Point	Videon sisäänpiste
+	Video Info	Videon tiedot
+	Video Limiter	Videorajoitin
+	Video Out Point	Videon ulospiste
+	Video Transition Default Duration	Videosiirtymän oletuskesto
+	Video Transitions	Videosiirtymät
+	Video Usage	Videon käyttö
+	Vignette	Vinjetointi
+	Vivid Light	Eloisa valo
+	Vocal Booth	Äänityskoppi
+	Vocal Enhancer	Puheäänen parannin
+	Voice	Ääni
+	Voice in a Hall	Ääni salissa
+	Volumetric Rays	Volumetriset säteet
+	Warm Film	Lämmin filmi
+	Warm Room	Lämmin huone
+	Warm Voice	Lämmin ääni
+	Warm print stock with gentle roll-off	Lämmin vedosfilmi pehmeällä häivytyksellä
+	Warm, soft late-afternoon light	Lämmin, pehmeä iltapäivän valo
+	Warning	Varoitus
+	Warp Stabilizer	Warp-stabilointi
+	Wave	Aalto
+	Wave Height	Aallon korkeus
+	Wave Speed	Aallon nopeus
+	Wave Warp	Aaltovääntö
+	Wave Width	Aallon leveys
+	Waveform	Aaltomuoto
+	Waveform (Luma)	Aaltomuoto (luma)
+	Waveform (RGB)	Aaltomuoto (RGB)
+	Wavelength	Aallonpituus
+	Wet	Märkä
+	Wet Out	Märkä ulos
+	When Opening a Project	Projektia avattaessa
+	Whip	Whip
+	Whip (Legacy)	Whip (vanha)
+	Whisper base (balanced)	Whisper base (tasapainoinen)
+	Whisper small (most accurate)	Whisper small (tarkin)
+	Whisper tiny (fastest)	Whisper tiny (nopein)
+	White	Valkoinen
+	White Input Level	Valkoisen tulotaso
+	White Is High	Valkoinen on korkea
+	Wide Outdoor	Leveä ulkotila
+	Widener	Levennin
+	Width	Leveys
+	Wiggle	Heilutus
+	Wipe	Pyyhkäisy
+	Wipe Angle	Pyyhkäisyn kulma
+	Wonder Glow	Ihmehehku
+	Wrap Back	Kierrätä takaisin
+	Write	Kirjoita
+	Write XMP ID to files on import	Kirjoita XMP-tunnus tiedostoihin tuonnin yhteydessä
+	Write clip markers to XMP	Kirjoita leikemerkit XMP:hen
+	Write-on	Kirjoittuminen
+	X Rotation	X-kierto
+	Y Rotation	Y-kierto
+	YC	YC
+	YC no Chroma	YC ilman krominanssia
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Keltavihreät korostukset ja sinisävyisesti kohotetut varjot ristikkäisistä kanavakäyristä
+	Z Position	Z-sijainti
+	Z Rotation	Z-kierto
+	Zoom	Zoomaus
+	Zoom Amount	Zoomauksen määrä
+	Zoom Blur	Zoomaussumennus
+	Zoom Strength	Zoomauksen voimakkuus
+	days	päivää
+	frames	kehystä
+	milliseconds	millisekuntia
+	minute(s)	minuuttia
+	second(s)	sekuntia
+	seconds	sekuntia
+	AAF…	AAF…
+	Audio…	Ääni…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Väri…
+	EDL…	EDL…
+	Edit Workspaces…	Muokkaa työtiloja…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	Yleiset…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	Tallenna muutokset tähän työtilaan
+	Save as New Workspace…	Tallenna uutena työtilana…
+	Create Search Bin	Luo hakulokero
+	Edit Offline File	Muokkaa offline-tiedostoa
+	Source Settings	Lähteen asetukset
+	Update Metadata	Päivitä metatiedot
+	Automate To Sequence	Automatisoi sekvenssiksi
+	Scene Edit Detection	Kohtausmuokkausten tunnistus
+	Analyze	Analysoi
+	Normalize Mix Track	Normalisoi miksausraita
+	Simplify Sequence	Yksinkertaista sekvenssi
+	Simplify	Yksinkertaista
+	Transcribe Sequence	Litteroi sekvenssi
+	Save as Template	Tallenna mallipohjana
+	Flash Cue Marker	Flash-vihjemerkki
+	System Compatibility Report	Järjestelmän yhteensopivuusraportti
+	no GPU adapter: the CPU compositor is used	ei GPU-sovitinta: käytössä on suorittimella toimiva yhdistäminen
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Toma-projekti
+	{name} Selection.toma	{name} Selection.toma
+	{name} (Simplified)	{name} (yksinkertaistettu)
+	Find in:	Etsi kohteesta:
+	Find:	Etsi:
+	Search:	Haku:
+	Clip Names and Markers	Leikkeiden nimet ja merkit
+	Match:	Vastaa:
+	All	Kaikki
+	Any	Mikä tahansa
+	Case Sensitive	Kirjainkoon erottelu
+	Scratch Disks	Työlevyt
+	Ingest Settings	Sisäänoton asetukset
+	Captured and Generated:	Kuvattu ja luotu:
+	Video Previews:	Videoesikatselut:
+	Audio Previews:	Ääniesikatselut:
+	Project Auto Save:	Projektin automaattitallennus:
+	Same as Project	Sama kuin projekti
+	Path: {path}	Polku: {path}
+	Transcode	Transkoodaa
+	Copy and Create Proxies	Kopioi ja luo proxy-tiedostot
+	Action:	Toiminto:
+	Destination:	Kohde:
+	Next to the media	Median vieressä
+	Video Rendering and Playback	Videon renderöinti ja toisto
+	Renderer:	Renderöijä:
+	Display Format:	Näyttömuoto:
+	Milliseconds	Millisekunnit
+	Capture	Kaappaus
+	Capture Format:	Kaappausmuoto:
+	Action and Title Safe Areas	Toiminnan ja otsikon turva-alueet
+	Title Safe Area	Otsikon turva-alue
+	Action Safe Area	Toiminnan turva-alue
+	Total Duration	Kokonaiskesto
+	Average Data Rate	Keskimääräinen tiedonsiirtonopeus
+	Colour	Väri
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} kanavaa
+	Media Name:	Median nimi:
+	Scene:	Kohtaus:
+	Shot/Take:	Kuva/otto:
+	Log Note:	Lokimuistiinpano:
+	Codec: {codec}	Koodekki: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	Kirjoitetaanko valittujen leikkeiden ({n}) metatiedot XMP-tiedostoihin niiden median viereen?
+	Existing XMP files written by other applications are left unchanged.	Muiden sovellusten kirjoittamat olemassa olevat XMP-tiedostot jätetään ennalleen.
+	To {name}	Kohteeseen {name}
+	Ordering:	Järjestys:
+	Sort Order	Lajittelujärjestys
+	Selection Order	Valintajärjestys
+	Placement:	Sijoittelu:
+	Sequentially	Peräkkäin
+	At Unnumbered Markers	Numeroimattomissa merkeissä
+	Method:	Menetelmä:
+	Insert Edit	Lisäysmuokkaus
+	Overwrite Edit	Ylikirjoitusmuokkaus
+	Clip Overlap:	Leikkeiden päällekkäisyys:
+	Frames per Still:	Kehystä per still-kuva:
+	Transitions	Siirtymät
+	Apply Default Audio Transition	Käytä oletusäänisiirtymää
+	Apply Default Video Transition	Käytä oletusvideosiirtymää
+	Ignore Options	Ohitusasetukset
+	Ignore Audio	Ohita ääni
+	Ignore Video	Ohita video
+	Apply a cut at each detected cut point	Tee leikkaus jokaiseen tunnistettuun leikkauskohtaan
+	Create a bin of subclips from each detected cut point	Luo lokero osaleikkeistä jokaisesta tunnistetusta leikkauskohdasta
+	Create a clip marker at each detected cut point	Luo leikemerkki jokaiseen tunnistettuun leikkauskohtaan
+	Sensitivity:	Herkkyys:
+	Normalize Mix Track to:	Normalisoi miksausraita tasolle:
+	Disabled clips	Käytöstä poistetut leikkeet
+	Empty tracks	Tyhjät raidat
+	Gaps	Aukot
+	Video effects	Videotehosteet
+	Audio effects	Äänitehosteet
+	Text (graphics and captions)	Teksti (grafiikka ja tekstitykset)
+	Clips	Leikkeet
+	Move clips to the lowest track possible	Siirrä leikkeet mahdollisimman alimmalle raidalle
+	Keep:	Säilytä:
+	Video and Audio	Video ja ääni
+	Video Only	Vain video
+	Audio Only	Vain ääni
+	Language:	Kieli:
+	Audio on track {t}	Ääni raidalla {t}
+	Audio analysis:	Äänianalyysi:
+	Recognize when different speakers are talking	Tunnista, kun eri puhujat puhuvat
+	Template Name:	Mallipohjan nimi:
+	Comments:	Kommentit:
+	 (unavailable)	(ei käytettävissä)
+	Decoders	Dekooderit
+	Containers	Säiliömuodot
+	Export formats	Vientimuodot
+	Match {n} of {total}	Osuma {n}/{total}
+	Saved template {path}	Mallipohja tallennettu: {path}
+	Scene Edit Detection: analysing in the background (see Progress)	Kohtausmuokkausten tunnistus: analysoidaan taustalla (katso Edistyminen)
+	Delete Search Bin	Poista hakulokero
+	 (removed from {list})	(poistettu kohteesta {list})
+	{key} can't be used as a shortcut	Näppäintä {key} ei voi käyttää pikanäppäimenä
+	Keyboard Shortcuts	Pikanäppäimet
+	{active} (modified)	{active} (muokattu)
+	Loaded “{name}”	Ladattu “{name}”
+	My Shortcuts	Omat pikanäppäimet
+	Deleted preset “{active}”	Esiasetus “{active}” poistettu
+	Export…	Vie…
+	Exported to {path}	Viety: {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Vienti: tiedostoa ei valittu (agentit: shortcuts.export {path})
+	Imported “{name}”	Tuotu “{name}”
+	Import: no file chosen (agents: shortcuts.import {path})	Tuonti: tiedostoa ei valittu (agentit: shortcuts.import {path})
+	Keyboard: US (macOS)	Näppäimistö: US (macOS)
+	Keyboard: US	Näppäimistö: US
+	Save preset as:	Tallenna esiasetus nimellä:
+	Commands:	Komennot:
+	{panel} Panel	Paneeli: {panel}
+	Application shortcuts work whatever panel has focus	Sovelluksen pikanäppäimet toimivat riippumatta siitä, mikä paneeli on kohdistettuna
+	Panel shortcuts override application shortcuts while that panel has focus	Paneelin pikanäppäimet ohittavat sovelluksen pikanäppäimet, kun kyseinen paneeli on kohdistettuna
+	Modifier held / selected	Muuntonäppäin pidetty / valittu
+	Search commands or keys	Hae komentoja tai näppäimiä
+	Selected: {command}	Valittu: {command}
+	Command	Komento
+	Shortcut	Pikanäppäin
+	Type a shortcut… (Esc cancels)	Kirjoita pikanäppäin… (Esc peruu)
+	Add another shortcut	Lisää toinen pikanäppäin
+	No matching commands	Ei vastaavia komentoja
+	Key:	Näppäin:
+	Modifiers	Muuntonäppäimet
+	Nothing is assigned to this key	Tälle näppäimelle ei ole määritetty mitään
+	Click a key on the keyboard to see its shortcuts	Napsauta näppäintä näppäimistössä nähdäksesi sen pikanäppäimet
+	Assign {key} to {command}	Määritä {key} komennolle {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Ristiriita: {key} on määritetty komennolle {commands} ({ctx})
+	 and 	ja
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Napsauta komennon Pikanäppäin-solua ja paina näppäimiä määrittääksesi sen; + lisää toisen pikanäppäimen.
+	Cleared {n} shortcut(s) of {command}	Tyhjennetty {n} pikanäppäintä komennolta {command}
+	No export preset named `{name}`	Esiasetusta nimeltä `{name}` ei ole
+	Open a sequence to export	Avaa sekvenssi vietäväksi
+	Destinations	Kohteet
+	Media File	Mediatiedosto
+	Queue ({n})	Jono ({n})
+	Send exports here with Send to Queue, then start the queue.	Lähetä viennit tänne Lähetä jonoon -toiminnolla ja käynnistä sitten jono.
+	Ready	Valmis
+	Encoding {n}%	Koodataan {n} %
+	Start Queue	Käynnistä jono
+	Stop	Pysäytä
+	Clear Finished	Tyhjennä valmiit
+	Not supported by Toma's encoders yet	Toman kooderit eivät vielä tue tätä
+	Sequence name	Sekvenssin nimi
+	Folder	Kansio
+	Preset	Esiasetus
+	More presets…	Lisää esiasetuksia…
+	Multiplexer	Multiplekseri
+	The sequence has no caption track.	Sekvenssissä ei ole tekstitysraitaa.
+	Export Options	Vientiasetukset
+	Burn Captions Into Video	Poltta tekstitykset videoon
+	Create Sidecar File	Luo sivutiedosto
+	File Format	Tiedostomuoto
+	SubRip Subtitle (.srt)	SubRip-tekstitys (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Otsikko
+	Creator	Luoja
+	Copyright	Tekijänoikeus
+	Image	Kuva
+	Frame Size	Kehyksen koko
+	Match Source	Vastaa lähdettä
+	Field Order	Kenttäjärjestys
+	Aspect	Kuvasuhde
+	Profile	Profiili
+	Bitrate Encoding	Bittinopeuskoodaus
+	Target Bitrate	Tavoitebittinopeus
+	Adaptive ({bpp} bits per pixel)	Mukautuva ({bpp} bittiä pikseliä kohden)
+	Maximum Bitrate	Enimmäisbittinopeus
+	Quality (CRF)	Laatu (CRF)
+	Key Frame Distance	Avainkehysten väli
+	Quality	Laatu
+	Render at Maximum Depth	Renderöi suurimmalla syvyydellä
+	Use Maximum Render Quality	Käytä parasta renderöintilaatua
+	Export Audio	Vie ääni
+	Audio Format	Äänimuoto
+	Uncompressed (PCM)	Pakkaamaton (PCM)
+	Match Source ({seq_sr} Hz)	Vastaa lähdettä ({seq_sr} Hz)
+	Channels	Kanavat
+	Audio Bitrate	Äänen bittinopeus
+	Sample Size	Näytekoko
+	16 bit	16 bittiä
+	24 bit	24 bittiä
+	32 bit	32 bittiä
+	32 bit float	32 bittiä liukuluku
+	FLAC stores whole-number samples only	FLAC tallentaa vain kokonaislukunäytteitä
+	MXF export writes integer PCM only	MXF-vienti kirjoittaa vain kokonaisluku-PCM:ää
+	Size / Opacity	Koko / peittävyys
+	Image Overlay	Kuvapäällys
+	PNG or JPEG file	PNG- tai JPEG-tiedosto
+	Name Overlay	Nimipäällys
+	Timecode Overlay	Aikakoodipäällys
+	Luma Min / Max	Luman min / maks
+	Loudness Normalization	Äänekkyyden normalisointi
+	True Peak Limit	True Peak -raja
+	Audio only	Vain ääni
+	Scaling	Skaalaus
+	Scale To Fit	Skaalaa sopivaksi
+	Scale To Fill	Skaalaa täyttämään
+	Stretch To Fill	Venytä täyttämään
+	Summary	Yhteenveto
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Sekvenssi, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Arvioitu tiedostokoko: {size}
+	Send to Queue	Lähetä jonoon
+	Exporting {path}	Viedään {path}
+	Added to the export queue	Lisätty vientijonoon
+	Preset Manager	Esiasetusten hallinta
+	Search presets	Hae esiasetuksia
+	Favorites only	Vain suosikit
+	Show in the Preset menu	Näytä Esiasetus-valikossa
+	User	Käyttäjä
+	Save current settings as:	Tallenna nykyiset asetukset nimellä:
+	Export presets	Vie esiasetukset
+	Import: no file chosen (agents: export.presets.import {path})	Tuonti: tiedostoa ei valittu (agentit: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Vienti: tiedostoa ei valittu (agentit: export.presets.export {path, names})
+	Quick Export: open a sequence first	Pikavienti: avaa ensin sekvenssi
+	File Name & Location	Tiedostonimi ja sijainti
+	Quick Export: {path}	Pikavienti: {path}
+	Graphics problem: switched to software compositing	Grafiikkaongelma: siirryttiin ohjelmistoyhdistämiseen
+	GPU acceleration is unavailable; preview renders on the CPU	GPU-kiihdytys ei ole käytettävissä; esikatselu renderöidään suorittimella
+	Exporting	Viedään
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Valitse napsauttamalla tai napsauta tyhjää kohtaa ja vedä valitaksesi suorakulmiolla. Muut vaihtoehdot: Shift, Opt ja Cmd.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Valitse kaikki oikealla olevat leikkeet kaikilta raidoilta napsauttamalla. Shift-napsautus valitsee vain yhden raidan.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Valitse kaikki vasemmalla olevat leikkeet kaikilta raidoilta napsauttamalla. Shift-napsautus valitsee vain yhden raidan.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Vedä muokkauskohtaa ripple-trimmausta varten; myöhemmät leikkeet siirtyvät pitämään aukon suljettuna.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Vedä muokkauskohtaa rullataksesi sitä: yhden leikkeen loppu ja seuraavan alku siirtyvät yhdessä.
+	Drag an edge to change the clip's speed so it fills the new duration.	Vedä reunaa muuttaaksesi leikkeen nopeutta niin, että se täyttää uuden keston.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Vedä musiikkileikkeen reunaa remiksataksesi sen uuteen kestoon musiikillisesti sopivilla iskuilla.
+	Click to split a clip. Shift-click to split all tracks.	Jaa leike napsauttamalla. Shift-napsautus jakaa kaikki raidat.
+	Drag a clip to slip its source in/out without moving it.	Vedä leikettä muuttaaksesi sen lähteen sisään-/ulospistettä siirtämättä leikettä.
+	Drag a clip to slide it between its neighbours.	Vedä leike liukumaan naapurileikkeidensä välissä.
+	Drag to scroll the timeline.	Vieritä aikajanaa vetämällä.
+	Click to zoom in; Opt-click to zoom out.	Lähennä napsauttamalla; loitonna Opt-napsautuksella.
+	Toma hit an error	Tomassa tapahtui virhe
+	Details: {path}	Tiedot: {path}
+	Opened {url}	Avattu {url}
+	(empty)	(tyhjä)
+	Step Back 1 Frame	Askella 1 kehys taaksepäin
+	Step Forward 1 Frame	Askella 1 kehys eteenpäin
+	Match Playhead	Vastaa toistopäätä
+	Gang to Program	Kytke ohjelmaan
+	AAC Audio	AAC-ääni
+	AAC Audio 48 kHz 320 kbps	AAC-ääni 48 kHz 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	MPEG-4-ääni (.m4a), stereo 48 kHz AAC-LC 320 kbps:n nopeudella
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	MPEG-ääni (.mp3), joint stereo 48 kHz 320 kbps:n nopeudella
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16-bittinen
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, stereo 48 kHz 16-bittinen PCM
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24-bittinen
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, stereo 48 kHz 24-bittinen, häviötön
+	FLAC (lossless)	FLAC (häviötön)
+	Compression Level	Pakkaustaso
+	0 fastest, 8 smallest	0 nopein, 8 pienin
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Anamorfinen 2:1 (2,0)
+	Animated GIF	Animoitu GIF
+	Animated GIF 640×360	Animoitu GIF 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 alfalla
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Sovellus
+	Apply Guide Template	Käytä apuviivamallia
+	Auto Save Now	Tallenna automaattisesti nyt
+	Auto-Match Loudness	Sovita äänekkyys automaattisesti
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	Avid-tyylinen OP-Atom: DNxHR HQ -kuvatiedosto sekä yksi 24-bittinen 48 kHz PCM-tiedosto kanavaa kohden (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	BMP-sarja
+	Baseline	Perusviiva
+	Begin Text Editing for a Graphic Layer	Aloita grafiikkatason tekstin muokkaus
+	Begins With	Alkaa
+	Blur In	Sumennus sisään
+	Blur Out	Sumennus ulos
+	Brightens inside a feathered circular mask	Vaalentaa pehmeäreunaisen pyöreän maskin sisäpuolta
+	Broadcast	Lähetyslaatu
+	CBR	CBR
+	Cancel Dynamic Trim	Peruuta dynaaminen leikkaus
+	Cancel Queued Export	Peruuta jonossa oleva vienti
+	Center Left	Keskellä vasemmalla
+	Center Right	Keskellä oikealla
+	Center align text	Tasaa teksti keskelle
+	Change Mask	Vaihda maski
+	Clear All Events	Tyhjennä kaikki tapahtumat
+	Clear Edit Point Selection	Tyhjennä muokkauskohdan valinta
+	Clear Finished Exports	Tyhjennä valmiit viennit
+	Clear Poster Frame	Tyhjennä julistekehys
+	Close Bin	Sulje lokero
+	Close Sequence	Sulje sekvenssi
+	Contains	Sisältää
+	Cut to Camera 1	Leikkaa kameraan 1
+	Cut to Camera 2	Leikkaa kameraan 2
+	Cut to Camera 3	Leikkaa kameraan 3
+	Cut to Camera 4	Leikkaa kameraan 4
+	Cut to Camera 5	Leikkaa kameraan 5
+	Cut to Camera 6	Leikkaa kameraan 6
+	Cut to Camera 7	Leikkaa kameraan 7
+	Cut to Camera 8	Leikkaa kameraan 8
+	Cut to Camera 9	Leikkaa kameraan 9
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0,9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1,0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1,5)
+	Darkens outside a feathered oval mask	Tummentaa pehmeäreunaisen soikean maskin ulkopuolta
+	Decrease Audio Tracks Height	Pienennä ääniraitojen korkeutta
+	Decrease Clip Volume	Vähennä leikkeen äänenvoimakkuutta
+	Decrease Clip Volume Many	Vähennä leikkeen äänenvoimakkuutta paljon
+	Decrease Font Size by Five Units	Pienennä fonttikokoa viidellä yksiköllä
+	Decrease Font Size by One Unit	Pienennä fonttikokoa yhdellä yksiköllä
+	Decrease Leading by Five Units	Pienennä riviväliä viidellä yksiköllä
+	Decrease Leading by One Unit	Pienennä riviväliä yhdellä yksiköllä
+	Decrease Video Tracks Height	Pienennä videoraitojen korkeutta
+	Delete Captions	Poista tekstitykset
+	Delete Graphic Layer	Poista grafiikkataso
+	Delete Guide Template	Poista apuviivamalli
+	Delete Media Cache Files	Poista mediavälimuistin tiedostot
+	Discard Unsaved Changes	Hylkää tallentamattomat muutokset
+	Does Not Contain	Ei sisällä
+	Download Speech Model	Lataa puhemalli
+	Dynamic Trim Stop	Dynaamisen leikkauksen pysäytys
+	Edit Caption Text	Muokkaa tekstityksen tekstiä
+	Ellipse Tool	Ellipsityökalu
+	Ends With	Päättyy
+	Entire Source	Koko lähde
+	EssentialSound	EssentialSound
+	Export Frame	Vie kehys
+	Extend Next Edit To Playhead	Laajenna seuraava muokkauskohta toistopäähän
+	Extend Previous Edit To Playhead	Laajenna edellinen muokkauskohta toistopäähän
+	Extend Selected Edit to Playhead	Laajenna valittu muokkauskohta toistopäähän
+	Extend Selection Down	Laajenna valintaa alas
+	Extend Selection Left	Laajenna valintaa vasemmalle
+	Extend Selection Right	Laajenna valintaa oikealle
+	Extend Selection Up	Laajenna valintaa ylös
+	Fade In	Häivytys sisään
+	Gaussian Blur from 0 to 60 over the last second	Gaussin sumennus 0:sta 60:een viimeisen sekunnin aikana
+	Gaussian Blur from 60 to 0 over the first second	Gaussin sumennus 60:stä 0:aan ensimmäisen sekunnin aikana
+	Generate Ducking Keyframes	Luo vaimennusavainkehykset
+	Go to Next Edit Point	Siirry seuraavaan muokkauskohtaan
+	Go to Next Edit Point on Any Track	Siirry seuraavaan muokkauskohtaan millä tahansa raidalla
+	Go to Previous Edit Point	Siirry edelliseen muokkauskohtaan
+	Go to Previous Edit Point on Any Track	Siirry edelliseen muokkauskohtaan millä tahansa raidalla
+	Go to Selected Clip End	Siirry valitun leikkeen loppuun
+	Go to Selected Clip Start	Siirry valitun leikkeen alkuun
+	Go to Sequence End	Siirry sekvenssin loppuun
+	Go to Sequence Start	Siirry sekvenssin alkuun
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 videopalveluille, VBR 1 läpikäynti, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 läpikäynti, tavoite 20 Mbps, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 läpikäyntiä, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 videopalveluille, VBR 1 läpikäynti, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 läpikäynti, tavoite 60 Mbps, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 läpikäyntiä, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 pysty lyhytmuotoiseen somevideoon, skaalattu täyttämään, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 sekvenssin kehyskoossa ja -nopeudessa; 0,05 bittiä pikseliä kohden
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 sekvenssin kehyskoossa ja -nopeudessa; 0,1 bittiä pikseliä kohden
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 sekvenssin kehyskoossa ja -nopeudessa; bittinopeus mukautuu kehyskokoon (0,2 bittiä pikseliä kohden)
+	HD Anamorphic 1080 (1.333)	HD-anamorfinen 1080 (1,333)
+	Hand Tool	Käsityökalu
+	High Quality 1080p HD	Korkealaatuinen 1080p HD
+	High Quality 2160p 4K	Korkealaatuinen 2160p 4K
+	Image Sequence	Kuvasarja
+	Increase Audio Tracks Height	Suurenna ääniraitojen korkeutta
+	Increase Clip Volume	Lisää leikkeen äänenvoimakkuutta
+	Increase Clip Volume Many	Lisää leikkeen äänenvoimakkuutta paljon
+	Increase Font Size by Five Units	Suurenna fonttikokoa viidellä yksiköllä
+	Increase Font Size by One Unit	Suurenna fonttikokoa yhdellä yksiköllä
+	Increase Leading by Five Units	Suurenna riviväliä viidellä yksiköllä
+	Increase Leading by One Unit	Suurenna riviväliä yhdellä yksiköllä
+	Increase Video Tracks Height	Suurenna videoraitojen korkeutta
+	Large blocks resolving to the picture over the first second	Suuret lohkot muodostavat kuvan ensimmäisen sekunnin aikana
+	Left align text	Tasaa teksti vasemmalle
+	Looping GIF, 640×360 at 15 fps	Toistuva GIF, 640×360, 15 fps
+	Lower First	Alempi ensin
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8-bittinen 4:2:2), 24-bittinen 48 kHz PCM, aloitusaikakoodi
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0,3 bittiä pikseliä kohden), 24-bittinen 48 kHz PCM
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, 24-bittinen 48 kHz PCM, aloitusaikakoodi
+	Main	Main
+	Mark In (Hover Scrub)	Merkitse sisäänpiste (leijuselaus)
+	Mark Out (Hover Scrub)	Merkitse ulospiste (leijuselaus)
+	Masks	Maskit
+	Match Source – Adaptive High Bitrate	Vastaa lähdettä – Mukautuva korkea bittinopeus
+	Match Source – Adaptive Low Bitrate	Vastaa lähdettä – Mukautuva matala bittinopeus
+	Match Source – Adaptive Medium Bitrate	Vastaa lähdettä – Mukautuva keskitason bittinopeus
+	Matches	Vastaa
+	Maximize or Restore Active Frame	Suurenna tai palauta aktiivinen kehys
+	Maximize or Restore Frame Under Cursor	Suurenna tai palauta kohdistimen alla oleva kehys
+	Media Browser Settings	Mediaselaimen asetukset
+	MediaBrowser	MediaBrowser
+	MediaCache	MediaCache
+	Merge Captions	Yhdistä tekstitykset
+	Mixer	Miksauspöytä
+	Mosaic In	Mosaiikki sisään
+	Move All Audio Targets Down	Siirrä kaikki äänikohteet alas
+	Move All Audio Targets Up	Siirrä kaikki äänikohteet ylös
+	Move All Video Targets Down	Siirrä kaikki videokohteet alas
+	Move All Video Targets Up	Siirrä kaikki videokohteet ylös
+	Move Selection Down	Siirrä valintaa alas
+	Move Selection End	Siirrä valinta loppuun
+	Move Selection Home	Siirrä valinta alkuun
+	Move Selection Left	Siirrä valintaa vasemmalle
+	Move Selection Page Down	Siirrä valintaa sivu alas
+	Move Selection Page Up	Siirrä valintaa sivu ylös
+	Move Selection Right	Siirrä valintaa oikealle
+	Move Selection Up	Siirrä valintaa ylös
+	Multi-Camera Record On/Off Toggle	Monikameratallennus päälle/pois
+	Multicam	Monikamera
+	Navigate to End of Segment	Siirry segmentin loppuun
+	Navigate to Next Line	Siirry seuraavalle riville
+	Navigate to Next Word	Siirry seuraavaan sanaan
+	Navigate to Previous Line	Siirry edelliselle riville
+	Navigate to Previous Word	Siirry edelliseen sanaan
+	Navigate to Start of Segment	Siirry segmentin alkuun
+	Navigation	Navigointi
+	Next Multi-Camera Page	Seuraava monikamerasivu
+	Nudge Clip Selection Down	Nykäise leikevalintaa alas
+	Nudge Clip Selection Left Five Frames	Nykäise leikevalintaa viisi kehystä vasemmalle
+	Nudge Clip Selection Left One Frame	Nykäise leikevalintaa yksi kehys vasemmalle
+	Nudge Clip Selection Right Five Frames	Nykäise leikevalintaa viisi kehystä oikealle
+	Nudge Clip Selection Right One Frame	Nykäise leikevalintaa yksi kehys oikealle
+	Nudge Clip Selection Up	Nykäise leikevalintaa ylös
+	Nudge Selected Object down by five	Nykäise valittua kohdetta viisi alas
+	Nudge Selected Object down by one	Nykäise valittua kohdetta yksi alas
+	Nudge Selected Object to left by five	Nykäise valittua kohdetta viisi vasemmalle
+	Nudge Selected Object to left by one	Nykäise valittua kohdetta yksi vasemmalle
+	Nudge Selected Object to right by five	Nykäise valittua kohdetta viisi oikealle
+	Nudge Selected Object to right by one	Nykäise valittua kohdetta yksi oikealle
+	Nudge Selected Object up by five	Nykäise valittua kohdetta viisi ylös
+	Nudge Selected Object up by one	Nykäise valittua kohdetta yksi ylös
+	Nudge Volume +1dB	Nykäise äänenvoimakkuutta +1 dB
+	Nudge Volume +3dB	Nykäise äänenvoimakkuutta +3 dB
+	Nudge Volume -1dB	Nykäise äänenvoimakkuutta -1 dB
+	Nudge Volume -3dB	Nykäise äänenvoimakkuutta -3 dB
+	Numbered BMP stills (24-bit)	Numeroidut BMP-pysäytyskuvat (24-bittinen)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	JPEG-sarja
+	Targa Sequence	Targa-sarja
+	DPX Sequence	DPX-sarja
+	Numbered JPEG stills (quality 90)	Numeroidut JPEG-pysäytyskuvat (laatu 90)
+	Numbered Targa stills (24-bit, uncompressed)	Numeroidut Targa-pysäytyskuvat (24-bittinen, pakkaamaton)
+	Numbered DPX stills (10-bit RGB)	Numeroidut DPX-pysäytyskuvat (10-bittinen RGB)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	OpenEXR-sarja
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Numeroidut OpenEXR-pysäytyskuvat (half float, lineaarinen, pakkaamaton)
+	Numbered PNG stills at the sequence's frame size	Numeroidut PNG-pysäytyskuvat sekvenssin kehyskoossa
+	Numbered TIFF stills (RGB, 8-bit)	Numeroidut TIFF-pysäytyskuvat (RGB, 8-bittinen)
+	Opacity 0 → 100 % over the first second	Peittävyys 0 → 100 % ensimmäisen sekunnin aikana
+	Opacity 100 → 0 % over the last second	Peittävyys 100 → 0 % viimeisen sekunnin aikana
+	Open Bin	Avaa lokero
+	Open Search	Avaa haku
+	PNG	PNG
+	PNG Sequence	PNG-sarja
+	Panel	Paneeli
+	Pen Tool	Kynätyökalu
+	PiP 35% Upper Right	PiP 35 % oikea yläkulma
+	Picture-in-picture: 35 % scale in the upper right	Kuva kuvassa: 35 %:n skaalaus oikeassa yläkulmassa
+	Play Around	Toista ympäriltä
+	Play In to Out with Preroll/Postroll	Toista sisäänpisteestä ulospisteeseen esi-/jälkitoistolla
+	Play from Playhead to Out Point	Toista toistopäästä ulospisteeseen
+	Play/Stop	Toisto/pysäytys
+	Previous Multi-Camera Page	Edellinen monikamerasivu
+	Progressive	Progressiivinen
+	ProjectPanel	ProjectPanel
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10-bittinen 4:2:2), 24-bittinen 48 kHz PCM
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12-bittinen 4:2:2), 24-bittinen 48 kHz PCM
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8-bittinen 4:2:2), 24-bittinen 48 kHz PCM
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8-bittinen 4:2:2), 24-bittinen 48 kHz PCM
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8-bittinen 4:2:2), 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) alfakanavalla, 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), 24-bittinen 48 kHz PCM
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, 24-bittinen 48 kHz PCM
+	Quit Toma	Lopeta Toma
+	Rate Stretch Tool	Nopeuden venytystyökalu
+	Razor Tool	Leikkaustyökalu
+	Rectangle Tool	Suorakulmiotyökalu
+	Remix Tool	Remix-työkalu
+	Right align text	Tasaa teksti oikealle
+	Ripple Edit Tool	Ripple-muokkaustyökalu
+	Ripple Trim Next Edit to Playhead	Ripple-trimmaa seuraava muokkauskohta toistopäähän
+	Ripple Trim Previous Edit to Playhead	Ripple-trimmaa edellinen muokkauskohta toistopäähän
+	Rolling Edit Tool	Rolling-muokkaustyökalu
+	Select Camera 1	Valitse kamera 1
+	Select Camera 2	Valitse kamera 2
+	Select Camera 3	Valitse kamera 3
+	Select Camera 4	Valitse kamera 4
+	Select Camera 5	Valitse kamera 5
+	Select Camera 6	Valitse kamera 6
+	Select Camera 7	Valitse kamera 7
+	Select Camera 8	Valitse kamera 8
+	Select Camera 9	Valitse kamera 9
+	Select Clip at Playhead	Valitse leike toistopäässä
+	Select Find Box	Valitse hakukenttä
+	Select Next Clip	Valitse seuraava leike
+	Select Next Panel	Valitse seuraava paneeli
+	Select Previous Clip	Valitse edellinen leike
+	Select Previous Panel	Valitse edellinen paneeli
+	Select to Next Line	Valitse seuraavalle riville asti
+	Select to Next Word	Valitse seuraavaan sanaan asti
+	Select to Previous Line	Valitse edelliselle riville asti
+	Select to Previous Word	Valitse edelliseen sanaan asti
+	Select to Segment End	Valitse segmentin loppuun asti
+	Select to Segment Start	Valitse segmentin alkuun asti
+	Selection Tool	Valintatyökalu
+	Set Comparison Reference	Aseta vertailureferenssi
+	Set Creative Look	Aseta luova ilme
+	Set Input LUT	Aseta tulo-LUT
+	Set Project Panel View	Aseta projektipaneelin näkymä
+	Show Next Screen	Näytä seuraava näyttö
+	Show Previous Screen	Näytä edellinen näyttö
+	Show Program Transcript	Näytä ohjelman litteraatti
+	Shuttle Left	Sukkula vasemmalle
+	Shuttle Right	Sukkula oikealle
+	Shuttle Slow Left	Hidas sukkula vasemmalle
+	Shuttle Slow Right	Hidas sukkula oikealle
+	Shuttle Stop	Sukkulan pysäytys
+	Slide Clip Selection Left Five Frames	Slide-siirrä leikevalintaa viisi kehystä vasemmalle
+	Slide Clip Selection Left One Frame	Slide-siirrä leikevalintaa yksi kehys vasemmalle
+	Slide Clip Selection Right Five Frames	Slide-siirrä leikevalintaa viisi kehystä oikealle
+	Slide Clip Selection Right One Frame	Slide-siirrä leikevalintaa yksi kehys oikealle
+	Slide Tool	Slide-työkalu
+	Slip Clip Selection Left Five Frames	Slip-siirrä leikevalintaa viisi kehystä vasemmalle
+	Slip Clip Selection Left One Frame	Slip-siirrä leikevalintaa yksi kehys vasemmalle
+	Slip Clip Selection Right Five Frames	Slip-siirrä leikevalintaa viisi kehystä oikealle
+	Slip Clip Selection Right One Frame	Slip-siirrä leikevalintaa yksi kehys oikealle
+	Slip Tool	Slip-työkalu
+	Social Vertical 1080×1920	Some pystysuuntainen 1080×1920
+	Soft Vignette	Pehmeä vinjetointi
+	Source In/Out	Lähteen sisään-/ulospiste
+	Split Caption	Jaa tekstitys
+	Square Pixels (1.0)	Neliöpikselit (1,0)
+	Stack Clips	Pinoa leikkeet
+	Start Export Queue	Aloita vientijono
+	Start Voice-over Recording	Aloita selostuksen tallennus
+	Step Back Five Frames	Askella viisi kehystä taaksepäin
+	Step Back One Frame	Askella yksi kehys taaksepäin
+	Step Forward Five Frames	Askella viisi kehystä eteenpäin
+	Step Forward One Frame	Askella yksi kehys eteenpäin
+	Stop Export Queue	Pysäytä vientijono
+	Stop Multi-Camera Recording	Pysäytä monikameratallennus
+	Stop Voice-over Recording	Pysäytä selostuksen tallennus
+	Sync Voice-over Capture	Synkronoi selostuksen tallennus
+	TIFF	TIFF
+	TIFF Sequence	TIFF-sarja
+	TextPanel	TextPanel
+	Thumbnail Size Next	Seuraava pikkukuvakoko
+	Thumbnail Size Previous	Edellinen pikkukuvakoko
+	Toggle All Audio Targets	Vaihda kaikki äänikohteet
+	Toggle All Source Audio	Vaihda kaikki lähdeäänet
+	Toggle All Source Video	Vaihda kaikki lähdevideot
+	Toggle All Video Targets	Vaihda kaikki videokohteet
+	Toggle Audio During Scrubbing	Vaihda ääni selauksen aikana
+	Toggle Full Screen	Vaihda kokoruututilaan
+	Toggle Mute for All Targeted Audio Tracks	Vaihda mykistys kaikille kohdistetuille ääniraidoille
+	Toggle Solo for All Targeted Audio Tracks	Vaihda sooloasetus kaikille kohdistetuille ääniraidoille
+	Toggle Source/Program Monitor Focus	Vaihda lähde-/ohjelmanäytön kohdistus
+	Toggle Target Audio 1	Vaihda kohde-ääni 1
+	Toggle Target Audio 2	Vaihda kohde-ääni 2
+	Toggle Target Audio 3	Vaihda kohde-ääni 3
+	Toggle Target Audio 4	Vaihda kohde-ääni 4
+	Toggle Target Audio 5	Vaihda kohde-ääni 5
+	Toggle Target Audio 6	Vaihda kohde-ääni 6
+	Toggle Target Audio 7	Vaihda kohde-ääni 7
+	Toggle Target Audio 8	Vaihda kohde-ääni 8
+	Toggle Target Video 1	Vaihda kohdevideo 1
+	Toggle Target Video 2	Vaihda kohdevideo 2
+	Toggle Target Video 3	Vaihda kohdevideo 3
+	Toggle Target Video 4	Vaihda kohdevideo 4
+	Toggle Target Video 5	Vaihda kohdevideo 5
+	Toggle Target Video 6	Vaihda kohdevideo 6
+	Toggle Target Video 7	Vaihda kohdevideo 7
+	Toggle Target Video 8	Vaihda kohdevideo 8
+	Toggle Track Output for All Targeted Video Tracks	Vaihda raidan ulostulo kaikille kohdistetuille videoraidoille
+	Toggle Trim Type	Vaihda leikkaustyyppiä
+	Toggle View	Vaihda näkymää
+	Track Select Backward Tool	Raidanvalinta taaksepäin -työkalu
+	Track Select Forward Tool	Raidanvalinta eteenpäin -työkalu
+	Track Selected Mask	Seuraa valittua maskia
+	Trim Next Edit to Playhead	Leikkaa seuraava muokkauskohta toistopäähän
+	Trim Previous Edit to Playhead	Leikkaa edellinen muokkauskohta toistopäähän
+	Trimming	Leikkaus
+	Type Tool	Tekstityökalu
+	Unstack Clips	Pura leikkeiden pino
+	Upper First	Ylempi ensin
+	VBR, 1 pass	VBR, 1 läpikäynti
+	VBR, 2 pass	VBR, 2 läpikäyntiä
+	CRF (constant quality)	CRF (vakiolaatu)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Selostuksen tallennus
+	Voiceover	Selostus
+	WAV, stereo 48 kHz 16-bit PCM	WAV, stereo 48 kHz 16-bittinen PCM
+	WAV, stereo 48 kHz 24-bit PCM	WAV, stereo 48 kHz 24-bittinen PCM
+	Warm Tint	Lämmin sävy
+	Warm highlights, brown shadows	Lämpimät korostukset, ruskeat varjot
+	Waveform Audio	Waveform Audio
+	Waveform Audio 48 kHz 16-bit	Waveform Audio 48 kHz 16-bittinen
+	Waveform Audio 48 kHz 24-bit	Waveform Audio 48 kHz 24-bittinen
+	Web & Social	Verkko ja some
+	Work Area	Työalue
+	Write Automation	Kirjoita automaatio
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Zoomaa ohjelmanäyttö 100 %:iin
+	Zoom Program Monitor to Fit	Zoomaa ohjelmanäyttö sopivaksi
+	Zoom Source Monitor to 100%	Zoomaa lähdenäyttö 100 %:iin
+	Zoom Source Monitor to Fit	Zoomaa lähdenäyttö sopivaksi
+	Zoom Tool	Zoomaustyökalu
+	with:	kanssa:
+	Interface Language	Käyttöliittymän kieli
+	System Language	Järjestelmän kieli
+	Cinematic	Elokuvamainen
+	Film Emulation	Filmin jäljittely
+	Technical	Tekninen
+	Teal Shadows, Warm Skin	Turkoosit varjot, lämmin iho
+	Night Exterior	Yöulkokuva
+	Golden Dusk	Kultainen hämärä
+	Steel Blue	Teräksensininen
+	Hard Sun	Kova aurinko
+	Faded Print	Haalistunut vedos
+	Silver Retention	Hopeansäilytys
+	Cross Processed	Ristiinkäsitelty
+	Warm Negative	Lämmin negatiivi
+	Neutral Mono	Neutraali mono
+	Hard Mono	Kova mono
+	Sepia Tone	Seepiasävy
+	Cold Mono	Kylmä mono
+	Lift Shadows	Kohota varjoja
+	Protect Highlights	Suojaa korostukset
+	Half Saturation	Puolikas värikylläisyys
+	Boost Vibrance	Lisää eloisuutta
+	Legal Range Squeeze	Sallitun alueen puristus
+	A boxed label with a round pointer; move the label and the pointer follows.	Laatikoitu nimiö pyöreällä osoittimella; siirrä nimiötä, niin osoitin seuraa.
+	A rounded tag that fits its text, with a status dot.	Pyöristetty tunniste, joka mukautuu tekstiin, ja tilapiste.
+	A title on a rounded card with a soft shadow.	Otsikko pyöristetyllä kortilla, jossa on pehmeä varjo.
+	Accent Color	Korostusväri
+	Bar Color	Palkin väri
+	Box Color	Laatikon väri
+	Box Opacity	Laatikon peittävyys
+	Callout – Pointer	Huomiolaatikko – Osoitin
+	Callout – Tag	Huomiolaatikko – Tunniste
+	Callouts	Huomiolaatikot
+	Credits	Tekijätekstit
+	Dot Color	Pisteen väri
+	Heading	Otsikko
+	Large centred title, accent rule and subtitle.	Suuri keskitetty otsikko, korostusviiva ja alaotsikko.
+	Lower Third – Rule	Alakolmannes – Viiva
+	Lower Third – Slab	Alakolmannes – Laatta
+	Lower Thirds	Alakolmannekset
+	Name Color	Nimen väri
+	Name Size	Nimen koko
+	Name and role on a coloured slab that widens with the name.	Nimi ja rooli värillisellä laatalla, joka levenee nimen mukana.
+	Name over a thin rule that always matches the name's width.	Nimi ohuen viivan päällä, joka vastaa aina nimen leveyttä.
+	Pointer Color	Osoittimen väri
+	Role	Rooli
+	Rule Color	Viivan väri
+	Show Dot	Näytä piste
+	Show Role	Näytä rooli
+	Slab Color	Laatan väri
+	Tag Color	Tunnisteen väri
+	Title Color	Otsikon väri
+	Title Size	Otsikon koko
+	Title – Boxed	Otsikko – Laatikoitu
+	Title – Centered	Otsikko – Keskitetty
+	Titles	Otsikot
+	Select an item to preview it	Valitse kohde esikatselua varten
+	End Credits	Lopputekstit
+	End Credits – Roll	Lopputekstit – Vierittyvä
+	Ticker – Crawl	Uutisnauha – Liukuva
+	Centred credits that roll up from below the frame and leave at the top.	Keskitetyt tekstit, jotka vierivät ylös kehyksen alta ja poistuvat yläreunasta.
+	A news-style line that crawls in from the right and leaves at the left.	Uutistyylinen rivi, joka liukuu sisään oikealta ja poistuu vasemmalle.
+	out	ulos
+	in	sisään
+	The language changed but could not be saved: {e}	Kieli vaihtui, mutta sitä ei voitu tallentaa: {e}
+	no Chinese font is installed on this system; the interface stays in English	kiinalaista fonttia ei ole asennettu tähän järjestelmään; käyttöliittymä pysyy englanniksi
+	no Korean font is installed on this system; the interface stays in English	korealaista fonttia ei ole asennettu tähän järjestelmään; käyttöliittymä pysyy englanniksi
+	no Japanese font is installed on this system; the interface stays in English	japanilaista fonttia ei ole asennettu tähän järjestelmään; käyttöliittymä pysyy englanniksi
+	Show	Näytä
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	Äänitulostus epäonnistui: toisto ilman ääntä (tarkista Asetukset > Äänilaitteisto)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	Äänitulostus ei vastaa: toisto ilman ääntä (tarkista Asetukset > Äänilaitteisto)
+	Clip Speed / Duration	Leikkeen nopeus / kesto
+	Speed:	Nopeus:
+	Reverse Speed	Käänteinen nopeus
+	Maintain Audio Pitch	Säilytä äänenkorkeus
+	Ripple Edit, Shifting Trailing Clips	Ripple-muokkaus, seuraavien leikkeiden siirto
+	About	Tietoja
+	Contributors	Tekijät
+	Models	Mallit
+	Main (8-bit)	Main (8-bittinen)
+	Main 10 (10-bit, HDR)	Main 10 (10-bittinen, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8-bittinen; Main 10 HDR-sekvensseille)
+	Encoder	Kooderi
+	Hardware (H.265 has no software encoder)	Laitteisto (H.265:llä ei ole ohjelmistokooderia)
+	Hardware (AV1 has no software encoder)	Laitteisto (AV1:llä ei ole ohjelmistokooderia)
+	Text Properties	Tekstin ominaisuudet
+	Text Box Height	Tekstilaatikon korkeus
+	Paragraph Text	Kappaleteksti
+	Point Text	Pisteteksti
+	Text Layer Type	Tekstitason tyyppi
+	Text Styling	Tekstin tyylittely
+	New Color Matte	Uusi värimatte
+	Color Matte Color	Värimatten väri
+	Color:	Väri:
+	 · {time} left	· {time} jäljellä
+	Discard take	Hylkää otto
+	Voice-over take discarded	Selostusotto hylätty
+	Deselect All Project Items	Poista kaikkien projektin kohteiden valinta
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	Valitse kaikki projektin kohteet
+	Vertical Type Tool	Pystytekstityökalu
+	Go to previous keyframe	Siirry edelliseen avainkehykseen
+	Go to next keyframe	Siirry seuraavaan avainkehykseen
+	Add keyframe	Lisää avainkehys
+	Remove keyframe	Poista avainkehys
+	Turn on animation and add keyframe	Ota animaatio käyttöön ja lisää avainkehys
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Valitse napsauttamalla tai napsauta tyhjää kohtaa ja vedä valitaksesi suorakulmiolla. Muut vaihtoehdot: Shift, Alt ja Ctrl.
+	Click to zoom in; Alt-click to zoom out.	Lähennä napsauttamalla; loitonna Alt-napsautuksella.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Vedä: siirrä · Alt-napsautus: pehmeä/kulma · Ctrl-napsautus: poista
+	Drag inward to round the corners	Vedä sisäänpäin pyöristääksesi kulmat
+	Include Alpha Channel	Sisällytä alfakanava
+	Sequence Settings	Sekvenssin asetukset
+	Color Management	Värinhallinta
+	VR Properties	VR-ominaisuudet
+	Editing Mode:	Muokkaustila:
+	Timebase:	Aikapohja:
+	Frame Size:	Kehyksen koko:
+	Pixel Aspect Ratio:	Kuvapisteen kuvasuhde:
+	Fields:	Kentät:
+	Channel Format:	Kanavamuoto:
+	Number of Channels:	Kanavien määrä:
+	Preview File Format:	Esikatselutiedoston muoto:
+	Working Color Space:	Työväriavaruus:
+	Projection:	Projektio:
+	Layout:	Asettelu:
+	Captured View:	Kuvattu näkymä:
+	Video Previews	Videoesikatselut
+	No Fields (Progressive Scan)	Ei kenttiä (progressiivinen)
+	Custom ({ratio})	Mukautettu ({ratio})
+	{rate} frames/second	{rate} kuvaa sekunnissa
+	{rate} fps Drop-Frame Timecode	{rate} fps:n aikakoodi (Drop-Frame)
+	{rate} fps Non Drop-Frame Timecode	{rate} fps:n aikakoodi (Non-Drop-Frame)
+	{rate} fps Timecode	{rate} fps:n aikakoodi
+	horizontal	vaaka
+	vertical	pysty
+	Scale motion effects proportionally when changing frame size	Skaalaa liiketehosteet suhteellisesti kehyksen kokoa muutettaessa
+	Maximum Bit Depth	Suurin bittisyvyys
+	Maximum Render Quality	Paras renderöintilaatu
+	Composite in Linear Color	Yhdistä lineaarisessa värissä
+	Auto Tone Map Media (HDR and log into SDR)	Sävykartoita media automaattisesti (HDR ja log SDR:ksi)
+	Configure…	Määritä…
+	Not supported in Toma yet	Ei vielä tuettu Tomassa
+	Toma always composites in linear light	Toma yhdistää aina lineaarisessa valossa
+	Loop marked range	Toista merkittyä aluetta silmukkana
+	Play Source	Toista lähde
+	Source Play/Stop	Lähteen toisto/pysäytys
+	Stop Source	Pysäytä lähde
+	New Sequence	Uusi sekvenssi
+	Tracks	Raidat
+	tracks	raitaa
+	Clear Transition	Tyhjennä siirtymä
+	Set Transition Duration	Aseta siirtymän kesto
+	Active	Aktiivinen
+	Appearance Mode	Ulkoasutila
+	Dark Theme	Tumma teema
+	Light Theme	Vaalea teema
+	Next Appearance Mode	Seuraava ulkoasutila
+	Sync with system	Synkronoi järjestelmän kanssa
+	UI Scale	Käyttöliittymän skaalaus
+	Auto (system)	Automaattinen (järjestelmä)
+	In	Sisään
+	Out	Ulos
+	Export Markers as CSV…	Vie merkit CSV-tiedostona…
+	Fill Type	Täytön tyyppi
+	Gradient Angle	Liukuvärin kulma
+	Linear Gradient	Lineaarinen liukuväri
+	Solid	Yhtenäinen
+	GPU Rendering	GPU-renderöinti
+	Composite on the GPU when available	Yhdistä GPU:lla, kun mahdollista
+	Text to Speech	Tekstistä puheeksi
+	Edit Narration	Muokkaa selostusta
+	Dock Panel	Telakoi paneeli
+	Undock Panel	Irrota paneeli
+	Docking Action	Telakointitoiminto
+	Resize floating panel	Muuta kelluvan paneelin kokoa
+	Project Notes	Projektin muistiinpanot
+	Get Project Notes	Hae projektin muistiinpanot
+	Edit Project Notes	Muokkaa projektin muistiinpanoja
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	Tämän projektin muistiinpanot: tehtävät, ohjeet, kehysnumerot… Tallennetaan projektin mukana.
+	Use Effect Shutter Angle	Käytä tehosteen suljinkulmaa
+	Appearance Settings…	Ulkoasuasetukset…
+	Add to favorites	Lisää suosikkeihin
+	Remove from favorites	Poista suosikeista
+	Compression	Pakkaus
+	ZIP (1 scan line)	ZIP (1 skannausrivi)
+	ZIP (16 scan lines)	ZIP (16 skannausriviä)
+	Safe graphics mode: {mode}	Turvallinen grafiikkatila: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	Aiempi käynnistys epäonnistui oletusgrafiikalla. Grafiikkaohjaimen päivitys yleensä korjaa tämän.
+	Use Default Graphics	Käytä oletusgrafiikkaa
+	The default graphics are used from the next start.	Oletusgrafiikkaa käytetään seuraavasta käynnistyksestä alkaen.
+	DirectX 12 only	Vain DirectX 12
+	software rendering	ohjelmistorenderöinti
+	integrated GPU	integroitu GPU
+	Label Color Presets	Nimiöiden värien esiasetukset
+	{name} (Modified)	{name} (muokattu)
+	Revert to the preset's colors and names	Palauta esiasetuksen värit ja nimet
+	Import a preset file…	Tuo esiasetustiedosto…
+	Export the labels to a preset file…	Vie nimiöt esiasetustiedostoon…
+	Show the presets folder	Näytä esiasetuskansio
+	Delete this preset	Poista tämä esiasetus
+	Saves this session's log and shows it in your file manager.	Tallentaa tämän istunnon lokin ja näyttää sen tiedostonhallinnassa.
+	Shows a report on this computer.	Näyttää raportin tästä tietokoneesta.
+	Shows the version, community links and credits in a Toma window.	Näyttää version, yhteisölinkit ja tekijät Toma-ikkunassa.
+	Couldn't open your web browser	Verkkoselaimen avaaminen epäonnistui
+	Open this address in your browser yourself:	Avaa tämä osoite itse selaimessasi:
+	Reset Interface Zoom	Palauta käyttöliittymän zoomaus
+	Track Color	Raidan väri
+	Open a sequence to search its graphics	Avaa sekvenssi hakeaksesi sen grafiikkaa
+	No text graphics in this sequence. Add text with the Type tool.	Tässä sekvenssissä ei ole tekstigrafiikkaa. Lisää tekstiä tekstityökalulla.
+	No matching text.	Ei vastaavaa tekstiä.
+	Edit Marker…	Muokkaa merkkiä…
+	In:	Sisään:
+	Marker Color:	Merkin väri:
+	Options:	Asetukset:
+	Comment Marker	Kommenttimerkki
+	Chapter Marker	Kappalemerkki
+	Segmentation Marker	Segmentointimerkki
+	Web Link	Verkkolinkki
+	Flash Cue Point	Flash-vihjepiste
+	Invalid duration: {error}	Virheellinen kesto: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) vaatii laitteistokooderin (NVENC NVIDIA-näytönohjaimissa, VideoToolbox macOS:llä); sellaista ei löytynyt tältä tietokoneelta, eikä Tomassa ole vielä ohjelmistopohjaista H.265-kooderia. Valitse sen sijaan H.264 tai ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 vaatii laitteistokooderin; sellaista ei löytynyt tältä tietokoneelta, eikä Tomassa ole vielä ohjelmistopohjaista AV1-kooderia.
+	Enter a positive duration within the supported speed range.	Anna positiivinen kesto tuetulla nopeusalueella.
+	Show Video Names	Näytä videoiden nimet
+	Show Audio Names	Näytä äänien nimet
+	Video Names	Videoiden nimet
+	Audio Names	Äänien nimet
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	Ohjauspalvelin on poissa käytöstä: TOMA_CONTROL_TOKEN-arvon on sisällettävä 64 satunnaista heksadesimaalimerkkiä (katso docs/control-protocol.md)
+	Clip Mismatch Warning	Leikkeen yhteensopimattomuusvaroitus
+	This clip does not match the sequence settings.	Tämä leike ei vastaa sekvenssin asetuksia.
+	Clip: {settings}	Leike: {settings}
+	Sequence: {settings}	Sekvenssi: {settings}
+	Change the sequence to match the clip's settings?	Muutetaanko sekvenssi vastaamaan leikkeen asetuksia?
+	Change Sequence Settings	Muuta sekvenssin asetuksia
+	Keep Existing Settings	Säilytä nykyiset asetukset
+	Temporal Interpolation	Ajallinen interpolointi
+	Select items to clear	Valitse tyhjennettävät kohteet
+	Opens in your web browser: {url}	Avautuu verkkoselaimessa: {url}
+	A range marker needs a positive duration	Aluemerkillä on oltava positiivinen kesto
+	Add Custom Color	Lisää mukautettu väri
+	Add and apply	Lisää ja käytä
+	Add color	Lisää väri
+	Add custom color	Lisää mukautettu väri
+	Add custom color…	Lisää mukautettu väri…
+	Author	Tekijä
+	Chapter	Kappale
+	Choose Color…	Valitse väri…
+	Choose color with system picker	Valitse väri järjestelmän valitsimella
+	Color picker	Värinvalitsin
+	Color selected markers	Väritä valitut merkit
+	Custom Color…	Mukautettu väri…
+	Delete Marker	Poista merkki
+	Delete selected markers	Poista valitut merkit
+	Edit Custom Color	Muokkaa mukautettua väriä
+	Edit Marker	Muokkaa merkkiä
+	Edit color	Muokkaa väriä
+	Editing or removing a swatch leaves assigned colors unchanged.	Värimallin muokkaaminen tai poistaminen ei muuta jo määritettyjä värejä.
+	Enter six hex digits, for example FF80C0.	Anna kuusi heksadesimaalinumeroa, esimerkiksi FF80C0.
+	Hex	Heksa
+	Hex color	Heksaväri
+	Manage Colors	Hallitse värejä
+	Manage Colors…	Hallitse värejä…
+	Marker owner is unavailable	Merkin omistaja ei ole käytettävissä
+	No markers	Ei merkkejä
+	No matching markers	Ei vastaavia merkkejä
+	No saved colors	Ei tallennettuja värejä
+	No sequence open	Ei avointa sekvenssiä
+	No source clip open	Ei avointa lähdeleikettä
+	Notes	Muistiinpanot
+	Project Colors	Projektin värit
+	Range marker	Aluemerkki
+	Remove saved color	Poista tallennettu väri
+	Save color	Tallenna väri
+	Search markers	Hae merkkejä
+	Search name, notes, author	Hae nimeä, muistiinpanoja, tekijää
+	Select all	Valitse kaikki
+	Select all visible markers	Valitse kaikki näkyvät merkit
+	Sequence: {name}	Sekvenssi: {name}
+	Source: {name}	Lähde: {name}
+	Source: {name} (shared source markers)	Lähde: {name} (jaetut lähdemerkit)
+	System color picker unavailable: {error}	Järjestelmän värinvalitsin ei ole käytettävissä: {error}
+	Time is outside the supported range	Aika on tuetun alueen ulkopuolella
+	{count} selected	{count} valittu
+	Remove Custom Color	Poista mukautettu väri
+	Edit Markers	Muokkaa merkkejä
+	Delete Markers	Poista merkit
+	Marker changed or was removed. Reopen it to continue.	Merkki muuttui tai poistettiin. Avaa se uudelleen jatkaaksesi.
+	URL	URL
+	Open Link	Avaa linkki
+	Opens this address in your web browser	Avaa tämän osoitteen verkkoselaimessa
+	Enter a valid HTTP or HTTPS URL without credentials	Anna kelvollinen HTTP- tai HTTPS-URL ilman tunnistetietoja
+	Previous	Edellinen
+	Next	Seuraava
+	Enter a valid HH:MM:SS:FF timecode	Anna kelvollinen HH:MM:SS:FF-aikakoodi
+	Open Presets Folder	Avaa esiasetuskansio
+	Scan Presets Folder	Tarkista esiasetuskansio
+	From preset file:	Esiasetustiedostosta:
+	No presets folder: the app has no data directory	Ei esiasetuskansiota: sovelluksella ei ole datahakemistoa
+	Imported {n} preset(s)	Tuotu {n} esiasetusta
+	Imported {n} preset(s); {skipped} skipped	Tuotu {n} esiasetusta; {skipped} ohitettu
+	Imported {n} preset(s); {warnings} with unsupported parameters	Tuotu {n} esiasetusta; {warnings} sisältää tukemattomia parametreja
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	Tuotu {n} esiasetusta; {skipped} ohitettu, {warnings} sisältää tukemattomia parametreja
+	Imported {n} preset(s); not imported: {error}	Tuotu {n} esiasetusta; ei tuotu: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Esiasetuskirjasto päivitetty: {imported} ladattu, {removed} poistettu
+	Preset library updated	Esiasetuskirjasto päivitetty
+	Preset library is up to date	Esiasetuskirjasto on ajan tasalla
+	High 10	High 10
+	10-bit color	10-bittinen väri
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	Jokainen kehys on avainkehys (muokkausystävällinen, suuremmat tiedostot)
+	H.264 High 10 Master	H.264 High 10 Master
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bittinen 4:2:0) sekvenssin koossa, vakiolaatu CRF 16, AAC 320 kbps; 10-bittinen master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bittinen 4:2:0, jokainen kehys avainkehys), CRF 12, AAC 320 kbps; muokkausystävällinen välimuoto
+	List Color Grading Presets	Luettele värinkorjauksen esiasetukset
+	Apply Color Grading Preset	Käytä värinkorjauksen esiasetusta
+	Color Grading Preset Thumbnails	Värinkorjauksen esiasetusten pikkukuvat
+	Toggle Color Grading Section	Näytä/piilota värinkorjausosio
+	Color Grading Section	Värinkorjausosio
+	Read Video Scopes	Lue videomittarit
+	New project	Uusi projekti
+	Open project…	Avaa projekti…
+	Recent projects	Viimeisimmät projektit
+	Import media	Tuo media
+	Main Menu	Päävalikko
+	Minimize	Pienennä
+	Maximize	Suurenna
+	Open-source video editing in pure Rust.	Avoimen lähdekoodin videoeditointi puhtaalla Rustilla.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	Osa Nodaliaa. MIT OR Apache-2.0. Fontit: Inter, Noto Serif ja JetBrains Mono (SIL OFL 1.1). Kuvakkeet: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	Etsii uudempaa Toma-versiota ja tarjoaa päivitystä.
+	This preference is not available yet.	Tämä asetus ei ole vielä käytettävissä.
+	Project saved to {path}	Projekti tallennettu: {path}
+	Copy of the project saved to {path}	Projektin kopio tallennettu: {path}
+	Add Track	Lisää raita
+	Delete Track	Poista raita
+	Set as Default Transition	Aseta oletussiirtymäksi
+	Caption Export Settings	Tekstitysten vientiasetukset
+	Caption Track	Tekstitysraita
+	Exported {path} as {format}, from its file extension	Viety {path} muodossa {format} tiedostopäätteen perusteella
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} on jo olemassa, joten mitään ei viety. Korvaa se valitsemalla se tallennusikkunassa.
+	Cube LUT	Cube LUT
+	Export .cube…	Vie .cube…
+	Exported {path}; not in the LUT: {effects}	Viety {path}; ei mukana LUT:ssa: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Responsiivinen suunnittelu – Aika kartoittaa grafiikan tasojen avainkehykset uudelleen; leiketehosteet, kuten Peittävyys ja Liike, säilyttävät median ajan
+	Ticked attributes are removed from the selected clips.	Valitut attribuutit poistetaan valituista leikkeistä.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Kun käytössä, GIF-läpinäkyvyys on joko päällä tai pois: alfa alle 128 on läpinäkyvä; 128 ja yli on läpinäkymätön.
+	1 frame ({seconds} s)	1 kehys ({seconds} s)
+	{frames} frames ({seconds} s)	{frames} kehystä ({seconds} s)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	Lähteen sisään-/ulospiste on vain 1 kehys. Valitse Koko lähde viedäksesi koko sekvenssin.
+	Check for Updates…	Tarkista päivitykset…
+	Delete Clips	Poista leikkeet
+	Desktop's own	Työpöydän oma
+	Full Screen Program Monitor	Koko näytön ohjelmanäyttö
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 9:16 pysty, skaalattu täyttämään, VBR 1 läpikäynti, 10 Mbps, äänekkyys normalisoitu tasolle −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 9:16 pysty, skaalattu täyttämään, VBR 1 läpikäynti, 12 Mbps, äänekkyys normalisoitu tasolle −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 9:16 pysty, skaalattu täyttämään, VBR 1 läpikäynti, 8 Mbps, äänekkyys normalisoitu tasolle −14 LUFS
+	Highlight Balance	Korostusten tasapaino
+	Highlight Hue	Korostusten sävy
+	Highlight Level	Korostusten taso
+	Highlight Softness	Korostusten pehmeys
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	Rajaa pois kirkkaat
+	Midtone Balance	Keskisävyjen tasapaino
+	Midtone Hue	Keskisävyjen sävy
+	Midtone Level	Keskisävyjen taso
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	Aseta työalueen palkin alkupiste
+	Set Work Area Bar Out Point	Aseta työalueen palkin loppupiste
+	Shadow Balance	Varjojen tasapaino
+	Shadow Hue	Varjojen sävy
+	Shadow Level	Varjojen taso
+	Shadow Softness	Varjojen pehmeys
+	Shadow Threshold	Varjojen kynnys
+	Three-Way Color Corrector	Kolmisuuntainen värinkorjain
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	Aikamuoto
+	Tonal Range	Sävyalue
+	Window Controls	Ikkunan painikkeet
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	Alakolmannes – Minimalistinen
+	Lower Third – Split	Alakolmannes – Jaettu
+	Title – Opening	Otsikko – Avaus
+	Title – Chapter	Otsikko – Kappale
+	Title – Quote	Otsikko – Lainaus
+	Callout – Location	Huomiolaatikko – Sijainti
+	Callout – Info Card	Huomiolaatikko – Infokortti
+	End Credits – Thank You	Lopputekstit – Kiitos
+	A name and role beside a thin vertical rule, with no background.	Nimi ja rooli ohuen pystyviivan vieressä ilman taustaa.
+	Name on a dark slab with the role on a light one below; both widen with their text.	Nimi tummalla laatalla ja rooli vaalealla laatalla sen alla; molemmat levenevät tekstin mukana.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	Vasemmalle tasattu avausotsikko, jonka yläpuolella on ylärivi, lyhyt viiva ja iskulause.
+	A chapter card: small label, large number, short rule and the chapter name.	Kappalekortti: pieni nimiö, suuri numero, lyhyt viiva ja kappaleen nimi.
+	A centred quote in italics with a large opening mark and its author.	Keskitetty kursivoitu lainaus, jossa on suuri aloitusmerkki ja sen tekijä.
+	A place name and a detail line on a rounded card with a marker dot.	Paikan nimi ja tietorivi pyöristetyllä kortilla, jossa on merkkipiste.
+	A heading and a short fact on a rounded card that fits its text.	Otsikko ja lyhyt fakta pyöristetyllä kortilla, joka mukautuu tekstiin.
+	A still closing card: a thank-you, a short rule and a parting line.	Staattinen päätöskortti: kiitos, lyhyt viiva ja hyvästelyrivi.
+	Body	Leipäteksti
+	Card Color	Kortin väri
+	Details	Tiedot
+	Kicker	Ylärivi
+	Mark Color	Merkin väri
+	Message	Viesti
+	Message Size	Viestin koko
+	Name Slab Color	Nimilaatan väri
+	Number	Numero
+	Place	Paikka
+	Quote	Lainaus
+	Quote Color	Lainauksen väri
+	Quote Size	Lainauksen koko
+	Role Color	Roolin väri
+	Role Slab Color	Roolilaatan väri
+	Tagline	Iskulause
+	Add pause	Lisää tauko
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	Lisää tauko lisää tekstiin merkinnän [pause 1s]. Muuta numeroa pidempää tai lyhyempää taukoa varten, esim. [pause 500ms] tai [pause 2s].
+	Add to timeline	Lisää aikajanalle
+	Basic voices (built in)	Perusäänet (sisäänrakennetut)
+	Cannot check export destination: {e}	Viennin kohdetta ei voi tarkistaa: {e}
+	Depth:	Syvyys:
+	Download	Lataa
+	Download natural voices ({mb} MB)…	Lataa luonnolliset äänet ({mb} MB)…
+	Download of the natural voices failed: {e}	Luonnollisten äänten lataus epäonnistui: {e}
+	Download the natural voices? {mb} MB, once.	Ladataanko luonnolliset äänet? {mb} MB, kerran.
+	Editing the selected narration	Muokataan valittua selostusta
+	Exported frame to {path}	Kehys viety: {path}
+	Extra high	Erittäin korkea
+	Extra low	Erittäin matala
+	Format:	Muoto:
+	Frame time: {time}	Kehyksen aika: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	Lähteestä {source} ja github.com/cmusphinx/cmudict (ääntämykset). Lisenssi: {licence}. Jokainen tiedosto tarkistetaan kiinnitettyä SHA-256-tiivistettä vasten.
+	Hear this voice	Kuuntele tämä ääni
+	Import into project	Tuo projektiin
+	Keep existing file	Säilytä nykyinen tiedosto
+	Narration added on an audio track	Selostus lisätty ääniraidalle
+	Narration added on {track}	Selostus lisätty raidalle {track}
+	Narration updated	Selostus päivitetty
+	Natural voices	Luonnolliset äänet
+	Natural voices installed	Luonnolliset äänet asennettu
+	Natural voices need a one-time download.	Luonnolliset äänet vaativat kertaluonteisen latauksen.
+	New narration	Uusi selostus
+	Pace	Tahti
+	Path:	Polku:
+	Synthesizing narration…	Syntetisoidaan selostusta…
+	Synthesizing…	Syntetisoidaan…
+	Text to Speech: {e}	Tekstistä puheeksi: {e}
+	This file already exists: {path}	Tämä tiedosto on jo olemassa: {path}
+	Type what you want the voice to say	Kirjoita, mitä haluat äänen sanovan
+	Vocal pitch	Äänenkorkeus
+	{bits} Bit	{bits} bittiä
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (lataus)
+	Includes work by other open-source authors (see NOTICE).	Sisältää muiden avoimen lähdekoodin tekijöiden työtä (katso NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Avoin lähdekoodi, ei telemetriaa.
+	Part of the Nodalia suite of open creative tools.	Osa Nodalian avointen luovien työkalujen valikoimaa.

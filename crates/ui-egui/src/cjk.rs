@@ -33,6 +33,11 @@ const KOREAN_PREFERRED: &[&str] = &["Malgun Gothic", "Apple SD Gothic Neo", "Not
 const THAI_SAMPLE: &str = "ภาพถ่ายภาษาไทย";
 const THAI_PREFERRED: &[&str] = &["Noto Sans Thai", "Thonburi", "Leelawadee UI", "Leelawadee", "Tahoma", "Sarabun", "Noto Sans Thai UI"];
 
+// Georgian (Mkhedruli): in none of the UI fonts either, so the Georgian interface and Georgian names
+// need a face of their own.
+const GEORGIAN_SAMPLE: &str = "ქართულიენაგანსაზღვრება";
+const GEORGIAN_PREFERRED: &[&str] = &["Noto Sans Georgian", "Sylfaen", "Segoe UI", "Menlo", "DejaVu Sans", "Arial Unicode MS"];
+
 fn system_font() -> Option<Arc<FontData>> {
     static FONT: OnceLock<Option<Arc<FontData>>> = OnceLock::new();
     FONT.get_or_init(|| find_system_font(SAMPLE, PREFERRED)).clone()
@@ -52,6 +57,19 @@ pub(crate) const THAI_FACE: &str = "system-thai";
 
 pub(crate) fn thai_nodalia_fonts() -> impl Iterator<Item = &'static toma_text::fonts::NodaliaFont> {
     toma_text::fonts::NODALIA_FONTS.iter().filter(|f| f.scripts.contains(&"Thai"))
+}
+
+/// The font-data name of the installed Georgian face [`install`] appends to every family when
+/// nodalia-fonts has none.
+pub(crate) const GEORGIAN_FACE: &str = "system-georgian";
+
+pub(crate) fn georgian_nodalia_fonts() -> impl Iterator<Item = &'static toma_text::fonts::NodaliaFont> {
+    toma_text::fonts::NODALIA_FONTS.iter().filter(|f| f.scripts.contains(&"Geor"))
+}
+
+fn georgian_font() -> Option<Arc<FontData>> {
+    static FONT: OnceLock<Option<Arc<FontData>>> = OnceLock::new();
+    FONT.get_or_init(|| find_system_font(GEORGIAN_SAMPLE, GEORGIAN_PREFERRED)).clone()
 }
 
 fn thai_font() -> Option<Arc<FontData>> {
@@ -104,6 +122,7 @@ pub(crate) fn install(fonts: &mut FontDefinitions) {
         }
     }
     install_thai(fonts);
+    install_georgian(fonts);
 }
 
 /// Thai letters are in no other UI font, so the faces go last; nodalia-fonts first, else one
@@ -120,6 +139,30 @@ fn install_thai(fonts: &mut FontDefinitions) {
     {
         fonts.font_data.insert(THAI_FACE.into(), font);
         names.push(THAI_FACE.into());
+    }
+    for stack in fonts.families.values_mut() {
+        for name in &names {
+            if !stack.contains(name) {
+                stack.push(name.clone());
+            }
+        }
+    }
+}
+
+/// Georgian letters are in no other UI font, so the faces go last; nodalia-fonts first, else one
+/// installed face.
+fn install_georgian(fonts: &mut FontDefinitions) {
+    let mut names = Vec::new();
+    for f in georgian_nodalia_fonts() {
+        let name = format!("nodalia:{} {}", f.family, f.style);
+        fonts.font_data.insert(name.clone(), Arc::new(FontData::from_static(f.bytes)));
+        names.push(name);
+    }
+    if names.is_empty()
+        && let Some(font) = georgian_font()
+    {
+        fonts.font_data.insert(GEORGIAN_FACE.into(), font);
+        names.push(GEORGIAN_FACE.into());
     }
     for stack in fonts.families.values_mut() {
         for name in &names {

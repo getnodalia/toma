@@ -20,6 +20,19 @@ fn catalog_text(l: Language) -> Option<&'static str> {
         Language::Pl => Some(include_str!("pl.tsv")),
         Language::Sv => Some(include_str!("sv.tsv")),
         Language::Tr => Some(include_str!("tr.tsv")),
+        Language::Ar => Some(include_str!("ar.tsv")),
+        Language::Bg => Some(include_str!("bg.tsv")),
+        Language::Da => Some(include_str!("da.tsv")),
+        Language::Fi => Some(include_str!("fi.tsv")),
+        Language::He => Some(include_str!("he.tsv")),
+        Language::Hu => Some(include_str!("hu.tsv")),
+        Language::Ka => Some(include_str!("ka.tsv")),
+        Language::Nb => Some(include_str!("nb.tsv")),
+        Language::Nl => Some(include_str!("nl.tsv")),
+        Language::Ro => Some(include_str!("ro.tsv")),
+        Language::Sr => Some(include_str!("sr.tsv")),
+        Language::Vi => Some(include_str!("vi.tsv")),
+        Language::ZhTw => Some(include_str!("zh-tw.tsv")),
     }
 }
 
@@ -96,6 +109,19 @@ fn unknown_strings_pass_through_and_languages_round_trip() {
         (Language::Pl, "Polski"),
         (Language::Sv, "Svenska"),
         (Language::Tr, "Türkçe"),
+        (Language::Ar, "العربية"),
+        (Language::Bg, "Български"),
+        (Language::Da, "Dansk"),
+        (Language::Fi, "Suomi"),
+        (Language::He, "עברית"),
+        (Language::Hu, "Magyar"),
+        (Language::Ka, "ქართული"),
+        (Language::Nb, "Norsk bokmål"),
+        (Language::Nl, "Nederlands"),
+        (Language::Ro, "Română"),
+        (Language::Sr, "Српски"),
+        (Language::Vi, "Tiếng Việt"),
+        (Language::ZhTw, "繁體中文"),
     ] {
         assert_eq!(l.name(), name);
     }
@@ -549,6 +575,18 @@ fn language_commands_switch_and_persist_without_a_document() {
         ("swedish", Language::Sv, "sv", "Svenska", Some(("app.language.italian", "Italiano"))),
         ("turkish", Language::Tr, "tr", "Türkçe", Some(("app.language.italian", "Italiano"))),
         ("bosnian", Language::Bs, "bs", "Bosanski", Some(("app.language.italian", "Italiano"))),
+        ("arabic", Language::Ar, "ar", "العربية", Some(("app.language.italian", "Italiano"))),
+        ("bulgarian", Language::Bg, "bg", "Български", Some(("app.language.italian", "Italiano"))),
+        ("danish", Language::Da, "da", "Dansk", Some(("app.language.italian", "Italiano"))),
+        ("finnish", Language::Fi, "fi", "Suomi", Some(("app.language.italian", "Italiano"))),
+        ("hebrew", Language::He, "he", "עברית", Some(("app.language.italian", "Italiano"))),
+        ("hungarian", Language::Hu, "hu", "Magyar", Some(("app.language.italian", "Italiano"))),
+        ("georgian", Language::Ka, "ka", "ქართული", Some(("app.language.italian", "Italiano"))),
+        ("norwegian", Language::Nb, "nb", "Norsk bokmål", Some(("app.language.italian", "Italiano"))),
+        ("dutch", Language::Nl, "nl", "Nederlands", Some(("app.language.italian", "Italiano"))),
+        ("romanian", Language::Ro, "ro", "Română", Some(("app.language.italian", "Italiano"))),
+        ("serbian", Language::Sr, "sr", "Српски", Some(("app.language.italian", "Italiano"))),
+        ("vietnamese", Language::Vi, "vi", "Tiếng Việt", Some(("app.language.italian", "Italiano"))),
     ] {
         switch_and_check(&mut app, &ctx, name, lang, code, own, earlier);
     }
@@ -577,10 +615,11 @@ fn system_language_follows_the_preferred_locales() {
     for tag in ["zh", "zh-CN", "zh_CN.UTF-8", "zh-Hans", "zh-Hans-CN", "zh-SG", "ZH-cn", "zh.UTF-8"] {
         assert_eq!(l(&[tag]), Language::ZhCn, "{tag}");
     }
-    for tag in ["zh-TW", "zh_TW.UTF-8", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW"] {
-        assert_eq!(l(&[tag]), Language::En, "{tag}: Traditional Chinese has no catalog");
+    for tag in ["zh-TW", "zh_TW.UTF-8", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW", "ZH-tw"] {
+        assert_eq!(l(&[tag]), Language::ZhTw, "{tag}");
     }
-    assert_eq!(l(&["zh-TW", "ja-JP"]), Language::Ja);
+    assert_eq!(l(&["zh-XX", "ja-JP"]), Language::Ja, "an unknown Chinese variant is skipped");
+    assert_eq!(l(&["zh-TW", "ja-JP"]), Language::ZhTw);
 }
 
 #[test]
@@ -617,8 +656,8 @@ fn system_language_picks_italian_korean_and_the_first_known() {
     for tag in ["sv", "SV", "sv-SE", "sv-FI", "sv-AX", "sv_SE.UTF-8", "sv_FI.UTF-8@euro", "sv_SE"] {
         assert_eq!(l(&[tag]), Language::Sv, "{tag}");
     }
-    assert_eq!(l(&["fi-FI", "sv-FI", "en"]), Language::Sv, "Finnish has no catalog");
-    for none in [&["swe"][..], &["s"], &["-sv"], &["da"], &["nb-NO"], &["nn"], &["no"]] {
+    assert_eq!(l(&["fi-FI", "sv-FI", "en"]), Language::Fi, "the first one the interface has");
+    for none in [&["swe"][..], &["s"], &["-sv"]] {
         assert_eq!(l(none), Language::En, "{none:?}");
     }
     for tag in ["tr", "TR", "tr-TR", "tr_TR.UTF-8", "tr_TR"] {
@@ -627,12 +666,13 @@ fn system_language_picks_italian_korean_and_the_first_known() {
     for none in [&["ita"][..], &["i"], &["-it"]] {
         assert_eq!(l(none), Language::En, "{none:?}");
     }
-    assert_eq!(l(&["da-DK", "nl", "es-MX", "ja"]), Language::Es, "the first one the interface has");
+    assert_eq!(l(&["da-DK", "nl", "es-MX", "ja"]), Language::Da, "the first one the interface has");
+    assert_eq!(l(&["xx-YY", "es-MX", "ja"]), Language::Es);
     assert_eq!(l(&["rm-CH", "de-CH", "fr-CH", "en"]), Language::De);
     assert_eq!(l(&["rm-CH", "fr-CH", "de-CH", "en"]), Language::Fr);
     assert_eq!(l(&["en-GB", "es"]), Language::En);
     assert_eq!(l(&["en-US", "de"]), Language::En);
-    for none in [&[][..], &["nl"], &["C"], &["POSIX"], &[""], &["e"], &["esp"], &["-es"], &["deu"], &["d"], &["-de"], &["fra"], &["f"], &["-fr"]] {
+    for none in [&[][..], &["C"], &["POSIX"], &[""], &["e"], &["esp"], &["-es"], &["deu"], &["d"], &["-de"], &["fra"], &["f"], &["-fr"]] {
         assert_eq!(l(none), Language::En, "{none:?}");
     }
     assert_eq!(l(&[&"x".repeat(1 << 20), "es"]), Language::Es);
@@ -655,7 +695,7 @@ fn system_language_preference_uses_the_host_languages() {
     let count = asked.clone();
     app.hooks.system_languages = Some(Box::new(move || {
         count.set(count.get() + 1);
-        vec!["nl-NL".into(), "es-ES".into()]
+        vec!["xx-YY".into(), "es-ES".into()]
     }));
     app.apply_prefs(&ctx);
     assert_eq!(app.ui.language, Language::Es);

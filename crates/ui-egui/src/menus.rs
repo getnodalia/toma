@@ -28,22 +28,35 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("window.closePanel", "Close Panel", [], None),
     uic!("app.language.english", "English", ["Edit", "Language"], None),
     // Alphabetical by the language's own name after English; Cyrillic, then CJK names follow
-    // the Latin ones. Settings ▸ General ▸ Interface Language lists them the same way.
+    // the Latin ones (then Georgian, Arabic and Hebrew). Settings ▸ General ▸ Interface Language lists them the same way.
     uic!("app.language.indonesian", "Bahasa Indonesia", ["Edit", "Language"], None),
     uic!("app.language.bosnian", "Bosanski", ["Edit", "Language"], None),
     uic!("app.language.czech", "Čeština", ["Edit", "Language"], None),
+    uic!("app.language.danish", "Dansk", ["Edit", "Language"], None),
     uic!("app.language.german", "Deutsch", ["Edit", "Language"], None),
     uic!("app.language.spanish", "Español", ["Edit", "Language"], None),
     uic!("app.language.french", "Français", ["Edit", "Language"], None),
     uic!("app.language.italian", "Italiano", ["Edit", "Language"], None),
+    uic!("app.language.hungarian", "Magyar", ["Edit", "Language"], None),
+    uic!("app.language.dutch", "Nederlands", ["Edit", "Language"], None),
+    uic!("app.language.norwegian", "Norsk bokmål", ["Edit", "Language"], None),
     uic!("app.language.polish", "Polski", ["Edit", "Language"], None),
     uic!("app.language.portuguese", "Português (Brasil)", ["Edit", "Language"], None),
+    uic!("app.language.romanian", "Română", ["Edit", "Language"], None),
+    uic!("app.language.finnish", "Suomi", ["Edit", "Language"], None),
     uic!("app.language.swedish", "Svenska", ["Edit", "Language"], None),
+    uic!("app.language.vietnamese", "Tiếng Việt", ["Edit", "Language"], None),
     uic!("app.language.turkish", "Türkçe", ["Edit", "Language"], None),
+    uic!("app.language.bulgarian", "Български", ["Edit", "Language"], None),
     uic!("app.language.russian", "Русский", ["Edit", "Language"], None),
+    uic!("app.language.serbian", "Српски", ["Edit", "Language"], None),
     uic!("app.language.ukrainian", "Українська", ["Edit", "Language"], None),
+    uic!("app.language.georgian", "ქართული", ["Edit", "Language"], None),
+    uic!("app.language.arabic", "العربية", ["Edit", "Language"], None),
+    uic!("app.language.hebrew", "עברית", ["Edit", "Language"], None),
     uic!("app.language.japanese", "日本語", ["Edit", "Language"], None),
     uic!("app.language.chinese", "简体中文", ["Edit", "Language"], None),
+    uic!("app.language.traditionalchinese", "繁體中文", ["Edit", "Language"], None),
     uic!("app.language.korean", "한국어", ["Edit", "Language"], None),
     uic!("source.playback.toggle", "Source Play/Stop", [], None),
     uic!("source.playback.play", "Play Source", [], None),
@@ -257,13 +270,26 @@ pub fn invoke_command(app: &mut TomaApp, ctx: &egui::Context, id: &str, mut para
             | "app.language.polish"
             | "app.language.swedish"
             | "app.language.turkish"
+            | "app.language.arabic"
+            | "app.language.bulgarian"
+            | "app.language.danish"
+            | "app.language.finnish"
+            | "app.language.hebrew"
+            | "app.language.hungarian"
+            | "app.language.georgian"
+            | "app.language.norwegian"
+            | "app.language.dutch"
+            | "app.language.romanian"
+            | "app.language.serbian"
+            | "app.language.vietnamese"
+            | "app.language.traditionalchinese"
     ) {
         // Japanese needs the nodalia-fonts (built with NODALIA_FONTS_DIR) or a font installed on the system
         if id == "app.language.japanese" && !crate::i18n::install_japanese_font(ctx) {
             return Err("no Japanese font is installed on this system (for example Noto Sans CJK JP); the interface stays in English".into());
         }
         // Chinese needs the Chinese fallback theme::install adds (nodalia-fonts or a system face)
-        if id == "app.language.chinese" && !crate::i18n::chinese_font_available() {
+        if matches!(id, "app.language.chinese" | "app.language.traditionalchinese") && !crate::i18n::chinese_font_available() {
             return Err("no Chinese font is installed on this system (for example Noto Sans CJK SC or Microsoft YaHei); the interface stays in English".into());
         }
         // Korean needs an installed Hangul font (none is bundled; see cjk.rs)
@@ -287,6 +313,19 @@ pub fn invoke_command(app: &mut TomaApp, ctx: &egui::Context, id: &str, mut para
             "app.language.polish" => crate::i18n::Language::Pl,
             "app.language.swedish" => crate::i18n::Language::Sv,
             "app.language.turkish" => crate::i18n::Language::Tr,
+            "app.language.arabic" => crate::i18n::Language::Ar,
+            "app.language.bulgarian" => crate::i18n::Language::Bg,
+            "app.language.danish" => crate::i18n::Language::Da,
+            "app.language.finnish" => crate::i18n::Language::Fi,
+            "app.language.hebrew" => crate::i18n::Language::He,
+            "app.language.hungarian" => crate::i18n::Language::Hu,
+            "app.language.georgian" => crate::i18n::Language::Ka,
+            "app.language.norwegian" => crate::i18n::Language::Nb,
+            "app.language.dutch" => crate::i18n::Language::Nl,
+            "app.language.romanian" => crate::i18n::Language::Ro,
+            "app.language.serbian" => crate::i18n::Language::Sr,
+            "app.language.vietnamese" => crate::i18n::Language::Vi,
+            "app.language.traditionalchinese" => crate::i18n::Language::ZhTw,
             _ => crate::i18n::Language::En,
         };
         // The preference is updated in memory before it is written, so a failed write (read-only
@@ -953,6 +992,19 @@ pub fn menu_items(app: &TomaApp) -> Vec<MenuItem> {
             "app.language.polish" => it.checked = Some(app.ui.language == crate::i18n::Language::Pl),
             "app.language.swedish" => it.checked = Some(app.ui.language == crate::i18n::Language::Sv),
             "app.language.turkish" => it.checked = Some(app.ui.language == crate::i18n::Language::Tr),
+            "app.language.arabic" => it.checked = Some(app.ui.language == crate::i18n::Language::Ar),
+            "app.language.bulgarian" => it.checked = Some(app.ui.language == crate::i18n::Language::Bg),
+            "app.language.danish" => it.checked = Some(app.ui.language == crate::i18n::Language::Da),
+            "app.language.finnish" => it.checked = Some(app.ui.language == crate::i18n::Language::Fi),
+            "app.language.hebrew" => it.checked = Some(app.ui.language == crate::i18n::Language::He),
+            "app.language.hungarian" => it.checked = Some(app.ui.language == crate::i18n::Language::Hu),
+            "app.language.georgian" => it.checked = Some(app.ui.language == crate::i18n::Language::Ka),
+            "app.language.norwegian" => it.checked = Some(app.ui.language == crate::i18n::Language::Nb),
+            "app.language.dutch" => it.checked = Some(app.ui.language == crate::i18n::Language::Nl),
+            "app.language.romanian" => it.checked = Some(app.ui.language == crate::i18n::Language::Ro),
+            "app.language.serbian" => it.checked = Some(app.ui.language == crate::i18n::Language::Sr),
+            "app.language.vietnamese" => it.checked = Some(app.ui.language == crate::i18n::Language::Vi),
+            "app.language.traditionalchinese" => it.checked = Some(app.ui.language == crate::i18n::Language::ZhTw),
             _ => {}
         }
         if let Some(on) = engine_toggle(&app.session, &it.id) {

@@ -3846,3 +3846,9 @@
 	{kind} — {width} × {height}	{kind} — {width} × {height}
 	{name} (download)	{name}(다운로드)
 	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265(HEVC)에는 하드웨어 인코더(NVIDIA GPU의 NVENC, macOS의 VideoToolbox)가 필요한데 이 컴퓨터에서 찾지 못했고, Toma에는 아직 소프트웨어 H.265 인코더가 없습니다. 대신 H.264 또는 ProRes를 선택하세요.
+	Sample Film Project	샘플 영화 프로젝트
+	Sample film	샘플 영화
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	달나라 여행(1902), 컷·색보정·타이틀·음악으로 편집
+	Includes work by other open-source authors (see NOTICE).	다른 오픈 소스 저작자의 작업물이 포함되어 있습니다(NOTICE 참조).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. 오픈 소스, 원격 측정 없음.
+	Part of the Nodalia suite of open creative tools.	Nodalia 오픈 크리에이티브 도구 모음의 일부입니다.

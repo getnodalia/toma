@@ -1,0 +1,3837 @@
+# Georgian (ka) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	Toma-ს შესახებ
+	Add Audio Submix Track	აუდიო სუბმიქსის ტრეკის დამატება
+	Add Caption at Playhead	სუბტიტრის დამატება დაკვრის მაჩვენებელზე
+	Add Chapter Marker…	თავის მარკერის დამატება…
+	Add Edit	ჭრის დამატება
+	Add Edit to All Tracks	ჭრის დამატება ყველა ტრეკზე
+	Add Flash Cue Marker…	Flash-ის მინიშნების მარკერის დამატება…
+	Add Frame Hold	კადრის შეჩერების დამატება
+	Add Guide…	მიმმართველის დამატება…
+	Add Marker	მარკერის დამატება
+	Add New Caption Track…	ახალი სუბტიტრების ტრეკის დამატება…
+	Add Range Marker	დიაპაზონის მარკერის დამატება
+	Add Range Marker to In and Out	დიაპაზონის მარკერის დამატება შესვლიდან გასვლამდე
+	Add Tracks…	ტრეკების დამატება…
+	Adjustment Layer…	მარეგულირებელი ფენა…
+	Align to Selection	მონიშნულზე სწორება
+	Align to Video Frame	გასწორება ვიდეოკადრზე
+	Align to Video Frame as Group	გასწორება ვიდეოკადრზე ჯგუფად
+	All Panels	ყველა პანელი
+	Alpha	ალფა
+	Appearance	იერსახე
+	Appearance…	გარეგნობა…
+	Apply Audio Transition	აუდიოგადასვლის გამოყენება
+	Apply Default Transitions to Selection	ნაგულისხმევი გადასვლების გამოყენება არჩეულზე
+	Apply Video Transition	ვიდეოგადასვლის გამოყენება
+	Arrange	დალაგება
+	Nodalia Website	Nodalia-ის ვებსაიტი
+	Assembly	აწყობა
+	Attach Proxies…	პროქსი ფაილების მიმაგრება…
+	Audio Channels…	აუდიოარხები…
+	Audio Clip Mixer	აუდიოკლიპების მიქსერი
+	Audio Gain…	აუდიოს გაძლიერება…
+	Audio Hardware…	აუდიო აპარატურა…
+	Audio In	აუდიო შესასვლელი
+	Audio Meters	აუდიოინდიკატორები
+	Audio Options	აუდიოპარამეტრები
+	Audio Out	აუდიო გამოსასვლელი
+	Audio Track Mixer	აუდიოტრეკების მიქსერი
+	Audio Waveform	აუდიოს ტალღური ფორმა
+	Auto Save…	ავტომატური შენახვა…
+	Automate to Sequence…	მიმდევრობის ავტომატური აწყობა…
+	Bars and Tone…	ზოლები და ტონი…
+	Bin	ბინი
+	Bin From Selection	ბინი არჩეულიდან
+	Black Video…	შავი ვიდეო…
+	Blue	ლურჯი
+	Bottom	ქვემოთ
+	Breakout to Mono	დაყოფა მონოდ
+	Bring Forward	წინ გადმოტანა
+	Bring to Front	წინა პლანზე გადმოტანა
+	Brown	ყავისფერი
+	Captions	სუბტიტრები
+	Captions and Graphics	სუბტიტრები და გრაფიკა
+	Captions…	სუბტიტრები…
+	Caribbean	კარიბის ზღვა
+	Center at Cut	ცენტრირება ჭრაზე
+	Start at Cut	დაწყება ჭრიდან
+	End at Cut	დასრულება ჭრაზე
+	Custom Start	საკუთარი დასაწყისი
+	Center Horizontally	ჰორიზონტალური ცენტრირება
+	Center Vertically	ვერტიკალური ცენტრირება
+	Cerulean	ლაჟვარდი
+	Clear	გასუფთავება
+	Clear Guides	დამხმარე ხაზების გასუფთავება
+	Clear In	შესვლის წერტილის გასუფთავება
+	Clear In and Out	შესვლისა და გასვლის წერტილების გასუფთავება
+	Clear Markers	მარკერების გასუფთავება
+	Clear Out	გასვლის წერტილის გასუფთავება
+	Clear Selected Marker	არჩეული მარკერის გასუფთავება
+	Close	დახურვა
+	Close All Other Projects	ყველა სხვა პროექტის დახურვა
+	Close All Projects	ყველა პროექტის დახურვა
+	Close Gap	შუალედის დახურვა
+	Close Project	პროექტის დახურვა
+	Color Management…	ფერების მართვა…
+	Color Matte…	ფერადი ფონი…
+	Comparison View	შედარების ხედი
+	Composite Video	კომპოზიტური ვიდეო
+	Consolidate Duplicates	დუბლიკატების გაერთიანება
+	Copy	კოპირება
+	Copy Paste Includes Sequence Markers	კოპირება-ჩასმა მოიცავს მიმდევრობის მარკერებს
+	Create Captions from Transcript…	სუბტიტრების შექმნა ტრანსკრიპტიდან…
+	Create Multi-Camera Source Sequence…	მრავალკამერიანი წყარო-მიმდევრობის შექმნა…
+	Create Proxies…	პროქსი ფაილების შექმნა…
+	Cut	ამოჭრა
+	Darkest	ყველაზე მუქი
+	Delete Render Files	რენდერის ფაილების წაშლა
+	Delete Render Files In to Out	რენდერის ფაილების წაშლა შესვლიდან გასვლამდე
+	Delete Tracks…	ტრეკების წაშლა…
+	Delete Transcript	ტრანსკრიპტის წაშლა
+	Demo Footage	დემო კადრები
+	Demo Project	დემო პროექტი
+	Sample Film Project	სანიმუშო ფილმის პროექტი
+	Deselect All	ყველა მონიშვნის მოხსნა
+	Detach Proxies	პროქსი ფაილების მოხსნა
+	Display Mode	ჩვენების რეჟიმი
+	Distribute	განაწილება
+	Distribute Horizontally	ჰორიზონტალური განაწილება
+	Distribute Space Horizontally	სივრცის ჰორიზონტალური განაწილება
+	Distribute Space Vertically	სივრცის ვერტიკალური განაწილება
+	Distribute Vertically	ვერტიკალური განაწილება
+	Duplicate	დუბლირება
+	Dynamic Audio Waveforms	დინამიკური აუდიოტალღები
+	Edit	რედაქტირება
+	Edit Offline…	ოფლაინ ფაილის რედაქტირება…
+	Edit Original	ორიგინალის რედაქტირება
+	Edit Subclip…	ქვეკლიპის რედაქტირება…
+	Editing	მონტაჟი
+	Effect Controls	ეფექტების მართვა
+	Effects	ეფექტები
+	Ellipse	ელიფსი
+	Enable	ჩართვა
+	Enable Remix	რემიქსის ჩართვა
+	Essential Graphics	ძირითადი გრაფიკა
+	Essential Sound	ძირითადი ხმა
+	Events	მოვლენები
+	Export	ექსპორტი
+	Export As Motion Graphics Template…	ექსპორტი მოძრავი გრაფიკის შაბლონად…
+	Extract	ამოჭრა
+	Extract Audio	აუდიოს ამოღება
+	Field Options…	ველების პარამეტრები…
+	File	ფაილი
+	File…	ფაილი…
+	Fill frame	კადრის შევსება
+	Toma Help…	Toma-ს დახმარება…
+	Toma on GitHub	Toma GitHub-ზე
+	Toma on getnodalia.com	Toma getnodalia.com-ზე
+	Find Next	შემდეგის პოვნა
+	Find…	ძიება…
+	Fit	მორგება
+	Fit to frame	კადრში ჩატევა
+	Flatten	გაბრტყელება
+	Forest	ტყე
+	Frame Blending	კადრების შერევა
+	Frame Hold Options…	კადრის შეჩერების პარამეტრები…
+	Frame Sampling	კადრების სემპლირება
+	From Bin	ბინიდან
+	From Source Monitor	წყაროს მონიტორიდან
+	From Source Monitor, Match Frame	წყაროს მონიტორიდან, კადრის დამთხვევა
+	From file…	ფაილიდან…
+	Full	სრული
+	Generate Audio Waveform	აუდიოტალღის გენერაცია
+	Get Media File Properties for	მედიაფაილის თვისებების მიღება:
+	Go to Gap	გადასვლა შუალედზე
+	Go to In	გადასვლა შესვლის წერტილზე
+	Go to Next Caption Segment	გადასვლა შემდეგ სუბტიტრის სეგმენტზე
+	Go to Next Marker	გადასვლა შემდეგ მარკერზე
+	Go to Out	გადასვლა გასვლის წერტილზე
+	Go to Previous Caption Segment	გადასვლა წინა სუბტიტრის სეგმენტზე
+	Go to Previous Marker	გადასვლა წინა მარკერზე
+	Go to Split	გადასვლა გაყოფაზე
+	Graphics and Titles	გრაფიკა და ტიტრები
+	Graphics…	გრაფიკა…
+	Green	მწვანე
+	Group	დაჯგუფება
+	Guide Templates	მიმმართველების შაბლონები
+	Help	დახმარება
+	Hide All Caption Tracks	ყველა სუბტიტრების ტრეკის დამალვა
+	High Quality Playback	მაღალი ხარისხის დაკვრა
+	History	ისტორია
+	Delete Redoable Actions	გამეორებადი მოქმედებების წაშლა
+	Clear History	ისტორიის გასუფთავება
+	Delete the dimmed actions after the current state? They cannot be redone.	წაიშალოს მიმდინარე მდგომარეობის შემდგომი გამქრალი მოქმედებები? მათი გამეორება ვეღარ მოხერხდება.
+	Import From	იმპორტი:
+	Import Image Sequence…	გამოსახულებების მიმდევრობის იმპორტი…
+	Import from Media Browser	იმპორტი მედიაბრაუზერიდან
+	Import…	იმპორტი…
+	Info	ინფორმაცია
+	Ingest Settings…	ჩატვირთვის პარამეტრები…
+	Insert	ჩასმა
+	Insert Frame Hold Segment	კადრის შეჩერების სეგმენტის ჩასმა
+	Install Motion Graphics Template…	მოძრავი გრაფიკის შაბლონის ინსტალაცია…
+	Interpret Footage…	მასალის ინტერპრეტაცია…
+	Join the Nodalia Discord…	შემოუერთდით Nodalia-ის Discord-ს…
+	Keyboard Shortcuts…	კლავიატურის მალსახმობები…
+	Label	იარლიყი
+	Labels…	ეტიკეტები…
+	Language	ენა
+	Lavender	ლავანდა
+	Learning	სწავლა
+	Left	მარცხნივ
+	Libraries	ბიბლიოთეკები
+	Lift	ამოღება
+	Light	ღია
+	Link	დაკავშირება
+	Link Media…	მედიის დაკავშირება…
+	Refresh Changed Media	შეცვლილი მედიის განახლება
+	Linked Selection	დაკავშირებული არჩევა
+	Lock Guides	დამხმარე ხაზების ჩაკეტვა
+	Color Grading	ფერთა გრადაცია
+	Video Scopes	ვიდეოსკოპები
+	Magnification	გადიდება
+	Make Offline…	ოფლაინად გადაქცევა…
+	Make Subclip…	ქვეკლიპის შექმნა…
+	Make Subsequence	ქვემიმდევრობის შექმნა
+	Manage Guides…	მიმმართველების მართვა…
+	Mark Clip	კლიპის მონიშვნა
+	Mark In	შესვლის წერტილის მონიშვნა
+	Mark Out	გასვლის წერტილის მონიშვნა
+	Mark Selection	არჩეულის მონიშვნა
+	Mark Split	გაყოფის მონიშვნა
+	Markers	მარკერები
+	Match Frame	კადრის დამთხვევა
+	Media Analysis & Transcription…	მედიის ანალიზი და ტრანსკრიფცია…
+	Media Browser	მედიაბრაუზერი
+	Media Cache…	მედიის ქეში…
+	Media…	მედია…
+	Medium	საშუალო
+	Memory…	მეხსიერება…
+	Merge Clips…	კლიპების შერწყმა…
+	Metadata	მეტამონაცემები
+	Modify	შეცვლა
+	Motion Graphics Template…	მოძრავი გრაფიკის შაბლონი…
+	Multi-Camera	მრავალკამერიანი
+	Multi-Camera View	მრავალკამერიანი ხედი
+	Nest…	ჩადგმა…
+	New	ახალი
+	New Layer	ახალი შრე
+	New Project Panel	ახალი პროექტის პანელი
+	Next in Sequence	შემდეგი მიმდევრობაში
+	Next in Track	შემდეგი ტრეკზე
+	Normalize Mix Track…	მიქს-ტრეკის ნორმალიზება…
+	Offline File…	ოფლაინ ფაილი…
+	Open Project…	პროექტის გახსნა…
+	Open Recent	ბოლოს გახსნილი ფაილების გახსნა
+	Clear Recent Files	ბოლოს გახსნილი ფაილების სიის გასუფთავება
+	Recent	ბოლოდროინდელი
+	Optical Flow	ოპტიკური ნაკადი
+	Overwrite	გადაწერა
+	Paste	ჩასმა
+	Paste Attributes…	ატრიბუტების ჩასმა…
+	Paste Insert	ჩასმა-ჩამატება
+	Paused Resolution	გაჩერებისას გარჩევადობა
+	Playback Resolution	დაკვრის გარჩევადობა
+	Playback…	დაკვრა…
+	Plugins…	პლაგინები…
+	Polygon	მრავალკუთხედი
+	Preferences	პარამეტრები
+	Previous in Sequence	წინა მიმდევრობაში
+	Previous in Track	წინა ტრეკზე
+	Program	პროგრამა
+	Progress	პროგრესი
+	Project	პროექტი
+	Project Manager…	პროექტის მმართველი…
+	Project Settings	პროექტის პარამეტრები
+	Project…	პროექტი…
+	Properties	თვისებები
+	Purple	იისფერი
+	Reconnect Full Resolution Media…	სრული გარჩევადობის მედიის ხელახლა დაკავშირება…
+	Recover Unsaved Changes…	შეუნახავი ცვლილებების აღდგენა…
+	Rectangle	მართკუთხედი
+	Red	წითელი
+	Redo	ხელახლა შესრულება
+	Reference Monitor	საცნობარო მონიტორი
+	Remix	რემიქსი
+	Remix Properties…	რემიქსის თვისებები…
+	Remove Attributes…	ატრიბუტების წაშლა…
+	Remove Filler Words	ზედმეტი სიტყვების ამოღება
+	Remove Pauses	პაუზების ამოღება
+	Remove Unused	გამოუყენებლის წაშლა
+	Rename…	სახელის შეცვლა…
+	Render Audio	აუდიოს რენდერი
+	Render Effects In to Out	ეფექტების რენდერი შესვლიდან გასვლამდე
+	Render In to Out	რენდერი შესვლიდან გასვლამდე
+	Render Selection	არჩეულის რენდერი
+	Replace Fonts in Projects…	შრიფტების ჩანაცვლება პროექტებში…
+	Replace With Clip	კლიპით ჩანაცვლება
+	Report an Issue…	ხარვეზის შეტყობინება…
+	Reset All Parameters	ყველა პარამეტრის გადატვირთვა
+	Reset Duration	ხანგრძლივობის გადატვირთვა
+	Reset to Saved Layout	შენახულ განლაგებაზე დაბრუნება
+	Restore Captions from Source Clip	სუბტიტრების აღდგენა წყარო-კლიპიდან
+	Reveal Log Files…	ჟურნალის ფაილების ჩვენება…
+	Reverse Match Frame	კადრის დამთხვევა უკუ მიმართულებით
+	Revert	წინა ვერსიაზე დაბრუნება
+	Revert Remix	რემიქსის გაუქმება
+	Review	გადახედვა
+	Right	მარჯვნივ
+	Ripple Delete	წაშლა შუალედის დახურვით
+	Ripple Delete Head Frame	თავისი პირველი კადრის წაშლა შუალედის დახურვით
+	Ripple Sequence Markers	მიმდევრობის მარკერების გადაადგილება
+	Rose	ვარდისფერი
+	Safe Margins	უსაფრთხო ველები
+	Save	შენახვა
+	Save All	ყველაფრის შენახვა
+	Save As…	შენახვა როგორც…
+	Save Guides as Template…	მიმმართველების შენახვა შაბლონად…
+	Save a Copy…	ასლის შენახვა…
+	Save as Template…	შაბლონად შენახვა…
+	Scale to Frame Size	კადრის ზომაზე მასშტაბირება
+	Scene Edit Detection…	სცენების ჭრის აღმოჩენა…
+	Scratch Disks…	დროებითი დისკები…
+	Search Bin	ბინში ძიება
+	Select	მონიშვნა
+	Select All	ყველაფრის მონიშვნა
+	Select All Matching	ყველა შესაბამისის არჩევა
+	Select Label Group	ეტიკეტების ჯგუფის არჩევა
+	Select Next Graphic	შემდეგი გრაფიკის არჩევა
+	Select Next Layer	შემდეგი ფენის არჩევა
+	Select Previous Graphic	წინა გრაფიკის არჩევა
+	Select Previous Layer	წინა ფენის არჩევა
+	Selection Follows Playhead	არჩევა მიჰყვება დაკვრის მაჩვენებელს
+	Selection as Toma Project…	არჩეული როგორც Toma-ს პროექტი…
+	Selection…	არჩეული…
+	Send Backward	უკან გადატანა
+	Send to Back	უკანა პლანზე გადატანა
+	Sequence	მიმდევრობა
+	Sequence From Clip	მიმდევრობა კლიპიდან
+	Sequence Settings…	მიმდევრობის პარამეტრები…
+	Sequence…	მიმდევრობა…
+	Show Active Caption Tracks Only	მხოლოდ აქტიური სუბტიტრების ტრეკების ჩვენება
+	Show All Caption Tracks	ყველა სუბტიტრების ტრეკის ჩვენება
+	Show All Marker Colors	მარკერების ყველა ფერის ჩვენება
+	Show Duplicate Frame Markers	დუბლირებული კადრების მარკერების ჩვენება
+	Show Guides	დამხმარე ხაზების ჩვენება
+	Show Rulers	სახაზავების ჩვენება
+	Show Through Edits	გადაბმების ჩვენება
+	Simplify Sequence…	მიმდევრობის გამარტივება…
+	Snap in Program Monitor	მიმაგრება პროგრამის მონიტორში
+	Snap in Timeline	მიმაგრება დროის ხაზზე
+	Source	წყარო
+	Source Settings…	წყაროს პარამეტრები…
+	Speed/Duration…	სიჩქარე/ხანგრძლივობა…
+	Synchronize…	სინქრონიზაცია…
+	System Compatibility Report…	სისტემის თავსებადობის ანგარიში…
+	Tan	მურა
+	Teal	მოლურჯო-მწვანე
+	Text	ტექსტი
+	Time Interpolation	დროის ინტერპოლაცია
+	Timecode	ტაიმკოდი
+	Timecode…	ტაიმკოდი…
+	Timeline	დროის ხაზი
+	Timeline…	დროის ხაზი…
+	Toggle Proxies	პროქსი ფაილების ჩართვა/გამორთვა
+	Tools	ხელსაწყოები
+	Top	ზემოთ
+	Transcribe Sequence…	მიმდევრობის ტრანსკრიფცია…
+	Transcribe…	ტრანსკრიფცია…
+	Transcript	ტრანსკრიპტი
+	Transparency Grid	გამჭვირვალობის ბადე
+	Transparent Video…	გამჭვირვალე ვიდეო…
+	Trim Edit	ჭრის მორგება
+	Trim…	მორგება…
+	Undo	დაბრუნება
+	Ungroup	დაჯგუფების მოხსნა
+	Universal Counting Leader…	უნივერსალური უკუთვლის ლიდერი…
+	Update Metadata…	მეტამონაცემების განახლება…
+	Upgrade Caption to Graphic	სუბტიტრის გადაყვანა გრაფიკად
+	Upgrade to Source Graphic	გადაყვანა წყაროს გრაფიკად
+	Vertical Text	ვერტიკალური ტექსტი
+	Video In	ვიდეო შესასვლელი
+	Video Options	ვიდეოპარამეტრები
+	Video Out	ვიდეო გამოსასვლელი
+	Video and Audio Waveform Split	ვიდეოს და აუდიოს ტალღის გაყოფა
+	View	ხედი
+	Violet	იისფერი
+	Window	ფანჯარა
+	Workspaces	სამუშაო სივრცეები
+	Yellow	ყვითელი
+	Zoom In	გადიდება
+	Zoom Out	დაპატარავება
+	Zoom to Sequence	მასშტაბირება მიმდევრობაზე
+	Home	მთავარი
+	Import	იმპორტი
+	{name} - Edited	{name} - ჩასწორებული
+	Full screen	სრულ ეკრანზე
+	Volume	მოცულობა
+	Master volume: use the Audio Track Mixer	მთავარი ხმის დონე: გამოიყენეთ აუდიოტრეკების მიქსერი
+	Search	ძიება
+	Quick Export	სწრაფი ექსპორტი
+	Join the Nodalia Discord (discord.gg/artcraft)	შემოგვიერთდით Nodalia-ს Discord-ზე (discord.gg/artcraft)
+	Cancel	გაუქმება
+	OK	OK
+	Interpret Footage	ვიდეომასალის ინტერპრეტაცია
+	Color Management · {n} item	ფერების მართვა · {n} ელემენტი
+	Color Management · {n} items	ფერების მართვა · {n} ელემენტი
+	Media colour space (from file metadata): {detected}	მედიის ფერთა სივრცე (ფაილის მეტამონაცემებიდან): {detected}
+	Override media colour space:	მედიის ფერთა სივრცის გადაფარვა:
+	Use file metadata	ფაილის მეტამონაცემების გამოყენება
+	Sequence Color Management	მიმდევრობის ფერების მართვა
+	Working Color Space	სამუშაო ფერთა სივრცე
+	Wide gamut color (composite in BT.2020)	ფართო გამის ფერები (კომპოზიტი BT.2020-ში)
+	Auto tone map media (HDR and log into SDR)	მედიის ავტომატური ტონალური დაკვრა (HDR და log SDR-ში)
+	Audio Gain	აუდიოს გაძლიერება
+	Set Gain to:	გაძლიერების დაყენება:
+	Adjust Gain by:	გაძლიერების შეცვლა:
+	Normalize Max Peak to:	მაქსიმალური პიკის ნორმალიზება:
+	Normalize All Peaks to:	ყველა პიკის ნორმალიზება:
+	Peak Amplitude: {peak}	პიკის ამპლიტუდა: {peak}
+	Standard	სტანდარტული
+	Adaptive	ადაპტური
+	Mono	მონო
+	Stereo	სტერეო
+	Add Tracks	ტრეკების დამატება
+	Amount	რაოდენობა
+	Placement	განთავსება
+	Track type	ტრეკის ტიპი
+	Add video tracks	ვიდეოტრეკების დამატება
+	Add audio tracks	აუდიოტრეკების დამატება
+	Add audio submix tracks	აუდიო სუბმიქსის ტრეკების დამატება
+	After {name}	{name}-ის შემდეგ
+	Before First Track	პირველ ტრეკამდე
+	Delete Tracks	ტრეკების წაშლა
+	Video Tracks	ვიდეოტრეკები
+	Audio Tracks	აუდიოტრეკები
+	Delete Video Tracks	ვიდეოტრეკების წაშლა
+	Delete Audio Tracks	აუდიოტრეკების წაშლა
+	All Empty Tracks	ყველა ცარიელი ტრეკი
+	Caption Tracks	სუბტიტრების ტრეკები
+	Delete Caption Tracks	სუბტიტრების ტრეკების წაშლა
+	Delete Caption Track	სუბტიტრების ტრეკის წაშლა
+	Delete Empty Caption Tracks	ცარიელი სუბტიტრების ტრეკების წაშლა
+	Version {version}	ვერსია {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	სუფთა კოდით შექმნილი, წმინდა Rust-ზე დაწერილი არაწრფივი ვიდეორედაქტორი. Nodalia-ს ოჯახის ნაწილი.
+	Join the Nodalia Discord	შემოუერთდით Nodalia-ის Discord-ს
+	Source code on GitHub	საწყისი კოდი GitHub-ზე
+	Report an issue	პრობლემის შეტყობინება
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. შრიფტები: Inter, Noto Serif და JetBrains Mono (SIL OFL 1.1).
+	just now	ახლახან
+	{n} s ago	{n} წმ-ის წინ
+	{n} min ago	{n} წთ-ის წინ
+	{n} h ago	{n} სთ-ის წინ
+	All Events	ყველა მოვლენა
+	Warnings and Errors	გაფრთხილებები და შეცდომები
+	Errors Only	მხოლოდ შეცდომები
+	Clear All	ყველას გასუფთავება
+	No events.	მოვლენები არ არის.
+	Show finished jobs	დასრულებული დავალებების ჩვენება
+	Cancelled	გაუქმდა
+	Failed: {e}	ვერ შესრულდა: {e}
+	Done	მზადაა
+	No background jobs.	ფონური დავალებები არ არის.
+	Recover Unsaved Changes	შეუნახავი ცვლილებების აღდგენა
+	Untitled	უსათაურო
+	Toma was closed while “{name}” had unsaved changes.	Toma დაიხურა მაშინ, როცა „{name}“-ს შეუნახავი ცვლილებები ჰქონდა.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma მოულოდნელად დაიხურა მაშინ, როცა „{name}“-ს შეუნახავი ცვლილებები ჰქონდა.
+	Recover unsaved changes from {when}?	აღდგეს შეუნახავი ცვლილებები: {when}?
+	The project had not been saved yet.	პროექტი ჯერ არ იყო შენახული.
+	{n} sessions have unsaved changes:	{n} სესიას აქვს შეუნახავი ცვლილებები:
+	Discard	გაუქმება
+	Recover	აღდგენა
+	Not Now	ახლა არა
+	Are you sure you want to discard your changes to '{file}'?	ნამდვილად გსურთ „{file}“-ში შეტანილი ცვლილებების გაუქმება?
+	Replace File	ფაილის ჩანაცვლება
+	“{file}” already exists in “{folder}”. Do you want to replace it?	„{file}“ უკვე არსებობს საქაღალდეში „{folder}“. გსურთ მისი ჩანაცვლება?
+	Replace	ჩანაცვლება
+	Yes	დიახ
+	No	არა
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	დაამატეთ მედია თქვენს პროექტს. გადმოაგდეთ ფაილები ან საქაღალდეები ფანჯარაში ნებისმიერ ადგილას ან აირჩიეთ წყარო ქვემოთ.
+	Browse files…	ფაილების დათვალიერება…
+	Movies, audio and stills from disk	ფილმები, აუდიო და სტატიკური გამოსახულებები დისკიდან
+	Demo footage	დემო კადრები
+	Six procedural 1080p clips with sound	ექვსი პროცედურული 1080p კლიპი ხმით
+	Sample film	სანიმუშო ფილმი
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	მოგზაურობა მთვარეზე (1902), მონტაჟით, ფერთა კორექციით, ტიტრებითა და მუსიკით
+	Bars and Tone	ზოლები და ტონი
+	SMPTE HD bars with 1 kHz reference tone	SMPTE HD ზოლები 1 kHz საცნობარო ტონით
+	Community	საზოგადოება
+	Join us on Discord	შემოგვიერთდით Discord-ზე
+	OMF Export Settings	OMF ექსპორტის პარამეტრები
+	AAF Export Settings	AAF ექსპორტის პარამეტრები
+	OMF Title:	OMF სათაური:
+	Mixdown video	ვიდეოს მიქსდაუნი
+	Audio:	აუდიო:
+	Encapsulate	ჩაშენება
+	Separate Audio	აუდიოს გამოყოფა
+	Embed	ჩაშენება
+	Separate Files	ცალკე ფაილები
+	Link to Media	მედიასთან დაკავშირება
+	Audio File Format:	აუდიოფაილის ფორმატი:
+	Sample Rate:	სემპლირების სიხშირე:
+	Bits per Sample:	ბიტი სემპლზე:
+	Rendering:	რენდერი:
+	Trim audio files	აუდიოფაილების მოჭრა
+	Handle Frames:	სამარაგო კადრები:
+	Render audio clip effects	აუდიოკლიპის ეფექტების რენდერი
+	Breakout to mono	დაყოფა მონოდ
+	Exported {path}	ექსპორტირებულია: {path}
+	Select a clip to view its metadata.	აირჩიეთ კლიპი მისი მეტამონაცემების სანახავად.
+	Clip: {name}	კლიპი: {name}
+	Open	გახსნა
+	(no sequence)	(მიმდევრობა არ არის)
+	Show or hide {color} markers	{color} მარკერების ჩვენება ან დამალვა
+	Marker	მარკერი
+	{tc}  Chapter	{tc}  თავი
+	No markers. Press M to add one.	მარკერები არ არის. დასამატებლად დააჭირეთ M-ს.
+	All markers are hidden by the colour filter.	ყველა მარკერი დამალულია ფერის ფილტრით.
+	Type:	ტიპი:
+	Video:	ვიდეო:
+	Codec:	კოდეკი:
+	Duration:	ხანგრძლივობა:
+	Settings:	პარამეტრები:
+	Playhead:	დაკვრის მაჩვენებელი:
+	Video {n}:	ვიდეო {n}:
+	Audio {n}:	აუდიო {n}:
+	UI:	ინტერფეისი:
+	{fps} fps · {n} frames queued	{fps} fps · რიგში: {n} კადრი
+	{panel} — coming in a later milestone	{panel} — დაემატება მომდევნო ეტაპზე
+	Close Panel	პანელის დახურვა
+	Close Other Timeline Panels	სხვა დროის ხაზის პანელების დახურვა
+	Close All	ყველას დახურვა
+	Maximize Frame	ჩარჩოს მაქსიმიზაცია
+	Restore Frame	ჩარჩოს აღდგენა
+	Restore Workspace	სამუშაო სივრცის აღდგენა
+	Reveal Sequence in Project	მიმდევრობის ჩვენება პროექტში
+	Video Thumbnails	ვიდეოს მინიატურები
+	Audio Waveforms	აუდიოს ტალღური ფორმები
+	Work Area Bar	სამუშაო არეალის ზოლი
+	Start: {tc}	დასაწყისი: {tc}
+	End: {tc}	დასასრული: {tc}
+	Duration: {tc}	ხანგრძლივობა: {tc}
+	Delete Preset	პრესეტის წაშლა
+	Export Preset…	პრესეტის ექსპორტირება…
+	Import Presets…	პრესეტების იმპორტი…
+	Effect presets	ეფექტის პრესეტები
+	Save Preset	პრესეტის შენახვა
+	Name:	სახელი:
+	Type	ტიპი
+	Scale	მასშტაბი
+	Anchor to In Point	მიბმა შესვლის წერტილზე
+	Anchor to Out Point	მიბმა გასვლის წერტილზე
+	Without keyframes	საკვანძო კადრების გარეშე
+	Description:	აღწერა:
+	Saved preset “{name}”	პრესეტი „{name}“ შენახულია
+	Current duration {seconds} s	მიმდინარე ხანგრძლივობა: {seconds} წმ
+	Remix Properties	რემიქსის თვისებები
+	Target Duration:	სასურველი ხანგრძლივობა:
+	Segments:	სეგმენტები:
+	Fewer · More	ნაკლები · მეტი
+	Variations:	ვარიანტები:
+	Remixed to {seconds} s	გადამიქსულია {seconds} წმ-მდე
+	{mode} · no clip	{mode} · კლიპი არ არის
+	{mode} · no sequence	{mode} · მიმდევრობა არ არის
+	Remove Row	რიგის წაშლა
+	Add a timecode row	ტაიმკოდის რიგის დამატება
+	Panner	პანორამირება
+	Mute	დადუმება
+	Send {n} Level	გაგზავნის დონე {n}
+	Show Keyframes	საკვანძო კადრების ჩვენება
+	Clip Keyframes	კლიპის საკვანძო კადრები
+	Track Keyframes	ტრეკის საკვანძო კადრები
+	Delete	წაშლა
+	Untitled Workspace	უსახელო სამუშაო სივრცე
+	New Workspace	ახალი სამუშაო სივრცე
+	Edit Workspaces	სამუშაო სივრცეების რედაქტირება
+	Rename	სახელის შეცვლა
+	Restore Original	ორიგინალის აღდგენა
+	Search effects	ეფექტების ძიება
+	Apply to Selected Clips	არჩეულ კლიპებზე გამოყენება
+	Metadata Display	მეტამონაცემების ჩვენება
+	Save As New View Preset	შენახვა ახალ ხედის პრესეტად
+	Manage Saved View Presets	შენახული ხედის პრესეტების მართვა
+	Freeform View Options	თავისუფალი ხედის პარამეტრები
+	Save Arrangement	განლაგების შენახვა
+	Saves the view, columns, sort, thumbnail and font size.	ინახავს ხედს, სვეტებს, დალაგებას, მინიატურას და შრიფტის ზომას.
+	Grid spacing:	ბადის ბიჯი:
+	Default clip size:	კლიპის ნაგულისხმევი ზომა:
+	Snap to grid	ბადეზე მიმაგრება
+	Show clip names	კლიპების სახელების ჩვენება
+	Show durations	ხანგრძლივობების ჩვენება
+	Show:	ჩვენება:
+	Search fields	ველებში ძიება
+	Project Metadata	პროექტის მეტამონაცემები
+	Add Property…	თვისების დამატება…
+	Column order	სვეტების რიგი
+	{n}. (empty)	{n}. (ცარიელი)
+	Restore	აღდგენა
+	Overwrite with Current View	გადაწერა მიმდინარე ხედით
+	Graphics text search arrives with M10.1–M10.2	გრაფიკის ტექსტში ძიება დაემატება M10.1–M10.2 ეტაპზე
+	Open a sequence to work with captions	სუბტიტრებთან სამუშაოდ გახსენით მიმდევრობა
+	Add captions	სუბტიტრების დამატება
+	Create a caption track or import a caption file.	შექმენით სუბტიტრების ტრეკი ან შემოიტანეთ სუბტიტრების ფაილი.
+	Create new caption track	ახალი სუბტიტრების ტრეკის შექმნა
+	Import captions file…	სუბტიტრების ფაილის იმპორტი…
+	New {format} track	ახალი {format} ტრეკი
+	Add caption at playhead	სუბტიტრის დამატება დაკვრის მაჩვენებელზე
+	Split caption at playhead	სუბტიტრის გაყოფა დაკვრის მაჩვენებელზე
+	Merge selected captions	არჩეული სუბტიტრების შერწყმა
+	Delete selected captions	არჩეული სუბტიტრების წაშლა
+	No captions on this track. Press + to add one at the playhead.	ამ ტრეკზე სუბტიტრები არ არის. დასამატებლად დააჭირეთ + და სუბტიტრი დაემატება დაკვრის მაჩვენებელზე.
+	No matching captions.	შესაბამისი სუბტიტრები არ მოიძებნა.
+	Open a sequence to see its transcript	ტრანსკრიპტის სანახავად გახსენით მიმდევრობა
+	Transcribe sequence	მიმდევრობის ტრანსკრიფცია
+	Speech-to-text turns the dialogue into editable text.	მეტყველების ამოცნობა დიალოგს რედაქტირებად ტექსტად გარდაქმნის.
+	This build has no speech-to-text; import a transcript with transcript.set.	ამ აგებულებაში მეტყველების ამოცნობა არ არის; შემოიტანეთ ტრანსკრიპტი transcript.set-ით.
+	Transcribe	ტრანსკრიფცია
+	Extract selected text	არჩეული ტექსტის ამოჭრა
+	Lift selected text	არჩეული ტექსტის ამოღება
+	Remove filler words	ზედმეტი სიტყვების ამოღება
+	Create captions	სუბტიტრების შექმნა
+	Speaker	მოლაპარაკე
+	Box	ყუთი
+	Align	სწორება
+	Align left	მარცხნივ სწორება
+	Align center	ცენტრში სწორება
+	Align right	მარჯვნივ სწორება
+	Position	პოზიცია
+	Position: top	პოზიცია: ზემოთ
+	Position: middle	პოზიცია: შუაში
+	Position: bottom	პოზიცია: ქვემოთ
+	(gap)	(შუალედი)
+	Out: {name}	გასვლა: {name}
+	In: {name}	შესვლა: {name}
+	Play Around Edit (Space loops, Shift+K once)	ჭრის გარშემო დაკვრა (Space — ციკლურად, Shift+K — ერთხელ)
+	Trim Backward Many	მორგება უკან, მრავალი კადრი
+	Trim Backward	მორგება უკან
+	Apply Default Transitions	ნაგულისხმევი გადასვლების გამოყენება
+	Apply Default Transitions to Selection (Shift+D)	ნაგულისხმევი გადასვლების გამოყენება არჩეულზე (Shift+D)
+	Trim Forward	მორგება წინ
+	Trim Forward Many	მორგება წინ, მრავალი კადრი
+	Exit Trim Mode	მორგების რეჟიმიდან გასვლა
+	Voice-over record (right-click: Voice-Over Record Settings…)	დიქტორის ჩაწერა (მარჯვენა დაწკაპუნება: დიქტორის ჩაწერის პარამეტრები…)
+	Voice-Over Record Settings…	დიქტორის ჩაწერის პარამეტრები…
+	Recording voice-over…	მიმდინარეობს დიქტორის ჩაწერა…
+	Voice-over recorded: {p}	დიქტორის ჩანაწერი შენახულია: {p}
+	Voice-over recording stopped (nothing recorded)	დიქტორის ჩაწერა შეწყდა (არაფერი ჩაწერილა)
+	Post-roll	დასრულების დაკვრა
+	● Recording	● ჩაწერა
+	Voice-Over Record Settings	დიქტორის ჩაწერის პარამეტრები
+	Source:	წყარო:
+	Default Input	ნაგულისხმევი შესასვლელი
+	Input:	შესასვლელი:
+	Channel {n}	არხი {n}
+	Countdown Sound Cues	უკუთვლის ხმოვანი სიგნალები
+	Pre-roll:	წინასწარი დაკვრა:
+	 seconds	წამი
+	Post-roll:	დასრულების დაკვრა:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	დაკვრა იწყება დაკვრის მაჩვენებლამდე (ან შესვლის წერტილამდე) წინასწარი დაკვრის დროით; როცა შესვლა/გასვლა მონიშნულია, ჩაწერა იწყება და მთავრდება იმ წერტილებზე.
+	Effect	ეფექტი
+	Clip Fx Editor	კლიპის ეფექტების რედაქტორი
+	Track Fx Editor	ტრეკის ეფექტების რედაქტორი
+	Master Gain	მთავარი გაძლიერება
+	Reset	ჩამოყრა
+	Band {n}	ზოლი {n}
+	Solo	სოლო
+	Bypass	შემოვლა
+	Thr	ზღვ.
+	Ratio	თანაფარდობა
+	Att	შეტ.
+	Rel	გათ.
+	Gain	გაძლიერება
+	Output Gain	გამოსვლის გაძლიერება
+	Limiter	ლიმიტერი
+	Link Channels	არხების დაკავშირება
+	Limiter Threshold	ლიმიტერის ზღვარი
+	Limiter Release	ლიმიტერის გათავისუფლება
+	Auto Gate	ავტომატური გეითი
+	Threshold	ზღვარი
+	Attack	შეტევა
+	Release	გათავისუფლება
+	Hold	დაკავება
+	Compressor	კომპრესორი
+	Auto Makeup	ავტომატური კომპენსაცია
+	Makeup	კომპენსაცია
+	Expander	ექსპანდერი
+	Soft Clip	რბილი შეკვეცა
+	(no sequences)	(მიმდევრობები არ არის)
+	(no clips)	(კლიპები არ არის)
+	Show Transport Controls	დაკვრის ღილაკების ჩვენება
+	Loop	ციკლი
+	Multi-Camera Audio Follows Video	მრავალკამერიანი აუდიო მიჰყვება ვიდეოს
+	Multi-Camera Record	მრავალკამერიანი ჩაწერა
+	Multi-Camera Selection Top Down	მრავალკამერიანი არჩევა ზემოდან ქვემოთ
+	Show Multi-Camera Preview Monitor	მრავალკამერიანი გადახედვის მონიტორის ჩვენება
+	Auto-Adjust Multi-Camera Playback Quality	მრავალკამერიანი დაკვრის ხარისხის ავტომატური რეგულირება
+	Transmit Multi-Camera View	მრავალკამერიანი ხედის გადაცემა
+	Multi-Camera Layout	მრავალკამერიანი განლაგება
+	Automatic	ავტომატური
+	Edit Cameras…	კამერების რედაქტირება…
+	Add Marker (M)	მარკერის დამატება (M)
+	Mark In (I)	შესვლის წერტილის მონიშვნა (I)
+	Mark Out (O)	გასვლის წერტილის მონიშვნა (O)
+	Go to In (Shift+I)	გადასვლა შესვლის წერტილზე (Shift+I)
+	Step Back 1 Frame (Left)	ერთი კადრით უკან (Left)
+	Play-Stop Toggle (Space)	დაკვრა/გაჩერება (Space)
+	Step Forward 1 Frame (Right)	ერთი კადრით წინ (Right)
+	Go to Out (Shift+O)	გადასვლა გასვლის წერტილზე (Shift+O)
+	Insert (,)	ჩასმა (,)
+	Overwrite (.)	გადაწერა (.)
+	Export Frame (Shift+E)	კადრის ექსპორტი (Shift+E)
+	Lift (;)	ამოღება (;)
+	Extract (')	ამოჭრა (')
+	Export Frame: use Export mode (M6)	კადრის ექსპორტი: გამოიყენეთ ექსპორტის რეჟიმი (M6)
+	Button Editor	ღილაკების რედაქტორი
+	More transport controls	დაკვრის სხვა ღილაკები
+	Multi-Camera Record on	მრავალკამერიანი ჩაწერა: ჩართულია
+	Multi-Camera Record off	მრავალკამერიანი ჩაწერა: გამორთულია
+	{first} - Merged	{first} - შერწყმული
+	{first} Multicam	{first} მრავალკამერიანი
+	In Points	შესვლის წერტილები
+	Out Points	გასვლის წერტილები
+	Clip Marker	კლიპის მარკერი
+	Audio	აუდიო
+	Merge Clips	კლიპების შერწყმა
+	Create Multi-Camera Source Sequence	მრავალკამერიანი წყარო-მიმდევრობის შექმნა
+	Synchronize Clips	კლიპების სინქრონიზაცია
+	Clip Name:	კლიპის სახელი:
+	Sequence Name:	მიმდევრობის სახელი:
+	{n} clip(s): {names}	{n} კლიპი: {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	არჩეულია {n} კლიპი; საცნობარო ტრეკზე მდებარე კლიპი ადგილზე რჩება.
+	Synchronize Point	სინქრონიზაციის წერტილი
+	Ignore Hours	საათების იგნორირება
+	first marker	პირველი მარკერი
+	Offset Audio by:	აუდიოს წანაცვლება:
+	Offset:	წანაცვლება:
+	 frames	კადრი
+	Reference track:	საცნობარო ტრეკი:
+	lowest (V1…)	ყველაზე დაბალი (V1…)
+	Remove Audio from AV Clip	აუდიოს მოცილება AV კლიპიდან
+	Camera 1	კამერა 1
+	All Cameras	ყველა კამერა
+	Switch Audio	აუდიოს გადართვა
+	Camera Names	კამერების სახელები
+	Clip Names	კლიპების სახელები
+	Enumerate Cameras	კამერების დანომვრა
+	Camera Angle Metadata	კამერის რაკურსის მეტამონაცემები
+	Move source clips to Processed Clips bin	წყარო-კლიპების გადატანა დამუშავებული კლიპების ბინში
+	Synchronized {n} clip group(s)	სინქრონიზებულია {n} კლიპის ჯგუფი
+	Merged clip created	შერწყმული კლიპი შეიქმნა
+	Multi-camera source sequence with {n} camera(s)	მრავალკამერიანი წყარო-მიმდევრობა {n} კამერით
+	No multi-camera clip at the playhead	დაკვრის მაჩვენებელთან მრავალკამერიანი კლიპი არ არის
+	Camera {n} — {name}	კამერა {n} — {name}
+	Page {page} of {pages}	გვერდი {page} / {pages}
+	Previous page	წინა გვერდი
+	Next page	შემდეგი გვერდი
+	Multi-Camera Record On/Off (0)	მრავალკამერიანი ჩაწერა ჩართვა/გამორთვა (0)
+	Record	ჩაწერა
+	Edit Cameras	კამერების რედაქტირება
+	Cameras shown in the Multi-Camera view (uncheck to hide).	კამერები, რომლებიც ჩანს მრავალკამერიან ხედში (გასაუჩინარებლად მოხსენით მონიშვნა).
+	Recorded {n} multi-camera cut(s)	ჩაწერილია {n} მრავალკამერიანი ჭრა
+	Clamp Signal	სიგნალის შეზღუდვა
+	Presets	პრესეტები
+	Parade ({kind})	პარადი ({kind})
+	Waveform ({kind})	ტალღური ფორმა ({kind})
+	Parade Type	პარადის ტიპი
+	Waveform Type	ტალღური ფორმის ტიპი
+	Vectorscope Targets	ვექტორსკოპის სამიზნეები
+	Colour Space	ფერთა სივრცე
+	Brightness	სიკაშკაშე
+	Signal Scale	სიგნალის მასშტაბი
+	Histogram	ჰისტოგრამა
+	Paste Attributes	ატრიბუტების ჩასმა
+	Remove Attributes	ატრიბუტების წაშლა
+	New Offline File	ახალი ოფლაინ ფაილი
+	Nested Sequence Name	ჩადგმული მიმდევრობის სახელი
+	Make Subclip	ქვეკლიპის შექმნა
+	Edit Subclip	ქვეკლიპის რედაქტირება
+	Modify Clip: Audio Channels	კლიპის შეცვლა: აუდიოარხები
+	Modify Clip: Timecode	კლიპის შეცვლა: ტაიმკოდი
+	Frame Hold Options	კადრის შეჩერების პარამეტრები
+	Field Options	ველების პარამეტრები
+	Save Project	პროექტის შენახვა
+	Motion	მოძრაობა
+	Opacity	გაუმჭვირვალობა
+	Time Remapping	დროის გადანაწილება
+	Channel Volume	არხის ხმის დონე
+	In Point	შესვლის წერტილი
+	Out Point	გასვლის წერტილი
+	Playhead	დაკვრის მაჩვენებელი
+	Source Timecode	წყაროს ტაიმკოდი
+	Sequence Time	მიმდევრობის დრო
+	Video Attributes	ვიდეოატრიბუტები
+	Audio Attributes	აუდიოატრიბუტები
+	No effects	ეფექტები არ არის
+	Scale Attribute Times	ატრიბუტების დროის მასშტაბირება
+	File Name:	ფაილის სახელი:
+	Tape Name:	ლენტის სახელი:
+	Contains:	შეიცავს:
+	Video	ვიდეო
+	Width:	სიგანე:
+	Height:	სიმაღლე:
+	Frame Rate:	კადრების სიხშირე:
+	Media Start:	მედიის დასაწყისი:
+	Subclip: {name}	ქვეკლიპი: {name}
+	Start:	დასაწყისი:
+	End:	დასასრული:
+	Restrict Trims To Subclip Boundaries	მორგების შეზღუდვა ქვეკლიპის საზღვრებით
+	Convert to Master Clip	მთავარ კლიპად გადაქცევა
+	Clip Channel Format:	კლიპის არხების ფორმატი:
+	Number of Audio Clips:	აუდიოკლიპების რაოდენობა:
+	Media Source Channels	მედიის წყაროს არხები
+	Ch. {n}	არხი {n}
+	Clip {n}	კლიპი {n}
+	Source channels the selected audio clips play:	წყარო-არხები, რომლებსაც არჩეული აუდიოკლიპები უკრავს:
+	Set Timecode:	ტაიმკოდის დაყენება:
+	Use the file's timecode	ფაილის ტაიმკოდის გამოყენება
+	Hold On	შეჩერება
+	Timecode:	ტაიმკოდი:
+	Hold Filters	ფილტრების შეჩერება
+	Reverse Field Dominance	ველების დომინირების შებრუნება
+	Processing Options	დამუშავების პარამეტრები
+	None	არცერთი
+	Always Deinterlace	ყოველთვის დეინტერლეისინგი
+	Flicker Removal	ციმციმის მოცილება
+	Save changes to “{project_name}” before closing?	შეინახოს ცვლილებები „{project_name}“-ში დახურვამდე?
+	Don't Save	არ შეინახო
+	All media is online.	მთელი მედია ხელმისაწვდომია.
+	{name} (copy)	{name} (ასლი)
+	Offline	ოფლაინ
+	Missing	აკლია
+	Link Media	მედიის დაკავშირება
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} კლიპს ვერ ეპოვნება მედია. მოძებნეთ ისინი, მოიძიეთ საქაღალდეში ან დატოვეთ ოფლაინ.
+	Clip Name	კლიპის სახელი
+	File Name	ფაილის სახელი
+	File Path	ფაილის მისამართი
+	Status	სტატუსი
+	Match file properties:	ფაილის თვისებების შედარება:
+	File Extension	ფაილის გაფართოება
+	Clip ID (fingerprint)	კლიპის ID (თითის ანაბეჭდი)
+	Duration	ხანგრძლივობა
+	Media Start	მედიის დასაწყისი
+	Frame Size / Rate	კადრის ზომა / სიხშირე
+	Align Timecode	ტაიმკოდის გასწორება
+	Relink others automatically	დანარჩენის ავტომატური ხელახლა დაკავშირება
+	Search in:	ძიება აქ:
+	Browse…	არჩევა…
+	A file dialog is already open	ფაილის დიალოგი უკვე ღიაა
+	Exact name matches only	მხოლოდ სახელის ზუსტი დამთხვევა
+	No candidates yet — Search a folder or Locate the file.	კანდიდატები ჯერ არ არის — მოიძიეთ საქაღალდეში ან მიუთითეთ ფაილი.
+	✔ same file	✔ იგივე ფაილი
+	✔ matches	✔ ემთხვევა
+	✖ different file	✖ განსხვავებული ფაილი
+	Preview	წინასწარი ნახვა
+	Offline All	ყველას ოფლაინად გადაქცევა
+	Locate…	მითითება…
+	Linked {n} clip(s)	დაკავშირებულია {n} კლიპი
+	Nothing found with that name.	ამ სახელით არაფერი მოიძებნა.
+	Make Offline	ოფლაინად გადაქცევა
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	{n} არჩეული კლიპის ოფლაინად გადაქცევა. მათ ადგილას ოფლაინ დაფა გამოჩნდება, სანამ ხელახლა არ დააკავშირებთ.
+	Media files remain on disk	მედიაფაილები დისკზე რჩება
+	Media files are deleted	მედიაფაილები იშლება
+	Create Proxies	პროქსი ფაილების შექმნა
+	{n} clip(s) selected.	არჩეულია {n} კლიპი.
+	Format and size	ფორმატი და ზომა
+	Destination	დანიშნულება
+	Next to the original media, in a Proxies folder	ორიგინალი მედიის გვერდით, Proxies საქაღალდეში
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	პროქსი ფაილები იქმნება ფონურად და მზადყოფნისას მიმაგრდება. ექსპორტი ყოველთვის სრული გარჩევადობის მედიას იყენებს.
+	Creating {n} proxy file(s)…	იქმნება {n} პროქსი ფაილი…
+	Project Manager	პროექტის მმართველი
+	Sequences	მიმდევრობები
+	Resulting Project	შედეგად მიღებული პროექტი
+	Collect Files and Copy to New Location	ფაილების შეგროვება და ახალ ადგილას კოპირება
+	Consolidate and Transcode	გაერთიანება და ტრანსკოდირება
+	Options	პარამეტრები
+	Exclude Unused Clips	გამოუყენებელი კლიპების გამორიცხვა
+	Include Handles:	სამარაგო კადრების ჩართვა:
+	Include Proxies	პროქსი ფაილების ჩართვა
+	Include Preview Files	გადახედვის ფაილების ჩართვა
+	Destination Path	დანიშნულების მისამართი
+	Disk space: original {original} · resulting {result} ({n} files)	დისკის სივრცე: ორიგინალი {original} · შედეგი {result} ({n} ფაილი)
+	Disk space: —	დისკის სივრცე: —
+	Calculate	გამოთვლა
+	Project Manager: writing {path}	პროექტის მმართველი: იწერება {path}
+	Timeline: (no sequences)	დროის ხაზი: (მიმდევრობები არ არის)
+	Browse	დათვალიერება
+	Select audio clips, then click a preset to apply it.	აირჩიეთ აუდიოკლიპები, შემდეგ დააწკაპუნეთ პრესეტზე გამოსაყენებლად.
+	{name} (user)	{name} (მომხმარებლის)
+	Select audio clips to edit them here	აირჩიეთ აუდიოკლიპები აქ სარედაქტიროდ
+	Multiple Clips Selected	არჩეულია რამდენიმე კლიპი
+	The selected clips have different audio types. Assign one type to edit them together.	არჩეულ კლიპებს განსხვავებული აუდიოტიპები აქვთ. მათი ერთად სარედაქტიროდ მიანიჭეთ ერთი ტიპი.
+	Assign an audio type to the selection:	არჩეულს მიანიჭეთ აუდიოტიპი:
+	Clear Audio Type	აუდიოტიპის გასუფთავება
+	Preset:	პრესეტი:
+	(Custom)	(საკუთარი)
+	Preset name	პრესეტის სახელი
+	Reduce Noise	ხმაურის შემცირება
+	Reduce Rumble	გრუხუნის შემცირება
+	DeHum	DeHum
+	DeEss	DeEss
+	Reduce Reverb	რევერბერაციის შემცირება
+	Dynamics	დინამიკა
+	EQ	EQ
+	Enhance Speech	მეტყველების გაუმჯობესება
+	Low Tone	დაბალი ტონი
+	High Tone	მაღალი ტონი
+	Mix	მიქსი
+	Reverb	რევერბერაცია
+	Stereo Width	სტერეოს სიგანე
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	მუსიკის რემიქსი სასურველ ხანგრძლივობამდე ჯერ ხელმისაწვდომი არ არის. ამის ნაცვლად მოჭერით კლიპი და დაამატეთ ჯვარედინი გადასვლა.
+	Pan	პანორამა
+	Auto-Match	ავტომატური დამთხვევა
+	Not matched yet	ჯერ არ არის დამთხვეული
+	Matches each of the {n} clips on its own.	თითოეულ {n} კლიპს ცალ-ცალკე ამთხვევს.
+	Duck against:	ხმის დაწევა:
+	Untagged	უტეგო
+	Sensitivity	მგრძნობელობა
+	Reduce By	შემცირება:
+	Fades	ჩაქრობა/აჩქარება
+	Generate Keyframes	საკვანძო კადრების გენერაცია
+	Clip Volume	კლიპის ხმის დონე
+	(no clip selected)	(კლიპი არჩეული არ არის)
+	Master · {name}	მთავარი · {name}
+	Add Color Grading to clip	ფერთა კორექციის დამატება კლიპზე
+	Input LUT	შესასვლელი LUT
+	Color	ფერი
+	Temperature	ტემპერატურა
+	Tint	ტონირება
+	Saturation	გაჯერება
+	Exposure	ექსპოზიცია
+	Contrast	კონტრასტი
+	Highlights	ღია ტონები
+	Shadows	ჩრდილები
+	Whites	თეთრები
+	Blacks	შავები
+	HDR	HDR
+	HDR White	HDR თეთრი
+	HDR Specular	HDR ბრჭყვიალა
+	Look	ლუქი
+	Look LUT	ლუქის LUT
+	Intensity	ინტენსივობა
+	Adjustments	კორექტირება
+	Faded Film	გაცრეცილი ფირი
+	Sharpen	გამკვეთრება
+	Vibrance	სიხალასე
+	RGB Curves	RGB მრუდები
+	HDR Range	HDR დიაპაზონი
+	Hue Saturation Curves	ტონისა და ინტენსივობის მრუდები
+	Hue vs Sat	ტონი / ინტენსივობა
+	Hue vs Hue	ტონი / ტონი
+	Hue vs Luma	ტონი / სიკაშკაშე
+	Luma vs Sat	სიკაშკაშე / ინტენსივობა
+	Sat vs Sat	ინტენსივობა / ინტენსივობა
+	Midtones	შუალედური ტონები
+	Key	გასაღები
+	Hue	ფერის ტონი
+	Hue Range	ტონის დიაპაზონი
+	Saturation Min	ინტენსივობის მინიმუმი
+	Luma Min	სიკაშკაშის მინიმუმი
+	Luma Max	სიკაშკაშის მაქსიმუმი
+	Soften	დარბილება
+	Show Mask	ნიღბის ჩვენება
+	Off	გამორთული
+	Color/Gray	ფერადი/ნაცრისფერი
+	Color/Black	ფერადი/შავი
+	White/Black	თეთრი/შავი
+	Refine	დაზუსტება
+	Denoise	ხმაურის მოცილება
+	Blur	გაბუნდოვნება
+	Correction	კორექცია
+	Hue Shift	ტონის წანაცვლება
+	Midpoint	შუა წერტილი
+	Roundness	სიმრგვალე
+	Feather	გარდამავალი არე
+	LUT	LUT
+	Color Match	ფერთა დამთხვევა
+	Reference	საცნობარო
+	Face Detection (protect skin tones)	სახის აღმოჩენა (კანის ტონების დაცვა)
+	Apply Match	დამთხვევის გამოყენება
+	Create ellipse mask	ელიფსური მასკის შექმნა
+	Create 4-point polygon mask	4-წერტილიანი მრავალკუთხა მასკის შექმნა
+	Free draw bezier	თავისუფალი ბეზიეს ხაზვა
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	დააწკაპუნეთ პროგრამის მონიტორზე მასკის წერტილების დასასმელად (მრუდებისთვის გადაათრიეთ); დასახურად დააწკაპუნეთ პირველ წერტილზე ან დააჭირეთ Enter-ს
+	Delete Mask	ნიღბის წაშლა
+	Inverted	შებრუნებული
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	გადათრევა: გადაადგილება · Alt+დაწკაპუნება: გლუვი/კუთხე · Cmd+დაწკაპუნება: წაშლა
+	Track selected mask backward	არჩეული მასკის თვალყურის დევნება უკან
+	Track selected mask backward 1 frame	არჩეული მასკის თვალყურის დევნება უკან 1 კადრით
+	Track selected mask forward 1 frame	არჩეული მასკის თვალყურის დევნება წინ 1 კადრით
+	Track selected mask forward	არჩეული მასკის თვალყურის დევნება წინ
+	Stop tracking	თვალყურის დევნების შეჩერება
+	Tracking method: {method}	თვალყურის დევნების მეთოდი: {method}
+	Composite	კომპოზიტი
+	Comparison	შედარება
+	Video and Waveform	ვიდეო და ტალღური ფორმა
+	System Default	სისტემის ნაგულისხმევი
+	Default location	ნაგულისხმევი მდებარეობა
+	Font family	შრიფტის ოჯახი
+	Label Colors	ეტიკეტების ფერები
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	მონიტორებისა და მინიატურებისთვის შენახული გაშიფრული კადრები: {used} / {budget}.
+	Toma keeps the rest of the RAM free for other applications.	Toma დანარჩენ RAM-ს სხვა აპლიკაციებისთვის ტოვებს თავისუფალს.
+	not available in this session	ამ სესიაში მიუწვდომელია
+	Currently: {loc} — {files} file(s), {size}	ამჟამად: {loc} — {files} ფაილი, {size}
+	 ({ch} output channels)	({ch} გამოსასვლელი არხი)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	პროგრამის მარცხენა → მოწყობილობის გამოსასვლელი {l}, მარჯვენა → მოწყობილობის გამოსასვლელი {r}{dev}. მოწყობილობის არხებზე მეტი გამოსასვლელი გადადის 1-სა და 2-ზე.
+	Auto-saves go to: {dir}	ავტომატური შენახვა ინახება აქ: {dir}
+	Recovery copy: {dir}	აღდგენის ასლი: {dir}
+	Last auto-save {a} · last recovery copy {j}	ბოლო ავტომატური შენახვა {a} · ბოლო აღდგენის ასლი {j}
+	Last auto-save {a}	ბოლო ავტომატური შენახვა {a}
+	Last recovery copy {j}	ბოლო აღდგენის ასლი {j}
+	Remove Media Cache Files	მედიის ქეშის ფაილების წაშლა
+	Deleted {n} file(s), {size}.	წაიშალა {n} ფაილი, {size}.
+	Reset…	გადატვირთვა…
+	Source · {name}	წყარო · {name}
+	Reset Effect	ეფექტის გადატვირთვა
+	Reset Parameter	პარამეტრის გადატვირთვა
+	Save Preset…	პრესეტის შენახვა…
+	Custom Setup	საკუთარი კონფიგურაცია
+	Edit…	რედაქტირება…
+	Show graphs	გრაფიკების ჩვენება
+	Toggle animation	ანიმაციის ჩართვა/გამორთვა
+	Eyedropper (pick a color from the Program monitor)	პიპეტი (აირჩიეთ ფერი პროგრამის მონიტორიდან)
+	Eyedropper: no picture to sample	პიპეტი: ასაღები გამოსახულება არ არის
+	Add/Remove Keyframe	საკვანძო კადრის დამატება/წაშლა
+	Linear	წრფივი
+	Bezier	ბეზიე
+	Auto Bezier	ავტომატური ბეზიე
+	Continuous Bezier	უწყვეტი ბეზიე
+	Ease In	შემსუბუქებული შესვლა
+	Ease Out	შემსუბუქებული გასვლა
+	Select a clip to grade	აირჩიეთ კლიპი ფერთა კორექციისთვის
+	Select a clip to see its properties	აირჩიეთ კლიპი მისი თვისებების სანახავად
+	Anchor point	საკვანძო წერტილი
+	Rotation	შემობრუნება
+	Level	დონე
+	Speed {n}%	სიჩქარე {n}%
+	Value	მნიშვნელობა
+	Velocity	სიჩქარე
+	Default	ნაგულისხმევი
+	Custom ({n} points)	საკუთარი ({n} წერტილი)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	აირჩიეთ გრაფიკის კლიპი ან გამოიყენეთ ტექსტის ხელსაწყო (T) პროგრამის მონიტორზე
+	Create new graphic	ახალი გრაფიკის შექმნა
+	New Text Layer	ახალი ტექსტური ფენა
+	New Text	ახალი ტექსტი
+	New Rectangle	ახალი მართკუთხედი
+	New Ellipse	ახალი ელიფსი
+	Delete Layer	შრის წაშლა
+	Select a layer to edit its properties.	აირჩიეთ ფენა მისი თვისებების სარედაქტიროდ.
+	Align Left	მარცხნივ გასწორება
+	Align Center Horizontally	ჰორიზონტალური ცენტრირება
+	Align Right	მარჯვნივ გასწორება
+	Align Top	ზევით გასწორება
+	Align Center Vertically	ვერტიკალური ცენტრირება
+	Align Bottom	ქვევით გასწორება
+	Font	შრიფტი
+	Font Style	შრიფტის სტილი
+	Font Size	შრიფტის ზომა
+	Alignment	სწორება
+	Left Align Text	ტექსტის მარცხნივ გასწორება
+	Center Align Text	ტექსტის ცენტრში გასწორება
+	Right Align Text	ტექსტის მარჯვნივ გასწორება
+	Justify	ორმხრივი სწორება
+	Tracking	ტრეკინგი
+	Leading	სტრიქონთა დაშორება
+	Baseline Shift	საბაზისო ხაზის წანაცვლება
+	Text Box Width	ტექსტური ყუთის სიგანე
+	Style	სტილი
+	Faux Bold	ხელოვნური გამუქება
+	Faux Italic	ხელოვნური დახრა
+	All Caps	მთავრული
+	Small Caps	პატარა მთავრული
+	Underline	ხაზგასმული
+	Strikethrough	გადახაზული
+	OpenType	OpenType
+	Kerning	კერნინგი
+	Ligatures	ლიგატურები
+	Shape	ფიგურა
+	Size	ზომა
+	Corner Radius	კუთხის რადიუსი
+	Polygon Sides	მრავალკუთხედის გვერდები
+	Fill	შევსება
+	Stroke	კონტური
+	Stroke 2	კონტური 2
+	Background	ფონი
+	   Opacity	გამჭვირვალობა
+	   Size	ზომა
+	   Corner Radius	კუთხის რადიუსი
+	Shadow	ჩრდილი
+	   Angle	კუთხე
+	   Distance	მანძილი
+	   Blur	გაბუნდოვანება
+	Search templates	შაბლონების ძიება
+	All Categories	ყველა კატეგორია
+	Install…	ინსტალაცია…
+	Install Motion Graphics Template (.fcgt)	მოძრავი გრაფიკის შაბლონის ინსტალაცია (.fcgt)
+	No templates match.	შაბლონები არ მოიძებნა.
+	{category} · My Template	{category} · ჩემი შაბლონი
+	Apply	გამოყენება
+	Remove	წაშლა
+	{n} editable properties	{n} რედაქტირებადი თვისება
+	   Template: {name}	შაბლონი: {name}
+	Intro Duration	შესავლის ხანგრძლივობა
+	Outro Duration	დასკვნის ხანგრძლივობა
+	Roll	გორვა
+	Start Off Screen	დაწყება ეკრანის გარედან
+	End Off Screen	დასრულება ეკრანის გარეთ
+	Preroll	წინასწარი გორვა
+	Postroll	შემდგომი გორვა
+	Video Frame	ვიდეოკადრი
+	Pin To	მიმაგრება:
+	Pinned Edges	მიმაგრებული კიდეები
+	Toma Graphics Template	Toma-ს გრაფიკის შაბლონი
+	{n} Font	{n} შრიფტი
+	{n} Size	{n} ზომა
+	{n} Color	{n} ფერი
+	{n} Position	{n} პოზიცია
+	Show {n}	{n}-ის ჩვენება
+	My Templates	ჩემი შაბლონები
+	Export As Motion Graphics Template	ექსპორტი მოძრავი გრაფიკის შაბლონად
+	Category:	კატეგორია:
+	Editable properties:	რედაქტირებადი თვისებები:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	შენახულია როგორც Toma-ს გრაფიკის შაბლონი (.fcgt) თქვენს შაბლონების საქაღალდეში.
+	Exported graphics template to {path}	გრაფიკის შაბლონი ექსპორტირებულია: {path}
+	Replace Fonts in Projects	შრიფტების ჩანაცვლება პროექტებში
+	Fonts used in the project:	პროექტში გამოყენებული შრიფტები:
+	{f} (missing)	{f} (არ არის)
+	Replace:	ჩანაცვლება:
+	Replaced {n} font uses	ჩანაცვლებულია შრიფტის {n} გამოყენება
+	Show/Hide Effects and Sends	ეფექტებისა და გაგზავნების ჩვენება/დამალვა
+	Audio Track Mixer menu	აუდიოტრეკების მიქსერის მენიუ
+	Show/Hide Tracks…	ტრეკების ჩვენება/დამალვა…
+	Meter Input(s) Only	მხოლოდ შესასვლელის მეტრი
+	Show/Hide Tracks	ტრეკების ჩვენება/დამალვა
+	Show All	ყველას ჩვენება
+	Post-Fader	ფეიდერის შემდეგ
+	Remove Effect	ეფექტის წაშლა
+	Fill the slots above first	ჯერ შეავსეთ ზემოთ მდებარე სლოტები
+	pre 	წინ
+	Pre-Fader	ფეიდერამდე
+	Mute Send	გაგზავნის დადუმება
+	Remove Send	გაგზავნის წაშლა
+	New Submix	ახალი სუბმიქსი
+	Pan / balance (drag; double-click: centre)	პანორამა / ბალანსი (გადათრევა; ორმაგი დაწკაპუნება: ცენტრი)
+	Solo safe	სოლოსგან დაცული
+	Enable track for recording	ტრეკის ჩართვა ჩასაწერად
+	Volume (drag; double-click: 0 dB)	ხმის დონე (გადათრევა; ორმაგი დაწკაპუნება: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	5.1 პანორამერი (გადაათრიეთ წერტილი; ორმაგი დაწკაპუნება: წინა ცენტრი)
+	Center	ცენტრი
+	Go to In Point	გადასვლა შესვლის წერტილზე
+	Go to Out Point	გადასვლა გასვლის წერტილზე
+	Play In to Out	დაკვრა შესვლიდან გასვლამდე
+	Record (voice-over on the record-enabled track)	ჩაწერა (დიქტორის ჩანაწერი ჩაწერისთვის ჩართულ ტრეკზე)
+	Write keyframes	საკვანძო კადრების ჩაწერა
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	ფანჯრის დახატვისას რაღაც შეფერხდა. თქვენი პროექტი ჯერ კიდევ ღიაა; დაზღვევისთვის შეინახეთ.
+	Continue	გაგრძელება
+	Go Back	უკან
+	Go Forward	წინ
+	Up One Level	ერთი დონით ზევით
+	File Types Displayed	ნაჩვენები ფაილის ტიპები
+	List View	სიის ხედი
+	Thumbnail View	ესკიზების ხედი
+	Ingest	ჩატვირთვა
+	Open Ingest Settings	ჩატვირთვის პარამეტრების გახსნა
+	Import as Image Sequence	იმპორტი გამოსახულებების მიმდევრობად
+	{sel} of {total} items selected	არჩეულია {sel} / {total} ელემენტი
+	{total} items	{total} ელემენტი
+	Cannot open {dir}: {e}	{dir}-ის გახსნა ვერ ხერხდება: {e}
+	Favorites	რჩეულები
+	Local Drives	ლოკალური დისკები
+	Network	ქსელი
+	Recent Directories	ბოლო საქაღალდეები
+	  (none)	(არაფერი)
+	Remove from Favorites	რჩეულებიდან ამოშლა
+	Add to Favorites	რჩეულებში დამატება
+	Clear Recent Directories	ბოლო საქაღალდეების გასუფთავება
+	Open In Source Monitor	გახსნა წყაროს მონიტორში
+	Reveal in Finder	Finder-ში ჩვენება
+	Edit Columns…	სვეტების რედაქტირება…
+	Hover Scrub	გადახედვა გადაადგილებით
+	New Media Browser Panel	ახალი მედიაბრაუზერის პანელი
+	Create Folder For Imported Projects	საქაღალდის შექმნა იმპორტირებული პროექტებისთვის
+	Allow Duplicate Media During Project Import	დუბლირებული მედიის დაშვება პროექტის იმპორტისას
+	Refresh	განახლება
+	Edit Columns	სვეტების რედაქტირება
+	Guides	დამხმარე ხაზები
+	(no audio)	(აუდიო არ არის)
+	Generating waveform…	იქმნება ტალღური ფორმა…
+	Reference  {tc}	საცნობარო  {tc}
+	Set	დაყენება
+	Set the reference to the playhead	საცნობაროს დაყენება დაკვრის მაჩვენებელზე
+	Reference: next frame	საცნობარო: შემდეგი კადრი
+	Reference: previous frame	საცნობარო: წინა კადრი
+	RGBA Channels	RGBA არხები
+	Add Guide	მიმმართველის დამატება
+	Save Guides as Template	მიმმართველების შენახვა შაბლონად
+	Manage Guides	მიმმართველების მართვა
+	Orientation:	ორიენტაცია:
+	Vertical	ვერტიკალური
+	Horizontal	ჰორიზონტალური
+	Position:	პოზიცია:
+	No saved guide templates.	შენახული მიმმართველების შაბლონები არ არის.
+	Project: {name}	პროექტი: {name}
+	Bin: {name}	ბინი: {name}
+	Up one level	ერთი დონით ზევით
+	Video Usage: {vu}  Audio Usage: {au}	ვიდეოს გამოყენება: {vu}  აუდიოს გამოყენება: {au}
+	Icon View	ხატულების ხედი
+	Freeform View	თავისუფალი ხედი
+	Sort Icons	ხატულების დალაგება
+	Clear (Delete)	გასუფთავება (Delete)
+	New Item	ახალი ელემენტი
+	New Bin	ახალი ბინი
+	Find	ძებნა
+	Automate to Sequence	მიმდევრობის ავტომატური აწყობა
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	სახელის გადასარქმევად აირჩიეთ ერთი კლიპი (ან დაკავშირებული კლიპი) დროის ხაზზე ან ერთი ელემენტი პროექტის პანელში
+	User Order	მომხმარებლის რიგი
+	Descending	კლებადობით
+	Refresh Project	პროექტის განახლება
+	Reveal Project in Finder…	პროექტის ჩვენება Finder-ში…
+	New Bin From Selection	ახალი ბინი არჩეულიდან
+	New Search Bin	ახალი საძიებო ბინი
+	New Project Shortcut	ახალი პროექტის მალსახმობი
+	List	სია
+	Icon	ხატულა
+	Freeform	თავისუფალი
+	Preview Area	გადახედვის არე
+	Thumbnails	მინიატურები
+	Thumbnails show effects applied	მინიატურებზე ეფექტები ჩანს
+	Thumbnail controls for all pointing devices	მინიატურების მართვა ყველა მაჩვენებელი მოწყობილობისთვის
+	Refresh Sort Order	დალაგების განახლება
+	Metadata Display…	მეტამონაცემების ჩვენება…
+	Save Current View Preset	მიმდინარე ხედის პრესეტის შენახვა
+	Restore View Preset	ხედის პრესეტის აღდგენა
+	Project View Preset {n}	პროექტის ხედის პრესეტი {n}
+	Freeform View Options…	თავისუფალი ხედის პარამეტრები…
+	Media missing	მედია არ არის
+	Unreadable	წაუკითხავი
+	Open in Source Monitor	გახსნა წყაროს მონიტორში
+	Open in Timeline	გახსნა დროის ხაზზე
+	New Sequence From Clip	ახალი მიმდევრობა კლიპიდან
+	Set Poster Frame	პოსტერ-კადრის დაყენება
+	Proxy	პროქსი
+	Open in Place	გახსნა ადგილზე
+	Open in New Tab	გახსნა ახალ ჩანართში
+	Open in New Window	გახსნა ახალ ფანჯარაში
+	{n} items	{n} ელემენტი
+	Stack	დაწყობა
+	Unstack	დაწყობის გაუქმება
+	Clip Size	კლიპის ზომა
+	Larger	უფრო დიდი
+	Smaller	უფრო პატარა
+	Align to Grid	ბადეზე გასწორება
+	Reset to Grid	ბადეზე დაბრუნება
+	Save Arrangement…	განლაგების შენახვა…
+	Restore Arrangement	განლაგების აღდგენა
+	Delete Arrangement	განლაგების წაშლა
+	Drop media here to create sequence.	გადმოაგდეთ მედია აქ მიმდევრობის შესაქმნელად.
+	Double-click a sequence in the Project panel to open it here.	გასახსნელად ორჯერ დააწკაპუნეთ მიმდევრობაზე პროექტის პანელში.
+	Open Demo Project	დემო პროექტის გახსნა
+	Insert and overwrite sequences as nests or individual clips	მიმდევრობების ჩასმა და გადაწერა ჩადგმულებად ან ცალკეულ კლიპებად
+	Snap in Timeline (S)	დროის ხაზზე მიმაგრება (S)
+	Caption track options	სუბტიტრების ტრეკის პარამეტრები
+	Timeline Display Settings	დროის ხაზის ჩვენების პარამეტრები
+	Show Video Thumbnails	ვიდეოს მინიატურების ჩვენება
+	Head	თავი
+	Head and Tail	თავი და ბოლო
+	Continuous	უწყვეტი
+	Show Audio Waveform	აუდიოს ტალღური ფორმის ჩვენება
+	Expand All Tracks	ყველა ტრეკის გაშლა
+	Minimize All Tracks	ყველა ტრეკის ჩაკეცვა
+	Unrendered: should play back in real time	არარენდერირებული: უნდა უკრავდეს რეალურ დროში
+	Unrendered: render to play back in real time	არარენდერირებული: რეალურ დროში დასაკრავად საჭიროა რენდერი
+	Rendered preview	რენდერირებული გადახედვა
+	✓ Enable	✓ ჩართვა
+	Unlink	კავშირის გაწყვეტა
+	(Default)	(ნაგულისხმევი)
+	(RGB) Gamma	(RGB) გამა
+	(RGB) Input Black Level	(RGB) შესასვლელი შავის დონე
+	(RGB) Input White Level	(RGB) შესასვლელი თეთრის დონე
+	(RGB) Output Black Level	(RGB) გამოსასვლელი შავის დონე
+	(RGB) Output White Level	(RGB) გამოსასვლელი თეთრის დონე
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	10-ბიტიანი შავი წერტილი
+	10 Bit White Point	10-ბიტიანი თეთრი წერტილი
+	105mm Prime	105 მმ ფიქსი
+	29.97 fps Drop-Frame	29.97 fps დროპ-ფრეიმი
+	29.97 fps Non Drop-Frame	29.97 fps ნონ-დროპ-ფრეიმი
+	35mm Prime	35 მმ ფიქსი
+	3D Roll	3D გორვა
+	3D Rotate	3D ბრუნვა
+	3D Spin	3D ტრიალი
+	3D Spinback	3D უკუტრიალი
+	4-Color Gradient	4-ფერიანი გრადიენტი
+	5.1 Media	5.1 მედია
+	5.1 Mixdown Type	5.1 მიქსდაუნის ტიპი
+	50-300mm Zoom	50-300 მმ ზუმი
+	59.94 fps Drop-Frame	59.94 fps დროპ-ფრეიმი
+	59.94 fps Non Drop-Frame	59.94 fps ნონ-დროპ-ფრეიმი
+	ASC CDL	ASC CDL
+	Accessible color contrast	ფერთა ხელმისაწვდომი კონტრასტი
+	Animate zoom, scrolling and menus	ზუმის, გადახვევისა და მენიუების ანიმაცია
+	Action-Safe Margin	მოქმედების უსაფრთხო ველი
+	Active Monitor	აქტიური მონიტორი
+	Add	დამატება
+	Add tracks automatically when editing source clips onto the Timeline	ტრეკების ავტომატური დამატება, როცა წყარო-კლიპები დროის ხაზზე იდება
+	Place files dropped onto the Timeline directly on the Timeline	დროის ხაზზე გადმოგდებული ფაილების პირდაპირ დროის ხაზზე განთავსება
+	1 file	1 ფაილი
+	{n} files	{n} ფაილი
+	Additional Scale	დამატებითი მასშტაბი
+	Additive Dissolve	დამატებითი გადაფარვა
+	Additive Dissolve (Legacy)	დამატებითი გადაფარვა (ძველი ვერსია)
+	Adjust	რეგულირება
+	Advanced	დამატებითი
+	Aggressive	აგრესიული
+	Align and Transform	გასწორება და გარდაქმნა
+	All lines	ყველა ხაზი
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	არჩევის ხელსაწყოს უფლება, აირჩიოს გორვისა და ტალღური მორგება მოდიფიკატორის გარეშე
+	Allow current tool to change trim type of previously selected edit point	მიმდინარე ხელსაწყოს უფლება, შეცვალოს ადრე არჩეული ჭრის წერტილის მორგების ტიპი
+	Allow duplicate media during project import	დუბლირებული მედიის დაშვება პროექტის იმპორტისას
+	Alpha Adjust	ალფას რეგულირება
+	Alpha Blurriness	ალფას გაბუნდოვანება
+	Alpha Channel	ალფა არხი
+	Alpha Glow	ალფა ნათება
+	Always import embedded CEA-708 closed captions with wide aspect.	ჩაშენებული CEA-708 დახურული სუბტიტრების იმპორტი ყოველთვის ფართო ფორმატით.
+	Always override audio tags	აუდიოტეგების ყოველთვის გადაფარვა
+	Ambience	გარემო
+	Ambience Intensity	გარემოს ინტენსივობა
+	Ambience Light Color	გარემოს განათების ფერი
+	Amount of Noise	ხმაურის რაოდენობა
+	Amount to Decolor	გაუფერულების რაოდენობა
+	Amount to Tint	შეფერვის რაოდენობა
+	Amplifier	გამაძლიერებელი
+	Amplify	გაძლიერება
+	Amplitude	ამპლიტუდა
+	Amplitude and Compression	ამპლიტუდა და კომპრესია
+	Analog	ანალოგური
+	Analog Delay	ანალოგური დაყოვნება
+	Analyze all imported media to search for visuals or audio	ყველა იმპორტირებული მედიის გაანალიზება ვიზუალური ან აუდიოშიგთავსის საძიებლად
+	Anamorphic	ანამორფული
+	Anchor	ღუზა
+	Anchor Point	საკვანძო წერტილი
+	Angle	კუთხე
+	Animation	ანიმაცია
+	Anti-aliasing Quality	ანტიალიასინგის ხარისხი
+	Anti-flicker Filter	ციმციმის საწინააღმდეგო ფილტრი
+	Antialiasing for Best Quality	ანტიალიასინგი საუკეთესო ხარისხისთვის
+	Asymmetry	ასიმეტრია
+	At Startup	გაშვებისას
+	At playback end, return to beginning when restarting playback	დაკვრის დასრულებისას, ხელახლა დაწყებისას დაბრუნება დასაწყისში
+	Attempt to force hardware to document sample rate	აპარატურისთვის დოკუმენტის სემპლირების სიხშირის იძულებითი დაყენების მცდელობა
+	Audio Codec	აუდიოკოდეკი
+	Audio Duration	აუდიოს ხანგრძლივობა
+	Audio Effects	აუდიოეფექტები
+	Audio Hardware	აუდიო აპარატურა
+	Audio In Point	აუდიოს შესვლის წერტილი
+	Audio Info	აუდიოინფორმაცია
+	Audio Out Point	აუდიოს გასვლის წერტილი
+	Audio Samples	აუდიოსემპლები
+	Audio Time Units	აუდიოს დროის ერთეულები
+	Audio Transition Default Duration	აუდიოგადასვლის ნაგულისხმევი ხანგრძლივობა
+	Audio Transitions	აუდიოგადასვლები
+	Audio Usage	აუდიოს გამოყენება
+	Auto	ავტომატური
+	Auto Align	ავტომატური გასწორება
+	Auto Reframe	ავტომატური გადაკადრება
+	Auto Save	ავტომატური შენახვა
+	Auto Save also saves the current project(s)	ავტომატური შენახვა ასევე ინახავს მიმდინარე პროექტებს
+	Auto-tag audio types in the timeline	აუდიოტიპების ავტომატური მონიშვნა დროის ხაზზე
+	Auto-transcribe all imported clips	ყველა იმპორტირებული კლიპის ავტომატური ტრანსკრიფცია
+	Auto-transcribe only clips in sequences	მხოლოდ მიმდევრობებში არსებული კლიპების ავტომატური ტრანსკრიფცია
+	Automatch Time	ავტომატური დამთხვევის დრო
+	Automatic Click Remover	ავტომატური წკაპების მოცილება
+	Automatically Hide Dependent Clips	დამოკიდებული კლიპების ავტომატური დამალვა
+	Automatically Save Every	ავტომატური შენახვა ყოველ
+	Automatically delete cache files older than	ქეშის ფაილების ავტომატური წაშლა, თუ ისინი უფრო ძველია, ვიდრე
+	Automatically delete oldest cache files when cache exceeds	უძველესი ქეშის ფაილების ავტომატური წაშლა, თუ ქეში აჭარბებს
+	Automatically refresh growing files	მზარდი ფაილების ავტომატური განახლება
+	Automatically resume playback for growing files in Source Monitor	მზარდი ფაილების დაკვრის ავტომატური გაგრძელება წყაროს მონიტორში
+	Automatically save projects	პროექტების ავტომატური შენახვა
+	Automatically transcribe clips	კლიპების ავტომატური ტრანსკრიფცია
+	Automation Keyframe Optimization	ავტომატიზაციის საკვანძო კადრების ოპტიმიზაცია
+	Background Color	ფონის ფერი
+	Background Corner Radius	ფონის კუთხის რადიუსი
+	Background Opacity	ფონის გამჭვირვალობა
+	Background Size	ფონის ზომა
+	Background fill	ფონის შევსება
+	Balance	ბალანსი
+	Balanced Voice	დაბალანსებული ხმა
+	Band 1	ზოლი 1
+	Band 2	ზოლი 2
+	Band 3	ზოლი 3
+	Band 4	ზოლი 4
+	Band 5	ზოლი 5
+	Band Pass	ზოლური გამტარი
+	Band Slide	ზოლის სრიალი
+	Band Stop	ზოლური ჩამხშობი
+	Bandpass	ზოლური გამტარი
+	Barn Doors	ვიწრო ფარდები
+	Basic	საბაზო
+	Basic 3D	ძირითადი 3D
+	Basic Correction	ძირითადი კორექცია
+	Bass	ბასი
+	Behind	უკან
+	Bessel	ბესელი
+	Bevel Alpha	ალფას ხაზგასმული კიდე
+	Bevel join	დახრილი შეერთება
+	Binauralizer - Ambisonics	ბინაურალიზატორი - ამბისონიკა
+	Bins	ბინები
+	Black	შავი
+	Black & White	შავ-თეთრი
+	Black Input Level	შავის შესასვლელი დონე
+	Black and white	შავ-თეთრი
+	Black and white with crushed blacks and strong contrast	შავ-თეთრი ჩახშობილი შავებით და ძლიერი კონტრასტით
+	Bleach Bypass	გაუთეთრებელი დამუშავება
+	Bleach-bypass style: desaturated with hard contrast	Bleach-bypass სტილი: დაბალი ინტენსივობა მკაცრი კონტრასტით
+	Blend	შერევა
+	Blend Mode	შერევის რეჟიმი
+	Blend With Original	ორიგინალთან შერევა
+	Blending Mode	შერევის რეჟიმი
+	Block Dissolve	ბლოკური გადაფარვა
+	Block Height	ბლოკის სიმაღლე
+	Block Motion	ბლოკური მოძრაობა
+	Block Size	ბლოკის ზომა
+	Block Width	ბლოკის სიგანე
+	Blocks	ბლოკები
+	Blue Blurriness	ლურჯის გაბუნდოვანება
+	Blue Curve	ლურჯი მრუდი
+	Blue Offset	ლურჯის წანაცვლება
+	Blue Power	ლურჯის ხარისხი
+	Blue Slope	ლურჯის დახრა
+	Blue-Blue	ლურჯი-ლურჯი
+	Blue-Const	ლურჯი-მუდმივი
+	Blue-Green	ლურჯი-მწვანე
+	Blue-Red	ლურჯი-წითელი
+	Blur & Sharpen	გაბუნდოვანება და გამახვილება
+	Blur Amount	გაბუნდოვანების რაოდენობა
+	Blur Angle	გაბუნდოვანების კუთხე
+	Blur Dimensions	გაბუნდოვანების განზომილებები
+	Blur Dissolve	გაბუნდოვანებით გადაფარვა
+	Blur Layer	ფენის გაბუნდოვანება
+	Blur Length	გაბუნდოვანების სიგრძე
+	Blurriness	გაბუნდოვანება
+	Bokeh Blur	ბოკე-გაბუნდოვანება
+	Boost	გაძლიერება
+	Border	ჩარჩო
+	Border Color	ჩარჩოს ფერი
+	Border Width	ჩარჩოს სიგანე
+	Borders	ჩარჩოები
+	Bottom Center	ქვემოთ ცენტრში
+	Bottom Left	ქვედა მარცხენა
+	Bottom Right	ქვედა მარჯვენა
+	Bounce	ხტუნვა
+	Branching	განშტოება
+	Bright	ნათელი
+	Bright Air	ნათელი ჰაერი
+	Bright Studio	ნათელი სტუდია
+	Brightness & Contrast	სიკაშკაშე და კონტრასტი
+	British Stack	ბრიტანული დასტა
+	Brush Hardness	ფუნჯის სიმკვრივე
+	Brush Opacity	ფუნჯის გამჭვირვალობა
+	Brush Position	ფუნჯის პოზიცია
+	Brush Size	ფუნჯის ზომა
+	Brush Spacing (secs)	ფუნჯის ბიჯი (წმ)
+	Brush Strokes	ფუნჯის შტრიხები
+	Bubbles	ბუშტები
+	Bulge	ამობერვა
+	Bulge Smoother	ამობერვის დარბილება
+	Bump Height	რელიეფის სიმაღლე
+	Burn Alpha	ალფას დამწვარი
+	Burn Chroma	ქრომის დამწვარი
+	Burn Color	ფერის დამწვარი
+	Butt cap	ბრტყელი დაბოლოება
+	Butterworth	ბატერვორტი
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	ანალიზის შედეგების ქეშირება ხელახალი გამოყენებისთვის
+	Camera Angle	კამერის რაკურსი
+	Camera Blur	კამერის გაბუნდოვანება
+	Camera Shake	კამერის რყევა
+	Capitalisation	ასოთა რეგისტრი
+	Cathedral	ტაძარი
+	Cell Pattern	უჯრედული ნიმუში
+	Center Channel Pan	ცენტრალური არხის პანორამა
+	Center Gradient	ცენტრის გრადიენტი
+	Center Input	შესვლა ცენტრიდან
+	Center Out	ცენტრიდან გარეთ
+	Center Point (Latitude)	ცენტრალური წერტილი (განედი)
+	Center Point (Longitude)	ცენტრალური წერტილი (გრძედი)
+	Center Split	ცენტრში გაყოფა
+	Center of Sphere	სფეროს ცენტრი
+	Cents	ცენტები
+	Change to Color	შეცვლა ფერზე
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	ცვლილებები ფონურად კოპირდება თითოეული რედაქტირებიდან მცირე ხნის შემდეგ. თუ Toma მოულოდნელად დაიხურება, ისინი შემოგთავაზებთ შემდეგი გაშვებისას.
+	Channel	არხი
+	Channel Blur	არხის გაბუნდოვანება
+	Channel Mix	არხების მიქსი
+	Channel Mixer	არხების მიქსერი
+	Chaos	ქაოსი
+	Chebyshev	ჩებიშევი
+	Checker Wipe	დაფისებრი გადაწმენდა
+	Checkerboard	ჭადრაკის დაფა
+	Chinese	ჩინური
+	Choke	შევიწროება
+	Chorus	ქორუსი
+	Chorus/Flanger	ქორუსი/ფლენჯერი
+	Chroma	ქრომა
+	Chroma Leak	ქრომის გაჟონვა
+	Chromatic Aberration (Blue)	ქრომატული აბერაცია (ლურჯი)
+	Chromatic Aberration (Green)	ქრომატული აბერაცია (მწვანე)
+	Chromatic Aberration (Red)	ქრომატული აბერაცია (წითელი)
+	Cineon Converter	Cineon-ის გადამყვანი
+	Circle	წრე
+	Clarity	სიცხადე
+	Clean Combo	სუფთა კომბო
+	Clean Up Noisy Dialogue	ხმაურიანი დიალოგის გაწმენდა
+	Clear Muddiness	სიმუქის მოცილება
+	Client	კლიენტი
+	Clip	მოჭრა
+	Clip Level	კლიპის დონე
+	Clipping	კლიპინგი
+	Clock Wipe	საათისებრი გადაწმენდა
+	Clock Wipe (Legacy)	საათისებრი გადაწმენდა (ძველი ვერსია)
+	Clockwise	საათის ისრის მიმართულებით
+	Clone	კლონირება
+	Closed Captions	დახურული სუბტიტრები
+	Color & Alpha	ფერი და ალფა
+	Color 1	ფერი 1
+	Color 2	ფერი 2
+	Color 3	ფერი 3
+	Color 4	ფერი 4
+	Color Balance	ფერთა ბალანსი
+	Color Burn	ფერით ჩამუქება
+	Color Channel	ფერის არხი
+	Color Correction	ფერთა კორექცია
+	Color Distortion	ფერთა დამახინჯება
+	Color Dodge	ფერით გაღიავება
+	Color Emboss	ფერადი რელიეფი
+	Color Key	ფერის გასაღები
+	Color Pass	ფერის გატარება
+	Color Replace	ფერის ჩანაცვლება
+	Color Space	ფერთა სივრცე
+	Color Theme	ფერთა თემა
+	Color To Leave	დასატოვებელი ფერი
+	Color Tolerance	ფერის ტოლერანტობა
+	Color Wheels & Match	ფერადი ბორბლები და დამთხვევა
+	Colorize	გაფერადება
+	Columns	სვეტები
+	Comment	კომენტარი
+	Complexity	სირთულე
+	Composite In Back	კომპოზიტი უკან
+	Composite In Front	კომპოზიტი წინ
+	Composite Using	კომპოზიტის წყარო
+	Composite on Original	კომპოზიტი ორიგინალზე
+	Compound Blur	კომპოზიტური გაბუნდოვანება
+	Compression Before Clipping	კომპრესია კლიპინგამდე
+	Constant Gain	მუდმივი გაძლიერება
+	Constant Power	მუდმივი სიმძლავრე
+	Conversion Type	გარდაქმნის ტიპი
+	Convolution Reverb	კონვოლუციური რევერბერაცია
+	Cool Blue	ცივი ლურჯი
+	Cool, desaturated and punchy	ცივი, დაბალინტენსივობის და ძლიერი
+	Core Width	ბირთვის სიგანე
+	Corner	კუთხე
+	Corner Pin	კუთხის მიმაგრება
+	Count	რაოდენობა
+	Counter-clockwise	საათის ისრის საწინააღმდეგოდ
+	Crash Recovery	ავარიული აღდგენა
+	Crawl Left	გადაადგილება მარცხნივ
+	Crawl Right	გადაადგილება მარჯვნივ
+	Create folder for imported projects	საქაღალდის შექმნა იმპორტირებული პროექტებისთვის
+	Creative	შემოქმედებითი
+	Crop	ჩამოჭრა
+	Crop Less <-> Smooth More	ნაკლები ამოჭრა <-> მეტი დარბილება
+	Cross Displacement	ჯვარედინი წანაცვლება
+	Cross Dissolve	ჯვარედინი გადაფარვა
+	Cross Dissolve (Legacy)	ჯვარედინი გადაფარვა (ძველი ვერსია)
+	Cross Zoom	ჯვარედინი ზუმი
+	Cross Zoom (Legacy)	ჯვარედინი ზუმი (ძველი ვერსია)
+	Crossfade	ჯვარედინი გადასვლა
+	Crossovers	გადაკვეთის წერტილები
+	Crystallize	კრისტალიზაცია
+	Crystals	კრისტალები
+	Cube Spin	კუბის ტრიალი
+	Curl Radius	ხვეულის რადიუსი
+	Current Time	მიმდინარე დრო
+	Cursor	კურსორი
+	Curvature	სიმრუდე
+	Curve	მრუდი
+	Curves	მრუდები
+	Custom	მორგებული
+	Custom Color	საკუთარი ფერი
+	Cutoff	ჭრის სიხშირე
+	Cyan-teal shadows and warm highlights with a little more contrast	ციანისფერ-მომწვანო ჩრდილები და თბილი განათებული არეები ოდნავ მეტი კონტრასტით
+	Cycle (in Revolutions)	ციკლი (ბრუნვებში)
+	Cycle Evolution	ციკლის ევოლუცია
+	Damping	ჩახშობა
+	Damping HF	HF ჩახშობა
+	Damping LF	LF ჩახშობა
+	Dark	ბნელი
+	Darken	ჩამუქება
+	Darker Color	უფრო მუქი ფერი
+	Date Created	შექმნის თარიღი
+	Date Modified	შეცვლის თარიღი
+	Day for night: darker, cooler and less saturated	დღე ღამედ: უფრო მუქი, უფრო ცივი და ნაკლებად ინტენსიური
+	DeEsser	DeEsser
+	DeHummer	DeHummer
+	DeNoise	DeNoise
+	DeReverb	DeReverb
+	Decay	გაქრობა
+	Decay Time (RT60)	გაქრობის დრო (RT60)
+	Default Audio Tracks	ნაგულისხმევი აუდიოტრეკები
+	Default Emoji font	ნაგულისხმევი ემოჯის შრიფტი
+	Default Media Scaling	მედიის ნაგულისხმევი მასშტაბირება
+	Default Output	ნაგულისხმევი გამოსასვლელი
+	Default closed caption font	დახურული სუბტიტრების ნაგულისხმევი შრიფტი
+	Default language	ნაგულისხმევი ენა
+	Default paragraph direction	აბზაცის ნაგულისხმევი მიმართულება
+	Default subtitle and text font	სუბტიტრებისა და ტექსტის ნაგულისხმევი შრიფტი
+	Delay	დაყოვნება
+	Delay 1	დაყოვნება 1
+	Delay 2	დაყოვნება 2
+	Delay 3	დაყოვნება 3
+	Delay 4	დაყოვნება 4
+	Delay and Echo	დაყოვნება და ექო
+	Delete files older than	ფაილების წაშლა, თუ ისინი უფრო ძველია, ვიდრე
+	Delete oldest files when the cache exceeds	უძველესი ფაილების წაშლა, თუ ქეში აჭარბებს
+	Delete…	წაშლა…
+	Depth	სიღრმე
+	Desaturate	გაუფერულება
+	Description	აღწერა
+	Detail Amplitude	დეტალების ამპლიტუდა
+	Detail Level	დეტალების დონე
+	Detailed Analysis	დეტალური ანალიზი
+	Device Class	მოწყობილობის კლასი
+	Dialogue	დიალოგი
+	Diamond	ბრილიანტი
+	Difference	სხვაობა
+	Dimensions	ზომები
+	Dimmed	დაბინდული
+	Dip to Black	გადასვლა შავზე
+	Dip to Black (Legacy)	გადასვლა შავზე (ძველი ვერსია)
+	Dip to Color	გადასვლა ფერზე
+	Dip to White	გადასვლა თეთრზე
+	Dip to White (Legacy)	გადასვლა თეთრზე (ძველი ვერსია)
+	Direction	მიმართულება
+	Directional	მიმართული
+	Directional Blur	მიმართული გაბუნდოვანება
+	Directional Blur (Legacy)	მიმართული გაბუნდოვანება (ძველი ვერსია)
+	Disable video output when in the background	ვიდეოგამოსასვლელის გამორთვა ფონურ რეჟიმში
+	Disperse	გაფანტვა
+	Displacement	წანაცვლება
+	Display Color Management	ეკრანის ფერთა მართვა
+	Display Color Settings	ეკრანის ფერთა პარამეტრები
+	Display out of sync indicators for unlinked clips	სინქრონიზაციის დარღვევის ინდიკატორების ჩვენება კავშირგაწყვეტილი კლიპებისთვის
+	Dissolve	გადაფარვა
+	Dissolve Blocks	ბლოკების გადაფარვა
+	Distance	მანძილი
+	Distance to Image	მანძილი გამოსახულებამდე
+	Distort	დამახინჯება
+	Distortion	დეფორმაცია
+	Distortion Complexity	დამახინჯების სირთულე
+	Distortion Rate	დამახინჯების სიჩქარე
+	Distortion Type	დამახინჯების ტიპი
+	Divide	გაყოფა
+	Do not delete cache files automatically	ქეშის ფაილების ავტომატურად არ წაშლა
+	Don't label speakers	მოლაპარაკეების არ მონიშვნა
+	Double-click	ორმაგი დაწკაპუნება
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	ესკიზური დეკოდირება შემცირებული დაკვრის გარჩევადობით (H.264: უფრო სწრაფი, ზოგი კადრი ნაკლებად გაფილტრული)
+	Drive	დრაივი
+	Drop Shadow	ჩრდილი
+	Dry	მშრალი
+	Dry Out	მშრალი გამოსვლა
+	Dry Up a Roomy Voice	ექოიანი ხმის გამშრალება
+	Duck Deep Under Dialogue	ღრმად დაწევა დიალოგის ქვეშ
+	Duck Under Dialogue	დაწევა დიალოგის ქვეშ
+	Duck Under Voice and Effects	დაწევა ხმისა და ეფექტების ქვეშ
+	Ducking	ხმის დაწევა
+	Dutch	ჰოლანდიური
+	Dynamic Link	დინამიკური კავშირი
+	Dynamics Processing	დინამიკის დამუშავება
+	Early Reflections	ადრეული არეკვლები
+	Earthquake	მიწისძვრა
+	Ease In and Out	შემსუბუქება შესვლისას და გასვლისას
+	Easing	შემსუბუქება
+	Echo	ექო
+	Echo Glow	ექოს ნათება
+	Echo Operator	ექოს ოპერატორი
+	Echo Time (seconds)	ექოს დრო (წამები)
+	Echoes	ექოები
+	Edge Color	კიდის ფერი
+	Edge Feather	კიდის გარდამავალი არე
+	Edge Glow	კიდის ნათება
+	Edge Sharpness	კიდის სიმკვეთრე
+	Edge Softness	კიდის სიგლუვე
+	Edge Thickness	კიდის სისქე
+	Edge Thin	კიდის გათხელება
+	Edge Threshold	კიდის ზღვარი
+	Edge Type	კიდის ტიპი
+	Edge Width	კიდის სიგანე
+	Elliptical	ელიფსური
+	Emboss	რელიეფი
+	Enable HSL Secondary	HSL მეორადი კორექციის ჩართვა
+	Enable External Video Output	გარე ვიდეოგამოსასვლელის ჩართვა
+	Enable ProRes hardware accelerated encoding, if available	ProRes-ის აპარატურული დაჩქარებული კოდირების ჩართვა, თუ ხელმისაწვდომია
+	Enable clip and XMP metadata linking	კლიპისა და XMP მეტამონაცემების დაკავშირების ჩართვა
+	Enable developer mode	დეველოპერის რეჟიმის ჩართვა
+	Enable hardware accelerated decoding (requires restart)	აპარატურული დეკოდირების ჩართვა (საჭიროებს გადატვირთვას)
+	Enable language auto-detection	ენის ავტომატური ამოცნობის ჩართვა
+	Enable proxies	პროქსების ჩართვა
+	End Color	საბოლოო ფერი
+	End Point	საბოლოო წერტილი
+	End of Ramp	გრადიენტის დასასრული
+	Error	შეცდომა
+	Evolution	ევოლუცია
+	Evolution Options	ევოლუციის პარამეტრები
+	Exciter Amount	ექსაიტერის ოდენობა
+	Exciter Mode	ექსაიტერის რეჟიმი
+	Exclusion	გამორიცხვა
+	Exponential Fade	ექსპონენციალური გაქრობა
+	Extended Dynamic Range Monitoring	გაფართოებული დინამიკური დიაპაზონის მონიტორინგი
+	FFT Filter	FFT ფილტრი
+	Fade	გაქრობა
+	Fade Out	თანდათანობით გაქრობა
+	Faded Matte	გაქრობადი მატა
+	Falloff	შესუსტება
+	Far Away	შორს
+	Fast	სწრაფი
+	Faster Motion	უფრო სწრაფი მოძრაობა
+	Feedback	უკუკავშირი
+	Feedback 1	უკუკავშირი 1
+	Feedback 2	უკუკავშირი 2
+	Feedback 3	უკუკავშირი 3
+	Feedback 4	უკუკავშირი 4
+	Feet + Frames 16mm	ფუტი + კადრები 16მმ
+	Feet + Frames 35mm	ფუტი + კადრები 35მმ
+	Female	ქალის
+	File Size	ფაილის ზომა
+	Fill Background	ფონის შევსება
+	Fill Color	შევსების ფერი
+	Fill Left with Right	მარცხენას შევსება მარჯვენათი
+	Fill Point	შევსების წერტილი
+	Fill Right with Left	მარჯვენას შევსება მარცხენათი
+	Fill Selector	შევსების ამომრჩევი
+	Film Dissolve	კინემატოგრაფიული გადაკვეთა
+	Film Dissolve (Legacy)	კინემატოგრაფიული გადაკვეთა (მოძველებული)
+	Film Roll	კინოფირის რულონი
+	Filter	ფილტრი
+	Filter Frequency	ფილტრის სიხშირე
+	Filter Resonance	ფილტრის რეზონანსი
+	Filter and EQ	ფილტრი და ეკვალაიზერი
+	Final Delay	საბოლოო დაყოვნება
+	Find Edges	კიდეების პოვნა
+	Flanger	ფლენჯერი
+	Flare	ბლიკი
+	Flare Brightness	ბლიკის სიკაშკაშე
+	Flare Center	ბლიკის ცენტრი
+	Flare Color	ბლიკის ფერი
+	Flash	ნათების აფეთქება
+	Flicker	ციმციმი
+	Flickers	ციმციმები
+	Flip Motion	გადატრიალების მოძრაობა
+	Flip Over	გადაბრუნება
+	Float	მოტივტივე
+	Focus	ფოკუსი
+	Focus Blur	ფოკუსური გაბუნდოვნება
+	Focus Point	ფოკუსის წერტილი
+	Focus Shape	ფოკუსის ფორმა
+	Focus Size	ფოკუსის ზომა
+	Fold Motion	დაკეცვის მოძრაობა
+	Foldback	უკუგდება
+	For color management parameters, go to the Settings tab in the Color Grading panel.	ფერთა მართვის პარამეტრებისთვის გადადით ფერთა გრადაციის პანელის „პარამეტრების“ ჩანართზე.
+	Format	ფორმატი
+	Four Scopes (RGB, 8 bit)	ოთხი სკოპი (RGB, 8 ბიტი)
+	Four Scopes (YUV, float, no clamp)	ოთხი სკოპი (YUV, მცოცავი წერტილი, შეზღუდვის გარეშე)
+	Fractal Influence	ფრაქტალის გავლენა
+	Fractal Type	ფრაქტალის ტიპი
+	Frame	ჩარჩო
+	Frame Color	ჩარჩოს ფერი
+	Frame Count	კადრების რაოდენობა
+	Frame Layout	კადრის განლაგება
+	Frame Rate	კადრთა სიხშირე
+	Frame Width	კადრის სიგანე
+	Frame cache for monitors and thumbnails	კადრების ქეში მონიტორებისა და მინიატურებისთვის
+	Frames	კადრები
+	Framing	კადრირება
+	French	ფრანგული
+	Frequency	სიხშირე
+	From	საიდან
+	From East	აღმოსავლეთიდან
+	From North	ჩრდილოეთიდან
+	From South	სამხრეთიდან
+	From West	დასავლეთიდან
+	From the Left	მარცხნიდან
+	From the Right	მარჯვნიდან
+	Front + LFE	წინა + LFE
+	Front + Rear	წინა + უკანა
+	Front + Rear + LFE	წინა + უკანა + LFE
+	Front Only	მხოლოდ წინა
+	Fuzz	ბუსუსი
+	GB	გბ
+	Gamma	გამა
+	Gamma Correction	გამა-კორექცია
+	Gamut Warning	ფერთა გამიდან გასვლის გაფრთხილება
+	Gamut Warning Color	გამუტის გაფრთხილების ფერი
+	Gap	ხარვეზი
+	Gap Color	ხარვეზის ფერი
+	Gaussian Blur	გაუსის გაბუნდოვნება
+	Gaussian Blur (Legacy)	გაუსის გაბუნდოვნება (მოძველებული)
+	General	ზოგადი
+	Generate	გენერირება
+	Generate Timecode	დროის კოდის გენერირება
+	Generate waveforms and conform audio using multithreading	ტალღური ფორმების გენერირება და აუდიოს კონფორმირება მრავალნაკადიანობით
+	Generate waveforms automatically during import	ტალღური ფორმების ავტომატური გენერირება იმპორტისას
+	German	გერმანული
+	Ghosts	აჩრდილები
+	Glass	მინა
+	Glint	ბრჭყვიალი
+	Glitch	გლიჩი
+	Glow	ნათება
+	Glow Brightness	ნათების სიკაშკაშე
+	Glow Color	ნათების ფერი
+	Glow Only	მხოლოდ ნათება
+	Glow Radius	ნათების რადიუსი
+	Glow Saturation	ნათების გაჯერება
+	Glow Width	ნათების სიგანე
+	Golden Hour	ოქროს საათი
+	Good	კარგი
+	Gradient	გრადიენტი
+	Gradient End	გრადიენტის დასასრული
+	Gradient Layer	გრადიენტული ფენა
+	Gradient Placement	გრადიენტის განთავსება
+	Gradient Scatter	გრადიენტის გაბნევა
+	Gradient Shape	გრადიენტის ფორმა
+	Gradient Start	გრადიენტის დასაწყისი
+	Gradient Wipe	გრადიენტული გადაწმენდა
+	Gradient Wipe (Legacy)	გრადიენტული გადაწმენდა (მოძველებული)
+	Grain Size	მარცვლის ზომა
+	Graphic Equalizer (10 Bands)	გრაფიკული ეკვალაიზერი (10 ზოლი)
+	Graphic Equalizer (20 Bands)	გრაფიკული ეკვალაიზერი (20 ზოლი)
+	Graphic Equalizer (30 Bands)	გრაფიკული ეკვალაიზერი (30 ზოლი)
+	Graphics	გრაფიკა
+	Green Blurriness	მწვანის გაბუნდოვნება
+	Green Curve	მწვანის მრუდი
+	Green Offset	მწვანის წანაცვლება
+	Green Power	მწვანის ხარისხი
+	Green Slope	მწვანის დახრა
+	Green-Blue	მწვანე-ლურჯი
+	Green-Const	მწვანე-მუდმივი
+	Green-Green	მწვანე-მწვანე
+	Green-Red	მწვანე-წითელი
+	Grid	ბადე
+	Grow	ზრდა
+	Growing Files	მზარდი ფაილები
+	Grunge	გრანჯი
+	Grunge & Distort	გრანჯი და დამახინჯება
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	HDR გრაფიკის თეთრი (ნიტი)
+	HLS Vectorscope + Histogram	HLS ვექტორსკოპი + ჰისტოგრამა
+	HSL Secondary	HSL მეორეული
+	Hard	მკაცრი
+	Hard Clip	მკაცრი მოჭრა
+	Hard Light	მკვეთრი სინათლე
+	Hard Limiter	მკაცრი ლიმიტერი
+	Hard Mix	მკაცრი შერევა
+	Hardware decoding	აპარატურული დეკოდირება
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	აპარატურული დეკოდირება: „ავტო“ იყენებს სისტემის ვიდეოდეკოდერს (VideoToolbox macOS-ზე, Media Foundation Windows-ზე, VA-API ან NVDEC H.264-სა და HEVC-სთვის Linux-ზე) მის მიერ მხარდაჭერილი ნაკადებისთვის, ხოლო დანარჩენისთვის ან აპარატურის წარუმატებლობის შემთხვევაში — Toma-ს საკუთარ დეკოდერს. უკვე გახსნილი მედია ინარჩუნებს თავის დეკოდერს, სანამ ხელახლა არ გაიხსნება.
+	Head Size	თავის ზომა
+	Heart	გული
+	Height	სიმაღლე
+	Hexagon	ექვსკუთხედი
+	Hide Back Face	უკანა მხარის დამალვა
+	Hide Toma	Toma-ს დამალვა
+	Hide Others	სხვების დამალვა
+	High	მაღალი
+	High Cutoff	მაღალი ზღვარი
+	High Frequency Cut	მაღალი სიხშირეების ამოჭრა
+	High Frequency Damping	მაღალი სიხშირეების მილევა
+	High Pass	მაღალი გამტარობის ფილტრი
+	High Shelf	მაღალი შელფი
+	High Shelf Gain	მაღალი შელფის გაძლიერება
+	High contrast with held highlights and deep shadows	მაღალი კონტრასტი შენარჩუნებული ნათელი უბნებითა და ღრმა ჩრდილებით
+	Highlight	ნათელი უბნები
+	Highlight Blue Balance	ნათელი უბნების ლურჯის ბალანსი
+	Highlight Brightness	ნათელი უბნების სიკაშკაშე
+	Highlight Color	ღია ტონების ფერი
+	Highlight Green Balance	ნათელი უბნების მწვანის ბალანსი
+	Highlight Red Balance	ნათელი უბნების წითლის ბალანსი
+	Highlight Rolloff	ნათელი უბნების მილევა
+	Highlight Threshold	ნათელი უბნების ზღვარი
+	Highlight Tint	ნათელი უბნების შეფერილობა
+	Highlights Lightness	ნათელი უბნების სიკაშკაშე
+	Highpass	მაღალგამტარი
+	Hindi	ჰინდი
+	Hindi digits	ჰინდი ციფრები
+	Horizontal 16:9	ჰორიზონტალური 16:9
+	Horizontal Alignment	ჰორიზონტალური გასწორება
+	Horizontal Blocks	ჰორიზონტალური ბლოკები
+	Horizontal Decentering	ჰორიზონტალური დეცენტრაცია
+	Horizontal Displacement	ჰორიზონტალური წანაცვლება
+	Horizontal Flip	ჰორიზონტალური ასახვა
+	Horizontal Margin	ჰორიზონტალური ველი
+	Horizontal and Vertical	ჰორიზონტალური და ვერტიკალური
+	Hue Center	ტონის ცენტრი
+	Hue Tolerance	ტონის ტოლერანტობა
+	I/O Buffer Size	შესვლა/გამოსვლის ბუფერის ზომა
+	Ignore Alpha	ალფას იგნორირება
+	Image Control	გამოსახულების მართვა
+	Immersive Video	იმერსიული ვიდეო
+	Import numbered stills as image sequences	გადანომრილი კადრების იმპორტი გამოსახულებათა თანმიმდევრობად
+	Impulse	იმპულსი
+	In a Room	ოთახში
+	In the Media Cache	მედიის ქეშში
+	In the project	პროექტში
+	In/Out Duration	შესვლა/გასვლის ხანგრძლივობა
+	Include captions on import	იმპორტისას სუბტიტრების ჩართვა
+	Incoming	შემომავალი
+	Indeterminate Media Timebase	მედიის განუსაზღვრელი დროის ბაზა
+	Initial Delay	საწყისი დაყოვნება
+	Inner	შიდა
+	Inner Radius	შიდა რადიუსი
+	Input Boost	შესავალი სიგნალის გაძლიერება
+	Inset	ჩაღრმავება
+	Inside	შიგნით
+	Inside Color	შიდა ფერი
+	Inter	Inter
+	Interior Room Tone	ოთახის შიდა ფონი
+	Internal Black Point	შიდა შავი წერტილი
+	Internal White Point	შიდა თეთრი წერტილი
+	Interpolation	ინტერპოლაცია
+	Intersect	გადაკვეთა
+	Inverse Falloff	შებრუნებული შესუსტება
+	Invert	ინვერსია
+	Invert Alpha	ალფას ინვერსია
+	Invert Blur	გაბუნდოვნების ინვერსია
+	Invert Fill	შევსების ინვერსია
+	Invert Gradient	გრადიენტის ინვერსია
+	Invert Left	მარცხენას ინვერსია
+	Invert Right	მარჯვენას ინვერსია
+	Iris	ირისი
+	Iris Box	ირისი – ყუთი
+	Iris Cross	ირისი – ჯვარი
+	Iris Diamond	ირისი – რომბი
+	Iris Radius	ირისის რადიუსი
+	Iris Rotation	ირისის ბრუნვა
+	Iris Round	ირისი – წრე
+	Iris Shape	ირისის ფორმა
+	Italian	იტალიური
+	Japanese	იაპონური
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	რედაქტირებებზე გავლით შეერთება
+	Ripple Trim In	რიპლ-ტრიმი შესვლაზე
+	Ripple Trim Out	რიპლ-ტრიმი გასვლაზე
+	Roll Edit	მოძრავი რედაქტირება
+	Trim In	ტრიმი შესვლაზე
+	Trim Out	ტრიმი გასვლაზე
+	Kaleidoscope	კალეიდოსკოპი
+	Keep a recovery copy of unsaved changes	შეუნახავი ცვლილებების აღდგენის ასლის შენახვა
+	Key Color	გასაღების ფერი
+	Keying	კეინგი
+	Korean	კორეული
+	Label Defaults	ეტიკეტების ნაგულისხმევი მნიშვნელობები
+	Label speakers	მოსაუბრეების აღნიშვნა
+	Labels	ეტიკეტები
+	Large Hall	დიდი დარბაზი
+	Large Trim Offset	დიდი ტრიმის წანაცვლება
+	Large Volume Adjustment	ხმის დიდი კორექტირება
+	Latch	ჩაკეტვა
+	Layer Name	ფენის სახელი
+	Layers	შრეები
+	Leave Color	ფერის დატოვება
+	Left - Left	მარცხენა – მარცხენა
+	Left - Right	მარცხენა – მარჯვენა
+	Left channel to device output	მარცხენა არხი მოწყობილობის გამოსავალზე
+	Left to Right	მარცხნიდან მარჯვნივ
+	Left to right	მარცხნიდან მარჯვნივ
+	Legacy	მოძველებული
+	Length	სიგრძე
+	Lens Blur	ლინზის ბუნდოვნება
+	Lens Distortion	ობიექტივის დამახინჯება
+	Lens Flare	ობიექტივის ბლიკი
+	Lens Type	ობიექტივის ტიპი
+	Level 1	დონე 1
+	Level 2	დონე 2
+	Level 3	დონე 3
+	Level 4	დონე 4
+	Levels	დონეები
+	Lifted blacks, softer contrast, muted colour	აწეული შავები, რბილი კონტრასტი, მიჭრილი ფერები
+	Light 1	სინათლე 1
+	Light 2	სინათლე 2
+	Light 3	სინათლე 3
+	Light 4	სინათლე 4
+	Light 5	სინათლე 5
+	Light Angle	სინათლის კუთხე
+	Light Color	სინათლის ფერი
+	Light Intensity	სინათლის ინტენსივობა
+	Light Leak	სინათლის გაჟონვა
+	Light Leaks	სინათლის გაჟონვები
+	Light Sweep	სინათლის გადაფრენა
+	Light Type	სინათლის ტიპი
+	Lighten	გაღიავება
+	Lighter Color	უფრო ღია ფერი
+	Lighting Effects	განათების ეფექტები
+	Lightning	ელვა
+	Lights & Blurs	სინათლეები და გაბუნდოვნებები
+	Lights & Glows	სინათლეები და ნათებები
+	Line Thickness	ხაზის სისქე
+	Linear Burn	წრფივი დაწვა
+	Linear Dodge (Add)	წრფივი გაღიავება (დამატება)
+	Linear Light	წრფივი სინათლე
+	Linear Ramp	წრფივი გრადიენტი
+	Linear Wipe	წრფივი გადაწმენდა
+	Linear Wipe (Legacy)	წრფივი გადაწმენდა (მოძველებული)
+	Linear keyframe thinning	წრფივი საკვანძო კადრების გამოშვება
+	Linear to Log	წრფივიდან ლოგარითმულზე
+	Liquid Distortion	თხევადი დამახინჯება
+	Local Projects	ლოკალური პროექტები
+	Location	მდებარეობა
+	Log Note	ჟურნალის შენიშვნა
+	Log to Linear	ლოგარითმულიდან წრფივზე
+	Log to Log	ლოგარითმულიდან ლოგარითმულზე
+	Logo Cutout	ლოგოს ამოჭრა
+	Long Shadow	გრძელი ჩრდილი
+	Look-Ahead Time	წინასწარი დაკვირვების დრო
+	Loudness	ხმოვანება
+	Loudness Maximizer	ხმოვანების მაქსიმიზატორი
+	Loudness Meter	ხმოვანების მზომი
+	Louver	ჟალუზი
+	Low	დაბალი
+	Low Frequency Cut	დაბალი სიხშირეების ამოჭრა
+	Low Pass	დაბალი გამტარობის ფილტრი
+	Low Shelf	დაბალი შელფი
+	Low Shelf Gain	დაბალი შელფის გაძლიერება
+	Lower Left	ქვედა მარცხენა
+	Lower Right	ქვედა მარჯვენა
+	Lowpass	დაბალგამტარი
+	Luma	ლუმა
+	Luma Curve	ლუმას მრუდი
+	Luma Fade	ლუმით გაქრობა
+	Luma Key	ლუმა-კეი
+	Luma Source	ლუმას წყარო
+	Luma and Chroma	ლუმა და ქრომა
+	Color Grading Presets	ფერთა გრადაციის პრესეტები
+	Luminance	სიკაშკაშე
+	Luminance Threshold	სიკაშკაშის ზღვარი
+	Luminosity	ნათება
+	MB	მბ
+	Magenta	მეწამული
+	Magnify	გადიდება
+	Magnify (Legacy)	გადიდება (მოძველებული)
+	Maintain pitch while shuttling	ტონის შენარჩუნება შატლისას
+	Major Radius	დიდი რადიუსი
+	Male	მამაკაცის
+	Mango	მანგო
+	Map Black To	შავის გადასახვა
+	Map White To	თეთრის გადასახვა
+	Maps full-range levels into 16–235 (video range) with a luma curve	სრული დიაპაზონის დონეებს ასახავს 16–235-ზე (ვიდეო დიაპაზონი) ლუმას მრუდით
+	Mask Only	მხოლოდ ნიღაბი
+	Master Amplitude	მთავარი ამპლიტუდა
+	Mastering	მასტერინგი
+	Match frame sets in point	კადრის შესაბამისობა ადგენს შესვლის წერტილს
+	Matte	მატი
+	Matte Alpha	მატას ალფა
+	Matte Cleanup	მატას გასუფთავება
+	Matte Generation	მატას გენერირება
+	Matte Luma	მატას ლუმა
+	Maximum	მაქსიმუმი
+	Maximum Amplitude	მაქსიმალური ამპლიტუდა
+	Maximum Block Size	ბლოკის მაქსიმალური ზომა
+	Maximum Blur	მაქსიმალური გაბუნდოვნება
+	Maximum Project Versions	პროექტის ვერსიების მაქსიმალური რაოდენობა
+	Maximum Reduction	მაქსიმალური შემცირება
+	Maximum Scale	მაქსიმალური მასშტაბი
+	Media	მედია
+	Media Analysis	მედიის ანალიზი
+	Media Analysis & Transcription	მედიის ანალიზი და ტრანსკრიფცია
+	Media Cache	მედიის ქეში
+	Media Cache Database	მედიის ქეშის მონაცემთა ბაზა
+	Media Cache Files	მედიის ქეშის ფაილები
+	Media Cache Management	მედიის ქეშის მართვა
+	Media Duration	მედიის ხანგრძლივობა
+	Media End	მედიის დასასრული
+	Media Time	მედიის დრო
+	Media Timecode	მედიის დროის კოდი
+	Media Type	მედიის ტიპი
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	მედიის ანალიზი და ტრანსკრიფციები შეინახება მედიის ქეშის საქაღალდეში. თუ მედია ამ კომპიუტერზე სხვა პროექტში შემოვა, განმეორებითი ანალიზი საჭირო არ იქნება.
+	Median	მედიანა
+	Medium Room	საშუალო ოთახი
+	Memory	მეხსიერება
+	Metadata & Timecode Burn-in	მეტამონაცემებისა და დროის კოდის ჩაწვა
+	Method	მეთოდი
+	Metrics Kerning	მეტრიკული კერნინგი
+	Mid	შუა
+	Mid Point	შუა წერტილი
+	Midtone Blue Balance	შუატონების ლურჯის ბალანსი
+	Midtone Green Balance	შუატონების მწვანის ბალანსი
+	Midtone Red Balance	შუატონების წითლის ბალანსი
+	Midtones Lightness	შუატონების სიკაშკაშე
+	Minimum	მინიმუმი
+	Minimum time	მინიმალური დრო
+	Minimum time interval thinning	მინიმალური დროითი ინტერვალით გამოშვება
+	Minor Radius	მცირე რადიუსი
+	Mirror	სარკე
+	Mirror Alternate	მონაცვლეობითი სარკე
+	Missing font replacement	დაკარგული შრიფტის ჩანაცვლება
+	Miter join	გადაკვეთილი შეერთება
+	Miter limit	გადაკვეთის ლიმიტი
+	Mixed Crystals	შერეული კრისტალები
+	Mode	რეჟიმი
+	Modern High Gain	თანამედროვე მაღალი გაძლიერება
+	Modulation	მოდულაცია
+	Modulation Rate	მოდულაციის სიხშირე
+	Mono Media	მონო მედია
+	Monochrome	მონოქრომული
+	Monochrome toned cyan-blue	მონოქრომული ცისფერ-ლურჯი ტონით
+	Monochrome toned warm brown	მონოქრომული თბილი ყავისფერი ტონით
+	Monoscopic	მონოსკოპიული
+	Monospace only	მხოლოდ ფიქსირებული სიგანის
+	More colour in the less saturated areas	მეტი ფერი ნაკლებად გაჯერებულ უბნებში
+	Morph Cut	Morph Cut
+	Mosaic	მოზაიკა
+	Mosaic (Legacy)	მოზაიკა (მოძველებული)
+	Motion Blur	მოძრაობის გაბუნდოვნება
+	Motion Camera	მოძრავი კამერა
+	Motion Preset	მოძრაობის პრესეტი
+	Motion Tween	მოძრაობის ინტერპოლაცია
+	Move	გადაადგილება
+	Movie	ფილმი
+	Movie (audio and video)	ფილმი (აუდიო და ვიდეო)
+	Multiband Compressor	მრავალზოლიანი კომპრესორი
+	Multichannel Mono Media	მრავალარხიანი მონო მედია
+	Multiply	გამრავლება
+	Multitap Delay	მრავალბიჯიანი დაყოვნება
+	Music	მუსიკა
+	Mute input during timeline recording	შესავლის დადუმება დროის ხაზზე ჩაწერისას
+	Name	სახელი
+	Narrow	ვიწრო
+	Neon Color	ნეონის ფერი
+	Neon Wipe	ნეონური გადაწმენდა
+	Next to original media files	თავდაპირველი მედიაფაილების გვერდით
+	Night	ღამე
+	No Motion	მოძრაობის გარეშე
+	No Scroll	გადახვევის გარეშე
+	No plugins are installed. Changes will take effect the next time you start Toma.	პლაგინები დაყენებული არ არის. ცვლილებები ძალაში შევა Toma-ს შემდეგი გაშვებისას.
+	Noise	ხმაური
+	Noise & Grain	ხმაური და მარცვალი
+	Noise (Legacy)	ხმაური (მოძველებული)
+	Noise Level	ხმაურის დონე
+	Noise Reduction/Restoration	ხმაურის შემცირება/აღდგენა
+	Noise Type	ხმაურის ტიპი
+	Non-Additive Dissolve	არაადიტიური გადაკვეთა
+	Normal	ჩვეულებრივი
+	Notch 1	ნოჩი 1
+	Notch 2	ნოჩი 2
+	Notch 3	ნოჩი 3
+	Notch 4	ნოჩი 4
+	Notch 5	ნოჩი 5
+	Notch 6	ნოჩი 6
+	Notch Filter	ნოჩ-ფილტრი
+	Notch Width	ნოჩის სიგანე
+	Number Of Echoes	ექოების რაოდენობა
+	Number of Harmonics	ჰარმონიკების რაოდენობა
+	Obsolete	მოძველებული
+	Octagon	რვაკუთხედი
+	Offset	წანაცვლება
+	Offset (Turbulence)	წანაცვლება (ტურბულენტობა)
+	Offset From	წანაცვლება საიდან
+	Offset To	წანაცვლება სადამდე
+	Omni	ყველა მიმართულების
+	On	ჩართული
+	On Original Image	თავდაპირველ გამოსახულებაზე
+	On Transparent	გამჭვირვალეზე
+	Open Air	ღია ცის ქვეშ
+	Open Most Recent	ბოლო გახსნილის გახსნა
+	Open in new window	გახსნა ახალ ფანჯარაში
+	Open in place	ადგილზე გახსნა
+	Open new tab	ახალი ჩანართის გახსნა
+	Opens up the shadows	ხსნის ჩრდილებს
+	Order	თანმიმდევრობა
+	Orientation	ორიენტაცია
+	Outer	გარე
+	Outgoing	გამავალი
+	Output	გამოსავალი
+	Output Mapping	გამოსავლის შესაბამისობა
+	Outside	გარეთ
+	Outside Color	გარე ფერი
+	Overflow	გადავსება
+	Overlay	გადაფარვა
+	Overshoot	გადაჭარბება
+	Page Peel	გვერდის აძრობა
+	Page Scroll	გვერდის გადახვევა
+	Page Turn	გვერდის გადაშლა
+	Paint Bucket	შესავსები ვედრო
+	Paint On Black	დახატვა შავზე
+	Paint On Original Image	დახატვა თავდაპირველ გამოსახულებაზე
+	Paint On Transparent	დახატვა გამჭვირვალეზე
+	Paint On White	დახატვა თეთრზე
+	Paint Style	ხატვის სტილი
+	Paint Surface	ხატვის ზედაპირი
+	Pan (Y Axis)	პანორამა (Y ღერძი)
+	Panel Wipe	პანელური გადაწმენდა
+	Panels	პანელები
+	Panner - Ambisonics	პანორამერი – Ambisonics
+	Parade	პარადი
+	Parade (RGB)	პარადი (RGB)
+	Parametric Equalizer	პარამეტრული ეკვალაიზერი
+	Passband Ripple	გამტარი ზოლის პულსაცია
+	Path	ტრაექტორია
+	Path Points	გზის წერტილები
+	Pause Media Encoder queue during playback	Media Encoder-ის რიგის დაპაუზება დაკვრისას
+	Peak Frequency	პიკის სიხშირე
+	Peak Gain	პიკის გაძლიერება
+	Pedestal	პიედესტალი
+	Pentagon	ხუთკუთხედი
+	Per line	სტრიქონზე
+	Percent Blur	გაბუნდოვნების პროცენტი
+	Perspective	პერსპექტივა
+	Phase Difference	ფაზათა სხვაობა
+	Phaser	ფეიზერი
+	Phone Call	სატელეფონო ზარი
+	Phosphor	ფოსფორი
+	Phosphor Color	ფოსფორის ფერი
+	Photocopy	ფოტოასლი
+	Photocopy Color	ქსეროქსის ფერი
+	Pillow	ბალიში
+	Pin All	ყველას ჩამაგრება
+	Pin Horizontal	ჰორიზონტალური ჩამაგრება
+	Pin Light	წერტილოვანი სინათლე
+	Pin Vertical	ვერტიკალური ჩამაგრება
+	Pinning	ჩამაგრება
+	Pitch Shifter	ტონის გადამწევი
+	Plate	ფირფიტა
+	Plateau Wipe	პლატოური გადაწმენდა
+	Plateaus	პლატოები
+	Plates	ფირფიტები
+	Play after rendering previews	დაკვრა გადახედვების რენდერის შემდეგ
+	Play audio while scrubbing in Source and Program Monitors	აუდიოს დაკვრა გადახვევისას წყაროსა და პროგრამის მონიტორებში
+	Playback	დაკვრა
+	Playhead position determines trim monitor loop playback	სანიშნის პოზიცია განსაზღვრავს ტრიმის მონიტორის ციკლურ დაკვრას
+	Plugins	პლაგინები
+	Podcast Voice	პოდკასტის ხმა
+	Point 1	წერტილი 1
+	Point 1 Color	წერტილი 1-ის ფერი
+	Point 1 Latitude	წერტილი 1-ის განედი
+	Point 1 Longitude	წერტილი 1-ის გრძედი
+	Point 2	წერტილი 2
+	Point 2 Color	წერტილი 2-ის ფერი
+	Point 2 Latitude	წერტილი 2-ის განედი
+	Point 2 Longitude	წერტილი 2-ის გრძედი
+	Point 3	წერტილი 3
+	Point 3 Color	წერტილი 3-ის ფერი
+	Point 3 Latitude	წერტილი 3-ის განედი
+	Point 3 Longitude	წერტილი 3-ის გრძედი
+	Point 4	წერტილი 4
+	Point 5	წერტილი 5
+	Point 6	წერტილი 6
+	Point 7	წერტილი 7
+	Point 8	წერტილი 8
+	Points	წერტილები
+	Policy	პოლიტიკა
+	Pop Motion	ამოხტომის მოძრაობა
+	Portuguese	პორტუგალიური
+	Position & Rotation	პოზიცია და ბრუნვა
+	Position Amount	პოზიციის ოდენობა
+	Position, Scale & Rotation	პოზიცია, მასშტაბი და ბრუნვა
+	Position, Scale, Rotation	პოზიცია, მასშტაბი, ბრუნვა
+	Posterize	პოსტერიზაცია
+	Posterize Time	დროის პოსტერიზაცია
+	Pre-Delay	წინასწარი დაყოვნება
+	Prefix	პრეფიქსი
+	Presence Lift	არსებობის გაძლიერება
+	Preserve Luminosity	სიკაშკაშის შენარჩუნება
+	Preserve Scale	მასშტაბის შენარჩუნება
+	ProcAmp	ProcAmp
+	Projecting cap	გამოწეული დაბოლოება
+	Projects	პროექტები
+	Pull Motion	გამოწევის მოძრაობა
+	Pulls highlights and whites down	ამცირებს ნათელ უბნებსა და თეთრს
+	Push	ბიძგი
+	Push (Legacy)	ბიძგი (მოძველებული)
+	Q	Q
+	RAM reserved for other applications	სხვა აპლიკაციებისთვის დარეზერვებული RAM
+	RGB	RGB
+	RGB Split	RGB გაყოფა
+	RGB-White	RGB-თეთრი
+	Radial	რადიალური
+	Radial Blur	რადიალური გაბუნდოვნება
+	Radial Ramp	რადიალური გრადიენტი
+	Radial Wipe	რადიალური გადაწმენდა
+	Radial Wipe (Legacy)	რადიალური გადაწმენდა (მოძველებული)
+	Radio Announcer	რადიო დიქტორი
+	Radio Voice	რადიო ხმა
+	Radius	რადიუსი
+	Ramp	გრადიენტი
+	Ramp Shape	გრადიენტის ფორმა
+	Random	შემთხვევითი
+	Random Seed	შემთხვევითობის საწყისი მნიშვნელობა
+	Range	დიაპაზონი
+	Ray	სხივი
+	Ray Color	სხივის ფერი
+	Ray Length	სხივის სიგრძე
+	Rays	სხივები
+	Rays Only	მხოლოდ სხივები
+	Read	წაკითხვა
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	წითლის გაბუნდოვნება
+	Red Curve	წითლის მრუდი
+	Red Offset	წითლის წანაცვლება
+	Red Power	წითლის ხარისხი
+	Red Slope	წითლის დახრა
+	Red-Blue	წითელი-ლურჯი
+	Red-Const	წითელი-მუდმივი
+	Red-Green	წითელი-მწვანე
+	Red-Red	წითელი-წითელი
+	Reduce Axis	ღერძის შემცირება
+	Reduce Interlace Flicker	ხლართული განვითარების ციმციმის შემცირება
+	Reflected	ანარეკლი
+	Reflection Angle	არეკვლის კუთხე
+	Reflection Center	არეკვლის ცენტრი
+	Refraction	გარდატეხა
+	Reframe Offset	რეფრეიმის წანაცვლება
+	Reframe Zoom	რეფრეიმის ზუმი
+	Refresh growing Files Every	მზარდი ფაილების განახლება ყოველ
+	Relaxed	მოდუნებული
+	Release Time	გაშვების დრო
+	Relief	რელიეფი
+	Remaining	დარჩენილი
+	Remove Fringe	ნაპირის მოცილება
+	Render Edit in Audition files to:	Edit in Audition ფაილების რენდერი აქ:
+	Render audio when rendering video	აუდიოს რენდერი ვიდეოს რენდერისას
+	Repair	შეკეთება
+	Repeat Edge Pixels	კიდის პიქსელების გამეორება
+	Replace Color	ფერის ჩანაცვლება
+	Replace With Clip From Source Monitor	ჩანაცვლება კლიპით წყაროს მონიტორიდან
+	Replicate	რეპლიკაცია
+	Responsive Design - Position	რეაგირებადი დიზაინი – პოზიცია
+	Responsive Design - Time	რეაგირებადი დიზაინი – დრო
+	Restore open sequences when opening projects	პროექტის გახსნისას გახსნილი თანმიმდევრობების აღდგენა
+	Result	შედეგი
+	Retro	რეტრო
+	Reveal Nested Sequence	ჩადგმული თანმიმდევრობის ჩვენება
+	Reveal Original Image	თავდაპირველი გამოსახულების ჩვენება
+	Reveal in Project	პროექტში ჩვენება
+	Reverb Amount	რევერბერაციის ოდენობა
+	Reverse	შებრუნება
+	Right - Left	მარჯვენა – მარცხენა
+	Right - Right	მარჯვენა – მარჯვენა
+	Right channel to device output	მარჯვენა არხი მოწყობილობის გამოსავალზე
+	Right to left	მარჯვნიდან მარცხნივ
+	Ripple trim adds edits to keep both sides of trim in sync	რიპლ-ტრიმი ამატებს რედაქტირებებს ტრიმის ორივე მხარის სინქრონულობისთვის
+	Roll (Z Axis)	გორვა (Z ღერძი)
+	Room Size	ოთახის ზომა
+	Rotation Amount	ბრუნვის ოდენობა
+	Roughen	დაუსწორებლობა
+	Roughen Color	დაუსწორებლობის ფერი
+	Roughen Edges	კიდეების დაუსწორებლობა
+	Round cap	მომრგვალებული დაბოლოება
+	Round join	მომრგვალებული შეერთება
+	Rounded Crop	მომრგვალებული ამოჭრა
+	Rows	სტრიქონები
+	Russian	რუსული
+	Rusty	დაჟანგული
+	Rusty Color	დაჟანგულის ფერი
+	SFX	SFX
+	Sample Rate	სემპლირების სიხშირე
+	Saturation at 50 %	გაჯერება 50 %-ზე
+	Save .cfa and .pek media cache files next to original media files when possible	შეძლებისდაგვარად .cfa და .pek მედიის ქეშის ფაილების შენახვა თავდაპირველი მედიაფაილების გვერდით
+	Scale (Degrees)	მასშტაბი (გრადუსები)
+	Scale Amount	მასშტაბის ოდენობა
+	Scale From	მასშტაბი საიდან
+	Scale Height	მასშტაბის სიმაღლე
+	Scale Match	მასშტაბის შესატყვისობა
+	Scale To	მასშტაბი სადამდე
+	Scale Width	მასშტაბის სიგანე
+	Scale to frame size	კადრის ზომაზე მასშტაბირება
+	Scan Lines	სკანირების ხაზები
+	Scene	სცენა
+	Scientific Filter	სამეცნიერო ფილტრი
+	Scratch disk location for Captured Audio	ჩაწერილი აუდიოს დროებითი დისკის მდებარეობა
+	Screen	ეკრანი
+	Seconds	წამები
+	Segments	სეგმენტები
+	Semi-tones	ნახევარტონები
+	Sequence Name	თანმიმდევრობის სახელი
+	Sequence Timecode	თანმიმდევრობის დროის კოდი
+	Set focus on the Timeline when performing Insert/Overwrite edits	ფოკუსის გადატანა დროის ხაზზე ჩასმითი/გადაწერითი რედაქტირებისას
+	Set to frame size	კადრის ზომაზე დაყენება
+	Setting	პარამეტრი
+	Settings	პარამეტრები
+	Shadow Angle	ჩრდილის კუთხე
+	Shadow Blue Balance	ჩრდილის ლურჯის ბალანსი
+	Shadow Blur	ჩრდილის გაბუნდოვნება
+	Shadow Color	ჩრდილის ფერი
+	Shadow Distance	ჩრდილის მანძილი
+	Shadow Green Balance	ჩრდილის მწვანის ბალანსი
+	Shadow Only	მხოლოდ ჩრდილი
+	Shadow Opacity	ჩრდილის გაუმჭვირვალობა
+	Shadow Red Balance	ჩრდილის წითლის ბალანსი
+	Shadow Size	ჩრდილის ზომა
+	Shadow Tint	ჩრდილის შეფერილობა
+	Shadows Lightness	ჩრდილების სიკაშკაშე
+	Shake	რყევა
+	Shape Dissolve	ფორმით გაქრობა
+	Shape Flow	ფორმის დინება
+	Shape Size	ფორმის ზომა
+	Shapes	ფიგურები
+	Shard Size	ნატეხის ზომა
+	Sharp Colors	მკვეთრი ფერები
+	Sharpen Amount	გამკვეთრების ოდენობა
+	Shift Center To	ცენტრის გადატანა აქ
+	Shift clips that overlap trim point during ripple trimming	რიპლ-ტრიმისას ტრიმის წერტილს გადაფარავი კლიპების გადაწევა
+	Shot	კადრი
+	Show "Project:" and "Bin:" in Project panel tab	„პროექტი:“ და „საქაღალდე:“ წარწერების ჩვენება პროექტის პანელის ჩანართში
+	Show Clip Mismatch Warning dialog	კლიპის შეუსაბამობის გაფრთხილების დიალოგის ჩვენება
+	Show Event Indicator	მოვლენის ინდიკატორის ჩვენება
+	Show Focus Area	ფოკუსის არეს ჩვენება
+	Show Home	მთავარი გვერდის ჩვენება
+	Show Mask Tracker Preview	ნიღბის ტრეკერის გადახედვის ჩვენება
+	Show Only Noise	მხოლოდ ხმაურის ჩვენება
+	Show Open Dialog	გახსნის დიალოგის ჩვენება
+	Show Project Load Error Dialog	პროექტის ჩატვირთვის შეცდომის დიალოგის ჩვენება
+	Show Rich Tool Tips	დეტალური მინიშნებების ჩვენება
+	Show Tool Tips	მინიშნებების ჩვენება
+	Show Workspace Reset Warning dialog on double click	სამუშაო სივრცის გადატვირთვის გაფრთხილების ჩვენება ორმაგ წკაპზე
+	Show system compatibility issues at startup	გაშვებისას სისტემის თავსებადობის პრობლემების ჩვენება
+	Shrink	შეკუმშვა
+	Shutter Angle	ჩამკეტის კუთხე
+	Similarity	მსგავსება
+	Simple Notch Filter	მარტივი ნოჩ-ფილტრი
+	Simple Parametric EQ	მარტივი პარამეტრული ეკვალაიზერი
+	Simple Text	მარტივი ტექსტი
+	Single-band Compressor	ერთზოლიანი კომპრესორი
+	Sinusoidal	სინუსოიდური
+	Skew	დახრა
+	Skew Axis	ღერძის დახრა
+	Slats	ლამელები
+	Slice	ნაჭერი
+	Slices	ნაჭრები
+	Slide	სრიალი
+	Slide (Legacy)	სრიალი (მოძველებული)
+	Slope	დახრა
+	Slow	ნელი
+	Slower Motion	უფრო ნელი მოძრაობა
+	Small Room	პატარა ოთახი
+	Smart Limit	ჭკვიანი ლიმიტი
+	Smart Tools	ჭკვიანი ინსტრუმენტები
+	Smart quotes	ჭკვიანი ბრჭყალები
+	Smooth	გლუვი
+	Smooth Motion	გლუვი მოძრაობა
+	Smooth Scroll	გლუვი გადახვევა
+	Smoothness	სიგლუვე
+	Snap playhead in Timeline when Snap is enabled	სანიშნის მაგნიტება დროის ხაზზე, როცა მაგნიტება ჩართულია
+	Soft	რბილი
+	Soft Clamp	რბილი შეზღუდვა
+	Soft Edges (Best Quality)	რბილი კიდეები (საუკეთესო ხარისხი)
+	Soft Light	რბილი სინათლე
+	Soft Wipe	რბილი გადაწმენდა
+	Soften Harshness	სიმკაცრის შერბილება
+	Softness	სირბილე
+	Solarize	სოლარიზაცია
+	Solid Colors	ერთფერადი ფერები
+	Source Point	წყაროს წერტილი
+	Source Text	წყაროს ტექსტი
+	Spacer	გამყოფი
+	Spanish	ესპანური
+	Speaker Angle	დინამიკის კუთხე
+	Speaker Labeling	მოსაუბრეების აღნიშვნა
+	Special	განსაკუთრებული
+	Special Effects	სპეცეფექტები
+	Speech model	მეტყველების მოდელი
+	Speed	სიჩქარე
+	Spherize	სფერიზაცია
+	Spiky	წვეტიანი
+	Spill	გადმოღვრა
+	Spill Suppression	გადმოღვრის ჩახშობა
+	Spin	ბრუნვა
+	Spin Direction	ტრიალის მიმართულება
+	Spin Motion	ტრიალის მოძრაობა
+	Split	გაყოფა
+	Split (Legacy)	გაყოფა (მოძველებული)
+	Spotlight	პროჟექტორი
+	Spread	გავრცელება
+	Spring Motion	ზამბარის მოძრაობა
+	Square	კვადრატი
+	Square (Width Only)	კვადრატი (მხოლოდ სიგანე)
+	Square 1:1	კვადრატი 1:1
+	Stabilization	სტაბილიზაცია
+	Stabilize Only	მხოლოდ სტაბილიზაცია
+	Stabilize, Crop	სტაბილიზაცია, ამოჭრა
+	Stabilize, Crop, Auto-scale	სტაბილიზაცია, ამოჭრა, ავტომატური მასშტაბირება
+	Stabilize, Synthesize Edges	სტაბილიზაცია, კიდეების სინთეზი
+	Stages	საფეხურები
+	Star	ვარსკვლავი
+	Star Wipe	ვარსკვლავური გადაწმენდა
+	Start Angle	საწყისი კუთხე
+	Start Color	საწყისი ფერი
+	Start Point	საწყისი წერტილი
+	Start at 0	დაწყება 0-დან
+	Start at 1	დაწყება 1-დან
+	Start of Ramp	გრადიენტის დასაწყისი
+	Start with an Empty Project	ცარიელი პროექტით დაწყება
+	Starting Intensity	საწყისი ინტენსივობა
+	Static Plates	სტატიკური ფირფიტები
+	Step forward/back many	ბევრი კადრით წინ/უკან გადასვლა
+	Stereo Expand	სტერეოს გაფართოება
+	Stereo Expander	სტერეო გამაფართოებელი
+	Stereo Imagery	სტერეო გამოსახულება
+	Stereo Media	სტერეო მედია
+	Stereo Phasing	სტერეო ფაზირება
+	Stereoscopic - Over/Under	სტერეოსკოპიული – ზემოთ/ქვემოთ
+	Stereoscopic - Side by Side	სტერეოსკოპიული – გვერდიგვერდ
+	Still	უძრავი კადრი
+	Still Image Default Duration	უძრავი გამოსახულების ნაგულისხმევი ხანგრძლივობა
+	Stone Church	ქვის ეკლესია
+	Stopband Attenuation	შემაკავებელი ზოლის შესუსტება
+	Straight Color	პირდაპირი ფერი
+	Strength	სიძლიერე
+	Stretch	გაწელვა
+	Stretch Gradient to Fit	გრადიენტის გაწელვა ზომაზე მისაყვანად
+	Stretch Map to Fit	რუკის გაწელვა ზომაზე მისაყვანად
+	Stretch Width or Height	სიგანის ან სიმაღლის გაწელვა
+	Stretch Wipe	გაწელვითი გადაწმენდა
+	Stretch to Fit Frame	გაწელვა კადრის ზომამდე
+	Stripe	ზოლი
+	Stripes	ზოლები
+	Strobe Color	სტრობის ფერი
+	Strobe Duration (secs)	სტრობის ხანგრძლივობა (წმ)
+	Strobe Light	სტრობოსკოპი
+	Strobe Period (secs)	სტრობის პერიოდი (წმ)
+	Stroke 2 Color	კონტურის 2-ის ფერი
+	Stroke 2 Type	კონტურის 2-ის ტიპი
+	Stroke 2 Width	კონტურის 2-ის სიგანე
+	Stroke Angle	კონტურის კუთხე
+	Stroke Color	კონტურის ფერი
+	Stroke Density	კონტურის სიმკვრივე
+	Stroke Length	შტრიხის სიგრძე
+	Stroke Length (secs)	კონტურის სიგრძე (წმ)
+	Stroke Only	მხოლოდ კონტური
+	Stroke Randomness	კონტურის შემთხვევითობა
+	Stroke Type	კონტურის ტიპი
+	Stroke Width	კონტურის სისქე
+	Stroke line cap	კონტურის ხაზის დაბოლოება
+	Stroke line join	კონტურის ხაზის შეერთება
+	Studio Reverb	სტუდიური რევერბერაცია
+	Stylize	სტილიზაცია
+	Subclip End	ქვეკლიპის დასასრული
+	Subclip Start	ქვეკლიპის დასაწყისი
+	Subspace Warp	ქვესივრცული დეფორმაცია
+	Subtitle	სუბტიტრი
+	Subtract	გამოკლება
+	Sum multichannel outputs to mono in Source Monitor	მრავალარხიანი გამოსავლის მონოდ შეჯამება წყაროს მონიტორში
+	Super Narrow	ზედმეტად ვიწრო
+	Surface Gloss	ზედაპირის ბზინვარება
+	Surface Material	ზედაპირის მასალა
+	Surround Reverb	სივრცითი რევერბერაცია
+	Swap	გაცვლა
+	Swap Channels	არხების გაცვლა
+	Swivel	ტრიალა
+	Synthetic	სინთეტიკური
+	TV Power	ტელევიზორის გამორთვა
+	Tape	ფირი
+	Tape Name	ფირის სახელი
+	Tape/Tube	ფირი/ლამპა
+	Target Aspect	სამიზნე თანაფარდობა
+	Target Color	სამიზნე ფერი
+	Target Field of View	სამიზნე ხედვის ველი
+	Target Loudness	სამიზნე ხმოვანება
+	Teal & Orange	ბირუზისფერი და ნარინჯისფერი
+	Telephone	ტელეფონი
+	Teletext	ტელეტექსტი
+	Template Properties	შაბლონის თვისებები
+	Text Animator	ტექსტის ანიმატორი
+	Text Color	ტექსტის ფერი
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	მედიის ქეში შეიცავს შეუნახავი პროექტების რენდერის გადახედვებსა და სხვა ფაილებს, რომლებსაც Toma ხელახლა შექმნის. მათი წაშლა ყოველთვის უსაფრთხოა; Toma საჭიროებისამებრ აღადგენს მათ.
+	Thickness	სისქე
+	Tile Gradient	გრადიენტის ფილებად დაყოფა
+	Tilt	დახრა
+	Tilt (X Axis)	დახრა (X ღერძი)
+	Time	დრო
+	Time and Pitch	დრო და ტონი
+	Timecode Conversion	დროის კოდის გარდაქმნა
+	Timeline Mouse Scrolling	დროის ხაზის გადახვევა თაგუნათი
+	Timeline Playback Auto-Scrolling	დროის ხაზის ავტომატური გადახვევა დაკვრისას
+	Tint Color	შეფერილობის ფერი
+	To	სადამდე
+	Tolerance	დაშვება
+	Tone	ტონი
+	Top Center	ზევით ცენტრში
+	Top Left	ზედა მარცხენა
+	Top Right	ზედა მარჯვენა
+	Touch	შეხება
+	Track Matte Key	ტრეკის მატას გასაღები
+	Transcription	ტრანსკრიფცია
+	Transcription preferences	ტრანსკრიფციის პარამეტრები
+	Transform	გარდაქმნა
+	Transformers	ტრანსფორმერები
+	Transience	გარდამავლობა
+	Transition Completion	გადასვლის დასრულება
+	Transition Softness	გადასვლის სირბილე
+	Transparency	გამჭვირვალობა
+	Trash	ნაგავი
+	Travel Motion	მოგზაურობის მოძრაობა
+	Treble	მაღალი სიხშირეები
+	Triangle	სამკუთხედი
+	Trim	ტრიმი
+	Tube	ლამპა
+	Tube-modeled Compressor	ლამპური მოდელირების კომპრესორი
+	Tubular	მილისებრი
+	Turbulent	ტურბულენტური
+	Turbulent Displace	ტურბულენტური წანაცვლება
+	Turbulent Sharp	ტურბულენტური მკვეთრი
+	Turbulent Smooth	ტურბულენტური გლუვი
+	Turbulent Smoother	ტურბულენტური უფრო გლუვი
+	Tweed	ტვიდი
+	Twirl	გრიგალი
+	Twirl (Legacy)	გრიგალი (მოძველებული)
+	Twirl Center	გრიგალის ცენტრი
+	Twirl Radius	გრიგალის რადიუსი
+	Twist	გრეხა
+	Twist Smoother	ტრიალის დამარბილებელი
+	Typewriter	საბეჭდი მანქანა
+	Ultra Key	Ultra Key
+	Uniform Scale	ერთგვაროვანი მასშტაბი
+	Uniform Spacing	თანაბარი დაშორება
+	Unsharp Mask	არამკვეთრი ნიღაბი
+	Update it at least every	განახლება სულ მცირე ყოველ
+	Update timeline dynamically during ripple edits.	დროის ხაზის დინამიკური განახლება რიპლ-რედაქტირებისას.
+	Upper Frequency	ზედა სიხშირე
+	Upper Left	ზედა მარცხენა
+	Upper Right	ზედა მარჯვენა
+	Use Color Noise	ფერადი ხმაურის გამოყენება
+	Use End Color	საბოლოო ფერის გამოყენება
+	Use File	ფაილის გამოყენება
+	Use Glow Color	ნათების ფერის გამოყენება
+	Use Media Source	მედიის წყაროს გამოყენება
+	Use Tint Color	შეფერილობის ფერის გამოყენება
+	Utility	დამხმარე
+	VHS Damage	VHS დაზიანება
+	VR Blur	VR გაბუნდოვნება
+	VR Chroma Leaks	VR ქრომის გაჟონვა
+	VR Chromatic Aberrations	VR ქრომატული აბერაციები
+	VR Color Gradients	VR ფერადი გრადიენტები
+	VR De-Noise	VR ხმაურის მოცილება
+	VR Digital Glitch	VR ციფრული გლიჩი
+	VR Fractal Noise	VR ფრაქტალური ხმაური
+	VR Glow	VR ნათება
+	VR Gradient Wipe	VR გრადიენტული გადაწმენდა
+	VR Iris Wipe	VR ირისისებრი გადაწმენდა
+	VR Light Leaks	VR სინათლის გაჟონვა
+	VR Light Rays	VR სინათლის სხივები
+	VR Mobius Zoom	VR მებიუსის ზუმი
+	VR Plane to Sphere	VR სიბრტყიდან სფეროზე
+	VR Projection	VR პროექცია
+	VR Random Blocks	VR შემთხვევითი ბლოკები
+	VR Rotate Sphere	VR სფეროს ბრუნვა
+	VR Sharpen	VR სიმკვეთრე
+	VR Spherical Blur	VR სფერული გაბუნდოვნება
+	Validate Content Credentials on import	შემოტანისას კონტენტის სერტიფიკატების შემოწმება
+	Vectorscope (YUV)	ვექტორსკოპი (YUV)
+	Vectorscope + Waveform YC	ვექტორსკოპი + ტალღური ფორმა YC
+	Vectorscope HLS	ვექტორსკოპი HLS
+	Vectorscope YUV	ვექტორსკოპი YUV
+	Venetian Blinds	ჟალუზი
+	Vertical 4:5	ვერტიკალური 4:5
+	Vertical 9:16	ვერტიკალური 9:16
+	Vertical Alignment	ვერტიკალური სწორება
+	Vertical Blocks	ვერტიკალური ბლოკები
+	Vertical Decentering	ვერტიკალური დეცენტრაცია
+	Vertical Displacement	ვერტიკალური წანაცვლება
+	Vertical Flip	ვერტიკალური ასახვა
+	Vertical Margin	ვერტიკალური ველი
+	Very Narrow	ძალიან ვიწრო
+	Video 1	ვიდეო 1
+	Video 2	ვიდეო 2
+	Video 3	ვიდეო 3
+	Video 4	ვიდეო 4
+	Video 5	ვიდეო 5
+	Video 6	ვიდეო 6
+	Video 7	ვიდეო 7
+	Video 8	ვიდეო 8
+	Video Codec	ვიდეოკოდეკი
+	Video Duration	ვიდეოს ხანგრძლივობა
+	Video Effects	ვიდეოეფექტები
+	Video In Point	ვიდეოს შესვლის წერტილი
+	Video Info	ვიდეოს ინფორმაცია
+	Video Limiter	ვიდეო ლიმიტერი
+	Video Out Point	ვიდეოს გასვლის წერტილი
+	Video Transition Default Duration	ვიდეოგადასვლის ნაგულისხმევი ხანგრძლივობა
+	Video Transitions	ვიდეოგადასვლები
+	Video Usage	ვიდეოს გამოყენება
+	Vignette	ვინიეტა
+	Vivid Light	ცოცხალი სინათლე
+	Vocal Booth	ვოკალური კაბინა
+	Vocal Enhancer	ვოკალის გამაძლიერებელი
+	Voice	ხმა
+	Voice in a Hall	ხმა დარბაზში
+	Volumetric Rays	მოცულობითი სხივები
+	Warm Film	თბილი კინოფირი
+	Warm Room	თბილი ოთახი
+	Warm Voice	თბილი ხმა
+	Warm print stock with gentle roll-off	თბილი ანაბეჭდის ფირი რბილი გადასვლით
+	Warm, soft late-afternoon light	თბილი, რბილი ნაშუადღევის სინათლე
+	Warning	გაფრთხილება
+	Warp Stabilizer	Warp Stabilizer
+	Wave	ტალღა
+	Wave Height	ტალღის სიმაღლე
+	Wave Speed	ტალღის სიჩქარე
+	Wave Warp	ტალღური დეფორმაცია
+	Wave Width	ტალღის სიგანე
+	Waveform	ტალღური ფორმა
+	Waveform (Luma)	ტალღური ფორმა (ლუმა)
+	Waveform (RGB)	ტალღური ფორმა (RGB)
+	Wavelength	ტალღის სიგრძე
+	Wet	დამუშავებული
+	Wet Out	დამუშავებულის გამოტანა
+	When Opening a Project	პროექტის გახსნისას
+	Whip	გაკვრა
+	Whip (Legacy)	გაკვრა (მოძველებული)
+	Whisper base (balanced)	Whisper base (დაბალანსებული)
+	Whisper small (most accurate)	Whisper small (ყველაზე ზუსტი)
+	Whisper tiny (fastest)	Whisper tiny (ყველაზე სწრაფი)
+	White	თეთრი
+	White Input Level	თეთრის შესასვლელი დონე
+	White Is High	თეთრი მაღალია
+	Wide Outdoor	ფართო გარე კადრი
+	Widener	გამაფართოებელი
+	Width	სიგანე
+	Wiggle	რხევა
+	Wipe	გადაწმენდა
+	Wipe Angle	გადაწმენდის კუთხე
+	Wonder Glow	Wonder Glow
+	Wrap Back	უკან დახვევა
+	Write	ჩაწერა
+	Write XMP ID to files on import	შემოტანისას ფაილებში XMP ID-ის ჩაწერა
+	Write clip markers to XMP	კლიპის მარკერების XMP-ში ჩაწერა
+	Write-on	წერის ეფექტი
+	X Rotation	X ბრუნვა
+	Y Rotation	Y ბრუნვა
+	YC	YC
+	YC no Chroma	YC ქრომის გარეშე
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	მოყვითალო-მწვანე ნათელი უბნები და გალურჯებული ჩრდილები არხების გადაკვეთილი მრუდებიდან
+	Z Position	Z პოზიცია
+	Z Rotation	Z ბრუნვა
+	Zoom	მასშტაბი
+	Zoom Amount	გადიდების ოდენობა
+	Zoom Blur	ზუმ-გაბუნდოვნება
+	Zoom Strength	ზუმის სიძლიერე
+	days	დღე
+	frames	კადრი
+	milliseconds	მილიწამი
+	minute(s)	წუთი
+	second(s)	წამი
+	seconds	წამი
+	AAF…	AAF…
+	Audio…	აუდიო…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	ფერი…
+	EDL…	EDL…
+	Edit Workspaces…	სამუშაო სივრცეების რედაქტირება…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	ზოგადი…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	ცვლილებების შენახვა ამ სამუშაო სივრცეში
+	Save as New Workspace…	შენახვა ახალ სამუშაო სივრცედ…
+	Create Search Bin	საძიებო საქაღალდის შექმნა
+	Edit Offline File	ოფლაინ ფაილის რედაქტირება
+	Source Settings	წყაროს პარამეტრები
+	Update Metadata	მეტამონაცემების განახლება
+	Automate To Sequence	ავტომატიზაცია თანმიმდევრობაში
+	Scene Edit Detection	სცენის ცვლილების აღმოჩენა
+	Analyze	ანალიზი
+	Normalize Mix Track	მიქსის ტრეკის ნორმალიზაცია
+	Simplify Sequence	თანმიმდევრობის გამარტივება
+	Simplify	გამარტივება
+	Transcribe Sequence	თანმიმდევრობის ტრანსკრიბირება
+	Save as Template	შაბლონად შენახვა
+	Flash Cue Marker	Flash-ის სიგნალის მარკერი
+	System Compatibility Report	სისტემის თავსებადობის ანგარიში
+	no GPU adapter: the CPU compositor is used	GPU ადაპტერი არ არის: გამოიყენება CPU კომპოზიტორი
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Toma-ს პროექტი
+	{name} Selection.toma	{name} არჩეული.toma
+	{name} (Simplified)	{name} (გამარტივებული)
+	Find in:	ძიება სად:
+	Find:	მოძებნე:
+	Search:	ძიება:
+	Clip Names and Markers	კლიპების სახელები და მარკერები
+	Match:	დამთხვევა:
+	All	ყველა
+	Any	ნებისმიერი
+	Case Sensitive	რეგისტრის გათვალისწინებით
+	Scratch Disks	დროებითი დისკები
+	Ingest Settings	შემოტანის პარამეტრები
+	Captured and Generated:	გადაღებული და გენერირებული:
+	Video Previews:	ვიდეოს გადახედვები:
+	Audio Previews:	აუდიოს გადახედვები:
+	Project Auto Save:	პროექტის ავტომატური შენახვა:
+	Same as Project	პროექტის მსგავსად
+	Path: {path}	გზა: {path}
+	Transcode	ტრანსკოდირება
+	Copy and Create Proxies	კოპირება და პროქსის შექმნა
+	Action:	მოქმედება:
+	Destination:	დანიშნულება:
+	Next to the media	მედიის გვერდით
+	Video Rendering and Playback	ვიდეოს რენდერი და დაკვრა
+	Renderer:	რენდერერი:
+	Display Format:	ჩვენების ფორმატი:
+	Milliseconds	მილიწამები
+	Capture	ჩაწერა
+	Capture Format:	ჩაწერის ფორმატი:
+	Action and Title Safe Areas	მოქმედებისა და სათაურის უსაფრთხო არეები
+	Title Safe Area	სათაურის უსაფრთხო არე
+	Action Safe Area	მოქმედების უსაფრთხო არე
+	Total Duration	საერთო ხანგრძლივობა
+	Average Data Rate	საშუალო მონაცემთა სიჩქარე
+	Colour	ფერი
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} არხი
+	Media Name:	მედიის სახელი:
+	Scene:	სცენა:
+	Shot/Take:	კადრი/ტეიკი:
+	Log Note:	ჟურნალის შენიშვნა:
+	Codec: {codec}	კოდეკი: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	ჩავწეროთ არჩეული კლიპების ({n}) მეტამონაცემები მათი მედიის გვერდით XMP ფაილებში?
+	Existing XMP files written by other applications are left unchanged.	სხვა აპლიკაციების მიერ ჩაწერილი არსებული XMP ფაილები უცვლელი რჩება.
+	To {name}	{name}-ში
+	Ordering:	დალაგება:
+	Sort Order	დალაგების წესი
+	Selection Order	არჩევის რიგით
+	Placement:	განთავსება:
+	Sequentially	თანმიმდევრულად
+	At Unnumbered Markers	გადაუნომრავ მარკერებზე
+	Method:	მეთოდი:
+	Insert Edit	ჩასმითი რედაქტირება
+	Overwrite Edit	გადაწერითი რედაქტირება
+	Clip Overlap:	კლიპების გადაფარვა:
+	Frames per Still:	კადრი ერთ სურათზე:
+	Transitions	გადასვლები
+	Apply Default Audio Transition	ნაგულისხმევი აუდიოგადასვლის გამოყენება
+	Apply Default Video Transition	ნაგულისხმევი ვიდეოგადასვლის გამოყენება
+	Ignore Options	იგნორირების პარამეტრები
+	Ignore Audio	აუდიოს იგნორირება
+	Ignore Video	ვიდეოს იგნორირება
+	Apply a cut at each detected cut point	ჭრის გამოყენება თითოეულ აღმოჩენილ ჭრის წერტილში
+	Create a bin of subclips from each detected cut point	ქვეკლიპების საქაღალდის შექმნა თითოეული აღმოჩენილი ჭრის წერტილიდან
+	Create a clip marker at each detected cut point	კლიპის მარკერის შექმნა თითოეულ აღმოჩენილ ჭრის წერტილში
+	Sensitivity:	მგრძნობელობა:
+	Normalize Mix Track to:	მიქსის ტრეკის ნორმალიზაცია დონემდე:
+	Disabled clips	გამორთული კლიპები
+	Empty tracks	ცარიელი ტრეკები
+	Gaps	ხარვეზები
+	Video effects	ვიდეოეფექტები
+	Audio effects	აუდიოეფექტები
+	Text (graphics and captions)	ტექსტი (გრაფიკა და სუბტიტრები)
+	Clips	კლიპები
+	Move clips to the lowest track possible	კლიპების გადატანა ყველაზე დაბალ შესაძლო ტრეკზე
+	Keep:	შენარჩუნება:
+	Video and Audio	ვიდეო და აუდიო
+	Video Only	მხოლოდ ვიდეო
+	Audio Only	მხოლოდ აუდიო
+	Language:	ენა:
+	Audio on track {t}	აუდიო ტრეკზე {t}
+	Audio analysis:	აუდიოს ანალიზი:
+	Recognize when different speakers are talking	სხვადასხვა მოსაუბრის ამოცნობა
+	Template Name:	შაბლონის სახელი:
+	Comments:	კომენტარები:
+	 (unavailable)	(მიუწვდომელია)
+	Decoders	დეკოდერები
+	Containers	კონტეინერები
+	Export formats	ექსპორტის ფორმატები
+	Match {n} of {total}	დამთხვევა {n}/{total}
+	Saved template {path}	შაბლონი შენახულია: {path}
+	Scene Edit Detection: analysing in the background (see Progress)	სცენის ცვლილების აღმოჩენა: ანალიზი მიმდინარეობს ფონურად (იხ. პროგრესი)
+	Delete Search Bin	საძიებო საქაღალდის წაშლა
+	 (removed from {list})	(ამოღებულია სიიდან {list})
+	{key} can't be used as a shortcut	{key} ვერ გამოდგება მალსახმობად
+	Keyboard Shortcuts	კლავიატურის მალსახმობები
+	{active} (modified)	{active} (შეცვლილი)
+	Loaded “{name}”	ჩატვირთულია „{name}“
+	My Shortcuts	ჩემი მალსახმობები
+	Deleted preset “{active}”	პრესეტი „{active}“ წაიშალა
+	Export…	ექსპორტი…
+	Exported to {path}	ექსპორტირებულია: {path}
+	Export: no file chosen (agents: shortcuts.export {path})	ექსპორტი: ფაილი არ არჩეულა (აგენტებისთვის: shortcuts.export {path})
+	Imported “{name}”	შემოტანილია „{name}“
+	Import: no file chosen (agents: shortcuts.import {path})	იმპორტი: ფაილი არ არჩეულა (აგენტებისთვის: shortcuts.import {path})
+	Keyboard: US (macOS)	კლავიატურა: US (macOS)
+	Keyboard: US	კლავიატურა: US
+	Save preset as:	პრესეტის შენახვა სახელით:
+	Commands:	ბრძანებები:
+	{panel} Panel	პანელი: {panel}
+	Application shortcuts work whatever panel has focus	აპლიკაციის მალსახმობები მუშაობს იმის მიუხედავად, რომელ პანელზეა ფოკუსი
+	Panel shortcuts override application shortcuts while that panel has focus	პანელის მალსახმობები უფრო მაღალი პრიორიტეტისაა, ვიდრე აპლიკაციის მალსახმობები, სანამ ფოკუსი ამ პანელზეა
+	Modifier held / selected	მოდიფიკატორი დაჭერილია / არჩეულია
+	Search commands or keys	ბრძანების ან კლავიშის ძიება
+	Selected: {command}	არჩეულია: {command}
+	Command	ბრძანება
+	Shortcut	მალსახმობი
+	Type a shortcut… (Esc cancels)	აკრიფეთ მალსახმობი… (Esc — გაუქმება)
+	Add another shortcut	კიდევ ერთი მალსახმობის დამატება
+	No matching commands	შესაბამისი ბრძანება ვერ მოიძებნა
+	Key:	კლავიში:
+	Modifiers	მოდიფიკატორები
+	Nothing is assigned to this key	ამ კლავიშს არაფერი აქვს მინიჭებული
+	Click a key on the keyboard to see its shortcuts	დააწკაპუნეთ კლავიატურის კლავიშზე მისი მალსახმობების სანახავად
+	Assign {key} to {command}	{key}-ის მინიჭება ბრძანებაზე {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	კონფლიქტი: {key} უკვე მინიჭებულია ბრძანებებზე {commands} ({ctx})
+	 and 	და
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	დააწკაპუნეთ ბრძანების მალსახმობის უჯრაზე და დააჭირეთ კლავიშებს მინიჭებისთვის; + ამატებს კიდევ ერთ მალსახმობს.
+	Cleared {n} shortcut(s) of {command}	გასუფთავდა {n} მალსახმობი ბრძანებისთვის {command}
+	No export preset named `{name}`	ექსპორტის პრესეტი სახელით `{name}` არ არსებობს
+	Open a sequence to export	ექსპორტისთვის გახსენით თანმიმდევრობა
+	Destinations	დანიშნულების ადგილები
+	Media File	მედიაფაილი
+	Queue ({n})	რიგი ({n})
+	Send exports here with Send to Queue, then start the queue.	გაგზავნეთ ექსპორტები აქ ბრძანებით „რიგში გაგზავნა“, შემდეგ დაიწყეთ რიგი.
+	Ready	მზადაა
+	Encoding {n}%	კოდირება {n}%
+	Start Queue	რიგის დაწყება
+	Stop	შეწყვეტა
+	Clear Finished	დასრულებულების გასუფთავება
+	Not supported by Toma's encoders yet	Toma-ს ენკოდერები ამას ჯერ არ უჭერენ მხარს
+	Sequence name	თანმიმდევრობის სახელი
+	Folder	საქაღალდე
+	Preset	პრესეტი
+	More presets…	მეტი პრესეტი…
+	Multiplexer	მულტიპლექსერი
+	The sequence has no caption track.	თანმიმდევრობას სუბტიტრების ტრეკი არ აქვს.
+	Export Options	ექსპორტის პარამეტრები
+	Burn Captions Into Video	სუბტიტრების ვიდეოში ჩაწვა
+	Create Sidecar File	თანმხლები ფაილის შექმნა
+	File Format	ფაილის ფორმატი
+	SubRip Subtitle (.srt)	SubRip სუბტიტრები (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	სათაური
+	Creator	ავტორი
+	Copyright	საავტორო უფლება
+	Image	გამოსახულება
+	Frame Size	კადრის ზომა
+	Match Source	წყაროს შესაბამისად
+	Field Order	ველების რიგი
+	Aspect	თანაფარდობა
+	Profile	პროფილი
+	Bitrate Encoding	ბიტრეიტის კოდირება
+	Target Bitrate	სამიზნე ბიტრეიტი
+	Adaptive ({bpp} bits per pixel)	ადაპტური ({bpp} ბიტი პიქსელზე)
+	Maximum Bitrate	მაქსიმალური ბიტრეიტი
+	Quality (CRF)	ხარისხი (CRF)
+	Key Frame Distance	საკვანძო კადრების დაშორება
+	Quality	ხარისხი
+	Render at Maximum Depth	რენდერი მაქსიმალური სიღრმით
+	Use Maximum Render Quality	რენდერის მაქსიმალური ხარისხის გამოყენება
+	Export Audio	აუდიოს ექსპორტი
+	Audio Format	აუდიოფორმატი
+	Uncompressed (PCM)	შეუკუმშავი (PCM)
+	Match Source ({seq_sr} Hz)	წყაროს შესაბამისად ({seq_sr} Hz)
+	Channels	არხები
+	Audio Bitrate	აუდიოს ბიტრეიტი
+	Sample Size	სემპლის ზომა
+	16 bit	16 ბიტი
+	24 bit	24 ბიტი
+	32 bit	32 ბიტი
+	32 bit float	32 ბიტი მცოცავი წერტილით
+	FLAC stores whole-number samples only	FLAC ინახავს მხოლოდ მთელრიცხვა სემპლებს
+	MXF export writes integer PCM only	MXF ექსპორტი წერს მხოლოდ მთელრიცხვა PCM-ს
+	Size / Opacity	ზომა / გაუმჭვირვალობა
+	Image Overlay	გამოსახულების გადაფარვა
+	PNG or JPEG file	PNG ან JPEG ფაილი
+	Name Overlay	სახელის გადაფარვა
+	Timecode Overlay	დროის კოდის გადაფარვა
+	Luma Min / Max	ლუმა მინ / მაქს
+	Loudness Normalization	ხმოვანების ნორმალიზაცია
+	True Peak Limit	ჭეშმარიტი პიკის ლიმიტი
+	Audio only	მხოლოდ აუდიო
+	Scaling	მასშტაბირება
+	Scale To Fit	მასშტაბირება ჩასატევად
+	Scale To Fill	მასშტაბირება შესავსებად
+	Stretch To Fill	გაწელვა შესავსებად
+	Summary	შეჯამება
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	თანმიმდევრობა, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	ფაილის სავარაუდო ზომა: {size}
+	Send to Queue	რიგში გაგზავნა
+	Exporting {path}	ექსპორტირდება {path}
+	Added to the export queue	დაემატა ექსპორტის რიგს
+	Preset Manager	პრესეტების მართვა
+	Search presets	პრესეტების ძიება
+	Favorites only	მხოლოდ რჩეულები
+	Show in the Preset menu	პრესეტების მენიუში ჩვენება
+	User	მომხმარებლის
+	Save current settings as:	მიმდინარე პარამეტრების შენახვა სახელით:
+	Export presets	ექსპორტის პრესეტები
+	Import: no file chosen (agents: export.presets.import {path})	იმპორტი: ფაილი არ არჩეულა (აგენტებისთვის: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	ექსპორტი: ფაილი არ არჩეულა (აგენტებისთვის: export.presets.export {path, names})
+	Quick Export: open a sequence first	სწრაფი ექსპორტი: ჯერ გახსენით თანმიმდევრობა
+	File Name & Location	ფაილის სახელი და მდებარეობა
+	Quick Export: {path}	სწრაფი ექსპორტი: {path}
+	Graphics problem: switched to software compositing	გრაფიკის პრობლემა: გადაირთო პროგრამულ კომპოზიციაზე
+	GPU acceleration is unavailable; preview renders on the CPU	GPU აჩქარება მიუწვდომელია; გადახედვა CPU-ზე იხატება
+	Exporting	ექსპორტი მიმდინარეობს
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	დააწკაპუნეთ მოსანიშნად ან დააწკაპუნეთ ცარიელ ადგილას და გადაიტანეთ ჩარჩოთი მოსანიშნად. სხვა პარამეტრებისთვის გამოიყენეთ Shift, Opt და Cmd.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	დააწკაპუნეთ ყველა ტრეკზე მარჯვნივ მდებარე ყველა კლიპის მოსანიშნად. Shift-წკაპი — ერთი ტრეკისთვის.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	დააწკაპუნეთ ყველა ტრეკზე მარცხნივ მდებარე ყველა კლიპის მოსანიშნად. Shift-წკაპი — ერთი ტრეკისთვის.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	გადაათრიეთ რედაქტირების წერტილი რიპლ-ტრიმისთვის; შემდგომი კლიპები გადაინაცვლებს, რომ ხარვეზი დაიხუროს.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	გადაათრიეთ რედაქტირების წერტილი მის გადასაგორებლად: ერთი კლიპის გასვლა და შემდეგის შესვლა ერთად გადაინაცვლებს.
+	Drag an edge to change the clip's speed so it fills the new duration.	გადაათრიეთ კიდე კლიპის სიჩქარის შესაცვლელად, რომ ახალი ხანგრძლივობა შეივსოს.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	გადაათრიეთ მუსიკალური კლიპის კიდე, რომ იგი ახალ ხანგრძლივობას მუსიკალურად შესაბამის ბიტებზე მოერგოს.
+	Click to split a clip. Shift-click to split all tracks.	დააწკაპუნეთ კლიპის გასაყოფად. Shift-წკაპი — ყველა ტრეკის გასაყოფად.
+	Drag a clip to slip its source in/out without moving it.	გადაათრიეთ კლიპი მისი წყაროს შესვლა/გასვლის გადასაწევად კლიპის გადაადგილების გარეშე.
+	Drag a clip to slide it between its neighbours.	გადაათრიეთ კლიპი მის მეზობლებს შორის გასასრიალებლად.
+	Drag to scroll the timeline.	გადაათრიეთ დროის ხაზის გადასახვევად.
+	Click to zoom in; Opt-click to zoom out.	დააწკაპუნეთ გასადიდებლად; Opt-წკაპი — დასაპატარავებლად.
+	Toma hit an error	Toma-ში მოხდა შეცდომა
+	Details: {path}	დეტალები: {path}
+	Opened {url}	გაიხსნა {url}
+	(empty)	(ცარიელი)
+	Step Back 1 Frame	1 კადრით უკან გადასვლა
+	Step Forward 1 Frame	1 კადრით წინ გადასვლა
+	Match Playhead	სანიშნესთან შესაბამისობა
+	Gang to Program	პროგრამასთან დაკავშირება
+	AAC Audio	AAC აუდიო
+	AAC Audio 48 kHz 320 kbps	AAC აუდიო 48 kHz 320 კბიტ/წმ
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	MPEG-4 აუდიო (.m4a), სტერეო 48 kHz AAC-LC 320 კბიტ/წმ სიჩქარით
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 კბიტ/წმ
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	MPEG აუდიო (.mp3), გაერთიანებული სტერეო 48 kHz 320 კბიტ/წმ სიჩქარით
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16-ბიტიანი
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, სტერეო 48 kHz 16-ბიტიანი PCM
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24-ბიტიანი
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, სტერეო 48 kHz 24-ბიტიანი, უდანაკარგო
+	FLAC (lossless)	FLAC (უდანაკარგო)
+	Compression Level	შეკუმშვის დონე
+	0 fastest, 8 smallest	0 — ყველაზე სწრაფი, 8 — ყველაზე მცირე
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	ანამორფული 2:1 (2.0)
+	Animated GIF	ანიმირებული GIF
+	Animated GIF 640×360	ანიმირებული GIF 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 ალფა არხით
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	აპლიკაცია
+	Apply Guide Template	სახელმძღვანელო ხაზების შაბლონის გამოყენება
+	Auto Save Now	ავტომატური შენახვა ახლავე
+	Auto-Match Loudness	ხმოვანების ავტომატური გათანაბრება
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	Avid-ის სტილის OP-Atom: DNxHR HQ გამოსახულების ფაილი და თითო 24-ბიტიანი 48 kHz PCM ფაილი თითო არხზე (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	BMP თანმიმდევრობა
+	Baseline	საბაზისო ხაზი
+	Begin Text Editing for a Graphic Layer	გრაფიკული ფენის ტექსტის რედაქტირების დაწყება
+	Begins With	იწყება ასე
+	Blur In	ბუნდოვნად გამოჩენა
+	Blur Out	ბუნდოვნად გაქრობა
+	Brightens inside a feathered circular mask	ანათებს ბუმბულისებრი წრიული ნიღბის შიგნით
+	Broadcast	ეთერი
+	CBR	CBR
+	Cancel Dynamic Trim	დინამიკური ტრიმის გაუქმება
+	Cancel Queued Export	რიგში მდგარი ექსპორტის გაუქმება
+	Center Left	ცენტრში მარცხნივ
+	Center Right	ცენტრში მარჯვნივ
+	Center align text	ტექსტის ცენტრში გასწორება
+	Change Mask	ნიღბის შეცვლა
+	Clear All Events	ყველა მოვლენის გასუფთავება
+	Clear Edit Point Selection	რედაქტირების წერტილის მონიშვნის გასუფთავება
+	Clear Finished Exports	დასრულებული ექსპორტების გასუფთავება
+	Clear Poster Frame	პოსტერ-კადრის გასუფთავება
+	Close Bin	საქაღალდის დახურვა
+	Close Sequence	თანმიმდევრობის დახურვა
+	Contains	შეიცავს
+	Cut to Camera 1	გადართვა კამერა 1-ზე
+	Cut to Camera 2	გადართვა კამერა 2-ზე
+	Cut to Camera 3	გადართვა კამერა 3-ზე
+	Cut to Camera 4	გადართვა კამერა 4-ზე
+	Cut to Camera 5	გადართვა კამერა 5-ზე
+	Cut to Camera 6	გადართვა კამერა 6-ზე
+	Cut to Camera 7	გადართვა კამერა 7-ზე
+	Cut to Camera 8	გადართვა კამერა 8-ზე
+	Cut to Camera 9	გადართვა კამერა 9-ზე
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0.9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1.0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1.5)
+	Darkens outside a feathered oval mask	ამუქებს ბუმბულისებრი ოვალური ნიღბის გარეთ
+	Decrease Audio Tracks Height	აუდიო ტრეკების სიმაღლის შემცირება
+	Decrease Clip Volume	კლიპის ხმის შემცირება
+	Decrease Clip Volume Many	კლიპის ხმის მნიშვნელოვნად შემცირება
+	Decrease Font Size by Five Units	შრიფტის ზომის შემცირება ხუთი ერთეულით
+	Decrease Font Size by One Unit	შრიფტის ზომის შემცირება ერთი ერთეულით
+	Decrease Leading by Five Units	ინტერვალის შემცირება ხუთი ერთეულით
+	Decrease Leading by One Unit	ინტერვალის შემცირება ერთი ერთეულით
+	Decrease Video Tracks Height	ვიდეო ტრეკების სიმაღლის შემცირება
+	Delete Captions	სუბტიტრების წაშლა
+	Delete Graphic Layer	გრაფიკული ფენის წაშლა
+	Delete Guide Template	სახელმძღვანელო ხაზების შაბლონის წაშლა
+	Delete Media Cache Files	მედიის ქეშის ფაილების წაშლა
+	Discard Unsaved Changes	შეუნახავი ცვლილებების გაუქმება
+	Does Not Contain	არ შეიცავს
+	Download Speech Model	მეტყველების მოდელის ჩამოტვირთვა
+	Dynamic Trim Stop	დინამიკური ტრიმის გაჩერება
+	Edit Caption Text	სუბტიტრის ტექსტის რედაქტირება
+	Ellipse Tool	ელიფსის ხელსაწყო
+	Ends With	მთავრდება ასე
+	Entire Source	მთელი წყარო
+	EssentialSound	EssentialSound
+	Export Frame	კადრის ექსპორტი
+	Extend Next Edit To Playhead	შემდეგი რედაქტირების გაგრძელება სანიშნემდე
+	Extend Previous Edit To Playhead	წინა რედაქტირების გაგრძელება სანიშნემდე
+	Extend Selected Edit to Playhead	არჩეული რედაქტირების გაგრძელება სანიშნემდე
+	Extend Selection Down	მონიშვნის გაფართოება ქვემოთ
+	Extend Selection Left	მონიშვნის გაფართოება მარცხნივ
+	Extend Selection Right	მონიშვნის გაფართოება მარჯვნივ
+	Extend Selection Up	მონიშვნის გაფართოება ზემოთ
+	Fade In	თანდათანობით გამოჩენა
+	Gaussian Blur from 0 to 60 over the last second	გაუსის გაბუნდოვნება 0-დან 60-მდე ბოლო წამის განმავლობაში
+	Gaussian Blur from 60 to 0 over the first second	გაუსის გაბუნდოვნება 60-დან 0-მდე პირველი წამის განმავლობაში
+	Generate Ducking Keyframes	დაკნინების საკვანძო კადრების გენერირება
+	Go to Next Edit Point	შემდეგ რედაქტირების წერტილზე გადასვლა
+	Go to Next Edit Point on Any Track	შემდეგ რედაქტირების წერტილზე გადასვლა ნებისმიერ ტრეკზე
+	Go to Previous Edit Point	წინა რედაქტირების წერტილზე გადასვლა
+	Go to Previous Edit Point on Any Track	წინა რედაქტირების წერტილზე გადასვლა ნებისმიერ ტრეკზე
+	Go to Selected Clip End	არჩეული კლიპის ბოლოზე გადასვლა
+	Go to Selected Clip Start	არჩეული კლიპის დასაწყისზე გადასვლა
+	Go to Sequence End	თანმიმდევრობის ბოლოზე გადასვლა
+	Go to Sequence Start	თანმიმდევრობის დასაწყისზე გადასვლა
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 ვიდეოგაზიარების საიტებისთვის, VBR 1 გავლა, 16 მბიტ/წმ
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 გავლა, სამიზნე 20 მბიტ/წმ, AAC 320 კბიტ/წმ
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 გავლა, 18 მბიტ/წმ
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 ვიდეოგაზიარების საიტებისთვის, VBR 1 გავლა, 45 მბიტ/წმ
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 გავლა, სამიზნე 60 მბიტ/წმ, AAC 320 კბიტ/წმ
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 გავლა, 50 მბიტ/წმ
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 პორტრეტი მოკლე სოციალური ვიდეოსთვის, შევსებამდე მასშტაბირებული, 12 მბიტ/წმ
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 თანმიმდევრობის კადრის ზომითა და სიხშირით; 0.05 ბიტი პიქსელზე
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 თანმიმდევრობის კადრის ზომითა და სიხშირით; 0.1 ბიტი პიქსელზე
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 თანმიმდევრობის კადრის ზომითა და სიხშირით; ბიტრეიტი კადრის ზომას მოერგება (0.2 ბიტი პიქსელზე)
+	HD Anamorphic 1080 (1.333)	HD ანამორფული 1080 (1.333)
+	Hand Tool	ხელის ხელსაწყო
+	High Quality 1080p HD	მაღალი ხარისხის 1080p HD
+	High Quality 2160p 4K	მაღალი ხარისხის 2160p 4K
+	Image Sequence	გამოსახულებათა თანმიმდევრობა
+	Increase Audio Tracks Height	აუდიო ტრეკების სიმაღლის გაზრდა
+	Increase Clip Volume	კლიპის ხმის გაზრდა
+	Increase Clip Volume Many	კლიპის ხმის მნიშვნელოვნად გაზრდა
+	Increase Font Size by Five Units	შრიფტის ზომის გაზრდა ხუთი ერთეულით
+	Increase Font Size by One Unit	შრიფტის ზომის გაზრდა ერთი ერთეულით
+	Increase Leading by Five Units	ინტერვალის გაზრდა ხუთი ერთეულით
+	Increase Leading by One Unit	ინტერვალის გაზრდა ერთი ერთეულით
+	Increase Video Tracks Height	ვიდეო ტრეკების სიმაღლის გაზრდა
+	Large blocks resolving to the picture over the first second	დიდი ბლოკები, რომლებიც პირველი წამის განმავლობაში გამოსახულებად იქცევა
+	Left align text	ტექსტის მარცხნივ სწორება
+	Looping GIF, 640×360 at 15 fps	ციკლური GIF, 640×360, 15 fps
+	Lower First	ქვედა ველი პირველი
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8-ბიტიანი 4:2:2), 24-ბიტიანი 48 kHz PCM, საწყისი დროის კოდი
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0.3 ბიტი პიქსელზე), 24-ბიტიანი 48 kHz PCM
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, 24-ბიტიანი 48 kHz PCM, საწყისი დროის კოდი
+	Main	Main
+	Mark In (Hover Scrub)	შესვლის მონიშვნა (გადახვევა კურსორით)
+	Mark Out (Hover Scrub)	გასვლის მონიშვნა (გადახვევა კურსორით)
+	Masks	ნიღბები
+	Match Source – Adaptive High Bitrate	წყაროს შესაბამისად – ადაპტური მაღალი ბიტრეიტი
+	Match Source – Adaptive Low Bitrate	წყაროს შესაბამისად – ადაპტური დაბალი ბიტრეიტი
+	Match Source – Adaptive Medium Bitrate	წყაროს შესაბამისად – ადაპტური საშუალო ბიტრეიტი
+	Matches	ემთხვევა
+	Maximize or Restore Active Frame	აქტიური ჩარჩოს გაშლა ან აღდგენა
+	Maximize or Restore Frame Under Cursor	კურსორის ქვეშ მყოფი ჩარჩოს გაშლა ან აღდგენა
+	Media Browser Settings	მედიაბრაუზერის პარამეტრები
+	MediaBrowser	MediaBrowser
+	MediaCache	MediaCache
+	Merge Captions	სუბტიტრების გაერთიანება
+	Mixer	მიქსერი
+	Mosaic In	მოზაიკით გამოჩენა
+	Move All Audio Targets Down	ყველა აუდიო სამიზნის ქვემოთ გადატანა
+	Move All Audio Targets Up	ყველა აუდიო სამიზნის ზემოთ გადატანა
+	Move All Video Targets Down	ყველა ვიდეო სამიზნის ქვემოთ გადატანა
+	Move All Video Targets Up	ყველა ვიდეო სამიზნის ზემოთ გადატანა
+	Move Selection Down	მონიშვნის ქვემოთ გადატანა
+	Move Selection End	მონიშვნის გადატანა ბოლოში
+	Move Selection Home	მონიშვნის გადატანა დასაწყისში
+	Move Selection Left	მონიშვნის მარცხნივ გადატანა
+	Move Selection Page Down	მონიშვნის გადატანა გვერდით ქვემოთ
+	Move Selection Page Up	მონიშვნის გადატანა გვერდით ზემოთ
+	Move Selection Right	მონიშვნის მარჯვნივ გადატანა
+	Move Selection Up	მონიშვნის ზემოთ გადატანა
+	Multi-Camera Record On/Off Toggle	მრავალკამერიანი ჩაწერის ჩართვა/გამორთვა
+	Multicam	Multicam
+	Navigate to End of Segment	სეგმენტის ბოლოზე გადასვლა
+	Navigate to Next Line	შემდეგ სტრიქონზე გადასვლა
+	Navigate to Next Word	შემდეგ სიტყვაზე გადასვლა
+	Navigate to Previous Line	წინა სტრიქონზე გადასვლა
+	Navigate to Previous Word	წინა სიტყვაზე გადასვლა
+	Navigate to Start of Segment	სეგმენტის დასაწყისზე გადასვლა
+	Navigation	ნავიგაცია
+	Next Multi-Camera Page	მრავალკამერიანი რეჟიმის შემდეგი გვერდი
+	Nudge Clip Selection Down	კლიპების მონიშვნის ოდნავ ქვემოთ გადაწევა
+	Nudge Clip Selection Left Five Frames	კლიპების მონიშვნის ხუთი კადრით მარცხნივ გადაწევა
+	Nudge Clip Selection Left One Frame	კლიპების მონიშვნის ერთი კადრით მარცხნივ გადაწევა
+	Nudge Clip Selection Right Five Frames	კლიპების მონიშვნის ხუთი კადრით მარჯვნივ გადაწევა
+	Nudge Clip Selection Right One Frame	კლიპების მონიშვნის ერთი კადრით მარჯვნივ გადაწევა
+	Nudge Clip Selection Up	კლიპების მონიშვნის ოდნავ ზემოთ გადაწევა
+	Nudge Selected Object down by five	არჩეული ობიექტის ხუთით ქვემოთ გადაწევა
+	Nudge Selected Object down by one	არჩეული ობიექტის ერთით ქვემოთ გადაწევა
+	Nudge Selected Object to left by five	არჩეული ობიექტის ხუთით მარცხნივ გადაწევა
+	Nudge Selected Object to left by one	არჩეული ობიექტის ერთით მარცხნივ გადაწევა
+	Nudge Selected Object to right by five	არჩეული ობიექტის ხუთით მარჯვნივ გადაწევა
+	Nudge Selected Object to right by one	არჩეული ობიექტის ერთით მარჯვნივ გადაწევა
+	Nudge Selected Object up by five	არჩეული ობიექტის ხუთით ზემოთ გადაწევა
+	Nudge Selected Object up by one	არჩეული ობიექტის ერთით ზემოთ გადაწევა
+	Nudge Volume +1dB	ხმის გაზრდა +1 dB-ით
+	Nudge Volume +3dB	ხმის გაზრდა +3 dB-ით
+	Nudge Volume -1dB	ხმის შემცირება −1 dB-ით
+	Nudge Volume -3dB	ხმის შემცირება −3 dB-ით
+	Numbered BMP stills (24-bit)	გადანომრილი BMP კადრები (24-ბიტიანი)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	JPEG თანმიმდევრობა
+	Targa Sequence	Targa თანმიმდევრობა
+	DPX Sequence	DPX თანმიმდევრობა
+	Numbered JPEG stills (quality 90)	გადანომრილი JPEG კადრები (ხარისხი 90)
+	Numbered Targa stills (24-bit, uncompressed)	გადანომრილი Targa კადრები (24-ბიტიანი, შეუკუმშავი)
+	Numbered DPX stills (10-bit RGB)	გადანომრილი DPX კადრები (10-ბიტიანი RGB)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	OpenEXR თანმიმდევრობა
+	Numbered OpenEXR stills (half float, linear, uncompressed)	გადანომრილი OpenEXR კადრები (ნახევარი სიზუსტის მცოცავი წერტილი, წრფივი, შეუკუმშავი)
+	Numbered PNG stills at the sequence's frame size	გადანომრილი PNG კადრები თანმიმდევრობის კადრის ზომით
+	Numbered TIFF stills (RGB, 8-bit)	გადანომრილი TIFF კადრები (RGB, 8-ბიტიანი)
+	Opacity 0 → 100 % over the first second	გაუმჭვირვალობა 0 → 100 % პირველი წამის განმავლობაში
+	Opacity 100 → 0 % over the last second	გაუმჭვირვალობა 100 → 0 % ბოლო წამის განმავლობაში
+	Open Bin	საქაღალდის გახსნა
+	Open Search	ძიების გახსნა
+	PNG	PNG
+	PNG Sequence	PNG თანმიმდევრობა
+	Panel	პანელი
+	Pen Tool	კალმის ხელსაწყო
+	PiP 35% Upper Right	PiP 35% ზედა მარჯვნივ
+	Picture-in-picture: 35 % scale in the upper right	სურათი სურათში: 35 % მასშტაბი ზედა მარჯვენა კუთხეში
+	Play Around	გარშემო დაკვრა
+	Play In to Out with Preroll/Postroll	შესვლიდან გასვლამდე დაკვრა წინა/შემდგომი მონაკვეთით
+	Play from Playhead to Out Point	დაკვრა სანიშნიდან გასვლის წერტილამდე
+	Play/Stop	დაკვრა/გაჩერება
+	Previous Multi-Camera Page	მრავალკამერიანი რეჟიმის წინა გვერდი
+	Progressive	პროგრესული
+	ProjectPanel	ProjectPanel
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10-ბიტიანი 4:2:2), 24-ბიტიანი 48 kHz PCM
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12-ბიტიანი 4:2:2), 24-ბიტიანი 48 kHz PCM
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8-ბიტიანი 4:2:2), 24-ბიტიანი 48 kHz PCM
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8-ბიტიანი 4:2:2), 24-ბიტიანი 48 kHz PCM
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8-ბიტიანი 4:2:2), 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) ალფა არხით, 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), 24-ბიტიანი 48 kHz PCM
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, 24-ბიტიანი 48 kHz PCM
+	Quit Toma	Toma-დან გასვლა
+	Rate Stretch Tool	სიჩქარის გაწელვის ინსტრუმენტი
+	Razor Tool	სამართებლის ინსტრუმენტი
+	Rectangle Tool	მართკუთხედის ხელსაწყო
+	Remix Tool	რემიქსის ინსტრუმენტი
+	Right align text	ტექსტის მარჯვნივ სწორება
+	Ripple Edit Tool	რიპლ-რედაქტირების ინსტრუმენტი
+	Ripple Trim Next Edit to Playhead	შემდეგი რედაქტირების რიპლ-ტრიმი სანიშნემდე
+	Ripple Trim Previous Edit to Playhead	წინა რედაქტირების რიპლ-ტრიმი სანიშნემდე
+	Rolling Edit Tool	მოძრავი რედაქტირების ინსტრუმენტი
+	Select Camera 1	კამერა 1-ის არჩევა
+	Select Camera 2	კამერა 2-ის არჩევა
+	Select Camera 3	კამერა 3-ის არჩევა
+	Select Camera 4	კამერა 4-ის არჩევა
+	Select Camera 5	კამერა 5-ის არჩევა
+	Select Camera 6	კამერა 6-ის არჩევა
+	Select Camera 7	კამერა 7-ის არჩევა
+	Select Camera 8	კამერა 8-ის არჩევა
+	Select Camera 9	კამერა 9-ის არჩევა
+	Select Clip at Playhead	კლიპის არჩევა სანიშნესთან
+	Select Find Box	ძიების ველის არჩევა
+	Select Next Clip	შემდეგი კლიპის არჩევა
+	Select Next Panel	შემდეგი პანელის არჩევა
+	Select Previous Clip	წინა კლიპის არჩევა
+	Select Previous Panel	წინა პანელის არჩევა
+	Select to Next Line	მონიშვნა შემდეგ სტრიქონამდე
+	Select to Next Word	მონიშვნა შემდეგ სიტყვამდე
+	Select to Previous Line	მონიშვნა წინა სტრიქონამდე
+	Select to Previous Word	მონიშვნა წინა სიტყვამდე
+	Select to Segment End	მონიშვნა სეგმენტის ბოლომდე
+	Select to Segment Start	მონიშვნა სეგმენტის დასაწყისამდე
+	Selection Tool	მონიშვნის ხელსაწყო
+	Set Comparison Reference	შედარების საორიენტაციო კადრის დაყენება
+	Set Creative Look	შემოქმედებითი სტილის დაყენება
+	Set Input LUT	შესავალი LUT-ის დაყენება
+	Set Project Panel View	პროექტის პანელის ხედის დაყენება
+	Show Next Screen	შემდეგი ეკრანის ჩვენება
+	Show Previous Screen	წინა ეკრანის ჩვენება
+	Show Program Transcript	პროგრამის ტრანსკრიპტის ჩვენება
+	Shuttle Left	შატლი მარცხნივ
+	Shuttle Right	შატლი მარჯვნივ
+	Shuttle Slow Left	ნელი შატლი მარცხნივ
+	Shuttle Slow Right	ნელი შატლი მარჯვნივ
+	Shuttle Stop	შატლის გაჩერება
+	Slide Clip Selection Left Five Frames	კლიპების მონიშვნის სრიალი ხუთი კადრით მარცხნივ
+	Slide Clip Selection Left One Frame	კლიპების მონიშვნის სრიალი ერთი კადრით მარცხნივ
+	Slide Clip Selection Right Five Frames	კლიპების მონიშვნის სრიალი ხუთი კადრით მარჯვნივ
+	Slide Clip Selection Right One Frame	კლიპების მონიშვნის სრიალი ერთი კადრით მარჯვნივ
+	Slide Tool	სრიალის ინსტრუმენტი
+	Slip Clip Selection Left Five Frames	კლიპების მონიშვნის წანაცვლება ხუთი კადრით მარცხნივ
+	Slip Clip Selection Left One Frame	კლიპების მონიშვნის წანაცვლება ერთი კადრით მარცხნივ
+	Slip Clip Selection Right Five Frames	კლიპების მონიშვნის წანაცვლება ხუთი კადრით მარჯვნივ
+	Slip Clip Selection Right One Frame	კლიპების მონიშვნის წანაცვლება ერთი კადრით მარჯვნივ
+	Slip Tool	წანაცვლების ინსტრუმენტი
+	Social Vertical 1080×1920	სოციალური ვერტიკალური 1080×1920
+	Soft Vignette	რბილი ვინიეტა
+	Source In/Out	წყაროს შესვლა/გასვლა
+	Split Caption	სუბტიტრის გაყოფა
+	Square Pixels (1.0)	კვადრატული პიქსელები (1.0)
+	Stack Clips	კლიპების დაწყობა
+	Start Export Queue	ექსპორტის რიგის დაწყება
+	Start Voice-over Recording	გახმოვანების ჩაწერის დაწყება
+	Step Back Five Frames	ხუთი კადრით უკან გადასვლა
+	Step Back One Frame	ერთი კადრით უკან გადასვლა
+	Step Forward Five Frames	ხუთი კადრით წინ გადასვლა
+	Step Forward One Frame	ერთი კადრით წინ გადასვლა
+	Stop Export Queue	ექსპორტის რიგის გაჩერება
+	Stop Multi-Camera Recording	მრავალკამერიანი ჩაწერის გაჩერება
+	Stop Voice-over Recording	გახმოვანების ჩაწერის გაჩერება
+	Sync Voice-over Capture	გახმოვანების ჩაწერის სინქრონიზაცია
+	TIFF	TIFF
+	TIFF Sequence	TIFF თანმიმდევრობა
+	TextPanel	TextPanel
+	Thumbnail Size Next	მინიატურის შემდეგი ზომა
+	Thumbnail Size Previous	მინიატურის წინა ზომა
+	Toggle All Audio Targets	ყველა აუდიო სამიზნის გადართვა
+	Toggle All Source Audio	ყველა წყარო აუდიოს გადართვა
+	Toggle All Source Video	ყველა წყარო ვიდეოს გადართვა
+	Toggle All Video Targets	ყველა ვიდეო სამიზნის გადართვა
+	Toggle Audio During Scrubbing	ხმის გადართვა გადახვევისას
+	Toggle Full Screen	სრული ეკრანის გადართვა
+	Toggle Mute for All Targeted Audio Tracks	ყველა სამიზნე აუდიო ტრეკის დადუმების გადართვა
+	Toggle Solo for All Targeted Audio Tracks	ყველა სამიზნე აუდიო ტრეკის სოლოს გადართვა
+	Toggle Source/Program Monitor Focus	წყაროს/პროგრამის მონიტორის ფოკუსის გადართვა
+	Toggle Target Audio 1	სამიზნე აუდიო 1-ის გადართვა
+	Toggle Target Audio 2	სამიზნე აუდიო 2-ის გადართვა
+	Toggle Target Audio 3	სამიზნე აუდიო 3-ის გადართვა
+	Toggle Target Audio 4	სამიზნე აუდიო 4-ის გადართვა
+	Toggle Target Audio 5	სამიზნე აუდიო 5-ის გადართვა
+	Toggle Target Audio 6	სამიზნე აუდიო 6-ის გადართვა
+	Toggle Target Audio 7	სამიზნე აუდიო 7-ის გადართვა
+	Toggle Target Audio 8	სამიზნე აუდიო 8-ის გადართვა
+	Toggle Target Video 1	სამიზნე ვიდეო 1-ის გადართვა
+	Toggle Target Video 2	სამიზნე ვიდეო 2-ის გადართვა
+	Toggle Target Video 3	სამიზნე ვიდეო 3-ის გადართვა
+	Toggle Target Video 4	სამიზნე ვიდეო 4-ის გადართვა
+	Toggle Target Video 5	სამიზნე ვიდეო 5-ის გადართვა
+	Toggle Target Video 6	სამიზნე ვიდეო 6-ის გადართვა
+	Toggle Target Video 7	სამიზნე ვიდეო 7-ის გადართვა
+	Toggle Target Video 8	სამიზნე ვიდეო 8-ის გადართვა
+	Toggle Track Output for All Targeted Video Tracks	ყველა სამიზნე ვიდეო ტრეკის გამოსვლის გადართვა
+	Toggle Trim Type	ტრიმის ტიპის გადართვა
+	Toggle View	ხედის გადართვა
+	Track Select Backward Tool	ტრეკის უკუსვლით არჩევის ინსტრუმენტი
+	Track Select Forward Tool	ტრეკის წინსვლით არჩევის ინსტრუმენტი
+	Track Selected Mask	არჩეული ნიღბის თვალყურის დევნება
+	Trim Next Edit to Playhead	შემდეგი რედაქტირების ტრიმი სანიშნემდე
+	Trim Previous Edit to Playhead	წინა რედაქტირების ტრიმი სანიშნემდე
+	Trimming	ტრიმირება
+	Type Tool	ტექსტის ინსტრუმენტი
+	Unstack Clips	კლიპების დაწყობის გაუქმება
+	Upper First	ზედა ველი პირველი
+	VBR, 1 pass	VBR, 1 გავლა
+	VBR, 2 pass	VBR, 2 გავლა
+	CRF (constant quality)	CRF (მუდმივი ხარისხი)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	გახმოვანების ჩაწერა
+	Voiceover	გახმოვანება
+	WAV, stereo 48 kHz 16-bit PCM	WAV, სტერეო 48 kHz 16-ბიტიანი PCM
+	WAV, stereo 48 kHz 24-bit PCM	WAV, სტერეო 48 kHz 24-ბიტიანი PCM
+	Warm Tint	თბილი ტონი
+	Warm highlights, brown shadows	თბილი ნათელი უბნები, ყავისფერი ჩრდილები
+	Waveform Audio	Waveform Audio
+	Waveform Audio 48 kHz 16-bit	Waveform Audio 48 kHz 16-ბიტიანი
+	Waveform Audio 48 kHz 24-bit	Waveform Audio 48 kHz 24-ბიტიანი
+	Web & Social	ვები და სოციალური ქსელები
+	Work Area	სამუშაო უბანი
+	Write Automation	ავტომატიზაციის ჩაწერა
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	პროგრამის მონიტორის გადიდება 100%-მდე
+	Zoom Program Monitor to Fit	პროგრამის მონიტორის მორგება ზომაზე
+	Zoom Source Monitor to 100%	წყაროს მონიტორის გადიდება 100%-მდე
+	Zoom Source Monitor to Fit	წყაროს მონიტორის მორგება ზომაზე
+	Zoom Tool	მასშტაბის ხელსაწყო
+	with:	ფორმატით:
+	Interface Language	ინტერფეისის ენა
+	System Language	სისტემის ენა
+	Cinematic	კინემატოგრაფიული
+	Film Emulation	კინოფირის იმიტაცია
+	Technical	ტექნიკური
+	Teal Shadows, Warm Skin	ბირუზისფერი ჩრდილები, თბილი კანი
+	Night Exterior	ღამის გარე კადრი
+	Golden Dusk	ოქროსფერი ბინდი
+	Steel Blue	ფოლადისფერი ლურჯი
+	Hard Sun	მკაცრი მზე
+	Faded Print	გახუნებული ანაბეჭდი
+	Silver Retention	ვერცხლის შენარჩუნება
+	Cross Processed	ჯვარედინი დამუშავება
+	Warm Negative	თბილი ნეგატივი
+	Neutral Mono	ნეიტრალური მონო
+	Hard Mono	მკაცრი მონო
+	Sepia Tone	სეპიის ტონი
+	Cold Mono	ცივი მონო
+	Lift Shadows	ჩრდილების აწევა
+	Protect Highlights	ნათელი უბნების დაცვა
+	Half Saturation	ნახევარი გაჯერება
+	Boost Vibrance	ცოცხალი ფერების გაძლიერება
+	Legal Range Squeeze	ლეგალური დიაპაზონის შეკუმშვა
+	A boxed label with a round pointer; move the label and the pointer follows.	ჩარჩოში ჩასმული წარწერა მრგვალი მაჩვენებლით; გადაადგილეთ წარწერა და მაჩვენებელი გაჰყვება.
+	A rounded tag that fits its text, with a status dot.	მომრგვალებული ტეგი, რომელიც ტექსტს მიჰყვება, სტატუსის წერტილით.
+	A title on a rounded card with a soft shadow.	სათაური მომრგვალებულ ბარათზე რბილი ჩრდილით.
+	Accent Color	აქცენტის ფერი
+	Bar Color	ზოლის ფერი
+	Box Color	ველის ფერი
+	Box Opacity	ველის გაუმჭვირვალობა
+	Callout – Pointer	გამოსახულება – მაჩვენებელი
+	Callout – Tag	გამოსახულება – ტეგი
+	Callouts	გამოსახულებები
+	Credits	ტიტრები
+	Dot Color	წერტილის ფერი
+	Heading	სათაური
+	Large centred title, accent rule and subtitle.	დიდი ცენტრირებული სათაური, აქცენტის ხაზი და ქვესათაური.
+	Lower Third – Rule	ქვედა მესამედი – ხაზი
+	Lower Third – Slab	ქვედა მესამედი – ფირფიტა
+	Lower Thirds	ქვედა მესამედები
+	Name Color	სახელის ფერი
+	Name Size	სახელის ზომა
+	Name and role on a coloured slab that widens with the name.	სახელი და როლი ფერად ფირფიტაზე, რომელიც სახელს მიჰყვება სიგანით.
+	Name over a thin rule that always matches the name's width.	სახელი თხელი ხაზის ზემოთ, რომელიც ყოველთვის სახელის სიგანეს ემთხვევა.
+	Pointer Color	მაჩვენებლის ფერი
+	Role	როლი
+	Rule Color	ხაზის ფერი
+	Show Dot	წერტილის ჩვენება
+	Show Role	როლის ჩვენება
+	Slab Color	ფირფიტის ფერი
+	Tag Color	ტეგის ფერი
+	Title Color	სათაურის ფერი
+	Title Size	სათაურის ზომა
+	Title – Boxed	სათაური – ჩარჩოში
+	Title – Centered	სათაური – ცენტრში
+	Titles	სათაურები
+	Select an item to preview it	გადახედვისთვის აირჩიეთ ელემენტი
+	End Credits	ბოლო ტიტრები
+	End Credits – Roll	ბოლო ტიტრები – გადაადგილება
+	Ticker – Crawl	მცოცავი სტრიქონი – გადაადგილება
+	Centred credits that roll up from below the frame and leave at the top.	ცენტრირებული ტიტრები, რომლებიც კადრის ქვემოდან მოძრაობენ ზემოთ და ზედა კიდეზე ქრებიან.
+	A news-style line that crawls in from the right and leaves at the left.	ახალი ამბების სტილის სტრიქონი, რომელიც მარჯვნიდან შემოდის და მარცხნივ ქრება.
+	out	გასვლა
+	in	შესვლა
+	The language changed but could not be saved: {e}	ენა შეიცვალა, მაგრამ ვერ შეინახა: {e}
+	no Chinese font is installed on this system; the interface stays in English	ამ სისტემაში ჩინური შრიფტი დაყენებული არ არის; ინტერფეისი ინგლისურად დარჩება
+	no Korean font is installed on this system; the interface stays in English	ამ სისტემაში კორეული შრიფტი დაყენებული არ არის; ინტერფეისი ინგლისურად დარჩება
+	no Japanese font is installed on this system; the interface stays in English	ამ სისტემაში იაპონური შრიფტი დაყენებული არ არის; ინტერფეისი ინგლისურად დარჩება
+	Show	ჩვენება
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	აუდიოგამოტანა ვერ მოხერხდა: დაკვრა ხმის გარეშე (შეამოწმეთ პარამეტრები > აუდიო აპარატურა)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	აუდიოგამოტანა არ რეაგირებს: დაკვრა ხმის გარეშე (შეამოწმეთ პარამეტრები > აუდიო აპარატურა)
+	Clip Speed / Duration	კლიპის სიჩქარე / ხანგრძლივობა
+	Speed:	სიჩქარე:
+	Reverse Speed	უკუსვლის სიჩქარე
+	Maintain Audio Pitch	აუდიოს ტონის შენარჩუნება
+	Ripple Edit, Shifting Trailing Clips	რიპლ-რედაქტირება, შემდგომი კლიპების გადაწევით
+	About	პროგრამის შესახებ
+	Contributors	მონაწილეები
+	Models	მოდელები
+	Main (8-bit)	Main (8 ბიტი)
+	Main 10 (10-bit, HDR)	Main 10 (10 ბიტი, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8 ბიტი; HDR თანმიმდევრობებისთვის Main 10)
+	Encoder	ენკოდერი
+	Hardware (H.265 has no software encoder)	აპარატურული (H.265-ს პროგრამული ენკოდერი არ აქვს)
+	Hardware (AV1 has no software encoder)	აპარატურული (AV1-ს პროგრამული ენკოდერი არ აქვს)
+	Text Properties	ტექსტის თვისებები
+	Text Box Height	ტექსტური ველის სიმაღლე
+	Paragraph Text	აბზაცის ტექსტი
+	Point Text	წერტილოვანი ტექსტი
+	Text Layer Type	ტექსტური ფენის ტიპი
+	Text Styling	ტექსტის სტილი
+	New Color Matte	ახალი ფერადი მატა
+	Color Matte Color	ფერადი მატას ფერი
+	Color:	ფერი:
+	 · {time} left	· დარჩა {time}
+	Discard take	ტეიკის გაუქმება
+	Voice-over take discarded	გახმოვანების ტეიკი გაუქმებულია
+	Deselect All Project Items	პროექტის ყველა ელემენტის მონიშვნის მოხსნა
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	პროექტის ყველა ელემენტის მონიშვნა
+	Vertical Type Tool	ვერტიკალური ტექსტის ხელსაწყო
+	Go to previous keyframe	წინა საკვანძო კადრზე გადასვლა
+	Go to next keyframe	შემდეგ საკვანძო კადრზე გადასვლა
+	Add keyframe	საკვანძო კადრის დამატება
+	Remove keyframe	საკვანძო კადრის წაშლა
+	Turn on animation and add keyframe	ანიმაციის ჩართვა და საკვანძო კადრის დამატება
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	დააწკაპუნეთ მოსანიშნად ან დააწკაპუნეთ ცარიელ ადგილას და გადაიტანეთ ჩარჩოთი მოსანიშნად. სხვა პარამეტრებისთვის გამოიყენეთ Shift, Alt და Ctrl.
+	Click to zoom in; Alt-click to zoom out.	დააწკაპუნეთ გასადიდებლად; Alt-წკაპი — დასაპატარავებლად.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	გადათრევა: გადაადგილება · Alt-წკაპი: გლუვი/კუთხოვანი · Ctrl-წკაპი: წაშლა
+	Drag inward to round the corners	შიგნით გადაათრიეთ კუთხეების დასამრგვალებლად
+	Include Alpha Channel	ალფა არხის ჩართვა
+	Sequence Settings	თანმიმდევრობის პარამეტრები
+	Color Management	ფერების მართვა
+	VR Properties	VR თვისებები
+	Editing Mode:	რედაქტირების რეჟიმი:
+	Timebase:	დროის ბაზა:
+	Frame Size:	კადრის ზომა:
+	Pixel Aspect Ratio:	პიქსელის თანაფარდობა:
+	Fields:	ველები:
+	Channel Format:	არხის ფორმატი:
+	Number of Channels:	არხების რაოდენობა:
+	Preview File Format:	გადახედვის ფაილის ფორმატი:
+	Working Color Space:	სამუშაო ფერთა სივრცე:
+	Projection:	პროექცია:
+	Layout:	განლაგება:
+	Captured View:	გადაღებული ხედი:
+	Video Previews	ვიდეოს გადახედვები
+	No Fields (Progressive Scan)	ველების გარეშე (პროგრესული განვითარება)
+	Custom ({ratio})	მორგებული ({ratio})
+	{rate} frames/second	{rate} კადრი/წამში
+	{rate} fps Drop-Frame Timecode	{rate} fps დროის კოდი კადრების გამოტოვებით
+	{rate} fps Non Drop-Frame Timecode	{rate} fps დროის კოდი კადრების გამოტოვების გარეშე
+	{rate} fps Timecode	{rate} fps დროის კოდი
+	horizontal	ჰორიზონტალური
+	vertical	ვერტიკალური
+	Scale motion effects proportionally when changing frame size	მოძრაობის ეფექტების პროპორციულად მასშტაბირება კადრის ზომის შეცვლისას
+	Maximum Bit Depth	მაქსიმალური ბიტური სიღრმე
+	Maximum Render Quality	რენდერის მაქსიმალური ხარისხი
+	Composite in Linear Color	კომპოზიცია წრფივ ფერში
+	Auto Tone Map Media (HDR and log into SDR)	მედიის ავტომატური ტონური გადაყვანა (HDR და ლოგი SDR-ში)
+	Configure…	კონფიგურაცია…
+	Not supported in Toma yet	Toma-ში ჯერ არ არის მხარდაჭერილი
+	Toma always composites in linear light	Toma ყოველთვის წრფივ სინათლეში აკეთებს კომპოზიციას
+	Loop marked range	მონიშნული დიაპაზონის ციკლური დაკვრა
+	Play Source	წყაროს დაკვრა
+	Source Play/Stop	წყაროს დაკვრა/გაჩერება
+	Stop Source	წყაროს გაჩერება
+	New Sequence	ახალი თანმიმდევრობა
+	Tracks	ტრეკები
+	tracks	ტრეკები
+	Clear Transition	გადასვლის გასუფთავება
+	Set Transition Duration	გადასვლის ხანგრძლივობის დაყენება
+	Active	აქტიური
+	Appearance Mode	იერსახის რეჟიმი
+	Dark Theme	ბნელი თემა
+	Light Theme	ღია თემა
+	Next Appearance Mode	შემდეგი იერსახის რეჟიმი
+	Sync with system	სისტემასთან სინქრონიზაცია
+	UI Scale	ინტერფეისის მასშტაბი
+	Auto (system)	ავტომატური (სისტემური)
+	In	შესვლა
+	Out	გასვლა
+	Export Markers as CSV…	მარკერების CSV-ად ექსპორტი…
+	Fill Type	შევსების ტიპი
+	Gradient Angle	გრადიენტის კუთხე
+	Linear Gradient	წრფივი გრადიენტი
+	Solid	ერთფერადი
+	GPU Rendering	GPU-ით რენდერი
+	Composite on the GPU when available	კომპოზიცია GPU-ზე, როცა ხელმისაწვდომია
+	Text to Speech	ტექსტის გახმოვანება
+	Edit Narration	გახმოვანების რედაქტირება
+	Dock Panel	პანელის მიმაგრება
+	Undock Panel	პანელის გამოყოფა
+	Docking Action	ჩამაგრების მოქმედება
+	Resize floating panel	მოტივტივე პანელის ზომის შეცვლა
+	Project Notes	პროექტის შენიშვნები
+	Get Project Notes	პროექტის შენიშვნების მიღება
+	Edit Project Notes	პროექტის შენიშვნების რედაქტირება
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	შენიშვნები ამ პროექტისთვის: გასაკეთებელი საქმეები, ინსტრუქციები, კადრების ნომრები… ინახება პროექტთან ერთად.
+	Use Effect Shutter Angle	ეფექტის ჩამკეტის კუთხის გამოყენება
+	Appearance Settings…	იერსახის პარამეტრები…
+	Add to favorites	რჩეულებში დამატება
+	Remove from favorites	რჩეულებიდან ამოშლა
+	Compression	შეკუმშვა
+	ZIP (1 scan line)	ZIP (1 სკანირების ხაზი)
+	ZIP (16 scan lines)	ZIP (16 სკანირების ხაზი)
+	Safe graphics mode: {mode}	გრაფიკის უსაფრთხო რეჟიმი: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	წინა გაშვება ვერ მოხერხდა ნაგულისხმევი გრაფიკით. ჩვეულებრივ, გრაფიკული დრაივერის განახლება ამას აგვარებს.
+	Use Default Graphics	ნაგულისხმევი გრაფიკის გამოყენება
+	The default graphics are used from the next start.	ნაგულისხმევი გრაფიკა გამოყენებული იქნება შემდეგი გაშვებიდან.
+	DirectX 12 only	მხოლოდ DirectX 12
+	software rendering	პროგრამული რენდერი
+	integrated GPU	ჩაშენებული GPU
+	Label Color Presets	ეტიკეტის ფერების პრესეტები
+	{name} (Modified)	{name} (შეცვლილი)
+	Revert to the preset's colors and names	პრესეტის ფერებსა და სახელებზე დაბრუნება
+	Import a preset file…	პრესეტის ფაილის იმპორტი…
+	Export the labels to a preset file…	ეტიკეტების პრესეტის ფაილად ექსპორტი…
+	Show the presets folder	პრესეტების საქაღალდის ჩვენება
+	Delete this preset	ამ პრესეტის წაშლა
+	Saves this session's log and shows it in your file manager.	ინახავს ამ სესიის ჟურნალს და აჩვენებს მას თქვენს ფაილურ მენეჯერში.
+	Shows a report on this computer.	აჩვენებს ანგარიშს ამ კომპიუტერის შესახებ.
+	Shows the version, community links and credits in a Toma window.	აჩვენებს ვერსიას, საზოგადოების ბმულებსა და მადლობებს Toma-ს ფანჯარაში.
+	Couldn't open your web browser	ვებ-ბრაუზერის გახსნა ვერ მოხერხდა
+	Open this address in your browser yourself:	გახსენით ეს მისამართი ბრაუზერში თავად:
+	Reset Interface Zoom	ინტერფეისის მასშტაბის გადატვირთვა
+	Track Color	ტრეკის ფერი
+	Open a sequence to search its graphics	გახსენით თანმიმდევრობა მისი გრაფიკის მოსაძებნად
+	No text graphics in this sequence. Add text with the Type tool.	ამ თანმიმდევრობაში ტექსტური გრაფიკა არ არის. დაამატეთ ტექსტი ტექსტის ინსტრუმენტით.
+	No matching text.	შესაბამისი ტექსტი არ მოიძებნა.
+	Edit Marker…	მარკერის რედაქტირება…
+	In:	შესვლა:
+	Marker Color:	მარკერის ფერი:
+	Options:	პარამეტრები:
+	Comment Marker	კომენტარის მარკერი
+	Chapter Marker	თავის მარკერი
+	Segmentation Marker	სეგმენტაციის მარკერი
+	Web Link	ვებ-ბმული
+	Flash Cue Point	Flash-ის საკვანძო წერტილი
+	Invalid duration: {error}	არასწორი ხანგრძლივობა: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) საჭიროებს აპარატურულ ენკოდერს (NVENC NVIDIA GPU-ებზე, VideoToolbox macOS-ზე); ამ მანქანაზე ასეთი ვერ მოიძებნა, ხოლო Toma-ს ჯერ პროგრამული H.265 ენკოდერი არ აქვს. აირჩიეთ H.264 ან ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 საჭიროებს აპარატურულ ენკოდერს; ამ მანქანაზე ასეთი ვერ მოიძებნა, ხოლო Toma-ს ჯერ პროგრამული AV1 ენკოდერი არ აქვს.
+	Enter a positive duration within the supported speed range.	შეიყვანეთ დადებითი ხანგრძლივობა მხარდაჭერილი სიჩქარის დიაპაზონში.
+	Show Video Names	ვიდეოს სახელების ჩვენება
+	Show Audio Names	აუდიოს სახელების ჩვენება
+	Video Names	ვიდეოს სახელები
+	Audio Names	აუდიოს სახელები
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	მართვის სერვერი გამორთულია: TOMA_CONTROL_TOKEN უნდა შეიცავდეს 64 შემთხვევით თექვსმეტობით სიმბოლოს (იხ. docs/control-protocol.md)
+	Clip Mismatch Warning	კლიპის შეუსაბამობის გაფრთხილება
+	This clip does not match the sequence settings.	ეს კლიპი არ შეესაბამება თანმიმდევრობის პარამეტრებს.
+	Clip: {settings}	კლიპი: {settings}
+	Sequence: {settings}	თანმიმდევრობა: {settings}
+	Change the sequence to match the clip's settings?	შევცვალოთ თანმიმდევრობა კლიპის პარამეტრების შესაბამისად?
+	Change Sequence Settings	თანმიმდევრობის პარამეტრების შეცვლა
+	Keep Existing Settings	არსებული პარამეტრების შენარჩუნება
+	Temporal Interpolation	დროითი ინტერპოლაცია
+	Select items to clear	აირჩიეთ გასასუფთავებელი ელემენტები
+	Opens in your web browser: {url}	იხსნება თქვენს ვებ-ბრაუზერში: {url}
+	A range marker needs a positive duration	დიაპაზონის მარკერს დადებითი ხანგრძლივობა სჭირდება
+	Add Custom Color	მორგებული ფერის დამატება
+	Add and apply	დამატება და გამოყენება
+	Add color	ფერის დამატება
+	Add custom color	მორგებული ფერის დამატება
+	Add custom color…	მორგებული ფერის დამატება…
+	Author	ავტორი
+	Chapter	თავი
+	Choose Color…	ფერის არჩევა…
+	Choose color with system picker	ფერის არჩევა სისტემური ამომრჩევით
+	Color picker	ფერის ამომრჩევი
+	Color selected markers	მონიშნული მარკერების გაფერადება
+	Custom Color…	მორგებული ფერი…
+	Delete Marker	მარკერის წაშლა
+	Delete selected markers	მონიშნული მარკერების წაშლა
+	Edit Custom Color	მორგებული ფერის რედაქტირება
+	Edit Marker	მარკერის რედაქტირება
+	Edit color	ფერის რედაქტირება
+	Editing or removing a swatch leaves assigned colors unchanged.	ნიმუშის რედაქტირება ან წაშლა მინიჭებულ ფერებს არ ცვლის.
+	Enter six hex digits, for example FF80C0.	შეიყვანეთ ექვსი თექვსმეტობითი ციფრი, მაგალითად FF80C0.
+	Hex	Hex
+	Hex color	Hex ფერი
+	Manage Colors	ფერების მართვა
+	Manage Colors…	ფერების მართვა…
+	Marker owner is unavailable	მარკერის მფლობელი მიუწვდომელია
+	No markers	მარკერები არ არის
+	No matching markers	შესაბამისი მარკერები არ მოიძებნა
+	No saved colors	შენახული ფერები არ არის
+	No sequence open	თანმიმდევრობა გახსნილი არ არის
+	No source clip open	წყაროს კლიპი გახსნილი არ არის
+	Notes	შენიშვნები
+	Project Colors	პროექტის ფერები
+	Range marker	დიაპაზონის მარკერი
+	Remove saved color	შენახული ფერის წაშლა
+	Save color	ფერის შენახვა
+	Search markers	მარკერების ძიება
+	Search name, notes, author	ძიება სახელით, შენიშვნით, ავტორით
+	Select all	ყველაფრის მონიშვნა
+	Select all visible markers	ყველა ხილული მარკერის მონიშვნა
+	Sequence: {name}	თანმიმდევრობა: {name}
+	Source: {name}	წყარო: {name}
+	Source: {name} (shared source markers)	წყარო: {name} (წყაროს საერთო მარკერები)
+	System color picker unavailable: {error}	სისტემური ფერის ამომრჩევი მიუწვდომელია: {error}
+	Time is outside the supported range	დრო მხარდაჭერილი დიაპაზონის გარეთაა
+	{count} selected	არჩეულია {count}
+	Remove Custom Color	მორგებული ფერის წაშლა
+	Edit Markers	მარკერების რედაქტირება
+	Delete Markers	მარკერების წაშლა
+	Marker changed or was removed. Reopen it to continue.	მარკერი შეიცვალა ან წაიშალა. გასაგრძელებლად ხელახლა გახსენით.
+	URL	URL
+	Open Link	ბმულის გახსნა
+	Opens this address in your web browser	ხსნის ამ მისამართს თქვენს ვებ-ბრაუზერში
+	Enter a valid HTTP or HTTPS URL without credentials	შეიყვანეთ სწორი HTTP ან HTTPS URL მონაცემების გარეშე
+	Previous	წინა
+	Next	შემდეგი
+	Enter a valid HH:MM:SS:FF timecode	შეიყვანეთ სწორი დროის კოდი ფორმატით HH:MM:SS:FF
+	Open Presets Folder	პრესეტების საქაღალდის გახსნა
+	Scan Presets Folder	პრესეტების საქაღალდის სკანირება
+	From preset file:	პრესეტის ფაილიდან:
+	No presets folder: the app has no data directory	პრესეტების საქაღალდე არ არსებობს: აპს მონაცემთა დირექტორია არ აქვს
+	Imported {n} preset(s)	შემოტანილია {n} პრესეტი
+	Imported {n} preset(s); {skipped} skipped	შემოტანილია {n} პრესეტი; გამოტოვებულია {skipped}
+	Imported {n} preset(s); {warnings} with unsupported parameters	შემოტანილია {n} პრესეტი; {warnings} მათგანს მხარდაუჭერელი პარამეტრები აქვს
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	შემოტანილია {n} პრესეტი; გამოტოვებულია {skipped}, {warnings} მათგანს მხარდაუჭერელი პარამეტრები აქვს
+	Imported {n} preset(s); not imported: {error}	შემოტანილია {n} პრესეტი; არ შემოტანილა: {error}
+	Preset library updated: {imported} loaded, {removed} removed	პრესეტების ბიბლიოთეკა განახლდა: ჩაიტვირთა {imported}, წაიშალა {removed}
+	Preset library updated	პრესეტების ბიბლიოთეკა განახლდა
+	Preset library is up to date	პრესეტების ბიბლიოთეკა განახლებულია
+	High 10	High 10
+	10-bit color	10-ბიტიანი ფერი
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	ყველა კადრი საკვანძოა (მოსახერხებელია რედაქტირებისთვის, უფრო დიდი ფაილები)
+	H.264 High 10 Master	H.264 High 10 მასტერი
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-ბიტიანი 4:2:0) თანმიმდევრობის ზომით, მუდმივი ხარისხი CRF 16, AAC 320 კბიტ/წმ; 10-ბიტიანი მასტერი
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-ბიტიანი 4:2:0, ყველა კადრი საკვანძოა), CRF 12, AAC 320 კბიტ/წმ; რედაქტირებისთვის მოსახერხებელი შუალედური ფაილი
+	List Color Grading Presets	ფერთა გრადაციის პრესეტების სია
+	Apply Color Grading Preset	ფერთა გრადაციის პრესეტის გამოყენება
+	Color Grading Preset Thumbnails	ფერთა გრადაციის პრესეტების მინიატურები
+	Toggle Color Grading Section	ფერთა გრადაციის სექციის გადართვა
+	Color Grading Section	ფერთა გრადაციის სექცია
+	Read Video Scopes	ვიდეოსკოპების წაკითხვა
+	New project	ახალი პროექტი
+	Open project…	პროექტის გახსნა…
+	Recent projects	ბოლო პროექტები
+	Import media	მედიის იმპორტი
+	Main Menu	მთავარი მენიუ
+	Minimize	ჩაკეცვა
+	Maximize	გაშლა
+	Open-source video editing in pure Rust.	ღია კოდის ვიდეორედაქტირება წმინდა Rust-ზე.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	Nodalia-ს ნაწილი. MIT OR Apache-2.0. შრიფტები: Inter, Noto Serif და JetBrains Mono (SIL OFL 1.1). ხატულები: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	ეძებს Toma-ს უფრო ახალ გამოშვებას და გთავაზობთ განახლებას.
+	This preference is not available yet.	ეს პარამეტრი ჯერ ხელმისაწვდომი არ არის.
+	Project saved to {path}	პროექტი შენახულია: {path}
+	Copy of the project saved to {path}	პროექტის ასლი შენახულია: {path}
+	Add Track	ტრეკის დამატება
+	Delete Track	ტრეკის წაშლა
+	Set as Default Transition	ნაგულისხმევ გადასვლად დაყენება
+	Caption Export Settings	სუბტიტრების ექსპორტის პარამეტრები
+	Caption Track	სუბტიტრების ტრეკი
+	Exported {path} as {format}, from its file extension	{path} ექსპორტირებულია როგორც {format}, ფაილის გაფართოების მიხედვით
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} უკვე არსებობს, ამიტომ არაფერი ექსპორტირებულა. ჩასანაცვლებლად აირჩიეთ იგი შენახვის დიალოგში.
+	Cube LUT	Cube LUT
+	Export .cube…	.cube-ის ექსპორტი…
+	Exported {path}; not in the LUT: {effects}	ექსპორტირებულია {path}; LUT-ში არ შედის: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	რეაგირებადი დიზაინი – დრო ხელახლა ანაწილებს გრაფიკის ფენის საკვანძო კადრებს; კლიპის ეფექტები, როგორიცაა გამჭვირვალობა და მოძრაობა, მედიის დროს ინარჩუნებს
+	Ticked attributes are removed from the selected clips.	მონიშნული ატრიბუტები მოიხსნება არჩეული კლიპებიდან.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	ჩართვისას GIF-ის გამჭვირვალობა მუშაობს ჩართვა/გამორთვის პრინციპით: 128-ზე დაბალი ალფა გამჭვირვალეა; 128 და მეტი — გაუმჭვირვალე.
+	1 frame ({seconds} s)	1 კადრი ({seconds} წმ)
+	{frames} frames ({seconds} s)	{frames} კადრი ({seconds} წმ)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	წყაროს შესვლა/გასვლა მხოლოდ 1 კადრია. მთელი თანმიმდევრობის ექსპორტისთვის აირჩიეთ „მთელი წყარო“.
+	Check for Updates…	განახლებების შემოწმება…
+	Delete Clips	კლიპების წაშლა
+	Desktop's own	სამუშაო მაგიდის საკუთარი
+	Full Screen Program Monitor	პროგრამის მონიტორი სრულ ეკრანზე
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 9:16 პორტრეტი, შევსებამდე მასშტაბირებული, VBR 1 გავლა, 10 მბიტ/წმ, ხმოვანება ნორმალიზებულია −14 LUFS-მდე
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 9:16 პორტრეტი, შევსებამდე მასშტაბირებული, VBR 1 გავლა, 12 მბიტ/წმ, ხმოვანება ნორმალიზებულია −14 LUFS-მდე
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 9:16 პორტრეტი, შევსებამდე მასშტაბირებული, VBR 1 გავლა, 8 მბიტ/წმ, ხმოვანება ნორმალიზებულია −14 LUFS-მდე
+	Highlight Balance	ნათელი უბნების ბალანსი
+	Highlight Hue	ნათელი უბნების ტონი
+	Highlight Level	ნათელი უბნების დონე
+	Highlight Softness	ნათელი უბნების სირბილე
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	ნათელი უბნების გამოკვეთა
+	Midtone Balance	შუატონების ბალანსი
+	Midtone Hue	შუატონების ტონი
+	Midtone Level	შუატონების დონე
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	სამუშაო უბნის ზოლის შესვლის წერტილის დაყენება
+	Set Work Area Bar Out Point	სამუშაო უბნის ზოლის გასვლის წერტილის დაყენება
+	Shadow Balance	ჩრდილების ბალანსი
+	Shadow Hue	ჩრდილების ტონი
+	Shadow Level	ჩრდილების დონე
+	Shadow Softness	ჩრდილების სირბილე
+	Shadow Threshold	ჩრდილების ზღვარი
+	Three-Way Color Corrector	სამმხრივი ფერთა კორექტორი
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	დროის ფორმატი
+	Tonal Range	ტონალური დიაპაზონი
+	Window Controls	ფანჯრის მართვის ღილაკები
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	ქვედა მესამედი – მინიმალისტური
+	Lower Third – Split	ქვედა მესამედი – გაყოფილი
+	Title – Opening	სათაური – გახსნა
+	Title – Chapter	სათაური – თავი
+	Title – Quote	სათაური – ციტატა
+	Callout – Location	გამოსახულება – ადგილმდებარეობა
+	Callout – Info Card	გამოსახულება – საინფორმაციო ბარათი
+	End Credits – Thank You	ბოლო ტიტრები – მადლობა
+	A name and role beside a thin vertical rule, with no background.	სახელი და როლი თხელი ვერტიკალური ხაზის გვერდით, ფონის გარეშე.
+	Name on a dark slab with the role on a light one below; both widen with their text.	სახელი მუქ ფირფიტაზე, ხოლო როლი ქვემოთ — ღია ფირფიტაზე; ორივე ფართოვდება ტექსტის მიხედვით.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	მარცხნივ გასწორებული გახსნის სათაური ზედა მოკლე წარწერით, მოკლე ხაზითა და სლოგანით.
+	A chapter card: small label, large number, short rule and the chapter name.	თავის ბარათი: პატარა წარწერა, დიდი ნომერი, მოკლე ხაზი და თავის სახელი.
+	A centred quote in italics with a large opening mark and its author.	ცენტრირებული ციტატა დახრილი შრიფტით, დიდი გამხსნელი ბრჭყალითა და ავტორით.
+	A place name and a detail line on a rounded card with a marker dot.	ადგილის სახელი და დეტალების სტრიქონი მომრგვალებულ ბარათზე მარკერის წერტილით.
+	A heading and a short fact on a rounded card that fits its text.	სათაური და მოკლე ფაქტი მომრგვალებულ ბარათზე, რომელიც ტექსტს მიჰყვება.
+	A still closing card: a thank-you, a short rule and a parting line.	უძრავი დასკვნითი ბარათი: მადლობა, მოკლე ხაზი და გამომშვიდობებელი სტრიქონი.
+	Body	ძირითადი ტექსტი
+	Card Color	ბარათის ფერი
+	Details	დეტალები
+	Kicker	ზედა წარწერა
+	Mark Color	ნიშნის ფერი
+	Message	შეტყობინება
+	Message Size	შეტყობინების ზომა
+	Name Slab Color	სახელის ფირფიტის ფერი
+	Number	ნომერი
+	Place	ადგილი
+	Quote	ციტატა
+	Quote Color	ციტატის ფერი
+	Quote Size	ციტატის ზომა
+	Role Color	როლის ფერი
+	Role Slab Color	როლის ფირფიტის ფერი
+	Tagline	სლოგანი
+	Add pause	პაუზის დამატება
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	„პაუზის დამატება“ ათავსებს [pause 1s]. შეცვალეთ რიცხვი უფრო გრძელი ან მოკლე პაუზისთვის, მაგ. [pause 500ms] ან [pause 2s].
+	Add to timeline	დროის ხაზზე დამატება
+	Basic voices (built in)	ძირითადი ხმები (ჩაშენებული)
+	Cannot check export destination: {e}	ექსპორტის დანიშნულების ადგილის შემოწმება ვერ მოხერხდა: {e}
+	Depth:	სიღრმე:
+	Download	ჩამოტვირთვა
+	Download natural voices ({mb} MB)…	ბუნებრივი ხმების ჩამოტვირთვა ({mb} მბ)…
+	Download of the natural voices failed: {e}	ბუნებრივი ხმების ჩამოტვირთვა ვერ მოხერხდა: {e}
+	Download the natural voices? {mb} MB, once.	ჩამოვტვირთოთ ბუნებრივი ხმები? {mb} მბ, ერთხელ.
+	Editing the selected narration	არჩეული გახმოვანების რედაქტირება
+	Exported frame to {path}	კადრი ექსპორტირებულია: {path}
+	Extra high	ძალიან მაღალი
+	Extra low	ძალიან დაბალი
+	Format:	ფორმატი:
+	Frame time: {time}	კადრის დრო: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	წყარო: {source} და github.com/cmusphinx/cmudict (გამოთქმები). ლიცენზია: {licence}. ყველა ფაილი მოწმდება დაფიქსირებული SHA-256-ის მიხედვით.
+	Hear this voice	ამ ხმის მოსმენა
+	Import into project	პროექტში იმპორტი
+	Keep existing file	არსებული ფაილის შენარჩუნება
+	Narration added on an audio track	გახმოვანება დაემატა აუდიო ტრეკზე
+	Narration added on {track}	გახმოვანება დაემატა ტრეკზე {track}
+	Narration updated	გახმოვანება განახლდა
+	Natural voices	ბუნებრივი ხმები
+	Natural voices installed	ბუნებრივი ხმები დაყენებულია
+	Natural voices need a one-time download.	ბუნებრივი ხმები ერთჯერად ჩამოტვირთვას საჭიროებს.
+	New narration	ახალი გახმოვანება
+	Pace	ტემპი
+	Path:	ტრაექტორია:
+	Synthesizing narration…	მიმდინარეობს გახმოვანების სინთეზი…
+	Synthesizing…	მიმდინარეობს სინთეზი…
+	Text to Speech: {e}	ტექსტის გახმოვანება: {e}
+	This file already exists: {path}	ეს ფაილი უკვე არსებობს: {path}
+	Type what you want the voice to say	აკრიფეთ, რა უნდა თქვას ხმამ
+	Vocal pitch	ხმის სიმაღლე
+	{bits} Bit	{bits} ბიტი
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (ჩამოტვირთვა)
+	Includes work by other open-source authors (see NOTICE).	შეიცავს სხვა ღია კოდის ავტორების ნამუშევრებს (იხ. NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. ღია კოდი, ტელემეტრიის გარეშე.
+	Part of the Nodalia suite of open creative tools.	ღია შემოქმედებითი ინსტრუმენტების Nodalia-ს კომპლექტის ნაწილი.
