@@ -1,0 +1,3837 @@
+# Hungarian (hu) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	A Toma névjegye
+	Add Audio Submix Track	Hang-részkeverési sáv hozzáadása
+	Add Caption at Playhead	Felirat hozzáadása a lejátszófejnél
+	Add Chapter Marker…	Fejezetjelölő hozzáadása…
+	Add Edit	Vágás hozzáadása
+	Add Edit to All Tracks	Vágás hozzáadása minden sávhoz
+	Add Flash Cue Marker…	Villogó jelölő hozzáadása…
+	Add Frame Hold	Állókép hozzáadása
+	Add Guide…	Vezető hozzáadása…
+	Add Marker	Jelölő hozzáadása
+	Add New Caption Track…	Új feliratsáv hozzáadása…
+	Add Range Marker	Tartományjelölő hozzáadása
+	Add Range Marker to In and Out	Tartományjelölő hozzáadása a kezdő- és végpontra
+	Add Tracks…	Sávok hozzáadása…
+	Adjustment Layer…	Korrekciós réteg…
+	Align to Selection	Igazítás a kijelöléshez
+	Align to Video Frame	Igazítás a videóképkockához
+	Align to Video Frame as Group	Igazítás a videóképkockához csoportként
+	All Panels	Minden panel
+	Alpha	Alfa
+	Appearance	Megjelenés
+	Appearance…	Megjelenés…
+	Apply Audio Transition	Hangátmenet alkalmazása
+	Apply Default Transitions to Selection	Alapértelmezett átmenetek alkalmazása a kijelölésre
+	Apply Video Transition	Videóátmenet alkalmazása
+	Arrange	Elrendezés
+	Nodalia Website	Nodalia webhely
+	Assembly	Összeállítás
+	Attach Proxies…	Proxik csatolása…
+	Audio Channels…	Hangcsatornák…
+	Audio Clip Mixer	Hangklip-keverő
+	Audio Gain…	Hangerősítés…
+	Audio Hardware…	Audiohardver…
+	Audio In	Hangbemenet
+	Audio Meters	Hangmérők
+	Audio Options	Hangbeállítások
+	Audio Out	Hangkimenet
+	Audio Track Mixer	Hangsávkeverő
+	Audio Waveform	Hanghullámforma
+	Auto Save…	Automatikus mentés…
+	Automate to Sequence…	Automatikus szekvenciába rendezés…
+	Bars and Tone…	Színsáv és hang…
+	Bin	Tároló
+	Bin From Selection	Tároló a kijelölésből
+	Black Video…	Fekete videó…
+	Blue	Kék
+	Bottom	Alul
+	Breakout to Mono	Szétbontás monóra
+	Bring Forward	Előrehozás
+	Bring to Front	Előre hozás
+	Brown	Barna
+	Captions	Feliratok
+	Captions and Graphics	Feliratok és grafikák
+	Captions…	Feliratok…
+	Caribbean	Karibi
+	Center at Cut	Középre a vágásnál
+	Start at Cut	Kezdés a vágásnál
+	End at Cut	Vég a vágásnál
+	Custom Start	Egyéni kezdet
+	Center Horizontally	Vízszintes középre igazítás
+	Center Vertically	Függőleges középre igazítás
+	Cerulean	Azúrkék
+	Clear	Törlés
+	Clear Guides	Segédvonalak törlése
+	Clear In	Kezdőpont törlése
+	Clear In and Out	Kezdő- és végpont törlése
+	Clear Markers	Jelölők törlése
+	Clear Out	Végpont törlése
+	Clear Selected Marker	Kijelölt jelölő törlése
+	Close	Bezárás
+	Close All Other Projects	Minden más projekt bezárása
+	Close All Projects	Minden projekt bezárása
+	Close Gap	Rés bezárása
+	Close Project	Projekt bezárása
+	Color Management…	Színkezelés…
+	Color Matte…	Színes matt…
+	Comparison View	Összehasonlító nézet
+	Composite Video	Kompozit videó
+	Consolidate Duplicates	Ismétlődések összevonása
+	Copy	Másolás
+	Copy Paste Includes Sequence Markers	A másolás-beillesztés tartalmazza a szekvenciajelölőket
+	Create Captions from Transcript…	Feliratok létrehozása átiratból…
+	Create Multi-Camera Source Sequence…	Többkamerás forrásszekvencia létrehozása…
+	Create Proxies…	Proxik létrehozása…
+	Cut	Kivágás
+	Darkest	Legsötétebb
+	Delete Render Files	Renderelt fájlok törlése
+	Delete Render Files In to Out	Renderelt fájlok törlése a kezdőponttól a végpontig
+	Delete Tracks…	Sávok törlése…
+	Delete Transcript	Átirat törlése
+	Demo Footage	Demófelvétel
+	Demo Project	Demóprojekt
+	Sample Film Project	Példafilm-projekt
+	Deselect All	Kijelölés megszüntetése
+	Detach Proxies	Proxik leválasztása
+	Display Mode	Megjelenítési mód
+	Distribute	Elosztás
+	Distribute Horizontally	Vízszintes elosztás
+	Distribute Space Horizontally	Vízszintes térköz elosztása
+	Distribute Space Vertically	Függőleges térköz elosztása
+	Distribute Vertically	Függőleges elosztás
+	Duplicate	Kettőzés
+	Dynamic Audio Waveforms	Dinamikus hanghullámformák
+	Edit	Szerkesztés
+	Edit Offline…	Offline szerkesztése…
+	Edit Original	Eredeti szerkesztése
+	Edit Subclip…	Alklip szerkesztése…
+	Editing	Szerkesztés
+	Effect Controls	Effektvezérlők
+	Effects	Effektusok
+	Ellipse	Ellipszis
+	Enable	Bekapcsolás
+	Enable Remix	Újrakeverés engedélyezése
+	Essential Graphics	Alapvető grafikák
+	Essential Sound	Alapvető hang
+	Events	Események
+	Export	Exportálás
+	Export As Motion Graphics Template…	Exportálás Motion Graphics sablonként…
+	Extract	Kivonás
+	Extract Audio	Hang kivonása
+	Field Options…	Félkép-beállítások…
+	File	Fájl
+	File…	Fájl…
+	Fill frame	Képkocka kitöltése
+	Toma Help…	Toma súgó…
+	Toma on GitHub	A Toma a GitHubon
+	Toma on getnodalia.com	A Toma a getnodalia.com oldalon
+	Find Next	Következő keresése
+	Find…	Keresés…
+	Fit	Illesztés
+	Fit to frame	Illesztés a képkockához
+	Flatten	Egyesítés
+	Forest	Erdőzöld
+	Frame Blending	Képkocka-keverés
+	Frame Hold Options…	Állókép-beállítások…
+	Frame Sampling	Képkocka-mintavételezés
+	From Bin	Tárolóból
+	From Source Monitor	Forrásmonitorból
+	From Source Monitor, Match Frame	Forrásmonitorból, képkockaegyeztetéssel
+	From file…	Fájlból…
+	Full	Teljes
+	Generate Audio Waveform	Hanghullámforma generálása
+	Get Media File Properties for	Médiafájl-tulajdonságok lekérése ehhez:
+	Go to Gap	Ugrás a résre
+	Go to In	Ugrás a kezdőpontra
+	Go to Next Caption Segment	Ugrás a következő feliratszakaszra
+	Go to Next Marker	Ugrás a következő jelölőre
+	Go to Out	Ugrás a végpontra
+	Go to Previous Caption Segment	Ugrás az előző feliratszakaszra
+	Go to Previous Marker	Ugrás az előző jelölőre
+	Go to Split	Ugrás a felosztásra
+	Graphics and Titles	Grafikák és címek
+	Graphics…	Grafikák…
+	Green	Zöld
+	Group	Csoportosítás
+	Guide Templates	Vezetősablonok
+	Help	Súgó
+	Hide All Caption Tracks	Minden feliratsáv elrejtése
+	High Quality Playback	Kiváló minőségű lejátszás
+	History	Előzmények
+	Delete Redoable Actions	Újra nem végrehajtható műveletek törlése
+	Clear History	Előzmények törlése
+	Delete the dimmed actions after the current state? They cannot be redone.	Törli a jelenlegi állapot utáni halványított műveleteket? Ezek nem hajthatók végre újra.
+	Import From	Importálás innen
+	Import Image Sequence…	Képsorozat importálása…
+	Import from Media Browser	Importálás a Médiaböngészőből
+	Import…	Importálás…
+	Info	Információ
+	Ingest Settings…	Betöltési beállítások…
+	Insert	Beszúrás
+	Insert Frame Hold Segment	Állókép-szakasz beszúrása
+	Install Motion Graphics Template…	Motion Graphics sablon telepítése…
+	Interpret Footage…	Videoanyag értelmezése…
+	Join the Nodalia Discord…	Csatlakozás a Nodalia Discordhoz…
+	Keyboard Shortcuts…	Billentyűparancsok…
+	Label	Címke
+	Labels…	Címkék…
+	Language	Nyelv
+	Lavender	Levendula
+	Learning	Tanulás
+	Left	Bal
+	Libraries	Könyvtárak
+	Lift	Kiemelés
+	Light	Világos
+	Link	Összekapcsolás
+	Link Media…	Média összekapcsolása…
+	Refresh Changed Media	Módosult média frissítése
+	Linked Selection	Összekapcsolt kijelölés
+	Lock Guides	Segédvonalak zárolása
+	Color Grading	Színhangolás
+	Video Scopes	Videóoszcilloszkópok
+	Magnification	Nagyítás
+	Make Offline…	Offline állapotba helyezés…
+	Make Subclip…	Alklip készítése…
+	Make Subsequence	Alszekvencia készítése
+	Manage Guides…	Vezetők kezelése…
+	Mark Clip	Klip jelölése
+	Mark In	Kezdőpont jelölése
+	Mark Out	Végpont jelölése
+	Mark Selection	Kijelölés jelölése
+	Mark Split	Felosztás jelölése
+	Markers	Jelölők
+	Match Frame	Képkockaegyeztetés
+	Media Analysis & Transcription…	Médiaelemzés és átírás…
+	Media Browser	Médiaböngésző
+	Media Cache…	Médiagyorsítótár…
+	Media…	Média…
+	Medium	Közepes
+	Memory…	Memória…
+	Merge Clips…	Klipek egyesítése…
+	Metadata	Metaadatok
+	Modify	Módosítás
+	Motion Graphics Template…	Motion Graphics sablon…
+	Multi-Camera	Többkamerás
+	Multi-Camera View	Többkamerás nézet
+	Nest…	Beágyazás…
+	New	Új
+	New Layer	Új réteg
+	New Project Panel	Új Projekt panel
+	Next in Sequence	Következő a szekvenciában
+	Next in Track	Következő a sávban
+	Normalize Mix Track…	Keverősáv normalizálása…
+	Offline File…	Offline fájl…
+	Open Project…	Projekt megnyitása…
+	Open Recent	Legutóbbi megnyitása
+	Clear Recent Files	Legutóbbi fájlok listájának törlése
+	Recent	Legutóbbiak
+	Optical Flow	Optikai áramlás
+	Overwrite	Felülírás
+	Paste	Beillesztés
+	Paste Attributes…	Attribútumok beillesztése…
+	Paste Insert	Beillesztés beszúrással
+	Paused Resolution	Felbontás szüneteltetéskor
+	Playback Resolution	Lejátszási felbontás
+	Playback…	Lejátszás…
+	Plugins…	Bővítmények…
+	Polygon	Sokszög
+	Preferences	Beállítások
+	Previous in Sequence	Előző a szekvenciában
+	Previous in Track	Előző a sávban
+	Program	Program
+	Progress	Folyamat
+	Project	Projekt
+	Project Manager…	Projektkezelő…
+	Project Settings	Projektbeállítások
+	Project…	Projekt…
+	Properties	Tulajdonságok
+	Purple	Lila
+	Reconnect Full Resolution Media…	Teljes felbontású média újracsatlakoztatása…
+	Recover Unsaved Changes…	Nem mentett módosítások helyreállítása…
+	Rectangle	Téglalap
+	Red	Piros
+	Redo	Újra
+	Reference Monitor	Referenciamonitor
+	Remix	Újrakeverés
+	Remix Properties…	Újrakeverési tulajdonságok…
+	Remove Attributes…	Attribútumok eltávolítása…
+	Remove Filler Words	Töltelékszavak eltávolítása
+	Remove Pauses	Szünetek eltávolítása
+	Remove Unused	Fel nem használtak eltávolítása
+	Rename…	Átnevezés…
+	Render Audio	Hang renderelése
+	Render Effects In to Out	Effektek renderelése a kezdőponttól a végpontig
+	Render In to Out	Renderelés a kezdőponttól a végpontig
+	Render Selection	Kijelölés renderelése
+	Replace Fonts in Projects…	Betűtípusok cseréje a projektekben…
+	Replace With Clip	Csere klipre
+	Report an Issue…	Hiba bejelentése…
+	Reset All Parameters	Minden paraméter visszaállítása
+	Reset Duration	Időtartam visszaállítása
+	Reset to Saved Layout	Visszaállítás a mentett elrendezésre
+	Restore Captions from Source Clip	Feliratok visszaállítása a forrásklipből
+	Reveal Log Files…	Naplófájlok megjelenítése…
+	Reverse Match Frame	Fordított képkockaegyeztetés
+	Revert	Visszaállítás
+	Revert Remix	Újrakeverés visszavonása
+	Review	Áttekintés
+	Right	Jobbra
+	Ripple Delete	Hullámos törlés
+	Ripple Delete Head Frame	Hullámos törlés az első képkockánál
+	Ripple Sequence Markers	Szekvenciajelölők hullámos igazítása
+	Rose	Rózsaszín
+	Safe Margins	Biztonsági margók
+	Save	Mentés
+	Save All	Mindet mentése
+	Save As…	Mentés másként…
+	Save Guides as Template…	Vezetők mentése sablonként…
+	Save a Copy…	Másolat mentése…
+	Save as Template…	Mentés sablonként…
+	Scale to Frame Size	Méretezés a képkockamérethez
+	Scene Edit Detection…	Jelenetváltás-felismerés…
+	Scratch Disks…	Lapozólemezek…
+	Search Bin	Keresőtároló
+	Select	Kijelölés
+	Select All	Összes kijelölése
+	Select All Matching	Minden egyező kijelölése
+	Select Label Group	Címkecsoport kijelölése
+	Select Next Graphic	Következő grafika kijelölése
+	Select Next Layer	Következő réteg kijelölése
+	Select Previous Graphic	Előző grafika kijelölése
+	Select Previous Layer	Előző réteg kijelölése
+	Selection Follows Playhead	A kijelölés követi a lejátszófejet
+	Selection as Toma Project…	Kijelölés Toma-projektként…
+	Selection…	Kijelölés…
+	Send Backward	Hátrébb küldés
+	Send to Back	Hátra küldés
+	Sequence	Szekvencia
+	Sequence From Clip	Szekvencia klipből
+	Sequence Settings…	Szekvenciabeállítások…
+	Sequence…	Szekvencia…
+	Show Active Caption Tracks Only	Csak az aktív feliratsávok megjelenítése
+	Show All Caption Tracks	Minden feliratsáv megjelenítése
+	Show All Marker Colors	Minden jelölőszín megjelenítése
+	Show Duplicate Frame Markers	Ismétlődő képkocka-jelölők megjelenítése
+	Show Guides	Segédvonalak megjelenítése
+	Show Rulers	Vonalzók megjelenítése
+	Show Through Edits	Átlátszás a vágásokon át
+	Simplify Sequence…	Szekvencia egyszerűsítése…
+	Snap in Program Monitor	Igazítás a Programmonitorban
+	Snap in Timeline	Igazítás az idővonalon
+	Source	Forrás
+	Source Settings…	Forrásbeállítások…
+	Speed/Duration…	Sebesség/időtartam…
+	Synchronize…	Szinkronizálás…
+	System Compatibility Report…	Rendszerkompatibilitási jelentés…
+	Tan	Cserszín
+	Teal	Kékeszöld
+	Text	Szöveg
+	Time Interpolation	Időinterpoláció
+	Timecode	Időkód
+	Timecode…	Időkód…
+	Timeline	Idővonal
+	Timeline…	Idővonal…
+	Toggle Proxies	Proxik be/ki
+	Tools	Eszközök
+	Top	Felül
+	Transcribe Sequence…	Szekvencia átírása…
+	Transcribe…	Átírás…
+	Transcript	Átirat
+	Transparency Grid	Átlátszósági rács
+	Transparent Video…	Átlátszó videó…
+	Trim Edit	Vágásszerkesztés
+	Trim…	Vágás…
+	Undo	Visszavonás
+	Ungroup	Csoportbontás
+	Universal Counting Leader…	Univerzális visszaszámláló…
+	Update Metadata…	Metaadatok frissítése…
+	Upgrade Caption to Graphic	Felirat frissítése grafikává
+	Upgrade to Source Graphic	Frissítés forrásgrafikává
+	Vertical Text	Függőleges szöveg
+	Video In	Videóbemenet
+	Video Options	Videóbeállítások
+	Video Out	Videókimenet
+	Video and Audio Waveform Split	Videó- és hanghullámforma osztott nézet
+	View	Nézet
+	Violet	Ibolya
+	Window	Ablak
+	Workspaces	Munkaterületek
+	Yellow	Sárga
+	Zoom In	Nagyítás
+	Zoom Out	Kicsinyítés
+	Zoom to Sequence	Nagyítás a szekvenciához
+	Home	Kezdőlap
+	Import	Importálás
+	{name} - Edited	{name} – szerkesztve
+	Full screen	Teljes képernyő
+	Volume	Térfogat
+	Master volume: use the Audio Track Mixer	Főhangerő: használja a Hangsávkeverőt
+	Search	Keresés
+	Quick Export	Gyorsexportálás
+	Join the Nodalia Discord (discord.gg/artcraft)	Csatlakozás a Nodalia Discordhoz (discord.gg/artcraft)
+	Cancel	Mégse
+	OK	OK
+	Interpret Footage	Videoanyag értelmezése
+	Color Management · {n} item	Színkezelés · {n} elem
+	Color Management · {n} items	Színkezelés · {n} elem
+	Media colour space (from file metadata): {detected}	Média színtere (a fájl metaadataiból): {detected}
+	Override media colour space:	Média színterének felülbírálása:
+	Use file metadata	Fájl metaadatainak használata
+	Sequence Color Management	Szekvencia színkezelése
+	Working Color Space	Munkaszíntér
+	Wide gamut color (composite in BT.2020)	Széles színtartomány (kompozitálás BT.2020-ban)
+	Auto tone map media (HDR and log into SDR)	Média automatikus tónusleképezése (HDR és log SDR-be)
+	Audio Gain	Hangerősítés
+	Set Gain to:	Erősítés beállítása erre:
+	Adjust Gain by:	Erősítés módosítása ennyivel:
+	Normalize Max Peak to:	Maximális csúcs normalizálása erre:
+	Normalize All Peaks to:	Minden csúcs normalizálása erre:
+	Peak Amplitude: {peak}	Csúcsamplitúdó: {peak}
+	Standard	Normál
+	Adaptive	Adaptív
+	Mono	Egyszínű
+	Stereo	Sztereó
+	Add Tracks	Sávok hozzáadása
+	Amount	Mérték
+	Placement	Elhelyezés
+	Track type	Sáv típusa
+	Add video tracks	Videósávok hozzáadása
+	Add audio tracks	Hangsávok hozzáadása
+	Add audio submix tracks	Hang-részkeverési sávok hozzáadása
+	After {name}	{name} után
+	Before First Track	Az első sáv előtt
+	Delete Tracks	Sávok törlése
+	Video Tracks	Videósávok
+	Audio Tracks	Hangsávok
+	Delete Video Tracks	Videósávok törlése
+	Delete Audio Tracks	Hangsávok törlése
+	All Empty Tracks	Minden üres sáv
+	Caption Tracks	Feliratsávok
+	Delete Caption Tracks	Feliratsávok törlése
+	Delete Caption Track	Feliratsáv törlése
+	Delete Empty Caption Tracks	Üres feliratsávok törlése
+	Version {version}	Verzió: {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	Tiszta szobás (clean-room), tisztán Rust nyelvű nemlineáris videószerkesztő. A Nodalia család tagja.
+	Join the Nodalia Discord	Csatlakozás a Nodalia Discordhoz
+	Source code on GitHub	Forráskód a GitHubon
+	Report an issue	Hiba bejelentése
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Betűtípusok: Inter, Noto Serif és JetBrains Mono (SIL OFL 1.1).
+	just now	épp most
+	{n} s ago	{n} mp-e
+	{n} min ago	{n} perce
+	{n} h ago	{n} órája
+	All Events	Minden esemény
+	Warnings and Errors	Figyelmeztetések és hibák
+	Errors Only	Csak hibák
+	Clear All	Összes törlése
+	No events.	Nincsenek események.
+	Show finished jobs	Befejezett feladatok megjelenítése
+	Cancelled	Megszakítva
+	Failed: {e}	Sikertelen: {e}
+	Done	Kész
+	No background jobs.	Nincsenek háttérfeladatok.
+	Recover Unsaved Changes	Nem mentett módosítások helyreállítása
+	Untitled	Névtelen
+	Toma was closed while “{name}” had unsaved changes.	A Toma bezárult, miközben a(z) „{name}” nem mentett módosításokat tartalmazott.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	A Toma váratlanul kilépett, miközben a(z) „{name}” nem mentett módosításokat tartalmazott.
+	Recover unsaved changes from {when}?	Helyreállítja a nem mentett módosításokat ebből az időpontból: {when}?
+	The project had not been saved yet.	A projekt még nem volt elmentve.
+	{n} sessions have unsaved changes:	{n} munkamenet tartalmaz nem mentett módosításokat:
+	Discard	Elvetés
+	Recover	Helyreállítás
+	Not Now	Most nem
+	Are you sure you want to discard your changes to '{file}'?	Biztosan elveti a(z) „{file}” módosításait?
+	Replace File	Fájl cseréje
+	“{file}” already exists in “{folder}”. Do you want to replace it?	A(z) „{file}” már létezik a(z) „{folder}” mappában. Lecseréli?
+	Replace	Csere
+	Yes	Igen
+	No	Nem
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Adjon hozzá médiát a projekthez. Húzzon fájlokat vagy mappákat az ablak bármely pontjára, vagy válasszon az alábbi források közül.
+	Browse files…	Fájlok tallózása…
+	Movies, audio and stills from disk	Filmek, hangok és állóképek a lemezről
+	Demo footage	Demófelvétel
+	Six procedural 1080p clips with sound	Hat procedurális 1080p-s klip hanggal
+	Sample film	Példafilm
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Utazás a Holdra (1902), vágásokkal, színkorrekcióval, címekkel és zenével szerkesztve
+	Bars and Tone	Színsáv és hang
+	SMPTE HD bars with 1 kHz reference tone	SMPTE HD színsáv 1 kHz-es referenciahanggal
+	Community	Közösség
+	Join us on Discord	Csatlakozz hozzánk a Discordon
+	OMF Export Settings	OMF-exportálási beállítások
+	AAF Export Settings	AAF-exportálási beállítások
+	OMF Title:	OMF-cím:
+	Mixdown video	Videó keverése
+	Audio:	Hang:
+	Encapsulate	Beágyazás
+	Separate Audio	Külön hang
+	Embed	Beágyazás
+	Separate Files	Külön fájlok
+	Link to Media	Összekapcsolás a médiával
+	Audio File Format:	Hangfájl formátuma:
+	Sample Rate:	Mintavételi frekvencia:
+	Bits per Sample:	Bit/minta:
+	Rendering:	Renderelés:
+	Trim audio files	Hangfájlok vágása
+	Handle Frames:	Ráhagyás képkockái:
+	Render audio clip effects	Hangklip-effektek renderelése
+	Breakout to mono	Szétbontás monóra
+	Exported {path}	Exportálva: {path}
+	Select a clip to view its metadata.	Válasszon ki egy klipet a metaadatainak megtekintéséhez.
+	Clip: {name}	Klip: {name}
+	Open	Megnyitás
+	(no sequence)	(nincs szekvencia)
+	Show or hide {color} markers	{color} jelölők megjelenítése vagy elrejtése
+	Marker	Jelölő
+	{tc}  Chapter	{tc}  Fejezet
+	No markers. Press M to add one.	Nincsenek jelölők. Nyomja meg az M billentyűt egy hozzáadásához.
+	All markers are hidden by the colour filter.	Az összes jelölőt elrejti a színszűrő.
+	Type:	Típus:
+	Video:	Videó:
+	Codec:	Kodek:
+	Duration:	Időtartam:
+	Settings:	Beállítások:
+	Playhead:	Lejátszófej:
+	Video {n}:	{n}. videó:
+	Audio {n}:	{n}. hang:
+	UI:	Felület:
+	{fps} fps · {n} frames queued	{fps} fps · {n} képkocka sorban
+	{panel} — coming in a later milestone	{panel} – egy későbbi mérföldkőben érkezik
+	Close Panel	Panel bezárása
+	Close Other Timeline Panels	Többi idővonal-panel bezárása
+	Close All	Összes bezárása
+	Maximize Frame	Keret maximalizálása
+	Restore Frame	Keret visszaállítása
+	Restore Workspace	Munkaterület visszaállítása
+	Reveal Sequence in Project	Szekvencia megjelenítése a projektben
+	Video Thumbnails	Videó-indexképek
+	Audio Waveforms	Hanghullámformák
+	Work Area Bar	Munkaterület-sáv
+	Start: {tc}	Kezdet: {tc}
+	End: {tc}	Vég: {tc}
+	Duration: {tc}	Időtartam: {tc}
+	Delete Preset	Előbeállítás törlése
+	Export Preset…	Előbeállítás exportálása…
+	Import Presets…	Előbeállítások importálása…
+	Effect presets	Effektus-előbeállítások
+	Save Preset	Előbeállítás mentése
+	Name:	Név:
+	Type	Típus
+	Scale	Méretezés
+	Anchor to In Point	Horgonyzás a kezdőponthoz
+	Anchor to Out Point	Horgonyzás a végponthoz
+	Without keyframes	Kulcskockák nélkül
+	Description:	Leírás:
+	Saved preset “{name}”	„{name}” előbeállítás mentve
+	Current duration {seconds} s	Jelenlegi időtartam: {seconds} mp
+	Remix Properties	Újrakeverési tulajdonságok
+	Target Duration:	Célidőtartam:
+	Segments:	Szakaszok:
+	Fewer · More	Kevesebb · Több
+	Variations:	Variációk:
+	Remixed to {seconds} s	Újrakeverve {seconds} mp-re
+	{mode} · no clip	{mode} · nincs klip
+	{mode} · no sequence	{mode} · nincs szekvencia
+	Remove Row	Sor eltávolítása
+	Add a timecode row	Időkódsor hozzáadása
+	Panner	Panner
+	Mute	Némítás
+	Send {n} Level	{n}. küldés szintje
+	Show Keyframes	Kulcskockák megjelenítése
+	Clip Keyframes	Klip kulcskockái
+	Track Keyframes	Sáv kulcskockái
+	Delete	Törlés
+	Untitled Workspace	Névtelen munkaterület
+	New Workspace	Új munkaterület
+	Edit Workspaces	Munkaterületek szerkesztése
+	Rename	Átnevezés
+	Restore Original	Eredeti visszaállítása
+	Search effects	Effektek keresése
+	Apply to Selected Clips	Alkalmazás a kijelölt klipekre
+	Metadata Display	Metaadatok megjelenítése
+	Save As New View Preset	Mentés új nézet-előbeállításként
+	Manage Saved View Presets	Mentett nézet-előbeállítások kezelése
+	Freeform View Options	Szabad nézet beállításai
+	Save Arrangement	Elrendezés mentése
+	Saves the view, columns, sort, thumbnail and font size.	Menti a nézetet, az oszlopokat, a rendezést, az indexképet és a betűméretet.
+	Grid spacing:	Rácstávolság:
+	Default clip size:	Alapértelmezett klipméret:
+	Snap to grid	Igazítás a rácshoz
+	Show clip names	Klipnevek megjelenítése
+	Show durations	Időtartamok megjelenítése
+	Show:	Megjelenítés:
+	Search fields	Keresési mezők
+	Project Metadata	Projekt metaadatai
+	Add Property…	Tulajdonság hozzáadása…
+	Column order	Oszlopsorrend
+	{n}. (empty)	{n}. (üres)
+	Restore	Visszaállítás
+	Overwrite with Current View	Felülírás az aktuális nézettel
+	Graphics text search arrives with M10.1–M10.2	A grafikai szöveg keresése az M10.1–M10.2 mérföldkővel érkezik
+	Open a sequence to work with captions	Nyisson meg egy szekvenciát a feliratokkal való munkához
+	Add captions	Feliratok hozzáadása
+	Create a caption track or import a caption file.	Hozzon létre feliratsávot, vagy importáljon feliratfájlt.
+	Create new caption track	Új feliratsáv létrehozása
+	Import captions file…	Feliratfájl importálása…
+	New {format} track	Új {format} sáv
+	Add caption at playhead	Felirat hozzáadása a lejátszófejnél
+	Split caption at playhead	Felirat kettévágása a lejátszófejnél
+	Merge selected captions	Kijelölt feliratok egyesítése
+	Delete selected captions	Kijelölt feliratok törlése
+	No captions on this track. Press + to add one at the playhead.	Ezen a sávon nincsenek feliratok. A + gombbal adhat hozzá egyet a lejátszófejnél.
+	No matching captions.	Nincs egyező felirat.
+	Open a sequence to see its transcript	Nyisson meg egy szekvenciát az átiratának megtekintéséhez
+	Transcribe sequence	Szekvencia átírása
+	Speech-to-text turns the dialogue into editable text.	A beszédfelismerés szerkeszthető szöveggé alakítja a párbeszédet.
+	This build has no speech-to-text; import a transcript with transcript.set.	Ez a build nem tartalmaz beszédfelismerést; importáljon átiratot a transcript.set paranccsal.
+	Transcribe	Átírás
+	Extract selected text	Kijelölt szöveg kivonása
+	Lift selected text	Kijelölt szöveg kiemelése
+	Remove filler words	Töltelékszavak eltávolítása
+	Create captions	Feliratok létrehozása
+	Speaker	Beszélő
+	Box	Doboz
+	Align	Igazítás
+	Align left	Igazítás balra
+	Align center	Igazítás középre
+	Align right	Igazítás jobbra
+	Position	Pozíció
+	Position: top	Pozíció: felül
+	Position: middle	Pozíció: középen
+	Position: bottom	Pozíció: alul
+	(gap)	(rés)
+	Out: {name}	Vég: {name}
+	In: {name}	Kezdet: {name}
+	Play Around Edit (Space loops, Shift+K once)	Lejátszás a vágás körül (Szóköz: ismétlés, Shift+K: egyszer)
+	Trim Backward Many	Vágás hátrafelé többször
+	Trim Backward	Vágás hátrafelé
+	Apply Default Transitions	Alapértelmezett átmenetek alkalmazása
+	Apply Default Transitions to Selection (Shift+D)	Alapértelmezett átmenetek alkalmazása a kijelölésre (Shift+D)
+	Trim Forward	Vágás előre
+	Trim Forward Many	Vágás előre többször
+	Exit Trim Mode	Kilépés a vágás módból
+	Voice-over record (right-click: Voice-Over Record Settings…)	Narráció rögzítése (jobb kattintás: Narrációrögzítési beállítások…)
+	Voice-Over Record Settings…	Narrációrögzítési beállítások…
+	Recording voice-over…	Narráció rögzítése…
+	Voice-over recorded: {p}	Narráció rögzítve: {p}
+	Voice-over recording stopped (nothing recorded)	A narráció rögzítése leállt (nem lett semmi rögzítve)
+	Post-roll	Utógörgetés
+	● Recording	● Felvétel
+	Voice-Over Record Settings	Narrációrögzítési beállítások
+	Source:	Forrás:
+	Default Input	Alapértelmezett bemenet
+	Input:	Bemenet:
+	Channel {n}	{n}. csatorna
+	Countdown Sound Cues	Visszaszámlálás hangjelzései
+	Pre-roll:	Előgörgetés:
+	 seconds	másodperc
+	Post-roll:	Utógörgetés:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	A lejátszás a lejátszófej (vagy a kezdőpont) előtt az előgörgetésnyi idővel indul; kijelölt kezdő-/végpont esetén a rögzítés ott kezdődik és ott ér véget.
+	Effect	Effektus
+	Clip Fx Editor	Klip-effektszerkesztő
+	Track Fx Editor	Sáv-effektszerkesztő
+	Master Gain	Főerősítés
+	Reset	Visszaállít
+	Band {n}	{n}. sáv
+	Solo	Szóló
+	Bypass	Megkerülés
+	Thr	Küsz.
+	Ratio	Arány
+	Att	Tám.
+	Rel	Elen.
+	Gain	Erősítés
+	Output Gain	Kimeneti erősítés
+	Limiter	Korlátozó
+	Link Channels	Csatornák összekapcsolása
+	Limiter Threshold	Korlátozó küszöbe
+	Limiter Release	Korlátozó elengedése
+	Auto Gate	Automatikus kapu
+	Threshold	Küszöb
+	Attack	Támadás
+	Release	Elengedés
+	Hold	Tartás
+	Compressor	Kompresszor
+	Auto Makeup	Automatikus pótlás
+	Makeup	Pótlás
+	Expander	Expander
+	Soft Clip	Lágy vágás
+	(no sequences)	(nincs szekvencia)
+	(no clips)	(nincs klip)
+	Show Transport Controls	Lejátszásvezérlők megjelenítése
+	Loop	Ismétlés
+	Multi-Camera Audio Follows Video	Többkamerás hang követi a videót
+	Multi-Camera Record	Többkamerás rögzítés
+	Multi-Camera Selection Top Down	Többkamerás kijelölés fentről lefelé
+	Show Multi-Camera Preview Monitor	Többkamerás előnézeti monitor megjelenítése
+	Auto-Adjust Multi-Camera Playback Quality	Többkamerás lejátszási minőség automatikus beállítása
+	Transmit Multi-Camera View	Többkamerás nézet átvitele
+	Multi-Camera Layout	Többkamerás elrendezés
+	Automatic	Automatikus
+	Edit Cameras…	Kamerák szerkesztése…
+	Add Marker (M)	Jelölő hozzáadása (M)
+	Mark In (I)	Kezdőpont jelölése (I)
+	Mark Out (O)	Végpont jelölése (O)
+	Go to In (Shift+I)	Ugrás a kezdőpontra (Shift+I)
+	Step Back 1 Frame (Left)	Lépés vissza 1 képkockát (balra)
+	Play-Stop Toggle (Space)	Lejátszás/leállítás (Szóköz)
+	Step Forward 1 Frame (Right)	Lépés előre 1 képkockát (jobbra)
+	Go to Out (Shift+O)	Ugrás a végpontra (Shift+O)
+	Insert (,)	Beszúrás (,)
+	Overwrite (.)	Felülírás (.)
+	Export Frame (Shift+E)	Képkocka exportálása (Shift+E)
+	Lift (;)	Kiemelés (;)
+	Extract (')	Kivonás (')
+	Export Frame: use Export mode (M6)	Képkocka exportálása: használja az Exportálás módot (M6)
+	Button Editor	Gombszerkesztő
+	More transport controls	További lejátszásvezérlők
+	Multi-Camera Record on	Többkamerás rögzítés bekapcsolva
+	Multi-Camera Record off	Többkamerás rögzítés kikapcsolva
+	{first} - Merged	{first} – egyesítve
+	{first} Multicam	{first} többkamerás
+	In Points	Kezdőpontok
+	Out Points	Végpontok
+	Clip Marker	Klipjelölő
+	Audio	Hang
+	Merge Clips	Klipek egyesítése
+	Create Multi-Camera Source Sequence	Többkamerás forrásszekvencia létrehozása
+	Synchronize Clips	Klipek szinkronizálása
+	Clip Name:	Klip neve:
+	Sequence Name:	Szekvencia neve:
+	{n} clip(s): {names}	{n} klip: {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	{n} klip kijelölve; a hivatkozássávon lévő klip a helyén marad.
+	Synchronize Point	Szinkronpont
+	Ignore Hours	Órák figyelmen kívül hagyása
+	first marker	első jelölő
+	Offset Audio by:	Hang eltolása:
+	Offset:	Eltolás:
+	 frames	képkocka
+	Reference track:	Hivatkozássáv:
+	lowest (V1…)	legalacsonyabb (V1…)
+	Remove Audio from AV Clip	Hang eltávolítása az AV-klipből
+	Camera 1	1. kamera
+	All Cameras	Minden kamera
+	Switch Audio	Hang váltása
+	Camera Names	Kameranevek
+	Clip Names	Klipnevek
+	Enumerate Cameras	Kamerák sorszámozása
+	Camera Angle Metadata	Kameraszög-metaadatok
+	Move source clips to Processed Clips bin	Forrásklipek áthelyezése a Feldolgozott klipek tárolóba
+	Synchronized {n} clip group(s)	{n} klipcsoport szinkronizálva
+	Merged clip created	Egyesített klip létrehozva
+	Multi-camera source sequence with {n} camera(s)	Többkamerás forrásszekvencia {n} kamerával
+	No multi-camera clip at the playhead	Nincs többkamerás klip a lejátszófejnél
+	Camera {n} — {name}	{n}. kamera – {name}
+	Page {page} of {pages}	Oldal: {page}/{pages}
+	Previous page	Előző oldal
+	Next page	Következő oldal
+	Multi-Camera Record On/Off (0)	Többkamerás rögzítés be/ki (0)
+	Record	Rögzítés
+	Edit Cameras	Kamerák szerkesztése
+	Cameras shown in the Multi-Camera view (uncheck to hide).	A többkamerás nézetben megjelenített kamerák (a pipa törlésével elrejthetők).
+	Recorded {n} multi-camera cut(s)	{n} többkamerás vágás rögzítve
+	Clamp Signal	Jel korlátozása
+	Presets	Előbeállítások
+	Parade ({kind})	Parádé ({kind})
+	Waveform ({kind})	Hullámforma ({kind})
+	Parade Type	Parádé típusa
+	Waveform Type	Hullámforma típusa
+	Vectorscope Targets	Vektorszkóp célpontjai
+	Colour Space	Színtér
+	Brightness	Fényerő
+	Signal Scale	Jelskála
+	Histogram	Hisztogram
+	Paste Attributes	Attribútumok beillesztése
+	Remove Attributes	Attribútumok eltávolítása
+	New Offline File	Új offline fájl
+	Nested Sequence Name	Beágyazott szekvencia neve
+	Make Subclip	Alklip készítése
+	Edit Subclip	Alklip szerkesztése
+	Modify Clip: Audio Channels	Klip módosítása: hangcsatornák
+	Modify Clip: Timecode	Klip módosítása: időkód
+	Frame Hold Options	Állókép-beállítások
+	Field Options	Félkép-beállítások
+	Save Project	Projekt mentése
+	Motion	Mozgókép
+	Opacity	Átlátszatlanság
+	Time Remapping	Időátképezés
+	Channel Volume	Csatornahangerő
+	In Point	Kezdőpont
+	Out Point	Végpont
+	Playhead	Lejátszófej
+	Source Timecode	Forrásidőkód
+	Sequence Time	Szekvenciaidő
+	Video Attributes	Videóattribútumok
+	Audio Attributes	Hangattribútumok
+	No effects	Nincsenek effektek
+	Scale Attribute Times	Attribútumidők méretezése
+	File Name:	Fájlnév:
+	Tape Name:	Szalag neve:
+	Contains:	Tartalmazza:
+	Video	Videó
+	Width:	Szélesség:
+	Height:	Magasság:
+	Frame Rate:	Képkockasebesség:
+	Media Start:	Média kezdete:
+	Subclip: {name}	Alklip: {name}
+	Start:	Kezdet:
+	End:	Vég:
+	Restrict Trims To Subclip Boundaries	Vágások korlátozása az alklip határaira
+	Convert to Master Clip	Átalakítás főklippé
+	Clip Channel Format:	Klip csatornaformátuma:
+	Number of Audio Clips:	Hangklipek száma:
+	Media Source Channels	Médiaforrás-csatornák
+	Ch. {n}	{n}. csat.
+	Clip {n}	{n}. klip
+	Source channels the selected audio clips play:	A kijelölt hangklipek által lejátszott forráscsatornák:
+	Set Timecode:	Időkód beállítása:
+	Use the file's timecode	A fájl időkódjának használata
+	Hold On	Tartás bekapcsolva
+	Timecode:	Időkód:
+	Hold Filters	Szűrők megtartása
+	Reverse Field Dominance	Félkép-dominancia megfordítása
+	Processing Options	Feldolgozási beállítások
+	None	Nincs
+	Always Deinterlace	Mindig soronkénti kiegyenlítés megszüntetése
+	Flicker Removal	Villogás eltávolítása
+	Save changes to “{project_name}” before closing?	Menti a(z) „{project_name}” módosításait bezárás előtt?
+	Don't Save	Mentés nélkül
+	All media is online.	Minden média online.
+	{name} (copy)	{name} (másolat)
+	Offline	Nincs kapcsolat
+	Missing	Hiányzó
+	Link Media	Média összekapcsolása
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} klip nem találja a médiáját. Keresse meg őket, keressen egy mappában, vagy hagyja offline.
+	Clip Name	Klip neve
+	File Name	Fájlnév
+	File Path	Fájl elérési útja
+	Status	Állapot
+	Match file properties:	Fájltulajdonságok egyeztetése:
+	File Extension	Fájlkiterjesztés
+	Clip ID (fingerprint)	Klipazonosító (ujjlenyomat)
+	Duration	Időtartam
+	Media Start	Média kezdete
+	Frame Size / Rate	Képkockaméret / -sebesség
+	Align Timecode	Időkód igazítása
+	Relink others automatically	Többi automatikus újrakapcsolása
+	Search in:	Keresés helye:
+	Browse…	Tallózás…
+	A file dialog is already open	Egy fájlpárbeszédablak már meg van nyitva
+	Exact name matches only	Csak pontos névegyezések
+	No candidates yet — Search a folder or Locate the file.	Még nincs jelölt – keressen egy mappában, vagy keresse meg a fájlt.
+	✔ same file	✔ ugyanaz a fájl
+	✔ matches	✔ egyezik
+	✖ different file	✖ másik fájl
+	Preview	Előnézet
+	Offline All	Mind offline
+	Locate…	Keresés…
+	Linked {n} clip(s)	{n} klip összekapcsolva
+	Nothing found with that name.	Nincs találat erre a névre.
+	Make Offline	Offline állapotba helyezés
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	{n} kijelölt klip offline állapotba helyezése. A klipek az offline táblát mutatják, amíg újra nem kapcsolja őket.
+	Media files remain on disk	A médiafájlok a lemezen maradnak
+	Media files are deleted	A médiafájlok törlődnek
+	Create Proxies	Proxik létrehozása
+	{n} clip(s) selected.	{n} klip kijelölve.
+	Format and size	Formátum és méret
+	Destination	Cél
+	Next to the original media, in a Proxies folder	Az eredeti média mellett, egy Proxik mappában
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	A proxik a háttérben készülnek, és elkészültükkor csatolódnak. Az exportálás mindig a teljes felbontású médiát használja.
+	Creating {n} proxy file(s)…	{n} proxifájl létrehozása…
+	Project Manager	Projektkezelő
+	Sequences	Szekvenciák
+	Resulting Project	Eredményprojekt
+	Collect Files and Copy to New Location	Fájlok gyűjtése és másolása új helyre
+	Consolidate and Transcode	Konszolidálás és átkódolás
+	Options	Beállítások
+	Exclude Unused Clips	Fel nem használt klipek kizárása
+	Include Handles:	Ráhagyás belefoglalása:
+	Include Proxies	Proxik belefoglalása
+	Include Preview Files	Előnézeti fájlok belefoglalása
+	Destination Path	Célútvonal
+	Disk space: original {original} · resulting {result} ({n} files)	Lemezterület: eredeti {original} · eredmény {result} ({n} fájl)
+	Disk space: —	Lemezterület: –
+	Calculate	Számítás
+	Project Manager: writing {path}	Projektkezelő: írás ide: {path}
+	Timeline: (no sequences)	Idővonal: (nincs szekvencia)
+	Browse	Tallózás
+	Select audio clips, then click a preset to apply it.	Jelöljön ki hangklipeket, majd kattintson egy előbeállításra az alkalmazásához.
+	{name} (user)	{name} (felhasználói)
+	Select audio clips to edit them here	Jelöljön ki hangklipeket a szerkesztésükhöz
+	Multiple Clips Selected	Több klip kijelölve
+	The selected clips have different audio types. Assign one type to edit them together.	A kijelölt klipek hangtípusa eltérő. Rendeljen hozzájuk egy típust a közös szerkesztéshez.
+	Assign an audio type to the selection:	Hangtípus hozzárendelése a kijelöléshez:
+	Clear Audio Type	Hangtípus törlése
+	Preset:	Előbeállítás:
+	(Custom)	(Egyéni)
+	Preset name	Előbeállítás neve
+	Reduce Noise	Zajcsökkentés
+	Reduce Rumble	Dübörgés csökkentése
+	DeHum	DeHum
+	DeEss	DeEss
+	Reduce Reverb	Zengés csökkentése
+	Dynamics	Dinamika
+	EQ	EQ
+	Enhance Speech	Beszéd javítása
+	Low Tone	Mély hangszín
+	High Tone	Magas hangszín
+	Mix	Keverés
+	Reverb	Zengés
+	Stereo Width	Sztereó szélesség
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	A zene célidőtartamra való újrakeverése még nem érhető el. Inkább vágja le a klipet, és adjon hozzá keresztáttűnést.
+	Pan	Panoráma
+	Auto-Match	Automatikus egyeztetés
+	Not matched yet	Még nincs egyeztetve
+	Matches each of the {n} clips on its own.	A(z) {n} klip mindegyikét külön egyezteti.
+	Duck against:	Csillapítás ehhez képest:
+	Untagged	Címkézetlen
+	Sensitivity	Érzékenység
+	Reduce By	Csökkentés mértéke
+	Fades	Áttűnések
+	Generate Keyframes	Kulcskockák generálása
+	Clip Volume	Klip hangereje
+	(no clip selected)	(nincs klip kijelölve)
+	Master · {name}	Master · {name}
+	Add Color Grading to clip	Színkorrekció hozzáadása a klipekhez
+	Input LUT	Bemeneti LUT
+	Color	Szín
+	Temperature	Színhőmérséklet
+	Tint	Árnyalat
+	Saturation	Telítettség
+	Exposure	Expozíció
+	Contrast	Kontraszt
+	Highlights	Csúcsfények
+	Shadows	Árnyékok
+	Whites	Fehérek
+	Blacks	Feketék
+	HDR	HDR
+	HDR White	HDR fehér
+	HDR Specular	HDR tükröződő fény
+	Look	Hangulat (look)
+	Look LUT	Hangulat-LUT
+	Intensity	Intenzitás
+	Adjustments	Korrekciók
+	Faded Film	Fakult film
+	Sharpen	Élesítés
+	Vibrance	Élénkség
+	RGB Curves	RGB-görbék
+	HDR Range	HDR-tartomány
+	Hue Saturation Curves	Színárnyalat–telítettség görbék
+	Hue vs Sat	Színárnyalat–telítettség
+	Hue vs Hue	Színárnyalat–színárnyalat
+	Hue vs Luma	Színárnyalat–luma
+	Luma vs Sat	Luma–telítettség
+	Sat vs Sat	Telítettség–telítettség
+	Midtones	Középtónusok
+	Key	Kulcs
+	Hue	Színárnyalat
+	Hue Range	Színárnyalat-tartomány
+	Saturation Min	Telítettség min.
+	Luma Min	Luma min.
+	Luma Max	Luma max.
+	Soften	Lágyítás
+	Show Mask	Maszk megjelenítése
+	Off	Ki
+	Color/Gray	Szín/szürke
+	Color/Black	Szín/fekete
+	White/Black	Fehér/fekete
+	Refine	Finomítás
+	Denoise	Zajszűrés
+	Blur	Elmosás
+	Correction	Korrekció
+	Hue Shift	Színárnyalat-eltolás
+	Midpoint	Középpont
+	Roundness	Kerekség
+	Feather	Élpuhítás
+	LUT	LUT
+	Color Match	Színegyeztetés
+	Reference	Hivatkozás
+	Face Detection (protect skin tones)	Arcfelismerés (bőrtónusok védelme)
+	Apply Match	Egyeztetés alkalmazása
+	Create ellipse mask	Ellipszismaszk létrehozása
+	Create 4-point polygon mask	Négypontos sokszögmaszk létrehozása
+	Free draw bezier	Szabadkézi Bézier
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Kattintson a Programmonitoron a maszkpontok elhelyezéséhez (húzással görbék); az első pontra kattintva vagy Entert nyomva zárhatja le
+	Delete Mask	Maszk törlése
+	Inverted	Megfordítva
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Húzás: mozgatás · Alt-kattintás: sima/sarok · Cmd-kattintás: törlés
+	Track selected mask backward	A kijelölt maszk követése visszafelé
+	Track selected mask backward 1 frame	A kijelölt maszk követése 1 képkockával visszafelé
+	Track selected mask forward 1 frame	A kijelölt maszk követése 1 képkockával előre
+	Track selected mask forward	A kijelölt maszk követése előre
+	Stop tracking	Követés leállítása
+	Tracking method: {method}	Követési módszer: {method}
+	Composite	Kompozit
+	Comparison	Összehasonlítás
+	Video and Waveform	Videó és hullámforma
+	System Default	Rendszer alapértelmezése
+	Default location	Alapértelmezett hely
+	Font family	Betűcsalád
+	Label Colors	Címkeszínek
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	A monitorokhoz és az indexképekhez tárolt dekódolt képkockák: {used} / {budget}.
+	Toma keeps the rest of the RAM free for other applications.	A Toma a többi RAM-ot szabadon hagyja más alkalmazásoknak.
+	not available in this session	ebben a munkamenetben nem érhető el
+	Currently: {loc} — {files} file(s), {size}	Jelenleg: {loc} – {files} fájl, {size}
+	 ({ch} output channels)	({ch} kimeneti csatorna)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Program bal → eszköz {l}. kimenete, jobb → eszköz {r}. kimenete{dev}. Az eszköz csatornáin túli kimenetek az 1-re és a 2-re esnek vissza.
+	Auto-saves go to: {dir}	Az automatikus mentések helye: {dir}
+	Recovery copy: {dir}	Helyreállítási másolat: {dir}
+	Last auto-save {a} · last recovery copy {j}	Utolsó automatikus mentés: {a} · utolsó helyreállítási másolat: {j}
+	Last auto-save {a}	Utolsó automatikus mentés: {a}
+	Last recovery copy {j}	Utolsó helyreállítási másolat: {j}
+	Remove Media Cache Files	Médiagyorsítótár-fájlok eltávolítása
+	Deleted {n} file(s), {size}.	{n} fájl törölve, {size}.
+	Reset…	Visszaállítás…
+	Source · {name}	Forrás · {name}
+	Reset Effect	Effektus visszaállítása
+	Reset Parameter	Paraméter visszaállítása
+	Save Preset…	Előbeállítás mentése…
+	Custom Setup	Egyéni beállítás
+	Edit…	Szerkesztés…
+	Show graphs	Grafikonok megjelenítése
+	Toggle animation	Animáció be/ki
+	Eyedropper (pick a color from the Program monitor)	Színválasztó (szín kiválasztása a Programmonitorról)
+	Eyedropper: no picture to sample	Színválasztó: nincs mintavételezhető kép
+	Add/Remove Keyframe	Kulcskocka hozzáadása/eltávolítása
+	Linear	Lineáris
+	Bezier	Bézier
+	Auto Bezier	Automatikus Bézier
+	Continuous Bezier	Folytonos Bézier
+	Ease In	Lágy kezdés
+	Ease Out	Lágy vég
+	Select a clip to grade	Válasszon ki egy klipet a színkorrekcióhoz
+	Select a clip to see its properties	Válasszon ki egy klipet a tulajdonságai megtekintéséhez
+	Anchor point	Horgonypont
+	Rotation	Elforgatás
+	Level	Szint
+	Speed {n}%	Sebesség {n}%
+	Value	Érték
+	Velocity	Sebesség (velocity)
+	Default	Alapértelmezett
+	Custom ({n} points)	Egyéni ({n} pont)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Válasszon ki egy grafikai klipet, vagy használja a Szöveg eszközt (T) a Programmonitoron
+	Create new graphic	Új grafika létrehozása
+	New Text Layer	Új szövegréteg
+	New Text	Új szöveg
+	New Rectangle	Új téglalap
+	New Ellipse	Új ellipszis
+	Delete Layer	Réteg törlése
+	Select a layer to edit its properties.	Válasszon ki egy réteget a tulajdonságainak szerkesztéséhez.
+	Align Left	Balra igazítás
+	Align Center Horizontally	Vízszintes középre igazítás
+	Align Right	Jobbra igazítás
+	Align Top	Felülre igazítás
+	Align Center Vertically	Függőleges középre igazítás
+	Align Bottom	Alulra igazítás
+	Font	Betűtípus
+	Font Style	Betűstílus
+	Font Size	Betűméret
+	Alignment	Igazítás
+	Left Align Text	Szöveg balra igazítása
+	Center Align Text	Szöveg középre igazítása
+	Right Align Text	Szöveg jobbra igazítása
+	Justify	Sorkizárt
+	Tracking	Betűköz
+	Leading	Sorköz
+	Baseline Shift	Alapvonal-eltolás
+	Text Box Width	Szövegdoboz szélessége
+	Style	Stílus
+	Faux Bold	Álfélkövér
+	Faux Italic	Álkurzív
+	All Caps	Csupa nagybetű
+	Small Caps	Kiskapitális
+	Underline	Aláhúzás
+	Strikethrough	Áthúzás
+	OpenType	OpenType
+	Kerning	Alávágás
+	Ligatures	Ligatúrák
+	Shape	Alakzat
+	Size	Méret
+	Corner Radius	Sarokkerekítés
+	Polygon Sides	Sokszög oldalai
+	Fill	Kitöltés
+	Stroke	Körvonal
+	Stroke 2	2. körvonal
+	Background	Háttér
+	   Opacity	Átlátszatlanság
+	   Size	Méret
+	   Corner Radius	Sarokkerekítés
+	Shadow	Árnyék
+	   Angle	Szög
+	   Distance	Távolság
+	   Blur	Elmosás
+	Search templates	Sablonok keresése
+	All Categories	Összes kategória
+	Install…	Telepítés…
+	Install Motion Graphics Template (.fcgt)	Motion Graphics sablon telepítése (.fcgt)
+	No templates match.	Egy sablon sem egyezik.
+	{category} · My Template	{category} · Saját sablon
+	Apply	Alkalmaz
+	Remove	Eltávolítás
+	{n} editable properties	{n} szerkeszthető tulajdonság
+	   Template: {name}	Sablon: {name}
+	Intro Duration	Bevezető időtartama
+	Outro Duration	Záró időtartam
+	Roll	Gördítés
+	Start Off Screen	Indulás a képen kívülről
+	End Off Screen	Befejezés a képen kívül
+	Preroll	Előgörgetés
+	Postroll	Utógörgetés
+	Video Frame	Videókép
+	Pin To	Rögzítés ehhez
+	Pinned Edges	Rögzített élek
+	Toma Graphics Template	Toma grafikai sablon
+	{n} Font	{n} betűtípus
+	{n} Size	{n} méret
+	{n} Color	{n} szín
+	{n} Position	{n} pozíció
+	Show {n}	{n} megjelenítése
+	My Templates	Saját sablonok
+	Export As Motion Graphics Template	Exportálás Motion Graphics sablonként
+	Category:	Kategória:
+	Editable properties:	Szerkeszthető tulajdonságok:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	Mentve Toma grafikai sablonként (.fcgt) a sablonok mappájában.
+	Exported graphics template to {path}	A grafikai sablon exportálva ide: {path}
+	Replace Fonts in Projects	Betűtípusok cseréje a projektekben
+	Fonts used in the project:	A projektben használt betűtípusok:
+	{f} (missing)	{f} (hiányzik)
+	Replace:	Csere erre:
+	Replaced {n} font uses	{n} betűtípus-használat lecserélve
+	Show/Hide Effects and Sends	Effektek és küldések megjelenítése/elrejtése
+	Audio Track Mixer menu	Hangsávkeverő menü
+	Show/Hide Tracks…	Sávok megjelenítése/elrejtése…
+	Meter Input(s) Only	Csak a bemenet(ek) mérése
+	Show/Hide Tracks	Sávok megjelenítése/elrejtése
+	Show All	Összes megjelenítése
+	Post-Fader	Fader után
+	Remove Effect	Effektus eltávolítása
+	Fill the slots above first	Először töltse ki a fenti foglalatokat
+	pre 	előtte
+	Pre-Fader	Fader előtt
+	Mute Send	Küldés némítása
+	Remove Send	Küldés eltávolítása
+	New Submix	Új részkeverés
+	Pan / balance (drag; double-click: centre)	Panoráma / egyensúly (húzással; dupla kattintás: közép)
+	Solo safe	Szóló védelem
+	Enable track for recording	Sáv engedélyezése rögzítéshez
+	Volume (drag; double-click: 0 dB)	Hangerő (húzással; dupla kattintás: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	5.1 panner (húzza a korongot; dupla kattintás: elöl középen)
+	Center	Közép
+	Go to In Point	Ugrás a kezdőpontra
+	Go to Out Point	Ugrás a végpontra
+	Play In to Out	Lejátszás a kezdőponttól a végpontig
+	Record (voice-over on the record-enabled track)	Rögzítés (narráció a rögzítésre engedélyezett sávra)
+	Write keyframes	Kulcskockák írása
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Hiba történt az ablak rajzolásakor. A projekt továbbra is meg van nyitva; a biztonság kedvéért mentse el.
+	Continue	Folytatás
+	Go Back	Vissza
+	Go Forward	Előre
+	Up One Level	Egy szinttel feljebb
+	File Types Displayed	Megjelenített fájltípusok
+	List View	Listanézet
+	Thumbnail View	Bélyegképnézet
+	Ingest	Betöltés
+	Open Ingest Settings	Betöltési beállítások megnyitása
+	Import as Image Sequence	Importálás képsorozatként
+	{sel} of {total} items selected	{sel} / {total} elem kijelölve
+	{total} items	{total} elem
+	Cannot open {dir}: {e}	Nem nyitható meg: {dir}: {e}
+	Favorites	Kedvencek
+	Local Drives	Helyi meghajtók
+	Network	Hálózat
+	Recent Directories	Legutóbbi könyvtárak
+	  (none)	(nincs)
+	Remove from Favorites	Eltávolítás a kedvencek közül
+	Add to Favorites	Hozzáadás a kedvencekhez
+	Clear Recent Directories	Legutóbbi könyvtárak törlése
+	Open In Source Monitor	Megnyitás a Forrásmonitorban
+	Reveal in Finder	Megjelenítés a Finderben
+	Edit Columns…	Oszlopok szerkesztése…
+	Hover Scrub	Pásztázás rávitt egérrel
+	New Media Browser Panel	Új Médiaböngésző panel
+	Create Folder For Imported Projects	Mappa létrehozása az importált projekteknek
+	Allow Duplicate Media During Project Import	Ismétlődő média engedélyezése projektimportáláskor
+	Refresh	Frissítés
+	Edit Columns	Oszlopok szerkesztése
+	Guides	Segédvonalak
+	(no audio)	(nincs hang)
+	Generating waveform…	Hullámforma generálása…
+	Reference  {tc}	Hivatkozás  {tc}
+	Set	Beállítás
+	Set the reference to the playhead	Hivatkozás beállítása a lejátszófejre
+	Reference: next frame	Hivatkozás: következő képkocka
+	Reference: previous frame	Hivatkozás: előző képkocka
+	RGBA Channels	RGBA csatornák
+	Add Guide	Segédvonal hozzáadása
+	Save Guides as Template	Vezetők mentése sablonként
+	Manage Guides	Vezetők kezelése
+	Orientation:	Tájolás:
+	Vertical	Függőleges
+	Horizontal	Vízszintes
+	Position:	Pozíció:
+	No saved guide templates.	Nincsenek mentett vezetősablonok.
+	Project: {name}	Projekt: {name}
+	Bin: {name}	Tároló: {name}
+	Up one level	Egy szinttel feljebb
+	Video Usage: {vu}  Audio Usage: {au}	Videóhasználat: {vu}  Hanghasználat: {au}
+	Icon View	Ikonnézet
+	Freeform View	Szabad nézet
+	Sort Icons	Ikonok rendezése
+	Clear (Delete)	Törlés (Delete)
+	New Item	Új elem
+	New Bin	Új tároló
+	Find	Keresés
+	Automate to Sequence	Automatikus szekvenciába rendezés
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Az átnevezéshez válasszon ki egy klipet (vagy egy összekapcsolt klipet) az idővonalon, vagy egy elemet a Projekt panelen
+	User Order	Felhasználói sorrend
+	Descending	Csökkenő
+	Refresh Project	Projekt frissítése
+	Reveal Project in Finder…	Projekt megjelenítése a Finderben…
+	New Bin From Selection	Új tároló a kijelölésből
+	New Search Bin	Új keresőtároló
+	New Project Shortcut	Új projektparancsikon
+	List	Lista
+	Icon	Ikon
+	Freeform	Szabad
+	Preview Area	Előnézeti terület
+	Thumbnails	Indexképek
+	Thumbnails show effects applied	Az indexképek a rájuk alkalmazott effekteket mutatják
+	Thumbnail controls for all pointing devices	Indexkép-vezérlők minden mutatóeszközhöz
+	Refresh Sort Order	Rendezési sorrend frissítése
+	Metadata Display…	Metaadatok megjelenítése…
+	Save Current View Preset	Aktuális nézet-előbeállítás mentése
+	Restore View Preset	Nézet-előbeállítás visszaállítása
+	Project View Preset {n}	{n}. projektnézet-előbeállítás
+	Freeform View Options…	Szabad nézet beállításai…
+	Media missing	Hiányzó média
+	Unreadable	Olvashatatlan
+	Open in Source Monitor	Megnyitás a Forrásmonitorban
+	Open in Timeline	Megnyitás az idővonalon
+	New Sequence From Clip	Új szekvencia klipből
+	Set Poster Frame	Címkép beállítása
+	Proxy	Proxi
+	Open in Place	Megnyitás helyben
+	Open in New Tab	Megnyitás új lapon
+	Open in New Window	Megnyitás új ablakban
+	{n} items	{n} elem
+	Stack	Halmozás
+	Unstack	Halmozás feloldása
+	Clip Size	Klipméret
+	Larger	Nagyobb
+	Smaller	Kisebb
+	Align to Grid	Igazítás a rácshoz
+	Reset to Grid	Visszaállítás a rácsra
+	Save Arrangement…	Elrendezés mentése…
+	Restore Arrangement	Elrendezés visszaállítása
+	Delete Arrangement	Elrendezés törlése
+	Drop media here to create sequence.	Húzza ide a médiát szekvencia létrehozásához.
+	Double-click a sequence in the Project panel to open it here.	Kattintson duplán egy szekvenciára a Projekt panelen, hogy itt megnyissa.
+	Open Demo Project	Demóprojekt megnyitása
+	Insert and overwrite sequences as nests or individual clips	Szekvenciák beszúrása és felülírása beágyazásként vagy különálló klipekként
+	Snap in Timeline (S)	Igazítás az idővonalon (S)
+	Caption track options	Feliratsáv beállításai
+	Timeline Display Settings	Idővonal megjelenítési beállításai
+	Show Video Thumbnails	Videó-indexképek megjelenítése
+	Head	Eleje
+	Head and Tail	Eleje és vége
+	Continuous	Folyamatos
+	Show Audio Waveform	Hanghullámforma megjelenítése
+	Expand All Tracks	Minden sáv kinyitása
+	Minimize All Tracks	Minden sáv összecsukása
+	Unrendered: should play back in real time	Nem renderelt: valós időben lejátszható
+	Unrendered: render to play back in real time	Nem renderelt: valós idejű lejátszáshoz renderelni kell
+	Rendered preview	Renderelt előnézet
+	✓ Enable	✓ Engedélyezés
+	Unlink	Összekapcsolás megszüntetése
+	(Default)	(Alapértelmezett)
+	(RGB) Gamma	(RGB) Gamma
+	(RGB) Input Black Level	(RGB) Bemeneti feketeszint
+	(RGB) Input White Level	(RGB) Bemeneti fehérszint
+	(RGB) Output Black Level	(RGB) Kimeneti feketeszint
+	(RGB) Output White Level	(RGB) Kimeneti fehérszint
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	10 bites feketepont
+	10 Bit White Point	10 bites fehérpont
+	105mm Prime	105 mm-es fix
+	29.97 fps Drop-Frame	29,97 fps kiesőkockás
+	29.97 fps Non Drop-Frame	29,97 fps nem kiesőkockás
+	35mm Prime	35 mm-es fix
+	3D Roll	3D orsózás
+	3D Rotate	3D forgatás
+	3D Spin	3D pörgetés
+	3D Spinback	3D visszapörgetés
+	4-Color Gradient	Négyszínű színátmenet
+	5.1 Media	5.1 média
+	5.1 Mixdown Type	5.1 keverés típusa
+	50-300mm Zoom	50–300 mm-es zoom
+	59.94 fps Drop-Frame	59,94 fps kiesőkockás
+	59.94 fps Non Drop-Frame	59,94 fps nem kiesőkockás
+	ASC CDL	ASC CDL
+	Accessible color contrast	Akadálymentes színkontraszt
+	Animate zoom, scrolling and menus	Nagyítás, görgetés és menük animálása
+	Action-Safe Margin	Műveletbiztos margó
+	Active Monitor	Aktív monitor
+	Add	Hozzáadás
+	Add tracks automatically when editing source clips onto the Timeline	Sávok automatikus hozzáadása forrásklipek idővonalra szerkesztésekor
+	Place files dropped onto the Timeline directly on the Timeline	Az idővonalra húzott fájlok közvetlen elhelyezése az idővonalon
+	1 file	1 fájl
+	{n} files	{n} fájl
+	Additional Scale	További méretezés
+	Additive Dissolve	Additív feloldás
+	Additive Dissolve (Legacy)	Additív feloldás (régi)
+	Adjust	Módosítás
+	Advanced	Speciális
+	Aggressive	Agresszív
+	Align and Transform	Igazítás és átalakítás
+	All lines	Minden sor
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	A Kijelölés eszköz módosítóbillentyű nélkül is választhasson gördítéses és hullámos vágást
+	Allow current tool to change trim type of previously selected edit point	Az aktuális eszköz megváltoztathassa a korábban kijelölt vágási pont vágástípusát
+	Allow duplicate media during project import	Ismétlődő média engedélyezése projektimportáláskor
+	Alpha Adjust	Alfa módosítása
+	Alpha Blurriness	Alfa elmosódottsága
+	Alpha Channel	Alfacsatorna
+	Alpha Glow	Alfa fénylés
+	Always import embedded CEA-708 closed captions with wide aspect.	A beágyazott CEA-708 zárt feliratok importálása mindig széles képaránnyal.
+	Always override audio tags	Hangcímkék mindig felülírása
+	Ambience	Környezeti hang
+	Ambience Intensity	Környezeti hang intenzitása
+	Ambience Light Color	Környezeti fény színe
+	Amount of Noise	Zaj mennyisége
+	Amount to Decolor	Színtelenítés mértéke
+	Amount to Tint	Színezés mértéke
+	Amplifier	Erősítő
+	Amplify	Erősítés
+	Amplitude	Amplitúdó
+	Amplitude and Compression	Amplitúdó és tömörítés
+	Analog	Analóg
+	Analog Delay	Analóg késleltetés
+	Analyze all imported media to search for visuals or audio	Minden importált média elemzése vizuális vagy hangtartalom kereséséhez
+	Anamorphic	Anamorf
+	Anchor	Horgony
+	Anchor Point	Horgonypont
+	Angle	Szög
+	Animation	Animáció
+	Anti-aliasing Quality	Élsimítás minősége
+	Anti-flicker Filter	Villogásgátló szűrő
+	Antialiasing for Best Quality	Élsimítás a legjobb minőségért
+	Asymmetry	Aszimmetria
+	At Startup	Indításkor
+	At playback end, return to beginning when restarting playback	A lejátszás végén újraindításkor visszalépés az elejére
+	Attempt to force hardware to document sample rate	A hardver kényszerítése a dokumentum mintavételi frekvenciájára
+	Audio Codec	Hangkodek
+	Audio Duration	Hang időtartama
+	Audio Effects	Hangeffektek
+	Audio Hardware	Audiohardver
+	Audio In Point	Hang kezdőpontja
+	Audio Info	Hanginformáció
+	Audio Out Point	Hang végpontja
+	Audio Samples	Hangminták
+	Audio Time Units	Hang időegységei
+	Audio Transition Default Duration	Hangátmenet alapértelmezett időtartama
+	Audio Transitions	Hangátmenetek
+	Audio Usage	Hanghasználat
+	Auto	Automatikus
+	Auto Align	Automatikus igazítás
+	Auto Reframe	Automatikus átkeretezés
+	Auto Save	Automatikus mentés
+	Auto Save also saves the current project(s)	Az automatikus mentés az aktuális projekt(ek)et is menti
+	Auto-tag audio types in the timeline	Hangtípusok automatikus címkézése az idővonalon
+	Auto-transcribe all imported clips	Minden importált klip automatikus átírása
+	Auto-transcribe only clips in sequences	Csak a szekvenciákban lévő klipek automatikus átírása
+	Automatch Time	Automatikus időegyeztetés
+	Automatic Click Remover	Automatikus kattogáseltávolító
+	Automatically Hide Dependent Clips	Függő klipek automatikus elrejtése
+	Automatically Save Every	Automatikus mentés ennyi időnként
+	Automatically delete cache files older than	Ennél régebbi gyorsítótárfájlok automatikus törlése
+	Automatically delete oldest cache files when cache exceeds	A legrégebbi gyorsítótárfájlok automatikus törlése, ha a gyorsítótár meghaladja ezt:
+	Automatically refresh growing files	Növekvő fájlok automatikus frissítése
+	Automatically resume playback for growing files in Source Monitor	Lejátszás automatikus folytatása növekvő fájloknál a Forrásmonitorban
+	Automatically save projects	Projektek automatikus mentése
+	Automatically transcribe clips	Klipek automatikus átírása
+	Automation Keyframe Optimization	Automatizálási kulcskockák optimalizálása
+	Background Color	Háttérszín
+	Background Corner Radius	Háttér sarokkerekítése
+	Background Opacity	Háttér átlátszatlansága
+	Background Size	Háttér mérete
+	Background fill	Háttérkitöltés
+	Balance	Egyensúly
+	Balanced Voice	Kiegyensúlyozott hang
+	Band 1	1. sáv
+	Band 2	2. sáv
+	Band 3	3. sáv
+	Band 4	4. sáv
+	Band 5	5. sáv
+	Band Pass	Sáváteresztő
+	Band Slide	Sávcsúsztatás
+	Band Stop	Sávzáró
+	Bandpass	Sáváteresztő
+	Barn Doors	Ajtószárnyak
+	Basic	Alap
+	Basic 3D	Alap 3D
+	Basic Correction	Alapkorrekció
+	Bass	Mély hangok
+	Behind	Mögött
+	Bessel	Bessel
+	Bevel Alpha	Letörés alfa
+	Bevel join	Letört csatlakozás
+	Binauralizer - Ambisonics	Binauralizer – Ambisonics
+	Bins	Tárolók
+	Black	Fekete
+	Black & White	Fekete-fehér
+	Black Input Level	Fekete bemeneti szint
+	Black and white	Fekete-fehér
+	Black and white with crushed blacks and strong contrast	Fekete-fehér, összenyomott feketékkel és erős kontraszttal
+	Bleach Bypass	Bleach bypass
+	Bleach-bypass style: desaturated with hard contrast	Bleach bypass stílus: telítetlen, kemény kontraszttal
+	Blend	Keverés
+	Blend Mode	Keverési mód
+	Blend With Original	Keverés az eredetivel
+	Blending Mode	Keverési mód
+	Block Dissolve	Blokkos feloldás
+	Block Height	Blokkmagasság
+	Block Motion	Blokkos mozgás
+	Block Size	Blokkméret
+	Block Width	Blokkszélesség
+	Blocks	Blokkok
+	Blue Blurriness	Kék elmosódottsága
+	Blue Curve	Kék görbe
+	Blue Offset	Kék eltolása
+	Blue Power	Kék hatványa
+	Blue Slope	Kék meredeksége
+	Blue-Blue	Kék–kék
+	Blue-Const	Kék–állandó
+	Blue-Green	Kék–zöld
+	Blue-Red	Kék–vörös
+	Blur & Sharpen	Elmosás és élesítés
+	Blur Amount	Elmosás mértéke
+	Blur Angle	Elmosás szöge
+	Blur Dimensions	Elmosás dimenziói
+	Blur Dissolve	Elmosásos feloldás
+	Blur Layer	Elmosási réteg
+	Blur Length	Elmosás hossza
+	Blurriness	Elmosódottság
+	Bokeh Blur	Bokeh-elmosás
+	Boost	Erősítés
+	Border	Szegély
+	Border Color	Szegély színe
+	Border Width	Szegély vastagsága
+	Borders	Szegélyek
+	Bottom Center	Alul középen
+	Bottom Left	Bal alsó
+	Bottom Right	Jobb alsó
+	Bounce	Pattogás
+	Branching	Elágazás
+	Bright	Világos
+	Bright Air	Világos levegő
+	Bright Studio	Világos stúdió
+	Brightness & Contrast	Fényerő és kontraszt
+	British Stack	Brit erősítőfal
+	Brush Hardness	Ecset keménysége
+	Brush Opacity	Ecset átlátszatlansága
+	Brush Position	Ecset pozíciója
+	Brush Size	Ecsetméret
+	Brush Spacing (secs)	Ecset térköze (mp)
+	Brush Strokes	Ecsetvonások
+	Bubbles	Buborékok
+	Bulge	Kidudorodás
+	Bulge Smoother	Kidudorodás simítása
+	Bump Height	Dudorok magassága
+	Burn Alpha	Alfa kiégetése
+	Burn Chroma	Króma kiégetése
+	Burn Color	Szín kiégetése
+	Butt cap	Lapos végzáródás
+	Butterworth	Butterworth
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Elemzési eredmények gyorsítótárazása újrafelhasználáshoz
+	Camera Angle	Kameraszög
+	Camera Blur	Kamera-elmosás
+	Camera Shake	Kamerarázkódás
+	Capitalisation	Nagybetűs írás
+	Cathedral	Katedrális
+	Cell Pattern	Cellaminta
+	Center Channel Pan	Középső csatorna panorámája
+	Center Gradient	Színátmenet középpontja
+	Center Input	Bemenet középre
+	Center Out	Középről kifelé
+	Center Point (Latitude)	Középpont (szélesség)
+	Center Point (Longitude)	Középpont (hosszúság)
+	Center Split	Középső felosztás
+	Center of Sphere	Gömb középpontja
+	Cents	Cent
+	Change to Color	Váltás erre a színre
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	A módosítások minden szerkesztés után egy pillanattal a háttérben másolódnak. Ha a Toma váratlanul kilép, a következő indításkor felkínálja őket.
+	Channel	Csatorna
+	Channel Blur	Csatornaelmosás
+	Channel Mix	Csatornakeverés
+	Channel Mixer	Csatornakeverő
+	Chaos	Káosz
+	Chebyshev	Csebisev
+	Checker Wipe	Sakktábla-áttörlés
+	Checkerboard	Sakktábla
+	Chinese	Kínai
+	Choke	Szűkítés
+	Chorus	Kórus
+	Chorus/Flanger	Kórus/Flanger
+	Chroma	Króma
+	Chroma Leak	Krómaszivárgás
+	Chromatic Aberration (Blue)	Kromatikus aberráció (kék)
+	Chromatic Aberration (Green)	Kromatikus aberráció (zöld)
+	Chromatic Aberration (Red)	Kromatikus aberráció (vörös)
+	Cineon Converter	Cineon-átalakító
+	Circle	Kör
+	Clarity	Tisztaság
+	Clean Combo	Tiszta kombó
+	Clean Up Noisy Dialogue	Zajos párbeszéd megtisztítása
+	Clear Muddiness	Tompaság megszüntetése
+	Client	Ügyfél
+	Clip	Vágás
+	Clip Level	Vágási szint
+	Clipping	Vágás (túlvezérlés)
+	Clock Wipe	Óramutatós áttörlés
+	Clock Wipe (Legacy)	Óramutatós áttörlés (régi)
+	Clockwise	Óramutató járásával megegyező
+	Clone	Klónozás
+	Closed Captions	Zárt feliratok
+	Color & Alpha	Szín és alfa
+	Color 1	1. szín
+	Color 2	2. szín
+	Color 3	3. szín
+	Color 4	4. szín
+	Color Balance	Színegyensúly
+	Color Burn	Színes sötétítés
+	Color Channel	Színcsatorna
+	Color Correction	Színkorrekció
+	Color Distortion	Színtorzítás
+	Color Dodge	Színes világosítás
+	Color Emboss	Színes dombornyomás
+	Color Key	Színkulcs
+	Color Pass	Színáteresztés
+	Color Replace	Színcsere
+	Color Space	Színtér
+	Color Theme	Színtéma
+	Color To Leave	Megtartandó szín
+	Color Tolerance	Színtűrés
+	Color Wheels & Match	Színkerekek és egyeztetés
+	Colorize	Színezés
+	Columns	Oszlopok
+	Comment	Megjegyzés
+	Complexity	Összetettség
+	Composite In Back	Összetétel hátul
+	Composite In Front	Összetétel elöl
+	Composite Using	Összetétel módja
+	Composite on Original	Összetétel az eredetin
+	Compound Blur	Összetett elmosás
+	Compression Before Clipping	Tömörítés vágás előtt
+	Constant Gain	Állandó erősítés
+	Constant Power	Állandó teljesítmény
+	Conversion Type	Átalakítás típusa
+	Convolution Reverb	Konvolúciós zengető
+	Cool Blue	Hűvös kék
+	Cool, desaturated and punchy	Hűvös, telítetlen és erőteljes
+	Core Width	Mag szélessége
+	Corner	Sarok
+	Corner Pin	Sarokrögzítés
+	Count	Darabszám
+	Counter-clockwise	Óramutató járásával ellentétes
+	Crash Recovery	Összeomlás utáni helyreállítás
+	Crawl Left	Futás balra
+	Crawl Right	Futás jobbra
+	Create folder for imported projects	Mappa létrehozása az importált projekteknek
+	Creative	Kreatív
+	Crop	Vágás
+	Crop Less <-> Smooth More	Kevesebb vágás <-> több simítás
+	Cross Displacement	Keresztbe eltolás
+	Cross Dissolve	Keresztáttűnés
+	Cross Dissolve (Legacy)	Keresztáttűnés (régi)
+	Cross Zoom	Keresztnagyítás
+	Cross Zoom (Legacy)	Keresztnagyítás (régi)
+	Crossfade	Keresztáttűnés
+	Crossovers	Váltópontok
+	Crystallize	Kristályosítás
+	Crystals	Kristályok
+	Cube Spin	Kockaforgatás
+	Curl Radius	Hajlítás sugara
+	Current Time	Aktuális idő
+	Cursor	Kurzor
+	Curvature	Görbület
+	Curve	Görbe
+	Curves	Görbék
+	Custom	Egyéni
+	Custom Color	Egyéni szín
+	Cutoff	Határfrekvencia
+	Cyan-teal shadows and warm highlights with a little more contrast	Ciánzöld árnyékok és meleg fénypontok kissé nagyobb kontraszttal
+	Cycle (in Revolutions)	Ciklus (fordulatban)
+	Cycle Evolution	Ciklus fejlődése
+	Damping	Csillapítás
+	Damping HF	Magas frekvenciák csillapítása
+	Damping LF	Alacsony frekvenciák csillapítása
+	Dark	Sötét
+	Darken	Sötétítés
+	Darker Color	Sötétebb szín
+	Date Created	Létrehozás dátuma
+	Date Modified	Módosítás dátuma
+	Day for night: darker, cooler and less saturated	Nappal éjszakának: sötétebb, hűvösebb és kevésbé telített
+	DeEsser	DeEsser
+	DeHummer	DeHummer
+	DeNoise	DeNoise
+	DeReverb	DeReverb
+	Decay	Lecsengés
+	Decay Time (RT60)	Lecsengési idő (RT60)
+	Default Audio Tracks	Alapértelmezett hangsávok
+	Default Emoji font	Alapértelmezett emoji betűtípus
+	Default Media Scaling	Alapértelmezett médiaméretezés
+	Default Output	Alapértelmezett kimenet
+	Default closed caption font	Alapértelmezett zárt felirat betűtípusa
+	Default language	Alapértelmezett nyelv
+	Default paragraph direction	Alapértelmezett bekezdésirány
+	Default subtitle and text font	Alapértelmezett felirat- és szövegbetűtípus
+	Delay	Késleltetés
+	Delay 1	1. késleltetés
+	Delay 2	2. késleltetés
+	Delay 3	3. késleltetés
+	Delay 4	4. késleltetés
+	Delay and Echo	Késleltetés és visszhang
+	Delete files older than	Ennél régebbi fájlok törlése
+	Delete oldest files when the cache exceeds	A legrégebbi fájlok törlése, ha a gyorsítótár meghaladja ezt:
+	Delete…	Törlés…
+	Depth	Mélység
+	Desaturate	Telítettség csökkentése
+	Description	Leírás
+	Detail Amplitude	Részletamplitúdó
+	Detail Level	Részletességi szint
+	Detailed Analysis	Részletes elemzés
+	Device Class	Eszközosztály
+	Dialogue	Párbeszéd
+	Diamond	Rombusz
+	Difference	Különbség
+	Dimensions	Méretek
+	Dimmed	Tompított
+	Dip to Black	Áttűnés feketébe
+	Dip to Black (Legacy)	Áttűnés feketébe (régi)
+	Dip to Color	Áttűnés színbe
+	Dip to White	Áttűnés fehérbe
+	Dip to White (Legacy)	Áttűnés fehérbe (régi)
+	Direction	Irány
+	Directional	Irányított
+	Directional Blur	Irányított elmosás
+	Directional Blur (Legacy)	Irányított elmosás (régi)
+	Disable video output when in the background	Videokimenet letiltása, ha az alkalmazás a háttérben van
+	Disperse	Szétszórás
+	Displacement	Eltolás
+	Display Color Management	Kijelzőszín-kezelés
+	Display Color Settings	Kijelzőszín-beállítások
+	Display out of sync indicators for unlinked clips	Szinkronon kívüli jelzők megjelenítése a nem összekapcsolt klipeknél
+	Dissolve	Feloldás
+	Dissolve Blocks	Blokkos feloldás
+	Distance	Távolság
+	Distance to Image	Távolság a képtől
+	Distort	Torzítás
+	Distortion	Torzítás
+	Distortion Complexity	Torzítás összetettsége
+	Distortion Rate	Torzítás üteme
+	Distortion Type	Torzítás típusa
+	Divide	Felosztás
+	Do not delete cache files automatically	Gyorsítótárfájlok ne törlődjenek automatikusan
+	Don't label speakers	Hangszórók ne legyenek címkézve
+	Double-click	Dupla kattintás
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Vázlatos dekódolás csökkentett lejátszási felbontáson (H.264: gyorsabb, egyes képkockák kevésbé szűrtek)
+	Drive	Torzítás (drive)
+	Drop Shadow	Vetett árnyék
+	Dry	Száraz
+	Dry Out	Száraz kimenet
+	Dry Up a Roomy Voice	Visszhangos hang szárazabbá tétele
+	Duck Deep Under Dialogue	Mély csillapítás a párbeszéd alatt
+	Duck Under Dialogue	Csillapítás a párbeszéd alatt
+	Duck Under Voice and Effects	Csillapítás a hang és az effektek alatt
+	Ducking	Csillapítás (ducking)
+	Dutch	Holland
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	Dinamikafeldolgozás
+	Early Reflections	Korai visszaverődések
+	Earthquake	Földrengés
+	Ease In and Out	Lágy kezdés és vég
+	Easing	Lágyítás
+	Echo	Visszhang
+	Echo Glow	Visszhangos fénylés
+	Echo Operator	Visszhangoperátor
+	Echo Time (seconds)	Visszhangidő (másodperc)
+	Echoes	Visszhangok
+	Edge Color	Élszín
+	Edge Feather	Élpuhítás
+	Edge Glow	Élfénylés
+	Edge Sharpness	Élélesség
+	Edge Softness	Éllágyság
+	Edge Thickness	Élvastagság
+	Edge Thin	Élvékonyítás
+	Edge Threshold	Élküszöb
+	Edge Type	Éltípus
+	Edge Width	Élszélesség
+	Elliptical	Elliptikus
+	Emboss	Domborítás
+	Enable HSL Secondary	HSL másodlagos korrekció engedélyezése
+	Enable External Video Output	Külső videokimenet engedélyezése
+	Enable ProRes hardware accelerated encoding, if available	ProRes hardveres gyorsítású kódolás engedélyezése, ha elérhető
+	Enable clip and XMP metadata linking	Klip- és XMP-metaadatok összekapcsolásának engedélyezése
+	Enable developer mode	Fejlesztői mód engedélyezése
+	Enable hardware accelerated decoding (requires restart)	Hardveres gyorsítású dekódolás engedélyezése (újraindítást igényel)
+	Enable language auto-detection	Nyelv automatikus felismerésének engedélyezése
+	Enable proxies	Proxik engedélyezése
+	End Color	Végszín
+	End Point	Végpont
+	End of Ramp	Átmenet vége
+	Error	Hiba
+	Evolution	Fejlődés
+	Evolution Options	Fejlődési beállítások
+	Exciter Amount	Exciter mértéke
+	Exciter Mode	Exciter mód
+	Exclusion	Kizárás
+	Exponential Fade	Exponenciális áttűnés
+	Extended Dynamic Range Monitoring	Kiterjesztett dinamikatartományú monitorozás
+	FFT Filter	FFT-szűrő
+	Fade	Áttűnés
+	Fade Out	Kiúsztatás
+	Faded Matte	Kifakult matt
+	Falloff	Lecsengés
+	Far Away	Messze
+	Fast	Gyors
+	Faster Motion	Gyorsabb mozgás
+	Feedback	Visszacsatolás
+	Feedback 1	1. visszacsatolás
+	Feedback 2	2. visszacsatolás
+	Feedback 3	3. visszacsatolás
+	Feedback 4	4. visszacsatolás
+	Feet + Frames 16mm	Láb + képkocka 16 mm
+	Feet + Frames 35mm	Láb + képkocka 35 mm
+	Female	Nő
+	File Size	Fájlméret
+	Fill Background	Háttér kitöltése
+	Fill Color	Kitöltőszín
+	Fill Left with Right	Bal oldal kitöltése a jobbal
+	Fill Point	Kitöltőpont
+	Fill Right with Left	Jobb oldal kitöltése a ballal
+	Fill Selector	Kitöltésválasztó
+	Film Dissolve	Filmes feloldás
+	Film Dissolve (Legacy)	Filmes feloldás (régi)
+	Film Roll	Filmtekercs
+	Filter	Szűrő
+	Filter Frequency	Szűrőfrekvencia
+	Filter Resonance	Szűrőrezonancia
+	Filter and EQ	Szűrő és EQ
+	Final Delay	Végső késleltetés
+	Find Edges	Élek keresése
+	Flanger	Flanger
+	Flare	Fényfolt
+	Flare Brightness	Fényfolt fényereje
+	Flare Center	Fényfolt középpontja
+	Flare Color	Fényfolt színe
+	Flash	Vaku
+	Flicker	Villódzás
+	Flickers	Villódzások
+	Flip Motion	Átfordulós mozgás
+	Flip Over	Átfordítás
+	Float	Lebegő
+	Focus	Fókusz
+	Focus Blur	Fókuszelmosás
+	Focus Point	Fókuszpont
+	Focus Shape	Fókusz alakja
+	Focus Size	Fókusz mérete
+	Fold Motion	Hajtogatott mozgás
+	Foldback	Visszahajtás
+	For color management parameters, go to the Settings tab in the Color Grading panel.	A színkezelési paraméterekhez nyissa meg a Színkorrekció panel Beállítások lapját.
+	Format	Formátum
+	Four Scopes (RGB, 8 bit)	Négy oszcilloszkóp (RGB, 8 bites)
+	Four Scopes (YUV, float, no clamp)	Négy oszcilloszkóp (YUV, lebegőpontos, vágás nélkül)
+	Fractal Influence	Fraktálhatás
+	Fractal Type	Fraktáltípus
+	Frame	Keret
+	Frame Color	Keretszín
+	Frame Count	Képkockák száma
+	Frame Layout	Képkockák elrendezése
+	Frame Rate	Képkockasebesség
+	Frame Width	Keretszélesség
+	Frame cache for monitors and thumbnails	Képkocka-gyorsítótár a monitorokhoz és az indexképekhez
+	Frames	Képkockák
+	Framing	Keretezés
+	French	Francia
+	Frequency	Frekvencia
+	From	Innen
+	From East	Keletről
+	From North	Északról
+	From South	Délről
+	From West	Nyugatról
+	From the Left	Balról
+	From the Right	Jobbról
+	Front + LFE	Elöl + LFE
+	Front + Rear	Elöl + hátul
+	Front + Rear + LFE	Elöl + hátul + LFE
+	Front Only	Csak elöl
+	Fuzz	Fuzz
+	GB	GB
+	Gamma	Gamma
+	Gamma Correction	Gammakorrekció
+	Gamut Warning	Színtartomány-figyelmeztetés
+	Gamut Warning Color	Színtartomány-figyelmeztetés színe
+	Gap	Hézag
+	Gap Color	Résszín
+	Gaussian Blur	Gauss-elmosás
+	Gaussian Blur (Legacy)	Gauss-elmosás (régi)
+	General	Általános
+	Generate	Létrehozás
+	Generate Timecode	Időkód generálása
+	Generate waveforms and conform audio using multithreading	Hullámformák generálása és hang igazítása többszálas feldolgozással
+	Generate waveforms automatically during import	Hullámformák automatikus generálása importáláskor
+	German	Német
+	Ghosts	Kísértetképek
+	Glass	Üveg
+	Glint	Villanás
+	Glitch	Hiba (glitch)
+	Glow	Izzás
+	Glow Brightness	Fénylés fényereje
+	Glow Color	Fénylés színe
+	Glow Only	Csak fénylés
+	Glow Radius	Fénylés sugara
+	Glow Saturation	Fénylés telítettsége
+	Glow Width	Fénylés szélessége
+	Golden Hour	Aranyóra
+	Good	Jó
+	Gradient	Színátmenet
+	Gradient End	Színátmenet vége
+	Gradient Layer	Színátmenet-réteg
+	Gradient Placement	Színátmenet elhelyezése
+	Gradient Scatter	Színátmenet szórása
+	Gradient Shape	Színátmenet alakja
+	Gradient Start	Színátmenet kezdete
+	Gradient Wipe	Színátmenetes áttörlés
+	Gradient Wipe (Legacy)	Színátmenetes áttörlés (régi)
+	Grain Size	Szemcseméret
+	Graphic Equalizer (10 Bands)	Grafikus ekvalizer (10 sáv)
+	Graphic Equalizer (20 Bands)	Grafikus ekvalizer (20 sáv)
+	Graphic Equalizer (30 Bands)	Grafikus ekvalizer (30 sáv)
+	Graphics	Grafika
+	Green Blurriness	Zöld elmosódottsága
+	Green Curve	Zöld görbe
+	Green Offset	Zöld eltolása
+	Green Power	Zöld hatványa
+	Green Slope	Zöld meredeksége
+	Green-Blue	Zöld–kék
+	Green-Const	Zöld–állandó
+	Green-Green	Zöld–zöld
+	Green-Red	Zöld–vörös
+	Grid	Rács
+	Grow	Növekedés
+	Growing Files	Növekvő fájlok
+	Grunge	Grunge
+	Grunge & Distort	Grunge és torzítás
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	HDR-grafika fehérje (nit)
+	HLS Vectorscope + Histogram	HLS vektorszkóp + hisztogram
+	HSL Secondary	HSL másodlagos korrekció
+	Hard	Kemény
+	Hard Clip	Kemény vágás
+	Hard Light	Kemény fény
+	Hard Limiter	Kemény korlátozó
+	Hard Mix	Kemény keverés
+	Hardware decoding	Hardveres dekódolás
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardveres dekódolás: az Automatikus az általa támogatott adatfolyamokhoz a rendszer videódekóderét használja (VideoToolbox macOS-en, Media Foundation Windowson, VA-API vagy NVDEC H.264-hez és HEVC-hez Linuxon), minden máshoz vagy hardverhiba esetén a Toma saját dekóderét. A már megnyitott média az újramegnyitásig megtartja a dekóderét.
+	Head Size	Fejméret
+	Heart	Szív
+	Height	Magasság
+	Hexagon	Hatszög
+	Hide Back Face	Hátoldal elrejtése
+	Hide Toma	Toma elrejtése
+	Hide Others	Többi elrejtése
+	High	Magas
+	High Cutoff	Felső határfrekvencia
+	High Frequency Cut	Magas frekvenciák vágása
+	High Frequency Damping	Magas frekvenciák csillapítása
+	High Pass	Felüláteresztő
+	High Shelf	Magaspolc
+	High Shelf Gain	Magaspolc erősítése
+	High contrast with held highlights and deep shadows	Nagy kontraszt megtartott fénypontokkal és mély árnyékokkal
+	Highlight	Fénypont
+	Highlight Blue Balance	Fénypontok kékegyensúlya
+	Highlight Brightness	Fénypontok fényereje
+	Highlight Color	Csúcsfény színe
+	Highlight Green Balance	Fénypontok zöldegyensúlya
+	Highlight Red Balance	Fénypontok vörösegyensúlya
+	Highlight Rolloff	Fénypontok lecsengése
+	Highlight Threshold	Fénypontküszöb
+	Highlight Tint	Fénypontok árnyalata
+	Highlights Lightness	Fénypontok világossága
+	Highpass	Felüláteresztő
+	Hindi	Hindi
+	Hindi digits	Hindi számjegyek
+	Horizontal 16:9	Fekvő 16:9
+	Horizontal Alignment	Vízszintes igazítás
+	Horizontal Blocks	Vízszintes blokkok
+	Horizontal Decentering	Vízszintes decentrálás
+	Horizontal Displacement	Vízszintes eltolás
+	Horizontal Flip	Vízszintes tükrözés
+	Horizontal Margin	Vízszintes margó
+	Horizontal and Vertical	Vízszintes és függőleges
+	Hue Center	Színárnyalat középpontja
+	Hue Tolerance	Színárnyalat-tűrés
+	I/O Buffer Size	Be-/kimeneti puffer mérete
+	Ignore Alpha	Alfa figyelmen kívül hagyása
+	Image Control	Képvezérlés
+	Immersive Video	Magával ragadó videó
+	Import numbered stills as image sequences	Számozott állóképek importálása képsorozatként
+	Impulse	Impulzus
+	In a Room	Szobában
+	In the Media Cache	A médiagyorsítótárban
+	In the project	A projektben
+	In/Out Duration	Kezdő-/végpont közötti időtartam
+	Include captions on import	Feliratok belefoglalása importáláskor
+	Incoming	Bejövő
+	Indeterminate Media Timebase	Határozatlan médiaidőalap
+	Initial Delay	Kezdeti késleltetés
+	Inner	Belső
+	Inner Radius	Belső sugár
+	Input Boost	Bemenet erősítése
+	Inset	Behúzás
+	Inside	Belül
+	Inside Color	Belső szín
+	Inter	Inter
+	Interior Room Tone	Beltéri szobahang
+	Internal Black Point	Belső feketepont
+	Internal White Point	Belső fehérpont
+	Interpolation	Interpoláció
+	Intersect	Metszet
+	Inverse Falloff	Fordított lecsengés
+	Invert	Invertálás
+	Invert Alpha	Alfa megfordítása
+	Invert Blur	Elmosás megfordítása
+	Invert Fill	Kitöltés megfordítása
+	Invert Gradient	Színátmenet megfordítása
+	Invert Left	Bal megfordítása
+	Invert Right	Jobb megfordítása
+	Iris	Írisz
+	Iris Box	Négyzetes írisz
+	Iris Cross	Keresztes írisz
+	Iris Diamond	Rombuszos írisz
+	Iris Radius	Írisz sugara
+	Iris Rotation	Írisz forgatása
+	Iris Round	Kerek írisz
+	Iris Shape	Írisz alakja
+	Italian	Olasz
+	Japanese	Japán
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Összekapcsolás vágásokon át
+	Ripple Trim In	Hullámos vágás eleje
+	Ripple Trim Out	Hullámos vágás vége
+	Roll Edit	Gördítéses vágás
+	Trim In	Vágás eleje
+	Trim Out	Vágás vége
+	Kaleidoscope	Kaleidoszkóp
+	Keep a recovery copy of unsaved changes	Helyreállítási másolat őrzése a nem mentett módosításokról
+	Key Color	Kulcsszín
+	Keying	Kulcsolás
+	Korean	Koreai
+	Label Defaults	Alapértelmezett címkék
+	Label speakers	Hangszórók címkézése
+	Labels	Címkék
+	Large Hall	Nagy csarnok
+	Large Trim Offset	Nagy vágási eltolás
+	Large Volume Adjustment	Nagy hangerő-módosítás
+	Latch	Rögzítés
+	Layer Name	Réteg neve
+	Layers	Rétegek
+	Leave Color	Szín megtartása
+	Left - Left	Bal – bal
+	Left - Right	Bal – jobb
+	Left channel to device output	Bal csatorna az eszköz kimenetére
+	Left to Right	Balról jobbra
+	Left to right	Balról jobbra
+	Legacy	Régi
+	Length	Hossz
+	Lens Blur	Lencse-elmosás
+	Lens Distortion	Lencsetorzítás
+	Lens Flare	Lencsecsillanás
+	Lens Type	Lencse típusa
+	Level 1	1. szint
+	Level 2	2. szint
+	Level 3	3. szint
+	Level 4	4. szint
+	Levels	Szintek
+	Lifted blacks, softer contrast, muted colour	Emelt feketék, lágyabb kontraszt, tompított színek
+	Light 1	1. fény
+	Light 2	2. fény
+	Light 3	3. fény
+	Light 4	4. fény
+	Light 5	5. fény
+	Light Angle	Fény szöge
+	Light Color	Fény színe
+	Light Intensity	Fény intenzitása
+	Light Leak	Fényszivárgás
+	Light Leaks	Fényszivárgások
+	Light Sweep	Fénysöprés
+	Light Type	Fényforrás típusa
+	Lighten	Világosítás
+	Lighter Color	Világosabb szín
+	Lighting Effects	Fényhatások
+	Lightning	Villám
+	Lights & Blurs	Fények és elmosások
+	Lights & Glows	Fények és fénylések
+	Line Thickness	Vonalvastagság
+	Linear Burn	Lineáris égetés
+	Linear Dodge (Add)	Lineáris derítés (összeadás)
+	Linear Light	Lineáris fény
+	Linear Ramp	Lineáris átmenet
+	Linear Wipe	Lineáris áttörlés
+	Linear Wipe (Legacy)	Lineáris áttörlés (régi)
+	Linear keyframe thinning	Lineáris kulcskocka-ritkítás
+	Linear to Log	Lineárisból logaritmikusba
+	Liquid Distortion	Folyadékszerű torzítás
+	Local Projects	Helyi projektek
+	Location	Hely
+	Log Note	Naplójegyzet
+	Log to Linear	Logaritmikusból lineárisba
+	Log to Log	Logaritmikusból logaritmikusba
+	Logo Cutout	Logó kivágása
+	Long Shadow	Hosszú árnyék
+	Look-Ahead Time	Előretekintési idő
+	Loudness	Hangosság
+	Loudness Maximizer	Hangosságmaximalizáló
+	Loudness Meter	Hangosságmérő
+	Louver	Lamellák
+	Low	Alacsony
+	Low Frequency Cut	Alacsony frekvenciák vágása
+	Low Pass	Aluláteresztő
+	Low Shelf	Mélypolc
+	Low Shelf Gain	Mélypolc erősítése
+	Lower Left	Bal alul
+	Lower Right	Jobb alul
+	Lowpass	Aluláteresztő
+	Luma	Luma
+	Luma Curve	Lumagörbe
+	Luma Fade	Luma-áttűnés
+	Luma Key	Lumakulcs
+	Luma Source	Lumaforrás
+	Luma and Chroma	Luma és króma
+	Color Grading Presets	Színkorrekciós előbeállítások
+	Luminance	Luminancia
+	Luminance Threshold	Fénysűrűségi küszöb
+	Luminosity	Fényesség
+	MB	MB
+	Magenta	Magenta
+	Magnify	Nagyító
+	Magnify (Legacy)	Nagyító (régi)
+	Maintain pitch while shuttling	Hangmagasság megtartása tekerés közben
+	Major Radius	Nagy sugár
+	Male	Férfi
+	Mango	Mangó
+	Map Black To	Fekete leképezése erre
+	Map White To	Fehér leképezése erre
+	Maps full-range levels into 16–235 (video range) with a luma curve	A teljes tartományú szinteket 16–235-be (videótartomány) képezi le egy lumagörbével
+	Mask Only	Csak maszk
+	Master Amplitude	Főamplitúdó
+	Mastering	Masterelés
+	Match frame sets in point	Egyező képkocka beállítja a kezdőpontot
+	Matte	Matt
+	Matte Alpha	Mattalfa
+	Matte Cleanup	Matt tisztítása
+	Matte Generation	Matt létrehozása
+	Matte Luma	Mattluma
+	Maximum	Maximum
+	Maximum Amplitude	Maximális amplitúdó
+	Maximum Block Size	Maximális blokkméret
+	Maximum Blur	Maximális elmosás
+	Maximum Project Versions	Projektverziók maximális száma
+	Maximum Reduction	Maximális csökkentés
+	Maximum Scale	Maximális méretezés
+	Media	Média
+	Media Analysis	Médiaelemzés
+	Media Analysis & Transcription	Médiaelemzés és átírás
+	Media Cache	Médiagyorsítótár
+	Media Cache Database	Médiagyorsítótár-adatbázis
+	Media Cache Files	Médiagyorsítótár-fájlok
+	Media Cache Management	Médiagyorsítótár kezelése
+	Media Duration	Média időtartama
+	Media End	Média vége
+	Media Time	Médiaidő
+	Media Timecode	Média időkódja
+	Media Type	Média típusa
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	A médiaelemzések és az átírások a Médiagyorsítótár mappában lesznek tárolva. Nem lesz szükség újraelemzésre, ha a médiát ezen a számítógépen egy másik projektbe importálja.
+	Median	Medián
+	Medium Room	Közepes szoba
+	Memory	Memória
+	Metadata & Timecode Burn-in	Metaadatok és időkód beégetése
+	Method	Módszer
+	Metrics Kerning	Metrikus alávágás
+	Mid	Közép
+	Mid Point	Középpont
+	Midtone Blue Balance	Középtónusok kékegyensúlya
+	Midtone Green Balance	Középtónusok zöldegyensúlya
+	Midtone Red Balance	Középtónusok vörösegyensúlya
+	Midtones Lightness	Középtónusok világossága
+	Minimum	Minimum
+	Minimum time	Minimális idő
+	Minimum time interval thinning	Minimális időközű ritkítás
+	Minor Radius	Kis sugár
+	Mirror	Tükrözés
+	Mirror Alternate	Váltakozó tükrözés
+	Missing font replacement	Hiányzó betűtípus helyettesítése
+	Miter join	Éles csatlakozás
+	Miter limit	Élesség határa
+	Mixed Crystals	Vegyes kristályok
+	Mode	Mód
+	Modern High Gain	Modern nagy erősítés
+	Modulation	Moduláció
+	Modulation Rate	Modulációs sebesség
+	Mono Media	Mono média
+	Monochrome	Egyszínű
+	Monochrome toned cyan-blue	Egyszínű, ciánkék árnyalatú
+	Monochrome toned warm brown	Egyszínű, meleg barna árnyalatú
+	Monoscopic	Monoszkopikus
+	Monospace only	Csak egyméretű betűtípusok
+	More colour in the less saturated areas	Több szín a kevésbé telített területeken
+	Morph Cut	Morfvágás
+	Mosaic	Mozaik
+	Mosaic (Legacy)	Mozaik (régi)
+	Motion Blur	Mozgáselmosás
+	Motion Camera	Mozgó kamera
+	Motion Preset	Mozgás-előbeállítás
+	Motion Tween	Mozgási átmenet
+	Move	Áthelyezés
+	Movie	Film
+	Movie (audio and video)	Film (hang és videó)
+	Multiband Compressor	Többsávos kompresszor
+	Multichannel Mono Media	Többcsatornás mono média
+	Multiply	Szorzás
+	Multitap Delay	Többütemű késleltetés
+	Music	Zene
+	Mute input during timeline recording	Bemenet némítása az idővonalra való rögzítés közben
+	Name	Név
+	Narrow	Keskeny
+	Neon Color	Neonszín
+	Neon Wipe	Neon áttörlés
+	Next to original media files	Az eredeti médiafájlok mellett
+	Night	Éjszaka
+	No Motion	Nincs mozgás
+	No Scroll	Nincs görgetés
+	No plugins are installed. Changes will take effect the next time you start Toma.	Nincsenek bővítmények telepítve. A módosítások a Toma következő indításakor lépnek életbe.
+	Noise	Zaj
+	Noise & Grain	Zaj és szemcsézettség
+	Noise (Legacy)	Zaj (régi)
+	Noise Level	Zajszint
+	Noise Reduction/Restoration	Zajcsökkentés/-helyreállítás
+	Noise Type	Zaj típusa
+	Non-Additive Dissolve	Nem additív feloldás
+	Normal	Normál
+	Notch 1	1. rovátka
+	Notch 2	2. rovátka
+	Notch 3	3. rovátka
+	Notch 4	4. rovátka
+	Notch 5	5. rovátka
+	Notch 6	6. rovátka
+	Notch Filter	Rovátkaszűrő
+	Notch Width	Rovátka szélessége
+	Number Of Echoes	Visszhangok száma
+	Number of Harmonics	Harmonikusok száma
+	Obsolete	Elavult
+	Octagon	Nyolcszög
+	Offset	Eltolás
+	Offset (Turbulence)	Eltolás (turbulencia)
+	Offset From	Eltolás innen
+	Offset To	Eltolás ide
+	Omni	Körsugárzó
+	On	Be
+	On Original Image	Az eredeti képen
+	On Transparent	Átlátszón
+	Open Air	Szabadtér
+	Open Most Recent	Legutóbbi megnyitása
+	Open in new window	Megnyitás új ablakban
+	Open in place	Megnyitás helyben
+	Open new tab	Új lap megnyitása
+	Opens up the shadows	Kinyitja az árnyékokat
+	Order	Sorrend
+	Orientation	Tájolás
+	Outer	Külső
+	Outgoing	Kimenő
+	Output	Kimenet
+	Output Mapping	Kimenet leképezése
+	Outside	Kívül
+	Outside Color	Külső szín
+	Overflow	Túlcsordulás
+	Overlay	Átfedés
+	Overshoot	Túllövés
+	Page Peel	Oldalhajlítás
+	Page Scroll	Oldalgörgetés
+	Page Turn	Oldalfordítás
+	Paint Bucket	Festékesvödör
+	Paint On Black	Festés feketén
+	Paint On Original Image	Festés az eredeti képen
+	Paint On Transparent	Festés átlátszón
+	Paint On White	Festés fehéren
+	Paint Style	Festési stílus
+	Paint Surface	Festési felület
+	Pan (Y Axis)	Panoráma (Y tengely)
+	Panel Wipe	Paneles áttörlés
+	Panels	Panelek
+	Panner - Ambisonics	Panner – Ambisonics
+	Parade	Parádé
+	Parade (RGB)	Parádé (RGB)
+	Parametric Equalizer	Parametrikus ekvalizer
+	Passband Ripple	Áteresztősáv-hullámzás
+	Path	Útvonal
+	Path Points	Útvonalpontok
+	Pause Media Encoder queue during playback	Media Encoder-sor szüneteltetése lejátszás közben
+	Peak Frequency	Csúcsfrekvencia
+	Peak Gain	Csúcserősítés
+	Pedestal	Talapzat
+	Pentagon	Ötszög
+	Per line	Soronként
+	Percent Blur	Százalékos elmosás
+	Perspective	Perspektíva
+	Phase Difference	Fáziskülönbség
+	Phaser	Fázisoló
+	Phone Call	Telefonhívás
+	Phosphor	Foszfor
+	Phosphor Color	Foszforszín
+	Photocopy	Fénymásolat
+	Photocopy Color	Fénymásolat színe
+	Pillow	Párna
+	Pin All	Mind rögzítése
+	Pin Horizontal	Vízszintes rögzítés
+	Pin Light	Pontfény
+	Pin Vertical	Függőleges rögzítés
+	Pinning	Rögzítés
+	Pitch Shifter	Hangmagasság-eltoló
+	Plate	Lemez
+	Plateau Wipe	Fennsíkos áttörlés
+	Plateaus	Fennsíkok
+	Plates	Lemezek
+	Play after rendering previews	Lejátszás az előnézetek renderelése után
+	Play audio while scrubbing in Source and Program Monitors	Hang lejátszása görgetés közben a Forrás- és a Programmonitorban
+	Playback	Lejátszás
+	Playhead position determines trim monitor loop playback	A lejátszófej pozíciója határozza meg a vágómonitor ismétlő lejátszását
+	Plugins	Bővítmények
+	Podcast Voice	Podcast-hang
+	Point 1	1. pont
+	Point 1 Color	1. pont színe
+	Point 1 Latitude	1. pont szélessége
+	Point 1 Longitude	1. pont hosszúsága
+	Point 2	2. pont
+	Point 2 Color	2. pont színe
+	Point 2 Latitude	2. pont szélessége
+	Point 2 Longitude	2. pont hosszúsága
+	Point 3	3. pont
+	Point 3 Color	3. pont színe
+	Point 3 Latitude	3. pont szélessége
+	Point 3 Longitude	3. pont hosszúsága
+	Point 4	4. pont
+	Point 5	5. pont
+	Point 6	6. pont
+	Point 7	7. pont
+	Point 8	8. pont
+	Points	Pontok
+	Policy	Szabályzat
+	Pop Motion	Felpattanó mozgás
+	Portuguese	Portugál
+	Position & Rotation	Pozíció és forgatás
+	Position Amount	Pozíció mértéke
+	Position, Scale & Rotation	Pozíció, méretezés és forgatás
+	Position, Scale, Rotation	Pozíció, méretezés, forgatás
+	Posterize	Poszterizálás
+	Posterize Time	Időposztarizálás
+	Pre-Delay	Előkésleltetés
+	Prefix	Előtag
+	Presence Lift	Jelenlét-emelés
+	Preserve Luminosity	Fényesség megőrzése
+	Preserve Scale	Méret megőrzése
+	ProcAmp	ProcAmp
+	Projecting cap	Kiálló végzáródás
+	Projects	Projektek
+	Pull Motion	Húzó mozgás
+	Pulls highlights and whites down	Lehúzza a fénypontokat és a fehéreket
+	Push	Tolás
+	Push (Legacy)	Tolás (régi)
+	Q	Q
+	RAM reserved for other applications	Más alkalmazásoknak fenntartott RAM
+	RGB	RGB
+	RGB Split	RGB-felosztás
+	RGB-White	RGB–fehér
+	Radial	Körkörös
+	Radial Blur	Sugaras elmosás
+	Radial Ramp	Sugaras átmenet
+	Radial Wipe	Sugaras áttörlés
+	Radial Wipe (Legacy)	Sugaras áttörlés (régi)
+	Radio Announcer	Rádiós bemondó
+	Radio Voice	Rádióhang
+	Radius	Sugár
+	Ramp	Átmenet
+	Ramp Shape	Átmenet alakja
+	Random	Véletlenszerű
+	Random Seed	Véletlen mag
+	Range	Terjedelem
+	Ray	Sugár
+	Ray Color	Sugár színe
+	Ray Length	Sugár hossza
+	Rays	Sugarak
+	Rays Only	Csak sugarak
+	Read	Olvasás
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Vörös elmosódottsága
+	Red Curve	Vörös görbe
+	Red Offset	Vörös eltolása
+	Red Power	Vörös hatványa
+	Red Slope	Vörös meredeksége
+	Red-Blue	Vörös–kék
+	Red-Const	Vörös–állandó
+	Red-Green	Vörös–zöld
+	Red-Red	Vörös–vörös
+	Reduce Axis	Tengely csökkentése
+	Reduce Interlace Flicker	Váltottsoros villogás csökkentése
+	Reflected	Tükrözött
+	Reflection Angle	Tükröződés szöge
+	Reflection Center	Tükröződés középpontja
+	Refraction	Fénytörés
+	Reframe Offset	Átkeretezési eltolás
+	Reframe Zoom	Átkeretezési nagyítás
+	Refresh growing Files Every	Növekvő fájlok frissítése ennyi időnként
+	Relaxed	Laza
+	Release Time	Elengedési idő
+	Relief	Dombormű
+	Remaining	Hátralévő
+	Remove Fringe	Szegély eltávolítása
+	Render Edit in Audition files to:	Audition-fájlok szerkesztésének renderelése ide:
+	Render audio when rendering video	Hang renderelése videórenderelés közben
+	Repair	Javítás
+	Repeat Edge Pixels	Szélső képpontok ismétlése
+	Replace Color	Szín cseréje
+	Replace With Clip From Source Monitor	Csere a Forrásmonitor klipjére
+	Replicate	Sokszorosítás
+	Responsive Design - Position	Reszponzív kialakítás – pozíció
+	Responsive Design - Time	Reszponzív kialakítás – idő
+	Restore open sequences when opening projects	Megnyitott szekvenciák visszaállítása projektek megnyitásakor
+	Result	Eredmény
+	Retro	Retró
+	Reveal Nested Sequence	Beágyazott szekvencia megjelenítése
+	Reveal Original Image	Eredeti kép felfedése
+	Reveal in Project	Megjelenítés a projektben
+	Reverb Amount	Zengés mértéke
+	Reverse	Megfordítás
+	Right - Left	Jobb – bal
+	Right - Right	Jobb – jobb
+	Right channel to device output	Jobb csatorna az eszköz kimenetére
+	Right to left	Jobbról balra
+	Ripple trim adds edits to keep both sides of trim in sync	A hullámos vágás vágásokat ad hozzá, hogy a vágás mindkét oldala szinkronban maradjon
+	Roll (Z Axis)	Orsózás (Z tengely)
+	Room Size	Szobaméret
+	Rotation Amount	Forgatás mértéke
+	Roughen	Érdesítés
+	Roughen Color	Érdesítés színe
+	Roughen Edges	Élek érdesítése
+	Round cap	Lekerekített végzáródás
+	Round join	Lekerekített csatlakozás
+	Rounded Crop	Lekerekített vágás
+	Rows	Sorok
+	Russian	Orosz
+	Rusty	Rozsdás
+	Rusty Color	Rozsdaszín
+	SFX	Hangeffektek
+	Sample Rate	Mintavételi frekvencia
+	Saturation at 50 %	Telítettség 50 %-nál
+	Save .cfa and .pek media cache files next to original media files when possible	A .cfa és .pek médiagyorsítótár-fájlok mentése az eredeti médiafájlok mellé, ha lehetséges
+	Scale (Degrees)	Méretezés (fok)
+	Scale Amount	Méretezés mértéke
+	Scale From	Méretezés innen
+	Scale Height	Magasság méretezése
+	Scale Match	Méretillesztés
+	Scale To	Méretezés ide
+	Scale Width	Szélesség méretezése
+	Scale to frame size	Méretezés a képkockához
+	Scan Lines	Pásztázóvonalak
+	Scene	Jelenet
+	Scientific Filter	Tudományos szűrő
+	Scratch disk location for Captured Audio	A rögzített hang ideiglenes lemezének helye
+	Screen	Képernyő
+	Seconds	Másodperc
+	Segments	Szakaszok
+	Semi-tones	Félhangok
+	Sequence Name	Szekvencia neve
+	Sequence Timecode	Szekvencia időkódja
+	Set focus on the Timeline when performing Insert/Overwrite edits	Fókusz az idővonalra állítása beszúrás/felülírás szerkesztésekor
+	Set to frame size	Képkockaméretre állítás
+	Setting	Beállítás
+	Settings	Beállítások
+	Shadow Angle	Árnyék szöge
+	Shadow Blue Balance	Árnyék kékegyensúlya
+	Shadow Blur	Árnyék elmosása
+	Shadow Color	Árnyék színe
+	Shadow Distance	Árnyék távolsága
+	Shadow Green Balance	Árnyék zöldegyensúlya
+	Shadow Only	Csak árnyék
+	Shadow Opacity	Árnyék fedettsége
+	Shadow Red Balance	Árnyék vörösegyensúlya
+	Shadow Size	Árnyék mérete
+	Shadow Tint	Árnyék árnyalata
+	Shadows Lightness	Árnyékok világossága
+	Shake	Rázkódás
+	Shape Dissolve	Alakzatos feloldás
+	Shape Flow	Alakzatáramlás
+	Shape Size	Alakzat mérete
+	Shapes	Alakzatok
+	Shard Size	Szilánkméret
+	Sharp Colors	Éles színek
+	Sharpen Amount	Élesítés mértéke
+	Shift Center To	Középpont eltolása ide
+	Shift clips that overlap trim point during ripple trimming	A vágási pontot átfedő klipek eltolása hullámos vágás közben
+	Shot	Felvétel
+	Show "Project:" and "Bin:" in Project panel tab	„Projekt:” és „Tároló:” megjelenítése a Projekt panel fülén
+	Show Clip Mismatch Warning dialog	Klip-eltérési figyelmeztetés párbeszédablak megjelenítése
+	Show Event Indicator	Eseményjelző megjelenítése
+	Show Focus Area	Fókuszterület megjelenítése
+	Show Home	Kezdőlap megjelenítése
+	Show Mask Tracker Preview	Maszkkövető előnézetének megjelenítése
+	Show Only Noise	Csak a zaj megjelenítése
+	Show Open Dialog	Megnyitás párbeszédablak megjelenítése
+	Show Project Load Error Dialog	Projektbetöltési hiba párbeszédablak megjelenítése
+	Show Rich Tool Tips	Részletes elemleírások megjelenítése
+	Show Tool Tips	Elemleírások megjelenítése
+	Show Workspace Reset Warning dialog on double click	Munkaterület-visszaállítási figyelmeztetés megjelenítése dupla kattintáskor
+	Show system compatibility issues at startup	Rendszerkompatibilitási problémák megjelenítése indításkor
+	Shrink	Összehúzás
+	Shutter Angle	Zársebesség-szög
+	Similarity	Hasonlóság
+	Simple Notch Filter	Egyszerű rovátkaszűrő
+	Simple Parametric EQ	Egyszerű parametrikus EQ
+	Simple Text	Egyszerű szöveg
+	Single-band Compressor	Egysávos kompresszor
+	Sinusoidal	Szinuszos
+	Skew	Dőlés
+	Skew Axis	Dőlési tengely
+	Slats	Lécek
+	Slice	Szelet
+	Slices	Szeletek
+	Slide	Csúsztatás
+	Slide (Legacy)	Csúsztatás (régi)
+	Slope	Meredekség
+	Slow	Lassú
+	Slower Motion	Lassabb mozgás
+	Small Room	Kis szoba
+	Smart Limit	Intelligens korlátozás
+	Smart Tools	Intelligens eszközök
+	Smart quotes	Tipográfiai idézőjelek
+	Smooth	Simítás
+	Smooth Motion	Sima mozgás
+	Smooth Scroll	Sima görgetés
+	Smoothness	Simaság
+	Snap playhead in Timeline when Snap is enabled	Lejátszófej igazítása az idővonalon, ha az igazítás be van kapcsolva
+	Soft	Lágy
+	Soft Clamp	Lágy korlátozás
+	Soft Edges (Best Quality)	Lágy szélek (legjobb minőség)
+	Soft Light	Lágy fény
+	Soft Wipe	Lágy áttörlés
+	Soften Harshness	Keménység csökkentése
+	Softness	Lágyság
+	Solarize	Szolarizáció
+	Solid Colors	Egyszínű színek
+	Source Point	Forráspont
+	Source Text	Forrásszöveg
+	Spacer	Távtartó
+	Spanish	Spanyol
+	Speaker Angle	Hangszóró szöge
+	Speaker Labeling	Hangszórók címkézése
+	Special	Speciális
+	Special Effects	Különleges effektek
+	Speech model	Beszédmodell
+	Speed	Sebesség
+	Spherize	Gömbösítés
+	Spiky	Tüskés
+	Spill	Színszóródás
+	Spill Suppression	Színszóródás-elnyomás
+	Spin	Pörgetés
+	Spin Direction	Forgásirány
+	Spin Motion	Pörgő mozgás
+	Split	Felosztás
+	Split (Legacy)	Felosztás (régi)
+	Spotlight	Reflektor
+	Spread	Szóródás
+	Spring Motion	Rugós mozgás
+	Square	Négyzet
+	Square (Width Only)	Négyzet (csak szélesség)
+	Square 1:1	Négyzet 1:1
+	Stabilization	Stabilizálás
+	Stabilize Only	Csak stabilizálás
+	Stabilize, Crop	Stabilizálás, vágás
+	Stabilize, Crop, Auto-scale	Stabilizálás, vágás, automatikus méretezés
+	Stabilize, Synthesize Edges	Stabilizálás, élek szintetizálása
+	Stages	Fokozatok
+	Star	Csillag
+	Star Wipe	Csillagos áttörlés
+	Start Angle	Kezdőszög
+	Start Color	Kezdőszín
+	Start Point	Kezdőpont
+	Start at 0	Kezdés 0-nál
+	Start at 1	Kezdés 1-nél
+	Start of Ramp	Átmenet kezdete
+	Start with an Empty Project	Indítás üres projekttel
+	Starting Intensity	Kezdeti intenzitás
+	Static Plates	Statikus háttérlapok
+	Step forward/back many	Lépés előre/vissza többször
+	Stereo Expand	Sztereó bővítés
+	Stereo Expander	Sztereó bővítő
+	Stereo Imagery	Sztereó képalkotás
+	Stereo Media	Sztereó média
+	Stereo Phasing	Sztereó fázisolás
+	Stereoscopic - Over/Under	Sztereoszkopikus – egymás alatt
+	Stereoscopic - Side by Side	Sztereoszkopikus – egymás mellett
+	Still	Állókép
+	Still Image Default Duration	Állókép alapértelmezett időtartama
+	Stone Church	Kőtemplom
+	Stopband Attenuation	Zárósáv-csillapítás
+	Straight Color	Egyenes szín
+	Strength	Erősség
+	Stretch	Nyújtás
+	Stretch Gradient to Fit	Színátmenet nyújtása a kitöltéshez
+	Stretch Map to Fit	Térkép nyújtása a kitöltéshez
+	Stretch Width or Height	Szélesség vagy magasság nyújtása
+	Stretch Wipe	Nyújtott áttörlés
+	Stretch to Fit Frame	Nyújtás a képkockához
+	Stripe	Csík
+	Stripes	Csíkok
+	Strobe Color	Stroboszkóp színe
+	Strobe Duration (secs)	Stroboszkóp időtartama (mp)
+	Strobe Light	Stroboszkópfény
+	Strobe Period (secs)	Stroboszkóp periódusa (mp)
+	Stroke 2 Color	2. körvonal színe
+	Stroke 2 Type	2. körvonal típusa
+	Stroke 2 Width	2. körvonal vastagsága
+	Stroke Angle	Körvonal szöge
+	Stroke Color	Körvonalszín
+	Stroke Density	Körvonal sűrűsége
+	Stroke Length	Vonáshossz
+	Stroke Length (secs)	Körvonal hossza (mp)
+	Stroke Only	Csak körvonal
+	Stroke Randomness	Körvonal véletlenszerűsége
+	Stroke Type	Körvonal típusa
+	Stroke Width	Körvonal vastagsága
+	Stroke line cap	Körvonalvég
+	Stroke line join	Körvonal-csatlakozás
+	Studio Reverb	Stúdiócsengés
+	Stylize	Stilizálás
+	Subclip End	Alklip vége
+	Subclip Start	Alklip eleje
+	Subspace Warp	Altér-torzítás
+	Subtitle	Felirat
+	Subtract	Kivonás
+	Sum multichannel outputs to mono in Source Monitor	Többcsatornás kimenetek monóra összegzése a Forrásmonitorban
+	Super Narrow	Szuperkeskeny
+	Surface Gloss	Felületi fényesség
+	Surface Material	Felület anyaga
+	Surround Reverb	Térhatású csengés
+	Swap	Csere
+	Swap Channels	Csatornák cseréje
+	Swivel	Forgatás
+	Synthetic	Szintetikus
+	TV Power	TV-bekapcsolás
+	Tape	Szalag
+	Tape Name	Szalag neve
+	Tape/Tube	Szalag/cső
+	Target Aspect	Célképarány
+	Target Color	Célszín
+	Target Field of View	Cél látómező
+	Target Loudness	Célhangerő
+	Teal & Orange	Kékeszöld és narancs
+	Telephone	Telefon
+	Teletext	Teletext
+	Template Properties	Sablon tulajdonságai
+	Text Animator	Szövegmozgató
+	Text Color	Szövegszín
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	A médiagyorsítótár a nem mentett projektek renderelt előnézeteit és más, a Toma által újra létrehozható fájlokat tárolja. Törlésük mindig biztonságos; a Toma szükség szerint újraépíti őket.
+	Thickness	Vastagság
+	Tile Gradient	Színátmenet csempézése
+	Tilt	Dőlés
+	Tilt (X Axis)	Döntés (X tengely)
+	Time	Idő
+	Time and Pitch	Idő és hangmagasság
+	Timecode Conversion	Időkód-átalakítás
+	Timeline Mouse Scrolling	Idővonal egérgörgetése
+	Timeline Playback Auto-Scrolling	Idővonal lejátszás közbeni automatikus görgetése
+	Tint Color	Színezés színe
+	To	Eddig
+	Tolerance	Tűrés
+	Tone	Hangszín
+	Top Center	Felül középen
+	Top Left	Bal felső
+	Top Right	Jobb felső
+	Touch	Érintés
+	Track Matte Key	Sávmatt kulcs
+	Transcription	Átírás
+	Transcription preferences	Átírási beállítások
+	Transform	Átalakítás
+	Transformers	Transzformátorok
+	Transience	Tranziens
+	Transition Completion	Átmenet befejezése
+	Transition Softness	Átmenet lágysága
+	Transparency	Átlátszóság
+	Trash	Kuka
+	Travel Motion	Utazó mozgás
+	Treble	Magas hangok
+	Triangle	Háromszög
+	Trim	Levágás
+	Tube	Cső
+	Tube-modeled Compressor	Csőmodellezésű kompresszor
+	Tubular	Csöves
+	Turbulent	Turbulens
+	Turbulent Displace	Turbulens elmozdítás
+	Turbulent Sharp	Turbulens éles
+	Turbulent Smooth	Turbulens sima
+	Turbulent Smoother	Turbulens simább
+	Tweed	Tweed
+	Twirl	Örvény
+	Twirl (Legacy)	Örvény (régi)
+	Twirl Center	Örvény középpontja
+	Twirl Radius	Örvény sugara
+	Twist	Csavarás
+	Twist Smoother	Csavarodás simítása
+	Typewriter	Írógép
+	Ultra Key	Ultra kulcs
+	Uniform Scale	Egyenletes méretezés
+	Uniform Spacing	Egyenletes térköz
+	Unsharp Mask	Életlen maszk
+	Update it at least every	Frissítés legalább ennyi időnként
+	Update timeline dynamically during ripple edits.	Az idővonal dinamikus frissítése hullámos szerkesztés közben.
+	Upper Frequency	Felső frekvencia
+	Upper Left	Bal felül
+	Upper Right	Jobb felül
+	Use Color Noise	Színes zaj használata
+	Use End Color	Végszín használata
+	Use File	Fájl használata
+	Use Glow Color	Fénylési szín használata
+	Use Media Source	Médiaforrás használata
+	Use Tint Color	Árnyalatszín használata
+	Utility	Segédeszköz
+	VHS Damage	VHS-sérülés
+	VR Blur	VR elmosás
+	VR Chroma Leaks	VR színszivárgás
+	VR Chromatic Aberrations	VR kromatikus aberráció
+	VR Color Gradients	VR színátmenetek
+	VR De-Noise	VR zajcsökkentés
+	VR Digital Glitch	VR digitális hiba
+	VR Fractal Noise	VR fraktálzaj
+	VR Glow	VR fénylés
+	VR Gradient Wipe	VR színátmenetes áttörlés
+	VR Iris Wipe	VR íriszes áttörlés
+	VR Light Leaks	VR fényszivárgás
+	VR Light Rays	VR fénysugarak
+	VR Mobius Zoom	VR Möbius-nagyítás
+	VR Plane to Sphere	VR sík–gömb átalakítás
+	VR Projection	VR vetítés
+	VR Random Blocks	VR véletlen blokkok
+	VR Rotate Sphere	VR gömb forgatása
+	VR Sharpen	VR élesítés
+	VR Spherical Blur	VR gömbi elmosás
+	Validate Content Credentials on import	Tartalomhitelesítő adatok ellenőrzése importáláskor
+	Vectorscope (YUV)	Vektorszkóp (YUV)
+	Vectorscope + Waveform YC	Vektorszkóp + hullámforma YC
+	Vectorscope HLS	Vektorszkóp HLS
+	Vectorscope YUV	Vektorszkóp YUV
+	Venetian Blinds	Reluxa
+	Vertical 4:5	Álló 4:5
+	Vertical 9:16	Álló 9:16
+	Vertical Alignment	Függőleges igazítás
+	Vertical Blocks	Függőleges blokkok
+	Vertical Decentering	Függőleges decentrálás
+	Vertical Displacement	Függőleges eltolás
+	Vertical Flip	Függőleges tükrözés
+	Vertical Margin	Függőleges margó
+	Very Narrow	Nagyon keskeny
+	Video 1	Videó 1
+	Video 2	Videó 2
+	Video 3	Videó 3
+	Video 4	Videó 4
+	Video 5	Videó 5
+	Video 6	Videó 6
+	Video 7	Videó 7
+	Video 8	Videó 8
+	Video Codec	Videókodek
+	Video Duration	Videó időtartama
+	Video Effects	Videóeffektek
+	Video In Point	Videó kezdőpontja
+	Video Info	Videóinformáció
+	Video Limiter	Videókorlátozó
+	Video Out Point	Videó végpontja
+	Video Transition Default Duration	Videóátmenet alapértelmezett időtartama
+	Video Transitions	Videóátmenetek
+	Video Usage	Videóhasználat
+	Vignette	Vignetta
+	Vivid Light	Élénk fény
+	Vocal Booth	Énekfülke
+	Vocal Enhancer	Énekjavító
+	Voice	Hang
+	Voice in a Hall	Hang egy teremben
+	Volumetric Rays	Térfogati sugarak
+	Warm Film	Meleg film
+	Warm Room	Meleg szoba
+	Warm Voice	Meleg hang
+	Warm print stock with gentle roll-off	Meleg másolati film lágy lecsengéssel
+	Warm, soft late-afternoon light	Meleg, lágy késő délutáni fény
+	Warning	Figyelmeztetés
+	Warp Stabilizer	Vetemedés-stabilizáló
+	Wave	Hullám
+	Wave Height	Hullámmagasság
+	Wave Speed	Hullámsebesség
+	Wave Warp	Hullámos torzítás
+	Wave Width	Hullámszélesség
+	Waveform	Hullámforma
+	Waveform (Luma)	Hullámforma (luma)
+	Waveform (RGB)	Hullámforma (RGB)
+	Wavelength	Hullámhossz
+	Wet	Nedvesség
+	Wet Out	Kifutó nedves jel
+	When Opening a Project	Projekt megnyitásakor
+	Whip	Ostor
+	Whip (Legacy)	Ostor (régi)
+	Whisper base (balanced)	Whisper alap (kiegyensúlyozott)
+	Whisper small (most accurate)	Whisper kicsi (legpontosabb)
+	Whisper tiny (fastest)	Whisper apró (leggyorsabb)
+	White	Fehér
+	White Input Level	Fehér bemeneti szint
+	White Is High	Fehér a magas
+	Wide Outdoor	Széles kültéri
+	Widener	Szélesítő
+	Width	Szélesség
+	Wiggle	Remegés
+	Wipe	Áttörlés
+	Wipe Angle	Áttörlés szöge
+	Wonder Glow	Wonder Glow
+	Wrap Back	Visszatekerés
+	Write	Írás
+	Write XMP ID to files on import	XMP-azonosító írása a fájlokba importáláskor
+	Write clip markers to XMP	Klipjelölők írása XMP-be
+	Write-on	Kézírás-effektus
+	X Rotation	X forgatás
+	Y Rotation	Y forgatás
+	YC	YC
+	YC no Chroma	YC krominancia nélkül
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Sárgászöld fénypontok és kékkel emelt árnyékok keresztezett csatornagörbékből
+	Z Position	Z pozíció
+	Z Rotation	Z forgatás
+	Zoom	Nagyítás
+	Zoom Amount	Nagyítás mértéke
+	Zoom Blur	Nagyításos elmosás
+	Zoom Strength	Nagyítás erőssége
+	days	nap
+	frames	képkocka
+	milliseconds	ezredmásodperc
+	minute(s)	perc
+	second(s)	másodperc
+	seconds	másodperc
+	AAF…	AAF…
+	Audio…	Hang…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Szín…
+	EDL…	EDL…
+	Edit Workspaces…	Munkaterületek szerkesztése…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	Általános…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	A munkaterület módosításainak mentése
+	Save as New Workspace…	Mentés új munkaterületként…
+	Create Search Bin	Keresőtároló létrehozása
+	Edit Offline File	Offline fájl szerkesztése
+	Source Settings	Forrásbeállítások
+	Update Metadata	Metaadatok frissítése
+	Automate To Sequence	Automatikus szekvenciába rendezés
+	Scene Edit Detection	Jelenetváltás-felismerés
+	Analyze	Elemzés
+	Normalize Mix Track	Keverősáv normalizálása
+	Simplify Sequence	Szekvencia egyszerűsítése
+	Simplify	Egyszerűsítés
+	Transcribe Sequence	Szekvencia átírása
+	Save as Template	Mentés sablonként
+	Flash Cue Marker	Jelölő villogtatása
+	System Compatibility Report	Rendszerkompatibilitási jelentés
+	no GPU adapter: the CPU compositor is used	nincs GPU-adapter: a CPU-s kompozitor van használatban
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Toma-projekt
+	{name} Selection.toma	{name} kijelölés.toma
+	{name} (Simplified)	{name} (egyszerűsített)
+	Find in:	Keresés helye:
+	Find:	Keresés:
+	Search:	Keresés:
+	Clip Names and Markers	Klipnevek és jelölők
+	Match:	Egyezés:
+	All	Mind
+	Any	Bármely
+	Case Sensitive	Kis- és nagybetűk megkülönböztetése
+	Scratch Disks	Ideiglenes lemezek
+	Ingest Settings	Betöltési beállítások
+	Captured and Generated:	Rögzített és generált:
+	Video Previews:	Videóelőnézetek:
+	Audio Previews:	Hangelőnézetek:
+	Project Auto Save:	Projekt automatikus mentése:
+	Same as Project	Ugyanaz, mint a projekt
+	Path: {path}	Útvonal: {path}
+	Transcode	Átkódolás
+	Copy and Create Proxies	Másolás és proxik létrehozása
+	Action:	Művelet:
+	Destination:	Cél:
+	Next to the media	A média mellett
+	Video Rendering and Playback	Videórenderelés és lejátszás
+	Renderer:	Renderelő:
+	Display Format:	Megjelenítési formátum:
+	Milliseconds	Ezredmásodperc
+	Capture	Rögzítés
+	Capture Format:	Rögzítési formátum:
+	Action and Title Safe Areas	Művelet- és címbiztos területek
+	Title Safe Area	Címbiztos terület
+	Action Safe Area	Műveletbiztos terület
+	Total Duration	Teljes időtartam
+	Average Data Rate	Átlagos adatsebesség
+	Colour	Szín
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} csatorna
+	Media Name:	Média neve:
+	Scene:	Jelenet:
+	Shot/Take:	Felvétel/ismétlés:
+	Log Note:	Naplójegyzet:
+	Codec: {codec}	Kodek: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	A kijelölt klip(ek) ({n}) metaadatainak írása a média melletti XMP-fájlokba?
+	Existing XMP files written by other applications are left unchanged.	A más alkalmazások által írt meglévő XMP-fájlok változatlanok maradnak.
+	To {name}	Ide: {name}
+	Ordering:	Sorrend:
+	Sort Order	Rendezési sorrend
+	Selection Order	Kijelölési sorrend
+	Placement:	Elhelyezés:
+	Sequentially	Egymás után
+	At Unnumbered Markers	Számozatlan jelölőknél
+	Method:	Módszer:
+	Insert Edit	Beszúrásos vágás
+	Overwrite Edit	Felülírásos vágás
+	Clip Overlap:	Klipátfedés:
+	Frames per Still:	Képkocka állóképenként:
+	Transitions	Átmenetek
+	Apply Default Audio Transition	Alapértelmezett hangátmenet alkalmazása
+	Apply Default Video Transition	Alapértelmezett videoátmenet alkalmazása
+	Ignore Options	Figyelmen kívül hagyott beállítások
+	Ignore Audio	Hang figyelmen kívül hagyása
+	Ignore Video	Videó figyelmen kívül hagyása
+	Apply a cut at each detected cut point	Vágás alkalmazása minden észlelt vágáspontnál
+	Create a bin of subclips from each detected cut point	Alklipekből álló gyűjtő létrehozása minden észlelt vágáspontnál
+	Create a clip marker at each detected cut point	Klipjelölő létrehozása minden észlelt vágáspontnál
+	Sensitivity:	Érzékenység:
+	Normalize Mix Track to:	Keverősáv normalizálása erre:
+	Disabled clips	Letiltott klipek
+	Empty tracks	Üres sávok
+	Gaps	Hézagok
+	Video effects	Videóeffektek
+	Audio effects	Hangeffektek
+	Text (graphics and captions)	Szöveg (grafikák és feliratok)
+	Clips	Klipek
+	Move clips to the lowest track possible	Klipek áthelyezése a lehető legalacsonyabb sávra
+	Keep:	Megtartás:
+	Video and Audio	Videó és hang
+	Video Only	Csak videó
+	Audio Only	Csak hang
+	Language:	Nyelv:
+	Audio on track {t}	Hang a(z) {t}. sávon
+	Audio analysis:	Hangelemzés:
+	Recognize when different speakers are talking	Különböző beszélők felismerése
+	Template Name:	Sablon neve:
+	Comments:	Megjegyzések:
+	 (unavailable)	(nem érhető el)
+	Decoders	Dekóderek
+	Containers	Konténerek
+	Export formats	Exportformátumok
+	Match {n} of {total}	{n}. egyezés ennyiből: {total}
+	Saved template {path}	Sablon mentve: {path}
+	Scene Edit Detection: analysing in the background (see Progress)	Jelenetvágás-észlelés: elemzés a háttérben (lásd: Folyamat)
+	Delete Search Bin	Keresési gyűjtő törlése
+	 (removed from {list})	(eltávolítva innen: {list})
+	{key} can't be used as a shortcut	A(z) {key} nem használható gyorsbillentyűként
+	Keyboard Shortcuts	Billentyűparancsok
+	{active} (modified)	{active} (módosítva)
+	Loaded “{name}”	Betöltve: „{name}”
+	My Shortcuts	Saját gyorsbillentyűk
+	Deleted preset “{active}”	Törölt előbeállítás: „{active}”
+	Export…	Exportálás…
+	Exported to {path}	Exportálva ide: {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Exportálás: nincs kiválasztott fájl (ügynököknek: shortcuts.export {path})
+	Imported “{name}”	Importálva: „{name}”
+	Import: no file chosen (agents: shortcuts.import {path})	Importálás: nincs kiválasztott fájl (ügynököknek: shortcuts.import {path})
+	Keyboard: US (macOS)	Billentyűzet: amerikai (macOS)
+	Keyboard: US	Billentyűzet: amerikai
+	Save preset as:	Előbeállítás mentése másként:
+	Commands:	Parancsok:
+	{panel} Panel	{panel} panel
+	Application shortcuts work whatever panel has focus	Az alkalmazás gyorsbillentyűi bármelyik panelen működnek, amelyik fókuszban van
+	Panel shortcuts override application shortcuts while that panel has focus	A panel gyorsbillentyűi felülírják az alkalmazás gyorsbillentyűit, amíg az a panel van fókuszban
+	Modifier held / selected	Módosítóbillentyű lenyomva / kijelölve
+	Search commands or keys	Parancsok vagy billentyűk keresése
+	Selected: {command}	Kijelölve: {command}
+	Command	Parancs
+	Shortcut	Billentyűparancs
+	Type a shortcut… (Esc cancels)	Írjon be egy gyorsbillentyűt… (Esc: mégse)
+	Add another shortcut	Újabb gyorsbillentyű hozzáadása
+	No matching commands	Nincs egyező parancs
+	Key:	Billentyű:
+	Modifiers	Módosítók
+	Nothing is assigned to this key	Ehhez a billentyűhöz nincs semmi hozzárendelve
+	Click a key on the keyboard to see its shortcuts	Kattintson egy billentyűre a billentyűzeten a gyorsbillentyűinek megtekintéséhez
+	Assign {key} to {command}	{key} hozzárendelése ehhez: {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Ütközés: a(z) {key} hozzá van rendelve ehhez: {commands} ({ctx})
+	 and 	és
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Kattintson egy parancs Gyorsbillentyű cellájára, és nyomja le a billentyűket a hozzárendeléshez; a + újabb gyorsbillentyűt ad hozzá.
+	Cleared {n} shortcut(s) of {command}	{command} {n} gyorsbillentyűje törölve
+	No export preset named `{name}`	Nincs `{name}` nevű exportálási előbeállítás
+	Open a sequence to export	Exportáláshoz nyisson meg egy sorozatot
+	Destinations	Célhelyek
+	Media File	Médiafájl
+	Queue ({n})	Sor ({n})
+	Send exports here with Send to Queue, then start the queue.	Küldje ide az exportokat a Küldés a sorba paranccsal, majd indítsa el a sort.
+	Ready	Kész
+	Encoding {n}%	Kódolás: {n}%
+	Start Queue	Sor indítása
+	Stop	Leállítás
+	Clear Finished	Befejezettek törlése
+	Not supported by Toma's encoders yet	A Toma kódolói még nem támogatják
+	Sequence name	Sorozat neve
+	Folder	Mappa
+	Preset	Előbeállítás
+	More presets…	További előbeállítások…
+	Multiplexer	Multiplexer
+	The sequence has no caption track.	A sorozatnak nincs feliratsávja.
+	Export Options	Exportálás beállításai
+	Burn Captions Into Video	Feliratok beégetése a videóba
+	Create Sidecar File	Kísérőfájl létrehozása
+	File Format	Fájlformátum
+	SubRip Subtitle (.srt)	SubRip felirat (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Cím
+	Creator	Készítő
+	Copyright	Szerzői jog
+	Image	Kép
+	Frame Size	Képméret
+	Match Source	Egyezzen a forrással
+	Field Order	Félképsorrend
+	Aspect	Képarány
+	Profile	Profil
+	Bitrate Encoding	Bitráta-kódolás
+	Target Bitrate	Célbitráta
+	Adaptive ({bpp} bits per pixel)	Adaptív ({bpp} bit pixelenként)
+	Maximum Bitrate	Maximális bitráta
+	Quality (CRF)	Minőség (CRF)
+	Key Frame Distance	Kulcskocka-távolság
+	Quality	Minőség
+	Render at Maximum Depth	Renderelés maximális mélységben
+	Use Maximum Render Quality	Maximális renderelési minőség használata
+	Export Audio	Hang exportálása
+	Audio Format	Hangformátum
+	Uncompressed (PCM)	Tömörítetlen (PCM)
+	Match Source ({seq_sr} Hz)	Egyezzen a forrással ({seq_sr} Hz)
+	Channels	Csatornák
+	Audio Bitrate	Hangbitráta
+	Sample Size	Mintaméret
+	16 bit	16 bites
+	24 bit	24 bit
+	32 bit	32 bit
+	32 bit float	32 bites lebegőpontos
+	FLAC stores whole-number samples only	A FLAC csak egész értékű mintákat tárol
+	MXF export writes integer PCM only	Az MXF-export csak egész értékű PCM-et ír
+	Size / Opacity	Méret / átlátszatlanság
+	Image Overlay	Képréteg
+	PNG or JPEG file	PNG- vagy JPEG-fájl
+	Name Overlay	Névréteg
+	Timecode Overlay	Időkódréteg
+	Luma Min / Max	Luma min. / max.
+	Loudness Normalization	Hangosság-normalizálás
+	True Peak Limit	Valós csúcsérték korlátja
+	Audio only	Csak hang
+	Scaling	Méretezés
+	Scale To Fit	Méretezés a kerethez
+	Scale To Fill	Méretezés a kitöltéshez
+	Stretch To Fill	Nyújtás a kitöltéshez
+	Summary	Összegzés
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Sorozat, {w}×{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Becsült fájlméret: {size}
+	Send to Queue	Küldés a sorba
+	Exporting {path}	Exportálás: {path}
+	Added to the export queue	Hozzáadva az exportsorhoz
+	Preset Manager	Előbeállítás-kezelő
+	Search presets	Előbeállítások keresése
+	Favorites only	Csak kedvencek
+	Show in the Preset menu	Megjelenítés az Előbeállítás menüben
+	User	Felhasználói
+	Save current settings as:	Aktuális beállítások mentése másként:
+	Export presets	Exportálási előbeállítások
+	Import: no file chosen (agents: export.presets.import {path})	Importálás: nincs kiválasztott fájl (ügynököknek: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Exportálás: nincs kiválasztott fájl (ügynököknek: export.presets.export {path, names})
+	Quick Export: open a sequence first	Gyorsexportálás: előbb nyisson meg egy sorozatot
+	File Name & Location	Fájlnév és hely
+	Quick Export: {path}	Gyorsexportálás: {path}
+	Graphics problem: switched to software compositing	Grafikai probléma: átváltás szoftveres kompozitálásra
+	GPU acceleration is unavailable; preview renders on the CPU	A GPU-gyorsítás nem érhető el; az előnézet a processzoron renderelődik
+	Exporting	Exportálás
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Kattintson a kijelöléshez, vagy kattintson egy üres területre, és húzással jelöljön ki területet. További lehetőségekhez használja a Shift, Opt és Cmd billentyűket.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Kattintson az összes sáv összes jobb oldali klipjének kijelöléséhez. Shift+kattintás egyetlen sávhoz.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Kattintson az összes sáv összes bal oldali klipjének kijelöléséhez. Shift+kattintás egyetlen sávhoz.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Húzzon egy vágáspontot a hullámvágáshoz; a későbbi klipek eltolódnak, hogy a hézag zárva maradjon.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Húzzon egy vágáspontot a gördítéshez: az egyik klip vége és a következő eleje együtt mozog.
+	Drag an edge to change the clip's speed so it fills the new duration.	Húzzon egy szélt a klip sebességének módosításához, hogy kitöltse az új időtartamot.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Húzza egy zeneklip szélét, hogy az új időtartamra újrakeveredjen, zeneileg illeszkedő ütemeken.
+	Click to split a clip. Shift-click to split all tracks.	Kattintson a klip kettévágásához. Shift+kattintás az összes sáv kettévágásához.
+	Drag a clip to slip its source in/out without moving it.	Húzzon egy klipet a forrás be-/kimeneti pontjának eltolásához a klip mozgatása nélkül.
+	Drag a clip to slide it between its neighbours.	Húzzon egy klipet a szomszédai közötti csúsztatáshoz.
+	Drag to scroll the timeline.	Húzással görgetheti az idővonalat.
+	Click to zoom in; Opt-click to zoom out.	Kattintson a nagyításhoz; Opt+kattintás a kicsinyítéshez.
+	Toma hit an error	A Toma hibába ütközött
+	Details: {path}	Részletek: {path}
+	Opened {url}	Megnyitva: {url}
+	(empty)	(üres)
+	Step Back 1 Frame	Visszalépés 1 képkockával
+	Step Forward 1 Frame	Előrelépés 1 képkockával
+	Match Playhead	Egyezés a lejátszófejjel
+	Gang to Program	Összekapcsolás a Programmal
+	AAC Audio	AAC hang
+	AAC Audio 48 kHz 320 kbps	AAC hang, 48 kHz, 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	MPEG-4 hang (.m4a), sztereó 48 kHz AAC-LC, 320 kbps
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3, 48 kHz, 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	MPEG-hang (.mp3), joint sztereó 48 kHz, 320 kbps
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF, 48 kHz, 16 bites
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, sztereó 48 kHz, 16 bites PCM
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC, 48 kHz, 24 bites
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, sztereó 48 kHz, 24 bites, veszteségmentes
+	FLAC (lossless)	FLAC (veszteségmentes)
+	Compression Level	Tömörítési szint
+	0 fastest, 8 smallest	0 a leggyorsabb, 8 a legkisebb
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Anamorf 2:1 (2,0)
+	Animated GIF	Animált GIF
+	Animated GIF 640×360	Animált GIF, 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 alfával
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Alkalmazás
+	Apply Guide Template	Vezetősablon alkalmazása
+	Auto Save Now	Automatikus mentés most
+	Auto-Match Loudness	Hangosság automatikus illesztése
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	Avid-stílusú OP-Atom: DNxHR HQ képfájl, plusz csatornánként egy 24 bites, 48 kHz-es PCM-fájl (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	BMP-sorozat
+	Baseline	Alapvonal
+	Begin Text Editing for a Graphic Layer	Szövegszerkesztés indítása grafikai rétegnél
+	Begins With	Kezdődik ezzel
+	Blur In	Elmosás be
+	Blur Out	Elmosás ki
+	Brightens inside a feathered circular mask	Egy lágyított körmaszkon belül kivilágosít
+	Broadcast	Műsorszórás
+	CBR	CBR
+	Cancel Dynamic Trim	Dinamikus vágás megszakítása
+	Cancel Queued Export	Sorban álló exportálás megszakítása
+	Center Left	Középen balra
+	Center Right	Középen jobbra
+	Center align text	Szöveg középre igazítása
+	Change Mask	Maszk módosítása
+	Clear All Events	Összes esemény törlése
+	Clear Edit Point Selection	Vágáspont-kijelölés törlése
+	Clear Finished Exports	Befejezett exportok törlése
+	Clear Poster Frame	Címkép törlése
+	Close Bin	Gyűjtő bezárása
+	Close Sequence	Sorozat bezárása
+	Contains	Tartalmazza
+	Cut to Camera 1	Váltás az 1. kamerára
+	Cut to Camera 2	Váltás a 2. kamerára
+	Cut to Camera 3	Váltás a 3. kamerára
+	Cut to Camera 4	Váltás a 4. kamerára
+	Cut to Camera 5	Váltás az 5. kamerára
+	Cut to Camera 6	Váltás a 6. kamerára
+	Cut to Camera 7	Váltás a 7. kamerára
+	Cut to Camera 8	Váltás a 8. kamerára
+	Cut to Camera 9	Váltás a 9. kamerára
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0,9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1,0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1,5)
+	Darkens outside a feathered oval mask	Egy lágyított ovális maszkon kívül elsötétít
+	Decrease Audio Tracks Height	Hangsávok magasságának csökkentése
+	Decrease Clip Volume	Klip hangerejének csökkentése
+	Decrease Clip Volume Many	Klip hangerejének csökkentése nagy lépésben
+	Decrease Font Size by Five Units	Betűméret csökkentése öt egységgel
+	Decrease Font Size by One Unit	Betűméret csökkentése egy egységgel
+	Decrease Leading by Five Units	Sortávolság csökkentése öt egységgel
+	Decrease Leading by One Unit	Sortávolság csökkentése egy egységgel
+	Decrease Video Tracks Height	Videósávok magasságának csökkentése
+	Delete Captions	Feliratok törlése
+	Delete Graphic Layer	Grafikai réteg törlése
+	Delete Guide Template	Vezetősablon törlése
+	Delete Media Cache Files	Médiagyorsítótár-fájlok törlése
+	Discard Unsaved Changes	Nem mentett módosítások elvetése
+	Does Not Contain	Nem tartalmazza
+	Download Speech Model	Beszédmodell letöltése
+	Dynamic Trim Stop	Dinamikus vágás leállítása
+	Edit Caption Text	Feliratszöveg szerkesztése
+	Ellipse Tool	Ellipszis
+	Ends With	Végződik ezzel
+	Entire Source	Teljes forrás
+	EssentialSound	EssentialSound
+	Export Frame	Képkocka exportálása
+	Extend Next Edit To Playhead	Következő vágás kiterjesztése a lejátszófejig
+	Extend Previous Edit To Playhead	Előző vágás kiterjesztése a lejátszófejig
+	Extend Selected Edit to Playhead	Kijelölt vágás kiterjesztése a lejátszófejig
+	Extend Selection Down	Kijelölés kiterjesztése lefelé
+	Extend Selection Left	Kijelölés kiterjesztése balra
+	Extend Selection Right	Kijelölés kiterjesztése jobbra
+	Extend Selection Up	Kijelölés kiterjesztése felfelé
+	Fade In	Felúsztatás
+	Gaussian Blur from 0 to 60 over the last second	Gauss-elmosás 0-ról 60-ra az utolsó másodpercben
+	Gaussian Blur from 60 to 0 over the first second	Gauss-elmosás 60-ról 0-ra az első másodpercben
+	Generate Ducking Keyframes	Elnyomási kulcskockák generálása
+	Go to Next Edit Point	Ugrás a következő vágáspontra
+	Go to Next Edit Point on Any Track	Ugrás a következő vágáspontra bármelyik sávon
+	Go to Previous Edit Point	Ugrás az előző vágáspontra
+	Go to Previous Edit Point on Any Track	Ugrás az előző vágáspontra bármelyik sávon
+	Go to Selected Clip End	Ugrás a kijelölt klip végére
+	Go to Selected Clip Start	Ugrás a kijelölt klip elejére
+	Go to Sequence End	Ugrás a sorozat végére
+	Go to Sequence Start	Ugrás a sorozat elejére
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 videómegosztó oldalakhoz, VBR 1 menetes, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 menetes, 20 Mbps cél, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 menetes, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 videómegosztó oldalakhoz, VBR 1 menetes, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 menetes, 60 Mbps cél, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 menetes, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 álló formátum rövid közösségi videókhoz, kitöltésre méretezve, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 a sorozat képméretén és képfrissítési sebességén; 0,05 bit pixelenként
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 a sorozat képméretén és képfrissítési sebességén; 0,1 bit pixelenként
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 a sorozat képméretén és képfrissítési sebességén; a bitráta alkalmazkodik a képmérethez (0,2 bit pixelenként)
+	HD Anamorphic 1080 (1.333)	HD anamorf 1080 (1,333)
+	Hand Tool	Kéz
+	High Quality 1080p HD	Kiváló minőségű 1080p HD
+	High Quality 2160p 4K	Kiváló minőségű 2160p 4K
+	Image Sequence	Képsorozat
+	Increase Audio Tracks Height	Hangsávok magasságának növelése
+	Increase Clip Volume	Klip hangerejének növelése
+	Increase Clip Volume Many	Klip hangerejének növelése nagy lépésben
+	Increase Font Size by Five Units	Betűméret növelése öt egységgel
+	Increase Font Size by One Unit	Betűméret növelése egy egységgel
+	Increase Leading by Five Units	Sortávolság növelése öt egységgel
+	Increase Leading by One Unit	Sortávolság növelése egy egységgel
+	Increase Video Tracks Height	Videósávok magasságának növelése
+	Large blocks resolving to the picture over the first second	Nagy blokkok, amelyek az első másodperc alatt kiélesednek a képpé
+	Left align text	Szöveg balra igazítása
+	Looping GIF, 640×360 at 15 fps	Ismétlődő GIF, 640×360, 15 fps
+	Lower First	Alsó elöl
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8 bites 4:2:2), 24 bites 48 kHz-es PCM, kezdő időkód
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High hosszú GOP (0,3 bit pixelenként), 24 bites 48 kHz-es PCM
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, 24 bites 48 kHz-es PCM, kezdő időkód
+	Main	Fő
+	Mark In (Hover Scrub)	Kezdőpont beállítása (lebegő pásztázás)
+	Mark Out (Hover Scrub)	Végpont beállítása (lebegő pásztázás)
+	Masks	Maszkok
+	Match Source – Adaptive High Bitrate	Egyezés a forrással – adaptív magas bitráta
+	Match Source – Adaptive Low Bitrate	Egyezés a forrással – adaptív alacsony bitráta
+	Match Source – Adaptive Medium Bitrate	Egyezés a forrással – adaptív közepes bitráta
+	Matches	Egyezések
+	Maximize or Restore Active Frame	Az aktív keret maximalizálása vagy visszaállítása
+	Maximize or Restore Frame Under Cursor	A kurzor alatti keret maximalizálása vagy visszaállítása
+	Media Browser Settings	Médiaböngésző beállításai
+	MediaBrowser	MediaBrowser
+	MediaCache	MediaCache
+	Merge Captions	Feliratok egyesítése
+	Mixer	Keverő
+	Mosaic In	Mozaik be
+	Move All Audio Targets Down	Az összes hangcél mozgatása lefelé
+	Move All Audio Targets Up	Az összes hangcél mozgatása felfelé
+	Move All Video Targets Down	Az összes videócél mozgatása lefelé
+	Move All Video Targets Up	Az összes videócél mozgatása felfelé
+	Move Selection Down	Kijelölés mozgatása lefelé
+	Move Selection End	Kijelölés mozgatása a végére
+	Move Selection Home	Kijelölés mozgatása az elejére
+	Move Selection Left	Kijelölés mozgatása balra
+	Move Selection Page Down	Kijelölés mozgatása egy oldallal lejjebb
+	Move Selection Page Up	Kijelölés mozgatása egy oldallal feljebb
+	Move Selection Right	Kijelölés mozgatása jobbra
+	Move Selection Up	Kijelölés mozgatása felfelé
+	Multi-Camera Record On/Off Toggle	Többkamerás felvétel be/ki
+	Multicam	Multicam
+	Navigate to End of Segment	Ugrás a szegmens végére
+	Navigate to Next Line	Ugrás a következő sorra
+	Navigate to Next Word	Ugrás a következő szóra
+	Navigate to Previous Line	Ugrás az előző sorra
+	Navigate to Previous Word	Ugrás az előző szóra
+	Navigate to Start of Segment	Ugrás a szegmens elejére
+	Navigation	Navigáció
+	Next Multi-Camera Page	Következő többkamerás oldal
+	Nudge Clip Selection Down	Klipkijelölés finom mozgatása lefelé
+	Nudge Clip Selection Left Five Frames	Klipkijelölés finom mozgatása balra öt képkockával
+	Nudge Clip Selection Left One Frame	Klipkijelölés finom mozgatása balra egy képkockával
+	Nudge Clip Selection Right Five Frames	Klipkijelölés finom mozgatása jobbra öt képkockával
+	Nudge Clip Selection Right One Frame	Klipkijelölés finom mozgatása jobbra egy képkockával
+	Nudge Clip Selection Up	Klipkijelölés finom mozgatása felfelé
+	Nudge Selected Object down by five	Kijelölt objektum finom mozgatása lefelé öttel
+	Nudge Selected Object down by one	Kijelölt objektum finom mozgatása lefelé eggyel
+	Nudge Selected Object to left by five	Kijelölt objektum finom mozgatása balra öttel
+	Nudge Selected Object to left by one	Kijelölt objektum finom mozgatása balra eggyel
+	Nudge Selected Object to right by five	Kijelölt objektum finom mozgatása jobbra öttel
+	Nudge Selected Object to right by one	Kijelölt objektum finom mozgatása jobbra eggyel
+	Nudge Selected Object up by five	Kijelölt objektum finom mozgatása felfelé öttel
+	Nudge Selected Object up by one	Kijelölt objektum finom mozgatása felfelé eggyel
+	Nudge Volume +1dB	Hangerő finom módosítása +1 dB-lel
+	Nudge Volume +3dB	Hangerő finom módosítása +3 dB-lel
+	Nudge Volume -1dB	Hangerő finom módosítása −1 dB-lel
+	Nudge Volume -3dB	Hangerő finom módosítása −3 dB-lel
+	Numbered BMP stills (24-bit)	Számozott BMP-állóképek (24 bites)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	JPEG-sorozat
+	Targa Sequence	Targa-sorozat
+	DPX Sequence	DPX-sorozat
+	Numbered JPEG stills (quality 90)	Számozott JPEG-állóképek (90-es minőség)
+	Numbered Targa stills (24-bit, uncompressed)	Számozott Targa-állóképek (24 bites, tömörítetlen)
+	Numbered DPX stills (10-bit RGB)	Számozott DPX-állóképek (10 bites RGB)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	OpenEXR-sorozat
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Számozott OpenEXR-állóképek (fél pontosságú lebegőpontos, lineáris, tömörítetlen)
+	Numbered PNG stills at the sequence's frame size	Számozott PNG-állóképek a sorozat képméretén
+	Numbered TIFF stills (RGB, 8-bit)	Számozott TIFF-állóképek (RGB, 8 bites)
+	Opacity 0 → 100 % over the first second	Átlátszatlanság 0 → 100 % az első másodperc alatt
+	Opacity 100 → 0 % over the last second	Átlátszatlanság 100 → 0 % az utolsó másodperc alatt
+	Open Bin	Gyűjtő megnyitása
+	Open Search	Keresés megnyitása
+	PNG	PNG
+	PNG Sequence	PNG-sorozat
+	Panel	Panel
+	Pen Tool	Toll
+	PiP 35% Upper Right	PiP 35% jobb felül
+	Picture-in-picture: 35 % scale in the upper right	Kép a képben: 35 %-os méret jobb felül
+	Play Around	Lejátszás körülötte
+	Play In to Out with Preroll/Postroll	Lejátszás Kezdőponttól Végpontig előgörgetéssel/utógörgetéssel
+	Play from Playhead to Out Point	Lejátszás a lejátszófejtől a Végpontig
+	Play/Stop	Lejátszás/leállítás
+	Previous Multi-Camera Page	Előző többkamerás oldal
+	Progressive	Progresszív
+	ProjectPanel	ProjectPanel
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10 bites 4:2:2), 24 bites 48 kHz-es PCM
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12 bites 4:2:2), 24 bites 48 kHz-es PCM
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8 bites 4:2:2), 24 bites 48 kHz-es PCM
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8 bites 4:2:2), 24 bites 48 kHz-es PCM
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8 bites 4:2:2), 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) alfacsatornával, 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), 24 bites 48 kHz-es PCM
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, 24 bites 48 kHz-es PCM
+	Quit Toma	Kilépés a Tomából
+	Rate Stretch Tool	Sebességnyújtó eszköz
+	Razor Tool	Borotvaeszköz
+	Rectangle Tool	Téglalap
+	Remix Tool	Remix eszköz
+	Right align text	Szöveg jobbra igazítása
+	Ripple Edit Tool	Hullámvágó eszköz
+	Ripple Trim Next Edit to Playhead	Következő vágás hullámvágása a lejátszófejig
+	Ripple Trim Previous Edit to Playhead	Előző vágás hullámvágása a lejátszófejig
+	Rolling Edit Tool	Gördítővágó eszköz
+	Select Camera 1	1. kamera kiválasztása
+	Select Camera 2	2. kamera kiválasztása
+	Select Camera 3	3. kamera kiválasztása
+	Select Camera 4	4. kamera kiválasztása
+	Select Camera 5	5. kamera kiválasztása
+	Select Camera 6	6. kamera kiválasztása
+	Select Camera 7	7. kamera kiválasztása
+	Select Camera 8	8. kamera kiválasztása
+	Select Camera 9	9. kamera kiválasztása
+	Select Clip at Playhead	Klip kijelölése a lejátszófejnél
+	Select Find Box	Keresőmező kijelölése
+	Select Next Clip	Következő klip kijelölése
+	Select Next Panel	Következő panel kijelölése
+	Select Previous Clip	Előző klip kijelölése
+	Select Previous Panel	Előző panel kijelölése
+	Select to Next Line	Kijelölés a következő sorig
+	Select to Next Word	Kijelölés a következő szóig
+	Select to Previous Line	Kijelölés az előző sorig
+	Select to Previous Word	Kijelölés az előző szóig
+	Select to Segment End	Kijelölés a szegmens végéig
+	Select to Segment Start	Kijelölés a szegmens elejéig
+	Selection Tool	Kijelölés
+	Set Comparison Reference	Összehasonlítási referencia beállítása
+	Set Creative Look	Kreatív megjelenés beállítása
+	Set Input LUT	Bemeneti LUT beállítása
+	Set Project Panel View	Projektpanel nézetének beállítása
+	Show Next Screen	Következő képernyő megjelenítése
+	Show Previous Screen	Előző képernyő megjelenítése
+	Show Program Transcript	Programátirat megjelenítése
+	Shuttle Left	Keresés balra
+	Shuttle Right	Keresés jobbra
+	Shuttle Slow Left	Lassú keresés balra
+	Shuttle Slow Right	Lassú keresés jobbra
+	Shuttle Stop	Keresés leállítása
+	Slide Clip Selection Left Five Frames	Klipkijelölés csúsztatása balra öt képkockával
+	Slide Clip Selection Left One Frame	Klipkijelölés csúsztatása balra egy képkockával
+	Slide Clip Selection Right Five Frames	Klipkijelölés csúsztatása jobbra öt képkockával
+	Slide Clip Selection Right One Frame	Klipkijelölés csúsztatása jobbra egy képkockával
+	Slide Tool	Csúsztató eszköz
+	Slip Clip Selection Left Five Frames	Klipkijelölés eltolása balra öt képkockával
+	Slip Clip Selection Left One Frame	Klipkijelölés eltolása balra egy képkockával
+	Slip Clip Selection Right Five Frames	Klipkijelölés eltolása jobbra öt képkockával
+	Slip Clip Selection Right One Frame	Klipkijelölés eltolása jobbra egy képkockával
+	Slip Tool	Eltoló eszköz
+	Social Vertical 1080×1920	Közösségi álló 1080×1920
+	Soft Vignette	Lágy vignettálás
+	Source In/Out	Forrás be/ki
+	Split Caption	Felirat kettévágása
+	Square Pixels (1.0)	Négyzetes pixelek (1,0)
+	Stack Clips	Klipek egymásra rakása
+	Start Export Queue	Exportsor indítása
+	Start Voice-over Recording	Narrációfelvétel indítása
+	Step Back Five Frames	Visszalépés öt képkockával
+	Step Back One Frame	Visszalépés egy képkockával
+	Step Forward Five Frames	Előrelépés öt képkockával
+	Step Forward One Frame	Előrelépés egy képkockával
+	Stop Export Queue	Exportsor leállítása
+	Stop Multi-Camera Recording	Többkamerás felvétel leállítása
+	Stop Voice-over Recording	Narrációfelvétel leállítása
+	Sync Voice-over Capture	Narrációfelvétel szinkronizálása
+	TIFF	TIFF
+	TIFF Sequence	TIFF-sorozat
+	TextPanel	TextPanel
+	Thumbnail Size Next	Következő indexképméret
+	Thumbnail Size Previous	Előző indexképméret
+	Toggle All Audio Targets	Az összes hangcél be-/kikapcsolása
+	Toggle All Source Audio	Az összes forráshang be-/kikapcsolása
+	Toggle All Source Video	Az összes forrásvideó be-/kikapcsolása
+	Toggle All Video Targets	Az összes videócél be-/kikapcsolása
+	Toggle Audio During Scrubbing	Hang be-/kikapcsolása pásztázás közben
+	Toggle Full Screen	Teljes képernyő be-/kikapcsolása
+	Toggle Mute for All Targeted Audio Tracks	Az összes célzott hangsáv némításának be-/kikapcsolása
+	Toggle Solo for All Targeted Audio Tracks	Az összes célzott hangsáv szólójának be-/kikapcsolása
+	Toggle Source/Program Monitor Focus	Forrás-/Programmonitor fókuszának váltása
+	Toggle Target Audio 1	1. célhang be-/kikapcsolása
+	Toggle Target Audio 2	2. célhang be-/kikapcsolása
+	Toggle Target Audio 3	3. célhang be-/kikapcsolása
+	Toggle Target Audio 4	4. célhang be-/kikapcsolása
+	Toggle Target Audio 5	5. célhang be-/kikapcsolása
+	Toggle Target Audio 6	6. célhang be-/kikapcsolása
+	Toggle Target Audio 7	7. célhang be-/kikapcsolása
+	Toggle Target Audio 8	8. célhang be-/kikapcsolása
+	Toggle Target Video 1	1. célvideó be-/kikapcsolása
+	Toggle Target Video 2	2. célvideó be-/kikapcsolása
+	Toggle Target Video 3	3. célvideó be-/kikapcsolása
+	Toggle Target Video 4	4. célvideó be-/kikapcsolása
+	Toggle Target Video 5	5. célvideó be-/kikapcsolása
+	Toggle Target Video 6	6. célvideó be-/kikapcsolása
+	Toggle Target Video 7	7. célvideó be-/kikapcsolása
+	Toggle Target Video 8	8. célvideó be-/kikapcsolása
+	Toggle Track Output for All Targeted Video Tracks	Sáv kimenetének be-/kikapcsolása az összes célzott videósávnál
+	Toggle Trim Type	Vágástípus váltása
+	Toggle View	Nézet váltása
+	Track Select Backward Tool	Visszafelé sávkijelölő eszköz
+	Track Select Forward Tool	Előrefelé sávkijelölő eszköz
+	Track Selected Mask	Sáv kijelölt maszkja
+	Trim Next Edit to Playhead	Következő vágás vágása a lejátszófejig
+	Trim Previous Edit to Playhead	Előző vágás vágása a lejátszófejig
+	Trimming	Vágás
+	Type Tool	Szöveg
+	Unstack Clips	Klipek szétválasztása
+	Upper First	Felső elöl
+	VBR, 1 pass	VBR, 1 menetes
+	VBR, 2 pass	VBR, 2 menetes
+	CRF (constant quality)	CRF (állandó minőség)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Narrációfelvétel
+	Voiceover	Narráció
+	WAV, stereo 48 kHz 16-bit PCM	WAV, sztereó 48 kHz, 16 bites PCM
+	WAV, stereo 48 kHz 24-bit PCM	WAV, sztereó 48 kHz, 24 bites PCM
+	Warm Tint	Meleg árnyalat
+	Warm highlights, brown shadows	Meleg csúcsfények, barna árnyékok
+	Waveform Audio	Waveform Audio
+	Waveform Audio 48 kHz 16-bit	Waveform Audio, 48 kHz, 16 bites
+	Waveform Audio 48 kHz 24-bit	Waveform Audio, 48 kHz, 24 bites
+	Web & Social	Web és közösségi média
+	Work Area	Munkaterület
+	Write Automation	Automatizálás írása
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Programmonitor nagyítása 100%-ra
+	Zoom Program Monitor to Fit	Programmonitor nagyítása a kerethez
+	Zoom Source Monitor to 100%	Forrásmonitor nagyítása 100%-ra
+	Zoom Source Monitor to Fit	Forrásmonitor nagyítása a kerethez
+	Zoom Tool	Nagyító
+	with:	ezzel:
+	Interface Language	Felület nyelve
+	System Language	Rendszernyelv
+	Cinematic	Filmszerű
+	Film Emulation	Filmemuláció
+	Technical	Műszaki
+	Teal Shadows, Warm Skin	Kékeszöld árnyékok, meleg bőrtónus
+	Night Exterior	Éjszakai külső
+	Golden Dusk	Aranyló alkonyat
+	Steel Blue	Acélkék
+	Hard Sun	Kemény napfény
+	Faded Print	Kifakult nyomat
+	Silver Retention	Ezüstmegtartás
+	Cross Processed	Keresztfeldolgozás
+	Warm Negative	Meleg negatív
+	Neutral Mono	Semleges mono
+	Hard Mono	Kemény mono
+	Sepia Tone	Szépiatónus
+	Cold Mono	Hideg mono
+	Lift Shadows	Árnyékok emelése
+	Protect Highlights	Csúcsfények védelme
+	Half Saturation	Fél telítettség
+	Boost Vibrance	Élénkség növelése
+	Legal Range Squeeze	Szabályos tartományba szorítás
+	A boxed label with a round pointer; move the label and the pointer follows.	Keretes címke kerek mutatóval; mozgassa a címkét, és a mutató követi.
+	A rounded tag that fits its text, with a status dot.	Lekerekített címke, amely illeszkedik a szövegéhez, állapotponttal.
+	A title on a rounded card with a soft shadow.	Cím lekerekített kártyán, lágy árnyékkal.
+	Accent Color	Kiemelőszín
+	Bar Color	Csík színe
+	Box Color	Doboz színe
+	Box Opacity	Doboz átlátszatlansága
+	Callout – Pointer	Szövegbuborék – mutató
+	Callout – Tag	Szövegbuborék – címke
+	Callouts	Szövegbuborékok
+	Credits	Stáblista
+	Dot Color	Pont színe
+	Heading	Címsor
+	Large centred title, accent rule and subtitle.	Nagy, középre igazított cím, kiemelővonal és alcím.
+	Lower Third – Rule	Alsó harmad – vonal
+	Lower Third – Slab	Alsó harmad – tábla
+	Lower Thirds	Alsó harmadok
+	Name Color	Név színe
+	Name Size	Név mérete
+	Name and role on a coloured slab that widens with the name.	Név és beosztás színes táblán, amely a névvel együtt szélesedik.
+	Name over a thin rule that always matches the name's width.	Név egy vékony vonal fölött, amely mindig a név szélességéhez igazodik.
+	Pointer Color	Mutató színe
+	Role	Beosztás
+	Rule Color	Vonal színe
+	Show Dot	Pont megjelenítése
+	Show Role	Beosztás megjelenítése
+	Slab Color	Tábla színe
+	Tag Color	Címke színe
+	Title Color	Cím színe
+	Title Size	Cím mérete
+	Title – Boxed	Cím – keretes
+	Title – Centered	Cím – középre igazított
+	Titles	Címek
+	Select an item to preview it	Jelöljön ki egy elemet az előnézethez
+	End Credits	Végefőcím
+	End Credits – Roll	Végefőcím – gördülő
+	Ticker – Crawl	Hírsáv – futó
+	Centred credits that roll up from below the frame and leave at the top.	Középre igazított stáblista, amely a képkocka alatt kezdve gördül fel, és felül távozik.
+	A news-style line that crawls in from the right and leaves at the left.	Hírműsor-stílusú sor, amely jobbról úszik be, és balra távozik.
+	out	ki
+	in	be
+	The language changed but could not be saved: {e}	A nyelv megváltozott, de nem sikerült elmenteni: {e}
+	no Chinese font is installed on this system; the interface stays in English	a rendszeren nincs telepítve kínai betűtípus; a felület angol marad
+	no Korean font is installed on this system; the interface stays in English	a rendszeren nincs telepítve koreai betűtípus; a felület angol marad
+	no Japanese font is installed on this system; the interface stays in English	a rendszeren nincs telepítve japán betűtípus; a felület angol marad
+	Show	Megjelenítés
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	A hangkimenet meghibásodott: lejátszás hang nélkül (ellenőrizze a Beállítások > Audiohardver részt)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	A hangkimenet nem válaszol: lejátszás hang nélkül (ellenőrizze a Beállítások > Audiohardver részt)
+	Clip Speed / Duration	Klip sebessége / időtartama
+	Speed:	Sebesség:
+	Reverse Speed	Sebesség megfordítása
+	Maintain Audio Pitch	Hangmagasság megtartása
+	Ripple Edit, Shifting Trailing Clips	Hullámvágás, a követő klipek eltolásával
+	About	Névjegy
+	Contributors	Közreműködők
+	Models	Modellek
+	Main (8-bit)	Fő (8 bites)
+	Main 10 (10-bit, HDR)	Fő 10 (10 bites, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Fő (8 bites; HDR-sorozatokhoz Fő 10)
+	Encoder	Kódoló
+	Hardware (H.265 has no software encoder)	Hardveres (a H.265-höz nincs szoftveres kódoló)
+	Hardware (AV1 has no software encoder)	Hardveres (az AV1-hez nincs szoftveres kódoló)
+	Text Properties	Szövegtulajdonságok
+	Text Box Height	Szövegdoboz magassága
+	Paragraph Text	Bekezdésszöveg
+	Point Text	Pontszöveg
+	Text Layer Type	Szövegréteg típusa
+	Text Styling	Szövegstílus
+	New Color Matte	Új színes matte
+	Color Matte Color	Színes matte színe
+	Color:	Szín:
+	 · {time} left	· még {time}
+	Discard take	Felvétel elvetése
+	Voice-over take discarded	Narrációfelvétel elvetve
+	Deselect All Project Items	Az összes projektelem kijelölésének megszüntetése
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	Az összes projektelem kijelölése
+	Vertical Type Tool	Függőleges szöveg
+	Go to previous keyframe	Ugrás az előző kulcskockára
+	Go to next keyframe	Ugrás a következő kulcskockára
+	Add keyframe	Kulcskocka hozzáadása
+	Remove keyframe	Kulcskocka eltávolítása
+	Turn on animation and add keyframe	Animáció bekapcsolása és kulcskocka hozzáadása
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Kattintson a kijelöléshez, vagy kattintson egy üres területre, és húzással jelöljön ki területet. További lehetőségekhez használja a Shift, Alt és Ctrl billentyűket.
+	Click to zoom in; Alt-click to zoom out.	Kattintson a nagyításhoz; Alt+kattintás a kicsinyítéshez.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Húzás: mozgatás · Alt+kattintás: sima/sarok · Ctrl+kattintás: törlés
+	Drag inward to round the corners	Húzza befelé a sarkok lekerekítéséhez
+	Include Alpha Channel	Alfacsatorna belefoglalása
+	Sequence Settings	Sorozatbeállítások
+	Color Management	Színkezelés
+	VR Properties	VR-tulajdonságok
+	Editing Mode:	Szerkesztési mód:
+	Timebase:	Időalap:
+	Frame Size:	Képméret:
+	Pixel Aspect Ratio:	Pixelarány:
+	Fields:	Félképek:
+	Channel Format:	Csatornaformátum:
+	Number of Channels:	Csatornák száma:
+	Preview File Format:	Előnézeti fájlformátum:
+	Working Color Space:	Munkaszíntér:
+	Projection:	Vetítés:
+	Layout:	Elrendezés:
+	Captured View:	Rögzített nézet:
+	Video Previews	Videóelőnézetek
+	No Fields (Progressive Scan)	Nincs félkép (progresszív letapogatás)
+	Custom ({ratio})	Egyéni ({ratio})
+	{rate} frames/second	{rate} képkocka/másodperc
+	{rate} fps Drop-Frame Timecode	{rate} fps, Drop-Frame időkód
+	{rate} fps Non Drop-Frame Timecode	{rate} fps, Non Drop-Frame időkód
+	{rate} fps Timecode	{rate} fps időkód
+	horizontal	vízszintes
+	vertical	függőleges
+	Scale motion effects proportionally when changing frame size	Mozgáseffektek arányos méretezése a képméret módosításakor
+	Maximum Bit Depth	Maximális bitmélység
+	Maximum Render Quality	Maximális renderelési minőség
+	Composite in Linear Color	Kompozitálás lineáris színben
+	Auto Tone Map Media (HDR and log into SDR)	Média automatikus tónusleképezése (HDR és log SDR-be)
+	Configure…	Beállítás…
+	Not supported in Toma yet	A Toma még nem támogatja
+	Toma always composites in linear light	A Toma mindig lineáris fényben kompozitál
+	Loop marked range	Megjelölt tartomány ismétlése
+	Play Source	Forrás lejátszása
+	Source Play/Stop	Forrás lejátszása/leállítása
+	Stop Source	Forrás leállítása
+	New Sequence	Új sorozat
+	Tracks	Sávok
+	tracks	sávok
+	Clear Transition	Átmenet törlése
+	Set Transition Duration	Átmenet időtartamának beállítása
+	Active	Aktív
+	Appearance Mode	Megjelenési mód
+	Dark Theme	Sötét téma
+	Light Theme	Világos téma
+	Next Appearance Mode	Következő megjelenési mód
+	Sync with system	Rendszer szerint
+	UI Scale	Felület méretezése
+	Auto (system)	Automatikus (rendszer)
+	In	Be
+	Out	Ki
+	Export Markers as CSV…	Jelölők exportálása CSV-ként…
+	Fill Type	Kitöltés típusa
+	Gradient Angle	Színátmenet szöge
+	Linear Gradient	Lineáris színátmenet
+	Solid	Egyszínű
+	GPU Rendering	GPU-renderelés
+	Composite on the GPU when available	Kompozitálás a GPU-n, ha elérhető
+	Text to Speech	Szövegfelolvasás
+	Edit Narration	Narráció szerkesztése
+	Dock Panel	Panel dokkolása
+	Undock Panel	Panel leválasztása
+	Docking Action	Dokkolási művelet
+	Resize floating panel	Lebegő panel átméretezése
+	Project Notes	Projektjegyzetek
+	Get Project Notes	Projektjegyzetek lekérése
+	Edit Project Notes	Projektjegyzetek szerkesztése
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	A projekt jegyzetei: teendők, utasítások, képkockaszámok… A projekttel együtt kerülnek mentésre.
+	Use Effect Shutter Angle	Effekt zársebességi szögének használata
+	Appearance Settings…	Megjelenési beállítások…
+	Add to favorites	Hozzáadás a kedvencekhez
+	Remove from favorites	Eltávolítás a kedvencek közül
+	Compression	Tömörítés
+	ZIP (1 scan line)	ZIP (1 letapogatási sor)
+	ZIP (16 scan lines)	ZIP (16 letapogatási sor)
+	Safe graphics mode: {mode}	Biztonságos grafikus mód: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	Egy korábbi indítás nem sikerült az alapértelmezett grafikával. A grafikus illesztőprogram frissítése általában megoldja ezt.
+	Use Default Graphics	Alapértelmezett grafika használata
+	The default graphics are used from the next start.	Az alapértelmezett grafika a következő indítástól lesz használatban.
+	DirectX 12 only	Csak DirectX 12
+	software rendering	szoftveres renderelés
+	integrated GPU	integrált GPU
+	Label Color Presets	Címkeszín-előbeállítások
+	{name} (Modified)	{name} (módosítva)
+	Revert to the preset's colors and names	Visszaállítás az előbeállítás színeire és neveire
+	Import a preset file…	Előbeállításfájl importálása…
+	Export the labels to a preset file…	A címkék exportálása előbeállításfájlba…
+	Show the presets folder	Az előbeállítások mappájának megjelenítése
+	Delete this preset	Ezen előbeállítás törlése
+	Saves this session's log and shows it in your file manager.	Elmenti a munkamenet naplóját, és megjeleníti a fájlkezelőben.
+	Shows a report on this computer.	Jelentést jelenít meg erről a számítógépről.
+	Shows the version, community links and credits in a Toma window.	Megjeleníti a verziót, a közösségi hivatkozásokat és a köszönetnyilvánítást egy Toma-ablakban.
+	Couldn't open your web browser	Nem sikerült megnyitni a webböngészőt
+	Open this address in your browser yourself:	Nyissa meg ezt a címet saját maga a böngészőben:
+	Reset Interface Zoom	Felületnagyítás visszaállítása
+	Track Color	Sáv színe
+	Open a sequence to search its graphics	Nyisson meg egy sorozatot a grafikái kereséséhez
+	No text graphics in this sequence. Add text with the Type tool.	Ebben a sorozatban nincsenek szöveges grafikák. Adjon hozzá szöveget a Szöveg eszközzel.
+	No matching text.	Nincs egyező szöveg.
+	Edit Marker…	Jelölő szerkesztése…
+	In:	Kezdőpont:
+	Marker Color:	Jelölő színe:
+	Options:	Beállítások:
+	Comment Marker	Megjegyzésjelölő
+	Chapter Marker	Fejezetjelölő
+	Segmentation Marker	Szegmentációs jelölő
+	Web Link	Webhivatkozás
+	Flash Cue Point	Flash-jelzőpont
+	Invalid duration: {error}	Érvénytelen időtartam: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	A H.265 (HEVC) hardveres kódolót igényel (NVENC NVIDIA GPU-kon, VideoToolbox macOS-en); ezen a gépen nem található ilyen, és a Toma még nem rendelkezik szoftveres H.265-kódolóval. Válassza inkább a H.264-et vagy a ProRes-t.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	Az AV1 hardveres kódolót igényel; ezen a gépen nem található ilyen, és a Toma még nem rendelkezik szoftveres AV1-kódolóval.
+	Enter a positive duration within the supported speed range.	Adjon meg pozitív időtartamot a támogatott sebességtartományon belül.
+	Show Video Names	Videónevek megjelenítése
+	Show Audio Names	Hangnevek megjelenítése
+	Video Names	Videónevek
+	Audio Names	Hangnevek
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	A vezérlőszerver le van tiltva: a TOMA_CONTROL_TOKEN-nek 64 véletlenszerű hexadecimális karaktert kell tartalmaznia (lásd: docs/control-protocol.md)
+	Clip Mismatch Warning	Klip-eltérési figyelmeztetés
+	This clip does not match the sequence settings.	Ez a klip nem egyezik a sorozat beállításaival.
+	Clip: {settings}	Klip: {settings}
+	Sequence: {settings}	Sorozat: {settings}
+	Change the sequence to match the clip's settings?	Módosítja a sorozatot, hogy megfeleljen a klip beállításainak?
+	Change Sequence Settings	Sorozatbeállítások módosítása
+	Keep Existing Settings	Meglévő beállítások megtartása
+	Temporal Interpolation	Időbeli interpoláció
+	Select items to clear	Válassza ki a törlendő elemeket
+	Opens in your web browser: {url}	Megnyílik a webböngészőben: {url}
+	A range marker needs a positive duration	A tartományjelölőnek pozitív időtartam kell
+	Add Custom Color	Egyéni szín hozzáadása
+	Add and apply	Hozzáadás és alkalmazás
+	Add color	Szín hozzáadása
+	Add custom color	Egyéni szín hozzáadása
+	Add custom color…	Egyéni szín hozzáadása…
+	Author	Szerző
+	Chapter	Fejezet
+	Choose Color…	Szín kiválasztása…
+	Choose color with system picker	Szín kiválasztása a rendszer színválasztójával
+	Color picker	Színválasztó
+	Color selected markers	Kijelölt jelölők színezése
+	Custom Color…	Egyéni szín…
+	Delete Marker	Jelölő törlése
+	Delete selected markers	Kijelölt jelölők törlése
+	Edit Custom Color	Egyéni szín szerkesztése
+	Edit Marker	Jelölő szerkesztése
+	Edit color	Szín szerkesztése
+	Editing or removing a swatch leaves assigned colors unchanged.	A színminta szerkesztése vagy eltávolítása nem módosítja a már hozzárendelt színeket.
+	Enter six hex digits, for example FF80C0.	Adjon meg hat hexadecimális számjegyet, például FF80C0.
+	Hex	Hex
+	Hex color	Hex szín
+	Manage Colors	Színek kezelése
+	Manage Colors…	Színek kezelése…
+	Marker owner is unavailable	A jelölő tulajdonosa nem érhető el
+	No markers	Nincsenek jelölők
+	No matching markers	Nincs egyező jelölő
+	No saved colors	Nincsenek mentett színek
+	No sequence open	Nincs megnyitott sorozat
+	No source clip open	Nincs megnyitott forrásklip
+	Notes	Jegyzetek
+	Project Colors	Projektszínek
+	Range marker	Tartományjelölő
+	Remove saved color	Mentett szín eltávolítása
+	Save color	Szín mentése
+	Search markers	Jelölők keresése
+	Search name, notes, author	Keresés névben, jegyzetekben, szerzőben
+	Select all	Összes kijelölése
+	Select all visible markers	Az összes látható jelölő kijelölése
+	Sequence: {name}	Sorozat: {name}
+	Source: {name}	Forrás: {name}
+	Source: {name} (shared source markers)	Forrás: {name} (megosztott forrásjelölők)
+	System color picker unavailable: {error}	A rendszer színválasztója nem érhető el: {error}
+	Time is outside the supported range	Az időpont a támogatott tartományon kívül esik
+	{count} selected	{count} kijelölve
+	Remove Custom Color	Egyéni szín eltávolítása
+	Edit Markers	Jelölők szerkesztése
+	Delete Markers	Jelölők törlése
+	Marker changed or was removed. Reopen it to continue.	A jelölő módosult vagy el lett távolítva. A folytatáshoz nyissa meg újra.
+	URL	URL
+	Open Link	Hivatkozás megnyitása
+	Opens this address in your web browser	Megnyitja ezt a címet a webböngészőben
+	Enter a valid HTTP or HTTPS URL without credentials	Adjon meg érvényes, hitelesítő adatok nélküli HTTP- vagy HTTPS-URL-t
+	Previous	Előző
+	Next	Következő
+	Enter a valid HH:MM:SS:FF timecode	Adjon meg érvényes HH:MM:SS:FF időkódot
+	Open Presets Folder	Előbeállítások mappájának megnyitása
+	Scan Presets Folder	Előbeállítások mappájának átvizsgálása
+	From preset file:	Előbeállításfájlból:
+	No presets folder: the app has no data directory	Nincs előbeállítás-mappa: az alkalmazásnak nincs adatkönyvtára
+	Imported {n} preset(s)	{n} előbeállítás importálva
+	Imported {n} preset(s); {skipped} skipped	{n} előbeállítás importálva; {skipped} kihagyva
+	Imported {n} preset(s); {warnings} with unsupported parameters	{n} előbeállítás importálva; {warnings} nem támogatott paraméterekkel
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	{n} előbeállítás importálva; {skipped} kihagyva, {warnings} nem támogatott paraméterekkel
+	Imported {n} preset(s); not imported: {error}	{n} előbeállítás importálva; nem importálva: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Előbeállítás-könyvtár frissítve: {imported} betöltve, {removed} eltávolítva
+	Preset library updated	Előbeállítás-könyvtár frissítve
+	Preset library is up to date	Az előbeállítás-könyvtár naprakész
+	High 10	High 10
+	10-bit color	10 bites szín
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	Minden képkocka kulcskocka (vágásbarát, nagyobb fájlok)
+	H.264 High 10 Master	H.264 High 10 master
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 bites 4:2:0) a sorozat méretében, állandó minőség (CRF 16), AAC 320 kbps; 10 bites master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 bites 4:2:0, minden képkocka kulcskocka), CRF 12, AAC 320 kbps; vágásbarát köztes formátum
+	List Color Grading Presets	Színkorrekciós előbeállítások listázása
+	Apply Color Grading Preset	Színkorrekciós előbeállítás alkalmazása
+	Color Grading Preset Thumbnails	Színkorrekciós előbeállítások indexképei
+	Toggle Color Grading Section	Színkorrekció szakasz be-/kikapcsolása
+	Color Grading Section	Színkorrekció szakasz
+	Read Video Scopes	Videoszkópok leolvasása
+	New project	Új projekt
+	Open project…	Projekt megnyitása…
+	Recent projects	Legutóbbi projektek
+	Import media	Média importálása
+	Main Menu	Főmenü
+	Minimize	Minimalizálás
+	Maximize	Teljes méret
+	Open-source video editing in pure Rust.	Nyílt forráskódú videószerkesztés tisztán Rustban.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	A Nodalia része. MIT OR Apache-2.0. Betűtípusok: Inter, Noto Serif és JetBrains Mono (SIL OFL 1.1). Ikonok: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	Új Toma-kiadást keres, és felajánlja a frissítést.
+	This preference is not available yet.	Ez a beállítás még nem érhető el.
+	Project saved to {path}	Projekt mentve ide: {path}
+	Copy of the project saved to {path}	A projekt másolata mentve ide: {path}
+	Add Track	Sáv hozzáadása
+	Delete Track	Sáv törlése
+	Set as Default Transition	Beállítás alapértelmezett átmenetként
+	Caption Export Settings	Feliratexportálási beállítások
+	Caption Track	Feliratsáv
+	Exported {path} as {format}, from its file extension	{path} exportálva {format} formátumban, a fájlkiterjesztés alapján
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	A(z) {name} már létezik, ezért nem történt exportálás. A cseréhez válassza ki a mentési párbeszédablakban.
+	Cube LUT	Cube LUT
+	Export .cube…	.cube exportálása…
+	Exported {path}; not in the LUT: {effects}	Exportálva: {path}; nem szerepel a LUT-ban: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Reszponzív tervezés – Idő: újraleképezi a grafika rétegkulcskockáit; a klipeffektek, például az Átlátszatlanság és a Mozgás, megtartják a médiaidőt
+	Ticked attributes are removed from the selected clips.	A bejelölt attribútumok el lesznek távolítva a kijelölt klipekből.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Ha engedélyezve van, a GIF-átlátszóság be/ki értékű: a 128 alatti alfa átlátszó, a 128 és afölötti átlátszatlan.
+	1 frame ({seconds} s)	1 képkocka ({seconds} mp)
+	{frames} frames ({seconds} s)	{frames} képkocka ({seconds} mp)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	A Forrás be/ki csak 1 képkocka. Az egész sorozat exportálásához válassza a Teljes forrás lehetőséget.
+	Check for Updates…	Frissítések keresése…
+	Delete Clips	Klipek törlése
+	Desktop's own	Az asztali környezeté
+	Full Screen Program Monitor	Teljes képernyős programmonitor
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 9:16 álló formátum, kitöltésre méretezve, VBR 1 menetes, 10 Mbps, hangosság normalizálva −14 LUFS-ra
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 9:16 álló formátum, kitöltésre méretezve, VBR 1 menetes, 12 Mbps, hangosság normalizálva −14 LUFS-ra
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 9:16 álló formátum, kitöltésre méretezve, VBR 1 menetes, 8 Mbps, hangosság normalizálva −14 LUFS-ra
+	Highlight Balance	Csúcsfény-egyensúly
+	Highlight Hue	Csúcsfény árnyalata
+	Highlight Level	Csúcsfény szintje
+	Highlight Softness	Csúcsfény lágysága
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	Világos részek kiütése
+	Midtone Balance	Középtónus-egyensúly
+	Midtone Hue	Középtónus árnyalata
+	Midtone Level	Középtónus szintje
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	Munkaterület-sáv kezdőpontjának beállítása
+	Set Work Area Bar Out Point	Munkaterület-sáv végpontjának beállítása
+	Shadow Balance	Árnyék-egyensúly
+	Shadow Hue	Árnyék árnyalata
+	Shadow Level	Árnyék szintje
+	Shadow Softness	Árnyék lágysága
+	Shadow Threshold	Árnyék küszöbértéke
+	Three-Way Color Corrector	Háromutas színkorrektor
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	Időformátum
+	Tonal Range	Tónustartomány
+	Window Controls	Ablakvezérlők
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	Alsó harmad – minimál
+	Lower Third – Split	Alsó harmad – osztott
+	Title – Opening	Cím – nyitó
+	Title – Chapter	Cím – fejezet
+	Title – Quote	Cím – idézet
+	Callout – Location	Szövegbuborék – helyszín
+	Callout – Info Card	Szövegbuborék – információs kártya
+	End Credits – Thank You	Végefőcím – köszönet
+	A name and role beside a thin vertical rule, with no background.	Név és beosztás egy vékony függőleges vonal mellett, háttér nélkül.
+	Name on a dark slab with the role on a light one below; both widen with their text.	Név sötét táblán, alatta a beosztás világos táblán; mindkettő a szövegével együtt szélesedik.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	Balra igazított nyitócím felette szlogenjelzővel, rövid vonallal és mottóval.
+	A chapter card: small label, large number, short rule and the chapter name.	Fejezetkártya: kis címke, nagy szám, rövid vonal és a fejezet neve.
+	A centred quote in italics with a large opening mark and its author.	Középre igazított, dőlt betűs idézet nagy nyitójellel és a szerzőjével.
+	A place name and a detail line on a rounded card with a marker dot.	Helynév és egy részletsor lekerekített kártyán, jelölőponttal.
+	A heading and a short fact on a rounded card that fits its text.	Címsor és egy rövid tény lekerekített kártyán, amely illeszkedik a szövegéhez.
+	A still closing card: a thank-you, a short rule and a parting line.	Mozdulatlan záró kártya: köszönet, rövid vonal és egy búcsúsor.
+	Body	Törzsszöveg
+	Card Color	Kártya színe
+	Details	Részletek
+	Kicker	Felvezető
+	Mark Color	Jel színe
+	Message	Üzenet
+	Message Size	Üzenet mérete
+	Name Slab Color	Névtábla színe
+	Number	Szám
+	Place	Hely
+	Quote	Idézet
+	Quote Color	Idézet színe
+	Quote Size	Idézet mérete
+	Role Color	Beosztás színe
+	Role Slab Color	Beosztástábla színe
+	Tagline	Mottó
+	Add pause	Szünet hozzáadása
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	A Szünet hozzáadása a [pause 1s] kódot szúrja be. Módosítsa a számot hosszabb vagy rövidebb szünethez, pl. [pause 500ms] vagy [pause 2s].
+	Add to timeline	Hozzáadás az idővonalhoz
+	Basic voices (built in)	Alap hangok (beépített)
+	Cannot check export destination: {e}	Az exportálás célhelye nem ellenőrizhető: {e}
+	Depth:	Mélység:
+	Download	Letöltés
+	Download natural voices ({mb} MB)…	Természetes hangok letöltése ({mb} MB)…
+	Download of the natural voices failed: {e}	A természetes hangok letöltése nem sikerült: {e}
+	Download the natural voices? {mb} MB, once.	Letölti a természetes hangokat? {mb} MB, egyszeri alkalommal.
+	Editing the selected narration	A kijelölt narráció szerkesztése
+	Exported frame to {path}	Képkocka exportálva ide: {path}
+	Extra high	Extra magas
+	Extra low	Extra mély
+	Format:	Formátum:
+	Frame time: {time}	Képkockaidő: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	Forrás: {source} és github.com/cmusphinx/cmudict (kiejtések). Licenc: {licence}. Minden fájl ellenőrzése rögzített SHA-256 értékkel történik.
+	Hear this voice	Hang meghallgatása
+	Import into project	Importálás a projektbe
+	Keep existing file	Meglévő fájl megtartása
+	Narration added on an audio track	A narráció hozzáadva egy hangsávhoz
+	Narration added on {track}	A narráció hozzáadva ide: {track}
+	Narration updated	Narráció frissítve
+	Natural voices	Természetes hangok
+	Natural voices installed	A természetes hangok telepítve
+	Natural voices need a one-time download.	A természetes hangokhoz egyszeri letöltés szükséges.
+	New narration	Új narráció
+	Pace	Tempó
+	Path:	Útvonal:
+	Synthesizing narration…	Narráció szintetizálása…
+	Synthesizing…	Szintetizálás…
+	Text to Speech: {e}	Szövegfelolvasás: {e}
+	This file already exists: {path}	Ez a fájl már létezik: {path}
+	Type what you want the voice to say	Írja be, mit mondjon a hang
+	Vocal pitch	Hangmagasság
+	{bits} Bit	{bits} bites
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (letöltés)
+	Includes work by other open-source authors (see NOTICE).	Más nyílt forráskódú szerzők munkáját is tartalmazza (lásd: NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Nyílt forráskódú, telemetria nélkül.
+	Part of the Nodalia suite of open creative tools.	A Nodalia nyílt kreatív eszközökből álló csomagjának része.

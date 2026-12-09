@@ -198,6 +198,32 @@ pub fn install(app: &TomaApp, ctx: egui::Context) -> (Receiver<String>, MenuUpda
             toma_ui_egui::i18n::Language::Sv
         } else if checked("app.language.turkish") {
             toma_ui_egui::i18n::Language::Tr
+        } else if checked("app.language.arabic") {
+            toma_ui_egui::i18n::Language::Ar
+        } else if checked("app.language.bulgarian") {
+            toma_ui_egui::i18n::Language::Bg
+        } else if checked("app.language.danish") {
+            toma_ui_egui::i18n::Language::Da
+        } else if checked("app.language.finnish") {
+            toma_ui_egui::i18n::Language::Fi
+        } else if checked("app.language.hebrew") {
+            toma_ui_egui::i18n::Language::He
+        } else if checked("app.language.hungarian") {
+            toma_ui_egui::i18n::Language::Hu
+        } else if checked("app.language.georgian") {
+            toma_ui_egui::i18n::Language::Ka
+        } else if checked("app.language.norwegian") {
+            toma_ui_egui::i18n::Language::Nb
+        } else if checked("app.language.dutch") {
+            toma_ui_egui::i18n::Language::Nl
+        } else if checked("app.language.romanian") {
+            toma_ui_egui::i18n::Language::Ro
+        } else if checked("app.language.serbian") {
+            toma_ui_egui::i18n::Language::Sr
+        } else if checked("app.language.vietnamese") {
+            toma_ui_egui::i18n::Language::Vi
+        } else if checked("app.language.traditionalchinese") {
+            toma_ui_egui::i18n::Language::ZhTw
         } else {
             toma_ui_egui::i18n::Language::En
         };

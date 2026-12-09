@@ -59,7 +59,12 @@ pub fn parse_entries(text: &str) -> (Vec<Entry>, Vec<String>) {
 impl Catalog {
     pub fn parse(text: &str) -> Catalog {
         let mut c = Catalog::default();
-        for (ctx, src, tr) in parse_entries(text).0 {
+        for (ctx, src, mut tr) in parse_entries(text).0 {
+            // A source that ends in a space is glued to what follows it. Catalog lines may not end
+            // in whitespace (patch hygiene), so the space is put back here.
+            if src.ends_with(' ') && !tr.ends_with(' ') {
+                tr.push(' ');
+            }
             if ctx.is_empty() {
                 c.plain.insert(src, tr);
             } else {

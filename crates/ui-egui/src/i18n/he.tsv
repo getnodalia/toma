@@ -1,0 +1,3837 @@
+# Hebrew (he) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	אודות Toma
+	Add Audio Submix Track	הוסף רצועת תת-מיקס אודיו
+	Add Caption at Playhead	הוסף כתובית בראש ההשמעה
+	Add Chapter Marker…	הוסף סמן פרק…
+	Add Edit	הוסף נקודת עריכה
+	Add Edit to All Tracks	הוסף נקודת עריכה לכל הרצועות
+	Add Flash Cue Marker…	הוסף סמן רמז Flash…
+	Add Frame Hold	הוסף הקפאת פריים
+	Add Guide…	הוסף קו עזר…
+	Add Marker	הוסף סמן
+	Add New Caption Track…	הוסף רצועת כתוביות חדשה…
+	Add Range Marker	הוסף סמן טווח
+	Add Range Marker to In and Out	הוסף סמן טווח לכניסה וליציאה
+	Add Tracks…	הוסף רצועות…
+	Adjustment Layer…	שכבת התאמה…
+	Align to Selection	יישור לבחירה
+	Align to Video Frame	יישור לפריים הווידאו
+	Align to Video Frame as Group	יישור לפריים הווידאו כקבוצה
+	All Panels	כל החלוניות
+	Alpha	אלפא
+	Appearance	מראה
+	Appearance…	מראה…
+	Apply Audio Transition	החל מעבר אודיו
+	Apply Default Transitions to Selection	החל מעברי ברירת מחדל על הבחירה
+	Apply Video Transition	החל מעבר וידאו
+	Arrange	סידור
+	Nodalia Website	אתר Nodalia
+	Assembly	הרכבה
+	Attach Proxies…	צרף פרוקסי…
+	Audio Channels…	ערוצי אודיו…
+	Audio Clip Mixer	מיקסר קליפי אודיו
+	Audio Gain…	הגברת אודיו…
+	Audio Hardware…	חומרת אודיו…
+	Audio In	כניסת אודיו
+	Audio Meters	מדי אודיו
+	Audio Options	אפשרויות אודיו
+	Audio Out	יציאת אודיו
+	Audio Track Mixer	מיקסר רצועות אודיו
+	Audio Waveform	צורת גל של אודיו
+	Auto Save…	שמירה אוטומטית…
+	Automate to Sequence…	אוטומציה לרצף…
+	Bars and Tone…	פסים וטון…
+	Bin	סל
+	Bin From Selection	סל מהבחירה
+	Black Video…	וידאו שחור…
+	Blue	כחול
+	Bottom	תחתון
+	Breakout to Mono	פיצול למונו
+	Bring Forward	הבא קדימה
+	Bring to Front	הבא לחזית
+	Brown	חום
+	Captions	כתוביות
+	Captions and Graphics	כתוביות וגרפיקה
+	Captions…	כתוביות…
+	Caribbean	קריביים
+	Center at Cut	מרכז בחיתוך
+	Start at Cut	התחל בחיתוך
+	End at Cut	סיים בחיתוך
+	Custom Start	התחלה מותאמת אישית
+	Center Horizontally	מרכוז אופקי
+	Center Vertically	מרכוז אנכי
+	Cerulean	תכלת
+	Clear	נקה
+	Clear Guides	נקה קווי עזר
+	Clear In	נקה כניסה
+	Clear In and Out	נקה כניסה ויציאה
+	Clear Markers	נקה סמנים
+	Clear Out	נקה יציאה
+	Clear Selected Marker	נקה סמן נבחר
+	Close	סגור
+	Close All Other Projects	סגור את כל שאר הפרויקטים
+	Close All Projects	סגור את כל הפרויקטים
+	Close Gap	סגור פער
+	Close Project	סגור פרויקט
+	Color Management…	ניהול צבע…
+	Color Matte…	מאט צבע…
+	Comparison View	תצוגת השוואה
+	Composite Video	וידאו מורכב
+	Consolidate Duplicates	אחד כפילויות
+	Copy	העתק
+	Copy Paste Includes Sequence Markers	העתקה והדבקה כוללות סמני רצף
+	Create Captions from Transcript…	צור כתוביות מתמליל…
+	Create Multi-Camera Source Sequence…	צור רצף מקור לריבוי מצלמות…
+	Create Proxies…	צור פרוקסי…
+	Cut	גזור
+	Darkest	הכהה ביותר
+	Delete Render Files	מחק קובצי רינדור
+	Delete Render Files In to Out	מחק קובצי רינדור מכניסה ליציאה
+	Delete Tracks…	מחק רצועות…
+	Delete Transcript	מחק תמליל
+	Demo Footage	חומר גלם להדגמה
+	Demo Project	פרויקט הדגמה
+	Sample Film Project	פרויקט סרט לדוגמה
+	Deselect All	בטל בחירת הכול
+	Detach Proxies	נתק פרוקסי
+	Display Mode	מצב תצוגה
+	Distribute	פיזור
+	Distribute Horizontally	פיזור אופקי
+	Distribute Space Horizontally	פיזור רווחים אופקית
+	Distribute Space Vertically	פיזור רווחים אנכית
+	Distribute Vertically	פיזור אנכי
+	Duplicate	שכפול
+	Dynamic Audio Waveforms	צורות גל דינמיות של אודיו
+	Edit	עריכה
+	Edit Offline…	עריכה לא מקוונת…
+	Edit Original	ערוך מקור
+	Edit Subclip…	ערוך תת-קליפ…
+	Editing	עריכה
+	Effect Controls	בקרת אפקטים
+	Effects	אפקטים
+	Ellipse	אליפסה
+	Enable	הפעל
+	Enable Remix	הפעל רימיקס
+	Essential Graphics	גרפיקה חיונית
+	Essential Sound	סאונד חיוני
+	Events	אירועים
+	Export	ייצוא
+	Export As Motion Graphics Template…	ייצוא כתבנית גרפיקה נעה…
+	Extract	חילוץ
+	Extract Audio	חלץ אודיו
+	Field Options…	אפשרויות שדות…
+	File	קובץ
+	File…	קובץ…
+	Fill frame	מילוי הפריים
+	Toma Help…	עזרה של Toma…
+	Toma on GitHub	Toma ב-GitHub
+	Toma on getnodalia.com	Toma ב-getnodalia.com
+	Find Next	מצא את הבא
+	Find…	חיפוש…
+	Fit	התאמה
+	Fit to frame	התאם לפריים
+	Flatten	שיטוח
+	Forest	יער
+	Frame Blending	מיזוג פריימים
+	Frame Hold Options…	אפשרויות הקפאת פריים…
+	Frame Sampling	דגימת פריימים
+	From Bin	מסל
+	From Source Monitor	ממסך המקור
+	From Source Monitor, Match Frame	ממסך המקור, התאמת פריים
+	From file…	מקובץ…
+	Full	מלא
+	Generate Audio Waveform	צור צורת גל של אודיו
+	Get Media File Properties for	קבל מאפייני קובצי מדיה עבור
+	Go to Gap	עבור לפער
+	Go to In	עבור לכניסה
+	Go to Next Caption Segment	עבור למקטע הכתובית הבא
+	Go to Next Marker	עבור לסמן הבא
+	Go to Out	עבור ליציאה
+	Go to Previous Caption Segment	עבור למקטע הכתובית הקודם
+	Go to Previous Marker	עבור לסמן הקודם
+	Go to Split	עבור לפיצול
+	Graphics and Titles	גרפיקה וכותרות
+	Graphics…	גרפיקה…
+	Green	ירוק
+	Group	קבץ
+	Guide Templates	תבניות קווי עזר
+	Help	עזרה
+	Hide All Caption Tracks	הסתר את כל רצועות הכתוביות
+	High Quality Playback	השמעה באיכות גבוהה
+	History	היסטוריה
+	Delete Redoable Actions	מחק פעולות שניתן לבצע שוב
+	Clear History	נקה היסטוריה
+	Delete the dimmed actions after the current state? They cannot be redone.	למחוק את הפעולות המעומעמות שאחרי המצב הנוכחי? לא ניתן יהיה לבצע אותן שוב.
+	Import From	ייבוא מ-
+	Import Image Sequence…	ייבוא רצף תמונות…
+	Import from Media Browser	ייבוא מדפדפן המדיה
+	Import…	ייבוא…
+	Info	מידע
+	Ingest Settings…	הגדרות קליטה…
+	Insert	הוספה
+	Insert Frame Hold Segment	הוסף מקטע הקפאת פריים
+	Install Motion Graphics Template…	התקן תבנית גרפיקה נעה…
+	Interpret Footage…	פרש חומר גלם…
+	Join the Nodalia Discord…	הצטרף ל-Discord של Nodalia…
+	Keyboard Shortcuts…	קיצורי מקלדת…
+	Label	תווית
+	Labels…	תוויות…
+	Language	שפה
+	Lavender	לבנדר
+	Learning	למידה
+	Left	שמאל
+	Libraries	ספריות
+	Lift	הרמה
+	Light	בהיר
+	Link	קישור
+	Link Media…	קישור מדיה…
+	Refresh Changed Media	רענן מדיה ששונתה
+	Linked Selection	בחירה מקושרת
+	Lock Guides	נעל קווי עזר
+	Color Grading	דירוג צבע
+	Video Scopes	סקופים של וידאו
+	Magnification	הגדלה
+	Make Offline…	הפוך ללא מקוון…
+	Make Subclip…	צור תת-קליפ…
+	Make Subsequence	צור תת-רצף
+	Manage Guides…	ניהול קווי עזר…
+	Mark Clip	סמן קליפ
+	Mark In	סמן כניסה
+	Mark Out	סמן יציאה
+	Mark Selection	סמן בחירה
+	Mark Split	סמן פיצול
+	Markers	סמנים
+	Match Frame	התאמת פריים
+	Media Analysis & Transcription…	ניתוח מדיה ותמלול…
+	Media Browser	דפדפן מדיה
+	Media Cache…	מטמון מדיה…
+	Media…	מדיה…
+	Medium	בינוני
+	Memory…	זיכרון…
+	Merge Clips…	מיזוג קליפים…
+	Metadata	מטא-נתונים
+	Modify	שינוי
+	Motion Graphics Template…	תבנית גרפיקה נעה…
+	Multi-Camera	ריבוי מצלמות
+	Multi-Camera View	תצוגת ריבוי מצלמות
+	Nest…	קינון…
+	New	חדש
+	New Layer	שכבה חדשה
+	New Project Panel	חלונית פרויקט חדשה
+	Next in Sequence	הבא ברצף
+	Next in Track	הבא ברצועה
+	Normalize Mix Track…	נרמול רצועת מיקס…
+	Offline File…	קובץ לא מקוון…
+	Open Project…	פתיחת פרויקט…
+	Open Recent	פתח אחרונים
+	Clear Recent Files	נקה קבצים אחרונים
+	Recent	אחרונים
+	Optical Flow	זרימה אופטית
+	Overwrite	כתיבה מעל
+	Paste	הדבק
+	Paste Attributes…	הדבק מאפיינים…
+	Paste Insert	הדבק והוסף
+	Paused Resolution	רזולוציה בהשהיה
+	Playback Resolution	רזולוציית השמעה
+	Playback…	השמעה…
+	Plugins…	תוספים…
+	Polygon	מצולע
+	Preferences	העדפות
+	Previous in Sequence	הקודם ברצף
+	Previous in Track	הקודם ברצועה
+	Program	תוכנית
+	Progress	התקדמות
+	Project	פרויקט
+	Project Manager…	מנהל הפרויקטים…
+	Project Settings	הגדרות פרויקט
+	Project…	פרויקט…
+	Properties	מאפיינים
+	Purple	סגול
+	Reconnect Full Resolution Media…	חבר מחדש מדיה ברזולוציה מלאה…
+	Recover Unsaved Changes…	שחזור שינויים שלא נשמרו…
+	Rectangle	מלבן
+	Red	אדום
+	Redo	בצע שוב
+	Reference Monitor	מסך ייחוס
+	Remix	רימיקס
+	Remix Properties…	מאפייני רימיקס…
+	Remove Attributes…	הסר מאפיינים…
+	Remove Filler Words	הסר מילות מילוי
+	Remove Pauses	הסר הפסקות
+	Remove Unused	הסר שאינם בשימוש
+	Rename…	שינוי שם…
+	Render Audio	רנדר אודיו
+	Render Effects In to Out	רנדר אפקטים מכניסה ליציאה
+	Render In to Out	רנדר מכניסה ליציאה
+	Render Selection	רנדר בחירה
+	Replace Fonts in Projects…	החלפת גופנים בפרויקטים…
+	Replace With Clip	החלף בקליפ
+	Report an Issue…	דווח על תקלה…
+	Reset All Parameters	אפס את כל הפרמטרים
+	Reset Duration	אפס משך
+	Reset to Saved Layout	אפס לפריסה שמורה
+	Restore Captions from Source Clip	שחזר כתוביות מקליפ המקור
+	Reveal Log Files…	הצג קובצי יומן…
+	Reverse Match Frame	התאמת פריים הפוכה
+	Revert	חזור למצב שמור
+	Revert Remix	בטל רימיקס
+	Review	סקירה
+	Right	ימין
+	Ripple Delete	מחיקה עם סגירת פער
+	Ripple Delete Head Frame	מחק עם סגירת פער את פריים הראש
+	Ripple Sequence Markers	הסט סמני רצף
+	Rose	ורד
+	Safe Margins	שוליים בטוחים
+	Save	שמור
+	Save All	שמור הכול
+	Save As…	שמירה בשם…
+	Save Guides as Template…	שמור קווי עזר כתבנית…
+	Save a Copy…	שמור עותק…
+	Save as Template…	שמירה כתבנית…
+	Scale to Frame Size	שינוי קנה מידה לגודל הפריים
+	Scene Edit Detection…	זיהוי נקודות עריכה בסצנה…
+	Scratch Disks…	כונני עבודה (Scratch Disks)…
+	Search Bin	סל חיפוש
+	Select	בחירה
+	Select All	בחר הכול
+	Select All Matching	בחר את כל התואמים
+	Select Label Group	בחר קבוצת תוויות
+	Select Next Graphic	בחר גרפיקה הבאה
+	Select Next Layer	בחר שכבה הבאה
+	Select Previous Graphic	בחר גרפיקה קודמת
+	Select Previous Layer	בחר שכבה קודמת
+	Selection Follows Playhead	הבחירה עוקבת אחר ראש ההשמעה
+	Selection as Toma Project…	הבחירה כפרויקט Toma…
+	Selection…	בחירה…
+	Send Backward	העבר אחורה
+	Send to Back	העבר לסוף
+	Sequence	רצף
+	Sequence From Clip	רצף מקליפ
+	Sequence Settings…	הגדרות רצף…
+	Sequence…	רצף…
+	Show Active Caption Tracks Only	הצג רק רצועות כתוביות פעילות
+	Show All Caption Tracks	הצג את כל רצועות הכתוביות
+	Show All Marker Colors	הצג את כל צבעי הסמנים
+	Show Duplicate Frame Markers	הצג סמני פריימים כפולים
+	Show Guides	הצג קווי עזר
+	Show Rulers	הצג סרגלים
+	Show Through Edits	הצג נקודות חיתוך
+	Simplify Sequence…	פישוט רצף…
+	Snap in Program Monitor	הצמדה במסך התוכנית
+	Snap in Timeline	הצמדה בציר הזמן
+	Source	מקור
+	Source Settings…	הגדרות מקור…
+	Speed/Duration…	מהירות/משך…
+	Synchronize…	סנכרון…
+	System Compatibility Report…	דוח תאימות מערכת…
+	Tan	חום בהיר
+	Teal	טורקיז
+	Text	טקסט
+	Time Interpolation	אינטרפולציית זמן
+	Timecode	טיימקוד
+	Timecode…	טיימקוד…
+	Timeline	ציר זמן
+	Timeline…	ציר זמן…
+	Toggle Proxies	החלף פרוקסי
+	Tools	כלים
+	Top	עליון
+	Transcribe Sequence…	תמלול רצף…
+	Transcribe…	תמלול…
+	Transcript	תמליל
+	Transparency Grid	רשת שקיפות
+	Transparent Video…	וידאו שקוף…
+	Trim Edit	עריכת חיתוך
+	Trim…	חיתוך…
+	Undo	בטל
+	Ungroup	בטל קיבוץ
+	Universal Counting Leader…	ליידר ספירה אוניברסלי…
+	Update Metadata…	עדכון מטא-נתונים…
+	Upgrade Caption to Graphic	שדרג כתובית לגרפיקה
+	Upgrade to Source Graphic	שדרג לגרפיקת מקור
+	Vertical Text	טקסט אנכי
+	Video In	כניסת וידאו
+	Video Options	אפשרויות וידאו
+	Video Out	יציאת וידאו
+	Video and Audio Waveform Split	צורות גל מפוצלות של וידאו ואודיו
+	View	תצוגה
+	Violet	ויולט
+	Window	חלון
+	Workspaces	סביבות עבודה
+	Yellow	צהוב
+	Zoom In	הגדלה
+	Zoom Out	הקטנה
+	Zoom to Sequence	זום לרצף
+	Home	בית
+	Import	ייבוא
+	{name} - Edited	{name} - נערך
+	Full screen	מסך מלא
+	Volume	עוצמת קול
+	Master volume: use the Audio Track Mixer	עוצמת קול ראשית: השתמש במיקסר רצועות האודיו
+	Search	חיפוש
+	Quick Export	ייצוא מהיר
+	Join the Nodalia Discord (discord.gg/artcraft)	הצטרף ל-Discord של Nodalia (discord.gg/artcraft)
+	Cancel	ביטול
+	OK	אישור
+	Interpret Footage	פרש חומר גלם
+	Color Management · {n} item	ניהול צבע · {n} פריט
+	Color Management · {n} items	ניהול צבע · {n} פריטים
+	Media colour space (from file metadata): {detected}	מרחב צבע של המדיה (ממטא-נתוני הקובץ): {detected}
+	Override media colour space:	עקוף את מרחב הצבע של המדיה:
+	Use file metadata	השתמש במטא-נתוני הקובץ
+	Sequence Color Management	ניהול צבע לרצף
+	Working Color Space	מרחב צבע עבודה
+	Wide gamut color (composite in BT.2020)	צבע בגאמוט רחב (הרכבה ב-BT.2020)
+	Auto tone map media (HDR and log into SDR)	מיפוי גוונים אוטומטי למדיה (HDR ולוג ל-SDR)
+	Audio Gain	הגברת אודיו
+	Set Gain to:	הגדר הגברה ל:
+	Adjust Gain by:	כוונן הגברה ב:
+	Normalize Max Peak to:	נרמל שיא מקסימלי ל:
+	Normalize All Peaks to:	נרמל את כל השיאים ל:
+	Peak Amplitude: {peak}	משרעת שיא: {peak}
+	Standard	סטנדרטי
+	Adaptive	אדפטיבי
+	Mono	מונו
+	Stereo	סטריאו
+	Add Tracks	הוספת רצועות
+	Amount	כמות
+	Placement	מיקום
+	Track type	סוג רצועה
+	Add video tracks	הוסף רצועות וידאו
+	Add audio tracks	הוסף רצועות אודיו
+	Add audio submix tracks	הוסף רצועות תת-מיקס אודיו
+	After {name}	אחרי {name}
+	Before First Track	לפני הרצועה הראשונה
+	Delete Tracks	מחיקת רצועות
+	Video Tracks	רצועות וידאו
+	Audio Tracks	רצועות אודיו
+	Delete Video Tracks	מחק רצועות וידאו
+	Delete Audio Tracks	מחק רצועות אודיו
+	All Empty Tracks	כל הרצועות הריקות
+	Caption Tracks	רצועות כתוביות
+	Delete Caption Tracks	מחק רצועות כתוביות
+	Delete Caption Track	מחק רצועת כתוביות
+	Delete Empty Caption Tracks	מחק רצועות כתוביות ריקות
+	Version {version}	גרסה {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	עורך וידאו לא ליניארי ב-Rust טהור, שפותח בשיטת clean-room. חלק ממשפחת Nodalia.
+	Join the Nodalia Discord	הצטרף ל-Discord של Nodalia
+	Source code on GitHub	קוד מקור ב-GitHub
+	Report an issue	דווח על בעיה
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. גופנים: Inter, Noto Serif ו-JetBrains Mono (SIL OFL 1.1).
+	just now	זה עתה
+	{n} s ago	לפני {n} שנ'
+	{n} min ago	לפני {n} דק'
+	{n} h ago	לפני {n} שע'
+	All Events	כל האירועים
+	Warnings and Errors	אזהרות ושגיאות
+	Errors Only	שגיאות בלבד
+	Clear All	נקה הכול
+	No events.	אין אירועים.
+	Show finished jobs	הצג משימות שהסתיימו
+	Cancelled	בוטל
+	Failed: {e}	נכשל: {e}
+	Done	בוצע
+	No background jobs.	אין משימות רקע.
+	Recover Unsaved Changes	שחזור שינויים שלא נשמרו
+	Untitled	ללא שם
+	Toma was closed while “{name}” had unsaved changes.	Toma נסגרה בזמן שב-“{name}” היו שינויים שלא נשמרו.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma נסגרה באופן בלתי צפוי בזמן שב-“{name}” היו שינויים שלא נשמרו.
+	Recover unsaved changes from {when}?	לשחזר שינויים שלא נשמרו מ-{when}?
+	The project had not been saved yet.	הפרויקט טרם נשמר.
+	{n} sessions have unsaved changes:	ל-{n} הפעלות יש שינויים שלא נשמרו:
+	Discard	השלך
+	Recover	שחזר
+	Not Now	לא עכשיו
+	Are you sure you want to discard your changes to '{file}'?	האם אתה בטוח שברצונך להשליך את השינויים ב-'{file}'?
+	Replace File	החלפת קובץ
+	“{file}” already exists in “{folder}”. Do you want to replace it?	“{file}” כבר קיים ב-“{folder}”. האם להחליף אותו?
+	Replace	החלף
+	Yes	כן
+	No	לא
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	הוסף מדיה לפרויקט. שחרר קבצים או תיקיות בכל מקום בחלון, או בחר מקור למטה.
+	Browse files…	עיון בקבצים…
+	Movies, audio and stills from disk	סרטים, אודיו ותמונות סטילס מהדיסק
+	Demo footage	חומר גלם להדגמה
+	Six procedural 1080p clips with sound	שישה קליפים פרוצדורליים ב-1080p עם סאונד
+	Sample film	סרט לדוגמה
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	מסע לירח (1902), ערוך עם חיתוכים, דירוג צבע, כותרות ומוזיקה
+	Bars and Tone	פסים וטון
+	SMPTE HD bars with 1 kHz reference tone	פסי SMPTE HD עם טון ייחוס 1 kHz
+	Community	קהילה
+	Join us on Discord	הצטרף אלינו בדיסקורד
+	OMF Export Settings	הגדרות ייצוא OMF
+	AAF Export Settings	הגדרות ייצוא AAF
+	OMF Title:	כותרת OMF:
+	Mixdown video	וידאו Mixdown
+	Audio:	אודיו:
+	Encapsulate	כמוס
+	Separate Audio	אודיו נפרד
+	Embed	הטמע
+	Separate Files	קבצים נפרדים
+	Link to Media	קשר למדיה
+	Audio File Format:	פורמט קובץ אודיו:
+	Sample Rate:	קצב דגימה:
+	Bits per Sample:	סיביות לדגימה:
+	Rendering:	רינדור:
+	Trim audio files	חתוך קובצי אודיו
+	Handle Frames:	פריימי ידית:
+	Render audio clip effects	רנדר אפקטים של קליפי אודיו
+	Breakout to mono	פצל למונו
+	Exported {path}	יוצא {path}
+	Select a clip to view its metadata.	בחר קליפ כדי לראות את המטא-נתונים שלו.
+	Clip: {name}	קליפ: {name}
+	Open	פתח
+	(no sequence)	(אין רצף)
+	Show or hide {color} markers	הצג או הסתר סמנים בצבע {color}
+	Marker	סמן
+	{tc}  Chapter	{tc}  פרק
+	No markers. Press M to add one.	אין סמנים. הקש M כדי להוסיף אחד.
+	All markers are hidden by the colour filter.	כל הסמנים מוסתרים על ידי מסנן הצבע.
+	Type:	סוג:
+	Video:	וידאו:
+	Codec:	קודק:
+	Duration:	משך:
+	Settings:	הגדרות:
+	Playhead:	ראש ההשמעה:
+	Video {n}:	וידאו {n}:
+	Audio {n}:	אודיו {n}:
+	UI:	ממשק:
+	{fps} fps · {n} frames queued	{fps} fps · {n} פריימים בתור
+	{panel} — coming in a later milestone	{panel} — יגיע באבן דרך מאוחרת יותר
+	Close Panel	סגור חלונית
+	Close Other Timeline Panels	סגור חלוניות ציר זמן אחרות
+	Close All	סגור הכול
+	Maximize Frame	הגדל מסגרת
+	Restore Frame	שחזר מסגרת
+	Restore Workspace	שחזר סביבת עבודה
+	Reveal Sequence in Project	הצג רצף בפרויקט
+	Video Thumbnails	תמונות ממוזערות של וידאו
+	Audio Waveforms	צורות גל של אודיו
+	Work Area Bar	סרגל אזור עבודה
+	Start: {tc}	התחלה: {tc}
+	End: {tc}	סיום: {tc}
+	Duration: {tc}	משך: {tc}
+	Delete Preset	מחק ערכה קבועה מראש
+	Export Preset…	ייצוא ערכה קבועה מראש…
+	Import Presets…	ייבוא ערכות קבועות מראש…
+	Effect presets	ערכות אפקטים קבועות מראש
+	Save Preset	שמור ערכה קבועה מראש
+	Name:	שם:
+	Type	סוג
+	Scale	קנה מידה
+	Anchor to In Point	עגן לנקודת כניסה
+	Anchor to Out Point	עגן לנקודת יציאה
+	Without keyframes	ללא פריימי מפתח
+	Description:	תיאור:
+	Saved preset “{name}”	הערכה הקבועה מראש “{name}” נשמרה
+	Current duration {seconds} s	משך נוכחי {seconds} שנ'
+	Remix Properties	מאפייני רימיקס
+	Target Duration:	משך יעד:
+	Segments:	מקטעים:
+	Fewer · More	פחות · יותר
+	Variations:	וריאציות:
+	Remixed to {seconds} s	רימיקס ל-{seconds} שנ'
+	{mode} · no clip	{mode} · אין קליפ
+	{mode} · no sequence	{mode} · אין רצף
+	Remove Row	הסר שורה
+	Add a timecode row	הוסף שורת טיימקוד
+	Panner	פאנר
+	Mute	השתק
+	Send {n} Level	רמת שליחה {n}
+	Show Keyframes	הצג פריימי מפתח
+	Clip Keyframes	פריימי מפתח של קליפ
+	Track Keyframes	פריימי מפתח של רצועה
+	Delete	מחק
+	Untitled Workspace	סביבת עבודה ללא שם
+	New Workspace	סביבת עבודה חדשה
+	Edit Workspaces	עריכת סביבות עבודה
+	Rename	שינוי שם
+	Restore Original	שחזר מקור
+	Search effects	חיפוש אפקטים
+	Apply to Selected Clips	החל על קליפים נבחרים
+	Metadata Display	תצוגת מטא-נתונים
+	Save As New View Preset	שמור כערכת תצוגה חדשה
+	Manage Saved View Presets	נהל ערכות תצוגה שמורות
+	Freeform View Options	אפשרויות תצוגה חופשית
+	Save Arrangement	שמור סידור
+	Saves the view, columns, sort, thumbnail and font size.	שומר את התצוגה, העמודות, המיון, התמונות הממוזערות וגודל הגופן.
+	Grid spacing:	מרווח רשת:
+	Default clip size:	גודל קליפ ברירת מחדל:
+	Snap to grid	הצמד לרשת
+	Show clip names	הצג שמות קליפים
+	Show durations	הצג משכים
+	Show:	הצג:
+	Search fields	שדות חיפוש
+	Project Metadata	מטא-נתונים של פרויקט
+	Add Property…	הוסף מאפיין…
+	Column order	סדר עמודות
+	{n}. (empty)	{n}. (ריק)
+	Restore	שחזור
+	Overwrite with Current View	דרוס בתצוגה הנוכחית
+	Graphics text search arrives with M10.1–M10.2	חיפוש טקסט בגרפיקה יגיע עם M10.1–M10.2
+	Open a sequence to work with captions	פתח רצף כדי לעבוד עם כתוביות
+	Add captions	הוסף כתוביות
+	Create a caption track or import a caption file.	צור רצועת כתוביות או ייבא קובץ כתוביות.
+	Create new caption track	צור רצועת כתוביות חדשה
+	Import captions file…	ייבא קובץ כתוביות…
+	New {format} track	רצועת {format} חדשה
+	Add caption at playhead	הוסף כתובית בראש ההשמעה
+	Split caption at playhead	פצל כתובית בראש ההשמעה
+	Merge selected captions	מזג כתוביות נבחרות
+	Delete selected captions	מחק כתוביות נבחרות
+	No captions on this track. Press + to add one at the playhead.	אין כתוביות ברצועה זו. הקש + כדי להוסיף אחת בראש ההשמעה.
+	No matching captions.	אין כתוביות תואמות.
+	Open a sequence to see its transcript	פתח רצף כדי לראות את התמליל שלו
+	Transcribe sequence	תמלל רצף
+	Speech-to-text turns the dialogue into editable text.	המרת דיבור לטקסט הופכת את הדיאלוג לטקסט הניתן לעריכה.
+	This build has no speech-to-text; import a transcript with transcript.set.	בגרסה זו אין המרת דיבור לטקסט; ייבא תמליל באמצעות transcript.set.
+	Transcribe	תמלל
+	Extract selected text	חלץ טקסט נבחר
+	Lift selected text	הסר טקסט נבחר
+	Remove filler words	הסר מילות מילוי
+	Create captions	צור כתוביות
+	Speaker	דובר
+	Box	תיבה
+	Align	יישור
+	Align left	יישור לשמאל
+	Align center	יישור למרכז
+	Align right	יישור לימין
+	Position	מיקום
+	Position: top	מיקום: למעלה
+	Position: middle	מיקום: באמצע
+	Position: bottom	מיקום: למטה
+	(gap)	(פער)
+	Out: {name}	יציאה: {name}
+	In: {name}	כניסה: {name}
+	Play Around Edit (Space loops, Shift+K once)	נגן סביב העריכה (רווח מפעיל לולאה, Shift+K פעם אחת)
+	Trim Backward Many	חיתוך אחורה רב
+	Trim Backward	חיתוך אחורה
+	Apply Default Transitions	החל מעברי ברירת מחדל
+	Apply Default Transitions to Selection (Shift+D)	החל מעברי ברירת מחדל על הבחירה (Shift+D)
+	Trim Forward	חיתוך קדימה
+	Trim Forward Many	חיתוך קדימה רב
+	Exit Trim Mode	צא ממצב חיתוך
+	Voice-over record (right-click: Voice-Over Record Settings…)	הקלטת קריינות (קליק ימני: הגדרות הקלטת קריינות…)
+	Voice-Over Record Settings…	הגדרות הקלטת קריינות…
+	Recording voice-over…	מקליט קריינות…
+	Voice-over recorded: {p}	הקריינות הוקלטה: {p}
+	Voice-over recording stopped (nothing recorded)	הקלטת הקריינות נעצרה (לא הוקלט דבר)
+	Post-roll	גלגול מסיים
+	● Recording	● מקליט
+	Voice-Over Record Settings	הגדרות הקלטת קריינות
+	Source:	מקור:
+	Default Input	כניסת ברירת מחדל
+	Input:	כניסה:
+	Channel {n}	ערוץ {n}
+	Countdown Sound Cues	צלילי ספירה לאחור
+	Pre-roll:	גלגול מקדים:
+	 seconds	שניות
+	Post-roll:	גלגול מסיים:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	ההשמעה מתחילה בגלגול המקדים לפני ראש ההשמעה (או נקודת הכניסה); כשמסומנות כניסה/יציאה, ההקלטה מתחילה ונגמרת בהן.
+	Effect	אפקט
+	Clip Fx Editor	עורך אפקטים לקליפ
+	Track Fx Editor	עורך אפקטים לרצועה
+	Master Gain	הגברה ראשית
+	Reset	איפוס
+	Band {n}	פס {n}
+	Solo	סולו
+	Bypass	עקיפה
+	Thr	סף
+	Ratio	יחס
+	Att	התקפה
+	Rel	שחרור
+	Gain	הגברה
+	Output Gain	הגברת יציאה
+	Limiter	מגביל
+	Link Channels	קשר ערוצים
+	Limiter Threshold	סף המגביל
+	Limiter Release	שחרור המגביל
+	Auto Gate	גייט אוטומטי
+	Threshold	סף
+	Attack	התקפה
+	Release	שחרור
+	Hold	החזקה
+	Compressor	מדחס
+	Auto Makeup	פיצוי אוטומטי
+	Makeup	פיצוי
+	Expander	מרחיב
+	Soft Clip	קליפינג רך
+	(no sequences)	(אין רצפים)
+	(no clips)	(אין קליפים)
+	Show Transport Controls	הצג פקדי נגינה
+	Loop	לולאה
+	Multi-Camera Audio Follows Video	אודיו ריבוי מצלמות עוקב אחר הווידאו
+	Multi-Camera Record	הקלטת ריבוי מצלמות
+	Multi-Camera Selection Top Down	בחירת ריבוי מצלמות מלמעלה למטה
+	Show Multi-Camera Preview Monitor	הצג מסך תצוגה מקדימה של ריבוי מצלמות
+	Auto-Adjust Multi-Camera Playback Quality	כוונון אוטומטי של איכות ההשמעה בריבוי מצלמות
+	Transmit Multi-Camera View	שדר תצוגת ריבוי מצלמות
+	Multi-Camera Layout	פריסת ריבוי מצלמות
+	Automatic	אוטומטי
+	Edit Cameras…	עריכת מצלמות…
+	Add Marker (M)	הוסף סמן (M)
+	Mark In (I)	סמן כניסה (I)
+	Mark Out (O)	סמן יציאה (O)
+	Go to In (Shift+I)	עבור לכניסה (Shift+I)
+	Step Back 1 Frame (Left)	פריים אחד אחורה (שמאל)
+	Play-Stop Toggle (Space)	נגן/עצור (רווח)
+	Step Forward 1 Frame (Right)	פריים אחד קדימה (ימין)
+	Go to Out (Shift+O)	עבור ליציאה (Shift+O)
+	Insert (,)	הוספה (,)
+	Overwrite (.)	כתיבה מעל (.)
+	Export Frame (Shift+E)	ייצוא פריים (Shift+E)
+	Lift (;)	הרמה (;)
+	Extract (')	חילוץ (')
+	Export Frame: use Export mode (M6)	ייצוא פריים: השתמש במצב ייצוא (M6)
+	Button Editor	עורך כפתורים
+	More transport controls	פקדי נגינה נוספים
+	Multi-Camera Record on	הקלטת ריבוי מצלמות פועלת
+	Multi-Camera Record off	הקלטת ריבוי מצלמות כבויה
+	{first} - Merged	{first} - ממוזג
+	{first} Multicam	{first} ריבוי מצלמות
+	In Points	נקודות כניסה
+	Out Points	נקודות יציאה
+	Clip Marker	סמן קליפ
+	Audio	אודיו
+	Merge Clips	מזג קליפים
+	Create Multi-Camera Source Sequence	צור רצף מקור לריבוי מצלמות
+	Synchronize Clips	סנכרן קליפים
+	Clip Name:	שם קליפ:
+	Sequence Name:	שם רצף:
+	{n} clip(s): {names}	{n} קליפים: {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	{n} קליפים נבחרו; הקליפ ברצועת הייחוס נשאר במקומו.
+	Synchronize Point	נקודת סנכרון
+	Ignore Hours	התעלם משעות
+	first marker	סמן ראשון
+	Offset Audio by:	הסט אודיו ב:
+	Offset:	היסט:
+	 frames	פריימים
+	Reference track:	רצועת ייחוס:
+	lowest (V1…)	הנמוכה ביותר (V1…)
+	Remove Audio from AV Clip	הסר אודיו מקליפ AV
+	Camera 1	מצלמה 1
+	All Cameras	כל המצלמות
+	Switch Audio	החלף אודיו
+	Camera Names	שמות מצלמות
+	Clip Names	שמות קליפים
+	Enumerate Cameras	מספר מצלמות
+	Camera Angle Metadata	מטא-נתונים של זווית מצלמה
+	Move source clips to Processed Clips bin	העבר קליפי מקור לסל הקליפים המעובדים
+	Synchronized {n} clip group(s)	סונכרנו {n} קבוצות קליפים
+	Merged clip created	נוצר קליפ ממוזג
+	Multi-camera source sequence with {n} camera(s)	רצף מקור לריבוי מצלמות עם {n} מצלמות
+	No multi-camera clip at the playhead	אין קליפ ריבוי מצלמות בראש ההשמעה
+	Camera {n} — {name}	מצלמה {n} — {name}
+	Page {page} of {pages}	עמוד {page} מתוך {pages}
+	Previous page	העמוד הקודם
+	Next page	העמוד הבא
+	Multi-Camera Record On/Off (0)	הקלטת ריבוי מצלמות פועלת/כבויה (0)
+	Record	הקלטה
+	Edit Cameras	עריכת מצלמות
+	Cameras shown in the Multi-Camera view (uncheck to hide).	מצלמות המוצגות בתצוגת ריבוי המצלמות (בטל סימון כדי להסתיר).
+	Recorded {n} multi-camera cut(s)	הוקלטו {n} חיתוכי ריבוי מצלמות
+	Clamp Signal	הגבלת אות
+	Presets	ערכות קבועות מראש
+	Parade ({kind})	פרייד ({kind})
+	Waveform ({kind})	צורת גל ({kind})
+	Parade Type	סוג פרייד
+	Waveform Type	סוג צורת גל
+	Vectorscope Targets	יעדי וקטורסקופ
+	Colour Space	מרחב צבע
+	Brightness	בהירות
+	Signal Scale	קנה מידה של אות
+	Histogram	היסטוגרמה
+	Paste Attributes	הדבק מאפיינים
+	Remove Attributes	הסר מאפיינים
+	New Offline File	קובץ לא מקוון חדש
+	Nested Sequence Name	שם רצף מקונן
+	Make Subclip	צור תת-קליפ
+	Edit Subclip	ערוך תת-קליפ
+	Modify Clip: Audio Channels	שינוי קליפ: ערוצי אודיו
+	Modify Clip: Timecode	שינוי קליפ: טיימקוד
+	Frame Hold Options	אפשרויות הקפאת פריים
+	Field Options	אפשרויות שדות
+	Save Project	שמור פרויקט
+	Motion	תנועה
+	Opacity	אטימות
+	Time Remapping	מיפוי זמן מחדש
+	Channel Volume	עוצמת קול של ערוץ
+	In Point	נקודת כניסה
+	Out Point	נקודת יציאה
+	Playhead	ראש ההשמעה
+	Source Timecode	טיימקוד מקור
+	Sequence Time	זמן הרצף
+	Video Attributes	מאפייני וידאו
+	Audio Attributes	מאפייני אודיו
+	No effects	אין אפקטים
+	Scale Attribute Times	שנה קנה מידה של זמני המאפיינים
+	File Name:	שם קובץ:
+	Tape Name:	שם קלטת:
+	Contains:	מכיל:
+	Video	וידאו
+	Width:	רוחב:
+	Height:	גובה:
+	Frame Rate:	קצב פריימים:
+	Media Start:	תחילת מדיה:
+	Subclip: {name}	תת-קליפ: {name}
+	Start:	התחלה:
+	End:	סיום:
+	Restrict Trims To Subclip Boundaries	הגבל חיתוכים לגבולות התת-קליפ
+	Convert to Master Clip	המר לקליפ ראשי
+	Clip Channel Format:	פורמט ערוצי קליפ:
+	Number of Audio Clips:	מספר קליפי אודיו:
+	Media Source Channels	ערוצי מקור המדיה
+	Ch. {n}	ער' {n}
+	Clip {n}	קליפ {n}
+	Source channels the selected audio clips play:	ערוצי המקור שמנגנים קליפי האודיו הנבחרים:
+	Set Timecode:	הגדר טיימקוד:
+	Use the file's timecode	השתמש בטיימקוד של הקובץ
+	Hold On	החזקה על
+	Timecode:	טיימקוד:
+	Hold Filters	החזק מסננים
+	Reverse Field Dominance	הפוך דומיננטיות שדות
+	Processing Options	אפשרויות עיבוד
+	None	ללא
+	Always Deinterlace	תמיד בטל שזירה
+	Flicker Removal	הסרת הבהוב
+	Save changes to “{project_name}” before closing?	לשמור שינויים ב-“{project_name}” לפני הסגירה?
+	Don't Save	אל תשמור
+	All media is online.	כל המדיה מקוונת.
+	{name} (copy)	{name} (עותק)
+	Offline	לא מקוון
+	Missing	חסר
+	Link Media	קישור מדיה
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} קליפים לא מוצאים את המדיה שלהם. אתר אותם, חפש בתיקייה, או השאר אותם לא מקוונים.
+	Clip Name	שם קליפ
+	File Name	שם קובץ
+	File Path	נתיב קובץ
+	Status	מצב
+	Match file properties:	התאם מאפייני קובץ:
+	File Extension	סיומת קובץ
+	Clip ID (fingerprint)	מזהה קליפ (טביעת אצבע)
+	Duration	משך
+	Media Start	תחילת מדיה
+	Frame Size / Rate	גודל פריים / קצב
+	Align Timecode	יישור טיימקוד
+	Relink others automatically	קשר מחדש את האחרים אוטומטית
+	Search in:	חפש ב:
+	Browse…	עיון…
+	A file dialog is already open	תיבת דו-שיח של קבצים כבר פתוחה
+	Exact name matches only	התאמות שם מדויקות בלבד
+	No candidates yet — Search a folder or Locate the file.	אין עדיין מועמדים — חפש בתיקייה או אתר את הקובץ.
+	✔ same file	✔ אותו קובץ
+	✔ matches	✔ תואם
+	✖ different file	✖ קובץ אחר
+	Preview	תצוגה מקדימה
+	Offline All	הפוך הכול ללא מקוון
+	Locate…	איתור…
+	Linked {n} clip(s)	קושרו {n} קליפים
+	Nothing found with that name.	לא נמצא דבר בשם זה.
+	Make Offline	הפוך ללא מקוון
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	הפוך {n} קליפים נבחרים ללא מקוונים. הקליפים שלהם יציגו את לוח הלא-מקוון עד שתקשר אותם מחדש.
+	Media files remain on disk	קובצי המדיה נשארים בדיסק
+	Media files are deleted	קובצי המדיה נמחקים
+	Create Proxies	צור פרוקסי
+	{n} clip(s) selected.	{n} קליפים נבחרו.
+	Format and size	פורמט וגודל
+	Destination	יעד
+	Next to the original media, in a Proxies folder	ליד המדיה המקורית, בתיקיית Proxies
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	הפרוקסי נוצרים ברקע ומצורפים בסיום. הייצוא תמיד משתמש במדיה ברזולוציה מלאה.
+	Creating {n} proxy file(s)…	יוצר {n} קובצי פרוקסי…
+	Project Manager	מנהל הפרויקטים
+	Sequences	רצפים
+	Resulting Project	פרויקט תוצאה
+	Collect Files and Copy to New Location	אסוף קבצים והעתק למיקום חדש
+	Consolidate and Transcode	אחד והמר
+	Options	אפשרויות
+	Exclude Unused Clips	החרג קליפים שאינם בשימוש
+	Include Handles:	כלול ידיות:
+	Include Proxies	כלול פרוקסי
+	Include Preview Files	כלול קובצי תצוגה מקדימה
+	Destination Path	נתיב יעד
+	Disk space: original {original} · resulting {result} ({n} files)	שטח דיסק: מקור {original} · תוצאה {result} ({n} קבצים)
+	Disk space: —	שטח דיסק: —
+	Calculate	חשב
+	Project Manager: writing {path}	מנהל הפרויקטים: כותב {path}
+	Timeline: (no sequences)	ציר הזמן: (אין רצפים)
+	Browse	עיון
+	Select audio clips, then click a preset to apply it.	בחר קליפי אודיו, ואז לחץ על ערכה קבועה מראש כדי להחיל אותה.
+	{name} (user)	{name} (משתמש)
+	Select audio clips to edit them here	בחר קליפי אודיו כדי לערוך אותם כאן
+	Multiple Clips Selected	נבחרו מספר קליפים
+	The selected clips have different audio types. Assign one type to edit them together.	לקליפים הנבחרים יש סוגי אודיו שונים. הקצה סוג אחד כדי לערוך אותם יחד.
+	Assign an audio type to the selection:	הקצה סוג אודיו לבחירה:
+	Clear Audio Type	נקה סוג אודיו
+	Preset:	ערכה קבועה מראש:
+	(Custom)	(מותאם אישית)
+	Preset name	שם הערכה הקבועה מראש
+	Reduce Noise	הפחתת רעש
+	Reduce Rumble	הפחתת רעם
+	DeHum	הסרת זמזום
+	DeEss	הסרת שריקות S
+	Reduce Reverb	הפחתת הדהוד
+	Dynamics	דינמיקה
+	EQ	EQ
+	Enhance Speech	שיפור דיבור
+	Low Tone	טון נמוך
+	High Tone	טון גבוה
+	Mix	מיקס
+	Reverb	הדהוד
+	Stereo Width	רוחב סטריאו
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	רימיקס של מוזיקה למשך יעד עדיין אינו זמין. חתוך את הקליפ והוסף הצלבה במקום זאת.
+	Pan	פאן
+	Auto-Match	התאמה אוטומטית
+	Not matched yet	עדיין לא הותאם
+	Matches each of the {n} clips on its own.	מתאים כל אחד מ-{n} הקליפים בנפרד.
+	Duck against:	הנמכה מול:
+	Untagged	ללא תג
+	Sensitivity	רגישות
+	Reduce By	הפחת ב-
+	Fades	דהיות
+	Generate Keyframes	צור פריימי מפתח
+	Clip Volume	עוצמת קול של קליפ
+	(no clip selected)	(לא נבחר קליפ)
+	Master · {name}	ראשי · {name}
+	Add Color Grading to clip	הוסף דירוג צבע לקליפ
+	Input LUT	LUT כניסה
+	Color	צבע
+	Temperature	טמפרטורה
+	Tint	הטיית צבע
+	Saturation	רוויה
+	Exposure	חשיפה
+	Contrast	ניגודיות
+	Highlights	הארות
+	Shadows	צללים
+	Whites	לבנים
+	Blacks	שחורים
+	HDR	HDR
+	HDR White	לבן HDR
+	HDR Specular	ברק HDR
+	Look	מראה
+	Look LUT	LUT מראה
+	Intensity	עוצמה
+	Adjustments	התאמות
+	Faded Film	פילם דהוי
+	Sharpen	חידוד
+	Vibrance	אינטנסיביות
+	RGB Curves	עקומות RGB
+	HDR Range	טווח HDR
+	Hue Saturation Curves	עקומות רוויית גוון
+	Hue vs Sat	גוון מול רוויה
+	Hue vs Hue	גוון מול גוון
+	Hue vs Luma	גוון מול לומה
+	Luma vs Sat	לומה מול רוויה
+	Sat vs Sat	רוויה מול רוויה
+	Midtones	גווני ביניים
+	Key	מפתח
+	Hue	גוון
+	Hue Range	טווח גוונים
+	Saturation Min	רוויה מינימלית
+	Luma Min	לומה מינימלית
+	Luma Max	לומה מקסימלית
+	Soften	ריכוך
+	Show Mask	הצג מסכה
+	Off	כבוי
+	Color/Gray	צבע/אפור
+	Color/Black	צבע/שחור
+	White/Black	לבן/שחור
+	Refine	עידון
+	Denoise	הפחתת רעש
+	Blur	טשטוש
+	Correction	תיקון
+	Hue Shift	הסטת גוון
+	Midpoint	נקודת אמצע
+	Roundness	עגלגלות
+	Feather	החלקת קצוות
+	LUT	LUT
+	Color Match	התאמת צבע
+	Reference	ייחוס
+	Face Detection (protect skin tones)	זיהוי פנים (הגנה על גווני עור)
+	Apply Match	החל התאמה
+	Create ellipse mask	צור מסכת אליפסה
+	Create 4-point polygon mask	צור מסכת מצולע בעל 4 נקודות
+	Free draw bezier	ציור חופשי של בזייה
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	לחץ במסך התוכנית כדי למקם נקודות מסכה (גרור ליצירת עקומות); לחץ על הנקודה הראשונה או הקש Enter כדי לסגור
+	Delete Mask	מחק מסכה
+	Inverted	הפוך
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	גרירה: הזזה · Alt+לחיצה: חלק/פינה · Cmd+לחיצה: מחיקה
+	Track selected mask backward	עקוב אחר המסכה הנבחרת אחורה
+	Track selected mask backward 1 frame	עקוב אחר המסכה הנבחרת פריים אחד אחורה
+	Track selected mask forward 1 frame	עקוב אחר המסכה הנבחרת פריים אחד קדימה
+	Track selected mask forward	עקוב אחר המסכה הנבחרת קדימה
+	Stop tracking	עצור מעקב
+	Tracking method: {method}	שיטת מעקב: {method}
+	Composite	הרכבה
+	Comparison	השוואה
+	Video and Waveform	וידאו וצורת גל
+	System Default	ברירת המחדל של המערכת
+	Default location	מיקום ברירת מחדל
+	Font family	משפחת גופנים
+	Label Colors	צבעי תוויות
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	פריימים מפוענחים שנשמרים עבור המסכים והתמונות הממוזערות: {used} מתוך {budget}.
+	Toma keeps the rest of the RAM free for other applications.	שאר זיכרון ה-RAM נשאר פנוי עבור יישומים אחרים.
+	not available in this session	לא זמין בהפעלה זו
+	Currently: {loc} — {files} file(s), {size}	כרגע: {loc} — {files} קבצים, {size}
+	 ({ch} output channels)	({ch} ערוצי פלט)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	התוכנית: שמאל → יציאת התקן {l}, ימין → יציאת התקן {r}{dev}. יציאות מעבר לערוצי ההתקן חוזרות ל-1 ול-2.
+	Auto-saves go to: {dir}	שמירות אוטומטיות נשמרות ב: {dir}
+	Recovery copy: {dir}	עותק שחזור: {dir}
+	Last auto-save {a} · last recovery copy {j}	שמירה אוטומטית אחרונה {a} · עותק שחזור אחרון {j}
+	Last auto-save {a}	שמירה אוטומטית אחרונה {a}
+	Last recovery copy {j}	עותק שחזור אחרון {j}
+	Remove Media Cache Files	הסר קובצי מטמון מדיה
+	Deleted {n} file(s), {size}.	נמחקו {n} קבצים, {size}.
+	Reset…	איפוס…
+	Source · {name}	מקור · {name}
+	Reset Effect	אפס אפקט
+	Reset Parameter	אפס פרמטר
+	Save Preset…	שמור ערכה קבועה מראש…
+	Custom Setup	הגדרה מותאמת אישית
+	Edit…	עריכה…
+	Show graphs	הצג גרפים
+	Toggle animation	החלף הנפשה
+	Eyedropper (pick a color from the Program monitor)	טפטפת (בחר צבע ממסך התוכנית)
+	Eyedropper: no picture to sample	טפטפת: אין תמונה לדגימה
+	Add/Remove Keyframe	הוסף/הסר פריים מפתח
+	Linear	לינארי
+	Bezier	בזייה
+	Auto Bezier	בזייה אוטומטית
+	Continuous Bezier	בזייה רציפה
+	Ease In	האטה בכניסה
+	Ease Out	האטה ביציאה
+	Select a clip to grade	בחר קליפ לדירוג צבע
+	Select a clip to see its properties	בחר קליפ כדי לראות את המאפיינים שלו
+	Anchor point	נקודת עיגון
+	Rotation	סיבוב
+	Level	רמה
+	Speed {n}%	מהירות {n}%
+	Value	ערך
+	Velocity	מהירות שינוי
+	Default	ברירת מחדל
+	Custom ({n} points)	מותאם אישית ({n} נקודות)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	בחר קליפ גרפי, או השתמש בכלי הטקסט (T) על מסך התוכנית
+	Create new graphic	צור גרפיקה חדשה
+	New Text Layer	שכבת טקסט חדשה
+	New Text	טקסט חדש
+	New Rectangle	מלבן חדש
+	New Ellipse	אליפסה חדשה
+	Delete Layer	מחק שכבה
+	Select a layer to edit its properties.	בחר שכבה כדי לערוך את המאפיינים שלה.
+	Align Left	יישור לשמאל
+	Align Center Horizontally	יישור למרכז אופקית
+	Align Right	יישור לימין
+	Align Top	יישור לראש
+	Align Center Vertically	יישור למרכז אנכית
+	Align Bottom	יישור לתחתית
+	Font	גופן
+	Font Style	סגנון גופן
+	Font Size	גודל גופן
+	Alignment	יישור
+	Left Align Text	יישור טקסט לשמאל
+	Center Align Text	יישור טקסט למרכז
+	Right Align Text	יישור טקסט לימין
+	Justify	יישור לשני הצדדים
+	Tracking	ריווח אותיות
+	Leading	מרווח שורות
+	Baseline Shift	הזזת קו בסיס
+	Text Box Width	רוחב תיבת טקסט
+	Style	סגנון
+	Faux Bold	מודגש מלאכותי
+	Faux Italic	נטוי מלאכותי
+	All Caps	כל האותיות רישיות
+	Small Caps	אותיות רישיות קטנות
+	Underline	קו תחתון
+	Strikethrough	קו חוצה
+	OpenType	OpenType
+	Kerning	קרנינג
+	Ligatures	ליגטורות
+	Shape	צורה
+	Size	גודל
+	Corner Radius	רדיוס פינות
+	Polygon Sides	צלעות מצולע
+	Fill	מילוי
+	Stroke	קו מתאר
+	Stroke 2	קו מתאר 2
+	Background	רקע
+	   Opacity	אטימות
+	   Size	גודל
+	   Corner Radius	רדיוס פינות
+	Shadow	צל
+	   Angle	זווית
+	   Distance	מרחק
+	   Blur	טשטוש
+	Search templates	חיפוש תבניות
+	All Categories	כל הקטגוריות
+	Install…	התקנה…
+	Install Motion Graphics Template (.fcgt)	התקן תבנית גרפיקה נעה (.fcgt)
+	No templates match.	אין תבניות תואמות.
+	{category} · My Template	{category} · התבנית שלי
+	Apply	החל
+	Remove	הסר
+	{n} editable properties	{n} מאפיינים ניתנים לעריכה
+	   Template: {name}	תבנית: {name}
+	Intro Duration	משך פתיחה
+	Outro Duration	משך סיום
+	Roll	גלילה
+	Start Off Screen	התחל מחוץ למסך
+	End Off Screen	סיים מחוץ למסך
+	Preroll	גלגול מקדים
+	Postroll	גלגול מסיים
+	Video Frame	פריים וידאו
+	Pin To	הצמד אל
+	Pinned Edges	קצוות מוצמדים
+	Toma Graphics Template	תבנית גרפיקה של Toma
+	{n} Font	גופן {n}
+	{n} Size	גודל {n}
+	{n} Color	צבע {n}
+	{n} Position	מיקום {n}
+	Show {n}	הצג {n}
+	My Templates	התבניות שלי
+	Export As Motion Graphics Template	ייצוא כתבנית גרפיקה נעה
+	Category:	קטגוריה:
+	Editable properties:	מאפיינים לעריכה:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	נשמר כתבנית גרפיקה של Toma (.fcgt) בתיקיית התבניות שלך.
+	Exported graphics template to {path}	תבנית הגרפיקה יוצאה אל {path}
+	Replace Fonts in Projects	החלפת גופנים בפרויקטים
+	Fonts used in the project:	גופנים בשימוש בפרויקט:
+	{f} (missing)	{f} (חסר)
+	Replace:	החלף:
+	Replaced {n} font uses	הוחלפו {n} שימושים בגופנים
+	Show/Hide Effects and Sends	הצג/הסתר אפקטים ושליחות
+	Audio Track Mixer menu	תפריט מיקסר רצועות האודיו
+	Show/Hide Tracks…	הצג/הסתר רצועות…
+	Meter Input(s) Only	מדידת כניסות בלבד
+	Show/Hide Tracks	הצג/הסתר רצועות
+	Show All	הצג הכול
+	Post-Fader	אחרי הפיידר
+	Remove Effect	הסר אפקט
+	Fill the slots above first	מלא תחילה את החריצים שלמעלה
+	pre 	לפני
+	Pre-Fader	לפני הפיידר
+	Mute Send	השתק שליחה
+	Remove Send	הסר שליחה
+	New Submix	תת-מיקס חדש
+	Pan / balance (drag; double-click: centre)	פנינג / איזון (גרור; לחיצה כפולה: מרכז)
+	Solo safe	הגנת סולו
+	Enable track for recording	אפשר הקלטה ברצועה
+	Volume (drag; double-click: 0 dB)	עוצמת קול (גרור; לחיצה כפולה: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	פאנר 5.1 (גרור את הנקודה; לחיצה כפולה: מרכז קדמי)
+	Center	מרכז
+	Go to In Point	עבור לנקודת כניסה
+	Go to Out Point	עבור לנקודת יציאה
+	Play In to Out	נגן מכניסה ליציאה
+	Record (voice-over on the record-enabled track)	הקלטה (קריינות ברצועה שהוגדרה להקלטה)
+	Write keyframes	כתוב פריימי מפתח
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	משהו השתבש בעת ציור החלון. הפרויקט שלך עדיין פתוח; שמור אותו ליתר ביטחון.
+	Continue	המשך
+	Go Back	אחורה
+	Go Forward	קדימה
+	Up One Level	רמה אחת למעלה
+	File Types Displayed	סוגי קבצים מוצגים
+	List View	תצוגת רשימה
+	Thumbnail View	תצוגת תמונות ממוזערות
+	Ingest	קליטה
+	Open Ingest Settings	פתח הגדרות קליטה
+	Import as Image Sequence	ייבוא כרצף תמונות
+	{sel} of {total} items selected	{sel} מתוך {total} פריטים נבחרו
+	{total} items	{total} פריטים
+	Cannot open {dir}: {e}	לא ניתן לפתוח את {dir}: {e}
+	Favorites	מועדפים
+	Local Drives	כוננים מקומיים
+	Network	רשת
+	Recent Directories	תיקיות אחרונות
+	  (none)	(אין)
+	Remove from Favorites	הסר מהמועדפים
+	Add to Favorites	הוסף למועדפים
+	Clear Recent Directories	נקה תיקיות אחרונות
+	Open In Source Monitor	פתח במסך המקור
+	Reveal in Finder	הצג ב-Finder
+	Edit Columns…	עריכת עמודות…
+	Hover Scrub	גלישה בריחוף
+	New Media Browser Panel	חלונית דפדפן מדיה חדשה
+	Create Folder For Imported Projects	צור תיקייה לפרויקטים מיובאים
+	Allow Duplicate Media During Project Import	אפשר מדיה כפולה בעת ייבוא פרויקט
+	Refresh	רענון
+	Edit Columns	עריכת עמודות
+	Guides	קווי עזר
+	(no audio)	(אין אודיו)
+	Generating waveform…	יוצר צורת גל…
+	Reference  {tc}	ייחוס  {tc}
+	Set	הגדר
+	Set the reference to the playhead	הגדר את הייחוס לראש ההשמעה
+	Reference: next frame	ייחוס: הפריים הבא
+	Reference: previous frame	ייחוס: הפריים הקודם
+	RGBA Channels	ערוצי RGBA
+	Add Guide	הוסף קו עזר
+	Save Guides as Template	שמור קווי עזר כתבנית
+	Manage Guides	ניהול קווי עזר
+	Orientation:	כיוון:
+	Vertical	אנכי
+	Horizontal	אופקי
+	Position:	מיקום:
+	No saved guide templates.	אין תבניות קווי עזר שמורות.
+	Project: {name}	פרויקט: {name}
+	Bin: {name}	סל: {name}
+	Up one level	רמה אחת למעלה
+	Video Usage: {vu}  Audio Usage: {au}	שימוש בווידאו: {vu}  שימוש באודיו: {au}
+	Icon View	תצוגת סמלים
+	Freeform View	תצוגה חופשית
+	Sort Icons	מיין סמלים
+	Clear (Delete)	נקה (מחיקה)
+	New Item	פריט חדש
+	New Bin	סל חדש
+	Find	חיפוש
+	Automate to Sequence	אוטומציה לרצף
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	בחר קליפ אחד (או קליפ מקושר) בציר הזמן, או פריט אחד בחלונית הפרויקט, כדי לשנות שם
+	User Order	סדר משתמש
+	Descending	יורד
+	Refresh Project	רענן פרויקט
+	Reveal Project in Finder…	הצג פרויקט ב-Finder…
+	New Bin From Selection	סל חדש מהבחירה
+	New Search Bin	סל חיפוש חדש
+	New Project Shortcut	קיצור דרך חדש לפרויקט
+	List	רשימה
+	Icon	סמל
+	Freeform	חופשי
+	Preview Area	אזור תצוגה מקדימה
+	Thumbnails	תמונות ממוזערות
+	Thumbnails show effects applied	תמונות ממוזערות מציגות אפקטים שהוחלו
+	Thumbnail controls for all pointing devices	פקדי תמונות ממוזערות לכל התקני ההצבעה
+	Refresh Sort Order	רענן סדר מיון
+	Metadata Display…	תצוגת מטא-נתונים…
+	Save Current View Preset	שמור ערכת תצוגה נוכחית
+	Restore View Preset	שחזר ערכת תצוגה
+	Project View Preset {n}	ערכת תצוגת פרויקט {n}
+	Freeform View Options…	אפשרויות תצוגה חופשית…
+	Media missing	מדיה חסרה
+	Unreadable	לא קריא
+	Open in Source Monitor	פתח במסך המקור
+	Open in Timeline	פתח בציר הזמן
+	New Sequence From Clip	רצף חדש מקליפ
+	Set Poster Frame	הגדר פריים כרזה
+	Proxy	פרוקסי
+	Open in Place	פתח במקום
+	Open in New Tab	פתח בלשונית חדשה
+	Open in New Window	פתח בחלון חדש
+	{n} items	{n} פריטים
+	Stack	ערימה
+	Unstack	פירוק ערימה
+	Clip Size	גודל קליפ
+	Larger	גדול יותר
+	Smaller	קטן יותר
+	Align to Grid	יישור לרשת
+	Reset to Grid	איפוס לרשת
+	Save Arrangement…	שמור סידור…
+	Restore Arrangement	שחזר סידור
+	Delete Arrangement	מחק סידור
+	Drop media here to create sequence.	שחרר מדיה כאן כדי ליצור רצף.
+	Double-click a sequence in the Project panel to open it here.	לחץ פעמיים על רצף בחלונית הפרויקט כדי לפתוח אותו כאן.
+	Open Demo Project	פתח פרויקט הדגמה
+	Insert and overwrite sequences as nests or individual clips	הוספה וכתיבה מעל של רצפים כקינונים או כקליפים נפרדים
+	Snap in Timeline (S)	הצמדה בציר הזמן (S)
+	Caption track options	אפשרויות רצועת כתוביות
+	Timeline Display Settings	הגדרות תצוגת ציר הזמן
+	Show Video Thumbnails	הצג תמונות ממוזערות של וידאו
+	Head	ראש
+	Head and Tail	ראש וזנב
+	Continuous	רציף
+	Show Audio Waveform	הצג צורת גל של אודיו
+	Expand All Tracks	הרחב את כל הרצועות
+	Minimize All Tracks	מזער את כל הרצועות
+	Unrendered: should play back in real time	לא מרונדר: אמור להתנגן בזמן אמת
+	Unrendered: render to play back in real time	לא מרונדר: יש לרנדר כדי להתנגן בזמן אמת
+	Rendered preview	תצוגה מקדימה מרונדרת
+	✓ Enable	✓ הפעלה
+	Unlink	בטל קישור
+	(Default)	(ברירת מחדל)
+	(RGB) Gamma	(RGB) גמא
+	(RGB) Input Black Level	(RGB) רמת שחור בכניסה
+	(RGB) Input White Level	(RGB) רמת לבן בכניסה
+	(RGB) Output Black Level	(RGB) רמת שחור ביציאה
+	(RGB) Output White Level	(RGB) רמת לבן ביציאה
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	נקודת שחור 10 סיביות
+	10 Bit White Point	נקודת לבן 10 סיביות
+	105mm Prime	עדשה קבועה 105 מ"מ
+	29.97 fps Drop-Frame	29.97 fps עם השמטת פריימים
+	29.97 fps Non Drop-Frame	29.97 fps ללא השמטת פריימים
+	35mm Prime	עדשה קבועה 35 מ"מ
+	3D Roll	גלגול תלת-ממד
+	3D Rotate	סיבוב תלת-ממד
+	3D Spin	ספין תלת-ממד
+	3D Spinback	ספינבק תלת-ממד
+	4-Color Gradient	מעבר צבעים ב-4 צבעים
+	5.1 Media	מדיה 5.1
+	5.1 Mixdown Type	סוג מיקסדאון 5.1
+	50-300mm Zoom	זום 50-300 מ"מ
+	59.94 fps Drop-Frame	59.94 fps עם השמטת פריימים
+	59.94 fps Non Drop-Frame	59.94 fps ללא השמטת פריימים
+	ASC CDL	ASC CDL
+	Accessible color contrast	ניגודיות צבעים נגישה
+	Animate zoom, scrolling and menus	הנפש זום, גלילה ותפריטים
+	Action-Safe Margin	שוליים בטוחים לפעולה
+	Active Monitor	מסך פעיל
+	Add	הוסף
+	Add tracks automatically when editing source clips onto the Timeline	הוסף רצועות אוטומטית בעת עריכת קליפי מקור בציר הזמן
+	Place files dropped onto the Timeline directly on the Timeline	מקם קבצים שנשמטו על ציר הזמן ישירות על ציר הזמן
+	1 file	קובץ אחד
+	{n} files	{n} קבצים
+	Additional Scale	קנה מידה נוסף
+	Additive Dissolve	הצלבה מצטברת
+	Additive Dissolve (Legacy)	הצלבה מצטברת (מדור קודם)
+	Adjust	התאמה
+	Advanced	מתקדם
+	Aggressive	אגרסיבי
+	Align and Transform	יישור והמרה
+	All lines	כל השורות
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	אפשר לכלי הבחירה לבחור חיתוכי Roll ו-Ripple ללא מקש משנה
+	Allow current tool to change trim type of previously selected edit point	אפשר לכלי הנוכחי לשנות את סוג החיתוך של נקודת עריכה שנבחרה קודם
+	Allow duplicate media during project import	אפשר מדיה כפולה בעת ייבוא פרויקט
+	Alpha Adjust	התאמת אלפא
+	Alpha Blurriness	טשטוש אלפא
+	Alpha Channel	ערוץ אלפא
+	Alpha Glow	זוהר אלפא
+	Always import embedded CEA-708 closed captions with wide aspect.	תמיד ייבא כתוביות CEA-708 מוטמעות ביחס רחב.
+	Always override audio tags	תמיד עקוף תגי אודיו
+	Ambience	אווירה
+	Ambience Intensity	עוצמת אווירה
+	Ambience Light Color	צבע אור אווירה
+	Amount of Noise	כמות רעש
+	Amount to Decolor	כמות להסרת צבע
+	Amount to Tint	כמות לצביעה
+	Amplifier	מגבר
+	Amplify	הגברה
+	Amplitude	משרעת
+	Amplitude and Compression	משרעת ודחיסה
+	Analog	אנלוגי
+	Analog Delay	השהיה אנלוגית
+	Analyze all imported media to search for visuals or audio	נתח את כל המדיה המיובאת כדי לחפש תוכן חזותי או שמע
+	Anamorphic	אנמורפי
+	Anchor	עיגון
+	Anchor Point	נקודת עיגון
+	Angle	זווית
+	Animation	הנפשה
+	Anti-aliasing Quality	איכות החלקת קצוות
+	Anti-flicker Filter	מסנן נגד הבהוב
+	Antialiasing for Best Quality	החלקת קצוות לאיכות הטובה ביותר
+	Asymmetry	אסימטריה
+	At Startup	בעת הפעלה
+	At playback end, return to beginning when restarting playback	בסוף ההשמעה, חזור להתחלה בעת הפעלה מחדש
+	Attempt to force hardware to document sample rate	נסה לאלץ את החומרה לקצב הדגימה של המסמך
+	Audio Codec	קודק אודיו
+	Audio Duration	משך אודיו
+	Audio Effects	אפקטי אודיו
+	Audio Hardware	חומרת אודיו
+	Audio In Point	נקודת כניסה של אודיו
+	Audio Info	מידע אודיו
+	Audio Out Point	נקודת יציאה של אודיו
+	Audio Samples	דגימות אודיו
+	Audio Time Units	יחידות זמן של אודיו
+	Audio Transition Default Duration	משך ברירת מחדל של מעבר אודיו
+	Audio Transitions	מעברי אודיו
+	Audio Usage	שימוש באודיו
+	Auto	אוטומטי
+	Auto Align	יישור אוטומטי
+	Auto Reframe	מסגור מחדש אוטומטי
+	Auto Save	שמירה אוטומטית
+	Auto Save also saves the current project(s)	שמירה אוטומטית שומרת גם את הפרויקטים הנוכחיים
+	Auto-tag audio types in the timeline	תייג אוטומטית סוגי אודיו בציר הזמן
+	Auto-transcribe all imported clips	תמלל אוטומטית את כל הקליפים המיובאים
+	Auto-transcribe only clips in sequences	תמלל אוטומטית רק קליפים ברצפים
+	Automatch Time	זמן התאמה אוטומטית
+	Automatic Click Remover	מסיר קליקים אוטומטי
+	Automatically Hide Dependent Clips	הסתר אוטומטית קליפים תלויים
+	Automatically Save Every	שמור אוטומטית כל
+	Automatically delete cache files older than	מחק אוטומטית קובצי מטמון ישנים מ-
+	Automatically delete oldest cache files when cache exceeds	מחק אוטומטית את קובצי המטמון הישנים ביותר כשהמטמון חורג מ-
+	Automatically refresh growing files	רענן אוטומטית קבצים גדלים
+	Automatically resume playback for growing files in Source Monitor	חידוש אוטומטי של ההשמעה עבור קבצים שגדלים בצג המקור
+	Automatically save projects	שמירה אוטומטית של פרויקטים
+	Automatically transcribe clips	תמלול אוטומטי של קליפים
+	Automation Keyframe Optimization	אופטימיזציה של פריימי מפתח לאוטומציה
+	Background Color	צבע רקע
+	Background Corner Radius	רדיוס פינות הרקע
+	Background Opacity	אטימות הרקע
+	Background Size	גודל הרקע
+	Background fill	מילוי רקע
+	Balance	באלנס
+	Balanced Voice	קול מאוזן
+	Band 1	פס 1
+	Band 2	פס 2
+	Band 3	פס 3
+	Band 4	פס 4
+	Band 5	פס 5
+	Band Pass	מעבר פס
+	Band Slide	החלקת פס
+	Band Stop	עצירת פס
+	Bandpass	מעבר פס
+	Barn Doors	תריסי אסם
+	Basic	בסיסי
+	Basic 3D	תלת-ממד בסיסי
+	Basic Correction	תיקון בסיסי
+	Bass	בס
+	Behind	מאחור
+	Bessel	בסל
+	Bevel Alpha	אלפא של שיפוע
+	Bevel join	חיבור משופע
+	Binauralizer - Ambisonics	בינאורליזר – אמביסוניקס
+	Bins	סלים
+	Black	שחור
+	Black & White	שחור-לבן
+	Black Input Level	רמת קלט שחור
+	Black and white	שחור-לבן
+	Black and white with crushed blacks and strong contrast	שחור-לבן עם שחורים מעוכים וניגודיות חזקה
+	Bleach Bypass	עקיפת הלבנה
+	Bleach-bypass style: desaturated with hard contrast	בסגנון עקיפת הלבנה: רוויה נמוכה עם ניגודיות קשה
+	Blend	מיזוג
+	Blend Mode	מצב מיזוג
+	Blend With Original	מיזוג עם המקור
+	Blending Mode	מצב מיזוג
+	Block Dissolve	פירוק בלוקים
+	Block Height	גובה הבלוק
+	Block Motion	תנועת בלוקים
+	Block Size	גודל הבלוק
+	Block Width	רוחב הבלוק
+	Blocks	בלוקים
+	Blue Blurriness	טשטוש כחול
+	Blue Curve	עקומה כחולה
+	Blue Offset	היסט כחול
+	Blue Power	עוצמה כחולה
+	Blue Slope	שיפוע כחול
+	Blue-Blue	כחול-כחול
+	Blue-Const	כחול-קבוע
+	Blue-Green	כחול-ירוק
+	Blue-Red	כחול-אדום
+	Blur & Sharpen	טשטוש וחידוד
+	Blur Amount	כמות הטשטוש
+	Blur Angle	זווית הטשטוש
+	Blur Dimensions	ממדי הטשטוש
+	Blur Dissolve	פירוק בטשטוש
+	Blur Layer	שכבת טשטוש
+	Blur Length	אורך הטשטוש
+	Blurriness	מידת הטשטוש
+	Bokeh Blur	טשטוש בוקה
+	Boost	הגברה
+	Border	מסגרת
+	Border Color	צבע המסגרת
+	Border Width	עובי המסגרת
+	Borders	מסגרות
+	Bottom Center	מרכז למטה
+	Bottom Left	שמאל למטה
+	Bottom Right	ימין למטה
+	Bounce	קפיצה
+	Branching	הסתעפות
+	Bright	בהיר
+	Bright Air	אוויר בהיר
+	Bright Studio	אולפן בהיר
+	Brightness & Contrast	בהירות וניגודיות
+	British Stack	סטאק בריטי
+	Brush Hardness	קשיחות המברשת
+	Brush Opacity	אטימות המברשת
+	Brush Position	מיקום המברשת
+	Brush Size	גודל המברשת
+	Brush Spacing (secs)	מרווח המברשת (שניות)
+	Brush Strokes	משיכות מברשת
+	Bubbles	בועות
+	Bulge	בליטה
+	Bulge Smoother	מחליק בליטה
+	Bump Height	גובה הבליטה
+	Burn Alpha	צריבת אלפא
+	Burn Chroma	צריבת כרומה
+	Burn Color	צריבת צבע
+	Butt cap	קצה ישר
+	Butterworth	באטרוורת'
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	שמירת תוצאות הניתוח במטמון לשימוש חוזר
+	Camera Angle	זווית המצלמה
+	Camera Blur	טשטוש מצלמה
+	Camera Shake	רעידת מצלמה
+	Capitalisation	אותיות רישיות
+	Cathedral	קתדרלה
+	Cell Pattern	תבנית תאים
+	Center Channel Pan	פאן ערוץ מרכז
+	Center Gradient	מרכוז מעבר הצבע
+	Center Input	קלט מרכזי
+	Center Out	ממרכז החוצה
+	Center Point (Latitude)	נקודת מרכז (קו רוחב)
+	Center Point (Longitude)	נקודת מרכז (קו אורך)
+	Center Split	פיצול ממרכז
+	Center of Sphere	מרכז הכדור
+	Cents	סנטים
+	Change to Color	שינוי לצבע
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	שינויים מועתקים ברקע זמן קצר אחרי כל עריכה. אם Toma נסגרת באופן בלתי צפוי, הם יוצעו להחזרה בהפעלה הבאה.
+	Channel	ערוץ
+	Channel Blur	טשטוש ערוצים
+	Channel Mix	מיקס ערוצים
+	Channel Mixer	מיקסר ערוצים
+	Chaos	כאוס
+	Chebyshev	צ'בישב
+	Checker Wipe	מחיקת משבצות
+	Checkerboard	דמקה
+	Chinese	סינית
+	Choke	כיווץ
+	Chorus	קורוס
+	Chorus/Flanger	קורוס/פלנג'ר
+	Chroma	כרומה
+	Chroma Leak	דליפת כרומה
+	Chromatic Aberration (Blue)	סטייה כרומטית (כחול)
+	Chromatic Aberration (Green)	סטייה כרומטית (ירוק)
+	Chromatic Aberration (Red)	סטייה כרומטית (אדום)
+	Cineon Converter	ממיר Cineon
+	Circle	עיגול
+	Clarity	בהירות וחדות
+	Clean Combo	קומבו נקי
+	Clean Up Noisy Dialogue	ניקוי דיאלוג רועש
+	Clear Muddiness	הסרת עכירות
+	Client	לקוח
+	Clip	קליפ
+	Clip Level	רמת הקליפ
+	Clipping	חיתוך יתר
+	Clock Wipe	מחיקת שעון
+	Clock Wipe (Legacy)	מחיקת שעון (גרסה ישנה)
+	Clockwise	עם כיוון השעון
+	Clone	שכפול
+	Closed Captions	כתוביות סגורות
+	Color & Alpha	צבע ואלפא
+	Color 1	צבע 1
+	Color 2	צבע 2
+	Color 3	צבע 3
+	Color 4	צבע 4
+	Color Balance	איזון צבעים
+	Color Burn	צריבת צבע
+	Color Channel	ערוץ צבע
+	Color Correction	תיקון צבע
+	Color Distortion	עיוות צבע
+	Color Dodge	הבהרת צבע
+	Color Emboss	תבליט צבעוני
+	Color Key	מפתח צבע
+	Color Pass	מעבר צבע
+	Color Replace	החלפת צבע
+	Color Space	מרחב צבע
+	Color Theme	ערכת צבעים
+	Color To Leave	צבע להשארה
+	Color Tolerance	סובלנות צבע
+	Color Wheels & Match	גלגלי צבע והתאמה
+	Colorize	צביעה
+	Columns	עמודות
+	Comment	הערה
+	Complexity	מורכבות
+	Composite In Back	הרכבה מאחור
+	Composite In Front	הרכבה מלפנים
+	Composite Using	הרכבה באמצעות
+	Composite on Original	הרכבה על המקור
+	Compound Blur	טשטוש מורכב
+	Compression Before Clipping	דחיסה לפני חיתוך יתר
+	Constant Gain	הגברה קבועה
+	Constant Power	עוצמה קבועה
+	Conversion Type	סוג ההמרה
+	Convolution Reverb	הדהוד קונבולוציה
+	Cool Blue	כחול קריר
+	Cool, desaturated and punchy	קריר, דל רוויה ועוצמתי
+	Core Width	רוחב הליבה
+	Corner	פינה
+	Corner Pin	נעיצת פינות
+	Count	ספירה
+	Counter-clockwise	נגד כיוון השעון
+	Crash Recovery	שחזור לאחר קריסה
+	Crawl Left	זחילה שמאלה
+	Crawl Right	זחילה ימינה
+	Create folder for imported projects	יצירת תיקייה לפרויקטים מיובאים
+	Creative	יצירתי
+	Crop	חיתוך
+	Crop Less <-> Smooth More	פחות חיתוך <-> יותר החלקה
+	Cross Displacement	עקירה צולבת
+	Cross Dissolve	מעבר פירוק צולב
+	Cross Dissolve (Legacy)	מעבר פירוק צולב (גרסה ישנה)
+	Cross Zoom	זום צולב
+	Cross Zoom (Legacy)	זום צולב (גרסה ישנה)
+	Crossfade	מעבר הדרגתי
+	Crossovers	קרוסאוברים
+	Crystallize	התגבשות
+	Crystals	גבישים
+	Cube Spin	סיבוב קובייה
+	Curl Radius	רדיוס הסלסול
+	Current Time	הזמן הנוכחי
+	Cursor	סמן
+	Curvature	עקמומיות
+	Curve	עקומה
+	Curves	עקומות
+	Custom	מותאם אישית
+	Custom Color	צבע מותאם אישית
+	Cutoff	תדר חיתוך
+	Cyan-teal shadows and warm highlights with a little more contrast	צללים בציאן-טורקיז והארות חמות עם מעט יותר ניגודיות
+	Cycle (in Revolutions)	מחזור (בסיבובים)
+	Cycle Evolution	התפתחות המחזור
+	Damping	שיכוך
+	Damping HF	שיכוך HF
+	Damping LF	שיכוך LF
+	Dark	כהה
+	Darken	הכהיה
+	Darker Color	צבע כהה יותר
+	Date Created	תאריך יצירה
+	Date Modified	תאריך שינוי
+	Day for night: darker, cooler and less saturated	יום ללילה: כהה, קריר ודל רוויה יותר
+	DeEsser	דה-אסר
+	DeHummer	מסיר זמזום
+	DeNoise	הפחתת רעש
+	DeReverb	מסיר הדהוד
+	Decay	דעיכה
+	Decay Time (RT60)	זמן דעיכה (RT60)
+	Default Audio Tracks	מסלולי אודיו המוגדרים כברירת מחדל
+	Default Emoji font	פונט אימוג'י המוגדר כברירת מחדל
+	Default Media Scaling	קנה מידה המוגדר כברירת מחדל למדיה
+	Default Output	פלט ברירת מחדל
+	Default closed caption font	פונט כתוביות סגורות המוגדר כברירת מחדל
+	Default language	שפת ברירת מחדל
+	Default paragraph direction	כיוון פסקה המוגדר כברירת מחדל
+	Default subtitle and text font	פונט כתוביות וטקסט המוגדר כברירת מחדל
+	Delay	השהיה
+	Delay 1	השהיה 1
+	Delay 2	השהיה 2
+	Delay 3	השהיה 3
+	Delay 4	השהיה 4
+	Delay and Echo	השהיה והד
+	Delete files older than	מחיקת קבצים ישנים מ
+	Delete oldest files when the cache exceeds	מחיקת הקבצים הישנים ביותר כשהמטמון חורג מ
+	Delete…	מחיקה…
+	Depth	עומק
+	Desaturate	הפחתת רוויה
+	Description	תיאור
+	Detail Amplitude	משרעת הפרטים
+	Detail Level	רמת הפרטים
+	Detailed Analysis	ניתוח מפורט
+	Device Class	סוג התקן
+	Dialogue	דיאלוג
+	Diamond	מעוין
+	Difference	הפרש
+	Dimensions	ממדים
+	Dimmed	עמום
+	Dip to Black	טבילה בשחור
+	Dip to Black (Legacy)	טבילה בשחור (גרסה ישנה)
+	Dip to Color	טבילה בצבע
+	Dip to White	טבילה בלבן
+	Dip to White (Legacy)	טבילה בלבן (גרסה ישנה)
+	Direction	כיוון
+	Directional	כיווני
+	Directional Blur	טשטוש כיווני
+	Directional Blur (Legacy)	טשטוש כיווני (גרסה ישנה)
+	Disable video output when in the background	השבתת פלט הווידאו כשהיישום ברקע
+	Disperse	פיזור
+	Displacement	עקירה
+	Display Color Management	ניהול צבע בתצוגה
+	Display Color Settings	הגדרות צבע התצוגה
+	Display out of sync indicators for unlinked clips	הצגת מחווני חוסר סנכרון עבור קליפים לא מקושרים
+	Dissolve	פירוק
+	Dissolve Blocks	פירוק בלוקים
+	Distance	מרחק
+	Distance to Image	מרחק מהתמונה
+	Distort	עיוות
+	Distortion	עיוות
+	Distortion Complexity	מורכבות העיוות
+	Distortion Rate	קצב העיוות
+	Distortion Type	סוג העיוות
+	Divide	חילוק
+	Do not delete cache files automatically	אל תמחקו קובצי מטמון אוטומטית
+	Don't label speakers	אל תתייגו דוברים
+	Double-click	לחיצה כפולה
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	פענוח טיוטה ברזולוציית השמעה מופחתת (H.264: מהיר יותר, בחלק מהפריימים פחות סינון)
+	Drive	דרייב
+	Drop Shadow	צל נופל
+	Dry	יבש
+	Dry Out	יציאה יבשה
+	Dry Up a Roomy Voice	ייבוש קול עם הדהוד חדר
+	Duck Deep Under Dialogue	עמעום עמוק מתחת לדיאלוג
+	Duck Under Dialogue	עמעום מתחת לדיאלוג
+	Duck Under Voice and Effects	עמעום מתחת לקול ולאפקטים
+	Ducking	עמעום
+	Dutch	הולנדית
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	עיבוד דינמיקה
+	Early Reflections	החזרים מוקדמים
+	Earthquake	רעידת אדמה
+	Ease In and Out	האצה והאטה
+	Easing	האצה והאטה הדרגתית
+	Echo	הד
+	Echo Glow	זוהר הד
+	Echo Operator	אופרטור הד
+	Echo Time (seconds)	זמן ההד (שניות)
+	Echoes	הדים
+	Edge Color	צבע הקצה
+	Edge Feather	טשטוש קצה
+	Edge Glow	זוהר קצה
+	Edge Sharpness	חדות הקצה
+	Edge Softness	רכות הקצה
+	Edge Thickness	עובי קצה
+	Edge Thin	דילול קצה
+	Edge Threshold	סף הקצה
+	Edge Type	סוג הקצה
+	Edge Width	רוחב הקצה
+	Elliptical	אליפטי
+	Emboss	תבליט
+	Enable HSL Secondary	הפעלת משני HSL
+	Enable External Video Output	הפעלת פלט וידאו חיצוני
+	Enable ProRes hardware accelerated encoding, if available	הפעלת קידוד ProRes מואץ בחומרה, אם זמין
+	Enable clip and XMP metadata linking	הפעלת קישור בין קליפ למטא-נתוני XMP
+	Enable developer mode	הפעלת מצב מפתחים
+	Enable hardware accelerated decoding (requires restart)	הפעלת פענוח מואץ בחומרה (נדרשת הפעלה מחדש)
+	Enable language auto-detection	הפעלת זיהוי שפה אוטומטי
+	Enable proxies	הפעלת פרוקסי
+	End Color	צבע הסיום
+	End Point	נקודת הסיום
+	End of Ramp	סוף מעבר הצבע
+	Error	שגיאה
+	Evolution	התפתחות
+	Evolution Options	אפשרויות התפתחות
+	Exciter Amount	כמות המעורר
+	Exciter Mode	מצב המעורר
+	Exclusion	החרגה
+	Exponential Fade	עמעום מעריכי
+	Extended Dynamic Range Monitoring	ניטור בטווח דינמי מורחב
+	FFT Filter	פילטר FFT
+	Fade	עמעום
+	Fade Out	עמעום יציאה
+	Faded Matte	מאט דהוי
+	Falloff	דעיכה
+	Far Away	רחוק
+	Fast	מהיר
+	Faster Motion	תנועה מהירה יותר
+	Feedback	משוב
+	Feedback 1	משוב 1
+	Feedback 2	משוב 2
+	Feedback 3	משוב 3
+	Feedback 4	משוב 4
+	Feet + Frames 16mm	פיט + פריימים 16 מ"מ
+	Feet + Frames 35mm	פיט + פריימים 35 מ"מ
+	Female	נקבה
+	File Size	גודל הקובץ
+	Fill Background	מילוי הרקע
+	Fill Color	צבע המילוי
+	Fill Left with Right	מילוי שמאל בימין
+	Fill Point	נקודת מילוי
+	Fill Right with Left	מילוי ימין בשמאל
+	Fill Selector	בורר מילוי
+	Film Dissolve	פירוק פילם
+	Film Dissolve (Legacy)	פירוק פילם (גרסה ישנה)
+	Film Roll	גליל פילם
+	Filter	פילטר
+	Filter Frequency	תדר הפילטר
+	Filter Resonance	תהודת הפילטר
+	Filter and EQ	פילטר ואקולייזר
+	Final Delay	השהיה סופית
+	Find Edges	מציאת קצוות
+	Flanger	פלנג'ר
+	Flare	הבזק
+	Flare Brightness	בהירות ההבזק
+	Flare Center	מרכז ההבזק
+	Flare Color	צבע ההבזק
+	Flash	פלאש
+	Flicker	הבהוב
+	Flickers	הבהובים
+	Flip Motion	תנועת היפוך
+	Flip Over	היפוך
+	Float	ציפה
+	Focus	מיקוד
+	Focus Blur	טשטוש מיקוד
+	Focus Point	נקודת המיקוד
+	Focus Shape	צורת המיקוד
+	Focus Size	גודל המיקוד
+	Fold Motion	תנועת קיפול
+	Foldback	פולבק
+	For color management parameters, go to the Settings tab in the Color Grading panel.	לפרמטרים של ניהול צבע, עברו ללשונית "הגדרות" בלוח תיקון הצבע.
+	Format	פורמט
+	Four Scopes (RGB, 8 bit)	ארבעה סקופים (RGB, 8 סיביות)
+	Four Scopes (YUV, float, no clamp)	ארבעה סקופים (YUV, נקודה צפה, ללא חיתוך)
+	Fractal Influence	השפעה פרקטלית
+	Fractal Type	סוג פרקטל
+	Frame	פריים
+	Frame Color	צבע המסגרת
+	Frame Count	מספר פריימים
+	Frame Layout	פריסת פריים
+	Frame Rate	קצב פריימים
+	Frame Width	רוחב המסגרת
+	Frame cache for monitors and thumbnails	מטמון פריימים לצגים ולתמונות ממוזערות
+	Frames	פריימים
+	Framing	מסגור
+	French	צרפתית
+	Frequency	תדר
+	From	מ
+	From East	ממזרח
+	From North	מצפון
+	From South	מדרום
+	From West	ממערב
+	From the Left	משמאל
+	From the Right	מימין
+	Front + LFE	קדמי + LFE
+	Front + Rear	קדמי + אחורי
+	Front + Rear + LFE	קדמי + אחורי + LFE
+	Front Only	קדמי בלבד
+	Fuzz	פז
+	GB	GB
+	Gamma	גמא
+	Gamma Correction	תיקון גמא
+	Gamut Warning	אזהרת גאמוט
+	Gamut Warning Color	צבע אזהרת הגאמוט
+	Gap	רווח
+	Gap Color	צבע הרווח
+	Gaussian Blur	טשטוש גאוסיאני
+	Gaussian Blur (Legacy)	טשטוש גאוסיאני (גרסה ישנה)
+	General	כללי
+	Generate	יצירה
+	Generate Timecode	יצירת קוד זמן
+	Generate waveforms and conform audio using multithreading	יצירת צורות גל והתאמת אודיו באמצעות ריבוי תהליכונים
+	Generate waveforms automatically during import	יצירה אוטומטית של צורות גל בעת הייבוא
+	German	גרמנית
+	Ghosts	רוחות רפאים
+	Glass	זכוכית
+	Glint	נצנוץ
+	Glitch	גליץ'
+	Glow	זוהר
+	Glow Brightness	בהירות זוהר
+	Glow Color	צבע הזוהר
+	Glow Only	זוהר בלבד
+	Glow Radius	רדיוס הזוהר
+	Glow Saturation	רוויית הזוהר
+	Glow Width	רוחב הזוהר
+	Golden Hour	שעת זהב
+	Good	טוב
+	Gradient	מעבר צבע
+	Gradient End	סוף מעבר הצבע
+	Gradient Layer	שכבת מעבר צבע
+	Gradient Placement	מיקום מעבר הצבע
+	Gradient Scatter	פיזור מעבר הצבע
+	Gradient Shape	צורת מעבר הצבע
+	Gradient Start	תחילת מעבר הצבע
+	Gradient Wipe	מחיקת מעבר צבע
+	Gradient Wipe (Legacy)	מחיקת מעבר צבע (גרסה ישנה)
+	Grain Size	גודל הגרגר
+	Graphic Equalizer (10 Bands)	אקולייזר גרפי (10 פסים)
+	Graphic Equalizer (20 Bands)	אקולייזר גרפי (20 פסים)
+	Graphic Equalizer (30 Bands)	אקולייזר גרפי (30 פסים)
+	Graphics	גרפיקה
+	Green Blurriness	טשטוש ירוק
+	Green Curve	עקומה ירוקה
+	Green Offset	היסט ירוק
+	Green Power	עוצמה ירוקה
+	Green Slope	שיפוע ירוק
+	Green-Blue	ירוק-כחול
+	Green-Const	ירוק-קבוע
+	Green-Green	ירוק-ירוק
+	Green-Red	ירוק-אדום
+	Grid	רשת
+	Grow	הגדלה
+	Growing Files	קבצים שגדלים
+	Grunge	גראנג'
+	Grunge & Distort	גראנג' ועיוות
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	לבן גרפיקת HDR (ניטס)
+	HLS Vectorscope + Histogram	וקטורסקופ HLS + היסטוגרמה
+	HSL Secondary	משני HSL
+	Hard	קשה
+	Hard Clip	חיתוך קשה
+	Hard Light	אור קשה
+	Hard Limiter	מגביל קשיח
+	Hard Mix	מיקס קשה
+	Hardware decoding	פענוח חומרה
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	פענוח חומרה: במצב אוטומטי נעשה שימוש במפענח הווידאו של המערכת (VideoToolbox ב-macOS, Media Foundation ב-Windows, VA-API או NVDEC עבור H.264 ו-HEVC ב-Linux) עבור הזרמים שהוא תומך בהם, ובמפענח של Toma עצמה לכל השאר או אם החומרה נכשלת. מדיה שכבר פתוחה שומרת על המפענח שלה עד שתיפתח מחדש.
+	Head Size	גודל הראש
+	Heart	לב
+	Height	גובה
+	Hexagon	משושה
+	Hide Back Face	הסתרת הפן האחורי
+	Hide Toma	הסתרת Toma
+	Hide Others	הסתרת האחרות
+	High	גבוה
+	High Cutoff	חיתוך גבוה
+	High Frequency Cut	חיתוך תדרים גבוהים
+	High Frequency Damping	דעיכת תדרים גבוהים
+	High Pass	מעבר גבוה
+	High Shelf	מדף גבוה
+	High Shelf Gain	הגברת המדף הגבוה
+	High contrast with held highlights and deep shadows	ניגודיות גבוהה עם הארות מוחזקות וצללים עמוקים
+	Highlight	הארה
+	Highlight Blue Balance	איזון כחול בהארות
+	Highlight Brightness	בהירות ההארות
+	Highlight Color	צבע הדגשה
+	Highlight Green Balance	איזון ירוק בהארות
+	Highlight Red Balance	איזון אדום בהארות
+	Highlight Rolloff	דעיכת ההארות
+	Highlight Threshold	סף ההארות
+	Highlight Tint	גוון ההארות
+	Highlights Lightness	בהירות ההארות
+	Highpass	מעבר גבוה
+	Hindi	הינדית
+	Hindi digits	ספרות הינדיות
+	Horizontal 16:9	אופקי 16:9
+	Horizontal Alignment	יישור אופקי
+	Horizontal Blocks	בלוקים אופקיים
+	Horizontal Decentering	מרכוז אופקי
+	Horizontal Displacement	היסט אופקי
+	Horizontal Flip	היפוך אופקי
+	Horizontal Margin	שוליים אופקיים
+	Horizontal and Vertical	אופקי ואנכי
+	Hue Center	מרכז הגוון
+	Hue Tolerance	סובלנות הגוון
+	I/O Buffer Size	גודל מאגר קלט/פלט
+	Ignore Alpha	התעלמות מאלפא
+	Image Control	בקרת תמונה
+	Immersive Video	וידאו אימרסיבי
+	Import numbered stills as image sequences	ייבוא תמונות סטילס ממוספרות כרצפי תמונות
+	Impulse	אימפולס
+	In a Room	בחדר
+	In the Media Cache	במטמון המדיה
+	In the project	בפרויקט
+	In/Out Duration	משך כניסה/יציאה
+	Include captions on import	הכללת כתוביות בעת הייבוא
+	Incoming	נכנס
+	Indeterminate Media Timebase	בסיס זמן לא ידוע של המדיה
+	Initial Delay	השהיה ראשונית
+	Inner	פנימי
+	Inner Radius	רדיוס פנימי
+	Input Boost	הגברת קלט
+	Inset	שקוע
+	Inside	בפנים
+	Inside Color	צבע פנימי
+	Inter	Inter
+	Interior Room Tone	שקט חדר פנימי
+	Internal Black Point	נקודת שחור פנימית
+	Internal White Point	נקודת לבן פנימית
+	Interpolation	אינטרפולציה
+	Intersect	חיתוך
+	Inverse Falloff	דעיכה הפוכה
+	Invert	היפוך
+	Invert Alpha	היפוך אלפא
+	Invert Blur	היפוך טשטוש
+	Invert Fill	היפוך מילוי
+	Invert Gradient	היפוך מעבר צבע
+	Invert Left	היפוך שמאל
+	Invert Right	היפוך ימין
+	Iris	קשתית
+	Iris Box	קשתית מרובעת
+	Iris Cross	קשתית צלב
+	Iris Diamond	קשתית מעוין
+	Iris Radius	רדיוס הקשתית
+	Iris Rotation	סיבוב הקשתית
+	Iris Round	קשתית עגולה
+	Iris Shape	צורת הקשתית
+	Italian	איטלקית
+	Japanese	יפנית
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	חיבור דרך עריכות
+	Ripple Trim In	חיתוך גלישה של הכניסה
+	Ripple Trim Out	חיתוך גלישה של היציאה
+	Roll Edit	עריכת גלגול
+	Trim In	חיתוך כניסה
+	Trim Out	חיתוך יציאה
+	Kaleidoscope	קלידוסקופ
+	Keep a recovery copy of unsaved changes	שמירת עותק שחזור של שינויים שלא נשמרו
+	Key Color	צבע המפתח
+	Keying	מפתוח
+	Korean	קוריאנית
+	Label Defaults	ברירות מחדל של תוויות
+	Label speakers	תיוג דוברים
+	Labels	תוויות
+	Large Hall	אולם גדול
+	Large Trim Offset	היסט חיתוך גדול
+	Large Volume Adjustment	התאמת עוצמה גדולה
+	Latch	נעילה
+	Layer Name	שם השכבה
+	Layers	שכבות
+	Leave Color	השארת הצבע
+	Left - Left	שמאל - שמאל
+	Left - Right	שמאל - ימין
+	Left channel to device output	ערוץ שמאל ליציאת ההתקן
+	Left to Right	משמאל לימין
+	Left to right	משמאל לימין
+	Legacy	ישן
+	Length	אורך
+	Lens Blur	טשטוש עדשה
+	Lens Distortion	עיוות עדשה
+	Lens Flare	הבזק עדשה
+	Lens Type	סוג העדשה
+	Level 1	רמה 1
+	Level 2	רמה 2
+	Level 3	רמה 3
+	Level 4	רמה 4
+	Levels	רמות
+	Lifted blacks, softer contrast, muted colour	שחורים מורמים, ניגודיות רכה יותר, צבע עמום
+	Light 1	אור 1
+	Light 2	אור 2
+	Light 3	אור 3
+	Light 4	אור 4
+	Light 5	אור 5
+	Light Angle	זווית האור
+	Light Color	צבע האור
+	Light Intensity	עוצמת אור
+	Light Leak	דליפת אור
+	Light Leaks	דליפות אור
+	Light Sweep	סריקת אור
+	Light Type	סוג האור
+	Lighten	הבהרה
+	Lighter Color	צבע בהיר יותר
+	Lighting Effects	אפקטי תאורה
+	Lightning	ברק
+	Lights & Blurs	אורות וטשטושים
+	Lights & Glows	אורות וזוהרים
+	Line Thickness	עובי הקו
+	Linear Burn	צריבה לינארית
+	Linear Dodge (Add)	הבהרה לינארית (חיבור)
+	Linear Light	אור לינארי
+	Linear Ramp	מעבר צבע לינארי
+	Linear Wipe	מחיקה לינארית
+	Linear Wipe (Legacy)	מחיקה לינארית (גרסה ישנה)
+	Linear keyframe thinning	דילול לינארי של פריימי מפתח
+	Linear to Log	מלינארי ללוג
+	Liquid Distortion	עיוות נוזלי
+	Local Projects	פרויקטים מקומיים
+	Location	מיקום
+	Log Note	הערת יומן
+	Log to Linear	מלוג ללינארי
+	Log to Log	מלוג ללוג
+	Logo Cutout	חיתוך לוגו
+	Long Shadow	צל ארוך
+	Look-Ahead Time	זמן הסתכלות קדימה
+	Loudness	עוצמת שמע
+	Loudness Maximizer	מקסימייזר עוצמה
+	Loudness Meter	מד עוצמת שמע
+	Louver	לוברים
+	Low	נמוך
+	Low Frequency Cut	חיתוך תדרים נמוכים
+	Low Pass	מעבר נמוך
+	Low Shelf	מדף נמוך
+	Low Shelf Gain	הגברת המדף הנמוך
+	Lower Left	שמאל למטה
+	Lower Right	ימין למטה
+	Lowpass	מעבר נמוך
+	Luma	בהירות
+	Luma Curve	עקומת בהירות
+	Luma Fade	עמעום בהירות
+	Luma Key	מפתח בהירות
+	Luma Source	מקור הבהירות
+	Luma and Chroma	בהירות וכרומה
+	Color Grading Presets	הגדרות מוגדרות מראש לתיקון צבע
+	Luminance	בהירות
+	Luminance Threshold	סף הבהירות
+	Luminosity	בהירות
+	MB	MB
+	Magenta	מגנטה
+	Magnify	הגדלה
+	Magnify (Legacy)	הגדלה (גרסה ישנה)
+	Maintain pitch while shuttling	שמירה על גובה הצליל בעת שאטל
+	Major Radius	רדיוס ראשי
+	Male	זכר
+	Mango	מנגו
+	Map Black To	מיפוי שחור אל
+	Map White To	מיפוי לבן אל
+	Maps full-range levels into 16–235 (video range) with a luma curve	ממפה רמות בטווח מלא אל 16–235 (טווח וידאו) באמצעות עקומת בהירות
+	Mask Only	מסכה בלבד
+	Master Amplitude	משרעת ראשית
+	Mastering	מאסטרינג
+	Match frame sets in point	התאמת פריימים קובעת נקודת כניסה
+	Matte	מאט
+	Matte Alpha	אלפא של המאט
+	Matte Cleanup	ניקוי מאט
+	Matte Generation	יצירת מאט
+	Matte Luma	בהירות המאט
+	Maximum	מקסימום
+	Maximum Amplitude	משרעת מרבית
+	Maximum Block Size	גודל בלוק מרבי
+	Maximum Blur	טשטוש מרבי
+	Maximum Project Versions	מספר מרבי של גרסאות פרויקט
+	Maximum Reduction	הפחתה מרבית
+	Maximum Scale	קנה מידה מרבי
+	Media	מדיה
+	Media Analysis	ניתוח מדיה
+	Media Analysis & Transcription	ניתוח מדיה ותמלול
+	Media Cache	מטמון מדיה
+	Media Cache Database	מסד נתונים של מטמון המדיה
+	Media Cache Files	קובצי מטמון המדיה
+	Media Cache Management	ניהול מטמון המדיה
+	Media Duration	משך המדיה
+	Media End	סוף המדיה
+	Media Time	זמן המדיה
+	Media Timecode	קוד זמן של המדיה
+	Media Type	סוג המדיה
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	ניתוחי מדיה ותמלולים יישמרו בתיקיית מטמון המדיה. לא יהיה צורך בניתוח חוזר אם המדיה תיובא לפרויקט אחר במחשב זה.
+	Median	חציוני
+	Medium Room	חדר בינוני
+	Memory	זיכרון
+	Metadata & Timecode Burn-in	צריבת מטא-נתונים וקוד זמן
+	Method	שיטה
+	Metrics Kerning	קרנינג לפי מדדים
+	Mid	אמצע
+	Mid Point	נקודת אמצע
+	Midtone Blue Balance	איזון כחול בטונים בינוניים
+	Midtone Green Balance	איזון ירוק בטונים בינוניים
+	Midtone Red Balance	איזון אדום בטונים בינוניים
+	Midtones Lightness	בהירות הטונים הבינוניים
+	Minimum	מינימום
+	Minimum time	זמן מינימלי
+	Minimum time interval thinning	דילול לפי מרווח זמן מינימלי
+	Minor Radius	רדיוס משני
+	Mirror	מראה
+	Mirror Alternate	מראה לסירוגין
+	Missing font replacement	החלפת פונט חסר
+	Miter join	חיבור מחודד
+	Miter limit	גבול החיבור המחודד
+	Mixed Crystals	גבישים מעורבים
+	Mode	מצב
+	Modern High Gain	Modern High Gain
+	Modulation	אפנון
+	Modulation Rate	קצב האפנון
+	Mono Media	מדיה מונו
+	Monochrome	מונוכרום
+	Monochrome toned cyan-blue	מונוכרום בגוון ציאן-כחול
+	Monochrome toned warm brown	מונוכרום בגוון חום חם
+	Monoscopic	מונוסקופי
+	Monospace only	פונטים ברוחב קבוע בלבד
+	More colour in the less saturated areas	יותר צבע באזורים הפחות רוויים
+	Morph Cut	Morph Cut
+	Mosaic	פסיפס
+	Mosaic (Legacy)	פסיפס (גרסה ישנה)
+	Motion Blur	טשטוש תנועה
+	Motion Camera	מצלמת תנועה
+	Motion Preset	הגדרת תנועה מוגדרת מראש
+	Motion Tween	טווין תנועה
+	Move	הזזה
+	Movie	סרט
+	Movie (audio and video)	סרט (אודיו ווידאו)
+	Multiband Compressor	מדחס רב-פסים
+	Multichannel Mono Media	מדיה מונו רב-ערוצית
+	Multiply	הכפלה
+	Multitap Delay	השהיה מרובת נקישות
+	Music	מוזיקה
+	Mute input during timeline recording	השתקת הקלט בעת הקלטה לציר הזמן
+	Name	שם
+	Narrow	צר
+	Neon Color	צבע ניאון
+	Neon Wipe	מחיקת ניאון
+	Next to original media files	לצד קובצי המדיה המקוריים
+	Night	לילה
+	No Motion	ללא תנועה
+	No Scroll	ללא גלילה
+	No plugins are installed. Changes will take effect the next time you start Toma.	לא מותקנים תוספים. השינויים ייכנסו לתוקף בהפעלה הבאה של Toma.
+	Noise	רעש
+	Noise & Grain	רעש וגרגר
+	Noise (Legacy)	רעש (גרסה ישנה)
+	Noise Level	רמת הרעש
+	Noise Reduction/Restoration	הפחתת רעש/שחזור
+	Noise Type	סוג הרעש
+	Non-Additive Dissolve	מעבר לא מצטבר
+	Normal	רגיל
+	Notch 1	חריץ 1
+	Notch 2	חריץ 2
+	Notch 3	חריץ 3
+	Notch 4	חריץ 4
+	Notch 5	חריץ 5
+	Notch 6	חריץ 6
+	Notch Filter	פילטר חריץ
+	Notch Width	רוחב החריץ
+	Number Of Echoes	מספר הדהודים
+	Number of Harmonics	מספר הרמוניות
+	Obsolete	מיושן
+	Octagon	מתומן
+	Offset	היסט
+	Offset (Turbulence)	היסט (טורבולנציה)
+	Offset From	היסט מ
+	Offset To	היסט אל
+	Omni	אומני
+	On	פעיל
+	On Original Image	על התמונה המקורית
+	On Transparent	על רקע שקוף
+	Open Air	שטח פתוח
+	Open Most Recent	פתיחת האחרון
+	Open in new window	פתיחה בחלון חדש
+	Open in place	פתיחה במקום
+	Open new tab	פתיחת לשונית חדשה
+	Opens up the shadows	פותח את הצללים
+	Order	סדר
+	Orientation	כיוון
+	Outer	חיצוני
+	Outgoing	יוצא
+	Output	פלט
+	Output Mapping	מיפוי פלט
+	Outside	בחוץ
+	Outside Color	צבע חיצוני
+	Overflow	גלישה
+	Overlay	שכבת-על
+	Overshoot	חריגה
+	Page Peel	קילוף דף
+	Page Scroll	גלילת דף
+	Page Turn	הפיכת דף
+	Paint Bucket	דלי צבע
+	Paint On Black	צביעה על שחור
+	Paint On Original Image	צביעה על התמונה המקורית
+	Paint On Transparent	צביעה על רקע שקוף
+	Paint On White	צביעה על לבן
+	Paint Style	סגנון צביעה
+	Paint Surface	משטח צביעה
+	Pan (Y Axis)	הזזה אנכית (ציר Y)
+	Panel Wipe	מחיקת לוחות
+	Panels	לוחות
+	Panner - Ambisonics	פאנר – אמביסוניקס
+	Parade	פרייד
+	Parade (RGB)	פרייד (RGB)
+	Parametric Equalizer	אקולייזר פרמטרי
+	Passband Ripple	אדוות בפס המעבר
+	Path	נתיב
+	Path Points	נקודות הנתיב
+	Pause Media Encoder queue during playback	השהיית התור של Media Encoder במהלך ההשמעה
+	Peak Frequency	תדר השיא
+	Peak Gain	הגברת השיא
+	Pedestal	פדסטל
+	Pentagon	מחומש
+	Per line	לכל שורה
+	Percent Blur	אחוז טשטוש
+	Perspective	פרספקטיבה
+	Phase Difference	הפרש פאזה
+	Phaser	פייזר
+	Phone Call	שיחת טלפון
+	Phosphor	פוספור
+	Phosphor Color	צבע הפוספור
+	Photocopy	צילום מסמך
+	Photocopy Color	צבע צילום המסמך
+	Pillow	כרית
+	Pin All	נעילת הכול
+	Pin Horizontal	נעילה אופקית
+	Pin Light	אור נעיצה
+	Pin Vertical	נעילה אנכית
+	Pinning	נעילה
+	Pitch Shifter	מחליף גובה צליל
+	Plate	צלחת
+	Plateau Wipe	מחיקת רמה
+	Plateaus	רמות
+	Plates	צלחות
+	Play after rendering previews	השמעה לאחר עיבוד תצוגות מקדימות
+	Play audio while scrubbing in Source and Program Monitors	השמעת אודיו בעת גרירה בצגי המקור והתוכנית
+	Playback	השמעה
+	Playhead position determines trim monitor loop playback	מיקום ראש ההשמעה קובע את השמעת הלולאה בצג החיתוך
+	Plugins	תוספים
+	Podcast Voice	קול לפודקאסט
+	Point 1	נקודה 1
+	Point 1 Color	צבע נקודה 1
+	Point 1 Latitude	קו רוחב של נקודה 1
+	Point 1 Longitude	קו אורך של נקודה 1
+	Point 2	נקודה 2
+	Point 2 Color	צבע נקודה 2
+	Point 2 Latitude	קו רוחב של נקודה 2
+	Point 2 Longitude	קו אורך של נקודה 2
+	Point 3	נקודה 3
+	Point 3 Color	צבע נקודה 3
+	Point 3 Latitude	קו רוחב של נקודה 3
+	Point 3 Longitude	קו אורך של נקודה 3
+	Point 4	נקודה 4
+	Point 5	נקודה 5
+	Point 6	נקודה 6
+	Point 7	נקודה 7
+	Point 8	נקודה 8
+	Points	נקודות
+	Policy	מדיניות
+	Pop Motion	תנועת פופ
+	Portuguese	פורטוגזית
+	Position & Rotation	מיקום וסיבוב
+	Position Amount	כמות המיקום
+	Position, Scale & Rotation	מיקום, קנה מידה וסיבוב
+	Position, Scale, Rotation	מיקום, קנה מידה, סיבוב
+	Posterize	פוסטריזציה
+	Posterize Time	פוסטריזציה של זמן
+	Pre-Delay	השהיה מוקדמת
+	Prefix	קידומת
+	Presence Lift	הדגשת נוכחות
+	Preserve Luminosity	שמור על בהירות אור
+	Preserve Scale	שמירה על קנה המידה
+	ProcAmp	ProcAmp
+	Projecting cap	קצה בולט
+	Projects	פרויקטים
+	Pull Motion	תנועת משיכה
+	Pulls highlights and whites down	מוריד הארות ולבנים
+	Push	דחיפה
+	Push (Legacy)	דחיפה (גרסה ישנה)
+	Q	Q
+	RAM reserved for other applications	זיכרון RAM שמור ליישומים אחרים
+	RGB	RGB
+	RGB Split	פיצול RGB
+	RGB-White	RGB-לבן
+	Radial	רדיאלי
+	Radial Blur	טשטוש רדיאלי
+	Radial Ramp	מעבר צבע רדיאלי
+	Radial Wipe	מחיקה רדיאלית
+	Radial Wipe (Legacy)	מחיקה רדיאלית (גרסה ישנה)
+	Radio Announcer	קריין רדיו
+	Radio Voice	קול רדיו
+	Radius	רדיוס
+	Ramp	מעבר צבע
+	Ramp Shape	צורת מעבר הצבע
+	Random	אקראי
+	Random Seed	זרע אקראיות
+	Range	טווח
+	Ray	קרן
+	Ray Color	צבע הקרן
+	Ray Length	אורך הקרן
+	Rays	קרניים
+	Rays Only	קרניים בלבד
+	Read	קריאה
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	טשטוש אדום
+	Red Curve	עקומה אדומה
+	Red Offset	היסט אדום
+	Red Power	עוצמה אדומה
+	Red Slope	שיפוע אדום
+	Red-Blue	אדום-כחול
+	Red-Const	אדום-קבוע
+	Red-Green	אדום-ירוק
+	Red-Red	אדום-אדום
+	Reduce Axis	הפחתת ציר
+	Reduce Interlace Flicker	הפחתת הבהוב שזירה
+	Reflected	מוחזר
+	Reflection Angle	זווית ההשתקפות
+	Reflection Center	מרכז ההשתקפות
+	Refraction	שבירה
+	Reframe Offset	היסט מסגור מחדש
+	Reframe Zoom	זום מסגור מחדש
+	Refresh growing Files Every	רענון קבצים שגדלים כל
+	Relaxed	רגוע
+	Release Time	זמן שחרור
+	Relief	בליט
+	Remaining	נותר
+	Remove Fringe	הסרת שוליים
+	Render Edit in Audition files to:	עיבוד עריכה בקובצי Audition אל:
+	Render audio when rendering video	עיבוד אודיו בעת עיבוד וידאו
+	Repair	תיקון
+	Repeat Edge Pixels	חזרה על פיקסלי הקצה
+	Replace Color	החלפת צבע
+	Replace With Clip From Source Monitor	החלפה בקליפ מצג המקור
+	Replicate	שכפול
+	Responsive Design - Position	עיצוב רספונסיבי - מיקום
+	Responsive Design - Time	עיצוב רספונסיבי - זמן
+	Restore open sequences when opening projects	שחזור רצפים פתוחים בעת פתיחת פרויקטים
+	Result	תוצאה
+	Retro	רטרו
+	Reveal Nested Sequence	חשיפת הרצף המקונן
+	Reveal Original Image	חשיפת התמונה המקורית
+	Reveal in Project	חשיפה בפרויקט
+	Reverb Amount	כמות הדהוד
+	Reverse	הפוך
+	Right - Left	ימין - שמאל
+	Right - Right	ימין - ימין
+	Right channel to device output	ערוץ ימין ליציאת ההתקן
+	Right to left	מימין לשמאל
+	Ripple trim adds edits to keep both sides of trim in sync	חיתוך גלישה מוסיף עריכות כדי לשמור על סנכרון בין שני צדי החיתוך
+	Roll (Z Axis)	גלגול (ציר Z)
+	Room Size	גודל החדר
+	Rotation Amount	כמות הסיבוב
+	Roughen	חספוס
+	Roughen Color	צבע החספוס
+	Roughen Edges	חספוס קצוות
+	Round cap	קצה עגול
+	Round join	חיבור עגול
+	Rounded Crop	חיתוך מעוגל
+	Rows	שורות
+	Russian	רוסית
+	Rusty	חלוד
+	Rusty Color	צבע חלודה
+	SFX	אפקטי קול
+	Sample Rate	קצב דגימה
+	Saturation at 50 %	רוויה ב-50%
+	Save .cfa and .pek media cache files next to original media files when possible	שמירת קובצי מטמון המדיה (.cfa ו-.pek) לצד קובצי המדיה המקוריים כשאפשר
+	Scale (Degrees)	קנה מידה (מעלות)
+	Scale Amount	כמות קנה המידה
+	Scale From	קנה מידה מ
+	Scale Height	גובה קנה המידה
+	Scale Match	התאמת קנה מידה
+	Scale To	קנה מידה אל
+	Scale Width	רוחב קנה המידה
+	Scale to frame size	קנה מידה לגודל הפריים
+	Scan Lines	שורות סריקה
+	Scene	סצנה
+	Scientific Filter	פילטר מדעי
+	Scratch disk location for Captured Audio	מיקום דיסק העבודה להקלטות אודיו
+	Screen	מסך
+	Seconds	שניות
+	Segments	מקטעים
+	Semi-tones	חצאי טונים
+	Sequence Name	שם הרצף
+	Sequence Timecode	קוד זמן של הרצף
+	Set focus on the Timeline when performing Insert/Overwrite edits	העברת המיקוד לציר הזמן בעת עריכות הוספה/דריסה
+	Set to frame size	הגדרה לגודל הפריים
+	Setting	הגדרה
+	Settings	הגדרות
+	Shadow Angle	זווית הצל
+	Shadow Blue Balance	איזון כחול בצללים
+	Shadow Blur	טשטוש הצל
+	Shadow Color	צבע הצל
+	Shadow Distance	מרחק הצל
+	Shadow Green Balance	איזון ירוק בצללים
+	Shadow Only	צל בלבד
+	Shadow Opacity	אטימות צל
+	Shadow Red Balance	איזון אדום בצללים
+	Shadow Size	גודל הצל
+	Shadow Tint	גוון הצללים
+	Shadows Lightness	בהירות הצללים
+	Shake	רעד
+	Shape Dissolve	מעבר צורה
+	Shape Flow	זרימת צורות
+	Shape Size	גודל הצורה
+	Shapes	צורות
+	Shard Size	גודל הרסיסים
+	Sharp Colors	צבעים חדים
+	Sharpen Amount	מידת חידוד
+	Shift Center To	הזזת המרכז אל
+	Shift clips that overlap trim point during ripple trimming	הזזת קליפים החופפים לנקודת החיתוך בעת חיתוך גלישה
+	Shot	שוט
+	Show "Project:" and "Bin:" in Project panel tab	הצגת "פרויקט:" ו-"סל:" בלשונית לוח הפרויקט
+	Show Clip Mismatch Warning dialog	הצגת חלון אזהרת אי-התאמה של קליפ
+	Show Event Indicator	הצגת מחוון אירועים
+	Show Focus Area	הצגת אזור המיקוד
+	Show Home	הצגת דף הבית
+	Show Mask Tracker Preview	הצגת תצוגה מקדימה של מעקב המסכה
+	Show Only Noise	הצגת הרעש בלבד
+	Show Open Dialog	הצגת חלון הפתיחה
+	Show Project Load Error Dialog	הצגת חלון שגיאת טעינת פרויקט
+	Show Rich Tool Tips	הצגת הסברים מורחבים
+	Show Tool Tips	הצגת הסברים
+	Show Workspace Reset Warning dialog on double click	הצגת חלון אזהרת איפוס סביבת העבודה בלחיצה כפולה
+	Show system compatibility issues at startup	הצגת בעיות תאימות מערכת בעת ההפעלה
+	Shrink	כיווץ
+	Shutter Angle	זווית תריס
+	Similarity	דמיון
+	Simple Notch Filter	פילטר חריץ פשוט
+	Simple Parametric EQ	אקולייזר פרמטרי פשוט
+	Simple Text	טקסט פשוט
+	Single-band Compressor	מדחס חד-פס
+	Sinusoidal	סינוסואידלי
+	Skew	הטיה
+	Skew Axis	ציר ההטיה
+	Slats	פסים
+	Slice	פרוסה
+	Slices	פרוסות
+	Slide	החלקה
+	Slide (Legacy)	החלקה (גרסה ישנה)
+	Slope	שיפוע
+	Slow	איטי
+	Slower Motion	תנועה איטית יותר
+	Small Room	חדר קטן
+	Smart Limit	הגבלה חכמה
+	Smart Tools	כלים חכמים
+	Smart quotes	מירכאות חכמות
+	Smooth	חלק
+	Smooth Motion	תנועה חלקה
+	Smooth Scroll	גלילה חלקה
+	Smoothness	חלקות
+	Snap playhead in Timeline when Snap is enabled	הצמדת ראש ההשמעה בציר הזמן כשההצמדה פעילה
+	Soft	רך
+	Soft Clamp	הגבלה רכה
+	Soft Edges (Best Quality)	קצוות רכים (איכות מיטבית)
+	Soft Light	אור רך
+	Soft Wipe	מחיקה רכה
+	Soften Harshness	הפחתת חריפות
+	Softness	רכות
+	Solarize	סולריזציה
+	Solid Colors	צבעים אחידים
+	Source Point	נקודת מקור
+	Source Text	טקסט מקור
+	Spacer	מרווח
+	Spanish	ספרדית
+	Speaker Angle	זווית הרמקול
+	Speaker Labeling	תיוג רמקולים
+	Special	מיוחד
+	Special Effects	אפקטים מיוחדים
+	Speech model	מודל דיבור
+	Speed	מהירות
+	Spherize	כדוריות
+	Spiky	דוקרני
+	Spill	זליגה
+	Spill Suppression	דיכוי זליגה
+	Spin	סיבוב
+	Spin Direction	כיוון הסיבוב
+	Spin Motion	תנועת סיבוב
+	Split	פיצול
+	Split (Legacy)	פיצול (גרסה ישנה)
+	Spotlight	זרקור
+	Spread	פיזור
+	Spring Motion	תנועת קפיץ
+	Square	ריבוע
+	Square (Width Only)	ריבוע (רוחב בלבד)
+	Square 1:1	ריבוע 1:1
+	Stabilization	ייצוב
+	Stabilize Only	ייצוב בלבד
+	Stabilize, Crop	ייצוב, חיתוך
+	Stabilize, Crop, Auto-scale	ייצוב, חיתוך, קנה מידה אוטומטי
+	Stabilize, Synthesize Edges	ייצוב, יצירת קצוות
+	Stages	שלבים
+	Star	כוכב
+	Star Wipe	מחיקת כוכב
+	Start Angle	זווית ההתחלה
+	Start Color	צבע ההתחלה
+	Start Point	נקודת ההתחלה
+	Start at 0	התחלה ב-0
+	Start at 1	התחלה ב-1
+	Start of Ramp	תחילת מעבר הצבע
+	Start with an Empty Project	התחלה עם פרויקט ריק
+	Starting Intensity	עוצמת ההתחלה
+	Static Plates	צלחות סטטיות
+	Step forward/back many	צעד קדימה/אחורה מספר רב
+	Stereo Expand	הרחבת סטריאו
+	Stereo Expander	מרחיב סטריאו
+	Stereo Imagery	דימוי סטריאו
+	Stereo Media	מדיה סטריאו
+	Stereo Phasing	פייזינג סטריאו
+	Stereoscopic - Over/Under	סטריאוסקופי – מעל/מתחת
+	Stereoscopic - Side by Side	סטריאוסקופי – זה לצד זה
+	Still	סטילס
+	Still Image Default Duration	משך ברירת המחדל של תמונת סטילס
+	Stone Church	כנסיית אבן
+	Stopband Attenuation	הנחתה בפס העצירה
+	Straight Color	צבע ישר
+	Strength	עוצמה
+	Stretch	מתיחה
+	Stretch Gradient to Fit	מתיחת מעבר הצבע להתאמה
+	Stretch Map to Fit	מתיחת המפה להתאמה
+	Stretch Width or Height	מתיחת הרוחב או הגובה
+	Stretch Wipe	מחיקה במתיחה
+	Stretch to Fit Frame	מתיחה להתאמה לפריים
+	Stripe	פס
+	Stripes	פסים
+	Strobe Color	צבע הסטרובוסקופ
+	Strobe Duration (secs)	משך הסטרובוסקופ (שניות)
+	Strobe Light	אור סטרובוסקופי
+	Strobe Period (secs)	מחזור הסטרובוסקופ (שניות)
+	Stroke 2 Color	צבע קו המתאר השני
+	Stroke 2 Type	סוג קו המתאר השני
+	Stroke 2 Width	רוחב קו המתאר השני
+	Stroke Angle	זווית הקו
+	Stroke Color	צבע קו המתאר
+	Stroke Density	צפיפות הקווים
+	Stroke Length	אורך הקו
+	Stroke Length (secs)	אורך הקו (שניות)
+	Stroke Only	קו מתאר בלבד
+	Stroke Randomness	אקראיות הקווים
+	Stroke Type	סוג קו המתאר
+	Stroke Width	רוחב קו המתאר
+	Stroke line cap	קצה קו המתאר
+	Stroke line join	חיבור קו המתאר
+	Studio Reverb	הדהוד אולפן
+	Stylize	סטיילייז
+	Subclip End	סוף התת-קליפ
+	Subclip Start	תחילת התת-קליפ
+	Subspace Warp	עיוות תת-מרחב
+	Subtitle	כתובית
+	Subtract	חיסור
+	Sum multichannel outputs to mono in Source Monitor	סכימת יציאות רב-ערוציות למונו בצג המקור
+	Super Narrow	צר במיוחד
+	Surface Gloss	ברק המשטח
+	Surface Material	חומר המשטח
+	Surround Reverb	הדהוד סראונד
+	Swap	החלפה
+	Swap Channels	החלפת ערוצים
+	Swivel	סיבוב על ציר
+	Synthetic	סינתטי
+	TV Power	כיבוי טלוויזיה
+	Tape	קלטת
+	Tape Name	שם הקלטת
+	Tape/Tube	קלטת/שפופרת
+	Target Aspect	יחס גובה-רוחב יעד
+	Target Color	צבע יעד
+	Target Field of View	שדה ראייה יעד
+	Target Loudness	עוצמת שמע יעד
+	Teal & Orange	טורקיז וכתום
+	Telephone	טלפון
+	Teletext	טלטקסט
+	Template Properties	מאפייני התבנית
+	Text Animator	אנימטור טקסט
+	Text Color	צבע הטקסט
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	מטמון המדיה מכיל תצוגות מקדימות מעובדות של פרויקטים שלא נשמרו וקבצים אחרים ש-Toma יכולה ליצור מחדש. מחיקתם בטוחה תמיד; Toma בונה אותם מחדש לפי הצורך.
+	Thickness	עובי
+	Tile Gradient	מעבר צבע מרוצף
+	Tilt	הטיה
+	Tilt (X Axis)	הטיה (ציר X)
+	Time	זמן
+	Time and Pitch	זמן וגובה צליל
+	Timecode Conversion	המרת קוד זמן
+	Timeline Mouse Scrolling	גלילה בעכבר בציר הזמן
+	Timeline Playback Auto-Scrolling	גלילה אוטומטית בהשמעה בציר הזמן
+	Tint Color	צבע הגוון
+	To	עד
+	Tolerance	סובלנות
+	Tone	טון
+	Top Center	מרכז למעלה
+	Top Left	שמאל למעלה
+	Top Right	ימין למעלה
+	Touch	מגע
+	Track Matte Key	מפתח מסכת מסלול
+	Transcription	תמלול
+	Transcription preferences	העדפות תמלול
+	Transform	שינוי צורה
+	Transformers	טרנספורמרים
+	Transience	חולפות
+	Transition Completion	השלמת המעבר
+	Transition Softness	רכות המעבר
+	Transparency	שקיפות
+	Trash	אשפה
+	Travel Motion	תנועת מסע
+	Treble	גבהים
+	Triangle	משולש
+	Trim	חיתוך
+	Tube	שפופרת
+	Tube-modeled Compressor	מדחס מבוסס מודל שפופרת
+	Tubular	צינורי
+	Turbulent	טורבולנטי
+	Turbulent Displace	עקירה טורבולנטית
+	Turbulent Sharp	טורבולנטי חד
+	Turbulent Smooth	טורבולנטי חלק
+	Turbulent Smoother	מחליק טורבולנציה
+	Tweed	טוויד
+	Twirl	סחרור
+	Twirl (Legacy)	סחרור (גרסה ישנה)
+	Twirl Center	מרכז הסחרור
+	Twirl Radius	רדיוס הסחרור
+	Twist	פיתול
+	Twist Smoother	מחליק פיתול
+	Typewriter	מכונת כתיבה
+	Ultra Key	Ultra Key
+	Uniform Scale	קנה מידה אחיד
+	Uniform Spacing	ריווח אחיד
+	Unsharp Mask	Unsharp Mask
+	Update it at least every	עדכון לפחות כל
+	Update timeline dynamically during ripple edits.	עדכון דינמי של ציר הזמן במהלך עריכות גלישה.
+	Upper Frequency	תדר עליון
+	Upper Left	שמאל למעלה
+	Upper Right	ימין למעלה
+	Use Color Noise	שימוש ברעש צבע
+	Use End Color	שימוש בצבע הסיום
+	Use File	שימוש בקובץ
+	Use Glow Color	שימוש בזוהר צבעוני
+	Use Media Source	שימוש במקור המדיה
+	Use Tint Color	שימוש בצבע הגוון
+	Utility	כלי עזר
+	VHS Damage	נזק VHS
+	VR Blur	טשטוש VR
+	VR Chroma Leaks	דליפות כרומה VR
+	VR Chromatic Aberrations	סטיות כרומטיות VR
+	VR Color Gradients	מעברי צבע VR
+	VR De-Noise	הפחתת רעש VR
+	VR Digital Glitch	גליץ' דיגיטלי VR
+	VR Fractal Noise	רעש פרקטלי VR
+	VR Glow	זוהר VR
+	VR Gradient Wipe	מחיקת מעבר צבע VR
+	VR Iris Wipe	מחיקת קשתית VR
+	VR Light Leaks	דליפות אור VR
+	VR Light Rays	קרני אור VR
+	VR Mobius Zoom	זום מביוס VR
+	VR Plane to Sphere	ממישור לכדור VR
+	VR Projection	היטל VR
+	VR Random Blocks	בלוקים אקראיים VR
+	VR Rotate Sphere	סיבוב כדור VR
+	VR Sharpen	חידוד VR
+	VR Spherical Blur	טשטוש כדורי VR
+	Validate Content Credentials on import	אימות פרטי היוצר (Content Credentials) בעת הייבוא
+	Vectorscope (YUV)	וקטורסקופ (YUV)
+	Vectorscope + Waveform YC	וקטורסקופ + צורת גל YC
+	Vectorscope HLS	וקטורסקופ HLS
+	Vectorscope YUV	וקטורסקופ YUV
+	Venetian Blinds	תריסי ונציה
+	Vertical 4:5	אנכי 4:5
+	Vertical 9:16	אנכי 9:16
+	Vertical Alignment	יישור אנכי
+	Vertical Blocks	בלוקים אנכיים
+	Vertical Decentering	מרכוז אנכי
+	Vertical Displacement	היסט אנכי
+	Vertical Flip	היפוך אנכי
+	Vertical Margin	שוליים אנכיים
+	Very Narrow	צר מאוד
+	Video 1	וידאו 1
+	Video 2	וידאו 2
+	Video 3	וידאו 3
+	Video 4	וידאו 4
+	Video 5	וידאו 5
+	Video 6	וידאו 6
+	Video 7	וידאו 7
+	Video 8	וידאו 8
+	Video Codec	מקודד וידאו
+	Video Duration	משך הווידאו
+	Video Effects	אפקטי וידאו
+	Video In Point	נקודת כניסה של הווידאו
+	Video Info	מידע על הווידאו
+	Video Limiter	מגביל וידאו
+	Video Out Point	נקודת יציאה של הווידאו
+	Video Transition Default Duration	משך ברירת המחדל של מעברי וידאו
+	Video Transitions	מעברי וידאו
+	Video Usage	שימוש בווידאו
+	Vignette	וינייט
+	Vivid Light	אור עז
+	Vocal Booth	תא הקלטה
+	Vocal Enhancer	משפר קול
+	Voice	קול
+	Voice in a Hall	קול באולם
+	Volumetric Rays	קרני נפח
+	Warm Film	פילם חם
+	Warm Room	חדר חם
+	Warm Voice	קול חם
+	Warm print stock with gentle roll-off	תדפיס חם עם דעיכה עדינה
+	Warm, soft late-afternoon light	אור רך וחם של סוף אחר הצהריים
+	Warning	אזהרה
+	Warp Stabilizer	Warp Stabilizer
+	Wave	גל
+	Wave Height	גובה הגל
+	Wave Speed	מהירות הגל
+	Wave Warp	עיוות גל
+	Wave Width	רוחב הגל
+	Waveform	צורת גל
+	Waveform (Luma)	צורת גל (בהירות)
+	Waveform (RGB)	צורת גל (RGB)
+	Wavelength	אורך גל
+	Wet	רטוב
+	Wet Out	יציאה רטובה
+	When Opening a Project	בעת פתיחת פרויקט
+	Whip	שוט
+	Whip (Legacy)	שוט (גרסה ישנה)
+	Whisper base (balanced)	Whisper base (מאוזן)
+	Whisper small (most accurate)	Whisper small (המדויק ביותר)
+	Whisper tiny (fastest)	Whisper tiny (המהיר ביותר)
+	White	לבן
+	White Input Level	רמת קלט לבן
+	White Is High	לבן הוא גבוה
+	Wide Outdoor	חוץ רחב
+	Widener	מרחיב סטריאו
+	Width	רוחב
+	Wiggle	ריצוד
+	Wipe	מחיקה
+	Wipe Angle	זווית המחיקה
+	Wonder Glow	Wonder Glow
+	Wrap Back	גלישה לאחור
+	Write	כתיבה
+	Write XMP ID to files on import	כתיבת מזהה XMP לקבצים בעת הייבוא
+	Write clip markers to XMP	כתיבת סמני קליפ ל-XMP
+	Write-on	כתיבה הדרגתית
+	X Rotation	סיבוב ב-X
+	Y Rotation	סיבוב ב-Y
+	YC	YC
+	YC no Chroma	YC ללא כרומה
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	הארות צהבהבות-ירקרקות וצללים בעלי גוון כחול מעקומות ערוצים צולבות
+	Z Position	מיקום Z
+	Z Rotation	סיבוב ב-Z
+	Zoom	זום
+	Zoom Amount	כמות הזום
+	Zoom Blur	טשטוש זום
+	Zoom Strength	עוצמת הזום
+	days	ימים
+	frames	פריימים
+	milliseconds	אלפיות שנייה
+	minute(s)	דקות
+	second(s)	שניות
+	seconds	שניות
+	AAF…	AAF…
+	Audio…	אודיו…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	צבע…
+	EDL…	EDL…
+	Edit Workspaces…	עריכת סביבות עבודה…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	כללי…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	שמירת שינויים בסביבת עבודה זו
+	Save as New Workspace…	שמירה כסביבת עבודה חדשה…
+	Create Search Bin	יצירת סל חיפוש
+	Edit Offline File	עריכת קובץ לא מקוון
+	Source Settings	הגדרות מקור
+	Update Metadata	עדכון מטא-נתונים
+	Automate To Sequence	אוטומציה לרצף
+	Scene Edit Detection	זיהוי חיתוכי סצנה
+	Analyze	ניתוח
+	Normalize Mix Track	נרמול מסלול המיקס
+	Simplify Sequence	פישוט רצף
+	Simplify	פישוט
+	Transcribe Sequence	תמלול הרצף
+	Save as Template	שמירה כתבנית
+	Flash Cue Marker	סמן רמז של Flash
+	System Compatibility Report	דוח תאימות מערכת
+	no GPU adapter: the CPU compositor is used	אין מתאם GPU: משתמשים במרכיב ה-CPU
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	פרויקט Toma
+	{name} Selection.toma	{name} Selection.toma
+	{name} (Simplified)	{name} (פושט)
+	Find in:	חיפוש ב:
+	Find:	חיפוש:
+	Search:	חיפוש:
+	Clip Names and Markers	שמות קליפים וסמנים
+	Match:	התאמה:
+	All	הכול
+	Any	כלשהו
+	Case Sensitive	תלוי רישיות
+	Scratch Disks	דיסקי עבודה
+	Ingest Settings	הגדרות קליטה
+	Captured and Generated:	שנקלט ונוצר:
+	Video Previews:	תצוגות מקדימות של וידאו:
+	Audio Previews:	תצוגות מקדימות של אודיו:
+	Project Auto Save:	שמירה אוטומטית של הפרויקט:
+	Same as Project	כמו הפרויקט
+	Path: {path}	נתיב: {path}
+	Transcode	המרת קידוד
+	Copy and Create Proxies	העתקה ויצירת פרוקסי
+	Action:	פעולה:
+	Destination:	יעד:
+	Next to the media	ליד המדיה
+	Video Rendering and Playback	עיבוד והשמעה של וידאו
+	Renderer:	מעבד תמונה:
+	Display Format:	פורמט תצוגה:
+	Milliseconds	אלפיות שנייה
+	Capture	הקלטה
+	Capture Format:	פורמט הקלטה:
+	Action and Title Safe Areas	אזורים בטוחים לפעולה ולכותרות
+	Title Safe Area	אזור בטוח לכותרות
+	Action Safe Area	אזור בטוח לפעולה
+	Total Duration	משך כולל
+	Average Data Rate	קצב נתונים ממוצע
+	Colour	צבע
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · ‏{rate} הרץ · {n} ערוצים
+	Media Name:	שם המדיה:
+	Scene:	סצנה:
+	Shot/Take:	שוט/טייק:
+	Log Note:	הערת יומן:
+	Codec: {codec}	קודק: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	לכתוב את המטא-נתונים של הקליפים שנבחרו ({n}) לקובצי XMP לצד המדיה שלהם?
+	Existing XMP files written by other applications are left unchanged.	קובצי XMP קיימים שנכתבו על ידי יישומים אחרים נשארים ללא שינוי.
+	To {name}	אל {name}
+	Ordering:	סדר:
+	Sort Order	סדר מיון
+	Selection Order	סדר הבחירה
+	Placement:	מיקום:
+	Sequentially	ברצף
+	At Unnumbered Markers	בסמנים לא ממוספרים
+	Method:	שיטה:
+	Insert Edit	עריכת הוספה
+	Overwrite Edit	עריכת דריסה
+	Clip Overlap:	חפיפת קליפים:
+	Frames per Still:	פריימים לכל תמונת סטילס:
+	Transitions	מעברים
+	Apply Default Audio Transition	החלת מעבר האודיו המוגדר כברירת מחדל
+	Apply Default Video Transition	החלת מעבר הווידאו המוגדר כברירת מחדל
+	Ignore Options	התעלמות מאפשרויות
+	Ignore Audio	התעלמות מאודיו
+	Ignore Video	התעלמות מווידאו
+	Apply a cut at each detected cut point	החלת חיתוך בכל נקודת חיתוך שזוהתה
+	Create a bin of subclips from each detected cut point	יצירת סל של תת-קליפים מכל נקודת חיתוך שזוהתה
+	Create a clip marker at each detected cut point	יצירת סמן קליפ בכל נקודת חיתוך שזוהתה
+	Sensitivity:	רגישות:
+	Normalize Mix Track to:	נרמול מסלול המיקס אל:
+	Disabled clips	קליפים מושבתים
+	Empty tracks	מסלולים ריקים
+	Gaps	רווחים
+	Video effects	אפקטי וידאו
+	Audio effects	אפקטי אודיו
+	Text (graphics and captions)	טקסט (גרפיקה וכתוביות)
+	Clips	קליפים
+	Move clips to the lowest track possible	העברת קליפים למסלול הנמוך ביותר האפשרי
+	Keep:	שמירה:
+	Video and Audio	וידאו ואודיו
+	Video Only	וידאו בלבד
+	Audio Only	אודיו בלבד
+	Language:	שפה:
+	Audio on track {t}	אודיו במסלול {t}
+	Audio analysis:	ניתוח אודיו:
+	Recognize when different speakers are talking	זיהוי מתי דוברים שונים מדברים
+	Template Name:	שם התבנית:
+	Comments:	הערות:
+	 (unavailable)	(לא זמין)
+	Decoders	מפענחים
+	Containers	מכלים
+	Export formats	פורמטי ייצוא
+	Match {n} of {total}	התאמה {n} מתוך {total}
+	Saved template {path}	התבנית נשמרה ב-{path}
+	Scene Edit Detection: analysing in the background (see Progress)	זיהוי חיתוכי סצנה: מנתח ברקע (ראו התקדמות)
+	Delete Search Bin	מחיקת סל חיפוש
+	 (removed from {list})	(הוסר מ-{list})
+	{key} can't be used as a shortcut	לא ניתן להשתמש ב-{key} כקיצור מקלדת
+	Keyboard Shortcuts	קיצורי מקלדת
+	{active} (modified)	{active} (שונה)
+	Loaded “{name}”	"{name}" נטען
+	My Shortcuts	הקיצורים שלי
+	Deleted preset “{active}”	ההגדרה המוגדרת מראש "{active}" נמחקה
+	Export…	ייצוא…
+	Exported to {path}	יוצא אל {path}
+	Export: no file chosen (agents: shortcuts.export {path})	ייצוא: לא נבחר קובץ (לסוכנים: shortcuts.export {path})
+	Imported “{name}”	"{name}" יובא
+	Import: no file chosen (agents: shortcuts.import {path})	ייבוא: לא נבחר קובץ (לסוכנים: shortcuts.import {path})
+	Keyboard: US (macOS)	מקלדת: US (macOS)
+	Keyboard: US	מקלדת: US
+	Save preset as:	שמירת ההגדרה המוגדרת מראש בשם:
+	Commands:	פקודות:
+	{panel} Panel	לוח {panel}
+	Application shortcuts work whatever panel has focus	קיצורי היישום פועלים בכל לוח שבו המיקוד
+	Panel shortcuts override application shortcuts while that panel has focus	קיצורי הלוח גוברים על קיצורי היישום כשהמיקוד בלוח זה
+	Modifier held / selected	מקש שינוי לחוץ / נבחר
+	Search commands or keys	חיפוש פקודות או מקשים
+	Selected: {command}	נבחר: {command}
+	Command	פקודה
+	Shortcut	קיצור
+	Type a shortcut… (Esc cancels)	הקלידו קיצור… (Esc מבטל)
+	Add another shortcut	הוספת קיצור נוסף
+	No matching commands	אין פקודות תואמות
+	Key:	מקש:
+	Modifiers	מקשי שינוי
+	Nothing is assigned to this key	לא הוקצה דבר למקש זה
+	Click a key on the keyboard to see its shortcuts	לחצו על מקש במקלדת כדי לראות את הקיצורים שלו
+	Assign {key} to {command}	הקצאת {key} ל-{command}
+	Conflict: {key} is assigned to {commands} ({ctx})	התנגשות: {key} מוקצה ל-{commands} ({ctx})
+	 and 	ו-
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	לחצו על תא הקיצור של פקודה והקישו מקשים כדי להקצות אותו; + מוסיף קיצור נוסף.
+	Cleared {n} shortcut(s) of {command}	נוקו {n} קיצורים של {command}
+	No export preset named `{name}`	אין הגדרת ייצוא מוגדרת מראש בשם `{name}`
+	Open a sequence to export	פתחו רצף לייצוא
+	Destinations	יעדים
+	Media File	קובץ מדיה
+	Queue ({n})	תור ({n})
+	Send exports here with Send to Queue, then start the queue.	שלחו לכאן ייצואים באמצעות "שליחה לתור", ואז התחילו את התור.
+	Ready	מוכן
+	Encoding {n}%	מקודד {n}%
+	Start Queue	התחלת התור
+	Stop	עצירה
+	Clear Finished	ניקוי שהסתיימו
+	Not supported by Toma's encoders yet	עדיין לא נתמך במקודדים של Toma
+	Sequence name	שם הרצף
+	Folder	תיקייה
+	Preset	הגדרה מוגדרת מראש
+	More presets…	הגדרות מוגדרות מראש נוספות…
+	Multiplexer	מרבב
+	The sequence has no caption track.	לרצף אין מסלול כתוביות.
+	Export Options	אפשרויות ייצוא
+	Burn Captions Into Video	צריבת כתוביות בווידאו
+	Create Sidecar File	יצירת קובץ נלווה
+	File Format	פורמט קובץ
+	SubRip Subtitle (.srt)	כתוביות SubRip ‏(.srt)
+	WebVTT (.vtt)	WebVTT ‏(.vtt)
+	Title	כותרת
+	Creator	יוצר
+	Copyright	זכויות יוצרים
+	Image	תמונה
+	Frame Size	גודל פריים
+	Match Source	התאמה למקור
+	Field Order	סדר שדות
+	Aspect	יחס גובה-רוחב
+	Profile	פרופיל
+	Bitrate Encoding	קידוד קצב סיביות
+	Target Bitrate	קצב סיביות יעד
+	Adaptive ({bpp} bits per pixel)	אדפטיבי ({bpp} סיביות לפיקסל)
+	Maximum Bitrate	קצב סיביות מרבי
+	Quality (CRF)	איכות (CRF)
+	Key Frame Distance	מרחק בין פריימי מפתח
+	Quality	איכות
+	Render at Maximum Depth	עיבוד בעומק המרבי
+	Use Maximum Render Quality	שימוש באיכות העיבוד המרבית
+	Export Audio	ייצוא אודיו
+	Audio Format	פורמט אודיו
+	Uncompressed (PCM)	ללא דחיסה (PCM)
+	Match Source ({seq_sr} Hz)	התאמה למקור ({seq_sr} הרץ)
+	Channels	ערוצים
+	Audio Bitrate	קצב סיביות של האודיו
+	Sample Size	גודל דגימה
+	16 bit	16 סיביות
+	24 bit	24 סיביות
+	32 bit	32 סיביות
+	32 bit float	32 סיביות נקודה צפה
+	FLAC stores whole-number samples only	FLAC שומר דגימות של מספרים שלמים בלבד
+	MXF export writes integer PCM only	ייצוא MXF כותב PCM של מספרים שלמים בלבד
+	Size / Opacity	גודל / אטימות
+	Image Overlay	שכבת תמונה
+	PNG or JPEG file	קובץ PNG או JPEG
+	Name Overlay	שכבת שם
+	Timecode Overlay	שכבת קוד זמן
+	Luma Min / Max	בהירות מינימלית / מרבית
+	Loudness Normalization	נרמול עוצמת שמע
+	True Peak Limit	מגבלת שיא אמיתי
+	Audio only	אודיו בלבד
+	Scaling	קנה מידה
+	Scale To Fit	התאמת קנה מידה
+	Scale To Fill	קנה מידה למילוי
+	Stretch To Fill	מתיחה למילוי
+	Summary	סיכום
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	רצף, {w}x{h}, {fps} פריימים לשנייה, {rate} הרץ
+	Estimated file size: {size}	גודל קובץ משוער: {size}
+	Send to Queue	שליחה לתור
+	Exporting {path}	מייצא את {path}
+	Added to the export queue	נוסף לתור הייצוא
+	Preset Manager	מנהל ערכות קבועות מראש
+	Search presets	חיפוש הגדרות מוגדרות מראש
+	Favorites only	מועדפים בלבד
+	Show in the Preset menu	הצגה בתפריט ההגדרות המוגדרות מראש
+	User	משתמש
+	Save current settings as:	שמירת ההגדרות הנוכחיות בשם:
+	Export presets	הגדרות ייצוא מוגדרות מראש
+	Import: no file chosen (agents: export.presets.import {path})	ייבוא: לא נבחר קובץ (לסוכנים: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	ייצוא: לא נבחר קובץ (לסוכנים: export.presets.export {path, names})
+	Quick Export: open a sequence first	ייצוא מהיר: פתחו קודם רצף
+	File Name & Location	שם קובץ ומיקום
+	Quick Export: {path}	ייצוא מהיר: {path}
+	Graphics problem: switched to software compositing	בעיית גרפיקה: עברנו להרכבה בתוכנה
+	GPU acceleration is unavailable; preview renders on the CPU	האצת GPU אינה זמינה; התצוגה המקדימה מעובדת ב-CPU
+	Exporting	מייצא
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	לחצו כדי לבחור, או לחצו במקום ריק וגררו לבחירה במלבן. השתמשו ב-Shift, ב-Opt וב-Cmd לאפשרויות נוספות.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	לחצו כדי לבחור את כל הקליפים מימין בכל המסלולים. Shift+לחיצה למסלול בודד.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	לחצו כדי לבחור את כל הקליפים משמאל בכל המסלולים. Shift+לחיצה למסלול בודד.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	גררו נקודת עריכה לחיתוך גלישה; הקליפים המאוחרים זזים כדי לשמור על הרווח סגור.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	גררו נקודת עריכה לגלגול: היציאה של קליפ אחד והכניסה של הקליפ הבא זזות יחד.
+	Drag an edge to change the clip's speed so it fills the new duration.	גררו קצה כדי לשנות את מהירות הקליפ כך שימלא את המשך החדש.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	גררו את קצה קליפ המוזיקה כדי לבצע לו רמיקס למשך החדש בפעימות שמתאימות מוזיקלית.
+	Click to split a clip. Shift-click to split all tracks.	לחצו כדי לפצל קליפ. Shift+לחיצה לפיצול כל המסלולים.
+	Drag a clip to slip its source in/out without moving it.	גררו קליפ כדי להסיט את כניסת/יציאת המקור שלו בלי להזיז אותו.
+	Drag a clip to slide it between its neighbours.	גררו קליפ כדי להחליק אותו בין הקליפים השכנים.
+	Drag to scroll the timeline.	גררו כדי לגלול את ציר הזמן.
+	Click to zoom in; Opt-click to zoom out.	לחצו כדי להתקרב; Opt+לחיצה להתרחקות.
+	Toma hit an error	Toma נתקלה בשגיאה
+	Details: {path}	פרטים: {path}
+	Opened {url}	{url} נפתח
+	(empty)	(ריק)
+	Step Back 1 Frame	צעד אחורה פריים אחד
+	Step Forward 1 Frame	צעד קדימה פריים אחד
+	Match Playhead	התאמה לראש ההשמעה
+	Gang to Program	צימוד לתוכנית
+	AAC Audio	אודיו AAC
+	AAC Audio 48 kHz 320 kbps	אודיו AAC ‏48 קילו-הרץ 320 קילו-סיביות לשנייה
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	אודיו MPEG-4 ‏(.m4a), סטריאו 48 קילו-הרץ AAC-LC ב-320 קילו-סיביות לשנייה
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 קילו-הרץ 320 קילו-סיביות לשנייה
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	אודיו MPEG ‏(.mp3), סטריאו משולב 48 קילו-הרץ ב-320 קילו-סיביות לשנייה
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 קילו-הרץ 16 סיביות
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, סטריאו 48 קילו-הרץ PCM 16 סיביות
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 קילו-הרץ 24 סיביות
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, סטריאו 48 קילו-הרץ 24 סיביות, ללא אובדן איכות
+	FLAC (lossless)	FLAC (ללא אובדן איכות)
+	Compression Level	רמת דחיסה
+	0 fastest, 8 smallest	0 המהיר ביותר, 8 הקטן ביותר
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	אנמורפי 2:1 (2.0)
+	Animated GIF	GIF מונפש
+	Animated GIF 640×360	GIF מונפש 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 עם אלפא
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	אפליקציה
+	Apply Guide Template	החלת תבנית קווי עזר
+	Auto Save Now	שמירה אוטומטית עכשיו
+	Auto-Match Loudness	התאמת עוצמת שמע אוטומטית
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	OP-Atom בסגנון Avid: קובץ תמונה DNxHR HQ וקובץ PCM אחד של 24 סיביות ו-48 קילו-הרץ לכל ערוץ (‎_A1, ‎_A2…)
+	BMP	BMP
+	BMP Sequence	רצף BMP
+	Baseline	בסיסי
+	Begin Text Editing for a Graphic Layer	התחלת עריכת טקסט בשכבת גרפיקה
+	Begins With	מתחיל ב
+	Blur In	טשטוש כניסה
+	Blur Out	טשטוש יציאה
+	Brightens inside a feathered circular mask	מבהיר בתוך מסכה עגולה בעלת קצה רך
+	Broadcast	שידור
+	CBR	CBR
+	Cancel Dynamic Trim	ביטול חיתוך דינמי
+	Cancel Queued Export	ביטול הייצוא שבתור
+	Center Left	מרכז שמאל
+	Center Right	מרכז ימין
+	Center align text	יישור הטקסט למרכז
+	Change Mask	שינוי מסכה
+	Clear All Events	ניקוי כל האירועים
+	Clear Edit Point Selection	ניקוי בחירת נקודות העריכה
+	Clear Finished Exports	ניקוי ייצואים שהסתיימו
+	Clear Poster Frame	ניקוי פריים הכרזה
+	Close Bin	סגירת סל
+	Close Sequence	סגירת רצף
+	Contains	מכיל
+	Cut to Camera 1	חיתוך למצלמה 1
+	Cut to Camera 2	חיתוך למצלמה 2
+	Cut to Camera 3	חיתוך למצלמה 3
+	Cut to Camera 4	חיתוך למצלמה 4
+	Cut to Camera 5	חיתוך למצלמה 5
+	Cut to Camera 6	חיתוך למצלמה 6
+	Cut to Camera 7	חיתוך למצלמה 7
+	Cut to Camera 8	חיתוך למצלמה 8
+	Cut to Camera 9	חיתוך למצלמה 9
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0.9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1.0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1.5)
+	Darkens outside a feathered oval mask	מחשיך מחוץ למסכה אליפטית בעלת קצה רך
+	Decrease Audio Tracks Height	הקטנת גובה מסלולי האודיו
+	Decrease Clip Volume	הקטנת עוצמת הקליפ
+	Decrease Clip Volume Many	הקטנת עוצמת הקליפ בהרבה
+	Decrease Font Size by Five Units	הקטנת גודל הגופן בחמש יחידות
+	Decrease Font Size by One Unit	הקטנת גודל הגופן ביחידה אחת
+	Decrease Leading by Five Units	הקטנת מרווח השורות בחמש יחידות
+	Decrease Leading by One Unit	הקטנת מרווח השורות ביחידה אחת
+	Decrease Video Tracks Height	הקטנת גובה מסלולי הווידאו
+	Delete Captions	מחיקת כתוביות
+	Delete Graphic Layer	מחיקת שכבת גרפיקה
+	Delete Guide Template	מחיקת תבנית קווי עזר
+	Delete Media Cache Files	מחיקת קובצי מטמון המדיה
+	Discard Unsaved Changes	ביטול שינויים שלא נשמרו
+	Does Not Contain	אינו מכיל
+	Download Speech Model	הורדת מודל דיבור
+	Dynamic Trim Stop	עצירת חיתוך דינמי
+	Edit Caption Text	עריכת טקסט הכתובית
+	Ellipse Tool	כלי אליפסה
+	Ends With	מסתיים ב
+	Entire Source	המקור כולו
+	EssentialSound	סאונד חיוני
+	Export Frame	ייצוא פריים
+	Extend Next Edit To Playhead	הארכת העריכה הבאה אל ראש ההשמעה
+	Extend Previous Edit To Playhead	הארכת העריכה הקודמת אל ראש ההשמעה
+	Extend Selected Edit to Playhead	הארכת העריכה שנבחרה אל ראש ההשמעה
+	Extend Selection Down	הרחבת הבחירה מטה
+	Extend Selection Left	הרחבת הבחירה שמאלה
+	Extend Selection Right	הרחבת הבחירה ימינה
+	Extend Selection Up	הרחבת הבחירה מעלה
+	Fade In	עמעום כניסה
+	Gaussian Blur from 0 to 60 over the last second	טשטוש גאוסיאני מ-0 עד 60 במהלך השנייה האחרונה
+	Gaussian Blur from 60 to 0 over the first second	טשטוש גאוסיאני מ-60 עד 0 במהלך השנייה הראשונה
+	Generate Ducking Keyframes	יצירת פריימי מפתח לעמעום
+	Go to Next Edit Point	מעבר לנקודת העריכה הבאה
+	Go to Next Edit Point on Any Track	מעבר לנקודת העריכה הבאה בכל מסלול
+	Go to Previous Edit Point	מעבר לנקודת העריכה הקודמת
+	Go to Previous Edit Point on Any Track	מעבר לנקודת העריכה הקודמת בכל מסלול
+	Go to Selected Clip End	מעבר לסוף הקליפ שנבחר
+	Go to Selected Clip Start	מעבר להתחלת הקליפ שנבחר
+	Go to Sequence End	מעבר לסוף הרצף
+	Go to Sequence Start	מעבר להתחלת הרצף
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 לאתרי שיתוף וידאו, VBR מעבר אחד, 16 מגה-סיביות לשנייה
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR מעבר אחד, יעד של 20 מגה-סיביות לשנייה, AAC ב-320 קילו-סיביות לשנייה
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR שני מעברים, 18 מגה-סיביות לשנייה
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 לאתרי שיתוף וידאו, VBR מעבר אחד, 45 מגה-סיביות לשנייה
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR מעבר אחד, יעד של 60 מגה-סיביות לשנייה, AAC ב-320 קילו-סיביות לשנייה
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR שני מעברים, 50 מגה-סיביות לשנייה
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 לאורך 9:16 לסרטוני רשתות חברתיות קצרים, בקנה מידה למילוי, 12 מגה-סיביות לשנייה
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 בגודל הפריים וקצב הפריימים של הרצף; 0.05 סיביות לפיקסל
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 בגודל הפריים וקצב הפריימים של הרצף; 0.1 סיביות לפיקסל
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 בגודל הפריים וקצב הפריימים של הרצף; קצב הסיביות מותאם לגודל הפריים (0.2 סיביות לפיקסל)
+	HD Anamorphic 1080 (1.333)	HD אנמורפי 1080 (1.333)
+	Hand Tool	כלי יד
+	High Quality 1080p HD	1080p HD באיכות גבוהה
+	High Quality 2160p 4K	2160p 4K באיכות גבוהה
+	Image Sequence	רצף תמונות
+	Increase Audio Tracks Height	הגדלת גובה מסלולי האודיו
+	Increase Clip Volume	הגברת עוצמת הקליפ
+	Increase Clip Volume Many	הגברת עוצמת הקליפ בהרבה
+	Increase Font Size by Five Units	הגדלת גודל הגופן בחמש יחידות
+	Increase Font Size by One Unit	הגדלת גודל הגופן ביחידה אחת
+	Increase Leading by Five Units	הגדלת מרווח השורות בחמש יחידות
+	Increase Leading by One Unit	הגדלת מרווח השורות ביחידה אחת
+	Increase Video Tracks Height	הגדלת גובה מסלולי הווידאו
+	Large blocks resolving to the picture over the first second	בלוקים גדולים שמתמזגים לתמונה במהלך השנייה הראשונה
+	Left align text	יישר טקסט לשמאל
+	Looping GIF, 640×360 at 15 fps	GIF בלולאה, 640×360 ב-15 פריימים לשנייה
+	Lower First	שדה תחתון תחילה
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8 סיביות 4:2:2), PCM 24 סיביות 48 קילו-הרץ, קוד זמן התחלה
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0.3 סיביות לפיקסל), PCM 24 סיביות 48 קילו-הרץ
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, PCM 24 סיביות 48 קילו-הרץ, קוד זמן התחלה
+	Main	Main
+	Mark In (Hover Scrub)	סימון כניסה (גרירה במעבר עכבר)
+	Mark Out (Hover Scrub)	סימון יציאה (גרירה במעבר עכבר)
+	Masks	מסכות
+	Match Source – Adaptive High Bitrate	התאמה למקור – קצב סיביות גבוה אדפטיבי
+	Match Source – Adaptive Low Bitrate	התאמה למקור – קצב סיביות נמוך אדפטיבי
+	Match Source – Adaptive Medium Bitrate	התאמה למקור – קצב סיביות בינוני אדפטיבי
+	Matches	התאמות
+	Maximize or Restore Active Frame	הגדלה או שחזור של המסגרת הפעילה
+	Maximize or Restore Frame Under Cursor	הגדלה או שחזור של המסגרת שמתחת לסמן
+	Media Browser Settings	הגדרות דפדפן המדיה
+	MediaBrowser	דפדפן מדיה
+	MediaCache	מטמון מדיה
+	Merge Captions	מיזוג כתוביות
+	Mixer	מיקסר
+	Mosaic In	מעבר פסיפס פנימה
+	Move All Audio Targets Down	הזזת כל יעדי האודיו מטה
+	Move All Audio Targets Up	הזזת כל יעדי האודיו מעלה
+	Move All Video Targets Down	הזזת כל יעדי הווידאו מטה
+	Move All Video Targets Up	הזזת כל יעדי הווידאו מעלה
+	Move Selection Down	הזזת הבחירה מטה
+	Move Selection End	הזזת הבחירה לסוף
+	Move Selection Home	הזזת הבחירה להתחלה
+	Move Selection Left	הזזת הבחירה שמאלה
+	Move Selection Page Down	הזזת הבחירה דף מטה
+	Move Selection Page Up	הזזת הבחירה דף מעלה
+	Move Selection Right	הזזת הבחירה ימינה
+	Move Selection Up	הזזת הבחירה מעלה
+	Multi-Camera Record On/Off Toggle	הקלטה רב-מצלמתית: הפעלה/כיבוי
+	Multicam	מולטיקם
+	Navigate to End of Segment	מעבר לסוף המקטע
+	Navigate to Next Line	מעבר לשורה הבאה
+	Navigate to Next Word	מעבר למילה הבאה
+	Navigate to Previous Line	מעבר לשורה הקודמת
+	Navigate to Previous Word	מעבר למילה הקודמת
+	Navigate to Start of Segment	מעבר לתחילת המקטע
+	Navigation	ניווט
+	Next Multi-Camera Page	דף המצלמות הבא
+	Nudge Clip Selection Down	הזזה עדינה של הקליפים שנבחרו מטה
+	Nudge Clip Selection Left Five Frames	הזזה עדינה של הקליפים שנבחרו שמאלה בחמישה פריימים
+	Nudge Clip Selection Left One Frame	הזזה עדינה של הקליפים שנבחרו שמאלה בפריים אחד
+	Nudge Clip Selection Right Five Frames	הזזה עדינה של הקליפים שנבחרו ימינה בחמישה פריימים
+	Nudge Clip Selection Right One Frame	הזזה עדינה של הקליפים שנבחרו ימינה בפריים אחד
+	Nudge Clip Selection Up	הזזה עדינה של הקליפים שנבחרו מעלה
+	Nudge Selected Object down by five	הזזה עדינה של האובייקט שנבחר מטה בחמש יחידות
+	Nudge Selected Object down by one	הזזה עדינה של האובייקט שנבחר מטה ביחידה אחת
+	Nudge Selected Object to left by five	הזזה עדינה של האובייקט שנבחר שמאלה בחמש יחידות
+	Nudge Selected Object to left by one	הזזה עדינה של האובייקט שנבחר שמאלה ביחידה אחת
+	Nudge Selected Object to right by five	הזזה עדינה של האובייקט שנבחר ימינה בחמש יחידות
+	Nudge Selected Object to right by one	הזזה עדינה של האובייקט שנבחר ימינה ביחידה אחת
+	Nudge Selected Object up by five	הזזה עדינה של האובייקט שנבחר מעלה בחמש יחידות
+	Nudge Selected Object up by one	הזזה עדינה של האובייקט שנבחר מעלה ביחידה אחת
+	Nudge Volume +1dB	הזזה עדינה של עוצמת הקול ‎+1dB
+	Nudge Volume +3dB	הזזה עדינה של עוצמת הקול ‎+3dB
+	Nudge Volume -1dB	הזזה עדינה של עוצמת הקול ‎-1dB
+	Nudge Volume -3dB	הזזה עדינה של עוצמת הקול ‎-3dB
+	Numbered BMP stills (24-bit)	תמונות סטילס ממוספרות בפורמט BMP (24 סיביות)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	רצף JPEG
+	Targa Sequence	רצף Targa
+	DPX Sequence	רצף DPX
+	Numbered JPEG stills (quality 90)	תמונות סטילס ממוספרות בפורמט JPEG (איכות 90)
+	Numbered Targa stills (24-bit, uncompressed)	תמונות סטילס ממוספרות בפורמט Targa (24 סיביות, ללא דחיסה)
+	Numbered DPX stills (10-bit RGB)	תמונות סטילס ממוספרות בפורמט DPX (‏RGB 10 סיביות)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	רצף OpenEXR
+	Numbered OpenEXR stills (half float, linear, uncompressed)	תמונות סטילס ממוספרות בפורמט OpenEXR (חצי נקודה צפה, לינארי, ללא דחיסה)
+	Numbered PNG stills at the sequence's frame size	תמונות סטילס ממוספרות בפורמט PNG בגודל הפריים של הרצף
+	Numbered TIFF stills (RGB, 8-bit)	תמונות סטילס ממוספרות בפורמט TIFF (‏RGB, 8 סיביות)
+	Opacity 0 → 100 % over the first second	אטימות 0 → 100% במהלך השנייה הראשונה
+	Opacity 100 → 0 % over the last second	אטימות 100 → 0% במהלך השנייה האחרונה
+	Open Bin	פתיחת סל
+	Open Search	פתיחת חיפוש
+	PNG	PNG
+	PNG Sequence	רצף PNG
+	Panel	לוח
+	Pen Tool	כלי עט
+	PiP 35% Upper Right	PiP 35% בימין למעלה
+	Picture-in-picture: 35 % scale in the upper right	תמונה בתוך תמונה: קנה מידה של 35% בפינה הימנית העליונה
+	Play Around	השמעה סביב
+	Play In to Out with Preroll/Postroll	השמעה מכניסה ליציאה עם פרה-רול/פוסט-רול
+	Play from Playhead to Out Point	השמעה מראש ההשמעה עד נקודת היציאה
+	Play/Stop	השמעה/עצירה
+	Previous Multi-Camera Page	דף המצלמות הקודם
+	Progressive	פרוגרסיבי
+	ProjectPanel	לוח הפרויקט
+	QuickTime (Motion JPEG)	QuickTime (‏Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (‏4:2:2 10 סיביות), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (‏4:2:2 12 סיביות), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (‏4:2:2 8 סיביות), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (‏4:2:2 8 סיביות), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (‏4:2:2 8 סיביות), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (‏4:4:4), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (‏4:4:4) עם ערוץ אלפא, PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (‏4:4:4), PCM 24 סיביות 48 קילו-הרץ
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, PCM 24 סיביות 48 קילו-הרץ
+	Quit Toma	יציאה מ-Toma
+	Rate Stretch Tool	כלי מתיחת קצב
+	Razor Tool	כלי סכין
+	Rectangle Tool	כלי מלבן
+	Remix Tool	כלי רמיקס
+	Right align text	יישר טקסט לימין
+	Ripple Edit Tool	כלי עריכת גלישה
+	Ripple Trim Next Edit to Playhead	חיתוך גלישה של העריכה הבאה אל ראש ההשמעה
+	Ripple Trim Previous Edit to Playhead	חיתוך גלישה של העריכה הקודמת אל ראש ההשמעה
+	Rolling Edit Tool	כלי עריכה מתגלגלת
+	Select Camera 1	בחירת מצלמה 1
+	Select Camera 2	בחירת מצלמה 2
+	Select Camera 3	בחירת מצלמה 3
+	Select Camera 4	בחירת מצלמה 4
+	Select Camera 5	בחירת מצלמה 5
+	Select Camera 6	בחירת מצלמה 6
+	Select Camera 7	בחירת מצלמה 7
+	Select Camera 8	בחירת מצלמה 8
+	Select Camera 9	בחירת מצלמה 9
+	Select Clip at Playhead	בחירת הקליפ בראש ההשמעה
+	Select Find Box	בחירה בתיבת החיפוש
+	Select Next Clip	בחירת הקליפ הבא
+	Select Next Panel	בחירת הלוח הבא
+	Select Previous Clip	בחירת הקליפ הקודם
+	Select Previous Panel	בחירת הלוח הקודם
+	Select to Next Line	בחירה עד השורה הבאה
+	Select to Next Word	בחירה עד המילה הבאה
+	Select to Previous Line	בחירה עד השורה הקודמת
+	Select to Previous Word	בחירה עד המילה הקודמת
+	Select to Segment End	בחירה עד סוף המקטע
+	Select to Segment Start	בחירה עד תחילת המקטע
+	Selection Tool	כלי בחירה
+	Set Comparison Reference	הגדרת הפניה להשוואה
+	Set Creative Look	הגדרת מראה יצירתי
+	Set Input LUT	הגדרת LUT קלט
+	Set Project Panel View	הגדרת תצוגת לוח הפרויקט
+	Show Next Screen	הצגת המסך הבא
+	Show Previous Screen	הצגת המסך הקודם
+	Show Program Transcript	הצגת תמלול התוכנית
+	Shuttle Left	שאטל שמאלה
+	Shuttle Right	שאטל ימינה
+	Shuttle Slow Left	שאטל איטי שמאלה
+	Shuttle Slow Right	שאטל איטי ימינה
+	Shuttle Stop	עצירת שאטל
+	Slide Clip Selection Left Five Frames	החלקת הקליפים שנבחרו שמאלה בחמישה פריימים
+	Slide Clip Selection Left One Frame	החלקת הקליפים שנבחרו שמאלה בפריים אחד
+	Slide Clip Selection Right Five Frames	החלקת הקליפים שנבחרו ימינה בחמישה פריימים
+	Slide Clip Selection Right One Frame	החלקת הקליפים שנבחרו ימינה בפריים אחד
+	Slide Tool	כלי החלקה
+	Slip Clip Selection Left Five Frames	הסטת הקליפים שנבחרו שמאלה בחמישה פריימים
+	Slip Clip Selection Left One Frame	הסטת הקליפים שנבחרו שמאלה בפריים אחד
+	Slip Clip Selection Right Five Frames	הסטת הקליפים שנבחרו ימינה בחמישה פריימים
+	Slip Clip Selection Right One Frame	הסטת הקליפים שנבחרו ימינה בפריים אחד
+	Slip Tool	כלי הסטה
+	Social Vertical 1080×1920	רשתות חברתיות אנכי 1080×1920
+	Soft Vignette	וינייט רך
+	Source In/Out	כניסה/יציאה של המקור
+	Split Caption	פיצול כתובית
+	Square Pixels (1.0)	פיקסלים מרובעים (1.0)
+	Stack Clips	הערמת קליפים
+	Start Export Queue	התחלת תור הייצוא
+	Start Voice-over Recording	התחלת הקלטת הקראה
+	Step Back Five Frames	צעד אחורה חמישה פריימים
+	Step Back One Frame	צעד אחורה פריים אחד
+	Step Forward Five Frames	צעד קדימה חמישה פריימים
+	Step Forward One Frame	צעד קדימה פריים אחד
+	Stop Export Queue	עצירת תור הייצוא
+	Stop Multi-Camera Recording	עצירת הקלטה רב-מצלמתית
+	Stop Voice-over Recording	עצירת הקלטת הקראה
+	Sync Voice-over Capture	סנכרון הקלטת הקראה
+	TIFF	TIFF
+	TIFF Sequence	רצף TIFF
+	TextPanel	לוח טקסט
+	Thumbnail Size Next	גודל התמונה הממוזערת הבא
+	Thumbnail Size Previous	גודל התמונה הממוזערת הקודם
+	Toggle All Audio Targets	החלפת מצב של כל יעדי האודיו
+	Toggle All Source Audio	החלפת מצב של כל אודיו המקור
+	Toggle All Source Video	החלפת מצב של כל וידאו המקור
+	Toggle All Video Targets	החלפת מצב של כל יעדי הווידאו
+	Toggle Audio During Scrubbing	החלפת מצב האודיו בזמן גרירה
+	Toggle Full Screen	החלפת מצב מסך מלא
+	Toggle Mute for All Targeted Audio Tracks	החלפת מצב השתקה של כל מסלולי האודיו ביעד
+	Toggle Solo for All Targeted Audio Tracks	החלפת מצב סולו של כל מסלולי האודיו ביעד
+	Toggle Source/Program Monitor Focus	החלפת מצב מיקוד צג המקור/התוכנית
+	Toggle Target Audio 1	החלפת מצב יעד אודיו 1
+	Toggle Target Audio 2	החלפת מצב יעד אודיו 2
+	Toggle Target Audio 3	החלפת מצב יעד אודיו 3
+	Toggle Target Audio 4	החלפת מצב יעד אודיו 4
+	Toggle Target Audio 5	החלפת מצב יעד אודיו 5
+	Toggle Target Audio 6	החלפת מצב יעד אודיו 6
+	Toggle Target Audio 7	החלפת מצב יעד אודיו 7
+	Toggle Target Audio 8	החלפת מצב יעד אודיו 8
+	Toggle Target Video 1	החלפת מצב יעד וידאו 1
+	Toggle Target Video 2	החלפת מצב יעד וידאו 2
+	Toggle Target Video 3	החלפת מצב יעד וידאו 3
+	Toggle Target Video 4	החלפת מצב יעד וידאו 4
+	Toggle Target Video 5	החלפת מצב יעד וידאו 5
+	Toggle Target Video 6	החלפת מצב יעד וידאו 6
+	Toggle Target Video 7	החלפת מצב יעד וידאו 7
+	Toggle Target Video 8	החלפת מצב יעד וידאו 8
+	Toggle Track Output for All Targeted Video Tracks	החלפת מצב פלט המסלול של כל מסלולי הווידאו ביעד
+	Toggle Trim Type	החלפת סוג החיתוך
+	Toggle View	החלפת תצוגה
+	Track Select Backward Tool	כלי בחירת מסלול לאחור
+	Track Select Forward Tool	כלי בחירת מסלול קדימה
+	Track Selected Mask	מעקב אחר המסכה שנבחרה
+	Trim Next Edit to Playhead	חיתוך העריכה הבאה אל ראש ההשמעה
+	Trim Previous Edit to Playhead	חיתוך העריכה הקודמת אל ראש ההשמעה
+	Trimming	חיתוך
+	Type Tool	כלי טקסט
+	Unstack Clips	פירוק הערימה של קליפים
+	Upper First	שדה עליון תחילה
+	VBR, 1 pass	VBR, מעבר אחד
+	VBR, 2 pass	VBR, שני מעברים
+	CRF (constant quality)	CRF (איכות קבועה)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	הקלטת הקראה
+	Voiceover	הקראה
+	WAV, stereo 48 kHz 16-bit PCM	WAV, סטריאו 48 קילו-הרץ PCM 16 סיביות
+	WAV, stereo 48 kHz 24-bit PCM	WAV, סטריאו 48 קילו-הרץ PCM 24 סיביות
+	Warm Tint	גוון חם
+	Warm highlights, brown shadows	הארות חמות, צללים חומים
+	Waveform Audio	Waveform Audio
+	Waveform Audio 48 kHz 16-bit	Waveform Audio 48 קילו-הרץ 16 סיביות
+	Waveform Audio 48 kHz 24-bit	Waveform Audio 48 קילו-הרץ 24 סיביות
+	Web & Social	רשת ורשתות חברתיות
+	Work Area	אזור עבודה
+	Write Automation	כתיבת אוטומציה
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	הגדלת צג התוכנית ל-100%
+	Zoom Program Monitor to Fit	התאמת צג התוכנית לחלון
+	Zoom Source Monitor to 100%	הגדלת צג המקור ל-100%
+	Zoom Source Monitor to Fit	התאמת צג המקור לחלון
+	Zoom Tool	כלי זום
+	with:	עם:
+	Interface Language	שפת הממשק
+	System Language	שפת המערכת
+	Cinematic	קולנועי
+	Film Emulation	הדמיית פילם
+	Technical	טכני
+	Teal Shadows, Warm Skin	צללים בטורקיז, עור חם
+	Night Exterior	חוץ לילי
+	Golden Dusk	דמדומי זהב
+	Steel Blue	כחול פלדה
+	Hard Sun	שמש קשה
+	Faded Print	הדפס דהוי
+	Silver Retention	שימור כסף
+	Cross Processed	עיבוד צולב
+	Warm Negative	נגטיב חם
+	Neutral Mono	מונו נייטרלי
+	Hard Mono	מונו חד
+	Sepia Tone	גוון ספיה
+	Cold Mono	מונו קר
+	Lift Shadows	הארת צללים
+	Protect Highlights	הגנה על הארות
+	Half Saturation	חצי רוויה
+	Boost Vibrance	הגברת תוססות
+	Legal Range Squeeze	דחיסת טווח חוקי
+	A boxed label with a round pointer; move the label and the pointer follows.	תווית בתוך מסגרת עם מצביע עגול; הזיזו את התווית והמצביע יעקוב אחריה.
+	A rounded tag that fits its text, with a status dot.	תג מעוגל שמתאים לטקסט שלו, עם נקודת סטטוס.
+	A title on a rounded card with a soft shadow.	כותרת על כרטיס מעוגל עם צל רך.
+	Accent Color	צבע הדגשה
+	Bar Color	צבע הפס
+	Box Color	צבע התיבה
+	Box Opacity	אטימות התיבה
+	Callout – Pointer	הסבר – מצביע
+	Callout – Tag	הסבר – תג
+	Callouts	הסברים
+	Credits	קרדיטים
+	Dot Color	צבע הנקודה
+	Heading	כותרת
+	Large centred title, accent rule and subtitle.	כותרת גדולה ממורכזת, קו הדגשה וכותרת משנה.
+	Lower Third – Rule	כותרת תחתונה – קו
+	Lower Third – Slab	כותרת תחתונה – לוח
+	Lower Thirds	כותרות תחתונות
+	Name Color	צבע השם
+	Name Size	גודל השם
+	Name and role on a coloured slab that widens with the name.	שם ותפקיד על לוח צבעוני שמתרחב עם השם.
+	Name over a thin rule that always matches the name's width.	שם מעל קו דק שתמיד תואם לרוחב השם.
+	Pointer Color	צבע המצביע
+	Role	תפקיד
+	Rule Color	צבע הקו
+	Show Dot	הצגת נקודה
+	Show Role	הצגת תפקיד
+	Slab Color	צבע הלוח
+	Tag Color	צבע התג
+	Title Color	צבע הכותרת
+	Title Size	גודל הכותרת
+	Title – Boxed	כותרת – בתיבה
+	Title – Centered	כותרת – ממורכזת
+	Titles	כותרות
+	Select an item to preview it	בחרו פריט כדי להציג אותו בתצוגה מקדימה
+	End Credits	קרדיטים סופיים
+	End Credits – Roll	קרדיטים סופיים – גלילה
+	Ticker – Crawl	סרגל חדשות – זחילה
+	Centred credits that roll up from below the frame and leave at the top.	קרדיטים ממורכזים שגוללים מלמטה אל מחוץ למסגרת ויוצאים מלמעלה.
+	A news-style line that crawls in from the right and leaves at the left.	שורה בסגנון חדשות שזוחלת פנימה מימין ויוצאת משמאל.
+	out	יציאה
+	in	כניסה
+	The language changed but could not be saved: {e}	השפה שונתה אך לא ניתן היה לשמור אותה: {e}
+	no Chinese font is installed on this system; the interface stays in English	לא מותקן במערכת זו פונט סיני; הממשק יישאר באנגלית
+	no Korean font is installed on this system; the interface stays in English	לא מותקן במערכת זו פונט קוריאני; הממשק יישאר באנגלית
+	no Japanese font is installed on this system; the interface stays in English	לא מותקן במערכת זו פונט יפני; הממשק יישאר באנגלית
+	Show	הצג
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	פלט האודיו נכשל: ההשמעה ללא קול (בדקו הגדרות > חומרת אודיו)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	פלט האודיו אינו מגיב: ההשמעה ללא קול (בדקו הגדרות > חומרת אודיו)
+	Clip Speed / Duration	מהירות / משך הקליפ
+	Speed:	מהירות:
+	Reverse Speed	היפוך מהירות
+	Maintain Audio Pitch	שמירה על גובה הצליל
+	Ripple Edit, Shifting Trailing Clips	עריכת גלישה, הזזת הקליפים שאחריו
+	About	אודות
+	Contributors	תורמים
+	Models	מודלים
+	Main (8-bit)	Main (8 סיביות)
+	Main 10 (10-bit, HDR)	Main 10 (10 סיביות, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8 סיביות; Main 10 לרצפי HDR)
+	Encoder	מקודד
+	Hardware (H.265 has no software encoder)	חומרה (ל-H.265 אין מקודד תוכנה)
+	Hardware (AV1 has no software encoder)	חומרה (ל-AV1 אין מקודד תוכנה)
+	Text Properties	מאפייני טקסט
+	Text Box Height	גובה תיבת הטקסט
+	Paragraph Text	טקסט פסקה
+	Point Text	טקסט נקודתי
+	Text Layer Type	סוג שכבת הטקסט
+	Text Styling	עיצוב טקסט
+	New Color Matte	רקע צבע חדש
+	Color Matte Color	צבע רקע הצבע
+	Color:	צבע:
+	 · {time} left	· נותרו {time}
+	Discard take	מחיקת הטייק
+	Voice-over take discarded	טייק ההקראה נמחק
+	Deselect All Project Items	ביטול בחירת כל פריטי הפרויקט
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	בחירת כל פריטי הפרויקט
+	Vertical Type Tool	כלי טקסט אנכי
+	Go to previous keyframe	מעבר לפריים המפתח הקודם
+	Go to next keyframe	מעבר לפריים המפתח הבא
+	Add keyframe	הוספת פריים מפתח
+	Remove keyframe	הסרת פריים מפתח
+	Turn on animation and add keyframe	הפעלת אנימציה והוספת פריים מפתח
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	לחצו כדי לבחור, או לחצו במקום ריק וגררו לבחירה במלבן. השתמשו ב-Shift, ב-Alt וב-Ctrl לאפשרויות נוספות.
+	Click to zoom in; Alt-click to zoom out.	לחצו כדי להתקרב; Alt+לחיצה להתרחקות.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	גרירה: הזזה · Alt+לחיצה: חלק/פינה · Ctrl+לחיצה: מחיקה
+	Drag inward to round the corners	גררו פנימה כדי לעגל את הפינות
+	Include Alpha Channel	הכללת ערוץ אלפא
+	Sequence Settings	הגדרות רצף
+	Color Management	ניהול צבע
+	VR Properties	מאפייני VR
+	Editing Mode:	מצב עריכה:
+	Timebase:	בסיס זמן:
+	Frame Size:	גודל פריים:
+	Pixel Aspect Ratio:	יחס גובה-רוחב של פיקסל:
+	Fields:	שדות:
+	Channel Format:	פורמט ערוצים:
+	Number of Channels:	מספר ערוצים:
+	Preview File Format:	פורמט קובץ תצוגה מקדימה:
+	Working Color Space:	מרחב צבע לעבודה:
+	Projection:	היטל:
+	Layout:	פריסה:
+	Captured View:	תצוגה שצולמה:
+	Video Previews	תצוגות מקדימות של וידאו
+	No Fields (Progressive Scan)	ללא שדות (סריקה פרוגרסיבית)
+	Custom ({ratio})	מותאם אישית ({ratio})
+	{rate} frames/second	{rate} פריימים לשנייה
+	{rate} fps Drop-Frame Timecode	{rate} פריימים לשנייה, קוד זמן עם השמטת פריימים
+	{rate} fps Non Drop-Frame Timecode	{rate} פריימים לשנייה, קוד זמן ללא השמטת פריימים
+	{rate} fps Timecode	{rate} פריימים לשנייה, קוד זמן
+	horizontal	אופקי
+	vertical	אנכי
+	Scale motion effects proportionally when changing frame size	שינוי קנה מידה של אפקטי תנועה באופן יחסי בעת שינוי גודל הפריים
+	Maximum Bit Depth	עומק סיביות מרבי
+	Maximum Render Quality	איכות עיבוד מרבית
+	Composite in Linear Color	הרכבה בצבע לינארי
+	Auto Tone Map Media (HDR and log into SDR)	המרת טונים אוטומטית למדיה (HDR ולוג ל-SDR)
+	Configure…	הגדרה…
+	Not supported in Toma yet	עדיין לא נתמך ב-Toma
+	Toma always composites in linear light	Toma תמיד מרכיב באור לינארי
+	Loop marked range	לולאה על הטווח המסומן
+	Play Source	השמעת המקור
+	Source Play/Stop	השמעה/עצירה של המקור
+	Stop Source	עצירת המקור
+	New Sequence	רצף חדש
+	Tracks	מסלולים
+	tracks	מסלולים
+	Clear Transition	ניקוי מעבר
+	Set Transition Duration	הגדרת משך המעבר
+	Active	פעיל
+	Appearance Mode	מצב מראה
+	Dark Theme	ערכת נושא כהה
+	Light Theme	ערכת נושא בהירה
+	Next Appearance Mode	מצב המראה הבא
+	Sync with system	סנכרן עם המערכת
+	UI Scale	קנה מידה של הממשק
+	Auto (system)	אוטומטי (מערכת)
+	In	כניסה
+	Out	יציאה
+	Export Markers as CSV…	ייצוא סמנים כ-CSV…
+	Fill Type	סוג מילוי
+	Gradient Angle	זווית מעבר צבע
+	Linear Gradient	מעבר צבעים לינארי
+	Solid	אחיד
+	GPU Rendering	עיבוד ב-GPU
+	Composite on the GPU when available	הרכבה ב-GPU כשזמין
+	Text to Speech	טקסט לדיבור
+	Edit Narration	עריכת הקראה
+	Dock Panel	עגינת הלוח
+	Undock Panel	ביטול עגינת הלוח
+	Docking Action	פעולת עגינה
+	Resize floating panel	שינוי גודל הלוח הצף
+	Project Notes	הערות פרויקט
+	Get Project Notes	קבלת הערות הפרויקט
+	Edit Project Notes	עריכת הערות הפרויקט
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	הערות לפרויקט זה: משימות, הוראות, מספרי פריימים… נשמרות עם הפרויקט.
+	Use Effect Shutter Angle	שימוש בזווית תריס של האפקט
+	Appearance Settings…	הגדרות מראה…
+	Add to favorites	הוסף למועדפים
+	Remove from favorites	הסר מהמועדפים
+	Compression	דחיסה
+	ZIP (1 scan line)	ZIP (שורת סריקה אחת)
+	ZIP (16 scan lines)	ZIP (16 שורות סריקה)
+	Safe graphics mode: {mode}	מצב גרפיקה בטוח: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	הפעלה קודמת נכשלה עם הגרפיקה המוגדרת כברירת מחדל. עדכון מנהל ההתקן של הגרפיקה בדרך כלל פותר זאת.
+	Use Default Graphics	שימוש בגרפיקה המוגדרת כברירת מחדל
+	The default graphics are used from the next start.	הגרפיקה המוגדרת כברירת מחדל תשמש מההפעלה הבאה.
+	DirectX 12 only	DirectX 12 בלבד
+	software rendering	עיבוד תוכנה
+	integrated GPU	GPU משולב
+	Label Color Presets	ערכות צבעים מוגדרות מראש לתוויות
+	{name} (Modified)	{name} (שונה)
+	Revert to the preset's colors and names	חזרה לצבעים ולשמות של ההגדרה המוגדרת מראש
+	Import a preset file…	ייבוא קובץ הגדרה מוגדרת מראש…
+	Export the labels to a preset file…	ייצוא התוויות לקובץ הגדרה מוגדרת מראש…
+	Show the presets folder	הצגת תיקיית ההגדרות המוגדרות מראש
+	Delete this preset	מחיקת הגדרה מוגדרת מראש זו
+	Saves this session's log and shows it in your file manager.	שומר את יומן ההפעלה הזו ומציג אותו במנהל הקבצים שלכם.
+	Shows a report on this computer.	מציג דוח על מחשב זה.
+	Shows the version, community links and credits in a Toma window.	מציג את הגרסה, קישורי הקהילה והקרדיטים בחלון של Toma.
+	Couldn't open your web browser	לא ניתן היה לפתוח את דפדפן האינטרנט
+	Open this address in your browser yourself:	פתחו כתובת זו בדפדפן בעצמכם:
+	Reset Interface Zoom	איפוס מרחק התצוגה של הממשק
+	Track Color	צבע המסלול
+	Open a sequence to search its graphics	פתחו רצף כדי לחפש בגרפיקות שלו
+	No text graphics in this sequence. Add text with the Type tool.	אין גרפיקות טקסט ברצף זה. הוסיפו טקסט באמצעות כלי הטקסט.
+	No matching text.	אין טקסט תואם.
+	Edit Marker…	עריכת סמן…
+	In:	כניסה:
+	Marker Color:	צבע הסמן:
+	Options:	אפשרויות:
+	Comment Marker	סמן הערה
+	Chapter Marker	סמן פרק
+	Segmentation Marker	סמן פילוח
+	Web Link	קישור אינטרנט
+	Flash Cue Point	נקודת רמז של Flash
+	Invalid duration: {error}	משך לא חוקי: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) דורש מקודד חומרה (NVENC במעבדי NVIDIA, VideoToolbox ב-macOS); לא נמצא כזה במחשב זה, וב-Toma עדיין אין מקודד H.265 תוכנתי. בחרו ב-H.264 או ב-ProRes במקום זאת.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 דורש מקודד חומרה; לא נמצא כזה במחשב זה, וב-Toma עדיין אין מקודד AV1 תוכנתי.
+	Enter a positive duration within the supported speed range.	הזינו משך חיובי בתוך טווח המהירויות הנתמך.
+	Show Video Names	הצגת שמות הווידאו
+	Show Audio Names	הצגת שמות האודיו
+	Video Names	שמות וידאו
+	Audio Names	שמות אודיו
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	שרת הבקרה מושבת: TOMA_CONTROL_TOKEN חייב להכיל 64 תווים הקסדצימליים אקראיים (ראו docs/control-protocol.md)
+	Clip Mismatch Warning	אזהרת אי-התאמה של קליפ
+	This clip does not match the sequence settings.	קליפ זה אינו תואם להגדרות הרצף.
+	Clip: {settings}	קליפ: {settings}
+	Sequence: {settings}	רצף: {settings}
+	Change the sequence to match the clip's settings?	לשנות את הרצף כך שיתאים להגדרות הקליפ?
+	Change Sequence Settings	שינוי הגדרות הרצף
+	Keep Existing Settings	שמירת ההגדרות הקיימות
+	Temporal Interpolation	אינטרפולציה זמנית
+	Select items to clear	בחרו פריטים לניקוי
+	Opens in your web browser: {url}	נפתח בדפדפן האינטרנט שלכם: {url}
+	A range marker needs a positive duration	לסמן טווח דרוש משך חיובי
+	Add Custom Color	הוספת צבע מותאם אישית
+	Add and apply	הוספה והחלה
+	Add color	הוספת צבע
+	Add custom color	הוספת צבע מותאם אישית
+	Add custom color…	הוספת צבע מותאם אישית…
+	Author	מחבר
+	Chapter	פרק
+	Choose Color…	בחירת צבע…
+	Choose color with system picker	בחירת צבע באמצעות בוחר הצבעים של המערכת
+	Color picker	בוחר צבעים
+	Color selected markers	צביעת הסמנים שנבחרו
+	Custom Color…	צבע מותאם אישית…
+	Delete Marker	מחיקת סמן
+	Delete selected markers	מחיקת הסמנים שנבחרו
+	Edit Custom Color	עריכת צבע מותאם אישית
+	Edit Marker	עריכת סמן
+	Edit color	עריכת צבע
+	Editing or removing a swatch leaves assigned colors unchanged.	עריכה או הסרה של דוגמית אינן משנות צבעים שכבר הוקצו.
+	Enter six hex digits, for example FF80C0.	הזינו שש ספרות הקסדצימליות, לדוגמה FF80C0.
+	Hex	הקס
+	Hex color	צבע הקס
+	Manage Colors	ניהול צבעים
+	Manage Colors…	ניהול צבעים…
+	Marker owner is unavailable	בעל הסמן אינו זמין
+	No markers	אין סמנים
+	No matching markers	אין סמנים תואמים
+	No saved colors	אין צבעים שמורים
+	No sequence open	אין רצף פתוח
+	No source clip open	אין קליפ מקור פתוח
+	Notes	הערות
+	Project Colors	צבעי הפרויקט
+	Range marker	סמן טווח
+	Remove saved color	הסרת צבע שמור
+	Save color	שמירת צבע
+	Search markers	חיפוש סמנים
+	Search name, notes, author	חיפוש בשם, בהערות, במחבר
+	Select all	בחירת הכול
+	Select all visible markers	בחירת כל הסמנים הגלויים
+	Sequence: {name}	רצף: {name}
+	Source: {name}	מקור: {name}
+	Source: {name} (shared source markers)	מקור: {name} (סמני מקור משותפים)
+	System color picker unavailable: {error}	בוחר הצבעים של המערכת אינו זמין: {error}
+	Time is outside the supported range	הזמן מחוץ לטווח הנתמך
+	{count} selected	{count} נבחרו
+	Remove Custom Color	הסרת צבע מותאם אישית
+	Edit Markers	עריכת סמנים
+	Delete Markers	מחיקת סמנים
+	Marker changed or was removed. Reopen it to continue.	הסמן השתנה או הוסר. פתחו אותו מחדש כדי להמשיך.
+	URL	כתובת URL
+	Open Link	פתיחת הקישור
+	Opens this address in your web browser	פותח כתובת זו בדפדפן האינטרנט שלכם
+	Enter a valid HTTP or HTTPS URL without credentials	הזינו כתובת HTTP או HTTPS תקינה ללא פרטי הרשאה
+	Previous	הקודם
+	Next	הבא
+	Enter a valid HH:MM:SS:FF timecode	הזינו קוד זמן תקין בפורמט HH:MM:SS:FF
+	Open Presets Folder	פתיחת תיקיית ההגדרות המוגדרות מראש
+	Scan Presets Folder	סריקת תיקיית ההגדרות המוגדרות מראש
+	From preset file:	מקובץ הגדרה מוגדרת מראש:
+	No presets folder: the app has no data directory	אין תיקיית הגדרות מוגדרות מראש: לאפליקציה אין תיקיית נתונים
+	Imported {n} preset(s)	יובאו {n} הגדרות מוגדרות מראש
+	Imported {n} preset(s); {skipped} skipped	יובאו {n} הגדרות מוגדרות מראש; {skipped} דולגו
+	Imported {n} preset(s); {warnings} with unsupported parameters	יובאו {n} הגדרות מוגדרות מראש; ל-{warnings} יש פרמטרים שאינם נתמכים
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	יובאו {n} הגדרות מוגדרות מראש; {skipped} דולגו, ול-{warnings} יש פרמטרים שאינם נתמכים
+	Imported {n} preset(s); not imported: {error}	יובאו {n} הגדרות מוגדרות מראש; לא יובאו: {error}
+	Preset library updated: {imported} loaded, {removed} removed	ספריית ההגדרות המוגדרות מראש עודכנה: {imported} נטענו, {removed} הוסרו
+	Preset library updated	ספריית ההגדרות המוגדרות מראש עודכנה
+	Preset library is up to date	ספריית ההגדרות המוגדרות מראש מעודכנת
+	High 10	High 10
+	10-bit color	צבע 10 סיביות
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	כל פריים הוא פריים מפתח (נוח לעריכה, קבצים גדולים יותר)
+	H.264 High 10 Master	מאסטר H.264 High 10
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 סיביות 4:2:0) בגודל הרצף, איכות קבועה CRF 16, AAC ב-320 קילו-סיביות לשנייה; מאסטר של 10 סיביות
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 סיביות 4:2:0, כל פריים הוא פריים מפתח), CRF 12, AAC ב-320 קילו-סיביות לשנייה; ביניים נוח לעריכה
+	List Color Grading Presets	רשימת הגדרות מוגדרות מראש לתיקון צבע
+	Apply Color Grading Preset	החלת הגדרה מוגדרת מראש לתיקון צבע
+	Color Grading Preset Thumbnails	תמונות ממוזערות של הגדרות מוגדרות מראש לתיקון צבע
+	Toggle Color Grading Section	החלפת מצב מקטע תיקון הצבע
+	Color Grading Section	מקטע תיקון צבע
+	Read Video Scopes	קריאת סקופים של וידאו
+	New project	פרויקט חדש
+	Open project…	פתיחת פרויקט…
+	Recent projects	פרויקטים אחרונים
+	Import media	ייבוא מדיה
+	Main Menu	תפריט ראשי
+	Minimize	מזעור
+	Maximize	הגדלה
+	Open-source video editing in pure Rust.	עריכת וידאו בקוד פתוח, ב-Rust טהור.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	חלק מ-Nodalia. MIT OR Apache-2.0. פונטים: Inter, Noto Serif ו-JetBrains Mono (SIL OFL 1.1). סמלים: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	מחפש גרסה חדשה יותר של Toma ומציע לעדכן.
+	This preference is not available yet.	העדפה זו עדיין אינה זמינה.
+	Project saved to {path}	הפרויקט נשמר ב-{path}
+	Copy of the project saved to {path}	עותק של הפרויקט נשמר ב-{path}
+	Add Track	הוספת מסלול
+	Delete Track	מחיקת מסלול
+	Set as Default Transition	הגדרה כמעבר ברירת המחדל
+	Caption Export Settings	הגדרות ייצוא כתוביות
+	Caption Track	מסלול כתוביות
+	Exported {path} as {format}, from its file extension	{path} יוצא כ-{format}, לפי סיומת הקובץ שלו
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} כבר קיים ולכן דבר לא יוצא. כדי להחליף אותו, בחרו בו בחלון השמירה.
+	Cube LUT	Cube LUT
+	Export .cube…	ייצוא .cube…
+	Exported {path}; not in the LUT: {effects}	{path} יוצא; לא נכללו ב-LUT: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	עיצוב רספונסיבי – הזמן ממפה מחדש את פריימי המפתח של שכבות הגרפיקה; אפקטים של קליפ כמו אטימות ותנועה נשארים בזמן המדיה
+	Ticked attributes are removed from the selected clips.	מאפיינים מסומנים יוסרו מהקליפים שנבחרו.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	כשהאפשרות פעילה, שקיפות GIF היא כבוי/דלוק: אלפא מתחת ל-128 שקוף; 128 ומעלה אטום.
+	1 frame ({seconds} s)	פריים אחד ({seconds} שנ')
+	{frames} frames ({seconds} s)	{frames} פריימים ({seconds} שנ')
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	כניסה/יציאה של המקור הם פריים אחד בלבד. בחרו במקור כולו כדי לייצא את הרצף כולו.
+	Check for Updates…	בדוק עדכונים…
+	Delete Clips	מחיקת קליפים
+	Desktop's own	של שולחן העבודה
+	Full Screen Program Monitor	מסך מלא של צג התוכנית
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 לאורך 9:16, בקנה מידה למילוי, VBR מעבר אחד, 10 מגה-סיביות לשנייה, עוצמת שמע מנורמלת ל-14− LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 לאורך 9:16, בקנה מידה למילוי, VBR מעבר אחד, 12 מגה-סיביות לשנייה, עוצמת שמע מנורמלת ל-14− LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 לאורך 9:16, בקנה מידה למילוי, VBR מעבר אחד, 8 מגה-סיביות לשנייה, עוצמת שמע מנורמלת ל-14− LUFS
+	Highlight Balance	איזון הארות
+	Highlight Hue	גוון הארות
+	Highlight Level	רמת הארות
+	Highlight Softness	רכות הארות
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	הסרת בהירים
+	Midtone Balance	איזון טונים בינוניים
+	Midtone Hue	גוון טונים בינוניים
+	Midtone Level	רמת טונים בינוניים
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	הגדרת נקודת כניסה של סרגל אזור העבודה
+	Set Work Area Bar Out Point	הגדרת נקודת יציאה של סרגל אזור העבודה
+	Shadow Balance	איזון צללים
+	Shadow Hue	גוון צללים
+	Shadow Level	רמת צללים
+	Shadow Softness	רכות צללים
+	Shadow Threshold	סף צללים
+	Three-Way Color Corrector	מתקן צבע תלת-כיווני
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	פורמט זמן
+	Tonal Range	טווח טונלי
+	Window Controls	לחצני החלון
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	כותרת תחתונה – מינימלית
+	Lower Third – Split	כותרת תחתונה – מפוצלת
+	Title – Opening	כותרת – פתיחה
+	Title – Chapter	כותרת – פרק
+	Title – Quote	כותרת – ציטוט
+	Callout – Location	הסבר – מיקום
+	Callout – Info Card	הסבר – כרטיס מידע
+	End Credits – Thank You	קרדיטים סופיים – תודה
+	A name and role beside a thin vertical rule, with no background.	שם ותפקיד לצד קו אנכי דק, ללא רקע.
+	Name on a dark slab with the role on a light one below; both widen with their text.	שם על לוח כהה והתפקיד על לוח בהיר מתחתיו; שניהם מתרחבים עם הטקסט שלהם.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	כותרת פתיחה מיושרת לשמאל עם כותרת-על מעליה, קו קצר ושורת משפט.
+	A chapter card: small label, large number, short rule and the chapter name.	כרטיס פרק: תווית קטנה, מספר גדול, קו קצר ושם הפרק.
+	A centred quote in italics with a large opening mark and its author.	ציטוט ממורכז בהטיה עם סימן פתיחה גדול ושם המחבר.
+	A place name and a detail line on a rounded card with a marker dot.	שם מקום ושורת פרטים על כרטיס מעוגל עם נקודת סימון.
+	A heading and a short fact on a rounded card that fits its text.	כותרת ועובדה קצרה על כרטיס מעוגל שמתאים לטקסט שלו.
+	A still closing card: a thank-you, a short rule and a parting line.	כרטיס סיום סטטי: תודה, קו קצר ושורת פרידה.
+	Body	גוף
+	Card Color	צבע הכרטיס
+	Details	פרטים
+	Kicker	כותרת-על
+	Mark Color	צבע הסימן
+	Message	הודעה
+	Message Size	גודל ההודעה
+	Name Slab Color	צבע לוח השם
+	Number	מספר
+	Place	מקום
+	Quote	ציטוט
+	Quote Color	צבע הציטוט
+	Quote Size	גודל הציטוט
+	Role Color	צבע התפקיד
+	Role Slab Color	צבע לוח התפקיד
+	Tagline	שורת משפט
+	Add pause	הוספת הפסקה
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	הוספת הפסקה מוסיפה [pause 1s]. שנו את המספר להפסקה ארוכה או קצרה יותר, למשל [pause 500ms] או [pause 2s].
+	Add to timeline	הוספה לציר הזמן
+	Basic voices (built in)	קולות בסיסיים (מובנים)
+	Cannot check export destination: {e}	לא ניתן לבדוק את יעד הייצוא: {e}
+	Depth:	עומק:
+	Download	הורדה
+	Download natural voices ({mb} MB)…	הורדת קולות טבעיים ({mb} MB)…
+	Download of the natural voices failed: {e}	הורדת הקולות הטבעיים נכשלה: {e}
+	Download the natural voices? {mb} MB, once.	להוריד את הקולות הטבעיים? {mb} MB, פעם אחת.
+	Editing the selected narration	עריכת ההקראה שנבחרה
+	Exported frame to {path}	הפריים יוצא אל {path}
+	Extra high	גבוה במיוחד
+	Extra low	נמוך במיוחד
+	Format:	פורמט:
+	Frame time: {time}	זמן הפריים: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	מתוך {source} ו-github.com/cmusphinx/cmudict (הגייה). רישיון: {licence}. כל קובץ נבדק מול SHA-256 נעוץ.
+	Hear this voice	השמעת קול זה
+	Import into project	ייבוא לפרויקט
+	Keep existing file	שמירת הקובץ הקיים
+	Narration added on an audio track	ההקראה נוספה למסלול אודיו
+	Narration added on {track}	הקריינות נוספה ב-{track}
+	Narration updated	הקריינות עודכנה
+	Natural voices	קולות טבעיים
+	Natural voices installed	הקולות הטבעיים הותקנו
+	Natural voices need a one-time download.	הקולות הטבעיים דורשים הורדה חד-פעמית.
+	New narration	קריינות חדשה
+	Pace	קצב
+	Path:	נתיב:
+	Synthesizing narration…	מסנתז קריינות…
+	Synthesizing…	מסנתז…
+	Text to Speech: {e}	טקסט לדיבור: {e}
+	This file already exists: {path}	הקובץ הזה כבר קיים: {path}
+	Type what you want the voice to say	הקלד את מה שברצונך שהקול יאמר
+	Vocal pitch	גובה הקול
+	{bits} Bit	{bits} ביט
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (הורדה)
+	Includes work by other open-source authors (see NOTICE).	כולל עבודות של מחברי קוד פתוח אחרים (ראו NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. קוד פתוח, ללא טלמטריה.
+	Part of the Nodalia suite of open creative tools.	חלק ממערך הכלים היצירתיים הפתוחים של Nodalia.

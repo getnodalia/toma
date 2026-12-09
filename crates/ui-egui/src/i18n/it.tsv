@@ -3852,3 +3852,9 @@
 	{kind} — {width} × {height}	{kind} — {width} × {height}
 	{name} (download)	{name} (download)
 	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) richiede un encoder hardware (NVENC sulle GPU NVIDIA, VideoToolbox su macOS); non ne è stato trovato nessuno su questo computer e Toma non ha ancora un encoder H.265 software. Scegli invece H.264 o ProRes.
+	Sample Film Project	Progetto film di esempio
+	Sample film	Film di esempio
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Viaggio nella Luna (1902), montato con tagli, correzioni colore, titoli e musica
+	Includes work by other open-source authors (see NOTICE).	Include il lavoro di altri autori open source (vedi NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, nessuna telemetria.
+	Part of the Nodalia suite of open creative tools.	Parte della suite di strumenti creativi aperti di Nodalia.

@@ -1,0 +1,3837 @@
+# Vietnamese (vi) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	Giới thiệu Toma
+	Add Audio Submix Track	Thêm track phụ trộn âm thanh
+	Add Caption at Playhead	Thêm phụ đề tại đầu phát
+	Add Chapter Marker…	Thêm dấu chương…
+	Add Edit	Thêm điểm cắt
+	Add Edit to All Tracks	Thêm điểm cắt vào tất cả track
+	Add Flash Cue Marker…	Thêm dấu tín hiệu Flash…
+	Add Frame Hold	Thêm giữ khung hình
+	Add Guide…	Thêm đường gióng…
+	Add Marker	Thêm dấu
+	Add New Caption Track…	Thêm track phụ đề mới…
+	Add Range Marker	Thêm dấu phạm vi
+	Add Range Marker to In and Out	Thêm dấu phạm vi từ điểm Vào đến Ra
+	Add Tracks…	Thêm track…
+	Adjustment Layer…	Lớp điều chỉnh…
+	Align to Selection	Căn theo vùng chọn
+	Align to Video Frame	Căn theo khung hình video
+	Align to Video Frame as Group	Căn theo khung hình video theo nhóm
+	All Panels	Tất cả bảng
+	Alpha	Alpha
+	Appearance	Giao diện
+	Appearance…	Giao diện…
+	Apply Audio Transition	Áp dụng chuyển cảnh âm thanh
+	Apply Default Transitions to Selection	Áp dụng chuyển cảnh mặc định cho vùng chọn
+	Apply Video Transition	Áp dụng chuyển cảnh video
+	Arrange	Sắp xếp
+	Nodalia Website	Trang web Nodalia
+	Assembly	Lắp ghép
+	Attach Proxies…	Gắn proxy…
+	Audio Channels…	Kênh âm thanh…
+	Audio Clip Mixer	Bộ trộn clip âm thanh
+	Audio Gain…	Độ khuếch đại âm thanh…
+	Audio Hardware…	Phần cứng âm thanh…
+	Audio In	Âm thanh vào
+	Audio Meters	Đồng hồ đo âm thanh
+	Audio Options	Tùy chọn âm thanh
+	Audio Out	Âm thanh ra
+	Audio Track Mixer	Bộ trộn track âm thanh
+	Audio Waveform	Dạng sóng âm thanh
+	Auto Save…	Tự động lưu…
+	Automate to Sequence…	Tự động hóa vào chuỗi…
+	Bars and Tone…	Thanh màu và âm chuẩn…
+	Bin	Thư mục
+	Bin From Selection	Thư mục từ vùng chọn
+	Black Video…	Video đen…
+	Blue	Xanh dương
+	Bottom	Dưới
+	Breakout to Mono	Tách thành đơn âm
+	Bring Forward	Đưa lên trước
+	Bring to Front	Đưa lên trên cùng
+	Brown	Nâu
+	Captions	Phụ đề
+	Captions and Graphics	Phụ đề và đồ họa
+	Captions…	Phụ đề…
+	Caribbean	Xanh Caribe
+	Center at Cut	Căn giữa tại điểm cắt
+	Start at Cut	Bắt đầu tại điểm cắt
+	End at Cut	Kết thúc tại điểm cắt
+	Custom Start	Điểm bắt đầu tùy chỉnh
+	Center Horizontally	Căn giữa theo chiều ngang
+	Center Vertically	Căn giữa theo chiều dọc
+	Cerulean	Xanh thiên thanh
+	Clear	Xóa
+	Clear Guides	Xóa đường căn
+	Clear In	Xóa điểm Vào
+	Clear In and Out	Xóa điểm Vào và Ra
+	Clear Markers	Xóa dấu
+	Clear Out	Xóa điểm Ra
+	Clear Selected Marker	Xóa dấu đã chọn
+	Close	Đóng
+	Close All Other Projects	Đóng tất cả dự án khác
+	Close All Projects	Đóng tất cả dự án
+	Close Gap	Đóng khoảng trống
+	Close Project	Đóng dự án
+	Color Management…	Quản lý màu…
+	Color Matte…	Nền màu…
+	Comparison View	Chế độ xem so sánh
+	Composite Video	Video tổng hợp
+	Consolidate Duplicates	Hợp nhất mục trùng lặp
+	Copy	Sao chép
+	Copy Paste Includes Sequence Markers	Sao chép và dán gồm cả dấu chuỗi
+	Create Captions from Transcript…	Tạo phụ đề từ bản chép lời…
+	Create Multi-Camera Source Sequence…	Tạo chuỗi nguồn đa camera…
+	Create Proxies…	Tạo proxy…
+	Cut	Cắt
+	Darkest	Tối nhất
+	Delete Render Files	Xóa tệp kết xuất
+	Delete Render Files In to Out	Xóa tệp kết xuất từ điểm Vào đến Ra
+	Delete Tracks…	Xóa track…
+	Delete Transcript	Xóa bản chép lời
+	Demo Footage	Cảnh quay mẫu
+	Demo Project	Dự án mẫu
+	Sample Film Project	Dự án phim mẫu
+	Deselect All	Bỏ chọn tất cả
+	Detach Proxies	Gỡ proxy
+	Display Mode	Chế độ hiển thị
+	Distribute	Phân bố
+	Distribute Horizontally	Phân bố theo chiều ngang
+	Distribute Space Horizontally	Phân bố khoảng cách theo chiều ngang
+	Distribute Space Vertically	Phân bố khoảng cách theo chiều dọc
+	Distribute Vertically	Phân bố theo chiều dọc
+	Duplicate	Nhân bản
+	Dynamic Audio Waveforms	Dạng sóng âm thanh động
+	Edit	Chỉnh sửa
+	Edit Offline…	Chỉnh sửa ngoại tuyến…
+	Edit Original	Chỉnh sửa bản gốc
+	Edit Subclip…	Chỉnh sửa subclip…
+	Editing	Chỉnh sửa
+	Effect Controls	Điều khiển hiệu ứng
+	Effects	Hiệu ứng
+	Ellipse	Elip
+	Enable	Bật
+	Enable Remix	Bật phối lại
+	Essential Graphics	Đồ họa cơ bản
+	Essential Sound	Âm thanh cơ bản
+	Events	Sự kiện
+	Export	Xuất
+	Export As Motion Graphics Template…	Xuất thành mẫu đồ họa chuyển động…
+	Extract	Trích xuất
+	Extract Audio	Trích xuất âm thanh
+	Field Options…	Tùy chọn trường…
+	File	Tệp
+	File…	Tệp…
+	Fill frame	Lấp đầy khung hình
+	Toma Help…	Trợ giúp Toma…
+	Toma on GitHub	Toma trên GitHub
+	Toma on getnodalia.com	Toma trên getnodalia.com
+	Find Next	Tìm tiếp
+	Find…	Tìm…
+	Fit	Vừa khít
+	Fit to frame	Vừa khung hình
+	Flatten	Làm phẳng
+	Forest	Xanh rừng
+	Frame Blending	Trộn khung hình
+	Frame Hold Options…	Tùy chọn giữ khung hình…
+	Frame Sampling	Lấy mẫu khung hình
+	From Bin	Từ thư mục
+	From Source Monitor	Từ màn hình Nguồn
+	From Source Monitor, Match Frame	Từ màn hình Nguồn, khớp khung hình
+	From file…	Từ tệp…
+	Full	Đầy đủ
+	Generate Audio Waveform	Tạo dạng sóng âm thanh
+	Get Media File Properties for	Lấy thuộc tính tệp phương tiện của
+	Go to Gap	Đến khoảng trống
+	Go to In	Đến điểm Vào
+	Go to Next Caption Segment	Đến đoạn phụ đề tiếp theo
+	Go to Next Marker	Đến dấu tiếp theo
+	Go to Out	Đến điểm Ra
+	Go to Previous Caption Segment	Đến đoạn phụ đề trước
+	Go to Previous Marker	Đến dấu trước
+	Go to Split	Đến điểm tách
+	Graphics and Titles	Đồ họa và tiêu đề
+	Graphics…	Đồ họa…
+	Green	Xanh lục
+	Group	Nhóm
+	Guide Templates	Mẫu đường gióng
+	Help	Trợ giúp
+	Hide All Caption Tracks	Ẩn tất cả track phụ đề
+	High Quality Playback	Phát chất lượng cao
+	History	Lịch sử
+	Delete Redoable Actions	Xóa các thao tác có thể làm lại
+	Clear History	Xóa lịch sử
+	Delete the dimmed actions after the current state? They cannot be redone.	Xóa các thao tác bị mờ sau trạng thái hiện tại? Không thể làm lại chúng.
+	Import From	Nhập từ
+	Import Image Sequence…	Nhập chuỗi ảnh…
+	Import from Media Browser	Nhập từ trình duyệt phương tiện
+	Import…	Nhập…
+	Info	Thông tin
+	Ingest Settings…	Cài đặt nạp…
+	Insert	Chèn
+	Insert Frame Hold Segment	Chèn đoạn giữ khung hình
+	Install Motion Graphics Template…	Cài đặt mẫu đồ họa chuyển động…
+	Interpret Footage…	Diễn giải footage…
+	Join the Nodalia Discord…	Tham gia Discord Nodalia…
+	Keyboard Shortcuts…	Phím tắt…
+	Label	Nhãn
+	Labels…	Nhãn…
+	Language	Ngôn ngữ
+	Lavender	Tím oải hương
+	Learning	Học tập
+	Left	Trái
+	Libraries	Thư viện
+	Lift	Nhấc
+	Light	Sáng
+	Link	Liên kết
+	Link Media…	Liên kết phương tiện…
+	Refresh Changed Media	Làm mới phương tiện đã thay đổi
+	Linked Selection	Chọn liên kết
+	Lock Guides	Khóa đường căn
+	Color Grading	Phân cấp màu
+	Video Scopes	Máy đo video
+	Magnification	Độ phóng đại
+	Make Offline…	Đưa về ngoại tuyến…
+	Make Subclip…	Tạo subclip…
+	Make Subsequence	Tạo chuỗi con
+	Manage Guides…	Quản lý đường gióng…
+	Mark Clip	Đánh dấu clip
+	Mark In	Đánh dấu Vào
+	Mark Out	Đánh dấu Ra
+	Mark Selection	Đánh dấu vùng chọn
+	Mark Split	Đánh dấu điểm tách
+	Markers	Dấu
+	Match Frame	Khớp khung hình
+	Media Analysis & Transcription…	Phân tích phương tiện và chép lời…
+	Media Browser	Trình duyệt phương tiện
+	Media Cache…	Bộ nhớ đệm phương tiện…
+	Media…	Phương tiện…
+	Medium	Vừa
+	Memory…	Bộ nhớ…
+	Merge Clips…	Gộp clip…
+	Metadata	Siêu dữ liệu
+	Modify	Sửa đổi
+	Motion Graphics Template…	Mẫu đồ họa chuyển động…
+	Multi-Camera	Đa camera
+	Multi-Camera View	Chế độ xem đa camera
+	Nest…	Lồng…
+	New	Mới
+	New Layer	Lớp mới
+	New Project Panel	Bảng dự án mới
+	Next in Sequence	Tiếp theo trong chuỗi
+	Next in Track	Tiếp theo trong track
+	Normalize Mix Track…	Chuẩn hóa track trộn…
+	Offline File…	Tệp ngoại tuyến…
+	Open Project…	Mở dự án…
+	Open Recent	Mở gần đây
+	Clear Recent Files	Xóa tệp gần đây
+	Recent	Gần đây
+	Optical Flow	Luồng quang học
+	Overwrite	Ghi đè
+	Paste	Dán
+	Paste Attributes…	Dán thuộc tính…
+	Paste Insert	Dán chèn
+	Paused Resolution	Độ phân giải khi tạm dừng
+	Playback Resolution	Độ phân giải phát
+	Playback…	Phát…
+	Plugins…	Plugin…
+	Polygon	Đa giác
+	Preferences	Tùy chọn
+	Previous in Sequence	Trước đó trong chuỗi
+	Previous in Track	Trước đó trong track
+	Program	Chương trình
+	Progress	Tiến trình
+	Project	Dự án
+	Project Manager…	Trình quản lý dự án…
+	Project Settings	Cài đặt dự án
+	Project…	Dự án…
+	Properties	Thuộc tính
+	Purple	Tím
+	Reconnect Full Resolution Media…	Kết nối lại phương tiện độ phân giải đầy đủ…
+	Recover Unsaved Changes…	Khôi phục thay đổi chưa lưu…
+	Rectangle	Hình chữ nhật
+	Red	Đỏ
+	Redo	Làm lại
+	Reference Monitor	Màn hình tham chiếu
+	Remix	Phối lại
+	Remix Properties…	Thuộc tính phối lại…
+	Remove Attributes…	Xóa thuộc tính…
+	Remove Filler Words	Xóa từ đệm
+	Remove Pauses	Xóa đoạn ngắt
+	Remove Unused	Xóa mục không dùng
+	Rename…	Đổi tên…
+	Render Audio	Kết xuất âm thanh
+	Render Effects In to Out	Kết xuất hiệu ứng từ điểm Vào đến Ra
+	Render In to Out	Kết xuất từ điểm Vào đến Ra
+	Render Selection	Kết xuất vùng chọn
+	Replace Fonts in Projects…	Thay phông chữ trong dự án…
+	Replace With Clip	Thay bằng clip
+	Report an Issue…	Báo cáo vấn đề…
+	Reset All Parameters	Đặt lại tất cả tham số
+	Reset Duration	Đặt lại thời lượng
+	Reset to Saved Layout	Đặt lại về bố cục đã lưu
+	Restore Captions from Source Clip	Khôi phục phụ đề từ clip nguồn
+	Reveal Log Files…	Hiện tệp nhật ký…
+	Reverse Match Frame	Khớp khung hình ngược
+	Revert	Hoàn nguyên
+	Revert Remix	Hoàn nguyên phối lại
+	Review	Xem lại
+	Right	Phải
+	Ripple Delete	Xóa và nối liền
+	Ripple Delete Head Frame	Xóa khung hình đầu và nối liền
+	Ripple Sequence Markers	Dời dấu chuỗi theo chỉnh sửa
+	Rose	Hồng
+	Safe Margins	Lề an toàn
+	Save	Lưu
+	Save All	Lưu tất cả
+	Save As…	Lưu thành…
+	Save Guides as Template…	Lưu đường gióng thành mẫu…
+	Save a Copy…	Lưu bản sao…
+	Save as Template…	Lưu thành mẫu…
+	Scale to Frame Size	Co giãn theo kích thước khung hình
+	Scene Edit Detection…	Phát hiện điểm cắt cảnh…
+	Scratch Disks…	Đĩa tạm…
+	Search Bin	Tìm trong thư mục
+	Select	Chọn
+	Select All	Chọn tất cả
+	Select All Matching	Chọn tất cả mục khớp
+	Select Label Group	Chọn nhóm nhãn
+	Select Next Graphic	Chọn đồ họa tiếp theo
+	Select Next Layer	Chọn lớp tiếp theo
+	Select Previous Graphic	Chọn đồ họa trước
+	Select Previous Layer	Chọn lớp trước
+	Selection Follows Playhead	Vùng chọn theo đầu phát
+	Selection as Toma Project…	Vùng chọn thành dự án Toma…
+	Selection…	Vùng chọn…
+	Send Backward	Đưa ra sau
+	Send to Back	Đưa xuống dưới cùng
+	Sequence	Chuỗi
+	Sequence From Clip	Chuỗi từ clip
+	Sequence Settings…	Cài đặt chuỗi…
+	Sequence…	Chuỗi…
+	Show Active Caption Tracks Only	Chỉ hiện track phụ đề đang hoạt động
+	Show All Caption Tracks	Hiện tất cả track phụ đề
+	Show All Marker Colors	Hiện tất cả màu dấu
+	Show Duplicate Frame Markers	Hiện dấu khung hình trùng lặp
+	Show Guides	Hiện đường gióng
+	Show Rulers	Hiện thước
+	Show Through Edits	Hiện điểm cắt liền mạch
+	Simplify Sequence…	Đơn giản hóa chuỗi…
+	Snap in Program Monitor	Bắt dính trong màn hình Chương trình
+	Snap in Timeline	Bắt dính trong dòng thời gian
+	Source	Nguồn
+	Source Settings…	Cài đặt nguồn…
+	Speed/Duration…	Tốc độ/Thời lượng…
+	Synchronize…	Đồng bộ…
+	System Compatibility Report…	Báo cáo tương thích hệ thống…
+	Tan	Be
+	Teal	Xanh mòng két
+	Text	Văn bản
+	Time Interpolation	Nội suy thời gian
+	Timecode	Mã thời gian
+	Timecode…	Mã thời gian…
+	Timeline	Dòng thời gian
+	Timeline…	Dòng thời gian…
+	Toggle Proxies	Bật/tắt proxy
+	Tools	Công cụ
+	Top	Trên
+	Transcribe Sequence…	Chép lời chuỗi…
+	Transcribe…	Chép lời…
+	Transcript	Bản chép lời
+	Transparency Grid	Lưới trong suốt
+	Transparent Video…	Video trong suốt…
+	Trim Edit	Chỉnh sửa cắt
+	Trim…	Cắt…
+	Undo	Hoàn tác
+	Ungroup	Bỏ nhóm
+	Universal Counting Leader…	Đoạn đếm ngược chuẩn…
+	Update Metadata…	Cập nhật siêu dữ liệu…
+	Upgrade Caption to Graphic	Nâng cấp phụ đề thành đồ họa
+	Upgrade to Source Graphic	Nâng cấp thành đồ họa nguồn
+	Vertical Text	Văn bản dọc
+	Video In	Video vào
+	Video Options	Tùy chọn video
+	Video Out	Video ra
+	Video and Audio Waveform Split	Chia video và dạng sóng âm thanh
+	View	Xem
+	Violet	Tím
+	Window	Cửa sổ
+	Workspaces	Không gian làm việc
+	Yellow	Vàng
+	Zoom In	Phóng to
+	Zoom Out	Thu nhỏ
+	Zoom to Sequence	Thu phóng vừa chuỗi
+	Home	Trang chủ
+	Import	Nhập
+	{name} - Edited	{name} - Đã chỉnh sửa
+	Full screen	Toàn màn hình
+	Volume	Thể tích
+	Master volume: use the Audio Track Mixer	Âm lượng tổng: dùng Bộ trộn track âm thanh
+	Search	Tìm kiếm
+	Quick Export	Xuất nhanh
+	Join the Nodalia Discord (discord.gg/artcraft)	Tham gia Discord của Nodalia (discord.gg/artcraft)
+	Cancel	Hủy
+	OK	OK
+	Interpret Footage	Diễn giải dữ liệu video
+	Color Management · {n} item	Quản lý màu · {n} mục
+	Color Management · {n} items	Quản lý màu · {n} mục
+	Media colour space (from file metadata): {detected}	Không gian màu phương tiện (từ siêu dữ liệu tệp): {detected}
+	Override media colour space:	Ghi đè không gian màu phương tiện:
+	Use file metadata	Dùng siêu dữ liệu tệp
+	Sequence Color Management	Quản lý màu chuỗi
+	Working Color Space	Không gian màu làm việc
+	Wide gamut color (composite in BT.2020)	Màu gam rộng (tổng hợp trong BT.2020)
+	Auto tone map media (HDR and log into SDR)	Tự động ánh xạ tông màu phương tiện (HDR và log sang SDR)
+	Audio Gain	Độ khuếch đại âm thanh
+	Set Gain to:	Đặt độ khuếch đại thành:
+	Adjust Gain by:	Điều chỉnh độ khuếch đại:
+	Normalize Max Peak to:	Chuẩn hóa đỉnh tối đa về:
+	Normalize All Peaks to:	Chuẩn hóa tất cả đỉnh về:
+	Peak Amplitude: {peak}	Biên độ đỉnh: {peak}
+	Standard	Tiêu chuẩn
+	Adaptive	Thích ứng
+	Mono	Đơn sắc
+	Stereo	Âm thanh nổi
+	Add Tracks	Thêm track
+	Amount	Số lượng
+	Placement	Vị trí đặt
+	Track type	Loại track
+	Add video tracks	Thêm track video
+	Add audio tracks	Thêm track âm thanh
+	Add audio submix tracks	Thêm track phụ trộn âm thanh
+	After {name}	Sau {name}
+	Before First Track	Trước track đầu tiên
+	Delete Tracks	Xóa track
+	Video Tracks	Track video
+	Audio Tracks	Track âm thanh
+	Delete Video Tracks	Xóa track video
+	Delete Audio Tracks	Xóa track âm thanh
+	All Empty Tracks	Tất cả track trống
+	Caption Tracks	Track phụ đề
+	Delete Caption Tracks	Xóa track phụ đề
+	Delete Caption Track	Xóa track phụ đề
+	Delete Empty Caption Tracks	Xóa track phụ đề trống
+	Version {version}	Phiên bản {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	Trình dựng video phi tuyến tính viết hoàn toàn bằng Rust, phát triển theo quy trình clean-room. Thuộc họ ứng dụng Nodalia.
+	Join the Nodalia Discord	Tham gia Discord Nodalia
+	Source code on GitHub	Mã nguồn trên GitHub
+	Report an issue	Báo cáo sự cố
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT HOẶC Apache-2.0. Phông chữ: Inter, Noto Serif và JetBrains Mono (SIL OFL 1.1).
+	just now	vừa xong
+	{n} s ago	{n} giây trước
+	{n} min ago	{n} phút trước
+	{n} h ago	{n} giờ trước
+	All Events	Tất cả sự kiện
+	Warnings and Errors	Cảnh báo và lỗi
+	Errors Only	Chỉ lỗi
+	Clear All	Xóa tất cả
+	No events.	Không có sự kiện.
+	Show finished jobs	Hiện các tác vụ đã hoàn tất
+	Cancelled	Đã hủy
+	Failed: {e}	Thất bại: {e}
+	Done	Xong
+	No background jobs.	Không có tác vụ nền.
+	Recover Unsaved Changes	Khôi phục thay đổi chưa lưu
+	Untitled	Chưa đặt tên
+	Toma was closed while “{name}” had unsaved changes.	Toma đã đóng khi “{name}” còn thay đổi chưa lưu.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma thoát đột ngột khi “{name}” còn thay đổi chưa lưu.
+	Recover unsaved changes from {when}?	Khôi phục các thay đổi chưa lưu từ {when}?
+	The project had not been saved yet.	Dự án chưa được lưu.
+	{n} sessions have unsaved changes:	{n} phiên có thay đổi chưa lưu:
+	Discard	Hủy bỏ
+	Recover	Khôi phục
+	Not Now	Để sau
+	Are you sure you want to discard your changes to '{file}'?	Bạn có chắc muốn bỏ các thay đổi đối với '{file}' không?
+	Replace File	Thay thế tệp
+	“{file}” already exists in “{folder}”. Do you want to replace it?	“{file}” đã tồn tại trong “{folder}”. Bạn có muốn thay thế không?
+	Replace	Thay thế
+	Yes	Có
+	No	Không
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Thêm phương tiện vào dự án. Thả tệp hoặc thư mục vào bất kỳ đâu trong cửa sổ, hoặc chọn một nguồn bên dưới.
+	Browse files…	Duyệt tệp…
+	Movies, audio and stills from disk	Phim, âm thanh và ảnh tĩnh từ ổ đĩa
+	Demo footage	Cảnh quay mẫu
+	Six procedural 1080p clips with sound	Sáu clip 1080p được tạo theo thuật toán, có âm thanh
+	Sample film	Phim mẫu
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Chuyến du hành lên Mặt Trăng (1902), được dựng với các điểm cắt, chỉnh màu, tiêu đề và nhạc
+	Bars and Tone	Thanh màu và âm chuẩn
+	SMPTE HD bars with 1 kHz reference tone	Thanh màu SMPTE HD với âm chuẩn 1 kHz
+	Community	Cộng đồng
+	Join us on Discord	Tham gia Discord
+	OMF Export Settings	Cài đặt xuất OMF
+	AAF Export Settings	Cài đặt xuất AAF
+	OMF Title:	Tiêu đề OMF:
+	Mixdown video	Video trộn xuống
+	Audio:	Âm thanh:
+	Encapsulate	Đóng gói
+	Separate Audio	Âm thanh riêng
+	Embed	Nhúng
+	Separate Files	Tệp riêng
+	Link to Media	Liên kết tới phương tiện
+	Audio File Format:	Định dạng tệp âm thanh:
+	Sample Rate:	Tần số lấy mẫu:
+	Bits per Sample:	Số bit mỗi mẫu:
+	Rendering:	Kết xuất:
+	Trim audio files	Cắt tệp âm thanh
+	Handle Frames:	Khung hình đệm:
+	Render audio clip effects	Kết xuất hiệu ứng clip âm thanh
+	Breakout to mono	Tách thành đơn âm
+	Exported {path}	Đã xuất {path}
+	Select a clip to view its metadata.	Chọn một clip để xem siêu dữ liệu của nó.
+	Clip: {name}	Clip: {name}
+	Open	Mở
+	(no sequence)	(không có chuỗi)
+	Show or hide {color} markers	Hiện hoặc ẩn dấu màu {color}
+	Marker	Dấu
+	{tc}  Chapter	{tc}  Chương
+	No markers. Press M to add one.	Chưa có dấu. Nhấn M để thêm.
+	All markers are hidden by the colour filter.	Tất cả dấu đều bị bộ lọc màu ẩn đi.
+	Type:	Loại:
+	Video:	Video:
+	Codec:	Codec:
+	Duration:	Thời lượng:
+	Settings:	Cài đặt:
+	Playhead:	Đầu phát:
+	Video {n}:	Video {n}:
+	Audio {n}:	Âm thanh {n}:
+	UI:	Giao diện:
+	{fps} fps · {n} frames queued	{fps} fps · {n} khung hình đang chờ
+	{panel} — coming in a later milestone	{panel} — sẽ có ở cột mốc sau
+	Close Panel	Đóng bảng
+	Close Other Timeline Panels	Đóng các bảng dòng thời gian khác
+	Close All	Đóng tất cả
+	Maximize Frame	Phóng to khung
+	Restore Frame	Khôi phục khung
+	Restore Workspace	Khôi phục không gian làm việc
+	Reveal Sequence in Project	Hiện chuỗi trong dự án
+	Video Thumbnails	Hình thu nhỏ video
+	Audio Waveforms	Dạng sóng âm thanh
+	Work Area Bar	Thanh vùng làm việc
+	Start: {tc}	Bắt đầu: {tc}
+	End: {tc}	Kết thúc: {tc}
+	Duration: {tc}	Thời lượng: {tc}
+	Delete Preset	Xóa thiết lập sẵn
+	Export Preset…	Xuất cài đặt sẵn…
+	Import Presets…	Nhập thiết lập sẵn…
+	Effect presets	Hiệu ứng đặt sẵn
+	Save Preset	Lưu mẫu đặt sẵn
+	Name:	Tên:
+	Type	Loại
+	Scale	Tỷ lệ
+	Anchor to In Point	Neo vào điểm Vào
+	Anchor to Out Point	Neo vào điểm Ra
+	Without keyframes	Không có khung hình chính
+	Description:	Mô tả:
+	Saved preset “{name}”	Đã lưu mẫu đặt sẵn “{name}”
+	Current duration {seconds} s	Thời lượng hiện tại {seconds} s
+	Remix Properties	Thuộc tính phối lại
+	Target Duration:	Thời lượng mục tiêu:
+	Segments:	Đoạn:
+	Fewer · More	Ít hơn · Nhiều hơn
+	Variations:	Biến thể:
+	Remixed to {seconds} s	Đã phối lại còn {seconds} s
+	{mode} · no clip	{mode} · không có clip
+	{mode} · no sequence	{mode} · không có chuỗi
+	Remove Row	Xóa hàng
+	Add a timecode row	Thêm hàng mã thời gian
+	Panner	Bộ pan
+	Mute	Tắt tiếng
+	Send {n} Level	Mức gửi {n}
+	Show Keyframes	Hiện khung hình chính
+	Clip Keyframes	Khung hình chính của clip
+	Track Keyframes	Khung hình chính của track
+	Delete	Xóa
+	Untitled Workspace	Không gian làm việc chưa đặt tên
+	New Workspace	Không gian làm việc mới
+	Edit Workspaces	Chỉnh sửa không gian làm việc
+	Rename	Đổi tên
+	Restore Original	Khôi phục bản gốc
+	Search effects	Tìm hiệu ứng
+	Apply to Selected Clips	Áp dụng cho các clip đã chọn
+	Metadata Display	Hiển thị siêu dữ liệu
+	Save As New View Preset	Lưu thành chế độ xem đặt sẵn mới
+	Manage Saved View Presets	Quản lý chế độ xem đặt sẵn đã lưu
+	Freeform View Options	Tùy chọn chế độ xem tự do
+	Save Arrangement	Lưu cách sắp xếp
+	Saves the view, columns, sort, thumbnail and font size.	Lưu chế độ xem, cột, thứ tự sắp xếp, hình thu nhỏ và cỡ chữ.
+	Grid spacing:	Khoảng cách lưới:
+	Default clip size:	Kích thước clip mặc định:
+	Snap to grid	Bắt dính vào lưới
+	Show clip names	Hiện tên clip
+	Show durations	Hiện thời lượng
+	Show:	Hiện:
+	Search fields	Trường tìm kiếm
+	Project Metadata	Siêu dữ liệu dự án
+	Add Property…	Thêm thuộc tính…
+	Column order	Thứ tự cột
+	{n}. (empty)	{n}. (trống)
+	Restore	Khôi phục
+	Overwrite with Current View	Ghi đè bằng chế độ xem hiện tại
+	Graphics text search arrives with M10.1–M10.2	Tìm kiếm văn bản đồ họa sẽ có cùng M10.1–M10.2
+	Open a sequence to work with captions	Mở một chuỗi để làm việc với phụ đề
+	Add captions	Thêm phụ đề
+	Create a caption track or import a caption file.	Tạo track phụ đề hoặc nhập tệp phụ đề.
+	Create new caption track	Tạo track phụ đề mới
+	Import captions file…	Nhập tệp phụ đề…
+	New {format} track	Track {format} mới
+	Add caption at playhead	Thêm phụ đề tại đầu phát
+	Split caption at playhead	Tách phụ đề tại đầu phát
+	Merge selected captions	Gộp các phụ đề đã chọn
+	Delete selected captions	Xóa các phụ đề đã chọn
+	No captions on this track. Press + to add one at the playhead.	Track này chưa có phụ đề. Nhấn + để thêm một phụ đề tại đầu phát.
+	No matching captions.	Không có phụ đề phù hợp.
+	Open a sequence to see its transcript	Mở một chuỗi để xem bản chép lời của nó
+	Transcribe sequence	Chép lời chuỗi
+	Speech-to-text turns the dialogue into editable text.	Chuyển giọng nói thành văn bản sẽ biến lời thoại thành văn bản có thể chỉnh sửa.
+	This build has no speech-to-text; import a transcript with transcript.set.	Bản dựng này không có tính năng chuyển giọng nói thành văn bản; hãy nhập bản chép lời bằng transcript.set.
+	Transcribe	Chép lời
+	Extract selected text	Trích xuất văn bản đã chọn
+	Lift selected text	Nhấc văn bản đã chọn
+	Remove filler words	Xóa từ đệm
+	Create captions	Tạo phụ đề
+	Speaker	Người nói
+	Box	Khung
+	Align	Căn chỉnh
+	Align left	Căn trái
+	Align center	Căn giữa
+	Align right	Căn phải
+	Position	Vị trí
+	Position: top	Vị trí: trên cùng
+	Position: middle	Vị trí: giữa
+	Position: bottom	Vị trí: dưới cùng
+	(gap)	(khoảng trống)
+	Out: {name}	Ra: {name}
+	In: {name}	Vào: {name}
+	Play Around Edit (Space loops, Shift+K once)	Phát quanh điểm cắt (Space lặp lại, Shift+K một lần)
+	Trim Backward Many	Cắt lùi nhiều
+	Trim Backward	Cắt lùi
+	Apply Default Transitions	Áp dụng chuyển cảnh mặc định
+	Apply Default Transitions to Selection (Shift+D)	Áp dụng chuyển cảnh mặc định cho vùng chọn (Shift+D)
+	Trim Forward	Cắt tiến
+	Trim Forward Many	Cắt tiến nhiều
+	Exit Trim Mode	Thoát chế độ cắt
+	Voice-over record (right-click: Voice-Over Record Settings…)	Ghi âm lời bình (nhấp chuột phải: Cài đặt ghi âm lời bình…)
+	Voice-Over Record Settings…	Cài đặt ghi âm lời bình…
+	Recording voice-over…	Đang ghi âm lời bình…
+	Voice-over recorded: {p}	Đã ghi âm lời bình: {p}
+	Voice-over recording stopped (nothing recorded)	Đã dừng ghi âm lời bình (chưa ghi được gì)
+	Post-roll	Đoạn đệm sau
+	● Recording	● Đang ghi
+	Voice-Over Record Settings	Cài đặt ghi âm lời bình
+	Source:	Nguồn:
+	Default Input	Đầu vào mặc định
+	Input:	Đầu vào:
+	Channel {n}	Kênh {n}
+	Countdown Sound Cues	Tín hiệu âm thanh đếm ngược
+	Pre-roll:	Đoạn đệm trước:
+	 seconds	giây
+	Post-roll:	Đoạn đệm sau:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	Quá trình phát bắt đầu đoạn đệm trước tính từ đầu phát (hoặc điểm Vào); khi đã đánh dấu Vào/Ra, việc ghi âm sẽ vào và ra tại các điểm đó.
+	Effect	Hiệu ứng
+	Clip Fx Editor	Trình chỉnh hiệu ứng clip
+	Track Fx Editor	Trình chỉnh hiệu ứng track
+	Master Gain	Độ khuếch đại tổng
+	Reset	Đặt lại
+	Band {n}	Dải {n}
+	Solo	Solo
+	Bypass	Bỏ qua
+	Thr	Ngư
+	Ratio	Tỷ lệ
+	Att	Tấn
+	Rel	Nhả
+	Gain	Độ khuếch đại
+	Output Gain	Độ khuếch đại đầu ra
+	Limiter	Bộ giới hạn
+	Link Channels	Liên kết kênh
+	Limiter Threshold	Ngưỡng bộ giới hạn
+	Limiter Release	Thời gian nhả bộ giới hạn
+	Auto Gate	Cổng tự động
+	Threshold	Ngưỡng
+	Attack	Thời gian tấn
+	Release	Thời gian nhả
+	Hold	Thời gian giữ
+	Compressor	Bộ nén
+	Auto Makeup	Bù tự động
+	Makeup	Bù
+	Expander	Bộ giãn
+	Soft Clip	Cắt mềm
+	(no sequences)	(không có chuỗi)
+	(no clips)	(không có clip)
+	Show Transport Controls	Hiện nút điều khiển phát
+	Loop	Lặp
+	Multi-Camera Audio Follows Video	Âm thanh đa camera theo video
+	Multi-Camera Record	Ghi đa camera
+	Multi-Camera Selection Top Down	Chọn đa camera từ trên xuống
+	Show Multi-Camera Preview Monitor	Hiện màn hình xem trước đa camera
+	Auto-Adjust Multi-Camera Playback Quality	Tự điều chỉnh chất lượng phát đa camera
+	Transmit Multi-Camera View	Truyền chế độ xem đa camera
+	Multi-Camera Layout	Bố cục đa camera
+	Automatic	Tự động
+	Edit Cameras…	Chỉnh sửa camera…
+	Add Marker (M)	Thêm dấu (M)
+	Mark In (I)	Đánh dấu Vào (I)
+	Mark Out (O)	Đánh dấu Ra (O)
+	Go to In (Shift+I)	Đến điểm Vào (Shift+I)
+	Step Back 1 Frame (Left)	Lùi 1 khung hình (Trái)
+	Play-Stop Toggle (Space)	Bật/tắt phát (Space)
+	Step Forward 1 Frame (Right)	Tiến 1 khung hình (Phải)
+	Go to Out (Shift+O)	Đến điểm Ra (Shift+O)
+	Insert (,)	Chèn (,)
+	Overwrite (.)	Ghi đè (.)
+	Export Frame (Shift+E)	Xuất khung hình (Shift+E)
+	Lift (;)	Nhấc (;)
+	Extract (')	Trích xuất (')
+	Export Frame: use Export mode (M6)	Xuất khung hình: dùng chế độ Xuất (M6)
+	Button Editor	Trình chỉnh nút
+	More transport controls	Thêm nút điều khiển phát
+	Multi-Camera Record on	Ghi đa camera đang bật
+	Multi-Camera Record off	Ghi đa camera đang tắt
+	{first} - Merged	{first} - Đã gộp
+	{first} Multicam	{first} Đa camera
+	In Points	Điểm Vào
+	Out Points	Điểm Ra
+	Clip Marker	Dấu clip
+	Audio	Âm thanh
+	Merge Clips	Gộp clip
+	Create Multi-Camera Source Sequence	Tạo chuỗi nguồn đa camera
+	Synchronize Clips	Đồng bộ clip
+	Clip Name:	Tên clip:
+	Sequence Name:	Tên chuỗi:
+	{n} clip(s): {names}	{n} clip: {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	Đã chọn {n} clip; clip trên track tham chiếu được giữ nguyên.
+	Synchronize Point	Điểm đồng bộ
+	Ignore Hours	Bỏ qua giờ
+	first marker	dấu đầu tiên
+	Offset Audio by:	Dời âm thanh:
+	Offset:	Độ lệch:
+	 frames	khung hình
+	Reference track:	Track tham chiếu:
+	lowest (V1…)	thấp nhất (V1…)
+	Remove Audio from AV Clip	Xóa âm thanh khỏi clip AV
+	Camera 1	Camera 1
+	All Cameras	Tất cả camera
+	Switch Audio	Chuyển âm thanh
+	Camera Names	Tên camera
+	Clip Names	Tên clip
+	Enumerate Cameras	Đánh số camera
+	Camera Angle Metadata	Siêu dữ liệu góc camera
+	Move source clips to Processed Clips bin	Chuyển các clip nguồn vào thư mục Clip đã xử lý
+	Synchronized {n} clip group(s)	Đã đồng bộ {n} nhóm clip
+	Merged clip created	Đã tạo clip gộp
+	Multi-camera source sequence with {n} camera(s)	Chuỗi nguồn đa camera với {n} camera
+	No multi-camera clip at the playhead	Không có clip đa camera tại đầu phát
+	Camera {n} — {name}	Camera {n} — {name}
+	Page {page} of {pages}	Trang {page} trên {pages}
+	Previous page	Trang trước
+	Next page	Trang tiếp theo
+	Multi-Camera Record On/Off (0)	Bật/tắt ghi đa camera (0)
+	Record	Ghi
+	Edit Cameras	Chỉnh sửa camera
+	Cameras shown in the Multi-Camera view (uncheck to hide).	Các camera hiển thị trong chế độ xem đa camera (bỏ chọn để ẩn).
+	Recorded {n} multi-camera cut(s)	Đã ghi {n} điểm cắt đa camera
+	Clamp Signal	Kẹp tín hiệu
+	Presets	Thiết lập sẵn
+	Parade ({kind})	Parade ({kind})
+	Waveform ({kind})	Dạng sóng ({kind})
+	Parade Type	Loại Parade
+	Waveform Type	Loại dạng sóng
+	Vectorscope Targets	Mục tiêu Vectorscope
+	Colour Space	Không gian màu
+	Brightness	Độ sáng
+	Signal Scale	Thang tín hiệu
+	Histogram	Biểu đồ histogram
+	Paste Attributes	Dán thuộc tính
+	Remove Attributes	Xóa thuộc tính
+	New Offline File	Tệp ngoại tuyến mới
+	Nested Sequence Name	Tên chuỗi lồng
+	Make Subclip	Tạo subclip
+	Edit Subclip	Chỉnh sửa subclip
+	Modify Clip: Audio Channels	Sửa đổi clip: Kênh âm thanh
+	Modify Clip: Timecode	Sửa đổi clip: Mã thời gian
+	Frame Hold Options	Tùy chọn giữ khung hình
+	Field Options	Tùy chọn trường
+	Save Project	Lưu dự án
+	Motion	Chuyển động
+	Opacity	Độ mờ
+	Time Remapping	Ánh xạ lại thời gian
+	Channel Volume	Âm lượng kênh
+	In Point	Điểm Vào
+	Out Point	Điểm Ra
+	Playhead	Đầu phát
+	Source Timecode	Mã thời gian nguồn
+	Sequence Time	Thời gian chuỗi
+	Video Attributes	Thuộc tính video
+	Audio Attributes	Thuộc tính âm thanh
+	No effects	Không có hiệu ứng
+	Scale Attribute Times	Co giãn thời gian thuộc tính
+	File Name:	Tên tệp:
+	Tape Name:	Tên băng:
+	Contains:	Chứa:
+	Video	Video
+	Width:	Chiều rộng:
+	Height:	Chiều cao:
+	Frame Rate:	Tốc độ khung hình:
+	Media Start:	Điểm bắt đầu phương tiện:
+	Subclip: {name}	Subclip: {name}
+	Start:	Bắt đầu:
+	End:	Kết thúc:
+	Restrict Trims To Subclip Boundaries	Giới hạn việc cắt trong ranh giới subclip
+	Convert to Master Clip	Chuyển thành clip gốc
+	Clip Channel Format:	Định dạng kênh clip:
+	Number of Audio Clips:	Số clip âm thanh:
+	Media Source Channels	Kênh nguồn phương tiện
+	Ch. {n}	Kênh {n}
+	Clip {n}	Clip {n}
+	Source channels the selected audio clips play:	Các kênh nguồn mà clip âm thanh đã chọn phát:
+	Set Timecode:	Đặt mã thời gian:
+	Use the file's timecode	Dùng mã thời gian của tệp
+	Hold On	Giữ tại
+	Timecode:	Mã thời gian:
+	Hold Filters	Giữ bộ lọc
+	Reverse Field Dominance	Đảo thứ tự trường ưu tiên
+	Processing Options	Tùy chọn xử lý
+	None	Không có
+	Always Deinterlace	Luôn khử xen kẽ
+	Flicker Removal	Khử nhấp nháy
+	Save changes to “{project_name}” before closing?	Lưu các thay đổi vào “{project_name}” trước khi đóng?
+	Don't Save	Không lưu
+	All media is online.	Tất cả phương tiện đều trực tuyến.
+	{name} (copy)	{name} (bản sao)
+	Offline	Ngoại tuyến
+	Missing	Thiếu
+	Link Media	Liên kết phương tiện
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} clip không tìm thấy phương tiện của mình. Hãy định vị chúng, tìm trong một thư mục hoặc để ngoại tuyến.
+	Clip Name	Tên clip
+	File Name	Tên tệp
+	File Path	Đường dẫn tệp
+	Status	Trạng thái
+	Match file properties:	Khớp thuộc tính tệp:
+	File Extension	Phần mở rộng tệp
+	Clip ID (fingerprint)	ID clip (dấu vân tay)
+	Duration	Thời lượng
+	Media Start	Điểm bắt đầu phương tiện
+	Frame Size / Rate	Kích thước / tốc độ khung hình
+	Align Timecode	Căn chỉnh mã thời gian
+	Relink others automatically	Tự động liên kết lại các tệp khác
+	Search in:	Tìm trong:
+	Browse…	Duyệt…
+	A file dialog is already open	Một hộp thoại tệp đang mở
+	Exact name matches only	Chỉ khớp tên chính xác
+	No candidates yet — Search a folder or Locate the file.	Chưa có kết quả phù hợp — hãy tìm trong một thư mục hoặc định vị tệp.
+	✔ same file	✔ cùng tệp
+	✔ matches	✔ khớp
+	✖ different file	✖ tệp khác
+	Preview	Xem trước
+	Offline All	Đưa tất cả về ngoại tuyến
+	Locate…	Định vị…
+	Linked {n} clip(s)	Đã liên kết {n} clip
+	Nothing found with that name.	Không tìm thấy gì với tên đó.
+	Make Offline	Đưa về ngoại tuyến
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	Đưa {n} clip đã chọn về ngoại tuyến. Các clip này hiển thị màn hình ngoại tuyến cho đến khi bạn liên kết lại.
+	Media files remain on disk	Tệp phương tiện vẫn còn trên ổ đĩa
+	Media files are deleted	Tệp phương tiện bị xóa
+	Create Proxies	Tạo proxy
+	{n} clip(s) selected.	Đã chọn {n} clip.
+	Format and size	Định dạng và kích thước
+	Destination	Đích
+	Next to the original media, in a Proxies folder	Cạnh phương tiện gốc, trong thư mục Proxies
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	Proxy được tạo ở chế độ nền và được gắn vào khi hoàn tất. Khi xuất, luôn dùng phương tiện có độ phân giải đầy đủ.
+	Creating {n} proxy file(s)…	Đang tạo {n} tệp proxy…
+	Project Manager	Trình quản lý dự án
+	Sequences	Chuỗi
+	Resulting Project	Dự án kết quả
+	Collect Files and Copy to New Location	Thu thập tệp và sao chép sang vị trí mới
+	Consolidate and Transcode	Hợp nhất và chuyển mã
+	Options	Tùy chọn
+	Exclude Unused Clips	Loại trừ clip không dùng
+	Include Handles:	Bao gồm phần đệm:
+	Include Proxies	Bao gồm proxy
+	Include Preview Files	Bao gồm tệp xem trước
+	Destination Path	Đường dẫn đích
+	Disk space: original {original} · resulting {result} ({n} files)	Dung lượng đĩa: gốc {original} · kết quả {result} ({n} tệp)
+	Disk space: —	Dung lượng đĩa: —
+	Calculate	Tính toán
+	Project Manager: writing {path}	Trình quản lý dự án: đang ghi {path}
+	Timeline: (no sequences)	Dòng thời gian: (không có chuỗi)
+	Browse	Duyệt
+	Select audio clips, then click a preset to apply it.	Chọn clip âm thanh, rồi nhấp vào một mẫu đặt sẵn để áp dụng.
+	{name} (user)	{name} (người dùng)
+	Select audio clips to edit them here	Chọn clip âm thanh để chỉnh sửa tại đây
+	Multiple Clips Selected	Đã chọn nhiều clip
+	The selected clips have different audio types. Assign one type to edit them together.	Các clip đã chọn có loại âm thanh khác nhau. Hãy gán một loại để chỉnh sửa chúng cùng nhau.
+	Assign an audio type to the selection:	Gán loại âm thanh cho vùng chọn:
+	Clear Audio Type	Xóa loại âm thanh
+	Preset:	Thiết lập sẵn:
+	(Custom)	(Tùy chỉnh)
+	Preset name	Tên mẫu đặt sẵn
+	Reduce Noise	Giảm nhiễu
+	Reduce Rumble	Giảm tiếng ù trầm
+	DeHum	Khử tiếng ù
+	DeEss	Khử âm xuýt
+	Reduce Reverb	Giảm tiếng vang
+	Dynamics	Động lực
+	EQ	EQ
+	Enhance Speech	Tăng cường giọng nói
+	Low Tone	Âm trầm
+	High Tone	Âm cao
+	Mix	Trộn
+	Reverb	Hồi âm
+	Stereo Width	Độ rộng âm thanh nổi
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Chưa thể phối lại nhạc theo thời lượng mục tiêu. Hãy cắt clip và thêm hiệu ứng chuyển dần âm thanh thay thế.
+	Pan	Pan
+	Auto-Match	Tự động khớp
+	Not matched yet	Chưa khớp
+	Matches each of the {n} clips on its own.	Khớp riêng từng clip trong {n} clip.
+	Duck against:	Giảm âm theo:
+	Untagged	Chưa gắn thẻ
+	Sensitivity	Độ nhạy
+	Reduce By	Giảm
+	Fades	Chuyển dần
+	Generate Keyframes	Tạo khung hình chính
+	Clip Volume	Âm lượng clip
+	(no clip selected)	(chưa chọn clip)
+	Master · {name}	Master · {name}
+	Add Color Grading to clip	Thêm chỉnh màu vào clip
+	Input LUT	LUT đầu vào
+	Color	Màu
+	Temperature	Nhiệt độ màu
+	Tint	Sắc thái
+	Saturation	Độ bão hòa
+	Exposure	Phơi sáng
+	Contrast	Độ tương phản
+	Highlights	Vùng sáng
+	Shadows	Vùng tối
+	Whites	Vùng trắng
+	Blacks	Vùng đen
+	HDR	HDR
+	HDR White	Trắng HDR
+	HDR Specular	Phản chiếu HDR
+	Look	Phong cách màu
+	Look LUT	LUT phong cách màu
+	Intensity	Cường độ
+	Adjustments	Điều chỉnh
+	Faded Film	Phim phai
+	Sharpen	Làm nét
+	Vibrance	Độ rực rỡ
+	RGB Curves	Đường cong RGB
+	HDR Range	Dải HDR
+	Hue Saturation Curves	Đường cong sắc độ và độ bão hòa
+	Hue vs Sat	Sắc độ so với độ bão hòa
+	Hue vs Hue	Sắc độ so với sắc độ
+	Hue vs Luma	Sắc độ so với độ sáng
+	Luma vs Sat	Độ sáng so với độ bão hòa
+	Sat vs Sat	Độ bão hòa so với độ bão hòa
+	Midtones	Vùng trung gian
+	Key	Khóa màu
+	Hue	Sắc độ
+	Hue Range	Dải sắc độ
+	Saturation Min	Độ bão hòa tối thiểu
+	Luma Min	Độ sáng tối thiểu
+	Luma Max	Độ sáng tối đa
+	Soften	Làm mềm
+	Show Mask	Hiện mặt nạ
+	Off	Tắt
+	Color/Gray	Màu/Xám
+	Color/Black	Màu/Đen
+	White/Black	Trắng/Đen
+	Refine	Tinh chỉnh
+	Denoise	Khử nhiễu
+	Blur	Làm mờ
+	Correction	Hiệu chỉnh
+	Hue Shift	Dịch chuyển sắc độ
+	Midpoint	Điểm giữa
+	Roundness	Độ tròn
+	Feather	Làm mịn viền
+	LUT	LUT
+	Color Match	Khớp màu
+	Reference	Tham chiếu
+	Face Detection (protect skin tones)	Nhận diện khuôn mặt (bảo vệ tông da)
+	Apply Match	Áp dụng khớp màu
+	Create ellipse mask	Tạo mặt nạ hình elip
+	Create 4-point polygon mask	Tạo mặt nạ đa giác 4 điểm
+	Free draw bezier	Vẽ bezier tự do
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Nhấp vào màn hình Chương trình để đặt các điểm mặt nạ (kéo để tạo đường cong); nhấp vào điểm đầu tiên hoặc nhấn Enter để đóng
+	Delete Mask	Xóa mặt nạ
+	Inverted	Đảo ngược
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Kéo: di chuyển · Alt-nhấp: trơn/góc · Cmd-nhấp: xóa
+	Track selected mask backward	Theo dõi mặt nạ đã chọn lùi
+	Track selected mask backward 1 frame	Theo dõi mặt nạ đã chọn lùi 1 khung hình
+	Track selected mask forward 1 frame	Theo dõi mặt nạ đã chọn tiến 1 khung hình
+	Track selected mask forward	Theo dõi mặt nạ đã chọn tiến
+	Stop tracking	Dừng theo dõi
+	Tracking method: {method}	Phương pháp theo dõi: {method}
+	Composite	Tổng hợp
+	Comparison	So sánh
+	Video and Waveform	Video và dạng sóng
+	System Default	Mặc định hệ thống
+	Default location	Vị trí mặc định
+	Font family	Họ phông chữ
+	Label Colors	Màu nhãn
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	Khung hình đã giải mã được giữ cho màn hình và hình thu nhỏ: {used} trên {budget}.
+	Toma keeps the rest of the RAM free for other applications.	Toma để phần RAM còn lại cho các ứng dụng khác.
+	not available in this session	không khả dụng trong phiên này
+	Currently: {loc} — {files} file(s), {size}	Hiện tại: {loc} — {files} tệp, {size}
+	 ({ch} output channels)	({ch} kênh đầu ra)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Chương trình: trái → đầu ra thiết bị {l}, phải → đầu ra thiết bị {r}{dev}. Các đầu ra vượt quá số kênh của thiết bị sẽ quay về 1 và 2.
+	Auto-saves go to: {dir}	Bản tự động lưu nằm tại: {dir}
+	Recovery copy: {dir}	Bản khôi phục: {dir}
+	Last auto-save {a} · last recovery copy {j}	Lần tự động lưu gần nhất {a} · bản khôi phục gần nhất {j}
+	Last auto-save {a}	Lần tự động lưu gần nhất {a}
+	Last recovery copy {j}	Bản khôi phục gần nhất {j}
+	Remove Media Cache Files	Xóa tệp bộ nhớ đệm phương tiện
+	Deleted {n} file(s), {size}.	Đã xóa {n} tệp, {size}.
+	Reset…	Đặt lại…
+	Source · {name}	Nguồn · {name}
+	Reset Effect	Đặt lại hiệu ứng
+	Reset Parameter	Đặt lại tham số
+	Save Preset…	Lưu thiết lập sẵn…
+	Custom Setup	Thiết lập tùy chỉnh
+	Edit…	Chỉnh sửa…
+	Show graphs	Hiện biểu đồ
+	Toggle animation	Bật/tắt hoạt ảnh
+	Eyedropper (pick a color from the Program monitor)	Ống hút màu (chọn màu từ màn hình Chương trình)
+	Eyedropper: no picture to sample	Ống hút màu: không có hình ảnh để lấy mẫu
+	Add/Remove Keyframe	Thêm/xóa khung hình chính
+	Linear	Tuyến tính
+	Bezier	Bezier
+	Auto Bezier	Bezier tự động
+	Continuous Bezier	Bezier liên tục
+	Ease In	Vào chậm dần
+	Ease Out	Ra chậm dần
+	Select a clip to grade	Chọn một clip để phân cấp màu
+	Select a clip to see its properties	Chọn một clip để xem thuộc tính của nó
+	Anchor point	Điểm neo
+	Rotation	Xoay
+	Level	Mức
+	Speed {n}%	Tốc độ {n}%
+	Value	Giá trị
+	Velocity	Vận tốc
+	Default	Mặc định
+	Custom ({n} points)	Tùy chỉnh ({n} điểm)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Chọn một clip đồ họa, hoặc dùng công cụ Văn bản (T) trên Màn hình chương trình
+	Create new graphic	Tạo đồ họa mới
+	New Text Layer	Lớp văn bản mới
+	New Text	Văn bản mới
+	New Rectangle	Hình chữ nhật mới
+	New Ellipse	Hình elip mới
+	Delete Layer	Xóa lớp
+	Select a layer to edit its properties.	Chọn một lớp để chỉnh sửa thuộc tính của nó.
+	Align Left	Căn trái
+	Align Center Horizontally	Căn giữa theo chiều ngang
+	Align Right	Căn phải
+	Align Top	Căn trên
+	Align Center Vertically	Căn giữa theo chiều dọc
+	Align Bottom	Căn dưới
+	Font	Phông chữ
+	Font Style	Kiểu phông chữ
+	Font Size	Cỡ chữ
+	Alignment	Căn chỉnh
+	Left Align Text	Căn trái văn bản
+	Center Align Text	Căn giữa văn bản
+	Right Align Text	Căn phải văn bản
+	Justify	Căn đều
+	Tracking	Giãn cách chữ
+	Leading	Giãn dòng
+	Baseline Shift	Dịch chuyển đường cơ sở
+	Text Box Width	Chiều rộng hộp văn bản
+	Style	Kiểu
+	Faux Bold	In đậm giả
+	Faux Italic	In nghiêng giả
+	All Caps	Viết hoa tất cả
+	Small Caps	Chữ hoa nhỏ
+	Underline	Gạch chân
+	Strikethrough	Gạch ngang
+	OpenType	OpenType
+	Kerning	Kerning
+	Ligatures	Chữ ghép
+	Shape	Hình dạng
+	Size	Kích thước
+	Corner Radius	Bán kính góc
+	Polygon Sides	Số cạnh đa giác
+	Fill	Tô màu
+	Stroke	Nét
+	Stroke 2	Nét viền 2
+	Background	Nền
+	   Opacity	Độ mờ
+	   Size	Kích thước
+	   Corner Radius	Bán kính góc
+	Shadow	Bóng đổ
+	   Angle	Góc
+	   Distance	Khoảng cách
+	   Blur	Độ nhòe
+	Search templates	Tìm mẫu
+	All Categories	Tất cả danh mục
+	Install…	Cài đặt…
+	Install Motion Graphics Template (.fcgt)	Cài đặt mẫu đồ họa chuyển động (.fcgt)
+	No templates match.	Không có mẫu nào khớp.
+	{category} · My Template	{category} · Mẫu của tôi
+	Apply	Áp dụng
+	Remove	Gỡ bỏ
+	{n} editable properties	{n} thuộc tính có thể chỉnh sửa
+	   Template: {name}	Mẫu: {name}
+	Intro Duration	Thời lượng mở đầu
+	Outro Duration	Thời lượng kết thúc
+	Roll	Cuộn
+	Start Off Screen	Bắt đầu ngoài màn hình
+	End Off Screen	Kết thúc ngoài màn hình
+	Preroll	Đoạn đệm đầu
+	Postroll	Đoạn đệm cuối
+	Video Frame	Khung hình video
+	Pin To	Ghim vào
+	Pinned Edges	Cạnh đã ghim
+	Toma Graphics Template	Mẫu đồ họa Toma
+	{n} Font	Phông chữ {n}
+	{n} Size	Kích thước {n}
+	{n} Color	Màu {n}
+	{n} Position	Vị trí {n}
+	Show {n}	Hiện {n}
+	My Templates	Mẫu của tôi
+	Export As Motion Graphics Template	Xuất thành mẫu đồ họa chuyển động
+	Category:	Danh mục:
+	Editable properties:	Thuộc tính có thể chỉnh sửa:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	Đã lưu thành mẫu đồ họa Toma (.fcgt) trong thư mục mẫu của bạn.
+	Exported graphics template to {path}	Đã xuất mẫu đồ họa tới {path}
+	Replace Fonts in Projects	Thay thế phông chữ trong dự án
+	Fonts used in the project:	Phông chữ được dùng trong dự án:
+	{f} (missing)	{f} (thiếu)
+	Replace:	Thay thế:
+	Replaced {n} font uses	Đã thay thế {n} lần sử dụng phông chữ
+	Show/Hide Effects and Sends	Hiện/Ẩn hiệu ứng và đường gửi
+	Audio Track Mixer menu	Menu bộ trộn track âm thanh
+	Show/Hide Tracks…	Hiện/Ẩn track…
+	Meter Input(s) Only	Chỉ đo đầu vào
+	Show/Hide Tracks	Hiện/Ẩn track
+	Show All	Hiện tất cả
+	Post-Fader	Sau fader
+	Remove Effect	Gỡ hiệu ứng
+	Fill the slots above first	Hãy lấp đầy các khe phía trên trước
+	pre 	trước
+	Pre-Fader	Trước fader
+	Mute Send	Tắt tiếng đường gửi
+	Remove Send	Gỡ đường gửi
+	New Submix	Submix mới
+	Pan / balance (drag; double-click: centre)	Pan / cân bằng (kéo; nhấp đúp: về giữa)
+	Solo safe	Bảo vệ solo
+	Enable track for recording	Bật track để ghi âm
+	Volume (drag; double-click: 0 dB)	Âm lượng (kéo; nhấp đúp: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	Bộ pan 5.1 (kéo nút tròn; nhấp đúp: giữa phía trước)
+	Center	Giữa
+	Go to In Point	Đi đến điểm vào
+	Go to Out Point	Đi đến điểm ra
+	Play In to Out	Phát từ điểm vào đến điểm ra
+	Record (voice-over on the record-enabled track)	Ghi âm (lồng tiếng trên track đã bật ghi)
+	Write keyframes	Ghi keyframe
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Đã xảy ra lỗi khi vẽ cửa sổ. Dự án của bạn vẫn đang mở; hãy lưu để được an toàn.
+	Continue	Tiếp tục
+	Go Back	Quay lại
+	Go Forward	Tiến tới
+	Up One Level	Lên một cấp
+	File Types Displayed	Loại tệp hiển thị
+	List View	Chế độ danh sách
+	Thumbnail View	Dạng xem hình thu nhỏ
+	Ingest	Thu nhận
+	Open Ingest Settings	Mở cài đặt thu nhận
+	Import as Image Sequence	Nhập dưới dạng chuỗi ảnh
+	{sel} of {total} items selected	Đã chọn {sel} trên {total} mục
+	{total} items	{total} mục
+	Cannot open {dir}: {e}	Không thể mở {dir}: {e}
+	Favorites	Yêu thích
+	Local Drives	Ổ đĩa cục bộ
+	Network	Mạng
+	Recent Directories	Thư mục gần đây
+	  (none)	(không có)
+	Remove from Favorites	Xóa khỏi mục yêu thích
+	Add to Favorites	Thêm vào mục yêu thích
+	Clear Recent Directories	Xóa thư mục gần đây
+	Open In Source Monitor	Mở trong Màn hình nguồn
+	Reveal in Finder	Hiện trong Finder
+	Edit Columns…	Chỉnh sửa cột…
+	Hover Scrub	Lướt khi di chuột
+	New Media Browser Panel	Bảng Trình duyệt phương tiện mới
+	Create Folder For Imported Projects	Tạo thư mục cho dự án đã nhập
+	Allow Duplicate Media During Project Import	Cho phép phương tiện trùng lặp khi nhập dự án
+	Refresh	Làm mới
+	Edit Columns	Chỉnh sửa cột
+	Guides	Đường căn
+	(no audio)	(không có âm thanh)
+	Generating waveform…	Đang tạo dạng sóng…
+	Reference  {tc}	Tham chiếu  {tc}
+	Set	Đặt
+	Set the reference to the playhead	Đặt tham chiếu tại đầu phát
+	Reference: next frame	Tham chiếu: khung hình kế tiếp
+	Reference: previous frame	Tham chiếu: khung hình trước
+	RGBA Channels	Kênh RGBA
+	Add Guide	Thêm đường căn
+	Save Guides as Template	Lưu đường căn thành mẫu
+	Manage Guides	Quản lý đường căn
+	Orientation:	Hướng:
+	Vertical	Dọc
+	Horizontal	Ngang
+	Position:	Vị trí:
+	No saved guide templates.	Chưa có mẫu đường căn nào được lưu.
+	Project: {name}	Dự án: {name}
+	Bin: {name}	Ngăn: {name}
+	Up one level	Lên một cấp
+	Video Usage: {vu}  Audio Usage: {au}	Mức dùng video: {vu}  Mức dùng âm thanh: {au}
+	Icon View	Chế độ xem biểu tượng
+	Freeform View	Chế độ xem tự do
+	Sort Icons	Sắp xếp biểu tượng
+	Clear (Delete)	Xóa (Delete)
+	New Item	Mục mới
+	New Bin	Ngăn mới
+	Find	Tìm
+	Automate to Sequence	Tự động đưa vào sequence
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Chọn một clip (hoặc một clip liên kết) trong dòng thời gian, hoặc một mục trong bảng Dự án, để đổi tên
+	User Order	Thứ tự người dùng
+	Descending	Giảm dần
+	Refresh Project	Làm mới dự án
+	Reveal Project in Finder…	Hiện dự án trong Finder…
+	New Bin From Selection	Ngăn mới từ vùng chọn
+	New Search Bin	Ngăn tìm kiếm mới
+	New Project Shortcut	Lối tắt dự án mới
+	List	Danh sách
+	Icon	Biểu tượng
+	Freeform	Tự do
+	Preview Area	Vùng xem trước
+	Thumbnails	Hình thu nhỏ
+	Thumbnails show effects applied	Hình thu nhỏ hiển thị hiệu ứng đã áp dụng
+	Thumbnail controls for all pointing devices	Điều khiển hình thu nhỏ cho mọi thiết bị trỏ
+	Refresh Sort Order	Làm mới thứ tự sắp xếp
+	Metadata Display…	Hiển thị siêu dữ liệu…
+	Save Current View Preset	Lưu thiết lập sẵn chế độ xem hiện tại
+	Restore View Preset	Khôi phục thiết lập sẵn chế độ xem
+	Project View Preset {n}	Thiết lập sẵn chế độ xem dự án {n}
+	Freeform View Options…	Tùy chọn chế độ xem tự do…
+	Media missing	Thiếu phương tiện
+	Unreadable	Không đọc được
+	Open in Source Monitor	Mở trong Màn hình nguồn
+	Open in Timeline	Mở trong dòng thời gian
+	New Sequence From Clip	Sequence mới từ clip
+	Set Poster Frame	Đặt khung hình bìa
+	Proxy	Proxy
+	Open in Place	Mở tại chỗ
+	Open in New Tab	Mở trong thẻ mới
+	Open in New Window	Mở trong cửa sổ mới
+	{n} items	{n} mục
+	Stack	Xếp chồng
+	Unstack	Bỏ xếp chồng
+	Clip Size	Kích thước clip
+	Larger	Lớn hơn
+	Smaller	Nhỏ hơn
+	Align to Grid	Căn theo lưới
+	Reset to Grid	Đặt lại theo lưới
+	Save Arrangement…	Lưu bố trí…
+	Restore Arrangement	Khôi phục bố trí
+	Delete Arrangement	Xóa bố trí
+	Drop media here to create sequence.	Thả phương tiện vào đây để tạo sequence.
+	Double-click a sequence in the Project panel to open it here.	Nhấp đúp một sequence trong bảng Dự án để mở tại đây.
+	Open Demo Project	Mở dự án mẫu
+	Insert and overwrite sequences as nests or individual clips	Chèn và ghi đè sequence dưới dạng lồng nhau hoặc từng clip riêng lẻ
+	Snap in Timeline (S)	Bắt dính trong dòng thời gian (S)
+	Caption track options	Tùy chọn track phụ đề
+	Timeline Display Settings	Cài đặt hiển thị dòng thời gian
+	Show Video Thumbnails	Hiện hình thu nhỏ video
+	Head	Đầu
+	Head and Tail	Đầu và cuối
+	Continuous	Liên tục
+	Show Audio Waveform	Hiện dạng sóng âm thanh
+	Expand All Tracks	Mở rộng tất cả track
+	Minimize All Tracks	Thu nhỏ tất cả track
+	Unrendered: should play back in real time	Chưa kết xuất: có thể phát lại theo thời gian thực
+	Unrendered: render to play back in real time	Chưa kết xuất: cần kết xuất để phát lại theo thời gian thực
+	Rendered preview	Bản xem trước đã kết xuất
+	✓ Enable	✓ Bật
+	Unlink	Hủy liên kết
+	(Default)	(Mặc định)
+	(RGB) Gamma	(RGB) Gamma
+	(RGB) Input Black Level	(RGB) Mức đen đầu vào
+	(RGB) Input White Level	(RGB) Mức trắng đầu vào
+	(RGB) Output Black Level	(RGB) Mức đen đầu ra
+	(RGB) Output White Level	(RGB) Mức trắng đầu ra
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	Điểm đen 10 bit
+	10 Bit White Point	Điểm trắng 10 bit
+	105mm Prime	Ống kính cố định 105mm
+	29.97 fps Drop-Frame	29.97 fps có bỏ khung hình
+	29.97 fps Non Drop-Frame	29.97 fps không bỏ khung hình
+	35mm Prime	Ống kính cố định 35mm
+	3D Roll	Cuộn 3D
+	3D Rotate	Xoay 3D
+	3D Spin	Quay 3D
+	3D Spinback	Quay ngược 3D
+	4-Color Gradient	Dải chuyển 4 màu
+	5.1 Media	Phương tiện 5.1
+	5.1 Mixdown Type	Loại trộn xuống 5.1
+	50-300mm Zoom	Ống kính zoom 50-300mm
+	59.94 fps Drop-Frame	59.94 fps có bỏ khung hình
+	59.94 fps Non Drop-Frame	59.94 fps không bỏ khung hình
+	ASC CDL	ASC CDL
+	Accessible color contrast	Độ tương phản màu dễ tiếp cận
+	Animate zoom, scrolling and menus	Tạo hoạt ảnh cho thu phóng, cuộn và menu
+	Action-Safe Margin	Lề an toàn hành động
+	Active Monitor	Màn hình đang hoạt động
+	Add	Thêm
+	Add tracks automatically when editing source clips onto the Timeline	Tự động thêm track khi chỉnh sửa clip nguồn vào dòng thời gian
+	Place files dropped onto the Timeline directly on the Timeline	Đặt trực tiếp các tệp được thả vào dòng thời gian lên dòng thời gian
+	1 file	1 tệp
+	{n} files	{n} tệp
+	Additional Scale	Tỷ lệ bổ sung
+	Additive Dissolve	Hòa tan cộng
+	Additive Dissolve (Legacy)	Hòa tan cộng (Cũ)
+	Adjust	Điều chỉnh
+	Advanced	Nâng cao
+	Aggressive	Mạnh
+	Align and Transform	Căn chỉnh và biến đổi
+	All lines	Tất cả dòng
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	Cho phép công cụ Chọn chọn kiểu cắt Cuộn và Dồn mà không cần phím bổ trợ
+	Allow current tool to change trim type of previously selected edit point	Cho phép công cụ hiện tại đổi kiểu cắt của điểm chỉnh sửa đã chọn trước đó
+	Allow duplicate media during project import	Cho phép phương tiện trùng lặp khi nhập dự án
+	Alpha Adjust	Điều chỉnh alpha
+	Alpha Blurriness	Độ nhòe alpha
+	Alpha Channel	Kênh alpha
+	Alpha Glow	Phát sáng alpha
+	Always import embedded CEA-708 closed captions with wide aspect.	Luôn nhập phụ đề chi tiết CEA-708 nhúng với tỷ lệ khung hình rộng.
+	Always override audio tags	Luôn ghi đè thẻ âm thanh
+	Ambience	Môi trường
+	Ambience Intensity	Cường độ môi trường
+	Ambience Light Color	Màu ánh sáng môi trường
+	Amount of Noise	Lượng nhiễu
+	Amount to Decolor	Mức khử màu
+	Amount to Tint	Mức nhuộm màu
+	Amplifier	Bộ khuếch đại
+	Amplify	Khuếch đại
+	Amplitude	Biên độ
+	Amplitude and Compression	Biên độ và nén
+	Analog	Analog
+	Analog Delay	Trễ analog
+	Analyze all imported media to search for visuals or audio	Phân tích mọi phương tiện đã nhập để tìm kiếm hình ảnh hoặc âm thanh
+	Anamorphic	Anamorphic
+	Anchor	Neo
+	Anchor Point	Điểm neo
+	Angle	Góc
+	Animation	Hoạt ảnh
+	Anti-aliasing Quality	Chất lượng khử răng cưa
+	Anti-flicker Filter	Bộ lọc chống nhấp nháy
+	Antialiasing for Best Quality	Khử răng cưa cho chất lượng tốt nhất
+	Asymmetry	Bất đối xứng
+	At Startup	Khi khởi động
+	At playback end, return to beginning when restarting playback	Khi phát xong, quay về đầu khi phát lại
+	Attempt to force hardware to document sample rate	Cố buộc phần cứng dùng tần số lấy mẫu của tài liệu
+	Audio Codec	Codec âm thanh
+	Audio Duration	Thời lượng âm thanh
+	Audio Effects	Hiệu ứng âm thanh
+	Audio Hardware	Phần cứng âm thanh
+	Audio In Point	Điểm vào âm thanh
+	Audio Info	Thông tin âm thanh
+	Audio Out Point	Điểm ra âm thanh
+	Audio Samples	Mẫu âm thanh
+	Audio Time Units	Đơn vị thời gian âm thanh
+	Audio Transition Default Duration	Thời lượng mặc định của chuyển cảnh âm thanh
+	Audio Transitions	Chuyển cảnh âm thanh
+	Audio Usage	Mức dùng âm thanh
+	Auto	Tự động
+	Auto Align	Tự động căn chỉnh
+	Auto Reframe	Tự động định khung lại
+	Auto Save	Tự động lưu
+	Auto Save also saves the current project(s)	Tự động lưu cũng lưu các dự án hiện tại
+	Auto-tag audio types in the timeline	Tự động gắn thẻ loại âm thanh trong dòng thời gian
+	Auto-transcribe all imported clips	Tự động phiên âm tất cả clip đã nhập
+	Auto-transcribe only clips in sequences	Chỉ tự động phiên âm các clip trong sequence
+	Automatch Time	Thời gian tự động khớp
+	Automatic Click Remover	Tự động loại bỏ tiếng lách tách
+	Automatically Hide Dependent Clips	Tự động ẩn các clip phụ thuộc
+	Automatically Save Every	Tự động lưu mỗi
+	Automatically delete cache files older than	Tự động xóa tệp bộ nhớ đệm cũ hơn
+	Automatically delete oldest cache files when cache exceeds	Tự động xóa tệp bộ nhớ đệm cũ nhất khi bộ nhớ đệm vượt quá
+	Automatically refresh growing files	Tự động làm mới tệp đang tăng dần
+	Automatically resume playback for growing files in Source Monitor	Tự động tiếp tục phát lại cho tệp đang tăng dần trong Màn hình nguồn
+	Automatically save projects	Tự động lưu dự án
+	Automatically transcribe clips	Tự động phiên âm clip
+	Automation Keyframe Optimization	Tối ưu keyframe tự động hóa
+	Background Color	Màu nền
+	Background Corner Radius	Bán kính góc nền
+	Background Opacity	Độ mờ nền
+	Background Size	Kích thước nền
+	Background fill	Tô nền
+	Balance	Cân bằng
+	Balanced Voice	Giọng cân bằng
+	Band 1	Dải 1
+	Band 2	Dải 2
+	Band 3	Dải 3
+	Band 4	Dải 4
+	Band 5	Dải 5
+	Band Pass	Thông dải
+	Band Slide	Trượt dải
+	Band Stop	Chặn dải
+	Bandpass	Lọc thông dải
+	Barn Doors	Cửa kho
+	Basic	Cơ bản
+	Basic 3D	3D cơ bản
+	Basic Correction	Hiệu chỉnh cơ bản
+	Bass	Âm trầm
+	Behind	Phía sau
+	Bessel	Bessel
+	Bevel Alpha	Vát alpha
+	Bevel join	Nối vát
+	Binauralizer - Ambisonics	Binauralizer - Ambisonics
+	Bins	Ngăn
+	Black	Đen
+	Black & White	Đen trắng
+	Black Input Level	Mức đen đầu vào
+	Black and white	Đen trắng
+	Black and white with crushed blacks and strong contrast	Đen trắng với vùng đen bị nén và độ tương phản mạnh
+	Bleach Bypass	Bỏ qua tẩy trắng
+	Bleach-bypass style: desaturated with hard contrast	Phong cách bỏ qua tẩy trắng: giảm bão hòa với độ tương phản cao
+	Blend	Trộn
+	Blend Mode	Chế độ hòa trộn
+	Blend With Original	Trộn với bản gốc
+	Blending Mode	Chế độ hòa trộn
+	Block Dissolve	Hòa tan khối
+	Block Height	Chiều cao khối
+	Block Motion	Chuyển động khối
+	Block Size	Kích thước khối
+	Block Width	Chiều rộng khối
+	Blocks	Khối
+	Blue Blurriness	Độ nhòe xanh dương
+	Blue Curve	Đường cong xanh dương
+	Blue Offset	Độ lệch xanh dương
+	Blue Power	Lũy thừa xanh dương
+	Blue Slope	Độ dốc xanh dương
+	Blue-Blue	Xanh dương-Xanh dương
+	Blue-Const	Xanh dương-Hằng số
+	Blue-Green	Xanh dương-Xanh lục
+	Blue-Red	Xanh dương-Đỏ
+	Blur & Sharpen	Làm nhòe & Làm nét
+	Blur Amount	Mức nhòe
+	Blur Angle	Góc làm mờ
+	Blur Dimensions	Chiều nhòe
+	Blur Dissolve	Hòa tan nhòe
+	Blur Layer	Lớp nhòe
+	Blur Length	Độ dài nhòe
+	Blurriness	Độ nhòe
+	Bokeh Blur	Nhòe bokeh
+	Boost	Tăng cường
+	Border	Viền
+	Border Color	Màu viền
+	Border Width	Độ rộng viền
+	Borders	Viền
+	Bottom Center	Giữa dưới
+	Bottom Left	Dưới trái
+	Bottom Right	Dưới phải
+	Bounce	Nảy
+	Branching	Phân nhánh
+	Bright	Sáng
+	Bright Air	Thoáng sáng
+	Bright Studio	Phòng thu sáng
+	Brightness & Contrast	Độ sáng & Độ tương phản
+	British Stack	British Stack
+	Brush Hardness	Độ cứng cọ
+	Brush Opacity	Độ mờ cọ
+	Brush Position	Vị trí cọ
+	Brush Size	Kích thước cọ
+	Brush Spacing (secs)	Khoảng cách cọ (giây)
+	Brush Strokes	Nét cọ
+	Bubbles	Bong bóng
+	Bulge	Phồng
+	Bulge Smoother	Làm mượt phình
+	Bump Height	Độ cao nổi
+	Burn Alpha	Cháy alpha
+	Burn Chroma	Cháy chroma
+	Burn Color	Cháy màu
+	Butt cap	Đầu mút phẳng
+	Butterworth	Butterworth
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Lưu kết quả phân tích vào bộ nhớ đệm để dùng lại
+	Camera Angle	Góc camera
+	Camera Blur	Nhòe camera
+	Camera Shake	Rung camera
+	Capitalisation	Cách viết hoa
+	Cathedral	Nhà thờ lớn
+	Cell Pattern	Mẫu ô
+	Center Channel Pan	Pan kênh giữa
+	Center Gradient	Dốc màu giữa
+	Center Input	Đầu vào giữa
+	Center Out	Từ giữa ra
+	Center Point (Latitude)	Điểm tâm (vĩ độ)
+	Center Point (Longitude)	Điểm tâm (kinh độ)
+	Center Split	Chia giữa
+	Center of Sphere	Tâm hình cầu
+	Cents	Cent
+	Change to Color	Đổi sang màu
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	Các thay đổi được sao chép ngầm ngay sau mỗi lần chỉnh sửa. Nếu Toma thoát đột ngột, chúng sẽ được đề nghị khôi phục vào lần khởi động tiếp theo.
+	Channel	Kênh
+	Channel Blur	Nhòe kênh
+	Channel Mix	Trộn kênh
+	Channel Mixer	Bộ trộn kênh
+	Chaos	Hỗn loạn
+	Chebyshev	Chebyshev
+	Checker Wipe	Quét ô bàn cờ
+	Checkerboard	Ô bàn cờ
+	Chinese	Tiếng Trung
+	Choke	Thu hẹp
+	Chorus	Chorus
+	Chorus/Flanger	Chorus/Flanger
+	Chroma	Chroma
+	Chroma Leak	Rò chroma
+	Chromatic Aberration (Blue)	Quang sai màu (xanh dương)
+	Chromatic Aberration (Green)	Quang sai màu (xanh lục)
+	Chromatic Aberration (Red)	Quang sai màu (đỏ)
+	Cineon Converter	Bộ chuyển đổi Cineon
+	Circle	Hình tròn
+	Clarity	Độ rõ
+	Clean Combo	Tổ hợp sạch
+	Clean Up Noisy Dialogue	Làm sạch thoại nhiễu
+	Clear Muddiness	Xóa độ đục
+	Client	Khách hàng
+	Clip	Clip
+	Clip Level	Mức clip
+	Clipping	Cắt đỉnh (Clipping)
+	Clock Wipe	Quét kim đồng hồ
+	Clock Wipe (Legacy)	Quét kim đồng hồ (Cũ)
+	Clockwise	Theo chiều kim đồng hồ
+	Clone	Nhân bản
+	Closed Captions	Phụ đề chi tiết
+	Color & Alpha	Màu & Alpha
+	Color 1	Màu 1
+	Color 2	Màu 2
+	Color 3	Màu 3
+	Color 4	Màu 4
+	Color Balance	Cân bằng màu
+	Color Burn	Đốt màu
+	Color Channel	Kênh màu
+	Color Correction	Chỉnh màu
+	Color Distortion	Méo màu
+	Color Dodge	Làm cháy màu
+	Color Emboss	Chạm nổi màu
+	Color Key	Khóa màu
+	Color Pass	Giữ màu
+	Color Replace	Thay thế màu
+	Color Space	Không gian màu
+	Color Theme	Chủ đề màu
+	Color To Leave	Màu cần giữ
+	Color Tolerance	Dung sai màu
+	Color Wheels & Match	Bánh xe màu & Khớp màu
+	Colorize	Tô màu
+	Columns	Cột
+	Comment	Bình luận
+	Complexity	Độ phức tạp
+	Composite In Back	Ghép phía sau
+	Composite In Front	Ghép phía trước
+	Composite Using	Ghép bằng
+	Composite on Original	Ghép trên bản gốc
+	Compound Blur	Nhòe hỗn hợp
+	Compression Before Clipping	Nén trước khi cắt đỉnh
+	Constant Gain	Độ lợi không đổi
+	Constant Power	Công suất không đổi
+	Conversion Type	Loại chuyển đổi
+	Convolution Reverb	Vang chập (convolution)
+	Cool Blue	Xanh lạnh
+	Cool, desaturated and punchy	Lạnh, giảm bão hòa và mạnh mẽ
+	Core Width	Độ rộng lõi
+	Corner	Góc
+	Corner Pin	Ghim góc
+	Count	Số lượng
+	Counter-clockwise	Ngược chiều kim đồng hồ
+	Crash Recovery	Khôi phục sau sự cố
+	Crawl Left	Cuộn sang trái
+	Crawl Right	Cuộn sang phải
+	Create folder for imported projects	Tạo thư mục cho dự án đã nhập
+	Creative	Sáng tạo
+	Crop	Cắt xén
+	Crop Less <-> Smooth More	Cắt ít <-> Mượt hơn
+	Cross Displacement	Dịch chuyển chéo
+	Cross Dissolve	Hòa tan chéo
+	Cross Dissolve (Legacy)	Hòa tan chéo (Cũ)
+	Cross Zoom	Thu phóng chéo
+	Cross Zoom (Legacy)	Thu phóng chéo (Cũ)
+	Crossfade	Chuyển mờ chéo
+	Crossovers	Điểm phân tần
+	Crystallize	Kết tinh
+	Crystals	Tinh thể
+	Cube Spin	Xoay khối lập phương
+	Curl Radius	Bán kính cuộn
+	Current Time	Thời gian hiện tại
+	Cursor	Con trỏ
+	Curvature	Độ cong
+	Curve	Đường cong
+	Curves	Đường cong
+	Custom	Tùy chỉnh
+	Custom Color	Màu tùy chỉnh
+	Cutoff	Tần số cắt
+	Cyan-teal shadows and warm highlights with a little more contrast	Bóng xanh lơ - xanh dương, vùng sáng ấm và tương phản hơn một chút
+	Cycle (in Revolutions)	Chu kỳ (theo vòng quay)
+	Cycle Evolution	Tiến triển chu kỳ
+	Damping	Giảm chấn
+	Damping HF	Giảm chấn tần số cao
+	Damping LF	Giảm chấn tần số thấp
+	Dark	Tối
+	Darken	Làm tối
+	Darker Color	Màu tối hơn
+	Date Created	Ngày tạo
+	Date Modified	Ngày sửa đổi
+	Day for night: darker, cooler and less saturated	Ngày thành đêm: tối hơn, lạnh hơn và ít bão hòa hơn
+	DeEsser	DeEsser
+	DeHummer	DeHummer
+	DeNoise	DeNoise
+	DeReverb	DeReverb
+	Decay	Suy giảm
+	Decay Time (RT60)	Thời gian suy giảm (RT60)
+	Default Audio Tracks	Track âm thanh mặc định
+	Default Emoji font	Phông chữ emoji mặc định
+	Default Media Scaling	Co giãn phương tiện mặc định
+	Default Output	Đầu ra mặc định
+	Default closed caption font	Phông chữ phụ đề chi tiết mặc định
+	Default language	Ngôn ngữ mặc định
+	Default paragraph direction	Hướng đoạn văn mặc định
+	Default subtitle and text font	Phông chữ phụ đề và văn bản mặc định
+	Delay	Độ trễ
+	Delay 1	Độ trễ 1
+	Delay 2	Độ trễ 2
+	Delay 3	Độ trễ 3
+	Delay 4	Độ trễ 4
+	Delay and Echo	Trễ và vọng
+	Delete files older than	Xóa các tệp cũ hơn
+	Delete oldest files when the cache exceeds	Xóa các tệp cũ nhất khi bộ nhớ đệm vượt quá
+	Delete…	Xóa…
+	Depth	Độ sâu
+	Desaturate	Khử bão hòa
+	Description	Mô tả
+	Detail Amplitude	Biên độ chi tiết
+	Detail Level	Mức chi tiết
+	Detailed Analysis	Phân tích chi tiết
+	Device Class	Lớp thiết bị
+	Dialogue	Thoại
+	Diamond	Hình thoi
+	Difference	Hiệu
+	Dimensions	Kích thước
+	Dimmed	Mờ dần
+	Dip to Black	Chuyển mờ qua đen
+	Dip to Black (Legacy)	Chuyển mờ qua đen (Cũ)
+	Dip to Color	Chuyển mờ qua màu
+	Dip to White	Chuyển mờ qua trắng
+	Dip to White (Legacy)	Chuyển mờ qua trắng (Cũ)
+	Direction	Hướng
+	Directional	Có hướng
+	Directional Blur	Nhòe theo hướng
+	Directional Blur (Legacy)	Nhòe theo hướng (Cũ)
+	Disable video output when in the background	Tắt đầu ra video khi ở chế độ nền
+	Disperse	Phân tán
+	Displacement	Dịch chuyển
+	Display Color Management	Quản lý màu hiển thị
+	Display Color Settings	Cài đặt màu hiển thị
+	Display out of sync indicators for unlinked clips	Hiện chỉ báo mất đồng bộ cho các clip không liên kết
+	Dissolve	Hòa tan
+	Dissolve Blocks	Hòa tan khối
+	Distance	Khoảng cách
+	Distance to Image	Khoảng cách đến ảnh
+	Distort	Làm méo
+	Distortion	Độ méo
+	Distortion Complexity	Độ phức tạp của méo
+	Distortion Rate	Tốc độ méo
+	Distortion Type	Loại méo
+	Divide	Chia
+	Do not delete cache files automatically	Không tự động xóa tệp bộ nhớ đệm
+	Don't label speakers	Không gắn nhãn người nói
+	Double-click	Bấm đúp
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Giải mã nháp ở độ phân giải phát lại giảm (H.264: nhanh hơn, một số khung hình được lọc ít hơn)
+	Drive	Độ nhạy đầu vào (Drive)
+	Drop Shadow	Đổ bóng
+	Dry	Gốc (Dry)
+	Dry Out	Đầu ra gốc
+	Dry Up a Roomy Voice	Làm khô giọng vang phòng
+	Duck Deep Under Dialogue	Hạ sâu dưới thoại
+	Duck Under Dialogue	Hạ dưới thoại
+	Duck Under Voice and Effects	Hạ dưới giọng nói và hiệu ứng
+	Ducking	Hạ âm tự động (Ducking)
+	Dutch	Tiếng Hà Lan
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	Xử lý động
+	Early Reflections	Phản xạ sớm
+	Earthquake	Động đất
+	Ease In and Out	Mờ dần vào và ra
+	Easing	Làm mượt chuyển động
+	Echo	Vọng
+	Echo Glow	Vọng sáng
+	Echo Operator	Toán tử vọng
+	Echo Time (seconds)	Thời gian vọng (giây)
+	Echoes	Các tiếng vọng
+	Edge Color	Màu cạnh
+	Edge Feather	Làm mờ cạnh
+	Edge Glow	Phát sáng cạnh
+	Edge Sharpness	Độ sắc nét cạnh
+	Edge Softness	Độ mềm cạnh
+	Edge Thickness	Độ dày cạnh
+	Edge Thin	Làm mỏng cạnh
+	Edge Threshold	Ngưỡng cạnh
+	Edge Type	Loại cạnh
+	Edge Width	Độ rộng cạnh
+	Elliptical	Hình elip
+	Emboss	Dập nổi
+	Enable HSL Secondary	Bật HSL phụ
+	Enable External Video Output	Bật đầu ra video ngoài
+	Enable ProRes hardware accelerated encoding, if available	Bật mã hóa ProRes tăng tốc phần cứng, nếu có
+	Enable clip and XMP metadata linking	Bật liên kết siêu dữ liệu clip và XMP
+	Enable developer mode	Bật chế độ nhà phát triển
+	Enable hardware accelerated decoding (requires restart)	Bật giải mã tăng tốc phần cứng (cần khởi động lại)
+	Enable language auto-detection	Bật tự động phát hiện ngôn ngữ
+	Enable proxies	Bật proxy
+	End Color	Màu kết thúc
+	End Point	Điểm kết thúc
+	End of Ramp	Cuối dốc
+	Error	Lỗi
+	Evolution	Tiến triển
+	Evolution Options	Tùy chọn tiến triển
+	Exciter Amount	Lượng exciter
+	Exciter Mode	Chế độ exciter
+	Exclusion	Loại trừ
+	Exponential Fade	Mờ dần theo hàm mũ
+	Extended Dynamic Range Monitoring	Giám sát dải động mở rộng
+	FFT Filter	Bộ lọc FFT
+	Fade	Mờ dần
+	Fade Out	Mờ dần ra
+	Faded Matte	Matte mờ
+	Falloff	Độ suy giảm
+	Far Away	Ở xa
+	Fast	Nhanh
+	Faster Motion	Chuyển động nhanh hơn
+	Feedback	Hồi tiếp
+	Feedback 1	Hồi tiếp 1
+	Feedback 2	Hồi tiếp 2
+	Feedback 3	Hồi tiếp 3
+	Feedback 4	Hồi tiếp 4
+	Feet + Frames 16mm	Feet + khung hình 16mm
+	Feet + Frames 35mm	Feet + khung hình 35mm
+	Female	Nữ
+	File Size	Kích thước tệp
+	Fill Background	Tô nền
+	Fill Color	Tô bên trái bằng bên phải
+	Fill Left with Right	Màu tô
+	Fill Point	Điểm tô
+	Fill Right with Left	Tô bên phải bằng bên trái
+	Fill Selector	Bộ chọn tô
+	Film Dissolve	Hòa tan phim
+	Film Dissolve (Legacy)	Hòa tan phim (Cũ)
+	Film Roll	Cuộn phim
+	Filter	Bộ lọc
+	Filter Frequency	Tần số bộ lọc
+	Filter Resonance	Cộng hưởng bộ lọc
+	Filter and EQ	Bộ lọc và EQ
+	Final Delay	Độ trễ cuối
+	Find Edges	Tìm cạnh
+	Flanger	Flanger
+	Flare	Lóa sáng
+	Flare Brightness	Độ sáng lóa
+	Flare Center	Tâm lóa
+	Flare Color	Màu lóa
+	Flash	Đèn flash
+	Flicker	Nhấp nháy
+	Flickers	Chập chờn
+	Flip Motion	Chuyển động lật
+	Flip Over	Lật qua
+	Float	Nổi
+	Focus	Lấy nét
+	Focus Blur	Nhòe lấy nét
+	Focus Point	Điểm lấy nét
+	Focus Shape	Hình dạng lấy nét
+	Focus Size	Kích thước lấy nét
+	Fold Motion	Chuyển động gấp
+	Foldback	Hồi lại (Foldback)
+	For color management parameters, go to the Settings tab in the Color Grading panel.	Để biết các tham số quản lý màu, hãy vào tab Cài đặt trong bảng Phân cấp màu.
+	Format	Định dạng
+	Four Scopes (RGB, 8 bit)	Bốn máy hiển thị (RGB, 8 bit)
+	Four Scopes (YUV, float, no clamp)	Bốn máy hiển thị (YUV, dấu phẩy động, không giới hạn)
+	Fractal Influence	Ảnh hưởng fractal
+	Fractal Type	Loại fractal
+	Frame	Khung
+	Frame Color	Màu khung
+	Frame Count	Số khung hình
+	Frame Layout	Bố cục khung hình
+	Frame Rate	Tốc độ khung hình
+	Frame Width	Độ rộng khung
+	Frame cache for monitors and thumbnails	Bộ nhớ đệm khung hình cho màn hình và hình thu nhỏ
+	Frames	Khung hình
+	Framing	Định khung
+	French	Tiếng Pháp
+	Frequency	Tần số
+	From	Từ
+	From East	Từ phía đông
+	From North	Từ phía bắc
+	From South	Từ phía nam
+	From West	Từ phía tây
+	From the Left	Từ bên trái
+	From the Right	Từ bên phải
+	Front + LFE	Trước + LFE
+	Front + Rear	Trước + Sau
+	Front + Rear + LFE	Trước + Sau + LFE
+	Front Only	Chỉ phía trước
+	Fuzz	Lông tơ
+	GB	GB
+	Gamma	Gamma
+	Gamma Correction	Hiệu chỉnh gamma
+	Gamut Warning	Cảnh báo gam màu
+	Gamut Warning Color	Màu cảnh báo gam màu
+	Gap	Khoảng hở
+	Gap Color	Màu khoảng hở
+	Gaussian Blur	Nhòe Gaussian
+	Gaussian Blur (Legacy)	Nhòe Gaussian (Cũ)
+	General	Chung
+	Generate	Tạo
+	Generate Timecode	Tạo timecode
+	Generate waveforms and conform audio using multithreading	Tạo dạng sóng và khớp âm thanh bằng đa luồng
+	Generate waveforms automatically during import	Tự động tạo dạng sóng khi nhập
+	German	Tiếng Đức
+	Ghosts	Bóng ma
+	Glass	Kính
+	Glint	Lấp lánh
+	Glitch	Lỗi nhiễu hình (Glitch)
+	Glow	Ánh sáng
+	Glow Brightness	Độ sáng của ánh sáng
+	Glow Color	Màu phát sáng
+	Glow Only	Chỉ phát sáng
+	Glow Radius	Bán kính phát sáng
+	Glow Saturation	Độ bão hòa phát sáng
+	Glow Width	Độ rộng phát sáng
+	Golden Hour	Giờ vàng
+	Good	Tốt
+	Gradient	Chuyển sắc
+	Gradient End	Cuối dải chuyển
+	Gradient Layer	Lớp dải chuyển
+	Gradient Placement	Vị trí dải chuyển
+	Gradient Scatter	Phân tán dải chuyển
+	Gradient Shape	Hình dạng dải chuyển
+	Gradient Start	Đầu dải chuyển
+	Gradient Wipe	Quét dải chuyển
+	Gradient Wipe (Legacy)	Quét dải chuyển (Cũ)
+	Grain Size	Kích thước hạt
+	Graphic Equalizer (10 Bands)	Bộ cân bằng đồ họa (10 dải)
+	Graphic Equalizer (20 Bands)	Bộ cân bằng đồ họa (20 dải)
+	Graphic Equalizer (30 Bands)	Bộ cân bằng đồ họa (30 dải)
+	Graphics	Đồ họa
+	Green Blurriness	Độ nhòe xanh lục
+	Green Curve	Đường cong xanh lục
+	Green Offset	Độ lệch xanh lục
+	Green Power	Lũy thừa xanh lục
+	Green Slope	Độ dốc xanh lục
+	Green-Blue	Xanh lục-Xanh dương
+	Green-Const	Xanh lục-Hằng số
+	Green-Green	Xanh lục-Xanh lục
+	Green-Red	Xanh lục-Đỏ
+	Grid	Lưới
+	Grow	Mở rộng
+	Growing Files	Tệp đang tăng dần
+	Grunge	Bẩn thỉu (Grunge)
+	Grunge & Distort	Bẩn thỉu & Méo
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	Trắng đồ họa HDR (nit)
+	HLS Vectorscope + Histogram	Vectorscope HLS + Biểu đồ histogram
+	HSL Secondary	HSL phụ
+	Hard	Cứng
+	Hard Clip	Cắt đỉnh cứng
+	Hard Light	Ánh sáng gắt
+	Hard Limiter	Bộ giới hạn cứng
+	Hard Mix	Trộn cứng
+	Hardware decoding	Giải mã bằng phần cứng
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Giải mã bằng phần cứng: Tự động dùng bộ giải mã video của hệ thống (VideoToolbox trên macOS, Media Foundation trên Windows, VA-API hoặc NVDEC cho H.264 và HEVC trên Linux) cho các luồng được hỗ trợ, và dùng bộ giải mã riêng của Toma cho mọi trường hợp còn lại hoặc khi phần cứng gặp lỗi. Phương tiện đang mở sẽ giữ nguyên bộ giải mã cho đến khi được mở lại.
+	Head Size	Kích thước đầu
+	Heart	Trái tim
+	Height	Chiều cao
+	Hexagon	Lục giác
+	Hide Back Face	Ẩn mặt sau
+	Hide Toma	Ẩn Toma
+	Hide Others	Ẩn các mục khác
+	High	Cao
+	High Cutoff	Tần số cắt cao
+	High Frequency Cut	Cắt tần số cao
+	High Frequency Damping	Giảm chấn tần số cao
+	High Pass	Lọc cao tần
+	High Shelf	Kệ cao
+	High Shelf Gain	Độ lợi kệ cao
+	High contrast with held highlights and deep shadows	Tương phản cao với vùng sáng được giữ và vùng tối sâu
+	Highlight	Vùng sáng
+	Highlight Blue Balance	Cân bằng xanh dương vùng sáng
+	Highlight Brightness	Độ sáng vùng sáng
+	Highlight Color	Màu vùng sáng
+	Highlight Green Balance	Cân bằng xanh lục vùng sáng
+	Highlight Red Balance	Cân bằng đỏ vùng sáng
+	Highlight Rolloff	Độ nhả vùng sáng
+	Highlight Threshold	Ngưỡng vùng sáng
+	Highlight Tint	Sắc thái vùng sáng
+	Highlights Lightness	Độ sáng vùng sáng
+	Highpass	Thông cao
+	Hindi	Tiếng Hindi
+	Hindi digits	Chữ số Hindi
+	Horizontal 16:9	Ngang 16:9
+	Horizontal Alignment	Căn chỉnh ngang
+	Horizontal Blocks	Khối ngang
+	Horizontal Decentering	Lệch tâm ngang
+	Horizontal Displacement	Dịch chuyển ngang
+	Horizontal Flip	Lật ngang
+	Horizontal Margin	Lề ngang
+	Horizontal and Vertical	Ngang và dọc
+	Hue Center	Tâm sắc độ
+	Hue Tolerance	Dung sai sắc độ
+	I/O Buffer Size	Kích thước bộ đệm I/O
+	Ignore Alpha	Bỏ qua Alpha
+	Image Control	Điều khiển hình ảnh
+	Immersive Video	Video nhập vai
+	Import numbered stills as image sequences	Nhập ảnh tĩnh đánh số thành chuỗi ảnh
+	Impulse	Xung
+	In a Room	Trong phòng
+	In the Media Cache	Trong bộ nhớ đệm phương tiện
+	In the project	Trong dự án
+	In/Out Duration	Thời lượng Vào/Ra
+	Include captions on import	Gồm cả phụ đề khi nhập
+	Incoming	Đầu vào
+	Indeterminate Media Timebase	Cơ sở thời gian phương tiện không xác định
+	Initial Delay	Độ trễ ban đầu
+	Inner	Trong
+	Inner Radius	Bán kính trong
+	Input Boost	Tăng đầu vào
+	Inset	Lõm vào
+	Inside	Bên trong
+	Inside Color	Màu bên trong
+	Inter	Inter
+	Interior Room Tone	Âm phòng nội thất
+	Internal Black Point	Điểm đen bên trong
+	Internal White Point	Điểm trắng bên trong
+	Interpolation	Nội suy
+	Intersect	Giao
+	Inverse Falloff	Suy giảm nghịch đảo
+	Invert	Đảo ngược
+	Invert Alpha	Đảo alpha
+	Invert Blur	Đảo độ nhòe
+	Invert Fill	Đảo vùng tô
+	Invert Gradient	Đảo dải chuyển
+	Invert Left	Đảo bên trái
+	Invert Right	Đảo bên phải
+	Iris	Khẩu độ
+	Iris Box	Khẩu độ hình hộp
+	Iris Cross	Khẩu độ chữ thập
+	Iris Diamond	Khẩu độ hình thoi
+	Iris Radius	Bán kính khẩu độ
+	Iris Rotation	Xoay khẩu độ
+	Iris Round	Khẩu độ tròn
+	Iris Shape	Hình dạng khẩu độ
+	Italian	Tiếng Ý
+	Japanese	Tiếng Nhật
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Nối xuyên qua các chỉnh sửa
+	Ripple Trim In	Cắt dồn điểm vào
+	Ripple Trim Out	Cắt dồn điểm ra
+	Roll Edit	Chỉnh sửa cuộn
+	Trim In	Cắt điểm vào
+	Trim Out	Cắt điểm ra
+	Kaleidoscope	Kính vạn hoa
+	Keep a recovery copy of unsaved changes	Giữ bản khôi phục cho các thay đổi chưa lưu
+	Key Color	Màu khóa
+	Keying	Tách phông
+	Korean	Tiếng Hàn
+	Label Defaults	Mặc định nhãn
+	Label speakers	Gắn nhãn người nói
+	Labels	Nhãn
+	Large Hall	Sảnh lớn
+	Large Trim Offset	Độ lệch cắt lớn
+	Large Volume Adjustment	Điều chỉnh âm lượng lớn
+	Latch	Chốt
+	Layer Name	Tên lớp
+	Layers	Lớp
+	Leave Color	Giữ lại màu
+	Left - Left	Trái - Trái
+	Left - Right	Trái - Phải
+	Left channel to device output	Kênh trái ra thiết bị đầu ra
+	Left to Right	Trái sang phải
+	Left to right	Từ trái sang phải
+	Legacy	Cũ
+	Length	Chiều dài
+	Lens Blur	Làm mờ ống kính
+	Lens Distortion	Méo ống kính
+	Lens Flare	Ánh sáng loé ống kính
+	Lens Type	Loại ống kính
+	Level 1	Cấp 1
+	Level 2	Cấp 2
+	Level 3	Cấp 3
+	Level 4	Cấp 4
+	Levels	Mức
+	Lifted blacks, softer contrast, muted colour	Đen được nâng lên, tương phản dịu hơn, màu nhạt
+	Light 1	Đèn 1
+	Light 2	Đèn 2
+	Light 3	Đèn 3
+	Light 4	Đèn 4
+	Light 5	Đèn 5
+	Light Angle	Góc ánh sáng
+	Light Color	Màu ánh sáng
+	Light Intensity	Cường độ ánh sáng
+	Light Leak	Rò sáng
+	Light Leaks	Các vệt rò sáng
+	Light Sweep	Quét sáng
+	Light Type	Loại ánh sáng
+	Lighten	Làm sáng
+	Lighter Color	Màu sáng hơn
+	Lighting Effects	Hiệu ứng ánh sáng
+	Lightning	Tia chớp
+	Lights & Blurs	Đèn & Làm mờ
+	Lights & Glows	Đèn & Phát sáng
+	Line Thickness	Độ dày đường
+	Linear Burn	Đốt tuyến tính
+	Linear Dodge (Add)	Trộn tuyến tính sáng (Cộng)
+	Linear Light	Ánh sáng tuyến tính
+	Linear Ramp	Dốc tuyến tính
+	Linear Wipe	Quét tuyến tính
+	Linear Wipe (Legacy)	Quét tuyến tính (Cũ)
+	Linear keyframe thinning	Giảm bớt keyframe tuyến tính
+	Linear to Log	Tuyến tính sang Log
+	Liquid Distortion	Méo chất lỏng
+	Local Projects	Dự án cục bộ
+	Location	Vị trí
+	Log Note	Ghi chú nhật ký
+	Log to Linear	Log sang tuyến tính
+	Log to Log	Log sang Log
+	Logo Cutout	Cắt logo
+	Long Shadow	Bóng đổ dài
+	Look-Ahead Time	Thời gian nhìn trước
+	Loudness	Độ to âm thanh
+	Loudness Maximizer	Tối đa hóa độ to
+	Loudness Meter	Đồng hồ đo độ to
+	Louver	Cửa chớp
+	Low	Thấp
+	Low Frequency Cut	Cắt tần số thấp
+	Low Pass	Thông thấp
+	Low Shelf	Kệ thấp
+	Low Shelf Gain	Độ lợi kệ thấp
+	Lower Left	Dưới bên trái
+	Lower Right	Dưới bên phải
+	Lowpass	Lọc thông thấp
+	Luma	Luma
+	Luma Curve	Đường cong luma
+	Luma Fade	Mờ dần luma
+	Luma Key	Khóa luma
+	Luma Source	Nguồn luma
+	Luma and Chroma	Luma và chroma
+	Color Grading Presets	Thiết lập sẵn phân cấp màu
+	Luminance	Độ sáng
+	Luminance Threshold	Ngưỡng độ chói
+	Luminosity	Độ sáng chói
+	MB	MB
+	Magenta	Đỏ tươi
+	Magnify	Phóng đại
+	Magnify (Legacy)	Phóng đại (Cũ)
+	Maintain pitch while shuttling	Giữ cao độ khi tua nhanh
+	Major Radius	Bán kính lớn
+	Male	Nam
+	Mango	Xoài
+	Map Black To	Ánh xạ đen thành
+	Map White To	Ánh xạ trắng thành
+	Maps full-range levels into 16–235 (video range) with a luma curve	Ánh xạ mức dải đầy đủ vào 16–235 (dải video) bằng đường cong luma
+	Mask Only	Chỉ mặt nạ
+	Master Amplitude	Biên độ chính
+	Mastering	Mastering
+	Match frame sets in point	Khớp khung hình đặt điểm vào
+	Matte	Matte
+	Matte Alpha	Alpha matte
+	Matte Cleanup	Làm sạch matte
+	Matte Generation	Tạo matte
+	Matte Luma	Luma matte
+	Maximum	Tối đa
+	Maximum Amplitude	Biên độ tối đa
+	Maximum Block Size	Kích thước khối tối đa
+	Maximum Blur	Độ nhòe tối đa
+	Maximum Project Versions	Số phiên bản dự án tối đa
+	Maximum Reduction	Mức giảm tối đa
+	Maximum Scale	Tỷ lệ tối đa
+	Media	Phương tiện
+	Media Analysis	Phân tích phương tiện
+	Media Analysis & Transcription	Phân tích phương tiện & phiên âm
+	Media Cache	Bộ nhớ đệm phương tiện
+	Media Cache Database	Cơ sở dữ liệu bộ nhớ đệm phương tiện
+	Media Cache Files	Tệp bộ nhớ đệm phương tiện
+	Media Cache Management	Quản lý bộ nhớ đệm phương tiện
+	Media Duration	Thời lượng phương tiện
+	Media End	Kết thúc phương tiện
+	Media Time	Thời gian phương tiện
+	Media Timecode	Timecode phương tiện
+	Media Type	Loại phương tiện
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Kết quả phân tích phương tiện và phiên âm sẽ được lưu vào bộ nhớ đệm trong thư mục Bộ nhớ đệm phương tiện. Không cần phân tích lại nếu phương tiện được nhập vào dự án khác trên máy tính này.
+	Median	Trung vị
+	Medium Room	Phòng cỡ vừa
+	Memory	Bộ nhớ
+	Metadata & Timecode Burn-in	Siêu dữ liệu & Timecode chồng hình
+	Method	Phương pháp
+	Metrics Kerning	Kerning theo số liệu
+	Mid	Trung
+	Mid Point	Điểm giữa
+	Midtone Blue Balance	Cân bằng xanh dương vùng trung gian
+	Midtone Green Balance	Cân bằng xanh lục vùng trung gian
+	Midtone Red Balance	Cân bằng đỏ vùng trung gian
+	Midtones Lightness	Độ sáng vùng trung gian
+	Minimum	Tối thiểu
+	Minimum time	Thời gian tối thiểu
+	Minimum time interval thinning	Giảm bớt theo khoảng thời gian tối thiểu
+	Minor Radius	Bán kính nhỏ
+	Mirror	Gương
+	Mirror Alternate	Gương luân phiên
+	Missing font replacement	Thay thế phông chữ bị thiếu
+	Miter join	Nối góc nhọn
+	Miter limit	Giới hạn góc nhọn
+	Mixed Crystals	Tinh thể hỗn hợp
+	Mode	Chế độ
+	Modern High Gain	Độ lợi cao hiện đại
+	Modulation	Điều biến
+	Modulation Rate	Tốc độ điều biến
+	Mono Media	Phương tiện đơn âm
+	Monochrome	Đơn sắc
+	Monochrome toned cyan-blue	Đơn sắc ngả xanh lơ - xanh dương
+	Monochrome toned warm brown	Đơn sắc ngả nâu ấm
+	Monoscopic	Đơn thị
+	Monospace only	Chỉ phông đơn cách
+	More colour in the less saturated areas	Thêm màu ở vùng ít bão hòa
+	Morph Cut	Cắt biến hình
+	Mosaic	Khảm
+	Mosaic (Legacy)	Khảm (Cũ)
+	Motion Blur	Nhòe chuyển động
+	Motion Camera	Camera chuyển động
+	Motion Preset	Thiết lập chuyển động sẵn
+	Motion Tween	Tween chuyển động
+	Move	Di chuyển
+	Movie	Phim
+	Movie (audio and video)	Phim (âm thanh và video)
+	Multiband Compressor	Bộ nén đa dải
+	Multichannel Mono Media	Phương tiện đơn âm đa kênh
+	Multiply	Nhân
+	Multitap Delay	Trễ đa nhịp
+	Music	Nhạc
+	Mute input during timeline recording	Tắt tiếng đầu vào khi ghi dòng thời gian
+	Name	Tên
+	Narrow	Hẹp
+	Neon Color	Màu neon
+	Neon Wipe	Quét neon
+	Next to original media files	Cạnh tệp phương tiện gốc
+	Night	Đêm
+	No Motion	Không chuyển động
+	No Scroll	Không cuộn
+	No plugins are installed. Changes will take effect the next time you start Toma.	Chưa cài trình bổ trợ nào. Thay đổi sẽ có hiệu lực vào lần khởi động Toma tiếp theo.
+	Noise	Nhiễu
+	Noise & Grain	Nhiễu & Hạt
+	Noise (Legacy)	Nhiễu (Cũ)
+	Noise Level	Mức nhiễu
+	Noise Reduction/Restoration	Giảm nhiễu/Phục hồi
+	Noise Type	Loại nhiễu
+	Non-Additive Dissolve	Hòa tan không cộng
+	Normal	Bình thường
+	Notch 1	Notch 1
+	Notch 2	Notch 2
+	Notch 3	Notch 3
+	Notch 4	Notch 4
+	Notch 5	Notch 5
+	Notch 6	Notch 6
+	Notch Filter	Bộ lọc notch
+	Notch Width	Độ rộng notch
+	Number Of Echoes	Số lần vọng
+	Number of Harmonics	Số họa âm
+	Obsolete	Lỗi thời
+	Octagon	Bát giác
+	Offset	Độ lệch
+	Offset (Turbulence)	Độ lệch (Nhiễu động)
+	Offset From	Lệch từ
+	Offset To	Lệch đến
+	Omni	Đa hướng
+	On	Bật
+	On Original Image	Trên ảnh gốc
+	On Transparent	Trên nền trong suốt
+	Open Air	Ngoài trời
+	Open Most Recent	Mở gần đây nhất
+	Open in new window	Mở trong cửa sổ mới
+	Open in place	Mở tại chỗ
+	Open new tab	Mở thẻ mới
+	Opens up the shadows	Mở rộng vùng tối
+	Order	Thứ tự
+	Orientation	Hướng
+	Outer	Ngoài
+	Outgoing	Cảnh ra
+	Output	Đầu ra
+	Output Mapping	Ánh xạ đầu ra
+	Outside	Bên ngoài
+	Outside Color	Màu bên ngoài
+	Overflow	Tràn
+	Overlay	Lớp phủ
+	Overshoot	Vọt lố
+	Page Peel	Lật trang
+	Page Scroll	Cuộn trang
+	Page Turn	Giở trang
+	Paint Bucket	Thùng sơn
+	Paint On Black	Vẽ trên nền đen
+	Paint On Original Image	Vẽ trên ảnh gốc
+	Paint On Transparent	Vẽ trên nền trong suốt
+	Paint On White	Vẽ trên nền trắng
+	Paint Style	Kiểu vẽ
+	Paint Surface	Bề mặt vẽ
+	Pan (Y Axis)	Lia (trục Y)
+	Panel Wipe	Quét bảng
+	Panels	Bảng
+	Panner - Ambisonics	Bộ lia - Ambisonics
+	Parade	Parade
+	Parade (RGB)	Parade (RGB)
+	Parametric Equalizer	Bộ cân bằng tham số
+	Passband Ripple	Gợn dải thông
+	Path	Đường dẫn
+	Path Points	Điểm đường dẫn
+	Pause Media Encoder queue during playback	Tạm dừng hàng đợi Media Encoder khi phát lại
+	Peak Frequency	Tần số đỉnh
+	Peak Gain	Độ lợi đỉnh
+	Pedestal	Mức nền
+	Pentagon	Ngũ giác
+	Per line	Theo từng dòng
+	Percent Blur	Độ nhòe theo phần trăm
+	Perspective	Phối cảnh
+	Phase Difference	Độ lệch pha
+	Phaser	Phaser
+	Phone Call	Cuộc gọi điện thoại
+	Phosphor	Lân quang
+	Phosphor Color	Màu lân quang
+	Photocopy	Photocopy
+	Photocopy Color	Màu photocopy
+	Pillow	Gối
+	Pin All	Ghim tất cả
+	Pin Horizontal	Ghim ngang
+	Pin Light	Ánh sáng ghim
+	Pin Vertical	Ghim dọc
+	Pinning	Ghim
+	Pitch Shifter	Bộ đổi cao độ
+	Plate	Tấm kim loại
+	Plateau Wipe	Quét cao nguyên
+	Plateaus	Cao nguyên
+	Plates	Tấm
+	Play after rendering previews	Phát sau khi kết xuất bản xem trước
+	Play audio while scrubbing in Source and Program Monitors	Phát âm thanh khi lướt trong Màn hình nguồn và Màn hình chương trình
+	Playback	Phát lại
+	Playhead position determines trim monitor loop playback	Vị trí đầu phát quyết định vòng lặp phát lại của màn hình cắt
+	Plugins	Trình bổ trợ
+	Podcast Voice	Giọng podcast
+	Point 1	Điểm 1
+	Point 1 Color	Màu điểm 1
+	Point 1 Latitude	Vĩ độ điểm 1
+	Point 1 Longitude	Kinh độ điểm 1
+	Point 2	Điểm 2
+	Point 2 Color	Màu điểm 2
+	Point 2 Latitude	Vĩ độ điểm 2
+	Point 2 Longitude	Kinh độ điểm 2
+	Point 3	Điểm 3
+	Point 3 Color	Màu điểm 3
+	Point 3 Latitude	Vĩ độ điểm 3
+	Point 3 Longitude	Kinh độ điểm 3
+	Point 4	Điểm 4
+	Point 5	Điểm 5
+	Point 6	Điểm 6
+	Point 7	Điểm 7
+	Point 8	Điểm 8
+	Points	Các điểm
+	Policy	Chính sách
+	Pop Motion	Chuyển động bật
+	Portuguese	Tiếng Bồ Đào Nha
+	Position & Rotation	Vị trí & Xoay
+	Position Amount	Mức vị trí
+	Position, Scale & Rotation	Vị trí, Tỷ lệ & Xoay
+	Position, Scale, Rotation	Vị trí, Tỷ lệ, Xoay
+	Posterize	Poster hóa
+	Posterize Time	Tách mức thời gian
+	Pre-Delay	Trễ trước
+	Prefix	Tiền tố
+	Presence Lift	Nâng độ hiện diện
+	Preserve Luminosity	Giữ độ sáng
+	Preserve Scale	Giữ nguyên tỷ lệ
+	ProcAmp	ProcAmp
+	Projecting cap	Đầu mút lồi
+	Projects	Dự án
+	Pull Motion	Chuyển động kéo
+	Pulls highlights and whites down	Kéo vùng sáng và trắng xuống
+	Push	Đẩy
+	Push (Legacy)	Đẩy (Cũ)
+	Q	Q
+	RAM reserved for other applications	RAM dành cho ứng dụng khác
+	RGB	RGB
+	RGB Split	Tách RGB
+	RGB-White	RGB-Trắng
+	Radial	Hướng tâm
+	Radial Blur	Nhòe xuyên tâm
+	Radial Ramp	Dốc xuyên tâm
+	Radial Wipe	Quét xuyên tâm
+	Radial Wipe (Legacy)	Quét xuyên tâm (Cũ)
+	Radio Announcer	Phát thanh viên đài
+	Radio Voice	Giọng đài phát thanh
+	Radius	Bán kính
+	Ramp	Dốc
+	Ramp Shape	Hình dạng dốc
+	Random	Ngẫu nhiên
+	Random Seed	Hạt giống ngẫu nhiên
+	Range	Phạm vi
+	Ray	Tia
+	Ray Color	Màu tia
+	Ray Length	Độ dài tia
+	Rays	Tia sáng
+	Rays Only	Chỉ tia
+	Read	Đọc
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Độ nhòe đỏ
+	Red Curve	Đường cong đỏ
+	Red Offset	Độ lệch đỏ
+	Red Power	Lũy thừa đỏ
+	Red Slope	Độ dốc đỏ
+	Red-Blue	Đỏ-Xanh dương
+	Red-Const	Đỏ-Hằng số
+	Red-Green	Đỏ-Xanh lục
+	Red-Red	Đỏ-Đỏ
+	Reduce Axis	Giảm trục
+	Reduce Interlace Flicker	Giảm nhấp nháy xen kẽ
+	Reflected	Phản chiếu
+	Reflection Angle	Góc phản chiếu
+	Reflection Center	Tâm phản chiếu
+	Refraction	Khúc xạ
+	Reframe Offset	Độ lệch định khung lại
+	Reframe Zoom	Thu phóng định khung lại
+	Refresh growing Files Every	Làm mới tệp đang tăng dần mỗi
+	Relaxed	Thoải mái
+	Release Time	Thời gian nhả
+	Relief	Nổi khối
+	Remaining	Còn lại
+	Remove Fringe	Loại bỏ viền
+	Render Edit in Audition files to:	Kết xuất tệp Edit in Audition vào:
+	Render audio when rendering video	Kết xuất âm thanh khi kết xuất video
+	Repair	Sửa chữa
+	Repeat Edge Pixels	Lặp lại điểm ảnh cạnh
+	Replace Color	Thay thế màu
+	Replace With Clip From Source Monitor	Thay bằng clip từ Màn hình nguồn
+	Replicate	Sao chép lặp
+	Responsive Design - Position	Thiết kế đáp ứng - Vị trí
+	Responsive Design - Time	Thiết kế đáp ứng - Thời gian
+	Restore open sequences when opening projects	Khôi phục các sequence đang mở khi mở dự án
+	Result	Kết quả
+	Retro	Cổ điển
+	Reveal Nested Sequence	Hiện sequence lồng
+	Reveal Original Image	Hiện ảnh gốc
+	Reveal in Project	Hiện trong dự án
+	Reverb Amount	Lượng vang
+	Reverse	Đảo ngược
+	Right - Left	Phải - Trái
+	Right - Right	Phải - Phải
+	Right channel to device output	Kênh phải ra thiết bị đầu ra
+	Right to left	Từ phải sang trái
+	Ripple trim adds edits to keep both sides of trim in sync	Cắt dồn thêm các điểm chỉnh sửa để giữ hai phía của đoạn cắt đồng bộ
+	Roll (Z Axis)	Nghiêng (trục Z)
+	Room Size	Kích thước phòng
+	Rotation Amount	Mức xoay
+	Roughen	Làm nhám
+	Roughen Color	Màu làm nhám
+	Roughen Edges	Làm nhám cạnh
+	Round cap	Đầu mút tròn
+	Round join	Nối góc tròn
+	Rounded Crop	Cắt bo tròn
+	Rows	Hàng
+	Russian	Tiếng Nga
+	Rusty	Gỉ sét
+	Rusty Color	Màu gỉ sét
+	SFX	SFX
+	Sample Rate	Tần số lấy mẫu
+	Saturation at 50 %	Độ bão hòa ở mức 50 %
+	Save .cfa and .pek media cache files next to original media files when possible	Lưu tệp bộ nhớ đệm phương tiện .cfa và .pek cạnh tệp phương tiện gốc nếu có thể
+	Scale (Degrees)	Tỷ lệ (độ)
+	Scale Amount	Mức tỷ lệ
+	Scale From	Tỷ lệ từ
+	Scale Height	Chiều cao tỷ lệ
+	Scale Match	Khớp tỷ lệ
+	Scale To	Tỷ lệ đến
+	Scale Width	Chiều rộng tỷ lệ
+	Scale to frame size	Co giãn theo kích thước khung hình
+	Scan Lines	Dòng quét
+	Scene	Cảnh
+	Scientific Filter	Bộ lọc khoa học
+	Scratch disk location for Captured Audio	Vị trí đĩa tạm cho âm thanh thu
+	Screen	Màn hình
+	Seconds	Giây
+	Segments	Đoạn
+	Semi-tones	Nửa cung
+	Sequence Name	Tên sequence
+	Sequence Timecode	Timecode sequence
+	Set focus on the Timeline when performing Insert/Overwrite edits	Đặt tiêu điểm vào dòng thời gian khi thực hiện chỉnh sửa Chèn/Ghi đè
+	Set to frame size	Đặt theo kích thước khung hình
+	Setting	Cài đặt
+	Settings	Cài đặt
+	Shadow Angle	Góc bóng đổ
+	Shadow Blue Balance	Cân bằng xanh dương vùng tối
+	Shadow Blur	Độ nhòe bóng đổ
+	Shadow Color	Màu bóng đổ
+	Shadow Distance	Khoảng cách bóng đổ
+	Shadow Green Balance	Cân bằng xanh lục vùng tối
+	Shadow Only	Chỉ bóng đổ
+	Shadow Opacity	Độ mờ bóng
+	Shadow Red Balance	Cân bằng đỏ vùng bóng
+	Shadow Size	Cỡ bóng đổ
+	Shadow Tint	Sắc thái vùng bóng
+	Shadows Lightness	Độ sáng vùng bóng
+	Shake	Rung lắc
+	Shape Dissolve	Hòa tan hình dạng
+	Shape Flow	Dòng chảy hình dạng
+	Shape Size	Cỡ hình dạng
+	Shapes	Hình dạng
+	Shard Size	Cỡ mảnh vỡ
+	Sharp Colors	Màu sắc nét
+	Sharpen Amount	Mức tăng nét
+	Shift Center To	Dịch chuyển tâm đến
+	Shift clips that overlap trim point during ripple trimming	Dịch các clip chồng lên điểm cắt khi cắt gợn sóng
+	Shot	Cảnh quay
+	Show "Project:" and "Bin:" in Project panel tab	Hiện "Dự án:" và "Thư mục:" trên thẻ của bảng Dự án
+	Show Clip Mismatch Warning dialog	Hiện hộp thoại Cảnh báo clip không khớp
+	Show Event Indicator	Hiện chỉ báo sự kiện
+	Show Focus Area	Hiện vùng lấy nét
+	Show Home	Hiện Trang chủ
+	Show Mask Tracker Preview	Hiện bản xem trước bộ theo dõi mặt nạ
+	Show Only Noise	Chỉ hiện nhiễu
+	Show Open Dialog	Hiện hộp thoại Mở
+	Show Project Load Error Dialog	Hiện hộp thoại lỗi tải dự án
+	Show Rich Tool Tips	Hiện chú giải công cụ chi tiết
+	Show Tool Tips	Hiện chú thích công cụ
+	Show Workspace Reset Warning dialog on double click	Hiện hộp thoại Cảnh báo đặt lại không gian làm việc khi nhấp đúp
+	Show system compatibility issues at startup	Hiện sự cố tương thích hệ thống khi khởi động
+	Shrink	Thu nhỏ
+	Shutter Angle	Góc cửa trập
+	Similarity	Độ tương đồng
+	Simple Notch Filter	Bộ lọc loại bỏ đơn giản
+	Simple Parametric EQ	EQ tham số đơn giản
+	Simple Text	Văn bản đơn giản
+	Single-band Compressor	Bộ nén một dải
+	Sinusoidal	Hình sin
+	Skew	Nghiêng
+	Skew Axis	Trục nghiêng
+	Slats	Thanh ngang
+	Slice	Lát cắt
+	Slices	Lát cắt
+	Slide	Trượt
+	Slide (Legacy)	Trượt (cũ)
+	Slope	Độ dốc
+	Slow	Chậm
+	Slower Motion	Chuyển động chậm hơn
+	Small Room	Phòng nhỏ
+	Smart Limit	Giới hạn thông minh
+	Smart Tools	Công cụ thông minh
+	Smart quotes	Dấu ngoặc kép thông minh
+	Smooth	Mượt
+	Smooth Motion	Chuyển động mượt
+	Smooth Scroll	Cuộn mượt
+	Smoothness	Độ mịn
+	Snap playhead in Timeline when Snap is enabled	Hít đầu phát vào dòng thời gian khi bật tính năng hít
+	Soft	Mềm
+	Soft Clamp	Chặn mềm
+	Soft Edges (Best Quality)	Cạnh mềm (chất lượng tốt nhất)
+	Soft Light	Ánh sáng mềm
+	Soft Wipe	Quét mềm
+	Soften Harshness	Làm dịu độ gắt
+	Softness	Độ mềm
+	Solarize	Solar hóa
+	Solid Colors	Màu đặc
+	Source Point	Điểm nguồn
+	Source Text	Văn bản nguồn
+	Spacer	Khoảng đệm
+	Spanish	Tiếng Tây Ban Nha
+	Speaker Angle	Góc loa
+	Speaker Labeling	Gắn nhãn người nói
+	Special	Đặc biệt
+	Special Effects	Hiệu ứng đặc biệt
+	Speech model	Mô hình nhận dạng giọng nói
+	Speed	Tốc độ
+	Spherize	Cầu hoá
+	Spiky	Nhọn gai
+	Spill	Tràn màu
+	Spill Suppression	Khử tràn màu
+	Spin	Xoay tròn
+	Spin Direction	Hướng xoay tròn
+	Spin Motion	Chuyển động xoay tròn
+	Split	Tách
+	Split (Legacy)	Tách (cũ)
+	Spotlight	Đèn rọi
+	Spread	Lan tỏa
+	Spring Motion	Chuyển động lò xo
+	Square	Vuông
+	Square (Width Only)	Vuông (chỉ theo chiều rộng)
+	Square 1:1	Vuông 1:1
+	Stabilization	Ổn định hình ảnh
+	Stabilize Only	Chỉ ổn định
+	Stabilize, Crop	Ổn định, cắt xén
+	Stabilize, Crop, Auto-scale	Ổn định, cắt xén, tự động co giãn
+	Stabilize, Synthesize Edges	Ổn định, tổng hợp cạnh
+	Stages	Các giai đoạn
+	Star	Ngôi sao
+	Star Wipe	Quét hình sao
+	Start Angle	Góc bắt đầu
+	Start Color	Màu bắt đầu
+	Start Point	Điểm bắt đầu
+	Start at 0	Bắt đầu từ 0
+	Start at 1	Bắt đầu từ 1
+	Start of Ramp	Điểm bắt đầu của dốc
+	Start with an Empty Project	Bắt đầu với dự án trống
+	Starting Intensity	Cường độ ban đầu
+	Static Plates	Tấm tĩnh
+	Step forward/back many	Tiến/lùi nhiều
+	Stereo Expand	Mở rộng âm thanh nổi
+	Stereo Expander	Bộ mở rộng âm thanh nổi
+	Stereo Imagery	Hình ảnh âm thanh nổi
+	Stereo Media	Phương tiện âm thanh nổi
+	Stereo Phasing	Lệch pha âm thanh nổi
+	Stereoscopic - Over/Under	Lập thể – Trên/Dưới
+	Stereoscopic - Side by Side	Lập thể – Cạnh nhau
+	Still	Ảnh tĩnh
+	Still Image Default Duration	Thời lượng mặc định của ảnh tĩnh
+	Stone Church	Nhà thờ đá
+	Stopband Attenuation	Độ suy giảm dải chặn
+	Straight Color	Màu thẳng
+	Strength	Cường độ
+	Stretch	Kéo giãn
+	Stretch Gradient to Fit	Kéo giãn chuyển sắc vừa khung
+	Stretch Map to Fit	Kéo giãn bản đồ vừa khung
+	Stretch Width or Height	Kéo giãn chiều rộng hoặc chiều cao
+	Stretch Wipe	Quét kéo giãn
+	Stretch to Fit Frame	Kéo giãn vừa khung hình
+	Stripe	Sọc
+	Stripes	Các sọc
+	Strobe Color	Màu chớp
+	Strobe Duration (secs)	Thời lượng chớp (giây)
+	Strobe Light	Đèn chớp
+	Strobe Period (secs)	Chu kỳ chớp (giây)
+	Stroke 2 Color	Màu nét viền 2
+	Stroke 2 Type	Kiểu nét viền 2
+	Stroke 2 Width	Độ rộng nét viền 2
+	Stroke Angle	Góc nét vẽ
+	Stroke Color	Màu nét
+	Stroke Density	Mật độ nét vẽ
+	Stroke Length	Độ dài nét
+	Stroke Length (secs)	Độ dài nét vẽ (giây)
+	Stroke Only	Chỉ nét viền
+	Stroke Randomness	Độ ngẫu nhiên của nét vẽ
+	Stroke Type	Kiểu nét viền
+	Stroke Width	Độ rộng nét viền
+	Stroke line cap	Kiểu đầu mút nét viền
+	Stroke line join	Kiểu nối góc nét viền
+	Studio Reverb	Phòng thu âm vang
+	Stylize	Cách điệu hóa
+	Subclip End	Điểm cuối clip con
+	Subclip Start	Điểm đầu clip con
+	Subspace Warp	Bóp méo không gian con
+	Subtitle	Phụ đề
+	Subtract	Trừ
+	Sum multichannel outputs to mono in Source Monitor	Gộp đầu ra đa kênh thành đơn âm trong Màn hình nguồn
+	Super Narrow	Siêu hẹp
+	Surface Gloss	Độ bóng bề mặt
+	Surface Material	Chất liệu bề mặt
+	Surround Reverb	Vang vòm
+	Swap	Hoán đổi
+	Swap Channels	Hoán đổi kênh
+	Swivel	Xoay trục
+	Synthetic	Tổng hợp
+	TV Power	Tắt nguồn TV
+	Tape	Băng từ
+	Tape Name	Tên băng
+	Tape/Tube	Băng từ/Đèn điện tử
+	Target Aspect	Tỷ lệ khung hình mục tiêu
+	Target Color	Màu mục tiêu
+	Target Field of View	Trường nhìn mục tiêu
+	Target Loudness	Độ lớn âm thanh mục tiêu
+	Teal & Orange	Xanh lục lam và cam
+	Telephone	Điện thoại
+	Teletext	Teletext
+	Template Properties	Thuộc tính mẫu
+	Text Animator	Bộ tạo hoạt ảnh văn bản
+	Text Color	Màu văn bản
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	Bộ nhớ đệm phương tiện chứa các bản xem trước kết xuất của dự án chưa lưu và những tệp khác mà Toma có thể tạo lại. Xóa chúng luôn an toàn; Toma sẽ dựng lại khi cần.
+	Thickness	Độ dày
+	Tile Gradient	Lát chuyển sắc
+	Tilt	Độ nghiêng
+	Tilt (X Axis)	Nghiêng (trục X)
+	Time	Thời gian
+	Time and Pitch	Thời gian và cao độ
+	Timecode Conversion	Chuyển đổi mã thời gian
+	Timeline Mouse Scrolling	Cuộn bằng chuột trên dòng thời gian
+	Timeline Playback Auto-Scrolling	Tự động cuộn khi phát lại dòng thời gian
+	Tint Color	Màu nhuộm
+	To	Đến
+	Tolerance	Dung sai
+	Tone	Âm sắc
+	Top Center	Giữa phía trên
+	Top Left	Trên trái
+	Top Right	Trên phải
+	Touch	Chạm
+	Track Matte Key	Khóa mặt nạ theo rãnh
+	Transcription	Phiên âm
+	Transcription preferences	Tùy chọn phiên âm
+	Transform	Biến đổi
+	Transformers	Biến hình
+	Transience	Độ chuyển tiếp
+	Transition Completion	Mức hoàn tất chuyển cảnh
+	Transition Softness	Độ mềm chuyển cảnh
+	Transparency	Độ trong suốt
+	Trash	Thùng rác
+	Travel Motion	Chuyển động di chuyển
+	Treble	Âm cao
+	Triangle	Tam giác
+	Trim	Cắt
+	Tube	Đèn điện tử
+	Tube-modeled Compressor	Bộ nén mô phỏng đèn điện tử
+	Tubular	Hình ống
+	Turbulent	Rối
+	Turbulent Displace	Dịch chuyển hỗn loạn
+	Turbulent Sharp	Hỗn loạn sắc nét
+	Turbulent Smooth	Hỗn loạn mượt
+	Turbulent Smoother	Hỗn loạn rất mượt
+	Tweed	Vải tuýt
+	Twirl	Xoáy
+	Twirl (Legacy)	Xoáy (cũ)
+	Twirl Center	Tâm xoáy
+	Twirl Radius	Bán kính xoáy
+	Twist	Xoắn
+	Twist Smoother	Làm mượt xoắn
+	Typewriter	Máy đánh chữ
+	Ultra Key	Ultra Key
+	Uniform Scale	Co giãn đồng đều
+	Uniform Spacing	Khoảng cách đều
+	Unsharp Mask	Mặt nạ làm nét
+	Update it at least every	Cập nhật ít nhất mỗi
+	Update timeline dynamically during ripple edits.	Cập nhật dòng thời gian linh hoạt khi chỉnh sửa gợn sóng.
+	Upper Frequency	Tần số trên
+	Upper Left	Phía trên bên trái
+	Upper Right	Phía trên bên phải
+	Use Color Noise	Dùng nhiễu màu
+	Use End Color	Dùng màu kết thúc
+	Use File	Dùng tệp
+	Use Glow Color	Dùng màu phát sáng
+	Use Media Source	Dùng nguồn phương tiện
+	Use Tint Color	Dùng màu sắc thái
+	Utility	Tiện ích
+	VHS Damage	Hư hỏng VHS
+	VR Blur	Làm mờ VR
+	VR Chroma Leaks	Rò sắc VR
+	VR Chromatic Aberrations	Quang sai màu VR
+	VR Color Gradients	Chuyển sắc màu VR
+	VR De-Noise	Khử nhiễu VR
+	VR Digital Glitch	Lỗi kỹ thuật số VR
+	VR Fractal Noise	Nhiễu fractal VR
+	VR Glow	Phát sáng VR
+	VR Gradient Wipe	Quét chuyển sắc VR
+	VR Iris Wipe	Quét mống mắt VR
+	VR Light Leaks	Rò sáng VR
+	VR Light Rays	Tia sáng VR
+	VR Mobius Zoom	Thu phóng Möbius VR
+	VR Plane to Sphere	Mặt phẳng thành mặt cầu VR
+	VR Projection	Phép chiếu VR
+	VR Random Blocks	Khối ngẫu nhiên VR
+	VR Rotate Sphere	Xoay mặt cầu VR
+	VR Sharpen	Làm nét VR
+	VR Spherical Blur	Làm mờ cầu VR
+	Validate Content Credentials on import	Xác thực Content Credentials khi nhập
+	Vectorscope (YUV)	Máy hiển thị vectơ màu (YUV)
+	Vectorscope + Waveform YC	Máy hiển thị vectơ màu + dạng sóng YC
+	Vectorscope HLS	Máy hiển thị vectơ màu HLS
+	Vectorscope YUV	Máy hiển thị vectơ màu YUV
+	Venetian Blinds	Rèm lá sách
+	Vertical 4:5	Dọc 4:5
+	Vertical 9:16	Dọc 9:16
+	Vertical Alignment	Căn dọc
+	Vertical Blocks	Khối dọc
+	Vertical Decentering	Lệch tâm dọc
+	Vertical Displacement	Dịch chuyển dọc
+	Vertical Flip	Lật dọc
+	Vertical Margin	Lề dọc
+	Very Narrow	Rất hẹp
+	Video 1	Video 1
+	Video 2	Video 2
+	Video 3	Video 3
+	Video 4	Video 4
+	Video 5	Video 5
+	Video 6	Video 6
+	Video 7	Video 7
+	Video 8	Video 8
+	Video Codec	Codec video
+	Video Duration	Thời lượng video
+	Video Effects	Hiệu ứng video
+	Video In Point	Điểm vào video
+	Video Info	Thông tin video
+	Video Limiter	Bộ giới hạn video
+	Video Out Point	Điểm ra video
+	Video Transition Default Duration	Thời lượng mặc định của chuyển cảnh video
+	Video Transitions	Chuyển cảnh video
+	Video Usage	Mức dùng video
+	Vignette	Vignette
+	Vivid Light	Ánh sáng rực rỡ
+	Vocal Booth	Buồng thu giọng
+	Vocal Enhancer	Tăng cường giọng nói
+	Voice	Giọng nói
+	Voice in a Hall	Giọng nói trong sảnh
+	Volumetric Rays	Tia thể tích
+	Warm Film	Phim ấm
+	Warm Room	Phòng ấm
+	Warm Voice	Giọng ấm
+	Warm print stock with gentle roll-off	Phim in tông ấm với độ chuyển mềm nhẹ
+	Warm, soft late-afternoon light	Ánh sáng chiều muộn ấm áp, dịu nhẹ
+	Warning	Cảnh báo
+	Warp Stabilizer	Ổn định biến dạng
+	Wave	Sóng
+	Wave Height	Độ cao sóng
+	Wave Speed	Tốc độ sóng
+	Wave Warp	Biến dạng sóng
+	Wave Width	Độ rộng sóng
+	Waveform	Dạng sóng
+	Waveform (Luma)	Dạng sóng (Luma)
+	Waveform (RGB)	Dạng sóng (RGB)
+	Wavelength	Bước sóng
+	Wet	Ướt
+	Wet Out	Mờ dần ra có ướt
+	When Opening a Project	Khi mở dự án
+	Whip	Vút
+	Whip (Legacy)	Vút (cũ)
+	Whisper base (balanced)	Whisper base (cân bằng)
+	Whisper small (most accurate)	Whisper small (chính xác nhất)
+	Whisper tiny (fastest)	Whisper tiny (nhanh nhất)
+	White	Trắng
+	White Input Level	Mức đầu vào trắng
+	White Is High	Trắng là cao
+	Wide Outdoor	Ngoài trời góc rộng
+	Widener	Bộ mở rộng
+	Width	Chiều rộng
+	Wiggle	Rung nhẹ
+	Wipe	Quét
+	Wipe Angle	Góc quét
+	Wonder Glow	Wonder Glow
+	Wrap Back	Cuộn ngược
+	Write	Ghi
+	Write XMP ID to files on import	Ghi ID XMP vào tệp khi nhập
+	Write clip markers to XMP	Ghi điểm đánh dấu clip vào XMP
+	Write-on	Hiện dần như viết
+	X Rotation	Xoay trục X
+	Y Rotation	Xoay trục Y
+	YC	YC
+	YC no Chroma	YC không có sắc độ
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Vùng sáng vàng lục và vùng tối ngả xanh từ các đường cong kênh chéo
+	Z Position	Vị trí Z
+	Z Rotation	Xoay trục Z
+	Zoom	Thu phóng
+	Zoom Amount	Mức thu phóng
+	Zoom Blur	Làm mờ thu phóng
+	Zoom Strength	Cường độ thu phóng
+	days	ngày
+	frames	khung hình
+	milliseconds	mili giây
+	minute(s)	phút
+	second(s)	giây
+	seconds	giây
+	AAF…	AAF…
+	Audio…	Âm thanh…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Màu…
+	EDL…	EDL…
+	Edit Workspaces…	Sửa không gian làm việc…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	Chung…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	Lưu thay đổi vào không gian làm việc này
+	Save as New Workspace…	Lưu thành không gian làm việc mới…
+	Create Search Bin	Tạo thư mục tìm kiếm
+	Edit Offline File	Sửa tệp ngoại tuyến
+	Source Settings	Cài đặt nguồn
+	Update Metadata	Cập nhật siêu dữ liệu
+	Automate To Sequence	Tự động tạo trình tự
+	Scene Edit Detection	Phát hiện điểm cắt cảnh
+	Analyze	Phân tích
+	Normalize Mix Track	Chuẩn hóa rãnh trộn
+	Simplify Sequence	Đơn giản hóa trình tự
+	Simplify	Đơn giản hóa
+	Transcribe Sequence	Phiên âm trình tự
+	Save as Template	Lưu thành mẫu
+	Flash Cue Marker	Điểm đánh dấu cue Flash
+	System Compatibility Report	Báo cáo tương thích hệ thống
+	no GPU adapter: the CPU compositor is used	không có bộ điều hợp GPU: dùng bộ tổng hợp CPU
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Dự án Toma
+	{name} Selection.toma	Vùng chọn {name}.toma
+	{name} (Simplified)	{name} (Đã đơn giản hóa)
+	Find in:	Tìm trong:
+	Find:	Tìm:
+	Search:	Tìm kiếm:
+	Clip Names and Markers	Tên clip và điểm đánh dấu
+	Match:	Khớp:
+	All	Tất cả
+	Any	Bất kỳ
+	Case Sensitive	Phân biệt chữ hoa chữ thường
+	Scratch Disks	Đĩa tạm
+	Ingest Settings	Cài đặt nhập liệu
+	Captured and Generated:	Đã ghi và đã tạo:
+	Video Previews:	Bản xem trước video:
+	Audio Previews:	Bản xem trước âm thanh:
+	Project Auto Save:	Tự động lưu dự án:
+	Same as Project	Giống dự án
+	Path: {path}	Đường dẫn: {path}
+	Transcode	Chuyển mã
+	Copy and Create Proxies	Sao chép và tạo bản proxy
+	Action:	Hành động:
+	Destination:	Đích đến:
+	Next to the media	Bên cạnh phương tiện
+	Video Rendering and Playback	Kết xuất và phát lại video
+	Renderer:	Bộ kết xuất:
+	Display Format:	Định dạng hiển thị:
+	Milliseconds	Mili giây
+	Capture	Ghi hình
+	Capture Format:	Định dạng ghi hình:
+	Action and Title Safe Areas	Vùng an toàn hành động và tiêu đề
+	Title Safe Area	Vùng an toàn tiêu đề
+	Action Safe Area	Vùng an toàn hành động
+	Total Duration	Tổng thời lượng
+	Average Data Rate	Tốc độ dữ liệu trung bình
+	Colour	Màu
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} kênh
+	Media Name:	Tên phương tiện:
+	Scene:	Cảnh:
+	Shot/Take:	Cảnh quay/Lần quay:
+	Log Note:	Ghi chú nhật ký:
+	Codec: {codec}	Codec: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	Ghi siêu dữ liệu của các clip đã chọn ({n}) vào tệp XMP bên cạnh phương tiện của chúng?
+	Existing XMP files written by other applications are left unchanged.	Các tệp XMP hiện có do ứng dụng khác ghi sẽ được giữ nguyên.
+	To {name}	Đến {name}
+	Ordering:	Thứ tự:
+	Sort Order	Thứ tự sắp xếp
+	Selection Order	Thứ tự chọn
+	Placement:	Vị trí đặt:
+	Sequentially	Lần lượt
+	At Unnumbered Markers	Tại các điểm đánh dấu chưa đánh số
+	Method:	Phương pháp:
+	Insert Edit	Chỉnh sửa chèn
+	Overwrite Edit	Chỉnh sửa ghi đè
+	Clip Overlap:	Chồng lấp clip:
+	Frames per Still:	Số khung hình mỗi ảnh tĩnh:
+	Transitions	Chuyển cảnh
+	Apply Default Audio Transition	Áp dụng chuyển cảnh âm thanh mặc định
+	Apply Default Video Transition	Áp dụng chuyển cảnh video mặc định
+	Ignore Options	Tùy chọn bỏ qua
+	Ignore Audio	Bỏ qua âm thanh
+	Ignore Video	Bỏ qua video
+	Apply a cut at each detected cut point	Áp dụng một điểm cắt tại mỗi điểm cắt được phát hiện
+	Create a bin of subclips from each detected cut point	Tạo thư mục chứa các clip con từ mỗi điểm cắt được phát hiện
+	Create a clip marker at each detected cut point	Tạo điểm đánh dấu clip tại mỗi điểm cắt được phát hiện
+	Sensitivity:	Độ nhạy:
+	Normalize Mix Track to:	Chuẩn hóa rãnh trộn về:
+	Disabled clips	Clip đã tắt
+	Empty tracks	Rãnh trống
+	Gaps	Khoảng trống
+	Video effects	Hiệu ứng video
+	Audio effects	Hiệu ứng âm thanh
+	Text (graphics and captions)	Văn bản (đồ họa và phụ đề)
+	Clips	Clip
+	Move clips to the lowest track possible	Chuyển clip xuống rãnh thấp nhất có thể
+	Keep:	Giữ:
+	Video and Audio	Video và âm thanh
+	Video Only	Chỉ video
+	Audio Only	Chỉ âm thanh
+	Language:	Ngôn ngữ:
+	Audio on track {t}	Âm thanh trên rãnh {t}
+	Audio analysis:	Phân tích âm thanh:
+	Recognize when different speakers are talking	Nhận biết khi có những người nói khác nhau
+	Template Name:	Tên mẫu:
+	Comments:	Nhận xét:
+	 (unavailable)	(không khả dụng)
+	Decoders	Bộ giải mã
+	Containers	Định dạng vùng chứa
+	Export formats	Định dạng xuất
+	Match {n} of {total}	Kết quả {n}/{total}
+	Saved template {path}	Đã lưu mẫu {path}
+	Scene Edit Detection: analysing in the background (see Progress)	Phát hiện điểm cắt cảnh: đang phân tích ở chế độ nền (xem Tiến trình)
+	Delete Search Bin	Xóa thư mục tìm kiếm
+	 (removed from {list})	(đã xóa khỏi {list})
+	{key} can't be used as a shortcut	Không thể dùng {key} làm phím tắt
+	Keyboard Shortcuts	Phím tắt
+	{active} (modified)	{active} (đã sửa)
+	Loaded “{name}”	Đã tải “{name}”
+	My Shortcuts	Phím tắt của tôi
+	Deleted preset “{active}”	Đã xóa bộ đặt sẵn “{active}”
+	Export…	Xuất…
+	Exported to {path}	Đã xuất ra {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Xuất: chưa chọn tệp (agents: shortcuts.export {path})
+	Imported “{name}”	Đã nhập “{name}”
+	Import: no file chosen (agents: shortcuts.import {path})	Nhập: chưa chọn tệp (agents: shortcuts.import {path})
+	Keyboard: US (macOS)	Bàn phím: US (macOS)
+	Keyboard: US	Bàn phím: US
+	Save preset as:	Lưu bộ đặt sẵn với tên:
+	Commands:	Lệnh:
+	{panel} Panel	Bảng {panel}
+	Application shortcuts work whatever panel has focus	Phím tắt ứng dụng hoạt động dù bảng nào đang được tiêu điểm
+	Panel shortcuts override application shortcuts while that panel has focus	Phím tắt của bảng sẽ ghi đè phím tắt ứng dụng khi bảng đó đang được tiêu điểm
+	Modifier held / selected	Phím bổ trợ đang giữ / đã chọn
+	Search commands or keys	Tìm lệnh hoặc phím
+	Selected: {command}	Đã chọn: {command}
+	Command	Lệnh
+	Shortcut	Phím tắt
+	Type a shortcut… (Esc cancels)	Nhập một phím tắt… (Esc để hủy)
+	Add another shortcut	Thêm phím tắt khác
+	No matching commands	Không có lệnh phù hợp
+	Key:	Phím:
+	Modifiers	Phím bổ trợ
+	Nothing is assigned to this key	Chưa gán gì cho phím này
+	Click a key on the keyboard to see its shortcuts	Nhấp vào một phím trên bàn phím để xem các phím tắt của nó
+	Assign {key} to {command}	Gán {key} cho {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Xung đột: {key} đã được gán cho {commands} ({ctx})
+	 and 	và
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Nhấp vào ô Phím tắt của một lệnh rồi nhấn phím để gán; dấu + thêm một phím tắt khác.
+	Cleared {n} shortcut(s) of {command}	Đã xóa {n} phím tắt của {command}
+	No export preset named `{name}`	Không có bộ đặt sẵn xuất nào tên `{name}`
+	Open a sequence to export	Hãy mở một trình tự để xuất
+	Destinations	Đích đến
+	Media File	Tệp phương tiện
+	Queue ({n})	Hàng đợi ({n})
+	Send exports here with Send to Queue, then start the queue.	Gửi các bản xuất vào đây bằng Gửi vào hàng đợi, rồi bắt đầu hàng đợi.
+	Ready	Sẵn sàng
+	Encoding {n}%	Đang mã hóa {n}%
+	Start Queue	Bắt đầu hàng đợi
+	Stop	Dừng
+	Clear Finished	Xóa mục đã hoàn tất
+	Not supported by Toma's encoders yet	Các bộ mã hóa của Toma chưa hỗ trợ
+	Sequence name	Tên trình tự
+	Folder	Thư mục
+	Preset	Thiết lập sẵn
+	More presets…	Thêm bộ đặt sẵn…
+	Multiplexer	Bộ ghép kênh
+	The sequence has no caption track.	Trình tự không có rãnh phụ đề.
+	Export Options	Tùy chọn xuất
+	Burn Captions Into Video	Ghi cứng phụ đề vào video
+	Create Sidecar File	Tạo tệp đi kèm
+	File Format	Định dạng tệp
+	SubRip Subtitle (.srt)	Phụ đề SubRip (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Tiêu đề
+	Creator	Tác giả
+	Copyright	Bản quyền
+	Image	Hình ảnh
+	Frame Size	Kích thước khung hình
+	Match Source	Khớp với nguồn
+	Field Order	Thứ tự trường ảnh
+	Aspect	Tỷ lệ khung hình
+	Profile	Hồ sơ
+	Bitrate Encoding	Mã hóa tốc độ bit
+	Target Bitrate	Tốc độ bit mục tiêu
+	Adaptive ({bpp} bits per pixel)	Thích ứng ({bpp} bit trên mỗi điểm ảnh)
+	Maximum Bitrate	Tốc độ bit tối đa
+	Quality (CRF)	Chất lượng (CRF)
+	Key Frame Distance	Khoảng cách khung hình chính
+	Quality	Chất lượng
+	Render at Maximum Depth	Kết xuất ở độ sâu tối đa
+	Use Maximum Render Quality	Dùng chất lượng kết xuất tối đa
+	Export Audio	Xuất âm thanh
+	Audio Format	Định dạng âm thanh
+	Uncompressed (PCM)	Không nén (PCM)
+	Match Source ({seq_sr} Hz)	Khớp với nguồn ({seq_sr} Hz)
+	Channels	Kênh
+	Audio Bitrate	Tốc độ bit âm thanh
+	Sample Size	Kích thước mẫu
+	16 bit	16-bit
+	24 bit	24 bit
+	32 bit	32 bit
+	32 bit float	32 bit dấu phẩy động
+	FLAC stores whole-number samples only	FLAC chỉ lưu các mẫu là số nguyên
+	MXF export writes integer PCM only	Xuất MXF chỉ ghi PCM số nguyên
+	Size / Opacity	Kích thước / Độ mờ đục
+	Image Overlay	Lớp phủ hình ảnh
+	PNG or JPEG file	Tệp PNG hoặc JPEG
+	Name Overlay	Lớp phủ tên
+	Timecode Overlay	Lớp phủ mã thời gian
+	Luma Min / Max	Luma tối thiểu / tối đa
+	Loudness Normalization	Chuẩn hóa độ lớn âm thanh
+	True Peak Limit	Giới hạn đỉnh thực
+	Audio only	Chỉ âm thanh
+	Scaling	Co giãn
+	Scale To Fit	Co giãn vừa khung
+	Scale To Fill	Co giãn lấp đầy khung
+	Stretch To Fill	Kéo giãn lấp đầy khung
+	Summary	Tóm tắt
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Trình tự, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Dung lượng tệp ước tính: {size}
+	Send to Queue	Gửi vào hàng đợi
+	Exporting {path}	Đang xuất {path}
+	Added to the export queue	Đã thêm vào hàng đợi xuất
+	Preset Manager	Quản lý thiết lập sẵn
+	Search presets	Tìm bộ đặt sẵn
+	Favorites only	Chỉ mục yêu thích
+	Show in the Preset menu	Hiện trong menu Bộ đặt sẵn
+	User	Người dùng
+	Save current settings as:	Lưu cài đặt hiện tại với tên:
+	Export presets	Bộ đặt sẵn xuất
+	Import: no file chosen (agents: export.presets.import {path})	Nhập: chưa chọn tệp (agents: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Xuất: chưa chọn tệp (agents: export.presets.export {path, names})
+	Quick Export: open a sequence first	Xuất nhanh: hãy mở một trình tự trước
+	File Name & Location	Tên và vị trí tệp
+	Quick Export: {path}	Xuất nhanh: {path}
+	Graphics problem: switched to software compositing	Sự cố đồ họa: đã chuyển sang tổng hợp bằng phần mềm
+	GPU acceleration is unavailable; preview renders on the CPU	Không có tăng tốc GPU; bản xem trước được kết xuất bằng CPU
+	Exporting	Đang xuất
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Nhấp để chọn, hoặc nhấp vào vùng trống rồi kéo để chọn bằng khung quét. Dùng Shift, Opt và Cmd để có các tùy chọn khác.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Nhấp để chọn tất cả clip bên phải trên mọi rãnh. Shift-nhấp để chỉ chọn một rãnh.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Nhấp để chọn tất cả clip bên trái trên mọi rãnh. Shift-nhấp để chỉ chọn một rãnh.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Kéo một điểm chỉnh sửa để cắt gợn sóng; các clip phía sau di chuyển để không còn khoảng trống.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Kéo một điểm chỉnh sửa để cuộn: điểm ra của clip này và điểm vào của clip kế tiếp di chuyển cùng nhau.
+	Drag an edge to change the clip's speed so it fills the new duration.	Kéo một cạnh để đổi tốc độ clip sao cho lấp đầy thời lượng mới.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Kéo cạnh của clip nhạc để phối lại theo thời lượng mới, khớp với các nhịp của bản nhạc.
+	Click to split a clip. Shift-click to split all tracks.	Nhấp để tách clip. Shift-nhấp để tách trên tất cả các rãnh.
+	Drag a clip to slip its source in/out without moving it.	Kéo một clip để dịch điểm vào/ra nguồn của nó mà không di chuyển clip.
+	Drag a clip to slide it between its neighbours.	Kéo một clip để trượt nó giữa các clip lân cận.
+	Drag to scroll the timeline.	Kéo để cuộn dòng thời gian.
+	Click to zoom in; Opt-click to zoom out.	Nhấp để phóng to; Opt-nhấp để thu nhỏ.
+	Toma hit an error	Toma gặp lỗi
+	Details: {path}	Chi tiết: {path}
+	Opened {url}	Đã mở {url}
+	(empty)	(trống)
+	Step Back 1 Frame	Lùi 1 khung hình
+	Step Forward 1 Frame	Tiến 1 khung hình
+	Match Playhead	Khớp đầu phát
+	Gang to Program	Liên kết với chương trình
+	AAC Audio	Âm thanh AAC
+	AAC Audio 48 kHz 320 kbps	Âm thanh AAC 48 kHz 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	Âm thanh MPEG-4 (.m4a), stereo 48 kHz AAC-LC ở 320 kbps
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	Âm thanh MPEG (.mp3), joint stereo 48 kHz ở 320 kbps
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16 bit
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, stereo 48 kHz PCM 16 bit
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24 bit
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, stereo 48 kHz 24 bit, không mất dữ liệu
+	FLAC (lossless)	FLAC (không mất dữ liệu)
+	Compression Level	Mức nén
+	0 fastest, 8 smallest	0 nhanh nhất, 8 nhỏ nhất
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Anamorphic 2:1 (2.0)
+	Animated GIF	GIF động
+	Animated GIF 640×360	GIF động 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 có kênh alpha
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Ứng dụng
+	Apply Guide Template	Áp dụng mẫu đường dẫn
+	Auto Save Now	Tự động lưu ngay
+	Auto-Match Loudness	Tự động khớp độ lớn âm thanh
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	OP-Atom kiểu Avid: một tệp hình DNxHR HQ cùng một tệp PCM 24 bit 48 kHz cho mỗi kênh (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	Chuỗi BMP
+	Baseline	Đường cơ sở
+	Begin Text Editing for a Graphic Layer	Bắt đầu sửa văn bản cho lớp đồ họa
+	Begins With	Bắt đầu bằng
+	Blur In	Mờ dần vào
+	Blur Out	Mờ dần ra
+	Brightens inside a feathered circular mask	Làm sáng bên trong mặt nạ tròn có viền mờ
+	Broadcast	Phát sóng
+	CBR	CBR
+	Cancel Dynamic Trim	Hủy cắt động
+	Cancel Queued Export	Hủy bản xuất trong hàng đợi
+	Center Left	Giữa trái
+	Center Right	Giữa phải
+	Center align text	Căn giữa văn bản
+	Change Mask	Đổi mặt nạ
+	Clear All Events	Xóa tất cả sự kiện
+	Clear Edit Point Selection	Bỏ chọn điểm chỉnh sửa
+	Clear Finished Exports	Xóa các bản xuất đã hoàn tất
+	Clear Poster Frame	Xóa khung hình đại diện
+	Close Bin	Đóng thư mục
+	Close Sequence	Đóng trình tự
+	Contains	Chứa
+	Cut to Camera 1	Cắt sang Camera 1
+	Cut to Camera 2	Cắt sang Camera 2
+	Cut to Camera 3	Cắt sang Camera 3
+	Cut to Camera 4	Cắt sang Camera 4
+	Cut to Camera 5	Cắt sang Camera 5
+	Cut to Camera 6	Cắt sang Camera 6
+	Cut to Camera 7	Cắt sang Camera 7
+	Cut to Camera 8	Cắt sang Camera 8
+	Cut to Camera 9	Cắt sang Camera 9
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0.9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1.0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1.5)
+	Darkens outside a feathered oval mask	Làm tối bên ngoài mặt nạ bầu dục có viền mờ
+	Decrease Audio Tracks Height	Giảm chiều cao rãnh âm thanh
+	Decrease Clip Volume	Giảm âm lượng clip
+	Decrease Clip Volume Many	Giảm nhiều âm lượng clip
+	Decrease Font Size by Five Units	Giảm cỡ phông năm đơn vị
+	Decrease Font Size by One Unit	Giảm cỡ phông một đơn vị
+	Decrease Leading by Five Units	Giảm khoảng cách dòng năm đơn vị
+	Decrease Leading by One Unit	Giảm khoảng cách dòng một đơn vị
+	Decrease Video Tracks Height	Giảm chiều cao rãnh video
+	Delete Captions	Xóa phụ đề
+	Delete Graphic Layer	Xóa lớp đồ họa
+	Delete Guide Template	Xóa mẫu đường dẫn
+	Delete Media Cache Files	Xóa tệp bộ nhớ đệm phương tiện
+	Discard Unsaved Changes	Bỏ các thay đổi chưa lưu
+	Does Not Contain	Không chứa
+	Download Speech Model	Tải mô hình nhận dạng giọng nói
+	Dynamic Trim Stop	Dừng cắt động
+	Edit Caption Text	Sửa văn bản phụ đề
+	Ellipse Tool	Công cụ Hình elip
+	Ends With	Kết thúc bằng
+	Entire Source	Toàn bộ nguồn
+	EssentialSound	EssentialSound
+	Export Frame	Xuất khung hình
+	Extend Next Edit To Playhead	Kéo dài điểm chỉnh sửa kế tiếp đến đầu phát
+	Extend Previous Edit To Playhead	Kéo dài điểm chỉnh sửa trước đó đến đầu phát
+	Extend Selected Edit to Playhead	Kéo dài điểm chỉnh sửa đã chọn đến đầu phát
+	Extend Selection Down	Mở rộng vùng chọn xuống
+	Extend Selection Left	Mở rộng vùng chọn sang trái
+	Extend Selection Right	Mở rộng vùng chọn sang phải
+	Extend Selection Up	Mở rộng vùng chọn lên
+	Fade In	Mờ dần vào
+	Gaussian Blur from 0 to 60 over the last second	Làm mờ Gaussian từ 0 đến 60 trong giây cuối cùng
+	Gaussian Blur from 60 to 0 over the first second	Làm mờ Gaussian từ 60 về 0 trong giây đầu tiên
+	Generate Ducking Keyframes	Tạo khung hình chính giảm âm lượng nền
+	Go to Next Edit Point	Đến điểm chỉnh sửa kế tiếp
+	Go to Next Edit Point on Any Track	Đến điểm chỉnh sửa kế tiếp trên bất kỳ rãnh nào
+	Go to Previous Edit Point	Đến điểm chỉnh sửa trước đó
+	Go to Previous Edit Point on Any Track	Đến điểm chỉnh sửa trước đó trên bất kỳ rãnh nào
+	Go to Selected Clip End	Đến cuối clip đã chọn
+	Go to Selected Clip Start	Đến đầu clip đã chọn
+	Go to Sequence End	Đến cuối trình tự
+	Go to Sequence Start	Đến đầu trình tự
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 cho các trang chia sẻ video, VBR 1 lượt, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 lượt, mục tiêu 20 Mbps, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 lượt, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 cho các trang chia sẻ video, VBR 1 lượt, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 lượt, mục tiêu 60 Mbps, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 lượt, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 dọc 9:16 cho video ngắn trên mạng xã hội, co giãn lấp đầy khung, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 theo kích thước và tốc độ khung hình của trình tự; 0.05 bit trên mỗi điểm ảnh
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 theo kích thước và tốc độ khung hình của trình tự; 0.1 bit trên mỗi điểm ảnh
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 theo kích thước và tốc độ khung hình của trình tự; tốc độ bit thích ứng theo kích thước khung hình (0.2 bit trên mỗi điểm ảnh)
+	HD Anamorphic 1080 (1.333)	HD Anamorphic 1080 (1.333)
+	Hand Tool	Công cụ Bàn tay
+	High Quality 1080p HD	HD 1080p chất lượng cao
+	High Quality 2160p 4K	4K 2160p chất lượng cao
+	Image Sequence	Chuỗi ảnh
+	Increase Audio Tracks Height	Tăng chiều cao rãnh âm thanh
+	Increase Clip Volume	Tăng âm lượng clip
+	Increase Clip Volume Many	Tăng nhiều âm lượng clip
+	Increase Font Size by Five Units	Tăng cỡ phông năm đơn vị
+	Increase Font Size by One Unit	Tăng cỡ phông một đơn vị
+	Increase Leading by Five Units	Tăng khoảng cách dòng năm đơn vị
+	Increase Leading by One Unit	Tăng khoảng cách dòng một đơn vị
+	Increase Video Tracks Height	Tăng chiều cao rãnh video
+	Large blocks resolving to the picture over the first second	Các khối lớn dần hiện rõ thành hình ảnh trong giây đầu tiên
+	Left align text	Căn chữ trái
+	Looping GIF, 640×360 at 15 fps	GIF lặp, 640×360 ở 15 fps
+	Lower First	Trường dưới trước
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8 bit 4:2:2), PCM 24 bit 48 kHz, mã thời gian bắt đầu
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0.3 bit trên mỗi điểm ảnh), PCM 24 bit 48 kHz
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, PCM 24 bit 48 kHz, mã thời gian bắt đầu
+	Main	Main
+	Mark In (Hover Scrub)	Đánh dấu điểm vào (lướt khi di chuột)
+	Mark Out (Hover Scrub)	Đánh dấu điểm ra (lướt khi di chuột)
+	Masks	Mặt nạ
+	Match Source – Adaptive High Bitrate	Khớp với nguồn – Tốc độ bit cao thích ứng
+	Match Source – Adaptive Low Bitrate	Khớp với nguồn – Tốc độ bit thấp thích ứng
+	Match Source – Adaptive Medium Bitrate	Khớp với nguồn – Tốc độ bit trung bình thích ứng
+	Matches	Kết quả khớp
+	Maximize or Restore Active Frame	Phóng to hoặc khôi phục khung đang hoạt động
+	Maximize or Restore Frame Under Cursor	Phóng to hoặc khôi phục khung dưới con trỏ
+	Media Browser Settings	Cài đặt trình duyệt phương tiện
+	MediaBrowser	Trình duyệt phương tiện
+	MediaCache	Bộ nhớ đệm phương tiện
+	Merge Captions	Gộp phụ đề
+	Mixer	Bộ trộn
+	Mosaic In	Khảm hiện dần
+	Move All Audio Targets Down	Chuyển tất cả mục tiêu âm thanh xuống
+	Move All Audio Targets Up	Chuyển tất cả mục tiêu âm thanh lên
+	Move All Video Targets Down	Chuyển tất cả mục tiêu video xuống
+	Move All Video Targets Up	Chuyển tất cả mục tiêu video lên
+	Move Selection Down	Chuyển vùng chọn xuống
+	Move Selection End	Chuyển vùng chọn đến cuối
+	Move Selection Home	Chuyển vùng chọn về đầu
+	Move Selection Left	Chuyển vùng chọn sang trái
+	Move Selection Page Down	Chuyển vùng chọn xuống một trang
+	Move Selection Page Up	Chuyển vùng chọn lên một trang
+	Move Selection Right	Chuyển vùng chọn sang phải
+	Move Selection Up	Chuyển vùng chọn lên
+	Multi-Camera Record On/Off Toggle	Bật/tắt ghi đa camera
+	Multicam	Đa camera
+	Navigate to End of Segment	Đi đến cuối đoạn
+	Navigate to Next Line	Đi đến dòng kế tiếp
+	Navigate to Next Word	Đi đến từ kế tiếp
+	Navigate to Previous Line	Đi đến dòng trước đó
+	Navigate to Previous Word	Đi đến từ trước đó
+	Navigate to Start of Segment	Đi đến đầu đoạn
+	Navigation	Điều hướng
+	Next Multi-Camera Page	Trang đa camera kế tiếp
+	Nudge Clip Selection Down	Nhích vùng chọn clip xuống
+	Nudge Clip Selection Left Five Frames	Nhích vùng chọn clip sang trái năm khung hình
+	Nudge Clip Selection Left One Frame	Nhích vùng chọn clip sang trái một khung hình
+	Nudge Clip Selection Right Five Frames	Nhích vùng chọn clip sang phải năm khung hình
+	Nudge Clip Selection Right One Frame	Nhích vùng chọn clip sang phải một khung hình
+	Nudge Clip Selection Up	Nhích vùng chọn clip lên
+	Nudge Selected Object down by five	Nhích đối tượng đã chọn xuống năm đơn vị
+	Nudge Selected Object down by one	Nhích đối tượng đã chọn xuống một đơn vị
+	Nudge Selected Object to left by five	Nhích đối tượng đã chọn sang trái năm đơn vị
+	Nudge Selected Object to left by one	Nhích đối tượng đã chọn sang trái một đơn vị
+	Nudge Selected Object to right by five	Nhích đối tượng đã chọn sang phải năm đơn vị
+	Nudge Selected Object to right by one	Nhích đối tượng đã chọn sang phải một đơn vị
+	Nudge Selected Object up by five	Nhích đối tượng đã chọn lên năm đơn vị
+	Nudge Selected Object up by one	Nhích đối tượng đã chọn lên một đơn vị
+	Nudge Volume +1dB	Nhích âm lượng +1dB
+	Nudge Volume +3dB	Nhích âm lượng +3dB
+	Nudge Volume -1dB	Nhích âm lượng -1dB
+	Nudge Volume -3dB	Nhích âm lượng -3dB
+	Numbered BMP stills (24-bit)	Ảnh tĩnh BMP đánh số (24 bit)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	Chuỗi JPEG
+	Targa Sequence	Chuỗi Targa
+	DPX Sequence	Chuỗi DPX
+	Numbered JPEG stills (quality 90)	Ảnh tĩnh JPEG đánh số (chất lượng 90)
+	Numbered Targa stills (24-bit, uncompressed)	Ảnh tĩnh Targa đánh số (24 bit, không nén)
+	Numbered DPX stills (10-bit RGB)	Ảnh tĩnh DPX đánh số (RGB 10 bit)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	Chuỗi OpenEXR
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Ảnh tĩnh OpenEXR đánh số (half float, tuyến tính, không nén)
+	Numbered PNG stills at the sequence's frame size	Ảnh tĩnh PNG đánh số theo kích thước khung hình của trình tự
+	Numbered TIFF stills (RGB, 8-bit)	Ảnh tĩnh TIFF đánh số (RGB, 8 bit)
+	Opacity 0 → 100 % over the first second	Độ mờ đục 0 → 100 % trong giây đầu tiên
+	Opacity 100 → 0 % over the last second	Độ mờ đục 100 → 0 % trong giây cuối cùng
+	Open Bin	Mở thư mục
+	Open Search	Mở tìm kiếm
+	PNG	PNG
+	PNG Sequence	Chuỗi PNG
+	Panel	Bảng
+	Pen Tool	Công cụ Bút
+	PiP 35% Upper Right	PiP 35% phía trên bên phải
+	Picture-in-picture: 35 % scale in the upper right	Hình trong hình: tỷ lệ 35 % ở phía trên bên phải
+	Play Around	Phát quanh điểm
+	Play In to Out with Preroll/Postroll	Phát từ điểm vào đến điểm ra kèm đoạn đệm trước/sau
+	Play from Playhead to Out Point	Phát từ đầu phát đến điểm ra
+	Play/Stop	Phát/Dừng
+	Previous Multi-Camera Page	Trang đa camera trước đó
+	Progressive	Lũy tiến
+	ProjectPanel	Bảng dự án
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10 bit 4:2:2), PCM 24 bit 48 kHz
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12 bit 4:2:2), PCM 24 bit 48 kHz
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8 bit 4:2:2), PCM 24 bit 48 kHz
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8 bit 4:2:2), PCM 24 bit 48 kHz
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8 bit 4:2:2), PCM 24 bit 48 kHz
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, PCM 24 bit 48 kHz
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, PCM 24 bit 48 kHz
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, PCM 24 bit 48 kHz
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), PCM 24 bit 48 kHz
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) có kênh alpha, PCM 24 bit 48 kHz
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), PCM 24 bit 48 kHz
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, PCM 24 bit 48 kHz
+	Quit Toma	Thoát Toma
+	Rate Stretch Tool	Công cụ Giãn tốc độ
+	Razor Tool	Công cụ Dao cắt
+	Rectangle Tool	Công cụ Hình chữ nhật
+	Remix Tool	Công cụ Phối lại
+	Right align text	Căn chữ phải
+	Ripple Edit Tool	Công cụ Chỉnh sửa gợn sóng
+	Ripple Trim Next Edit to Playhead	Cắt gợn sóng điểm cắt kế tiếp đến đầu phát
+	Ripple Trim Previous Edit to Playhead	Cắt gợn sóng điểm cắt trước đó đến đầu phát
+	Rolling Edit Tool	Công cụ Chỉnh sửa cuộn
+	Select Camera 1	Chọn Camera 1
+	Select Camera 2	Chọn Camera 2
+	Select Camera 3	Chọn Camera 3
+	Select Camera 4	Chọn Camera 4
+	Select Camera 5	Chọn Camera 5
+	Select Camera 6	Chọn Camera 6
+	Select Camera 7	Chọn Camera 7
+	Select Camera 8	Chọn Camera 8
+	Select Camera 9	Chọn Camera 9
+	Select Clip at Playhead	Chọn clip tại đầu phát
+	Select Find Box	Chọn ô tìm kiếm
+	Select Next Clip	Chọn clip kế tiếp
+	Select Next Panel	Chọn bảng kế tiếp
+	Select Previous Clip	Chọn clip trước đó
+	Select Previous Panel	Chọn bảng trước đó
+	Select to Next Line	Chọn đến dòng kế tiếp
+	Select to Next Word	Chọn đến từ kế tiếp
+	Select to Previous Line	Chọn đến dòng trước đó
+	Select to Previous Word	Chọn đến từ trước đó
+	Select to Segment End	Chọn đến cuối đoạn
+	Select to Segment Start	Chọn đến đầu đoạn
+	Selection Tool	Công cụ Chọn
+	Set Comparison Reference	Đặt tham chiếu so sánh
+	Set Creative Look	Đặt phong cách sáng tạo
+	Set Input LUT	Đặt LUT đầu vào
+	Set Project Panel View	Đặt chế độ xem bảng Dự án
+	Show Next Screen	Hiện màn hình kế tiếp
+	Show Previous Screen	Hiện màn hình trước đó
+	Show Program Transcript	Hiện bản chép lời của chương trình
+	Shuttle Left	Tua sang trái
+	Shuttle Right	Tua sang phải
+	Shuttle Slow Left	Tua chậm sang trái
+	Shuttle Slow Right	Tua chậm sang phải
+	Shuttle Stop	Dừng tua
+	Slide Clip Selection Left Five Frames	Trượt vùng chọn clip sang trái năm khung hình
+	Slide Clip Selection Left One Frame	Trượt vùng chọn clip sang trái một khung hình
+	Slide Clip Selection Right Five Frames	Trượt vùng chọn clip sang phải năm khung hình
+	Slide Clip Selection Right One Frame	Trượt vùng chọn clip sang phải một khung hình
+	Slide Tool	Công cụ Trượt clip
+	Slip Clip Selection Left Five Frames	Dịch nội dung vùng chọn clip sang trái năm khung hình
+	Slip Clip Selection Left One Frame	Dịch nội dung vùng chọn clip sang trái một khung hình
+	Slip Clip Selection Right Five Frames	Dịch nội dung vùng chọn clip sang phải năm khung hình
+	Slip Clip Selection Right One Frame	Dịch nội dung vùng chọn clip sang phải một khung hình
+	Slip Tool	Công cụ Dịch nội dung clip
+	Social Vertical 1080×1920	Mạng xã hội dọc 1080×1920
+	Soft Vignette	Vignette mềm
+	Source In/Out	Điểm vào/ra nguồn
+	Split Caption	Tách phụ đề
+	Square Pixels (1.0)	Điểm ảnh vuông (1.0)
+	Stack Clips	Xếp chồng clip
+	Start Export Queue	Bắt đầu hàng đợi xuất
+	Start Voice-over Recording	Bắt đầu ghi lồng tiếng
+	Step Back Five Frames	Lùi năm khung hình
+	Step Back One Frame	Lùi một khung hình
+	Step Forward Five Frames	Tiến năm khung hình
+	Step Forward One Frame	Tiến một khung hình
+	Stop Export Queue	Dừng hàng đợi xuất
+	Stop Multi-Camera Recording	Dừng ghi đa camera
+	Stop Voice-over Recording	Dừng ghi lồng tiếng
+	Sync Voice-over Capture	Đồng bộ thu lồng tiếng
+	TIFF	TIFF
+	TIFF Sequence	Chuỗi TIFF
+	TextPanel	Bảng văn bản
+	Thumbnail Size Next	Kích thước hình thu nhỏ kế tiếp
+	Thumbnail Size Previous	Kích thước hình thu nhỏ trước đó
+	Toggle All Audio Targets	Bật/tắt tất cả mục tiêu âm thanh
+	Toggle All Source Audio	Bật/tắt toàn bộ âm thanh nguồn
+	Toggle All Source Video	Bật/tắt toàn bộ video nguồn
+	Toggle All Video Targets	Bật/tắt tất cả mục tiêu video
+	Toggle Audio During Scrubbing	Bật/tắt âm thanh khi lướt xem
+	Toggle Full Screen	Bật/tắt toàn màn hình
+	Toggle Mute for All Targeted Audio Tracks	Bật/tắt tắt tiếng cho tất cả rãnh âm thanh được nhắm đến
+	Toggle Solo for All Targeted Audio Tracks	Bật/tắt solo cho tất cả rãnh âm thanh được nhắm đến
+	Toggle Source/Program Monitor Focus	Bật/tắt tiêu điểm Màn hình nguồn/Màn hình chương trình
+	Toggle Target Audio 1	Bật/tắt mục tiêu âm thanh 1
+	Toggle Target Audio 2	Bật/tắt mục tiêu âm thanh 2
+	Toggle Target Audio 3	Bật/tắt mục tiêu âm thanh 3
+	Toggle Target Audio 4	Bật/tắt mục tiêu âm thanh 4
+	Toggle Target Audio 5	Bật/tắt mục tiêu âm thanh 5
+	Toggle Target Audio 6	Bật/tắt mục tiêu âm thanh 6
+	Toggle Target Audio 7	Bật/tắt mục tiêu âm thanh 7
+	Toggle Target Audio 8	Bật/tắt mục tiêu âm thanh 8
+	Toggle Target Video 1	Bật/tắt mục tiêu video 1
+	Toggle Target Video 2	Bật/tắt mục tiêu video 2
+	Toggle Target Video 3	Bật/tắt mục tiêu video 3
+	Toggle Target Video 4	Bật/tắt mục tiêu video 4
+	Toggle Target Video 5	Bật/tắt mục tiêu video 5
+	Toggle Target Video 6	Bật/tắt mục tiêu video 6
+	Toggle Target Video 7	Bật/tắt mục tiêu video 7
+	Toggle Target Video 8	Bật/tắt mục tiêu video 8
+	Toggle Track Output for All Targeted Video Tracks	Bật/tắt đầu ra rãnh cho tất cả rãnh video được nhắm đến
+	Toggle Trim Type	Bật/tắt kiểu cắt
+	Toggle View	Bật/tắt chế độ xem
+	Track Select Backward Tool	Công cụ Chọn rãnh lùi
+	Track Select Forward Tool	Công cụ Chọn rãnh tiến
+	Track Selected Mask	Mặt nạ theo rãnh được chọn
+	Trim Next Edit to Playhead	Cắt điểm cắt kế tiếp đến đầu phát
+	Trim Previous Edit to Playhead	Cắt điểm cắt trước đó đến đầu phát
+	Trimming	Cắt
+	Type Tool	Công cụ Chữ
+	Unstack Clips	Bỏ xếp chồng clip
+	Upper First	Trường trên trước
+	VBR, 1 pass	VBR, 1 lượt
+	VBR, 2 pass	VBR, 2 lượt
+	CRF (constant quality)	CRF (chất lượng không đổi)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Ghi lồng tiếng
+	Voiceover	Lồng tiếng
+	WAV, stereo 48 kHz 16-bit PCM	WAV, stereo 48 kHz PCM 16 bit
+	WAV, stereo 48 kHz 24-bit PCM	WAV, stereo 48 kHz PCM 24 bit
+	Warm Tint	Sắc ấm
+	Warm highlights, brown shadows	Vùng sáng ấm, vùng tối nâu
+	Waveform Audio	Âm thanh dạng sóng
+	Waveform Audio 48 kHz 16-bit	Âm thanh dạng sóng 48 kHz 16 bit
+	Waveform Audio 48 kHz 24-bit	Âm thanh dạng sóng 48 kHz 24 bit
+	Web & Social	Web và mạng xã hội
+	Work Area	Vùng làm việc
+	Write Automation	Ghi tự động hóa
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Thu phóng Màn hình chương trình về 100%
+	Zoom Program Monitor to Fit	Thu phóng Màn hình chương trình vừa khung
+	Zoom Source Monitor to 100%	Thu phóng Màn hình nguồn về 100%
+	Zoom Source Monitor to Fit	Thu phóng Màn hình nguồn vừa khung
+	Zoom Tool	Công cụ Thu phóng
+	with:	với:
+	Interface Language	Ngôn ngữ giao diện
+	System Language	Ngôn ngữ hệ thống
+	Cinematic	Điện ảnh
+	Film Emulation	Mô phỏng phim
+	Technical	Kỹ thuật
+	Teal Shadows, Warm Skin	Vùng tối xanh lục lam, da ấm
+	Night Exterior	Cảnh ngoài trời ban đêm
+	Golden Dusk	Hoàng hôn vàng
+	Steel Blue	Xanh thép
+	Hard Sun	Nắng gắt
+	Faded Print	Bản in phai màu
+	Silver Retention	Giữ bạc
+	Cross Processed	Xử lý chéo
+	Warm Negative	Âm bản ấm
+	Neutral Mono	Đơn sắc trung tính
+	Hard Mono	Đơn sắc cứng
+	Sepia Tone	Tông nâu đỏ
+	Cold Mono	Đơn sắc lạnh
+	Lift Shadows	Nâng vùng tối
+	Protect Highlights	Bảo vệ vùng sáng
+	Half Saturation	Nửa độ bão hòa
+	Boost Vibrance	Tăng độ rực rỡ
+	Legal Range Squeeze	Nén dải hợp lệ
+	A boxed label with a round pointer; move the label and the pointer follows.	Nhãn có khung với con trỏ tròn; di chuyển nhãn thì con trỏ đi theo.
+	A rounded tag that fits its text, with a status dot.	Thẻ bo tròn vừa khít với văn bản, kèm chấm trạng thái.
+	A title on a rounded card with a soft shadow.	Tiêu đề trên thẻ bo tròn có bóng đổ mềm.
+	Accent Color	Màu nhấn
+	Bar Color	Màu thanh
+	Box Color	Màu khung
+	Box Opacity	Độ mờ đục của khung
+	Callout – Pointer	Chú thích – Con trỏ
+	Callout – Tag	Chú thích – Thẻ
+	Callouts	Chú thích
+	Credits	Danh đề
+	Dot Color	Màu chấm
+	Heading	Tiêu đề
+	Large centred title, accent rule and subtitle.	Tiêu đề lớn căn giữa, đường kẻ nhấn và phụ đề.
+	Lower Third – Rule	Phụ đề góc dưới – Đường kẻ
+	Lower Third – Slab	Phụ đề góc dưới – Khối màu
+	Lower Thirds	Phụ đề góc dưới
+	Name Color	Màu tên
+	Name Size	Cỡ tên
+	Name and role on a coloured slab that widens with the name.	Tên và chức danh trên khối màu tự giãn rộng theo tên.
+	Name over a thin rule that always matches the name's width.	Tên trên đường kẻ mảnh luôn khớp với chiều rộng của tên.
+	Pointer Color	Màu con trỏ
+	Role	Chức danh
+	Rule Color	Màu đường kẻ
+	Show Dot	Hiện chấm
+	Show Role	Hiện chức danh
+	Slab Color	Màu khối
+	Tag Color	Màu thẻ
+	Title Color	Màu tiêu đề
+	Title Size	Cỡ tiêu đề
+	Title – Boxed	Tiêu đề – Có khung
+	Title – Centered	Tiêu đề – Căn giữa
+	Titles	Tiêu đề
+	Select an item to preview it	Chọn một mục để xem trước
+	End Credits	Danh đề cuối phim
+	End Credits – Roll	Danh đề cuối phim – Cuộn
+	Ticker – Crawl	Chữ chạy – Cuộn ngang
+	Centred credits that roll up from below the frame and leave at the top.	Danh đề căn giữa cuộn lên từ bên dưới khung hình và thoát ra ở phía trên.
+	A news-style line that crawls in from the right and leaves at the left.	Dòng chữ kiểu bản tin chạy vào từ bên phải và thoát ra ở bên trái.
+	out	ra
+	in	vào
+	The language changed but could not be saved: {e}	Đã đổi ngôn ngữ nhưng không thể lưu: {e}
+	no Chinese font is installed on this system; the interface stays in English	hệ thống này chưa cài phông chữ tiếng Trung; giao diện vẫn hiển thị bằng tiếng Anh
+	no Korean font is installed on this system; the interface stays in English	hệ thống này chưa cài phông chữ tiếng Hàn; giao diện vẫn hiển thị bằng tiếng Anh
+	no Japanese font is installed on this system; the interface stays in English	hệ thống này chưa cài phông chữ tiếng Nhật; giao diện vẫn hiển thị bằng tiếng Anh
+	Show	Hiện
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	Đầu ra âm thanh bị lỗi: phát không có âm thanh (kiểm tra Cài đặt > Phần cứng âm thanh)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	Đầu ra âm thanh không phản hồi: phát không có âm thanh (kiểm tra Cài đặt > Phần cứng âm thanh)
+	Clip Speed / Duration	Tốc độ / Thời lượng clip
+	Speed:	Tốc độ:
+	Reverse Speed	Đảo ngược tốc độ
+	Maintain Audio Pitch	Giữ nguyên cao độ âm thanh
+	Ripple Edit, Shifting Trailing Clips	Chỉnh sửa gợn sóng, dịch chuyển các clip phía sau
+	About	Giới thiệu
+	Contributors	Người đóng góp
+	Models	Mô hình
+	Main (8-bit)	Main (8 bit)
+	Main 10 (10-bit, HDR)	Main 10 (10 bit, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8 bit; Main 10 cho trình tự HDR)
+	Encoder	Bộ mã hóa
+	Hardware (H.265 has no software encoder)	Phần cứng (H.265 không có bộ mã hóa phần mềm)
+	Hardware (AV1 has no software encoder)	Phần cứng (AV1 không có bộ mã hóa phần mềm)
+	Text Properties	Thuộc tính văn bản
+	Text Box Height	Chiều cao khung văn bản
+	Paragraph Text	Văn bản đoạn
+	Point Text	Văn bản điểm
+	Text Layer Type	Kiểu lớp văn bản
+	Text Styling	Định dạng văn bản
+	New Color Matte	Nền màu mới
+	Color Matte Color	Màu của nền màu
+	Color:	Màu:
+	 · {time} left	· còn {time}
+	Discard take	Bỏ bản ghi
+	Voice-over take discarded	Đã bỏ bản ghi lồng tiếng
+	Deselect All Project Items	Bỏ chọn tất cả mục dự án
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	Chọn tất cả mục dự án
+	Vertical Type Tool	Công cụ Chữ dọc
+	Go to previous keyframe	Đến khung hình chính trước đó
+	Go to next keyframe	Đến khung hình chính kế tiếp
+	Add keyframe	Thêm khung hình chính
+	Remove keyframe	Xóa khung hình chính
+	Turn on animation and add keyframe	Bật hoạt ảnh và thêm khung hình chính
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Nhấp để chọn, hoặc nhấp vào vùng trống rồi kéo để chọn bằng khung quét. Dùng Shift, Alt và Ctrl để có các tùy chọn khác.
+	Click to zoom in; Alt-click to zoom out.	Nhấp để phóng to; Alt-nhấp để thu nhỏ.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Kéo: di chuyển · Alt-nhấp: mượt/góc · Ctrl-nhấp: xóa
+	Drag inward to round the corners	Kéo vào trong để bo tròn các góc
+	Include Alpha Channel	Bao gồm kênh alpha
+	Sequence Settings	Cài đặt trình tự
+	Color Management	Quản lý màu
+	VR Properties	Thuộc tính VR
+	Editing Mode:	Chế độ chỉnh sửa:
+	Timebase:	Cơ sở thời gian:
+	Frame Size:	Kích thước khung hình:
+	Pixel Aspect Ratio:	Tỷ lệ khung hình điểm ảnh:
+	Fields:	Trường ảnh:
+	Channel Format:	Định dạng kênh:
+	Number of Channels:	Số kênh:
+	Preview File Format:	Định dạng tệp xem trước:
+	Working Color Space:	Không gian màu làm việc:
+	Projection:	Phép chiếu:
+	Layout:	Bố cục:
+	Captured View:	Góc nhìn đã ghi:
+	Video Previews	Bản xem trước video
+	No Fields (Progressive Scan)	Không có trường ảnh (quét liên tục)
+	Custom ({ratio})	Tùy chỉnh ({ratio})
+	{rate} frames/second	{rate} khung hình/giây
+	{rate} fps Drop-Frame Timecode	Mã thời gian Drop-Frame {rate} fps
+	{rate} fps Non Drop-Frame Timecode	Mã thời gian Non Drop-Frame {rate} fps
+	{rate} fps Timecode	Mã thời gian {rate} fps
+	horizontal	ngang
+	vertical	dọc
+	Scale motion effects proportionally when changing frame size	Co giãn hiệu ứng chuyển động theo tỷ lệ khi đổi kích thước khung hình
+	Maximum Bit Depth	Độ sâu bit tối đa
+	Maximum Render Quality	Chất lượng kết xuất tối đa
+	Composite in Linear Color	Tổng hợp trong màu tuyến tính
+	Auto Tone Map Media (HDR and log into SDR)	Tự động ánh xạ tông phương tiện (HDR và log sang SDR)
+	Configure…	Cấu hình…
+	Not supported in Toma yet	Toma chưa hỗ trợ
+	Toma always composites in linear light	Toma luôn tổng hợp trong ánh sáng tuyến tính
+	Loop marked range	Lặp lại phạm vi đã đánh dấu
+	Play Source	Phát nguồn
+	Source Play/Stop	Phát/Dừng nguồn
+	Stop Source	Dừng nguồn
+	New Sequence	Trình tự mới
+	Tracks	Rãnh
+	tracks	rãnh
+	Clear Transition	Xóa chuyển cảnh
+	Set Transition Duration	Đặt thời lượng chuyển cảnh
+	Active	Đang dùng
+	Appearance Mode	Chế độ giao diện
+	Dark Theme	Giao diện tối
+	Light Theme	Giao diện sáng
+	Next Appearance Mode	Chế độ giao diện tiếp theo
+	Sync with system	Đồng bộ với hệ thống
+	UI Scale	Tỷ lệ giao diện
+	Auto (system)	Tự động (theo hệ thống)
+	In	Vào
+	Out	Ra
+	Export Markers as CSV…	Xuất điểm đánh dấu dạng CSV…
+	Fill Type	Kiểu tô
+	Gradient Angle	Góc chuyển sắc
+	Linear Gradient	Chuyển sắc tuyến tính
+	Solid	Đặc
+	GPU Rendering	Kết xuất bằng GPU
+	Composite on the GPU when available	Tổng hợp trên GPU khi có thể
+	Text to Speech	Chuyển văn bản thành giọng nói
+	Edit Narration	Sửa lời dẫn
+	Dock Panel	Gắn bảng
+	Undock Panel	Tháo bảng
+	Docking Action	Thao tác gắn bảng
+	Resize floating panel	Đổi kích thước bảng nổi
+	Project Notes	Ghi chú dự án
+	Get Project Notes	Lấy ghi chú dự án
+	Edit Project Notes	Sửa ghi chú dự án
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	Ghi chú cho dự án này: việc cần làm, hướng dẫn, số khung hình… Được lưu cùng dự án.
+	Use Effect Shutter Angle	Dùng góc cửa trập của hiệu ứng
+	Appearance Settings…	Cài đặt giao diện…
+	Add to favorites	Thêm vào mục yêu thích
+	Remove from favorites	Xóa khỏi mục yêu thích
+	Compression	Nén
+	ZIP (1 scan line)	ZIP (1 dòng quét)
+	ZIP (16 scan lines)	ZIP (16 dòng quét)
+	Safe graphics mode: {mode}	Chế độ đồ họa an toàn: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	Lần khởi động trước với đồ họa mặc định đã thất bại. Cập nhật trình điều khiển đồ họa thường khắc phục được sự cố này.
+	Use Default Graphics	Dùng đồ họa mặc định
+	The default graphics are used from the next start.	Đồ họa mặc định sẽ được dùng từ lần khởi động tiếp theo.
+	DirectX 12 only	Chỉ DirectX 12
+	software rendering	kết xuất bằng phần mềm
+	integrated GPU	GPU tích hợp
+	Label Color Presets	Bộ màu nhãn đặt sẵn
+	{name} (Modified)	{name} (Đã sửa)
+	Revert to the preset's colors and names	Khôi phục màu và tên theo bộ đặt sẵn
+	Import a preset file…	Nhập tệp bộ đặt sẵn…
+	Export the labels to a preset file…	Xuất các nhãn ra tệp bộ đặt sẵn…
+	Show the presets folder	Hiện thư mục bộ đặt sẵn
+	Delete this preset	Xóa bộ đặt sẵn này
+	Saves this session's log and shows it in your file manager.	Lưu nhật ký của phiên này và hiển thị trong trình quản lý tệp của bạn.
+	Shows a report on this computer.	Hiển thị báo cáo về máy tính này.
+	Shows the version, community links and credits in a Toma window.	Hiển thị phiên bản, liên kết cộng đồng và ghi công trong cửa sổ Toma.
+	Couldn't open your web browser	Không thể mở trình duyệt web của bạn
+	Open this address in your browser yourself:	Hãy tự mở địa chỉ này trong trình duyệt của bạn:
+	Reset Interface Zoom	Đặt lại thu phóng giao diện
+	Track Color	Màu rãnh
+	Open a sequence to search its graphics	Mở một trình tự để tìm kiếm đồ họa của nó
+	No text graphics in this sequence. Add text with the Type tool.	Trình tự này không có đồ họa văn bản. Hãy thêm văn bản bằng công cụ Chữ.
+	No matching text.	Không có văn bản phù hợp.
+	Edit Marker…	Sửa điểm đánh dấu…
+	In:	Vào:
+	Marker Color:	Màu điểm đánh dấu:
+	Options:	Tùy chọn:
+	Comment Marker	Điểm đánh dấu bình luận
+	Chapter Marker	Điểm đánh dấu chương
+	Segmentation Marker	Điểm đánh dấu phân đoạn
+	Web Link	Liên kết web
+	Flash Cue Point	Điểm cue Flash
+	Invalid duration: {error}	Thời lượng không hợp lệ: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) cần bộ mã hóa phần cứng (NVENC trên GPU NVIDIA, VideoToolbox trên macOS); không tìm thấy bộ nào trên máy này, và Toma chưa có bộ mã hóa H.265 phần mềm. Hãy chọn H.264 hoặc ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 cần bộ mã hóa phần cứng; không tìm thấy bộ nào trên máy này, và Toma chưa có bộ mã hóa AV1 phần mềm.
+	Enter a positive duration within the supported speed range.	Hãy nhập thời lượng dương nằm trong phạm vi tốc độ được hỗ trợ.
+	Show Video Names	Hiện tên video
+	Show Audio Names	Hiện tên âm thanh
+	Video Names	Tên video
+	Audio Names	Tên âm thanh
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	Máy chủ điều khiển đã bị tắt: TOMA_CONTROL_TOKEN phải chứa 64 ký tự thập lục phân ngẫu nhiên (xem docs/control-protocol.md)
+	Clip Mismatch Warning	Cảnh báo clip không khớp
+	This clip does not match the sequence settings.	Clip này không khớp với cài đặt trình tự.
+	Clip: {settings}	Clip: {settings}
+	Sequence: {settings}	Trình tự: {settings}
+	Change the sequence to match the clip's settings?	Đổi trình tự cho khớp với cài đặt của clip?
+	Change Sequence Settings	Đổi cài đặt trình tự
+	Keep Existing Settings	Giữ cài đặt hiện có
+	Temporal Interpolation	Nội suy theo thời gian
+	Select items to clear	Chọn các mục cần xóa
+	Opens in your web browser: {url}	Mở trong trình duyệt web của bạn: {url}
+	A range marker needs a positive duration	Điểm đánh dấu phạm vi cần có thời lượng dương
+	Add Custom Color	Thêm màu tùy chỉnh
+	Add and apply	Thêm và áp dụng
+	Add color	Thêm màu
+	Add custom color	Thêm màu tùy chỉnh
+	Add custom color…	Thêm màu tùy chỉnh…
+	Author	Tác giả
+	Chapter	Chương
+	Choose Color…	Chọn màu…
+	Choose color with system picker	Chọn màu bằng bộ chọn của hệ thống
+	Color picker	Bộ chọn màu
+	Color selected markers	Tô màu các điểm đánh dấu đã chọn
+	Custom Color…	Màu tùy chỉnh…
+	Delete Marker	Xóa điểm đánh dấu
+	Delete selected markers	Xóa các điểm đánh dấu đã chọn
+	Edit Custom Color	Sửa màu tùy chỉnh
+	Edit Marker	Sửa điểm đánh dấu
+	Edit color	Sửa màu
+	Editing or removing a swatch leaves assigned colors unchanged.	Việc sửa hoặc xóa một mẫu màu không làm thay đổi các màu đã gán.
+	Enter six hex digits, for example FF80C0.	Nhập sáu chữ số thập lục phân, ví dụ FF80C0.
+	Hex	Hex
+	Hex color	Màu hex
+	Manage Colors	Quản lý màu
+	Manage Colors…	Quản lý màu…
+	Marker owner is unavailable	Chủ sở hữu điểm đánh dấu không khả dụng
+	No markers	Không có điểm đánh dấu
+	No matching markers	Không có điểm đánh dấu phù hợp
+	No saved colors	Chưa có màu nào được lưu
+	No sequence open	Chưa mở trình tự nào
+	No source clip open	Chưa mở clip nguồn nào
+	Notes	Ghi chú
+	Project Colors	Màu dự án
+	Range marker	Điểm đánh dấu phạm vi
+	Remove saved color	Xóa màu đã lưu
+	Save color	Lưu màu
+	Search markers	Tìm điểm đánh dấu
+	Search name, notes, author	Tìm theo tên, ghi chú, tác giả
+	Select all	Chọn tất cả
+	Select all visible markers	Chọn tất cả điểm đánh dấu đang hiển thị
+	Sequence: {name}	Trình tự: {name}
+	Source: {name}	Nguồn: {name}
+	Source: {name} (shared source markers)	Nguồn: {name} (điểm đánh dấu nguồn dùng chung)
+	System color picker unavailable: {error}	Bộ chọn màu của hệ thống không khả dụng: {error}
+	Time is outside the supported range	Thời gian nằm ngoài phạm vi được hỗ trợ
+	{count} selected	Đã chọn {count}
+	Remove Custom Color	Xóa màu tùy chỉnh
+	Edit Markers	Sửa điểm đánh dấu
+	Delete Markers	Xóa dấu
+	Marker changed or was removed. Reopen it to continue.	Dấu đã bị thay đổi hoặc bị xóa. Hãy mở lại để tiếp tục.
+	URL	URL
+	Open Link	Mở liên kết
+	Opens this address in your web browser	Mở địa chỉ này trong trình duyệt web của bạn
+	Enter a valid HTTP or HTTPS URL without credentials	Nhập URL HTTP hoặc HTTPS hợp lệ, không chứa thông tin đăng nhập
+	Previous	Trước
+	Next	Tiếp theo
+	Enter a valid HH:MM:SS:FF timecode	Nhập mã thời gian HH:MM:SS:FF hợp lệ
+	Open Presets Folder	Mở thư mục cài đặt sẵn
+	Scan Presets Folder	Quét thư mục cài đặt sẵn
+	From preset file:	Từ tệp cài đặt sẵn:
+	No presets folder: the app has no data directory	Không có thư mục cài đặt sẵn: ứng dụng không có thư mục dữ liệu
+	Imported {n} preset(s)	Đã nhập {n} cài đặt sẵn
+	Imported {n} preset(s); {skipped} skipped	Đã nhập {n} cài đặt sẵn; bỏ qua {skipped}
+	Imported {n} preset(s); {warnings} with unsupported parameters	Đã nhập {n} cài đặt sẵn; {warnings} có tham số không được hỗ trợ
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	Đã nhập {n} cài đặt sẵn; bỏ qua {skipped}, {warnings} có tham số không được hỗ trợ
+	Imported {n} preset(s); not imported: {error}	Đã nhập {n} cài đặt sẵn; không nhập được: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Đã cập nhật thư viện cài đặt sẵn: tải {imported}, xóa {removed}
+	Preset library updated	Đã cập nhật thư viện cài đặt sẵn
+	Preset library is up to date	Thư viện cài đặt sẵn đã được cập nhật
+	High 10	High 10
+	10-bit color	Màu 10 bit
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	Mỗi khung hình là một khung hình chính (dễ chỉnh sửa, tệp lớn hơn)
+	H.264 High 10 Master	H.264 High 10 Master
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 bit 4:2:0) theo kích thước chuỗi, chất lượng không đổi CRF 16, AAC 320 kbps; bản master 10 bit
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 bit 4:2:0, mỗi khung hình là khung hình chính), CRF 12, AAC 320 kbps; định dạng trung gian dễ chỉnh sửa
+	List Color Grading Presets	Liệt kê cài đặt sẵn chỉnh màu
+	Apply Color Grading Preset	Áp dụng cài đặt sẵn chỉnh màu
+	Color Grading Preset Thumbnails	Hình thu nhỏ cài đặt sẵn chỉnh màu
+	Toggle Color Grading Section	Bật/tắt phần chỉnh màu
+	Color Grading Section	Phần chỉnh màu
+	Read Video Scopes	Đọc thang đo video
+	New project	Dự án mới
+	Open project…	Mở dự án…
+	Recent projects	Dự án gần đây
+	Import media	Nhập phương tiện
+	Main Menu	Menu chính
+	Minimize	Thu nhỏ
+	Maximize	Phóng to
+	Open-source video editing in pure Rust.	Chỉnh sửa video mã nguồn mở bằng Rust thuần.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	Thuộc bộ Nodalia. MIT OR Apache-2.0. Phông chữ: Inter, Noto Serif và JetBrains Mono (SIL OFL 1.1). Biểu tượng: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	Tìm bản phát hành Toma mới hơn và đề nghị cập nhật.
+	This preference is not available yet.	Tùy chọn này hiện chưa có.
+	Project saved to {path}	Đã lưu dự án vào {path}
+	Copy of the project saved to {path}	Đã lưu bản sao của dự án vào {path}
+	Add Track	Thêm track
+	Delete Track	Xóa track
+	Set as Default Transition	Đặt làm chuyển cảnh mặc định
+	Caption Export Settings	Cài đặt xuất phụ đề
+	Caption Track	Track phụ đề
+	Exported {path} as {format}, from its file extension	Đã xuất {path} dưới dạng {format}, theo phần mở rộng của tệp
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} đã tồn tại nên không có gì được xuất. Để thay thế, hãy chọn tệp đó trong hộp thoại lưu.
+	Cube LUT	LUT Cube
+	Export .cube…	Xuất .cube…
+	Exported {path}; not in the LUT: {effects}	Đã xuất {path}; không có trong LUT: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Thiết kế đáp ứng – Thời gian ánh xạ lại các khung hình chính của lớp đồ họa; các hiệu ứng clip như Độ mờ đục và Chuyển động giữ nguyên thời gian phương tiện
+	Ticked attributes are removed from the selected clips.	Các thuộc tính được đánh dấu sẽ bị gỡ khỏi các clip đã chọn.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Khi bật, độ trong suốt GIF chỉ có bật/tắt: alpha dưới 128 là trong suốt; từ 128 trở lên là đục.
+	1 frame ({seconds} s)	1 khung hình ({seconds} giây)
+	{frames} frames ({seconds} s)	{frames} khung hình ({seconds} giây)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	Điểm vào/ra của nguồn chỉ dài 1 khung hình. Hãy chọn Toàn bộ nguồn để xuất toàn bộ chuỗi.
+	Check for Updates…	Kiểm tra cập nhật…
+	Delete Clips	Xóa clip
+	Desktop's own	Của môi trường desktop
+	Full Screen Program Monitor	Màn hình chương trình toàn màn hình
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 dọc 9:16, co giãn lấp đầy, VBR 1 lượt, 10 Mbps, chuẩn hóa độ lớn về −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 dọc 9:16, co giãn lấp đầy, VBR 1 lượt, 12 Mbps, chuẩn hóa độ lớn về −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 dọc 9:16, co giãn lấp đầy, VBR 1 lượt, 8 Mbps, chuẩn hóa độ lớn về −14 LUFS
+	Highlight Balance	Cân bằng vùng sáng
+	Highlight Hue	Sắc độ vùng sáng
+	Highlight Level	Mức vùng sáng
+	Highlight Softness	Độ mềm vùng sáng
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	Khóa loại vùng sáng
+	Midtone Balance	Cân bằng tông trung
+	Midtone Hue	Sắc độ tông trung
+	Midtone Level	Mức tông trung
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	Đặt điểm vào của thanh vùng làm việc
+	Set Work Area Bar Out Point	Đặt điểm ra của thanh vùng làm việc
+	Shadow Balance	Cân bằng vùng tối
+	Shadow Hue	Sắc độ vùng tối
+	Shadow Level	Mức vùng tối
+	Shadow Softness	Độ mềm vùng tối
+	Shadow Threshold	Ngưỡng vùng tối
+	Three-Way Color Corrector	Bộ chỉnh màu ba hướng
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	Định dạng thời gian
+	Tonal Range	Dải tông màu
+	Window Controls	Nút điều khiển cửa sổ
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	Lower Third – Tối giản
+	Lower Third – Split	Lower Third – Chia đôi
+	Title – Opening	Tiêu đề – Mở đầu
+	Title – Chapter	Tiêu đề – Chương
+	Title – Quote	Tiêu đề – Trích dẫn
+	Callout – Location	Chú thích – Địa điểm
+	Callout – Info Card	Chú thích – Thẻ thông tin
+	End Credits – Thank You	Credit cuối – Cảm ơn
+	A name and role beside a thin vertical rule, with no background.	Tên và vai trò bên cạnh một đường kẻ dọc mảnh, không có nền.
+	Name on a dark slab with the role on a light one below; both widen with their text.	Tên trên một khối tối, vai trò trên khối sáng bên dưới; cả hai giãn rộng theo văn bản.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	Tiêu đề mở đầu căn trái với dòng dẫn phía trên, một đường kẻ ngắn và một khẩu hiệu.
+	A chapter card: small label, large number, short rule and the chapter name.	Thẻ chương: nhãn nhỏ, số lớn, đường kẻ ngắn và tên chương.
+	A centred quote in italics with a large opening mark and its author.	Câu trích dẫn căn giữa in nghiêng với dấu mở ngoặc lớn và tên tác giả.
+	A place name and a detail line on a rounded card with a marker dot.	Tên địa điểm và một dòng chi tiết trên thẻ bo tròn có chấm đánh dấu.
+	A heading and a short fact on a rounded card that fits its text.	Tiêu đề và một thông tin ngắn trên thẻ bo tròn vừa khít với văn bản.
+	A still closing card: a thank-you, a short rule and a parting line.	Thẻ kết thúc tĩnh: lời cảm ơn, một đường kẻ ngắn và một dòng chia tay.
+	Body	Nội dung
+	Card Color	Màu thẻ
+	Details	Chi tiết
+	Kicker	Dòng dẫn
+	Mark Color	Màu dấu
+	Message	Thông điệp
+	Message Size	Cỡ thông điệp
+	Name Slab Color	Màu khối tên
+	Number	Số
+	Place	Địa điểm
+	Quote	Trích dẫn
+	Quote Color	Màu trích dẫn
+	Quote Size	Cỡ trích dẫn
+	Role Color	Màu vai trò
+	Role Slab Color	Màu khối vai trò
+	Tagline	Khẩu hiệu
+	Add pause	Thêm quãng nghỉ
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	Thêm quãng nghỉ sẽ chèn [pause 1s]. Hãy đổi con số để nghỉ lâu hơn hoặc ngắn hơn, ví dụ [pause 500ms] hoặc [pause 2s].
+	Add to timeline	Thêm vào dòng thời gian
+	Basic voices (built in)	Giọng cơ bản (tích hợp sẵn)
+	Cannot check export destination: {e}	Không thể kiểm tra đích xuất: {e}
+	Depth:	Độ sâu:
+	Download	Tải xuống
+	Download natural voices ({mb} MB)…	Tải xuống giọng tự nhiên ({mb} MB)…
+	Download of the natural voices failed: {e}	Tải xuống giọng tự nhiên không thành công: {e}
+	Download the natural voices? {mb} MB, once.	Tải xuống giọng tự nhiên? {mb} MB, chỉ một lần.
+	Editing the selected narration	Đang chỉnh sửa lời dẫn đã chọn
+	Exported frame to {path}	Đã xuất khung hình vào {path}
+	Extra high	Rất cao
+	Extra low	Rất thấp
+	Format:	Định dạng:
+	Frame time: {time}	Thời gian khung hình: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	Từ {source} và github.com/cmusphinx/cmudict (cách phát âm). Giấy phép: {licence}. Mọi tệp đều được đối chiếu với SHA-256 đã ghim.
+	Hear this voice	Nghe giọng này
+	Import into project	Nhập vào dự án
+	Keep existing file	Giữ tệp hiện có
+	Narration added on an audio track	Đã thêm lời dẫn vào một track âm thanh
+	Narration added on {track}	Đã thêm lời dẫn vào {track}
+	Narration updated	Đã cập nhật lời dẫn
+	Natural voices	Giọng tự nhiên
+	Natural voices installed	Đã cài đặt giọng tự nhiên
+	Natural voices need a one-time download.	Giọng tự nhiên cần tải xuống một lần.
+	New narration	Lời dẫn mới
+	Pace	Nhịp độ
+	Path:	Đường dẫn:
+	Synthesizing narration…	Đang tổng hợp lời dẫn…
+	Synthesizing…	Đang tổng hợp…
+	Text to Speech: {e}	Chuyển văn bản thành giọng nói: {e}
+	This file already exists: {path}	Tệp này đã tồn tại: {path}
+	Type what you want the voice to say	Nhập nội dung bạn muốn giọng đọc nói
+	Vocal pitch	Cao độ giọng
+	{bits} Bit	{bits} bit
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (tải xuống)
+	Includes work by other open-source authors (see NOTICE).	Bao gồm tác phẩm của các tác giả mã nguồn mở khác (xem NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Mã nguồn mở, không thu thập dữ liệu từ xa.
+	Part of the Nodalia suite of open creative tools.	Thuộc bộ công cụ sáng tạo mở Nodalia.

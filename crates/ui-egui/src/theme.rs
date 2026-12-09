@@ -796,7 +796,12 @@ mod tests {
                 // nodalia-fonts) and the Hangul face (none is in nodalia-fonts)
                 let stack: Vec<&String> = stack
                     .iter()
-                    .filter(|n| !crate::rtl::is_system_face(n) && n.as_str() != crate::cjk::KOREAN_FACE && n.as_str() != crate::cjk::THAI_FACE)
+                    .filter(|n| {
+                        !crate::rtl::is_system_face(n)
+                            && n.as_str() != crate::cjk::KOREAN_FACE
+                            && n.as_str() != crate::cjk::THAI_FACE
+                            && n.as_str() != crate::cjk::GEORGIAN_FACE
+                    })
                     .collect();
                 let first = stack.iter().position(|n| n.starts_with("nodalia:")).unwrap_or(stack.len());
                 assert!(first > 0 && stack[first..].iter().all(|n| n.starts_with("nodalia:")), "{family:?}: {stack:?}");
@@ -824,7 +829,8 @@ mod tests {
         let n = toma_text::fonts::nodalia_japanese().count()
             + crate::cjk::nodalia_fonts().count()
             + crate::rtl::nodalia_fonts().count()
-            + crate::cjk::thai_nodalia_fonts().count();
+            + crate::cjk::thai_nodalia_fonts().count()
+            + crate::cjk::georgian_nodalia_fonts().count();
         ctx.fonts_mut(|fonts| {
             let defs = fonts.definitions().clone();
             assert_eq!(defs.font_data.keys().filter(|k| k.starts_with("nodalia:")).count(), n);

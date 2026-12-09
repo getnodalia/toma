@@ -1,0 +1,3837 @@
+# Serbian (Cyrillic script) (sr) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	About Toma	О апликацији Toma
+	Add Audio Submix Track	Додај звучну подмиксну траку
+	Add Caption at Playhead	Додај титл на показивач репродукције
+	Add Chapter Marker…	Додај маркер поглавља…
+	Add Edit	Додај рез
+	Add Edit to All Tracks	Додај рез на све траке
+	Add Flash Cue Marker…	Додај маркер Flash знака…
+	Add Frame Hold	Додај заустављени кадар
+	Add Guide…	Додај водиљу…
+	Add Marker	Додај маркер
+	Add New Caption Track…	Додај нову траку титлова…
+	Add Range Marker	Додај маркер опсега
+	Add Range Marker to In and Out	Додај маркер опсега на улаз и излаз
+	Add Tracks…	Додај траке…
+	Adjustment Layer…	Слој за подешавања…
+	Align to Selection	Поравнај према избору
+	Align to Video Frame	Поравнај према кадру видеа
+	Align to Video Frame as Group	Поравнај према кадру видеа као групу
+	All Panels	Сви панели
+	Alpha	Алфа
+	Appearance	Изглед
+	Appearance…	Изглед…
+	Apply Audio Transition	Примени звучни прелаз
+	Apply Default Transitions to Selection	Примени подразумеване прелазе на избор
+	Apply Video Transition	Примени видео прелаз
+	Arrange	Распореди
+	Nodalia Website	Nodalia веб-сајт
+	Assembly	Склапање
+	Attach Proxies…	Прикачи проксије…
+	Audio Channels…	Звучни канали…
+	Audio Clip Mixer	Миксер звучних клипова
+	Audio Gain…	Појачање звука…
+	Audio Hardware…	Звучни хардвер…
+	Audio In	Звучни улаз
+	Audio Meters	Звучни мерачи
+	Audio Options	Опције звука
+	Audio Out	Звучни излаз
+	Audio Track Mixer	Миксер звучних трака
+	Audio Waveform	Таласни облик звука
+	Auto Save…	Аутоматско чување…
+	Automate to Sequence…	Аутоматизуј у секвенцу…
+	Bars and Tone…	Шипке и тон…
+	Bin	Фасцикла
+	Bin From Selection	Фасцикла из избора
+	Black Video…	Црни видео…
+	Blue	Плава
+	Bottom	Доле
+	Breakout to Mono	Раздвој у моно
+	Bring Forward	Помери напред
+	Bring to Front	Premesti na vrh
+	Brown	Браон
+	Captions	Титлови
+	Captions and Graphics	Титлови и графика
+	Captions…	Титлови…
+	Caribbean	Карибско плава
+	Center at Cut	Центрирај на резу
+	Start at Cut	Почни на резу
+	End at Cut	Заврши на резу
+	Custom Start	Прилагођен почетак
+	Center Horizontally	Центрирај по хоризонтали
+	Center Vertically	Центрирај по вертикали
+	Cerulean	Небескоплава
+	Clear	Обриши
+	Clear Guides	Обриши водиље
+	Clear In	Обриши улаз
+	Clear In and Out	Обриши улаз и излаз
+	Clear Markers	Обриши маркере
+	Clear Out	Обриши излаз
+	Clear Selected Marker	Обриши изабрани маркер
+	Close	Затвори
+	Close All Other Projects	Затвори све остале пројекте
+	Close All Projects	Затвори све пројекте
+	Close Gap	Затвори празнину
+	Close Project	Затвори пројекат
+	Color Management…	Управљање бојама…
+	Color Matte…	Обојена подлога…
+	Comparison View	Упоредни приказ
+	Composite Video	Композитни видео
+	Consolidate Duplicates	Консолидуј дупликате
+	Copy	Копирај
+	Copy Paste Includes Sequence Markers	Копирање и лепљење укључује маркере секвенце
+	Create Captions from Transcript…	Направи титлове из транскрипта…
+	Create Multi-Camera Source Sequence…	Направи изворну секвенцу мултикамере…
+	Create Proxies…	Направи проксије…
+	Cut	Исеци
+	Darkest	Најтамније
+	Delete Render Files	Обриши датотеке рендеровања
+	Delete Render Files In to Out	Обриши датотеке рендеровања од улаза до излаза
+	Delete Tracks…	Обриши траке…
+	Delete Transcript	Обриши транскрипт
+	Demo Footage	Демо снимци
+	Demo Project	Демо пројекат
+	Sample Film Project	Пројекат пробног филма
+	Deselect All	Поништи избор свега
+	Detach Proxies	Откачи проксије
+	Display Mode	Режим приказа
+	Distribute	Распореди равномерно
+	Distribute Horizontally	Распореди равномерно по хоризонтали
+	Distribute Space Horizontally	Равномеран размак по хоризонтали
+	Distribute Space Vertically	Равномеран размак по вертикали
+	Distribute Vertically	Распореди равномерно по вертикали
+	Duplicate	Дуплирај
+	Dynamic Audio Waveforms	Динамички таласни облици звука
+	Edit	Уређивање
+	Edit Offline…	Уреди офлајн…
+	Edit Original	Уреди оригинал
+	Edit Subclip…	Уреди подклип…
+	Editing	Монтажа
+	Effect Controls	Контроле ефеката
+	Effects	Ефекти
+	Ellipse	Елипса
+	Enable	Омогући
+	Enable Remix	Омогући ремикс
+	Essential Graphics	Основна графика
+	Essential Sound	Основни звук
+	Events	Догађаји
+	Export	Извоз
+	Export As Motion Graphics Template…	Извези као шаблон покретне графике…
+	Extract	Издвој
+	Extract Audio	Издвој звук
+	Field Options…	Опције поља…
+	File	Датотека
+	File…	Датотека…
+	Fill frame	Попуни кадар
+	Toma Help…	Toma помоћ…
+	Toma on GitHub	Toma на GitHub-у
+	Toma on getnodalia.com	Toma на getnodalia.com
+	Find Next	Пронађи следеће
+	Find…	Пронађи…
+	Fit	Уклопи
+	Fit to frame	Уклопи у кадар
+	Flatten	Спљошти
+	Forest	Шумско зелена
+	Frame Blending	Мешање кадрова
+	Frame Hold Options…	Опције заустављеног кадра…
+	Frame Sampling	Узорковање кадрова
+	From Bin	Из фасцикле
+	From Source Monitor	Из изворног монитора
+	From Source Monitor, Match Frame	Из изворног монитора, подударни кадар
+	From file…	Из датотеке…
+	Full	Пуно
+	Generate Audio Waveform	Генериши таласни облик звука
+	Get Media File Properties for	Преузми својства медијске датотеке за
+	Go to Gap	Иди на празнину
+	Go to In	Иди на улаз
+	Go to Next Caption Segment	Иди на следећи сегмент титла
+	Go to Next Marker	Иди на следећи маркер
+	Go to Out	Иди на излаз
+	Go to Previous Caption Segment	Иди на претходни сегмент титла
+	Go to Previous Marker	Иди на претходни маркер
+	Go to Split	Иди на поделу
+	Graphics and Titles	Графика и наслови
+	Graphics…	Графика…
+	Green	Зелена
+	Group	Групиши
+	Guide Templates	Шаблони водиља
+	Help	Помоћ
+	Hide All Caption Tracks	Сакриј све траке титлова
+	High Quality Playback	Репродукција високог квалитета
+	History	Историја
+	Delete Redoable Actions	Обриши радње које се могу поновити
+	Clear History	Обриши историју
+	Delete the dimmed actions after the current state? They cannot be redone.	Обрисати засивљене радње након тренутног стања? Не могу се поново применити.
+	Import From	Увези из
+	Import Image Sequence…	Увези секвенцу слика…
+	Import from Media Browser	Увези из прегледача медија
+	Import…	Увези…
+	Info	Информације
+	Ingest Settings…	Подешавања преузимања…
+	Insert	Уметни
+	Insert Frame Hold Segment	Уметни сегмент заустављеног кадра
+	Install Motion Graphics Template…	Инсталирај шаблон покретне графике…
+	Interpret Footage…	Tumači snimak…
+	Join the Nodalia Discord…	Придружите се Nodalia Discordu…
+	Keyboard Shortcuts…	Prečice na tastaturi…
+	Label	Ознака
+	Labels…	Ознаке…
+	Language	Језик
+	Lavender	Лаванда
+	Learning	Учење
+	Left	Лево
+	Libraries	Библиотеке
+	Lift	Подигни
+	Light	Светло
+	Link	Повежи
+	Link Media…	Повежи медије…
+	Refresh Changed Media	Освежи измењене медије
+	Linked Selection	Повезани избор
+	Lock Guides	Закључај водиље
+	Color Grading	Корекција боја
+	Video Scopes	Видео мерачи
+	Magnification	Увећање
+	Make Offline…	Постави офлајн…
+	Make Subclip…	Направи подклип…
+	Make Subsequence	Направи подсеквенцу
+	Manage Guides…	Управљај водиљама…
+	Mark Clip	Означи клип
+	Mark In	Означи улаз
+	Mark Out	Означи излаз
+	Mark Selection	Означи избор
+	Mark Split	Означи поделу
+	Markers	Маркери
+	Match Frame	Подударни кадар
+	Media Analysis & Transcription…	Анализа медија и транскрипција…
+	Media Browser	Прегледач медија
+	Media Cache…	Кеш медија…
+	Media…	Медији…
+	Medium	Средње
+	Memory…	Меморија…
+	Merge Clips…	Споји клипове…
+	Metadata	Метаподаци
+	Modify	Измени
+	Motion Graphics Template…	Шаблон покретне графике…
+	Multi-Camera	Мултикамера
+	Multi-Camera View	Приказ мултикамере
+	Nest…	Угнезди…
+	New	Ново
+	New Layer	Нови слој
+	New Project Panel	Нови панел пројекта
+	Next in Sequence	Следеће у секвенци
+	Next in Track	Следеће на траци
+	Normalize Mix Track…	Нормализуј миксну траку…
+	Offline File…	Офлајн датотека…
+	Open Project…	Отвори пројекат…
+	Open Recent	Отвори недавно
+	Clear Recent Files	Obriši spisak nedavnih datoteka
+	Recent	Недавно
+	Optical Flow	Оптички проток
+	Overwrite	Препиши
+	Paste	Налепи
+	Paste Attributes…	Налепи атрибуте…
+	Paste Insert	Налепи уметањем
+	Paused Resolution	Резолуција при паузи
+	Playback Resolution	Резолуција репродукције
+	Playback…	Репродукција…
+	Plugins…	Додаци…
+	Polygon	Полигон
+	Preferences	Подешавања
+	Previous in Sequence	Претходно у секвенци
+	Previous in Track	Претходно на траци
+	Program	Програм
+	Progress	Напредак
+	Project	Пројекат
+	Project Manager…	Менаџер пројеката…
+	Project Settings	Подешавања пројекта
+	Project…	Пројекат…
+	Properties	Својства
+	Purple	Љубичаста
+	Reconnect Full Resolution Media…	Поново повежи медије у пуној резолуцији…
+	Recover Unsaved Changes…	Опорави несачуване измене…
+	Rectangle	Правоугаоник
+	Red	Црвена
+	Redo	Понови
+	Reference Monitor	Референтни монитор
+	Remix	Ремикс
+	Remix Properties…	Својства ремикса…
+	Remove Attributes…	Уклони атрибуте…
+	Remove Filler Words	Уклони речи-попуњаваче
+	Remove Pauses	Уклони паузе
+	Remove Unused	Уклони некоришћено
+	Rename…	Преименуј…
+	Render Audio	Рендеруј звук
+	Render Effects In to Out	Рендеруј ефекте од улаза до излаза
+	Render In to Out	Рендеруј од улаза до излаза
+	Render Selection	Рендеруј избор
+	Replace Fonts in Projects…	Замени фонтове у пројектима…
+	Replace With Clip	Замени клипом
+	Report an Issue…	Prijavi problem…
+	Reset All Parameters	Поништи све параметре
+	Reset Duration	Поништи трајање
+	Reset to Saved Layout	Врати на сачувани распоред
+	Restore Captions from Source Clip	Врати титлове из изворног клипа
+	Reveal Log Files…	Прикажи датотеке дневника…
+	Reverse Match Frame	Обрнуто подударање кадра
+	Revert	Врати
+	Revert Remix	Врати ремикс
+	Review	Преглед
+	Right	Десно
+	Ripple Delete	Рипл брисање
+	Ripple Delete Head Frame	Рипл брисање почетног кадра
+	Ripple Sequence Markers	Рипл маркери секвенце
+	Rose	Ружичаста
+	Safe Margins	Безбедне маргине
+	Save	Сачувај
+	Save All	Сачувај све
+	Save As…	Сачувај као…
+	Save Guides as Template…	Сачувај водиље као шаблон…
+	Save a Copy…	Сачувај копију…
+	Save as Template…	Сачувај као шаблон…
+	Scale to Frame Size	Прилагоди величини кадра
+	Scene Edit Detection…	Откривање промене сцене…
+	Scratch Disks…	Radni diskovi…
+	Search Bin	Претражи фасциклу
+	Select	Изабери
+	Select All	Изабери све
+	Select All Matching	Изабери све подударно
+	Select Label Group	Изабери групу ознака
+	Select Next Graphic	Изабери следећу графику
+	Select Next Layer	Изабери следећи слој
+	Select Previous Graphic	Изабери претходну графику
+	Select Previous Layer	Изабери претходни слој
+	Selection Follows Playhead	Избор прати показивач репродукције
+	Selection as Toma Project…	Избор као Toma пројекат…
+	Selection…	Избор…
+	Send Backward	Помери уназад
+	Send to Back	Постави у позадину
+	Sequence	Секвенца
+	Sequence From Clip	Секвенца из клипа
+	Sequence Settings…	Подешавања секвенце…
+	Sequence…	Секвенца…
+	Show Active Caption Tracks Only	Прикажи само активне траке титлова
+	Show All Caption Tracks	Прикажи све траке титлова
+	Show All Marker Colors	Прикажи све боје маркера
+	Show Duplicate Frame Markers	Прикажи маркере дуплираних кадрова
+	Show Guides	Прикажи водиље
+	Show Rulers	Прикажи лењире
+	Show Through Edits	Прикажи пролазне резове
+	Simplify Sequence…	Поједностави секвенцу…
+	Snap in Program Monitor	Привуци у програмском монитору
+	Snap in Timeline	Привуци на временској линији
+	Source	Извор
+	Source Settings…	Подешавања извора…
+	Speed/Duration…	Брзина/трајање…
+	Synchronize…	Синхронизуј…
+	System Compatibility Report…	Извештај о компатибилности система…
+	Tan	Беж
+	Teal	Тиркизна
+	Text	Текст
+	Time Interpolation	Интерполација времена
+	Timecode	Тајмкод
+	Timecode…	Тајмкод…
+	Timeline	Временска линија
+	Timeline…	Временска линија…
+	Toggle Proxies	Укључи/искључи проксије
+	Tools	Алатке
+	Top	Горе
+	Transcribe Sequence…	Транскрибуј секвенцу…
+	Transcribe…	Транскрибуј…
+	Transcript	Транскрипт
+	Transparency Grid	Мрежа провидности
+	Transparent Video…	Провидни видео…
+	Trim Edit	Уређивање скраћивањем
+	Trim…	Скрати…
+	Undo	Опозови
+	Ungroup	Разгрупиши
+	Universal Counting Leader…	Универзално одбројавање…
+	Update Metadata…	Ажурирај метаподатке…
+	Upgrade Caption to Graphic	Надогради титл у графику
+	Upgrade to Source Graphic	Надогради у изворну графику
+	Vertical Text	Вертикални текст
+	Video In	Видео улаз
+	Video Options	Опције видеа
+	Video Out	Видео излаз
+	Video and Audio Waveform Split	Подела таласног облика видеа и звука
+	View	Приказ
+	Violet	Виолетна
+	Window	Прозор
+	Workspaces	Радни простори
+	Yellow	Жута
+	Zoom In	Увећај
+	Zoom Out	Умањи
+	Zoom to Sequence	Увећај на секвенцу
+	Home	Почетна
+	Import	Увези
+	{name} - Edited	{name} – измењено
+	Full screen	Цео екран
+	Volume	Јачина звука
+	Master volume: use the Audio Track Mixer	Главна јачина звука: користите миксер звучних трака
+	Search	Претрага
+	Quick Export	Брзи извоз
+	Join the Nodalia Discord (discord.gg/artcraft)	Придружите се Nodalia Discordu (discord.gg/artcraft)
+	Cancel	Откажи
+	OK	У реду
+	Interpret Footage	Tumači snimak
+	Color Management · {n} item	Управљање бојама · {n} ставка
+	Color Management · {n} items	Управљање бојама · {n} ставки
+	Media colour space (from file metadata): {detected}	Простор боја медија (из метаподатака датотеке): {detected}
+	Override media colour space:	Заобиђи простор боја медија:
+	Use file metadata	Користи метаподатке датотеке
+	Sequence Color Management	Управљање бојама секвенце
+	Working Color Space	Радни простор боја
+	Wide gamut color (composite in BT.2020)	Боје широког гамута (композитинг у BT.2020)
+	Auto tone map media (HDR and log into SDR)	Аутоматско мапирање тонова медија (HDR и лог у SDR)
+	Audio Gain	Појачање звука
+	Set Gain to:	Постави појачање на:
+	Adjust Gain by:	Прилагоди појачање за:
+	Normalize Max Peak to:	Нормализуј највиши врх на:
+	Normalize All Peaks to:	Нормализуј све врхове на:
+	Peak Amplitude: {peak}	Амплитуда врха: {peak}
+	Standard	Стандардно
+	Adaptive	Адаптивно
+	Mono	Моно
+	Stereo	Стерео
+	Add Tracks	Додај траке
+	Amount	Количина
+	Placement	Положај
+	Track type	Врста траке
+	Add video tracks	Додај видео траке
+	Add audio tracks	Додај звучне траке
+	Add audio submix tracks	Додај звучне подмиксне траке
+	After {name}	Након {name}
+	Before First Track	Пре прве траке
+	Delete Tracks	Обриши траке
+	Video Tracks	Видео траке
+	Audio Tracks	Звучне траке
+	Delete Video Tracks	Обриши видео траке
+	Delete Audio Tracks	Обриши звучне траке
+	All Empty Tracks	Све празне траке
+	Caption Tracks	Траке титлова
+	Delete Caption Tracks	Обриши траке титлова
+	Delete Caption Track	Обриши траку титлова
+	Delete Empty Caption Tracks	Обриши празне траке титлова
+	Version {version}	Verzija {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the Nodalia family.	Нелинеарни видео едитор написан искључиво у Rust-у, настао без коришћења туђег кода. Део породице Nodalia.
+	Join the Nodalia Discord	Придружите се Nodalia Discordu
+	Source code on GitHub	Изворни код на GitHub-у
+	Report an issue	Prijavi problem
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Фонтови: Inter, Noto Serif и JetBrains Mono (SIL OFL 1.1).
+	just now	управо сада
+	{n} s ago	пре {n} с
+	{n} min ago	пре {n} мин
+	{n} h ago	пре {n} ч
+	All Events	Сви догађаји
+	Warnings and Errors	Упозорења и грешке
+	Errors Only	Само грешке
+	Clear All	Обриши све
+	No events.	Нема догађаја.
+	Show finished jobs	Прикажи завршене послове
+	Cancelled	Отказано
+	Failed: {e}	Неуспешно: {e}
+	Done	Готово
+	No background jobs.	Нема послова у позадини.
+	Recover Unsaved Changes	Опорави несачуване измене
+	Untitled	Без наслова
+	Toma was closed while “{name}” had unsaved changes.	Toma је затворена док је „{name}“ имао несачуване измене.
+	Toma quit unexpectedly while “{name}” had unsaved changes.	Toma се неочекивано затворила док је „{name}“ имао несачуване измене.
+	Recover unsaved changes from {when}?	Опоравити несачуване измене из {when}?
+	The project had not been saved yet.	Пројекат још није био сачуван.
+	{n} sessions have unsaved changes:	Сесија са несачуваним изменама: {n}:
+	Discard	Одбаци
+	Recover	Опорави
+	Not Now	Не сада
+	Are you sure you want to discard your changes to '{file}'?	Заиста желите да одбаците измене у датотеци „{file}“?
+	Replace File	Замени датотеку
+	“{file}” already exists in “{folder}”. Do you want to replace it?	Датотека „{file}“ већ постоји у фасцикли „{folder}“. Желите ли да је замените?
+	Replace	Замени
+	Yes	Да
+	No	Не
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Додајте медије у пројекат. Превуците датотеке или фасцикле било где у прозору или изаберите извор испод.
+	Browse files…	Прегледај датотеке…
+	Movies, audio and stills from disk	Филмови, звук и фотографије са диска
+	Demo footage	Демо снимци
+	Six procedural 1080p clips with sound	Шест процедуралних клипова у 1080p са звуком
+	Sample film	Пробни филм
+	A Trip to the Moon (1902), edited with cuts, grades, titles and music	Путовање на Месец (1902), монтиран резовима, корекцијом боја, насловима и музиком
+	Bars and Tone	Шипке и тон
+	SMPTE HD bars with 1 kHz reference tone	SMPTE HD шипке са референтним тоном од 1 kHz
+	Community	Заједница
+	Join us on Discord	Pridružite nam se na Discordu
+	OMF Export Settings	Подешавања OMF извоза
+	AAF Export Settings	Подешавања AAF извоза
+	OMF Title:	OMF наслов:
+	Mixdown video	Спојени видео
+	Audio:	Звук:
+	Encapsulate	Инкапсулирај
+	Separate Audio	Одвојени звук
+	Embed	Угради
+	Separate Files	Одвојене датотеке
+	Link to Media	Повежи са медијима
+	Audio File Format:	Формат звучне датотеке:
+	Sample Rate:	Учесталост узорковања:
+	Bits per Sample:	Бита по узорку:
+	Rendering:	Рендеровање:
+	Trim audio files	Скрати звучне датотеке
+	Handle Frames:	Кадрова ручке:
+	Render audio clip effects	Рендеруј ефекте звучних клипова
+	Breakout to mono	Раздвој у моно
+	Exported {path}	Извезено: {path}
+	Select a clip to view its metadata.	Изаберите клип да видите његове метаподатке.
+	Clip: {name}	Клип: {name}
+	Open	Отвори
+	(no sequence)	(нема секвенце)
+	Show or hide {color} markers	Прикажи или сакриј маркере боје {color}
+	Marker	Маркер
+	{tc}  Chapter	{tc}  Поглавље
+	No markers. Press M to add one.	Нема маркера. Притисните M да бисте додали један.
+	All markers are hidden by the colour filter.	Сви маркери су сакривени филтером боја.
+	Type:	Врста:
+	Video:	Видео:
+	Codec:	Кодек:
+	Duration:	Трајање:
+	Settings:	Подешавања:
+	Playhead:	Показивач репродукције:
+	Video {n}:	Видео {n}:
+	Audio {n}:	Звук {n}:
+	UI:	Интерфејс:
+	{fps} fps · {n} frames queued	{fps} fps · кадрова у реду: {n}
+	{panel} — coming in a later milestone	{panel} — стиже у некој од следећих етапа
+	Close Panel	Затвори панел
+	Close Other Timeline Panels	Затвори остале панеле временске линије
+	Close All	Затвори све
+	Maximize Frame	Максимизуј оквир
+	Restore Frame	Врати оквир
+	Restore Workspace	Врати радни простор
+	Reveal Sequence in Project	Прикажи секвенцу у пројекту
+	Video Thumbnails	Сличице видеа
+	Audio Waveforms	Таласни облици звука
+	Work Area Bar	Трака радног подручја
+	Start: {tc}	Почетак: {tc}
+	End: {tc}	Крај: {tc}
+	Duration: {tc}	Трајање: {tc}
+	Delete Preset	Обриши предефинисано подешавање
+	Export Preset…	Извези предефинисано подешавање…
+	Import Presets…	Увези предефинисана подешавања…
+	Effect presets	Предефинисана подешавања ефеката
+	Save Preset	Сачувај предефинисано подешавање
+	Name:	Назив:
+	Type	Врста
+	Scale	Размера
+	Anchor to In Point	Усидри на тачку улаза
+	Anchor to Out Point	Усидри на тачку излаза
+	Without keyframes	Без кључних кадрова
+	Description:	Опис:
+	Saved preset “{name}”	Предефинисано подешавање „{name}“ је сачувано
+	Current duration {seconds} s	Тренутно трајање: {seconds} с
+	Remix Properties	Својства ремикса
+	Target Duration:	Циљно трајање:
+	Segments:	Сегменти:
+	Fewer · More	Мање · Више
+	Variations:	Варијације:
+	Remixed to {seconds} s	Ремиксовано на {seconds} с
+	{mode} · no clip	{mode} · нема клипа
+	{mode} · no sequence	{mode} · нема секвенце
+	Remove Row	Уклони ред
+	Add a timecode row	Додај ред тајмкода
+	Panner	Панер
+	Mute	Утишај
+	Send {n} Level	Ниво слања {n}
+	Show Keyframes	Прикажи кључне кадрове
+	Clip Keyframes	Кључни кадрови клипа
+	Track Keyframes	Кључни кадрови траке
+	Delete	Обриши
+	Untitled Workspace	Радни простор без назива
+	New Workspace	Нови радни простор
+	Edit Workspaces	Уреди радне просторе
+	Rename	Преименуј
+	Restore Original	Врати оригинал
+	Search effects	Претражи ефекте
+	Apply to Selected Clips	Примени на изабране клипове
+	Metadata Display	Приказ метаподатака
+	Save As New View Preset	Сачувај као ново предефинисано подешавање приказа
+	Manage Saved View Presets	Управљај сачуваним подешавањима приказа
+	Freeform View Options	Опције слободног приказа
+	Save Arrangement	Сачувај распоред
+	Saves the view, columns, sort, thumbnail and font size.	Чува приказ, колоне, сортирање, сличице и величину фонта.
+	Grid spacing:	Размак мреже:
+	Default clip size:	Подразумевана величина клипа:
+	Snap to grid	Привуци на мрежу
+	Show clip names	Прикажи називе клипова
+	Show durations	Прикажи трајања
+	Show:	Прикажи:
+	Search fields	Поља претраге
+	Project Metadata	Метаподаци пројекта
+	Add Property…	Додај својство…
+	Column order	Редослед колона
+	{n}. (empty)	{n}. (празно)
+	Restore	Врати
+	Overwrite with Current View	Препиши тренутним приказом
+	Graphics text search arrives with M10.1–M10.2	Претрага текста графика стиже са M10.1–M10.2
+	Open a sequence to work with captions	Отворите секвенцу да бисте радили са титловима
+	Add captions	Додај титлове
+	Create a caption track or import a caption file.	Направите траку титлова или увезите датотеку титлова.
+	Create new caption track	Направи нову траку титлова
+	Import captions file…	Увези датотеку титлова…
+	New {format} track	Нова трака ({format})
+	Add caption at playhead	Додај титл на показивач репродукције
+	Split caption at playhead	Подели титл на показивачу репродукције
+	Merge selected captions	Споји изабране титлове
+	Delete selected captions	Обриши изабране титлове
+	No captions on this track. Press + to add one at the playhead.	На овој траци нема титлова. Притисните + да бисте додали један на показивач репродукције.
+	No matching captions.	Нема одговарајућих титлова.
+	Open a sequence to see its transcript	Отворите секвенцу да бисте видели њен транскрипт
+	Transcribe sequence	Транскрибуј секвенцу
+	Speech-to-text turns the dialogue into editable text.	Претварање говора у текст претвара дијалог у текст који можете уређивати.
+	This build has no speech-to-text; import a transcript with transcript.set.	Ова верзија нема претварање говора у текст; увезите транскрипт помоћу transcript.set.
+	Transcribe	Транскрибуј
+	Extract selected text	Издвој изабрани текст
+	Lift selected text	Подигни изабрани текст
+	Remove filler words	Уклони речи-попуњаваче
+	Create captions	Направи титлове
+	Speaker	Говорник
+	Box	Оквир
+	Align	Поравнање
+	Align left	Поравнај лево
+	Align center	Поравнај по средини
+	Align right	Поравнај десно
+	Position	Положај
+	Position: top	Положај: горе
+	Position: middle	Положај: средина
+	Position: bottom	Положај: доле
+	(gap)	(празнина)
+	Out: {name}	Излаз: {name}
+	In: {name}	Улаз: {name}
+	Play Around Edit (Space loops, Shift+K once)	Репродукуј око реза (Space понавља, Shift+K једном)
+	Trim Backward Many	Скрати уназад много
+	Trim Backward	Скрати уназад
+	Apply Default Transitions	Примени подразумеване прелазе
+	Apply Default Transitions to Selection (Shift+D)	Примени подразумеване прелазе на избор (Shift+D)
+	Trim Forward	Скрати унапред
+	Trim Forward Many	Скрати унапред много
+	Exit Trim Mode	Изађи из режима скраћивања
+	Voice-over record (right-click: Voice-Over Record Settings…)	Снимање коментара (десни клик: Подешавања снимања коментара…)
+	Voice-Over Record Settings…	Подешавања снимања коментара…
+	Recording voice-over…	Снимање коментара…
+	Voice-over recorded: {p}	Коментар снимљен: {p}
+	Voice-over recording stopped (nothing recorded)	Снимање коментара је заустављено (ништа није снимљено)
+	Post-roll	Накнадно снимање
+	● Recording	● Снимање
+	Voice-Over Record Settings	Подешавања снимања коментара
+	Source:	Извор:
+	Default Input	Подразумевани улаз
+	Input:	Улаз:
+	Channel {n}	Канал {n}
+	Countdown Sound Cues	Звучни сигнали одбројавања
+	Pre-roll:	Претходно снимање:
+	 seconds	секунди
+	Post-roll:	Накнадно снимање:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	Репродукција почиње за време претходног снимања пре показивача репродукције (или тачке улаза); када су означени улаз/излаз, снимање се на њима укључује и искључује.
+	Effect	Ефекат
+	Clip Fx Editor	Уређивач ефеката клипа
+	Track Fx Editor	Уређивач ефеката траке
+	Master Gain	Главно појачање
+	Reset	Поништи
+	Band {n}	Опсег {n}
+	Solo	Соло
+	Bypass	Заобилажење
+	Thr	Праг
+	Ratio	Однос
+	Att	Напад
+	Rel	Опоравак
+	Gain	Појачање
+	Output Gain	Излазно појачање
+	Limiter	Лимитер
+	Link Channels	Повежи канале
+	Limiter Threshold	Праг лимитера
+	Limiter Release	Опоравак лимитера
+	Auto Gate	Аутоматски гејт
+	Threshold	Праг
+	Attack	Напад
+	Release	Опоравак
+	Hold	Задржавање
+	Compressor	Компресор
+	Auto Makeup	Аутоматска надокнада
+	Makeup	Надокнада
+	Expander	Експандер
+	Soft Clip	Меко клиповање
+	(no sequences)	(нема секвенци)
+	(no clips)	(нема клипова)
+	Show Transport Controls	Прикажи контроле репродукције
+	Loop	Понављање
+	Multi-Camera Audio Follows Video	Звук мултикамере прати видео
+	Multi-Camera Record	Снимање мултикамере
+	Multi-Camera Selection Top Down	Избор мултикамере одозго надоле
+	Show Multi-Camera Preview Monitor	Прикажи монитор прегледа мултикамере
+	Auto-Adjust Multi-Camera Playback Quality	Аутоматски прилагоди квалитет репродукције мултикамере
+	Transmit Multi-Camera View	Пренеси приказ мултикамере
+	Multi-Camera Layout	Распоред мултикамере
+	Automatic	Аутоматски
+	Edit Cameras…	Уреди камере…
+	Add Marker (M)	Додај маркер (M)
+	Mark In (I)	Означи улаз (I)
+	Mark Out (O)	Означи излаз (O)
+	Go to In (Shift+I)	Иди на улаз (Shift+I)
+	Step Back 1 Frame (Left)	Корак уназад за 1 кадар (Left)
+	Play-Stop Toggle (Space)	Пусти/заустави (Space)
+	Step Forward 1 Frame (Right)	Корак унапред за 1 кадар (Right)
+	Go to Out (Shift+O)	Иди на излаз (Shift+O)
+	Insert (,)	Уметни (,)
+	Overwrite (.)	Препиши (.)
+	Export Frame (Shift+E)	Извези кадар (Shift+E)
+	Lift (;)	Подигни (;)
+	Extract (')	Издвој (')
+	Export Frame: use Export mode (M6)	Извези кадар: користи режим извоза (M6)
+	Button Editor	Уређивач дугмади
+	More transport controls	Још контрола репродукције
+	Multi-Camera Record on	Снимање мултикамере укључено
+	Multi-Camera Record off	Снимање мултикамере искључено
+	{first} - Merged	{first} – спојено
+	{first} Multicam	{first} мултикам
+	In Points	Тачке улаза
+	Out Points	Тачке излаза
+	Clip Marker	Маркер клипа
+	Audio	Звук
+	Merge Clips	Споји клипове
+	Create Multi-Camera Source Sequence	Направи изворну секвенцу мултикамере
+	Synchronize Clips	Синхронизуј клипове
+	Clip Name:	Назив клипа:
+	Sequence Name:	Назив секвенце:
+	{n} clip(s): {names}	Клипова: {n} – {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	Изабрано клипова: {n}; клип на референтној траци остаје на месту.
+	Synchronize Point	Тачка синхронизације
+	Ignore Hours	Занемари сате
+	first marker	први маркер
+	Offset Audio by:	Помери звук за:
+	Offset:	Помак:
+	 frames	кадрова
+	Reference track:	Референтна трака:
+	lowest (V1…)	најнижа (V1…)
+	Remove Audio from AV Clip	Уклони звук из AV клипа
+	Camera 1	Камера 1
+	All Cameras	Све камере
+	Switch Audio	Промени звук
+	Camera Names	Називи камера
+	Clip Names	Називи клипова
+	Enumerate Cameras	Нумериши камере
+	Camera Angle Metadata	Метаподаци угла камере
+	Move source clips to Processed Clips bin	Премести изворне клипове у фасциклу обрађених клипова
+	Synchronized {n} clip group(s)	Синхронизованих група клипова: {n}
+	Merged clip created	Спојени клип је направљен
+	Multi-camera source sequence with {n} camera(s)	Изворна секвенца мултикамере са камера: {n}
+	No multi-camera clip at the playhead	Нема клипа мултикамере на показивачу репродукције
+	Camera {n} — {name}	Камера {n} — {name}
+	Page {page} of {pages}	Страна {page} од {pages}
+	Previous page	Претходна страна
+	Next page	Следећа страна
+	Multi-Camera Record On/Off (0)	Укључи/искључи снимање мултикамере (0)
+	Record	Сними
+	Edit Cameras	Уреди камере
+	Cameras shown in the Multi-Camera view (uncheck to hide).	Камере приказане у приказу мултикамере (уклоните ознаку да бисте их сакрили).
+	Recorded {n} multi-camera cut(s)	Снимљених резова мултикамере: {n}
+	Clamp Signal	Ограничи сигнал
+	Presets	Предефинисана подешавања
+	Parade ({kind})	Парада ({kind})
+	Waveform ({kind})	Таласни облик ({kind})
+	Parade Type	Врста параде
+	Waveform Type	Врста таласног облика
+	Vectorscope Targets	Циљеви вектороскопа
+	Colour Space	Простор боја
+	Brightness	Осветљеност
+	Signal Scale	Скала сигнала
+	Histogram	Хистограм
+	Paste Attributes	Налепи атрибуте
+	Remove Attributes	Уклони атрибуте
+	New Offline File	Нова офлајн датотека
+	Nested Sequence Name	Назив угнежђене секвенце
+	Make Subclip	Направи подклип
+	Edit Subclip	Уреди подклип
+	Modify Clip: Audio Channels	Измени клип: звучни канали
+	Modify Clip: Timecode	Измени клип: тајмкод
+	Frame Hold Options	Опције заустављеног кадра
+	Field Options	Опције поља
+	Save Project	Сачувај пројекат
+	Motion	Кретање
+	Opacity	Провидност
+	Time Remapping	Ремапирање времена
+	Channel Volume	Јачина канала
+	In Point	Тачка улаза
+	Out Point	Тачка излаза
+	Playhead	Показивач репродукције
+	Source Timecode	Изворни тајмкод
+	Sequence Time	Време секвенце
+	Video Attributes	Атрибути видеа
+	Audio Attributes	Атрибути звука
+	No effects	Нема ефеката
+	Scale Attribute Times	Скалирај времена атрибута
+	File Name:	Назив датотеке:
+	Tape Name:	Назив траке:
+	Contains:	Садржи:
+	Video	Видео
+	Width:	Ширина:
+	Height:	Висина:
+	Frame Rate:	Брзина кадрова:
+	Media Start:	Почетак медија:
+	Subclip: {name}	Подклип: {name}
+	Start:	Почетак:
+	End:	Крај:
+	Restrict Trims To Subclip Boundaries	Ограничи скраћивање на границе подклипа
+	Convert to Master Clip	Претвори у главни клип
+	Clip Channel Format:	Формат канала клипа:
+	Number of Audio Clips:	Број звучних клипова:
+	Media Source Channels	Канали изворног медија
+	Ch. {n}	Кан. {n}
+	Clip {n}	Клип {n}
+	Source channels the selected audio clips play:	Изворни канали које репродукују изабрани звучни клипови:
+	Set Timecode:	Постави тајмкод:
+	Use the file's timecode	Користи тајмкод датотеке
+	Hold On	Заустављање укључено
+	Timecode:	Тајмкод:
+	Hold Filters	Филтри заустављеног кадра
+	Reverse Field Dominance	Обрни доминантност поља
+	Processing Options	Опције обраде
+	None	Ништа
+	Always Deinterlace	Увек уклони прошаравање
+	Flicker Removal	Уклањање треперења
+	Save changes to “{project_name}” before closing?	Желите ли да сачувате измене у пројекту „{project_name}“ пре затварања?
+	Don't Save	Не чувај
+	All media is online.	Сви медији су доступни.
+	{name} (copy)	{name} (копија)
+	Offline	Офлајн
+	Missing	Недостаје
+	Link Media	Повежи медије
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	Клипови којима не могу да се пронађу медији: {n}. Пронађите их, претражите фасциклу или их оставите офлајн.
+	Clip Name	Назив клипа
+	File Name	Назив датотеке
+	File Path	Путања датотеке
+	Status	Стање
+	Match file properties:	Подударање својстава датотеке:
+	File Extension	Наставак датотеке
+	Clip ID (fingerprint)	ИД клипа (отисак)
+	Duration	Трајање
+	Media Start	Почетак медија
+	Frame Size / Rate	Величина/брзина кадра
+	Align Timecode	Поравнај тајмкод
+	Relink others automatically	Аутоматски поново повежи остале
+	Search in:	Тражи у:
+	Browse…	Прегледај…
+	A file dialog is already open	Дијалог за датотеке је већ отворен
+	Exact name matches only	Само потпуна подударања назива
+	No candidates yet — Search a folder or Locate the file.	Још нема кандидата — претражите фасциклу или пронађите датотеку.
+	✔ same file	✔ иста датотека
+	✔ matches	✔ подудара се
+	✖ different file	✖ другачија датотека
+	Preview	Преглед
+	Offline All	Све офлајн
+	Locate…	Пронађи…
+	Linked {n} clip(s)	Повезаних клипова: {n}
+	Nothing found with that name.	Ништа није пронађено под тим називом.
+	Make Offline	Постави офлајн
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	Постави офлајн изабране клипове ({n}). Њихови клипови приказују офлајн плочу док их поново не повежете.
+	Media files remain on disk	Медијске датотеке остају на диску
+	Media files are deleted	Медијске датотеке се бришу
+	Create Proxies	Направи проксије
+	{n} clip(s) selected.	Изабрано клипова: {n}.
+	Format and size	Формат и величина
+	Destination	Одредиште
+	Next to the original media, in a Proxies folder	Поред оригиналних медија, у фасцикли Proxies
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	Проксији се праве у позадини и прикључују када су готови. Извоз увек користи медије у пуној резолуцији.
+	Creating {n} proxy file(s)…	Прављење проксија: {n}…
+	Project Manager	Менаџер пројеката
+	Sequences	Секвенце
+	Resulting Project	Резултујући пројекат
+	Collect Files and Copy to New Location	Сакупи датотеке и копирај на нову локацију
+	Consolidate and Transcode	Консолидуј и транскодирај
+	Options	Опције
+	Exclude Unused Clips	Изузми некоришћене клипове
+	Include Handles:	Укључи ручке:
+	Include Proxies	Укључи проксије
+	Include Preview Files	Укључи датотеке прегледа
+	Destination Path	Путања одредишта
+	Disk space: original {original} · resulting {result} ({n} files)	Простор на диску: оригинал {original} · резултат {result} (датотека: {n})
+	Disk space: —	Простор на диску: —
+	Calculate	Израчунај
+	Project Manager: writing {path}	Менаџер пројеката: уписивање у {path}
+	Timeline: (no sequences)	Временска линија: (нема секвенци)
+	Browse	Прегледај
+	Select audio clips, then click a preset to apply it.	Изаберите звучне клипове, а затим кликните на предефинисано подешавање да бисте га применили.
+	{name} (user)	{name} (корисничко)
+	Select audio clips to edit them here	Изаберите звучне клипове да бисте их уређивали овде
+	Multiple Clips Selected	Изабрано је више клипова
+	The selected clips have different audio types. Assign one type to edit them together.	Изабрани клипови имају различите врсте звука. Доделите једну врсту да бисте их уређивали заједно.
+	Assign an audio type to the selection:	Доделите врсту звука избору:
+	Clear Audio Type	Обриши врсту звука
+	Preset:	Предефинисано подешавање:
+	(Custom)	(Прилагођено)
+	Preset name	Назив предефинисаног подешавања
+	Reduce Noise	Смањи шум
+	Reduce Rumble	Смањи татњаву
+	DeHum	Уклони брујање
+	DeEss	Уклони сиктање
+	Reduce Reverb	Смањи одјек
+	Dynamics	Динамика
+	EQ	Еквилајзер
+	Enhance Speech	Побољшај говор
+	Low Tone	Ниски тонови
+	High Tone	Високи тонови
+	Mix	Миксета
+	Reverb	Одјек
+	Stereo Width	Ширина стереа
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Ремиксовање музике на циљано трајање још није доступно. Скратите клип и уместо тога додајте преклапање.
+	Pan	Панорама
+	Auto-Match	Аутоматско усклађивање
+	Not matched yet	Још није усклађено
+	Matches each of the {n} clips on its own.	Усклађује сваки од клипова ({n}) појединачно.
+	Duck against:	Утишај у односу на:
+	Untagged	Неозначено
+	Sensitivity	Осетљивост
+	Reduce By	Смањи за
+	Fades	Утапања
+	Generate Keyframes	Генериши кључне кадрове
+	Clip Volume	Јачина клипа
+	(no clip selected)	(ниједан клип није изабран)
+	Master · {name}	Главни · {name}
+	Add Color Grading to clip	Додај корекцију боја клипу
+	Input LUT	Улазни LUT
+	Color	Боја
+	Temperature	Температура
+	Tint	Нијанса боје
+	Saturation	Засићеност
+	Exposure	Експозиција
+	Contrast	Контраст
+	Highlights	Светле тачке
+	Shadows	Сенке
+	Whites	Беле
+	Blacks	Црне
+	HDR	HDR
+	HDR White	HDR бела
+	HDR Specular	HDR сјај
+	Look	Изглед
+	Look LUT	LUT изгледа
+	Intensity	Интензитет
+	Adjustments	Подешавања
+	Faded Film	Избледели филм
+	Sharpen	Изоштри
+	Vibrance	Живописност
+	RGB Curves	RGB криве
+	HDR Range	HDR опсег
+	Hue Saturation Curves	Криве нијансе и засићености
+	Hue vs Sat	Нијанса према засићености
+	Hue vs Hue	Нијанса према нијанси
+	Hue vs Luma	Нијанса према луми
+	Luma vs Sat	Лума према засићености
+	Sat vs Sat	Засићеност према засићености
+	Midtones	Средњи тонови
+	Key	Кључ
+	Hue	Нијанса
+	Hue Range	Опсег нијансе
+	Saturation Min	Најмања засићеност
+	Luma Min	Најмања лума
+	Luma Max	Највећа лума
+	Soften	Омекшај
+	Show Mask	Прикажи маску
+	Off	Искључено
+	Color/Gray	Боја/сиво
+	Color/Black	Боја/црно
+	White/Black	Бело/црно
+	Refine	Дорада
+	Denoise	Уклони шум
+	Blur	Замагљење
+	Correction	Корекција
+	Hue Shift	Помак нијансе
+	Midpoint	Средња тачка
+	Roundness	Заобљеност
+	Feather	Умекшавање ивице
+	LUT	LUT
+	Color Match	Усклађивање боја
+	Reference	Референца
+	Face Detection (protect skin tones)	Детекција лица (заштити тонове коже)
+	Apply Match	Примени усклађивање
+	Create ellipse mask	Направи елиптичну маску
+	Create 4-point polygon mask	Направи полигоналну маску са 4 тачке
+	Free draw bezier	Слободно цртање безјеове криве
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Кликните у програмском монитору да поставите тачке маске (превуците за криве); кликните на прву тачку или притисните Enter да затворите
+	Delete Mask	Обриши маску
+	Inverted	Обрнуто
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Превуци: помери · Alt+клик: глатко/угао · Cmd+клик: обриши
+	Track selected mask backward	Прати изабрану маску уназад
+	Track selected mask backward 1 frame	Прати изабрану маску уназад за 1 кадар
+	Track selected mask forward 1 frame	Прати изабрану маску унапред за 1 кадар
+	Track selected mask forward	Прати изабрану маску унапред
+	Stop tracking	Заустави праћење
+	Tracking method: {method}	Метод праћења: {method}
+	Composite	Композит
+	Comparison	Поређење
+	Video and Waveform	Видео и таласни облик
+	System Default	Подразумевано системско
+	Default location	Подразумевана локација
+	Font family	Породица фонтова
+	Label Colors	Боје ознака
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	Декодирани кадрови задржани за мониторе и сличице: {used} од {budget}.
+	Toma keeps the rest of the RAM free for other applications.	Toma оставља остатак РАМ-а слободним за друге апликације.
+	not available in this session	није доступно у овој сесији
+	Currently: {loc} — {files} file(s), {size}	Тренутно: {loc} — датотека: {files}, {size}
+	 ({ch} output channels)	({ch} излазних канала)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Програмски лево → излаз уређаја {l}, десно → излаз уређаја {r}{dev}. Излази изван канала уређаја прелазе на 1 и 2.
+	Auto-saves go to: {dir}	Аутоматска чувања иду у: {dir}
+	Recovery copy: {dir}	Копија за опоравак: {dir}
+	Last auto-save {a} · last recovery copy {j}	Последње аутоматско чување {a} · последња копија за опоравак {j}
+	Last auto-save {a}	Последње аутоматско чување {a}
+	Last recovery copy {j}	Последња копија за опоравак {j}
+	Remove Media Cache Files	Уклони датотеке кеша медија
+	Deleted {n} file(s), {size}.	Обрисано датотека: {n}, {size}.
+	Reset…	Поништи…
+	Source · {name}	Извор · {name}
+	Reset Effect	Поништи ефекат
+	Reset Parameter	Поништи параметар
+	Save Preset…	Сачувај предефинисано подешавање…
+	Custom Setup	Прилагођено подешавање
+	Edit…	Уреди…
+	Show graphs	Прикажи графиконе
+	Toggle animation	Укључи/искључи анимацију
+	Eyedropper (pick a color from the Program monitor)	Пипета (изаберите боју из програмског монитора)
+	Eyedropper: no picture to sample	Пипета: нема слике за узорковање
+	Add/Remove Keyframe	Додај/уклони кључни кадар
+	Linear	Линеарно
+	Bezier	Безјеово
+	Auto Bezier	Аутоматско безјеово
+	Continuous Bezier	Непрекидно безјеово
+	Ease In	Лаган улаз
+	Ease Out	Лаган излаз
+	Select a clip to grade	Изаберите клип за корекцију боја
+	Select a clip to see its properties	Изаберите клип да видите његова својства
+	Anchor point	Тачка сидрења
+	Rotation	Ротација
+	Level	Ниво
+	Speed {n}%	Брзина {n}%
+	Value	Вредност
+	Velocity	Брзина промене
+	Default	Подразумевано
+	Custom ({n} points)	Прилагођено ({n} тачака)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Изаберите графички клип или користите алатку за текст (T) у програмском монитору
+	Create new graphic	Направи нову графику
+	New Text Layer	Нови текстуални слој
+	New Text	Нови текст
+	New Rectangle	Нови правоугаоник
+	New Ellipse	Нова елипса
+	Delete Layer	Обриши слој
+	Select a layer to edit its properties.	Изаберите слој да уредите његова својства.
+	Align Left	Поравнај лево
+	Align Center Horizontally	Поравнај по хоризонтали на средину
+	Align Right	Поравнај десно
+	Align Top	Поравнај горе
+	Align Center Vertically	Поравнај по вертикали на средину
+	Align Bottom	Поравнај доле
+	Font	Фонт
+	Font Style	Стил фонта
+	Font Size	Величина фонта
+	Alignment	Поравнање
+	Left Align Text	Поравнај текст лево
+	Center Align Text	Поравнај текст по средини
+	Right Align Text	Поравнај текст десно
+	Justify	Обострано
+	Tracking	Размак слова
+	Leading	Проред
+	Baseline Shift	Pomak osnovne linije
+	Text Box Width	Ширина оквира за текст
+	Style	Стил
+	Faux Bold	Вештачко подебљање
+	Faux Italic	Вештачки курзив
+	All Caps	Сва велика слова
+	Small Caps	Мала велика слова
+	Underline	Подвучено
+	Strikethrough	Прецртано
+	OpenType	OpenType
+	Kerning	Кернинг
+	Ligatures	Лигатуре
+	Shape	Облик
+	Size	Величина
+	Corner Radius	Полупречник угла
+	Polygon Sides	Број страница многоугла
+	Fill	Попуна
+	Stroke	Контура
+	Stroke 2	Контура 2
+	Background	Позадина
+	   Opacity	Прозирност
+	   Size	Величина
+	   Corner Radius	Полупречник угла
+	Shadow	Сенка
+	   Angle	Угао
+	   Distance	Растојање
+	   Blur	Замагљење
+	Search templates	Претражи шаблоне
+	All Categories	Све категорије
+	Install…	Инсталирај…
+	Install Motion Graphics Template (.fcgt)	Инсталирај шаблон за покретну графику (.fcgt)
+	No templates match.	Ниједан шаблон не одговара.
+	{category} · My Template	{category} · Мој шаблон
+	Apply	Примени
+	Remove	Уклони
+	{n} editable properties	Број својстава која се могу мењати: {n}
+	   Template: {name}	Шаблон: {name}
+	Intro Duration	Трајање уводне секвенце
+	Outro Duration	Трајање завршне секвенце
+	Roll	Ролање
+	Start Off Screen	Почетак ван екрана
+	End Off Screen	Крај ван екрана
+	Preroll	Предролање
+	Postroll	Постролање
+	Video Frame	Видео кадар
+	Pin To	Закачи за
+	Pinned Edges	Закачене ивице
+	Toma Graphics Template	Toma шаблон графике
+	{n} Font	Фонт {n}
+	{n} Size	Величина {n}
+	{n} Color	Боја {n}
+	{n} Position	Положај {n}
+	Show {n}	Прикажи {n}
+	My Templates	Моји шаблони
+	Export As Motion Graphics Template	Извези као шаблон за покретну графику
+	Category:	Категорија:
+	Editable properties:	Својства која се могу мењати:
+	Saved as a Toma graphics template (.fcgt) in your templates folder.	Сачувано као Toma шаблон графике (.fcgt) у вашој фасцикли са шаблонима.
+	Exported graphics template to {path}	Шаблон графике је извезен у {path}
+	Replace Fonts in Projects	Замени фонтове у пројектима
+	Fonts used in the project:	Фонтови који се користе у пројекту:
+	{f} (missing)	{f} (недостаје)
+	Replace:	Замени:
+	Replaced {n} font uses	Замењено употреба фонтова: {n}
+	Show/Hide Effects and Sends	Прикажи/сакриј ефекте и слања
+	Audio Track Mixer menu	Мени миксера звучних трака
+	Show/Hide Tracks…	Прикажи/сакриј траке…
+	Meter Input(s) Only	Мери само улазе
+	Show/Hide Tracks	Прикажи/сакриј траке
+	Show All	Прикажи све
+	Post-Fader	После фејдера
+	Remove Effect	Уклони ефекат
+	Fill the slots above first	Прво попуните горње слотове
+	pre 	пре
+	Pre-Fader	Пре фејдера
+	Mute Send	Искључи звук слања
+	Remove Send	Уклони слање
+	New Submix	Нови подмикс
+	Pan / balance (drag; double-click: centre)	Паноа / баланс (превуците; двоструки клик: центар)
+	Solo safe	Соло сигурно
+	Enable track for recording	Омогући снимање на траци
+	Volume (drag; double-click: 0 dB)	Јачина звука (превуците; двоструки клик: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	Паноа 5.1 (превуците тачку; двоструки клик: предњи центар)
+	Center	Средина
+	Go to In Point	Иди на улазну тачку
+	Go to Out Point	Иди на излазну тачку
+	Play In to Out	Репродукуј од улазне до излазне тачке
+	Record (voice-over on the record-enabled track)	Снимај (глас преко слике на траци спремној за снимање)
+	Write keyframes	Упиши кључне кадрове
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Нешто је пошло наопако при цртању прозора. Пројекат је и даље отворен; сачувајте га за сваки случај.
+	Continue	Настави
+	Go Back	Назад
+	Go Forward	Напред
+	Up One Level	Један ниво горе
+	File Types Displayed	Приказани типови датотека
+	List View	Приказ листе
+	Thumbnail View	Приказ сличица
+	Ingest	Унос
+	Open Ingest Settings	Отвори поставке уноса
+	Import as Image Sequence	Увези као низ слика
+	{sel} of {total} items selected	Изабрано {sel} од {total} ставки
+	{total} items	Ставки: {total}
+	Cannot open {dir}: {e}	Није могуће отворити {dir}: {e}
+	Favorites	Омиљено
+	Local Drives	Локални дискови
+	Network	Мрежа
+	Recent Directories	Недавни директоријуми
+	  (none)	(нема)
+	Remove from Favorites	Уклони из омиљених
+	Add to Favorites	Додај у омиљене
+	Clear Recent Directories	Обриши недавне директоријуме
+	Open In Source Monitor	Отвори у монитору извора
+	Reveal in Finder	Prikaži u Finderu
+	Edit Columns…	Уреди колоне…
+	Hover Scrub	Преглед преласком миша
+	New Media Browser Panel	Нови панел прегледача медија
+	Create Folder For Imported Projects	Направи фасциклу за увезене пројекте
+	Allow Duplicate Media During Project Import	Дозволи дупле медије при увозу пројекта
+	Refresh	Освежи
+	Edit Columns	Уређивање колона
+	Guides	Вођице
+	(no audio)	(нема звука)
+	Generating waveform…	Генерисање таласног облика…
+	Reference  {tc}	Референца  {tc}
+	Set	Постави
+	Set the reference to the playhead	Постави референцу на маркер репродукције
+	Reference: next frame	Референца: следећи кадар
+	Reference: previous frame	Референца: претходни кадар
+	RGBA Channels	RGBA канали
+	Add Guide	Додај вођицу
+	Save Guides as Template	Сачувај вођице као шаблон
+	Manage Guides	Управљај вођицама
+	Orientation:	Оријентација:
+	Vertical	Вертикално
+	Horizontal	Хоризонтално
+	Position:	Положај:
+	No saved guide templates.	Нема сачуваних шаблона вођица.
+	Project: {name}	Пројекат: {name}
+	Bin: {name}	Фасцикла: {name}
+	Up one level	Један ниво горе
+	Video Usage: {vu}  Audio Usage: {au}	Употреба видеа: {vu}  Употреба звука: {au}
+	Icon View	Приказ иконица
+	Freeform View	Слободан приказ
+	Sort Icons	Сортирај иконице
+	Clear (Delete)	Очисти (обриши)
+	New Item	Нова ставка
+	New Bin	Нова фасцикла
+	Find	Пронађи
+	Automate to Sequence	Аутоматски у секвенцу
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Изаберите један клип (или повезани клип) на временској линији или једну ставку у панелу пројекта да бисте га преименовали
+	User Order	Кориснички редослед
+	Descending	Опадајуће
+	Refresh Project	Освежи пројекат
+	Reveal Project in Finder…	Прикажи пројекат у Finder-у…
+	New Bin From Selection	Нова фасцикла из избора
+	New Search Bin	Нова фасцикла претраге
+	New Project Shortcut	Нова пречица пројекта
+	List	Листа
+	Icon	Иконице
+	Freeform	Слободно
+	Preview Area	Област прегледа
+	Thumbnails	Сличице
+	Thumbnails show effects applied	Сличице приказују примењене ефекте
+	Thumbnail controls for all pointing devices	Контроле сличица за све показивачке уређаје
+	Refresh Sort Order	Освежи редослед сортирања
+	Metadata Display…	Приказ метаподатака…
+	Save Current View Preset	Сачувај тренутну унапред задату поставку приказа
+	Restore View Preset	Врати унапред задату поставку приказа
+	Project View Preset {n}	Унапред задата поставка приказа пројекта {n}
+	Freeform View Options…	Опције слободног приказа…
+	Media missing	Медији недостају
+	Unreadable	Нечитљиво
+	Open in Source Monitor	Отвори у монитору извора
+	Open in Timeline	Отвори на временској линији
+	New Sequence From Clip	Нова секвенца из клипа
+	Set Poster Frame	Постави постер кадар
+	Proxy	Прокси
+	Open in Place	Отвори на месту
+	Open in New Tab	Отвори у новој картици
+	Open in New Window	Отвори у новом прозору
+	{n} items	Ставки: {n}
+	Stack	Сложи
+	Unstack	Раздвоји
+	Clip Size	Величина клипа
+	Larger	Веће
+	Smaller	Мање
+	Align to Grid	Поравнај по мрежи
+	Reset to Grid	Врати на мрежу
+	Save Arrangement…	Сачувај распоред…
+	Restore Arrangement	Врати распоред
+	Delete Arrangement	Обриши распоред
+	Drop media here to create sequence.	Превуците медије овде да бисте направили секвенцу.
+	Double-click a sequence in the Project panel to open it here.	Двапут кликните на секвенцу у панелу пројекта да бисте је отворили овде.
+	Open Demo Project	Отвори демо пројекат
+	Insert and overwrite sequences as nests or individual clips	Уметни и пребриши секвенце као угнежђене или као појединачне клипове
+	Snap in Timeline (S)	Хватање на временској линији (S)
+	Caption track options	Опције траке титлова
+	Timeline Display Settings	Подешавања приказа временске линије
+	Show Video Thumbnails	Прикажи видео сличице
+	Head	Почетак
+	Head and Tail	Почетак и крај
+	Continuous	Непрекидно
+	Show Audio Waveform	Прикажи таласни облик звука
+	Expand All Tracks	Прошири све траке
+	Minimize All Tracks	Умањи све траке
+	Unrendered: should play back in real time	Није рендеровано: требало би да се репродукује у реалном времену
+	Unrendered: render to play back in real time	Није рендеровано: рендеруј за репродукцију у реалном времену
+	Rendered preview	Рендеровани преглед
+	✓ Enable	✓ Омогући
+	Unlink	Раздвоји везу
+	(Default)	(Подразумевано)
+	(RGB) Gamma	(RGB) Гама
+	(RGB) Input Black Level	(RGB) Улазни ниво црне
+	(RGB) Input White Level	(RGB) Улазни ниво беле
+	(RGB) Output Black Level	(RGB) Излазни ниво црне
+	(RGB) Output White Level	(RGB) Излазни ниво беле
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	10-битна црна тачка
+	10 Bit White Point	10-битна бела тачка
+	105mm Prime	Објектив 105 mm са фиксном жижном даљином
+	29.97 fps Drop-Frame	29,97 fps са испуштањем кадрова
+	29.97 fps Non Drop-Frame	29,97 fps без испуштања кадрова
+	35mm Prime	Објектив 35 mm са фиксном жижном даљином
+	3D Roll	3D ролање
+	3D Rotate	3D ротација
+	3D Spin	3D вртња
+	3D Spinback	3D вртња уназад
+	4-Color Gradient	Градијент у 4 боје
+	5.1 Media	5.1 медији
+	5.1 Mixdown Type	Тип 5.1 микса
+	50-300mm Zoom	Зум 50–300 mm
+	59.94 fps Drop-Frame	59,94 fps са испуштањем кадрова
+	59.94 fps Non Drop-Frame	59,94 fps без испуштања кадрова
+	ASC CDL	ASC CDL
+	Accessible color contrast	Приступачан контраст боја
+	Animate zoom, scrolling and menus	Анимирај зум, скроловање и меније
+	Action-Safe Margin	Маргина безбедна за радњу
+	Active Monitor	Активни монитор
+	Add	Додај
+	Add tracks automatically when editing source clips onto the Timeline	Аутоматски додај траке при уређивању изворних клипова на временској линији
+	Place files dropped onto the Timeline directly on the Timeline	Датотеке превучене на временску линију постављају се директно на временску линију
+	1 file	1 датотека
+	{n} files	Датотеке: {n}
+	Additional Scale	Додатна размера
+	Additive Dissolve	Адитивно претапање
+	Additive Dissolve (Legacy)	Адитивно претапање (застарело)
+	Adjust	Подеси
+	Advanced	Напредно
+	Aggressive	Агресивно
+	Align and Transform	Поравнање и трансформација
+	All lines	Све линије
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	Дозволи алату за избор да бира ролинг и померајуће скраћивање без тастера модификатора
+	Allow current tool to change trim type of previously selected edit point	Дозволи тренутном алату да промени тип скраћивања претходно изабране тачке измене
+	Allow duplicate media during project import	Дозволи дупле медије при увозу пројекта
+	Alpha Adjust	Подешавање алфе
+	Alpha Blurriness	Замућеност алфе
+	Alpha Channel	Алфа канал
+	Alpha Glow	Сјај алфе
+	Always import embedded CEA-708 closed captions with wide aspect.	Увек увези уграђене CEA-708 титлове за наглуве у широком формату
+	Always override audio tags	Увек замени ознаке звука
+	Ambience	Амбијент
+	Ambience Intensity	Интензитет амбијента
+	Ambience Light Color	Боја светла амбијента
+	Amount of Noise	Количина шума
+	Amount to Decolor	Количина десатурације
+	Amount to Tint	Количина тонирања
+	Amplifier	Појачавач
+	Amplify	Појачај
+	Amplitude	Амплитуда
+	Amplitude and Compression	Амплитуда и компресија
+	Analog	Аналогно
+	Analog Delay	Аналогно кашњење
+	Analyze all imported media to search for visuals or audio	Анализирај све увезене медије ради претраге по слици или звуку
+	Anamorphic	Анаморфно
+	Anchor	Сидро
+	Anchor Point	Тачка сидра
+	Angle	Угао
+	Animation	Анимација
+	Anti-aliasing Quality	Квалитет антиалијасинга
+	Anti-flicker Filter	Филтер против треперења
+	Antialiasing for Best Quality	Антиалијасинг за најбољи квалитет
+	Asymmetry	Асиметрија
+	At Startup	При покретању
+	At playback end, return to beginning when restarting playback	На крају репродукције врати на почетак при поновном покретању репродукције
+	Attempt to force hardware to document sample rate	Покушај да примораш хардвер на учестаност узорковања документа
+	Audio Codec	Аудио кодек
+	Audio Duration	Трајање звука
+	Audio Effects	Звучни ефекти
+	Audio Hardware	Аудио хардвер
+	Audio In Point	Улазна тачка звука
+	Audio Info	Информације о звуку
+	Audio Out Point	Излазна тачка звука
+	Audio Samples	Звучни узорци
+	Audio Time Units	Јединице времена звука
+	Audio Transition Default Duration	Подразумевано трајање звучног прелаза
+	Audio Transitions	Звучни прелази
+	Audio Usage	Употреба звука
+	Auto	Аутоматски
+	Auto Align	Аутоматско поравнање
+	Auto Reframe	Аутоматско прекадрирање
+	Auto Save	Аутоматско чување
+	Auto Save also saves the current project(s)	Аутоматско чување чува и тренутне пројекте
+	Auto-tag audio types in the timeline	Аутоматски означи типове звука на временској линији
+	Auto-transcribe all imported clips	Аутоматски транскрибуј све увезене клипове
+	Auto-transcribe only clips in sequences	Аутоматски транскрибуј само клипове у секвенцама
+	Automatch Time	Аутоматско усклађивање времена
+	Automatic Click Remover	Аутоматско уклањање пуцкетања
+	Automatically Hide Dependent Clips	Аутоматски сакриј зависне клипове
+	Automatically Save Every	Аутоматски чувај на сваких
+	Automatically delete cache files older than	Аутоматски бриши датотеке кеша старије од
+	Automatically delete oldest cache files when cache exceeds	Аутоматски бриши најстарије датотеке кеша када кеш премаши
+	Automatically refresh growing files	Аутоматски освежавај датотеке које расту
+	Automatically resume playback for growing files in Source Monitor	Аутоматски настави репродукцију за датотеке које расту у монитору извора
+	Automatically save projects	Аутоматски чувај пројекте
+	Automatically transcribe clips	Аутоматски транскрибуј клипове
+	Automation Keyframe Optimization	Оптимизација кључних кадрова аутоматизације
+	Background Color	Boja pozadine
+	Background Corner Radius	Полупречник угла позадине
+	Background Opacity	Прозирност позадине
+	Background Size	Величина позадине
+	Background fill	Попуна позадине
+	Balance	Баланс
+	Balanced Voice	Уравнотежен глас
+	Band 1	Опсег 1
+	Band 2	Опсег 2
+	Band 3	Опсег 3
+	Band 4	Опсег 4
+	Band 5	Опсег 5
+	Band Pass	Пропусник опсега
+	Band Slide	Клизање опсега
+	Band Stop	Заустављање опсега
+	Bandpass	Пропусник опсега
+	Barn Doors	Крилна врата
+	Basic	Основно
+	Basic 3D	Основни 3D
+	Basic Correction	Основна корекција
+	Bass	Басови
+	Behind	Иза
+	Bessel	Беселов
+	Bevel Alpha	Алфа искошења
+	Bevel join	Искошени спој
+	Binauralizer - Ambisonics	Бинаурализатор - амбисоник
+	Bins	Фасцикле
+	Black	Црна
+	Black & White	Црно-бело
+	Black Input Level	Улазни ниво црне
+	Black and white	Црно-бело
+	Black and white with crushed blacks and strong contrast	Црно-бело са сломљеним црним тоновима и јаким контрастом
+	Bleach Bypass	Заобилажење избељивања
+	Bleach-bypass style: desaturated with hard contrast	Стил заобилажења избељивања: десатурисано са тврдим контрастом
+	Blend	Мешање
+	Blend Mode	Режим мешања
+	Blend With Original	Мешање са оригиналом
+	Blending Mode	Режим мешања
+	Block Dissolve	Претапање блокова
+	Block Height	Висина блока
+	Block Motion	Покрет блокова
+	Block Size	Величина блока
+	Block Width	Ширина блока
+	Blocks	Блокови
+	Blue Blurriness	Замућеност плаве
+	Blue Curve	Крива плаве
+	Blue Offset	Померај плаве
+	Blue Power	Снага плаве
+	Blue Slope	Нагиб плаве
+	Blue-Blue	Плаво-плаво
+	Blue-Const	Плаво-константно
+	Blue-Green	Плаво-зелено
+	Blue-Red	Плаво-црвено
+	Blur & Sharpen	Замагљење и изоштравање
+	Blur Amount	Количина замагљења
+	Blur Angle	Угао замагљења
+	Blur Dimensions	Димензије замагљења
+	Blur Dissolve	Претапање замагљењем
+	Blur Layer	Замагљење слоја
+	Blur Length	Дужина замагљења
+	Blurriness	Замућеност
+	Bokeh Blur	Боке замагљење
+	Boost	Појачање
+	Border	Ивица
+	Border Color	Боја ивице
+	Border Width	Ширина ивице
+	Borders	Ивице
+	Bottom Center	Доле у средини
+	Bottom Left	Доле лево
+	Bottom Right	Доле десно
+	Bounce	Одскок
+	Branching	Гранање
+	Bright	Светло
+	Bright Air	Светао ваздух
+	Bright Studio	Светао студио
+	Brightness & Contrast	Осветљеност и контраст
+	British Stack	Британски стек
+	Brush Hardness	Тврдоћа четкице
+	Brush Opacity	Прозирност четкице
+	Brush Position	Положај четкице
+	Brush Size	Величина четкице
+	Brush Spacing (secs)	Размак четкице (сек)
+	Brush Strokes	Потези четкицом
+	Bubbles	Мехурићи
+	Bulge	Испупчење
+	Bulge Smoother	Углађивање испупчења
+	Bump Height	Висина избочине
+	Burn Alpha	Алфа прегоревања
+	Burn Chroma	Хрома прегоревања
+	Burn Color	Прегорела боја
+	Butt cap	Равни крај
+	Butterworth	Батервортов
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Кеширај резултате анализе за поновну употребу
+	Camera Angle	Угао камере
+	Camera Blur	Замагљење камере
+	Camera Shake	Дрмање камере
+	Capitalisation	Велика и мала слова
+	Cathedral	Катедрала
+	Cell Pattern	Узорак ћелија
+	Center Channel Pan	Паноа средишњег канала
+	Center Gradient	Централни градијент
+	Center Input	Средишњи улаз
+	Center Out	Из центра ка споља
+	Center Point (Latitude)	Средишња тачка (географска ширина)
+	Center Point (Longitude)	Средишња тачка (географска дужина)
+	Center Split	Средишња подела
+	Center of Sphere	Центар сфере
+	Cents	Центи
+	Change to Color	Промени у боју
+	Changes are copied in the background a moment after each edit. If Toma quits unexpectedly, they are offered the next time it starts.	Измене се у позадини копирају тренутак након сваке измене. Ако се Toma неочекивано затвори, биће понуђене при следећем покретању.
+	Channel	Канал
+	Channel Blur	Замагљење канала
+	Channel Mix	Мешање канала
+	Channel Mixer	Миксер канала
+	Chaos	Хаос
+	Chebyshev	Чебишевљев
+	Checker Wipe	Шаховско брисање
+	Checkerboard	Шаховска табла
+	Chinese	Кинески
+	Choke	Сужавање
+	Chorus	Хорус
+	Chorus/Flanger	Хорус/флејнџер
+	Chroma	Хрома
+	Chroma Leak	Цурење хроме
+	Chromatic Aberration (Blue)	Хроматска аберација (плава)
+	Chromatic Aberration (Green)	Хроматска аберација (зелена)
+	Chromatic Aberration (Red)	Хроматска аберација (црвена)
+	Cineon Converter	Cineon конвертор
+	Circle	Круг
+	Clarity	Јасноћа
+	Clean Combo	Чисти комбо
+	Clean Up Noisy Dialogue	Очисти шумни дијалог
+	Clear Muddiness	Уклони мутноћу
+	Client	Клијент
+	Clip	Клип
+	Clip Level	Ниво клиповања
+	Clipping	Клиповање
+	Clock Wipe	Кружно брисање
+	Clock Wipe (Legacy)	Кружно брисање (застарело)
+	Clockwise	У смеру казаљке на сату
+	Clone	Клонирај
+	Closed Captions	Титлови за наглуве
+	Color & Alpha	Боја и алфа
+	Color 1	Боја 1
+	Color 2	Боја 2
+	Color 3	Боја 3
+	Color 4	Боја 4
+	Color Balance	Баланс боја
+	Color Burn	Затамњивање боје
+	Color Channel	Канал боје
+	Color Correction	Корекција боје
+	Color Distortion	Изобличење боје
+	Color Dodge	Осветљавање боје
+	Color Emboss	Рељеф у боји
+	Color Key	Кеј боје
+	Color Pass	Пропуст боје
+	Color Replace	Замена боје
+	Color Space	Простор боја
+	Color Theme	Тема боја
+	Color To Leave	Боја која се задржава
+	Color Tolerance	Толеранција боје
+	Color Wheels & Match	Колорни точкови и усклађивање
+	Colorize	Колоризуј
+	Columns	Колоне
+	Comment	Коментар
+	Complexity	Сложеност
+	Composite In Back	Композит позади
+	Composite In Front	Композит испред
+	Composite Using	Композит помоћу
+	Composite on Original	Композит на оригиналу
+	Compound Blur	Сложено замагљење
+	Compression Before Clipping	Компресија пре клиповања
+	Constant Gain	Константно појачање
+	Constant Power	Константна снага
+	Conversion Type	Тип конверзије
+	Convolution Reverb	Конволуциони реверб
+	Cool Blue	Хладно плава
+	Cool, desaturated and punchy	Хладно, десатурисано и оштро
+	Core Width	Ширина језгра
+	Corner	Угао
+	Corner Pin	Угаони пин
+	Count	Број
+	Counter-clockwise	Супротно од смера казаљке на сату
+	Crash Recovery	Опоравак после пада
+	Crawl Left	Лазање улево
+	Crawl Right	Лазање удесно
+	Create folder for imported projects	Направи фасциклу за увезене пројекте
+	Creative	Креативно
+	Crop	Опсеци
+	Crop Less <-> Smooth More	Мање опсецања <-> више глаткоће
+	Cross Displacement	Унакрсно померање
+	Cross Dissolve	Унакрсно претапање
+	Cross Dissolve (Legacy)	Унакрсно претапање (застарело)
+	Cross Zoom	Унакрсни зум
+	Cross Zoom (Legacy)	Унакрсни зум (застарело)
+	Crossfade	Унакрсно утапање
+	Crossovers	Скретнице
+	Crystallize	Кристализација
+	Crystals	Кристали
+	Cube Spin	Ротација коцке
+	Curl Radius	Полупречник увијања
+	Current Time	Тренутно време
+	Cursor	Курсор
+	Curvature	Закривљеност
+	Curve	Крива
+	Curves	Криве
+	Custom	Прилагођено
+	Custom Color	Прилагођена боја
+	Cutoff	Гранична фреквенција
+	Cyan-teal shadows and warm highlights with a little more contrast	Цијан-зелене сенке и топла светла са нешто већим контрастом
+	Cycle (in Revolutions)	Циклус (у обртајима)
+	Cycle Evolution	Еволуција циклуса
+	Damping	Пригушење
+	Damping HF	Пригушење високих фреквенција
+	Damping LF	Пригушење ниских фреквенција
+	Dark	Тамно
+	Darken	Затамни
+	Darker Color	Тамнија боја
+	Date Created	Датум креирања
+	Date Modified	Датум измене
+	Day for night: darker, cooler and less saturated	Дан за ноћ: тамније, хладније и мање засићено
+	DeEsser	Де-есер
+	DeHummer	Уклањање брујања
+	DeNoise	Уклањање шума
+	DeReverb	Уклањање одјека
+	Decay	Опадање
+	Decay Time (RT60)	Време опадања (RT60)
+	Default Audio Tracks	Подразумеване звучне траке
+	Default Emoji font	Подразумевани фонт за емоџије
+	Default Media Scaling	Подразумевано скалирање медија
+	Default Output	Подразумевани излаз
+	Default closed caption font	Подразумевани фонт за титлове за наглуве
+	Default language	Подразумевани језик
+	Default paragraph direction	Подразумевани смер пасуса
+	Default subtitle and text font	Подразумевани фонт за титлове и текст
+	Delay	Кашњење
+	Delay 1	Кашњење 1
+	Delay 2	Кашњење 2
+	Delay 3	Кашњење 3
+	Delay 4	Кашњење 4
+	Delay and Echo	Кашњење и ехо
+	Delete files older than	Обриши датотеке старије од
+	Delete oldest files when the cache exceeds	Обриши најстарије датотеке кад кеш премаши
+	Delete…	Обриши…
+	Depth	Дубина
+	Desaturate	Десатурирај
+	Description	Опис
+	Detail Amplitude	Амплитуда детаља
+	Detail Level	Ниво детаља
+	Detailed Analysis	Детаљна анализа
+	Device Class	Класа уређаја
+	Dialogue	Дијалог
+	Diamond	Ромб
+	Difference	Разлика
+	Dimensions	Димензије
+	Dimmed	Пригушено
+	Dip to Black	Утапање у црно
+	Dip to Black (Legacy)	Утапање у црно (застарело)
+	Dip to Color	Утапање у боју
+	Dip to White	Утапање у бело
+	Dip to White (Legacy)	Утапање у бело (застарело)
+	Direction	Смер
+	Directional	Усмерено
+	Directional Blur	Усмерено замагљење
+	Directional Blur (Legacy)	Усмерено замагљење (застарело)
+	Disable video output when in the background	Искључи видео излаз када је програм у позадини
+	Disperse	Распрши
+	Displacement	Померање
+	Display Color Management	Управљање бојама екрана
+	Display Color Settings	Поставке боја екрана
+	Display out of sync indicators for unlinked clips	Прикажи индикаторе ван синхронизације за неповезане клипове
+	Dissolve	Претапање
+	Dissolve Blocks	Претапање блокова
+	Distance	Растојање
+	Distance to Image	Растојање до слике
+	Distort	Изобличи
+	Distortion	Дисторзија
+	Distortion Complexity	Сложеност дисторзије
+	Distortion Rate	Брзина дисторзије
+	Distortion Type	Тип дисторзије
+	Divide	Дељење
+	Do not delete cache files automatically	Не брише аутоматски датотеке кеша
+	Don't label speakers	Не означавај говорнике
+	Double-click	Двоструки клик
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Нацрт декодирања при смањеној резолуцији репродукције (H.264: брже, неки кадрови мање филтрирани)
+	Drive	Драјв
+	Drop Shadow	Сенка
+	Dry	Суво
+	Dry Out	Исушивање
+	Dry Up a Roomy Voice	Осуши одјекнути глас
+	Duck Deep Under Dialogue	Дубоко утишај испод дијалога
+	Duck Under Dialogue	Утишај испод дијалога
+	Duck Under Voice and Effects	Утишај испод гласа и ефеката
+	Ducking	Утишавање
+	Dutch	Холандски
+	Dynamic Link	Dynamic Link
+	Dynamics Processing	Обрада динамике
+	Early Reflections	Ране рефлексије
+	Earthquake	Земљотрес
+	Ease In and Out	Глатки улаз и излаз
+	Easing	Ублажавање
+	Echo	Ехо
+	Echo Glow	Сјај ехоа
+	Echo Operator	Оператор ехоа
+	Echo Time (seconds)	Време ехоа (секунде)
+	Echoes	Ехои
+	Edge Color	Боја ивице
+	Edge Feather	Умекшавање ивица
+	Edge Glow	Сјај ивица
+	Edge Sharpness	Оштрина ивица
+	Edge Softness	Мекоћа ивица
+	Edge Thickness	Debljina ivica
+	Edge Thin	Танке ивице
+	Edge Threshold	Праг ивица
+	Edge Type	Тип ивице
+	Edge Width	Ширина ивице
+	Elliptical	Елиптично
+	Emboss	Рељеф
+	Enable HSL Secondary	Укључи HSL секундарно
+	Enable External Video Output	Укључи спољашњи видео излаз
+	Enable ProRes hardware accelerated encoding, if available	Укључи ProRes хардверски убрзано кодирање, ако је доступно
+	Enable clip and XMP metadata linking	Укључи повезивање метаподатака клипа и XMP-а
+	Enable developer mode	Укључи развојни режим
+	Enable hardware accelerated decoding (requires restart)	Укључи хардверски убрзано декодирање (захтева поновно покретање)
+	Enable language auto-detection	Укључи аутоматско препознавање језика
+	Enable proxies	Укључи проксије
+	End Color	Крајња боја
+	End Point	Крајња тачка
+	End of Ramp	Крај рампе
+	Error	Грешка
+	Evolution	Еволуција
+	Evolution Options	Опције еволуције
+	Exciter Amount	Количина ексцитера
+	Exciter Mode	Режим ексцитера
+	Exclusion	Изузимање
+	Exponential Fade	Експоненцијално утапање
+	Extended Dynamic Range Monitoring	Праћење проширеног динамичког опсега
+	FFT Filter	FFT филтер
+	Fade	Утапање
+	Fade Out	Утапање на крају
+	Faded Matte	Избледели мат
+	Falloff	Опадање
+	Far Away	Далеко
+	Fast	Брзо
+	Faster Motion	Бржи покрет
+	Feedback	Повратна спрега
+	Feedback 1	Повратна спрега 1
+	Feedback 2	Повратна спрега 2
+	Feedback 3	Повратна спрега 3
+	Feedback 4	Повратна спрега 4
+	Feet + Frames 16mm	Стопе + кадрови 16 mm
+	Feet + Frames 35mm	Стопе + кадрови 35 mm
+	Female	Женски
+	File Size	Величина датотеке
+	Fill Background	Попуни позадину
+	Fill Color	Боја попуне
+	Fill Left with Right	Попуни лево десним
+	Fill Point	Тачка попуне
+	Fill Right with Left	Попуни десно левим
+	Fill Selector	Бирач попуне
+	Film Dissolve	Филмско претапање
+	Film Dissolve (Legacy)	Филмско претапање (застарело)
+	Film Roll	Филмска трака
+	Filter	Филтер
+	Filter Frequency	Фреквенција филтера
+	Filter Resonance	Резонанца филтера
+	Filter and EQ	Филтер и еквилајзер
+	Final Delay	Крајње кашњење
+	Find Edges	Пронађи ивице
+	Flanger	Флејнџер
+	Flare	Бљесак
+	Flare Brightness	Осветљеност бљеска
+	Flare Center	Центар бљеска
+	Flare Color	Боја бљеска
+	Flash	Блиц
+	Flicker	Треперење
+	Flickers	Треперења
+	Flip Motion	Преврнути покрет
+	Flip Over	Прекрени
+	Float	Лебдеће
+	Focus	Фокус
+	Focus Blur	Замагљење фокуса
+	Focus Point	Тачка фокуса
+	Focus Shape	Облик фокуса
+	Focus Size	Величина фокуса
+	Fold Motion	Савијени покрет
+	Foldback	Повратни ток
+	For color management parameters, go to the Settings tab in the Color Grading panel.	За параметре управљања бојама идите на картицу „Подешавања“ у панелу за градацију боја.
+	Format	Формат
+	Four Scopes (RGB, 8 bit)	Четири скопа (RGB, 8 бита)
+	Four Scopes (YUV, float, no clamp)	Четири скопа (YUV, покретни зарез, без ограничења)
+	Fractal Influence	Утицај фрактала
+	Fractal Type	Тип фрактала
+	Frame	Кадар
+	Frame Color	Боја оквира
+	Frame Count	Број кадрова
+	Frame Layout	Распоред кадра
+	Frame Rate	Брзина кадрова
+	Frame Width	Ширина оквира
+	Frame cache for monitors and thumbnails	Кеш кадрова за мониторе и сличице
+	Frames	Кадрови
+	Framing	Кадрирање
+	French	Француски
+	Frequency	Фреквенција
+	From	Од
+	From East	Са истока
+	From North	Са севера
+	From South	Са југа
+	From West	Са запада
+	From the Left	Са леве стране
+	From the Right	Са десне стране
+	Front + LFE	Предњи + LFE
+	Front + Rear	Предњи + задњи
+	Front + Rear + LFE	Предњи + задњи + LFE
+	Front Only	Само предњи
+	Fuzz	Фазз
+	GB	GB
+	Gamma	Гама
+	Gamma Correction	Korekcija game
+	Gamut Warning	Упозорење о гамуту
+	Gamut Warning Color	Боја упозорења о гамуту
+	Gap	Размак
+	Gap Color	Боја размака
+	Gaussian Blur	Гаусово замагљење
+	Gaussian Blur (Legacy)	Гаусово замагљење (застарело)
+	General	Опште
+	Generate	Генериши
+	Generate Timecode	Генериши тајмкод
+	Generate waveforms and conform audio using multithreading	Генериши таласне облике и усклади звук коришћењем више нити
+	Generate waveforms automatically during import	Аутоматски генериши таласне облике током увоза
+	German	Немачки
+	Ghosts	Духови
+	Glass	Стакло
+	Glint	Одсјај
+	Glitch	Глич
+	Glow	Сјај
+	Glow Brightness	Osvetljenost sjaja
+	Glow Color	Боја сјаја
+	Glow Only	Само сјај
+	Glow Radius	Полупречник сјаја
+	Glow Saturation	Засићеност сјаја
+	Glow Width	Ширина сјаја
+	Golden Hour	Златни час
+	Good	Добро
+	Gradient	Градијент
+	Gradient End	Крај градијента
+	Gradient Layer	Слој градијента
+	Gradient Placement	Смештај градијента
+	Gradient Scatter	Расипање градијента
+	Gradient Shape	Облик градијента
+	Gradient Start	Почетак градијента
+	Gradient Wipe	Градијентно брисање
+	Gradient Wipe (Legacy)	Градијентно брисање (застарело)
+	Grain Size	Величина зрна
+	Graphic Equalizer (10 Bands)	Графички еквилајзер (10 опсега)
+	Graphic Equalizer (20 Bands)	Графички еквилајзер (20 опсега)
+	Graphic Equalizer (30 Bands)	Графички еквилајзер (30 опсега)
+	Graphics	Графика
+	Green Blurriness	Замућеност зелене
+	Green Curve	Крива зелене
+	Green Offset	Померај зелене
+	Green Power	Снага зелене
+	Green Slope	Нагиб зелене
+	Green-Blue	Зелено-плаво
+	Green-Const	Зелено-константно
+	Green-Green	Зелено-зелено
+	Green-Red	Зелено-црвено
+	Grid	Мрежа
+	Grow	Расте
+	Growing Files	Датотеке које расту
+	Grunge	Гранџ
+	Grunge & Distort	Гранџ и изобличење
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	Бела боја графике у HDR-у (нити)
+	HLS Vectorscope + Histogram	HLS векторскоп + хистограм
+	HSL Secondary	HSL секундарно
+	Hard	Тврдо
+	Hard Clip	Тврдо клиповање
+	Hard Light	Тврдо светло
+	Hard Limiter	Тврди лимитер
+	Hard Mix	Тврдо мешање
+	Hardware decoding	Хардверско декодирање
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and Toma's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Хардверско декодирање: „Аутоматски“ користи системски видео декодер (VideoToolbox на macOS-у, Media Foundation на Windows-у, VA-API или NVDEC за H.264 и HEVC на Linux-у) за токове које подржава, а сопствени декодер програма Toma за све остало или ако хардвер откаже. Већ отворени медији задржавају свој декодер док се поново не отворе.
+	Head Size	Величина главе
+	Heart	Срце
+	Height	Висина
+	Hexagon	Шестоугао
+	Hide Back Face	Сакриј задњу страну
+	Hide Toma	Сакриј Toma
+	Hide Others	Сакриј остале
+	High	Високо
+	High Cutoff	Горња гранична фреквенција
+	High Frequency Cut	Одсецање високих фреквенција
+	High Frequency Damping	Пригушење високих фреквенција
+	High Pass	Високопропусни филтер
+	High Shelf	Високи полични филтер
+	High Shelf Gain	Појачање високог поличног филтера
+	High contrast with held highlights and deep shadows	Висок контраст са задржаним светлима и дубоким сенкама
+	Highlight	Светла места
+	Highlight Blue Balance	Плави баланс светлих делова
+	Highlight Brightness	Осветљеност светлих делова
+	Highlight Color	Боја осветљења
+	Highlight Green Balance	Зелени баланс светлих делова
+	Highlight Red Balance	Црвени баланс светлих делова
+	Highlight Rolloff	Омекшање светлих делова
+	Highlight Threshold	Праг светлих делова
+	Highlight Tint	Нијанса светлих делова
+	Highlights Lightness	Светлина светлих делова
+	Highpass	Високопропусни филтер
+	Hindi	Хинди
+	Hindi digits	Хинди цифре
+	Horizontal 16:9	Хоризонтално 16:9
+	Horizontal Alignment	Хоризонтално поравнање
+	Horizontal Blocks	Хоризонтални блокови
+	Horizontal Decentering	Хоризонтално декадрирање
+	Horizontal Displacement	Хоризонтално померање
+	Horizontal Flip	Хоризонтално окретање
+	Horizontal Margin	Хоризонтална маргина
+	Horizontal and Vertical	Хоризонтално и вертикално
+	Hue Center	Центар нијансе
+	Hue Tolerance	Толеранција нијансе
+	I/O Buffer Size	Величина У/И бафера
+	Ignore Alpha	Игнориши алфу
+	Image Control	Контрола слике
+	Immersive Video	Имерзивни видео
+	Import numbered stills as image sequences	Увези нумерисане фотографије као низове слика
+	Impulse	Импулс
+	In a Room	У соби
+	In the Media Cache	У кешу медија
+	In the project	У пројекту
+	In/Out Duration	Трајање између улазне и излазне тачке
+	Include captions on import	Укључи титлове при увозу
+	Incoming	Долазно
+	Indeterminate Media Timebase	Неодређена временска база медија
+	Initial Delay	Почетно кашњење
+	Inner	Унутрашњи
+	Inner Radius	Унутрашњи полупречник
+	Input Boost	Појачање улаза
+	Inset	Увлачење
+	Inside	Унутра
+	Inside Color	Боја унутра
+	Inter	Inter
+	Interior Room Tone	Тон унутрашње просторије
+	Internal Black Point	Унутрашња црна тачка
+	Internal White Point	Унутрашња бела тачка
+	Interpolation	Интерполација
+	Intersect	Пресек
+	Inverse Falloff	Обрнуто слабљење
+	Invert	Инвертуј
+	Invert Alpha	Инвертуј алфу
+	Invert Blur	Инвертуј замагљење
+	Invert Fill	Инвертуј попуну
+	Invert Gradient	Инвертуј градијент
+	Invert Left	Инвертуј лево
+	Invert Right	Инвертуј десно
+	Iris	Ирис
+	Iris Box	Ирис правоугаоник
+	Iris Cross	Ирис крст
+	Iris Diamond	Ирис ромб
+	Iris Radius	Полупречник ириса
+	Iris Rotation	Ротација ириса
+	Iris Round	Ирис круг
+	Iris Shape	Облик ириса
+	Italian	Италијански
+	Japanese	Јапански
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Споји преко пресека
+	Ripple Trim In	Померајуће скраћивање почетка
+	Ripple Trim Out	Померајуће скраћивање краја
+	Roll Edit	Ролинг измена
+	Trim In	Скрати почетак
+	Trim Out	Скрати крај
+	Kaleidoscope	Калејдоскоп
+	Keep a recovery copy of unsaved changes	Чувај резервну копију несачуваних промена
+	Key Color	Кључна боја
+	Keying	Кеинг
+	Korean	Корејски
+	Label Defaults	Подразумеване ознаке
+	Label speakers	Означи говорнике
+	Labels	Ознаке
+	Large Hall	Велика сала
+	Large Trim Offset	Велики померај скраћивања
+	Large Volume Adjustment	Велика промена јачине звука
+	Latch	Задржавање
+	Layer Name	Назив слоја
+	Layers	Слојеви
+	Leave Color	Остави боју
+	Left - Left	Лево - лево
+	Left - Right	Лево - десно
+	Left channel to device output	Леви канал на излаз уређаја
+	Left to Right	Слева надесно
+	Left to right	Слева надесно
+	Legacy	Застарело
+	Length	Дужина
+	Lens Blur	Замагљење објектива
+	Lens Distortion	Изобличење објектива
+	Lens Flare	Одсјај објектива
+	Lens Type	Тип објектива
+	Level 1	Ниво 1
+	Level 2	Ниво 2
+	Level 3	Ниво 3
+	Level 4	Ниво 4
+	Levels	Нивои
+	Lifted blacks, softer contrast, muted colour	Подигнуте црне, блажи контраст, пригушене боје
+	Light 1	Светло 1
+	Light 2	Светло 2
+	Light 3	Светло 3
+	Light 4	Светло 4
+	Light 5	Светло 5
+	Light Angle	Угао светла
+	Light Color	Боја светла
+	Light Intensity	Intenzitet svetla
+	Light Leak	Цурење светла
+	Light Leaks	Цурења светла
+	Light Sweep	Преливање светла
+	Light Type	Тип светла
+	Lighten	Осветли
+	Lighter Color	Светлија боја
+	Lighting Effects	Efekti osvetljenja
+	Lightning	Муња
+	Lights & Blurs	Светла и замагљења
+	Lights & Glows	Светла и сјај
+	Line Thickness	Дебљина линије
+	Linear Burn	Линеарно прегоревање
+	Linear Dodge (Add)	Linearno posvetljivanje (sabiranje)
+	Linear Light	Линеарно светло
+	Linear Ramp	Линеарна рампа
+	Linear Wipe	Линеарно брисање
+	Linear Wipe (Legacy)	Линеарно брисање (застарело)
+	Linear keyframe thinning	Линеарно проређивање кључних кадрова
+	Linear to Log	Линеарно у лог
+	Liquid Distortion	Течно изобличење
+	Local Projects	Локални пројекти
+	Location	Локација
+	Log Note	Белешка у дневнику
+	Log to Linear	Лог у линеарно
+	Log to Log	Лог у лог
+	Logo Cutout	Исецање логотипа
+	Long Shadow	Дуга сенка
+	Look-Ahead Time	Време унапред
+	Loudness	Јачина звука (гласноћа)
+	Loudness Maximizer	Максимизатор гласноће
+	Loudness Meter	Мерач гласноће
+	Louver	Ламеле
+	Low	Ниско
+	Low Frequency Cut	Одсецање ниских фреквенција
+	Low Pass	Нископропусни филтер
+	Low Shelf	Ниски полични филтер
+	Low Shelf Gain	Појачање ниског поличног филтера
+	Lower Left	Доле лево
+	Lower Right	Доле десно
+	Lowpass	Нископропусни филтер
+	Luma	Лума
+	Luma Curve	Лума крива
+	Luma Fade	Лума претапање
+	Luma Key	Лума кеј
+	Luma Source	Извор луме
+	Luma and Chroma	Лума и хрома
+	Color Grading Presets	Унапред задате поставке градације боја
+	Luminance	Луминанса
+	Luminance Threshold	Праг луминансе
+	Luminosity	Луминозност
+	MB	MB
+	Magenta	Магента
+	Magnify	Увећање
+	Magnify (Legacy)	Увећање (застарело)
+	Maintain pitch while shuttling	Задржи висину тона при премотавању
+	Major Radius	Велики полупречник
+	Male	Мушки
+	Mango	Манго
+	Map Black To	Мапирај црну на
+	Map White To	Мапирај белу на
+	Maps full-range levels into 16–235 (video range) with a luma curve	Пресликава пуне нивое у опсег 16–235 (видео опсег) помоћу криве луме
+	Mask Only	Само маска
+	Master Amplitude	Главна амплитуда
+	Mastering	Мастеринг
+	Match frame sets in point	Поклопи почетну тачку скупа кадрова
+	Matte	Мат
+	Matte Alpha	Мат алфа
+	Matte Cleanup	Чишћење мата
+	Matte Generation	Генерисање мата
+	Matte Luma	Мат лума
+	Maximum	Максимум
+	Maximum Amplitude	Максимална амплитуда
+	Maximum Block Size	Максимална величина блока
+	Maximum Blur	Максимално замагљење
+	Maximum Project Versions	Максималан број верзија пројекта
+	Maximum Reduction	Максимално смањење
+	Maximum Scale	Максимална размера
+	Media	Медији
+	Media Analysis	Анализа медија
+	Media Analysis & Transcription	Анализа медија и транскрипција
+	Media Cache	Кеш медија
+	Media Cache Database	База података кеша медија
+	Media Cache Files	Датотеке кеша медија
+	Media Cache Management	Управљање кешом медија
+	Media Duration	Трајање медија
+	Media End	Крај медија
+	Media Time	Време медија
+	Media Timecode	Тајмкод медија
+	Media Type	Тип медија
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Анализа медија и транскрипције биће кеширане у фасцикли кеша медија. Поновна анализа неће бити потребна ако се медији увезу у други пројекат на овом рачунару.
+	Median	Медијана
+	Medium Room	Средња соба
+	Memory	Меморија
+	Metadata & Timecode Burn-in	Метаподаци и тајмкод у слици
+	Method	Метод
+	Metrics Kerning	Метричко кернирање
+	Mid	Средње
+	Mid Point	Средња тачка
+	Midtone Blue Balance	Плави баланс средњих тонова
+	Midtone Green Balance	Зелени баланс средњих тонова
+	Midtone Red Balance	Црвени баланс средњих тонова
+	Midtones Lightness	Светлина средњих тонова
+	Minimum	Минимум
+	Minimum time	Минимално време
+	Minimum time interval thinning	Проређивање по минималном временском интервалу
+	Minor Radius	Мали полупречник
+	Mirror	Огледало
+	Mirror Alternate	Наизменично огледало
+	Missing font replacement	Замена фонта који недостаје
+	Miter join	Оштар спој
+	Miter limit	Ограничење оштрог споја
+	Mixed Crystals	Мешани кристали
+	Mode	Режим
+	Modern High Gain	Модерно високо појачање
+	Modulation	Модулација
+	Modulation Rate	Брзина модулације
+	Mono Media	Моно медији
+	Monochrome	Монохромно
+	Monochrome toned cyan-blue	Монохромно тонирано цијан-плаво
+	Monochrome toned warm brown	Монохромно тонирано топло браон
+	Monoscopic	Моноскопски
+	Monospace only	Само моноспејс
+	More colour in the less saturated areas	Више боје у мање засићеним деловима
+	Morph Cut	Морф рез
+	Mosaic	Мозаик
+	Mosaic (Legacy)	Мозаик (застарело)
+	Motion Blur	Замагљење покрета
+	Motion Camera	Камера покрета
+	Motion Preset	Унапред задат покрет
+	Motion Tween	Твин покрета
+	Move	Премести
+	Movie	Филм
+	Movie (audio and video)	Филм (звук и видео)
+	Multiband Compressor	Вишеопсежни компресор
+	Multichannel Mono Media	Вишеканални моно медији
+	Multiply	Множење
+	Multitap Delay	Вишеструко кашњење
+	Music	Музика
+	Mute input during timeline recording	Искључи звук улаза током снимања на временској линији
+	Name	Назив
+	Narrow	Узак
+	Neon Color	Неонска боја
+	Neon Wipe	Неонско брисање
+	Next to original media files	Поред оригиналних медијских датотека
+	Night	Ноћ
+	No Motion	Без покрета
+	No Scroll	Без скроловања
+	No plugins are installed. Changes will take effect the next time you start Toma.	Није инсталиран ниједан додатак. Промене ће ступити на снагу при следећем покретању програма Toma.
+	Noise	Шум
+	Noise & Grain	Шум и зрно
+	Noise (Legacy)	Шум (застарело)
+	Noise Level	Ниво шума
+	Noise Reduction/Restoration	Редукција/рестаурација шума
+	Noise Type	Врста шума
+	Non-Additive Dissolve	Неадитивно претапање
+	Normal	Нормално
+	Notch 1	Нотч 1
+	Notch 2	Нотч 2
+	Notch 3	Нотч 3
+	Notch 4	Нотч 4
+	Notch 5	Нотч 5
+	Notch 6	Нотч 6
+	Notch Filter	Нотч филтер
+	Notch Width	Ширина нотча
+	Number Of Echoes	Број ехо ефеката
+	Number of Harmonics	Број хармоника
+	Obsolete	Превазиђено
+	Octagon	Осмоугао
+	Offset	Померај
+	Offset (Turbulence)	Померај (турбуленција)
+	Offset From	Померај од
+	Offset To	Померај до
+	Omni	Свесмерно
+	On	Укључено
+	On Original Image	На оригиналној слици
+	On Transparent	На провидној позадини
+	Open Air	На отвореном
+	Open Most Recent	Отвори најновије
+	Open in new window	Отвори у новом прозору
+	Open in place	Отвори на месту
+	Open new tab	Отвори нову картицу
+	Opens up the shadows	Отвара сенке
+	Order	Редослед
+	Orientation	Оријентација
+	Outer	Спољашњи
+	Outgoing	Одлазно
+	Output	Излаз
+	Output Mapping	Мапирање излаза
+	Outside	Споља
+	Outside Color	Боја споља
+	Overflow	Прекорачење
+	Overlay	Прекривање
+	Overshoot	Прескок
+	Page Peel	Одљуштење странице
+	Page Scroll	Скроловање странице
+	Page Turn	Окретање странице
+	Paint Bucket	Кантица са бојом
+	Paint On Black	Фарбање на црној
+	Paint On Original Image	Фарбање на оригиналној слици
+	Paint On Transparent	Фарбање на провидној позадини
+	Paint On White	Фарбање на белој
+	Paint Style	Стил фарбања
+	Paint Surface	Површина за фарбање
+	Pan (Y Axis)	Паноа (Y оса)
+	Panel Wipe	Брисање панела
+	Panels	Панели
+	Panner - Ambisonics	Панер - амбисоник
+	Parade	Парада
+	Parade (RGB)	Парада (RGB)
+	Parametric Equalizer	Параметарски еквилајзер
+	Passband Ripple	Таласање пропусног опсега
+	Path	Путања
+	Path Points	Тачке путање
+	Pause Media Encoder queue during playback	Паузирај ред Media Encoder-а током репродукције
+	Peak Frequency	Фреквенција врха
+	Peak Gain	Појачање врха
+	Pedestal	Постоље
+	Pentagon	Петоугао
+	Per line	По линији
+	Percent Blur	Проценат замагљења
+	Perspective	Перспектива
+	Phase Difference	Разлика у фази
+	Phaser	Фејзер
+	Phone Call	Телефонски позив
+	Phosphor	Фосфор
+	Phosphor Color	Боја фосфора
+	Photocopy	Фотокопија
+	Photocopy Color	Боја фотокопије
+	Pillow	Јастук
+	Pin All	Закачи све
+	Pin Horizontal	Закачи хоризонтално
+	Pin Light	Светло иглице
+	Pin Vertical	Закачи вертикално
+	Pinning	Закачивање
+	Pitch Shifter	Померање висине тона
+	Plate	Плоча
+	Plateau Wipe	Брисање платоа
+	Plateaus	Платои
+	Plates	Плоче
+	Play after rendering previews	Репродукуј након рендеровања прегледа
+	Play audio while scrubbing in Source and Program Monitors	Репродукуј звук при превлачењу у мониторима извора и програма
+	Playback	Репродукција
+	Playhead position determines trim monitor loop playback	Положај маркера репродукције одређује петљу монитора за скраћивање
+	Plugins	Додаци
+	Podcast Voice	Глас за подкаст
+	Point 1	Тачка 1
+	Point 1 Color	Боја тачке 1
+	Point 1 Latitude	Географска ширина тачке 1
+	Point 1 Longitude	Географска дужина тачке 1
+	Point 2	Тачка 2
+	Point 2 Color	Боја тачке 2
+	Point 2 Latitude	Географска ширина тачке 2
+	Point 2 Longitude	Географска дужина тачке 2
+	Point 3	Тачка 3
+	Point 3 Color	Боја тачке 3
+	Point 3 Latitude	Географска ширина тачке 3
+	Point 3 Longitude	Географска дужина тачке 3
+	Point 4	Тачка 4
+	Point 5	Тачка 5
+	Point 6	Тачка 6
+	Point 7	Тачка 7
+	Point 8	Тачка 8
+	Points	Тачке
+	Policy	Смернице
+	Pop Motion	Покрет у кадровима
+	Portuguese	Португалски
+	Position & Rotation	Положај и ротација
+	Position Amount	Количина померања
+	Position, Scale & Rotation	Положај, размера и ротација
+	Position, Scale, Rotation	Положај, размера, ротација
+	Posterize	Постеризација
+	Posterize Time	Постеризација времена
+	Pre-Delay	Претходно кашњење
+	Prefix	Префикс
+	Presence Lift	Подизање присутности
+	Preserve Luminosity	Očuvaj osvetljenje
+	Preserve Scale	Очувај размеру
+	ProcAmp	ProcAmp
+	Projecting cap	Избочен крај
+	Projects	Пројекти
+	Pull Motion	Покрет повлачења
+	Pulls highlights and whites down	Спушта светла места и беле тонове
+	Push	Гурање
+	Push (Legacy)	Гурање (застарело)
+	Q	Q
+	RAM reserved for other applications	RAM резервисан за друге апликације
+	RGB	RGB
+	RGB Split	RGB раздвајање
+	RGB-White	RGB-бело
+	Radial	Радијално
+	Radial Blur	Радијално замућење
+	Radial Ramp	Радијални прелаз
+	Radial Wipe	Радијално брисање
+	Radial Wipe (Legacy)	Радијално брисање (застарело)
+	Radio Announcer	Радио спикер
+	Radio Voice	Радио глас
+	Radius	Полупречник
+	Ramp	Прелаз
+	Ramp Shape	Облик прелаза
+	Random	Насумично
+	Random Seed	Насумично семе
+	Range	Опсег
+	Ray	Зрак
+	Ray Color	Боја зрака
+	Ray Length	Дужина зрака
+	Rays	Зраци
+	Rays Only	Само зраци
+	Read	Читање
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Замућеност црвене
+	Red Curve	Крива црвене
+	Red Offset	Померај црвене
+	Red Power	Снага црвене
+	Red Slope	Нагиб црвене
+	Red-Blue	Црвена-плава
+	Red-Const	Црвена-константа
+	Red-Green	Црвена-зелена
+	Red-Red	Црвена-црвена
+	Reduce Axis	Смањи осу
+	Reduce Interlace Flicker	Смањи треперење при преплитању
+	Reflected	Рефлектовано
+	Reflection Angle	Угао одраза
+	Reflection Center	Центар одраза
+	Refraction	Прекламање
+	Reframe Offset	Померај прекадрирања
+	Reframe Zoom	Зум прекадрирања
+	Refresh growing Files Every	Освежавај датотеке које расту сваких
+	Relaxed	Опуштено
+	Release Time	Време отпуштања
+	Relief	Рељеф
+	Remaining	Преостало
+	Remove Fringe	Уклони ивицу
+	Render Edit in Audition files to:	Рендеруј Edit in Audition датотеке у:
+	Render audio when rendering video	Рендеруј аудио приликом рендеровања видеа
+	Repair	Поправи
+	Repeat Edge Pixels	Понови пикселе ивице
+	Replace Color	Замени боју
+	Replace With Clip From Source Monitor	Замени клипом из монитора извора
+	Replicate	Реплицирај
+	Responsive Design - Position	Респонзивни дизајн – положај
+	Responsive Design - Time	Респонзивни дизајн – време
+	Restore open sequences when opening projects	Обнови отворене секвенце при отварању пројеката
+	Result	Резултат
+	Retro	Ретро
+	Reveal Nested Sequence	Прикажи угнежђену секвенцу
+	Reveal Original Image	Прикажи оригиналну слику
+	Reveal in Project	Прикажи у пројекту
+	Reverb Amount	Количина реверберације
+	Reverse	Обрнуто
+	Right - Left	Десно – лево
+	Right - Right	Десно – десно
+	Right channel to device output	Десни канал на излаз уређаја
+	Right to left	Здесна налево
+	Ripple trim adds edits to keep both sides of trim in sync	Рипл тримовање додаје резове да обе стране тримовања остану синхронизоване
+	Roll (Z Axis)	Ротација (Z оса)
+	Room Size	Величина просторије
+	Rotation Amount	Количина ротације
+	Roughen	Нарушавање
+	Roughen Color	Боја нарушавања
+	Roughen Edges	Нарушавање ивица
+	Round cap	Заобљени крај
+	Round join	Заобљени спој
+	Rounded Crop	Заобљено опсецање
+	Rows	Редови
+	Russian	Руски
+	Rusty	Зарђало
+	Rusty Color	Боја рђе
+	SFX	SFX
+	Sample Rate	Фреквенција узорковања
+	Saturation at 50 %	Засићење на 50 %
+	Save .cfa and .pek media cache files next to original media files when possible	Сачувај .cfa и .pek датотеке кеша медија поред оригиналних медијских датотека када је могуће
+	Scale (Degrees)	Размера (степени)
+	Scale Amount	Количина размере
+	Scale From	Размера од
+	Scale Height	Висина размере
+	Scale Match	Усклађивање размере
+	Scale To	Размера до
+	Scale Width	Ширина размере
+	Scale to frame size	Скалирај на величину кадра
+	Scan Lines	Линије скенирања
+	Scene	Сцена
+	Scientific Filter	Научни филтер
+	Scratch disk location for Captured Audio	Локација радног диска за снимљени аудио
+	Screen	Екран
+	Seconds	Секунде
+	Segments	Сегменти
+	Semi-tones	Полутонови
+	Sequence Name	Назив секвенце
+	Sequence Timecode	Тајмкод секвенце
+	Set focus on the Timeline when performing Insert/Overwrite edits	Пребаци фокус на временску линију при извођењу Insert/Overwrite монтаже
+	Set to frame size	Постави на величину кадра
+	Setting	Подешавање
+	Settings	Подешавања
+	Shadow Angle	Угао сенке
+	Shadow Blue Balance	Плави баланс сенке
+	Shadow Blur	Замућење сенке
+	Shadow Color	Боја сенке
+	Shadow Distance	Растојање сенке
+	Shadow Green Balance	Зелени баланс сенке
+	Shadow Only	Само сенка
+	Shadow Opacity	Непрозирност сенке
+	Shadow Red Balance	Црвени баланс сенке
+	Shadow Size	Величина сенке
+	Shadow Tint	Нијанса сенке
+	Shadows Lightness	Светлина сенки
+	Shake	Тресење
+	Shape Dissolve	Растварање облика
+	Shape Flow	Проток облика
+	Shape Size	Величина облика
+	Shapes	Облици
+	Shard Size	Величина крхотина
+	Sharp Colors	Оштре боје
+	Sharpen Amount	Količina izoštravanja
+	Shift Center To	Помери центар на
+	Shift clips that overlap trim point during ripple trimming	Помери клипове који се преклапају са тачком тримовања током рипл тримовања
+	Shot	Снимак
+	Show "Project:" and "Bin:" in Project panel tab	Прикажи „Project:“ и „Bin:“ на језичку панела пројекта
+	Show Clip Mismatch Warning dialog	Прикажи дијалог упозорења о неусклађености клипа
+	Show Event Indicator	Прикажи индикатор догађаја
+	Show Focus Area	Прикажи област фокуса
+	Show Home	Прикажи почетну страницу
+	Show Mask Tracker Preview	Прикажи праћење маске (преглед)
+	Show Only Noise	Прикажи само шум
+	Show Open Dialog	Прикажи дијалог за отварање
+	Show Project Load Error Dialog	Прикажи дијалог о грешци учитавања пројекта
+	Show Rich Tool Tips	Прикажи детаљне описе алатки
+	Show Tool Tips	Прикажи описе алатки
+	Show Workspace Reset Warning dialog on double click	Прикажи дијалог упозорења о ресетовању радног простора при двоструком клику
+	Show system compatibility issues at startup	Прикажи проблеме са компатибилношћу система при покретању
+	Shrink	Скупи
+	Shutter Angle	Угао бленде
+	Similarity	Сличност
+	Simple Notch Filter	Једноставан notch филтер
+	Simple Parametric EQ	Једноставан параметарски еквилајзер
+	Simple Text	Једноставан текст
+	Single-band Compressor	Једнопојасни компресор
+	Sinusoidal	Синусоидно
+	Skew	Нагиб (искошење)
+	Skew Axis	Оса искошења
+	Slats	Ламеле
+	Slice	Кришка
+	Slices	Кришке
+	Slide	Клизање
+	Slide (Legacy)	Клизање (застарело)
+	Slope	Нагиб
+	Slow	Споро
+	Slower Motion	Спорији покрет
+	Small Room	Мала просторија
+	Smart Limit	Паметно ограничење
+	Smart Tools	Паметне алатке
+	Smart quotes	Паметни наводници
+	Smooth	Глатко
+	Smooth Motion	Глатки покрет
+	Smooth Scroll	Глатко скроловање
+	Smoothness	Глаткоћа
+	Snap playhead in Timeline when Snap is enabled	Прилепи показивач репродукције на временској линији када је лепљење укључено
+	Soft	Меко
+	Soft Clamp	Меко ограничавање
+	Soft Edges (Best Quality)	Меке ивице (најбољи квалитет)
+	Soft Light	Меко светло
+	Soft Wipe	Меко брисање
+	Soften Harshness	Ублажи оштрину
+	Softness	Мекоћа
+	Solarize	Соларизација
+	Solid Colors	Једнобојне боје
+	Source Point	Изворна тачка
+	Source Text	Изворни текст
+	Spacer	Размакница
+	Spanish	Шпански
+	Speaker Angle	Угао звучника
+	Speaker Labeling	Означавање говорника
+	Special	Посебно
+	Special Effects	Специјални ефекти
+	Speech model	Модел говора
+	Speed	Брзина
+	Spherize	Сферизација
+	Spiky	Шиљасто
+	Spill	Прелив боје
+	Spill Suppression	Потискивање прелива
+	Spin	Вртење
+	Spin Direction	Смер вртења
+	Spin Motion	Вртећи покрет
+	Split	Подели
+	Split (Legacy)	Подели (застарело)
+	Spotlight	Рефлектор
+	Spread	Ширење
+	Spring Motion	Еластични покрет
+	Square	Квадрат
+	Square (Width Only)	Квадрат (само ширина)
+	Square 1:1	Квадрат 1:1
+	Stabilization	Стабилизација
+	Stabilize Only	Само стабилизуј
+	Stabilize, Crop	Стабилизуј, исеци
+	Stabilize, Crop, Auto-scale	Стабилизуј, исеци, аутоматски скалирај
+	Stabilize, Synthesize Edges	Стабилизуј, синтетизуј ивице
+	Stages	Степени
+	Star	Звезда
+	Star Wipe	Брисање у облику звезде
+	Start Angle	Почетни угао
+	Start Color	Почетна боја
+	Start Point	Почетна тачка
+	Start at 0	Почни од 0
+	Start at 1	Почни од 1
+	Start of Ramp	Почетак прелаза
+	Start with an Empty Project	Почни са празним пројектом
+	Starting Intensity	Почетни интензитет
+	Static Plates	Статичне плоче
+	Step forward/back many	Корак унапред/уназад (више)
+	Stereo Expand	Стерео проширење
+	Stereo Expander	Стерео проширивач
+	Stereo Imagery	Стерео слика
+	Stereo Media	Стерео медији
+	Stereo Phasing	Стерео фазирање
+	Stereoscopic - Over/Under	Стереоскопски – горе/доле
+	Stereoscopic - Side by Side	Стереоскопски – једно поред другог
+	Still	Мирна слика
+	Still Image Default Duration	Подразумевано трајање мирне слике
+	Stone Church	Камена црква
+	Stopband Attenuation	Слабљење у непропусном опсегу
+	Straight Color	Права боја
+	Strength	Јачина
+	Stretch	Развуци
+	Stretch Gradient to Fit	Развуци градијент да стане
+	Stretch Map to Fit	Развуци мапу да стане
+	Stretch Width or Height	Развуци ширину или висину
+	Stretch Wipe	Развучено брисање
+	Stretch to Fit Frame	Развуци да стане у кадар
+	Stripe	Пруга
+	Stripes	Пруге
+	Strobe Color	Боја стробоскопа
+	Strobe Duration (secs)	Трајање стробоскопа (сек.)
+	Strobe Light	Стробоскопско светло
+	Strobe Period (secs)	Период стробоскопа (сек.)
+	Stroke 2 Color	Боја потеза 2
+	Stroke 2 Type	Тип потеза 2
+	Stroke 2 Width	Ширина потеза 2
+	Stroke Angle	Угао потеза
+	Stroke Color	Боја потеза
+	Stroke Density	Густина потеза
+	Stroke Length	Дужина потеза
+	Stroke Length (secs)	Дужина потеза (сек.)
+	Stroke Only	Само потез
+	Stroke Randomness	Насумичност потеза
+	Stroke Type	Тип потеза
+	Stroke Width	Ширина потеза
+	Stroke line cap	Завршетак линије потеза
+	Stroke line join	Спој линије потеза
+	Studio Reverb	Студијска реверберација
+	Stylize	Стилизуј
+	Subclip End	Крај подклипа
+	Subclip Start	Почетак подклипа
+	Subspace Warp	Subspace Warp
+	Subtitle	Титл
+	Subtract	Одузми
+	Sum multichannel outputs to mono in Source Monitor	Сабери вишеканалне излазе у моно у монитору извора
+	Super Narrow	Супер узак
+	Surface Gloss	Сјај површине
+	Surface Material	Материјал површине
+	Surround Reverb	Surround реверберација
+	Swap	Замени
+	Swap Channels	Замени канале
+	Swivel	Окретање
+	Synthetic	Синтетички
+	TV Power	TV укључивање
+	Tape	Трака
+	Tape Name	Назив траке
+	Tape/Tube	Трака/цев
+	Target Aspect	Циљна размера
+	Target Color	Циљна боја
+	Target Field of View	Циљно видно поље
+	Target Loudness	Циљна гласноћа
+	Teal & Orange	Тиркизно и наранџасто
+	Telephone	Телефон
+	Teletext	Телетекст
+	Template Properties	Својства шаблона
+	Text Animator	Аниматор текста
+	Text Color	Боја текста
+	The media cache holds render previews of unsaved projects and other files Toma can recreate. Deleting them is always safe; Toma rebuilds them as needed.	Кеш медија садржи рендероване прегледе несачуваних пројеката и друге датотеке које Toma може поново да створи. Брисање је увек безбедно; Toma их по потреби поново прави.
+	Thickness	Дебљина
+	Tile Gradient	Поплочај градијент
+	Tilt	Нагиб
+	Tilt (X Axis)	Нагиб (X оса)
+	Time	Време
+	Time and Pitch	Време и висина тона
+	Timecode Conversion	Конверзија тајмкода
+	Timeline Mouse Scrolling	Скроловање мишем по временској линији
+	Timeline Playback Auto-Scrolling	Аутоматско скроловање током репродукције на временској линији
+	Tint Color	Боја нијансе
+	To	До
+	Tolerance	Толеранција
+	Tone	Тон
+	Top Center	Горе центар
+	Top Left	Горе лево
+	Top Right	Горе десно
+	Touch	Додир
+	Track Matte Key	Кључ траке матице
+	Transcription	Транскрипција
+	Transcription preferences	Подешавања транскрипције
+	Transform	Трансформација
+	Transformers	Трансформери
+	Transience	Прелазност
+	Transition Completion	Завршетак прелаза
+	Transition Softness	Мекоћа прелаза
+	Transparency	Провидност
+	Trash	Смеће
+	Travel Motion	Путујући покрет
+	Treble	Високи тонови
+	Triangle	Троугао
+	Trim	Тримуј
+	Tube	Цев
+	Tube-modeled Compressor	Компресор моделован на цевима
+	Tubular	Цевасто
+	Turbulent	Турбулентно
+	Turbulent Displace	Турбулентно померање
+	Turbulent Sharp	Турбулентно оштро
+	Turbulent Smooth	Турбулентно глатко
+	Turbulent Smoother	Турбулентно глађе
+	Tweed	Твид
+	Twirl	Увртање
+	Twirl (Legacy)	Увртање (застарело)
+	Twirl Center	Центар увртања
+	Twirl Radius	Полупречник увртања
+	Twist	Увијање
+	Twist Smoother	Глађе увијање
+	Typewriter	Писаћа машина
+	Ultra Key	Ultra Key
+	Uniform Scale	Уједначена размера
+	Uniform Spacing	Уједначен размак
+	Unsharp Mask	Unsharp маска
+	Update it at least every	Ажурирај најмање сваких
+	Update timeline dynamically during ripple edits.	Динамички ажурирај временску линију током рипл монтаже.
+	Upper Frequency	Горња фреквенција
+	Upper Left	Горњи леви
+	Upper Right	Горњи десни
+	Use Color Noise	Користи шум у боји
+	Use End Color	Користи завршну боју
+	Use File	Користи датотеку
+	Use Glow Color	Користи боју сјаја
+	Use Media Source	Користи изворни медиј
+	Use Tint Color	Користи боју нијансе
+	Utility	Помоћни
+	VHS Damage	VHS оштећење
+	VR Blur	VR замућење
+	VR Chroma Leaks	VR цурење хроме
+	VR Chromatic Aberrations	VR хроматске аберације
+	VR Color Gradients	VR прелази боја
+	VR De-Noise	VR уклањање шума
+	VR Digital Glitch	VR дигитални глич
+	VR Fractal Noise	VR фрактални шум
+	VR Glow	VR сјај
+	VR Gradient Wipe	VR градијентно брисање
+	VR Iris Wipe	VR брисање у облику бленде
+	VR Light Leaks	VR цурење светла
+	VR Light Rays	VR зраци светла
+	VR Mobius Zoom	VR Мебијусов зум
+	VR Plane to Sphere	VR раван у сферу
+	VR Projection	VR пројекција
+	VR Random Blocks	VR насумични блокови
+	VR Rotate Sphere	VR ротирај сферу
+	VR Sharpen	VR изоштравање
+	VR Spherical Blur	VR сферно замућење
+	Validate Content Credentials on import	Проверавај Content Credentials при увозу
+	Vectorscope (YUV)	Векторскоп (YUV)
+	Vectorscope + Waveform YC	Векторскоп + облик таласа YC
+	Vectorscope HLS	Векторскоп HLS
+	Vectorscope YUV	Векторскоп YUV
+	Venetian Blinds	Венецијанер
+	Vertical 4:5	Усправно 4:5
+	Vertical 9:16	Усправно 9:16
+	Vertical Alignment	Усправно поравнање
+	Vertical Blocks	Вертикални блокови
+	Vertical Decentering	Вертикално децентрирање
+	Vertical Displacement	Вертикално померање
+	Vertical Flip	Вертикално преврни
+	Vertical Margin	Вертикална маргина
+	Very Narrow	Врло узак
+	Video 1	Видео 1
+	Video 2	Видео 2
+	Video 3	Видео 3
+	Video 4	Видео 4
+	Video 5	Видео 5
+	Video 6	Видео 6
+	Video 7	Видео 7
+	Video 8	Видео 8
+	Video Codec	Видео кодек
+	Video Duration	Трајање видеа
+	Video Effects	Видео ефекти
+	Video In Point	Почетна тачка видеа
+	Video Info	Подаци о видеу
+	Video Limiter	Видео лимитер
+	Video Out Point	Крајња тачка видеа
+	Video Transition Default Duration	Подразумевано трајање видео прелаза
+	Video Transitions	Видео прелази
+	Video Usage	Употреба видеа
+	Vignette	Вињетаж
+	Vivid Light	Живо светло
+	Vocal Booth	Вокална кабина
+	Vocal Enhancer	Појачивач вокала
+	Voice	Глас
+	Voice in a Hall	Глас у дворани
+	Volumetric Rays	Волуметријски зраци
+	Warm Film	Топли филм
+	Warm Room	Топла соба
+	Warm Voice	Топао глас
+	Warm print stock with gentle roll-off	Топла копија филма са блажим опадањем светла
+	Warm, soft late-afternoon light	Топла, мека светлост касног поподнева
+	Warning	Упозорење
+	Warp Stabilizer	Warp стабилизатор
+	Wave	Талас
+	Wave Height	Висина таласа
+	Wave Speed	Брзина таласа
+	Wave Warp	Таласасто изобличење
+	Wave Width	Ширина таласа
+	Waveform	Облик таласа
+	Waveform (Luma)	Облик таласа (лума)
+	Waveform (RGB)	Облик таласа (RGB)
+	Wavelength	Таласна дужина
+	Wet	Мокро
+	Wet Out	Мокри излаз
+	When Opening a Project	При отварању пројекта
+	Whip	Замах
+	Whip (Legacy)	Замах (застарело)
+	Whisper base (balanced)	Whisper base (уравнотежен)
+	Whisper small (most accurate)	Whisper small (најпрецизнији)
+	Whisper tiny (fastest)	Whisper tiny (најбржи)
+	White	Бела
+	White Input Level	Улазни ниво беле
+	White Is High	Бело је високо
+	Wide Outdoor	Широк спољашњи простор
+	Widener	Проширивач
+	Width	Ширина
+	Wiggle	Подрхтавање
+	Wipe	Брисање
+	Wipe Angle	Угао брисања
+	Wonder Glow	Wonder Glow
+	Wrap Back	Увијање уназад
+	Write	Упиши
+	Write XMP ID to files on import	Упиши XMP ID у датотеке при увозу
+	Write clip markers to XMP	Упиши маркере клипова у XMP
+	Write-on	Писање у први план
+	X Rotation	X ротација
+	Y Rotation	Y ротација
+	YC	YC
+	YC no Chroma	YC без хроме
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Жутозелена светла и плавичасте подигнуте сенке из унакрсних кривих канала
+	Z Position	Z положај
+	Z Rotation	Z ротација
+	Zoom	Зум
+	Zoom Amount	Јачина зума
+	Zoom Blur	Зум замућење
+	Zoom Strength	Снага зума
+	days	дана
+	frames	кадрова
+	milliseconds	милисекунди
+	minute(s)	минут(а)
+	second(s)	секунд(и)
+	seconds	секунди
+	AAF…	AAF…
+	Audio…	Аудио…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Боја…
+	EDL…	EDL…
+	Edit Workspaces…	Уреди радне просторе…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	Опште…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	Сачувај измене у овом радном простору
+	Save as New Workspace…	Сачувај као нови радни простор…
+	Create Search Bin	Направи фасциклу претраге
+	Edit Offline File	Уреди ван мреже датотеку
+	Source Settings	Подешавања извора
+	Update Metadata	Ажурирај метаподатке
+	Automate To Sequence	Аутоматски у секвенцу
+	Scene Edit Detection	Откривање резова сцена
+	Analyze	Анализирај
+	Normalize Mix Track	Нормализуј траку миксета
+	Simplify Sequence	Поједностави секвенцу
+	Simplify	Поједностави
+	Transcribe Sequence	Транскрибуј секвенцу
+	Save as Template	Сачувај као шаблон
+	Flash Cue Marker	Бљесни маркер реплике
+	System Compatibility Report	Извештај о компатибилности система
+	no GPU adapter: the CPU compositor is used	нема GPU адаптера: користи се CPU композитор
+	Avid Log Exchange	Avid Log Exchange
+	Toma Project	Toma пројекат
+	{name} Selection.toma	Избор {name}.toma
+	{name} (Simplified)	{name} (поједностављено)
+	Find in:	Тражи у:
+	Find:	Тражи:
+	Search:	Претрага:
+	Clip Names and Markers	Називи клипова и маркери
+	Match:	Подударање:
+	All	Све
+	Any	Било које
+	Case Sensitive	Разликуј мала и велика слова
+	Scratch Disks	Радни дискови
+	Ingest Settings	Подешавања увоза
+	Captured and Generated:	Снимљено и генерисано:
+	Video Previews:	Видео прегледи:
+	Audio Previews:	Аудио прегледи:
+	Project Auto Save:	Аутоматско чување пројекта:
+	Same as Project	Исто као пројекат
+	Path: {path}	Путања: {path}
+	Transcode	Транскодирај
+	Copy and Create Proxies	Копирај и направи прокси
+	Action:	Радња:
+	Destination:	Одредиште:
+	Next to the media	Поред медија
+	Video Rendering and Playback	Приказ и репродукција видеа
+	Renderer:	Рендерер:
+	Display Format:	Формат приказа:
+	Milliseconds	Милисекунде
+	Capture	Снимање
+	Capture Format:	Формат снимања:
+	Action and Title Safe Areas	Безбедне зоне радње и наслова
+	Title Safe Area	Безбедна зона наслова
+	Action Safe Area	Безбедна зона радње
+	Total Duration	Укупно трајање
+	Average Data Rate	Просечна брзина података
+	Colour	Боја
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · канала: {n}
+	Media Name:	Назив медија:
+	Scene:	Сцена:
+	Shot/Take:	Кадар/покушај:
+	Log Note:	Белешка из дневника:
+	Codec: {codec}	Кодек: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	Уписати метаподатке изабраних клипова ({n}) у XMP датотеке поред њихових медија?
+	Existing XMP files written by other applications are left unchanged.	Постојеће XMP датотеке које су записале друге апликације остају непромењене.
+	To {name}	У {name}
+	Ordering:	Редослед:
+	Sort Order	Редослед сортирања
+	Selection Order	Редослед избора
+	Placement:	Постављање:
+	Sequentially	Узастопно
+	At Unnumbered Markers	На ненумерисаним маркерима
+	Method:	Метод:
+	Insert Edit	Уметни монтажу
+	Overwrite Edit	Преписивање монтажом
+	Clip Overlap:	Преклапање клипова:
+	Frames per Still:	Кадрова по слици:
+	Transitions	Прелази
+	Apply Default Audio Transition	Примени подразумевани аудио прелаз
+	Apply Default Video Transition	Примени подразумевани видео прелаз
+	Ignore Options	Опције занемаривања
+	Ignore Audio	Занемари аудио
+	Ignore Video	Занемари видео
+	Apply a cut at each detected cut point	Направи рез на свакој откривеној тачки реза
+	Create a bin of subclips from each detected cut point	Направи фасциклу подклипова од сваке откривене тачке реза
+	Create a clip marker at each detected cut point	Направи маркер клипа на свакој откривеној тачки реза
+	Sensitivity:	Осетљивост:
+	Normalize Mix Track to:	Нормализуј траку миксета на:
+	Disabled clips	Онемогућени клипови
+	Empty tracks	Празне траке
+	Gaps	Празнине
+	Video effects	Видео ефекти
+	Audio effects	Аудио ефекти
+	Text (graphics and captions)	Текст (графика и титлови)
+	Clips	Клипови
+	Move clips to the lowest track possible	Премести клипове на најнижу могућу траку
+	Keep:	Задржи:
+	Video and Audio	Видео и аудио
+	Video Only	Само видео
+	Audio Only	Само аудио
+	Language:	Језик:
+	Audio on track {t}	Аудио на траци {t}
+	Audio analysis:	Анализа звука:
+	Recognize when different speakers are talking	Препознај када говоре различити говорници
+	Template Name:	Назив шаблона:
+	Comments:	Коментари:
+	 (unavailable)	(недоступно)
+	Decoders	Декодери
+	Containers	Контејнери
+	Export formats	Формати извоза
+	Match {n} of {total}	Подударање {n} од {total}
+	Saved template {path}	Шаблон је сачуван: {path}
+	Scene Edit Detection: analysing in the background (see Progress)	Откривање резова сцена: анализа у позадини (погледајте Напредак)
+	Delete Search Bin	Обриши фасциклу претраге
+	 (removed from {list})	(уклоњено из {list})
+	{key} can't be used as a shortcut	{key} се не може користити као пречица
+	Keyboard Shortcuts	Prečice na tastaturi
+	{active} (modified)	{active} (измењено)
+	Loaded “{name}”	Учитано „{name}“
+	My Shortcuts	Моје пречице
+	Deleted preset “{active}”	Предефинисана поставка „{active}“ је обрисана
+	Export…	Извези…
+	Exported to {path}	Извезено у {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Извоз: ниједна датотека није изабрана (за агенте: shortcuts.export {path})
+	Imported “{name}”	Увезено „{name}“
+	Import: no file chosen (agents: shortcuts.import {path})	Увоз: ниједна датотека није изабрана (за агенте: shortcuts.import {path})
+	Keyboard: US (macOS)	Тастатура: US (macOS)
+	Keyboard: US	Тастатура: US
+	Save preset as:	Сачувај предефинисану поставку као:
+	Commands:	Команде:
+	{panel} Panel	Панел {panel}
+	Application shortcuts work whatever panel has focus	Пречице апликације раде без обзира на то који панел има фокус
+	Panel shortcuts override application shortcuts while that panel has focus	Пречице панела замењују пречице апликације док тај панел има фокус
+	Modifier held / selected	Модификатор је притиснут / изабран
+	Search commands or keys	Претражи команде или тастере
+	Selected: {command}	Изабрано: {command}
+	Command	Команда
+	Shortcut	Пречица
+	Type a shortcut… (Esc cancels)	Унесите пречицу… (Esc отказује)
+	Add another shortcut	Додај још једну пречицу
+	No matching commands	Nema odgovarajućih komandi
+	Key:	Тастер:
+	Modifiers	Модификатори
+	Nothing is assigned to this key	Овом тастеру ништа није додељено
+	Click a key on the keyboard to see its shortcuts	Кликните на тастер на тастатури да видите његове пречице
+	Assign {key} to {command}	Додели {key} команди {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Сукоб: {key} је додељен за {commands} ({ctx})
+	 and 	и
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Кликните на ћелију Пречица неке команде и притисните тастере да јој доделите пречицу; + додаје још једну пречицу.
+	Cleared {n} shortcut(s) of {command}	Уклоњено пречица за команду {command}: {n}
+	No export preset named `{name}`	Нема предефинисане поставке за извоз под називом `{name}`
+	Open a sequence to export	Отворите секвенцу за извоз
+	Destinations	Одредишта
+	Media File	Медијска датотека
+	Queue ({n})	Ред ({n})
+	Send exports here with Send to Queue, then start the queue.	Шаљите извозе овде помоћу Пошаљи у ред, а затим покрените ред.
+	Ready	Спреман
+	Encoding {n}%	Кодирање {n}%
+	Start Queue	Покрени ред
+	Stop	Заустави
+	Clear Finished	Обриши завршене
+	Not supported by Toma's encoders yet	Toma кодери то још не подржавају
+	Sequence name	Назив секвенце
+	Folder	Фасцикла
+	Preset	Предефинисана поставка
+	More presets…	Још предефинисаних поставки…
+	Multiplexer	Мултиплексер
+	The sequence has no caption track.	Секвенца нема траку титлова.
+	Export Options	Opcije izvoza
+	Burn Captions Into Video	Утисни титлове у видео
+	Create Sidecar File	Направи пратећу датотеку
+	File Format	Формат датотеке
+	SubRip Subtitle (.srt)	SubRip титл (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Наслов
+	Creator	Аутор
+	Copyright	Ауторска права
+	Image	Слика
+	Frame Size	Величина кадра
+	Match Source	Као извор
+	Field Order	Редослед поља
+	Aspect	Размера
+	Profile	Профил
+	Bitrate Encoding	Кодирање брзине преноса
+	Target Bitrate	Циљна брзина преноса
+	Adaptive ({bpp} bits per pixel)	Прилагодљиво ({bpp} бита по пикселу)
+	Maximum Bitrate	Максимална брзина преноса
+	Quality (CRF)	Квалитет (CRF)
+	Key Frame Distance	Растојање кључних кадрова
+	Quality	Квалитет
+	Render at Maximum Depth	Рендеруј у максималној дубини
+	Use Maximum Render Quality	Користи максимални квалитет рендеровања
+	Export Audio	Извези аудио
+	Audio Format	Аудио формат
+	Uncompressed (PCM)	Некомпримовано (PCM)
+	Match Source ({seq_sr} Hz)	Као извор ({seq_sr} Hz)
+	Channels	Канали
+	Audio Bitrate	Аудио брзина преноса
+	Sample Size	Величина узорка
+	16 bit	16 бит
+	24 bit	24 бит
+	32 bit	32 бит
+	32 bit float	32 бит float
+	FLAC stores whole-number samples only	FLAC чува само целобројне узорке
+	MXF export writes integer PCM only	MXF извоз записује само целобројни PCM
+	Size / Opacity	Величина / непрозирност
+	Image Overlay	Преклапање слике
+	PNG or JPEG file	PNG или JPEG датотека
+	Name Overlay	Преклапање имена
+	Timecode Overlay	Преклапање тајмкода
+	Luma Min / Max	Лума мин / макс
+	Loudness Normalization	Нормализација гласноће
+	True Peak Limit	Лимит праг-врха (true peak)
+	Audio only	Само аудио
+	Scaling	Скалирање
+	Scale To Fit	Скалирај да стане
+	Scale To Fill	Скалирај да попуни
+	Stretch To Fill	Развуци да попуни
+	Summary	Резиме
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Секвенца, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Процењена величина датотеке: {size}
+	Send to Queue	Пошаљи у ред
+	Exporting {path}	Извоз {path}
+	Added to the export queue	Додато у ред за извоз
+	Preset Manager	Upravljač šablonima
+	Search presets	Претражи предефинисане поставке
+	Favorites only	Само омиљене
+	Show in the Preset menu	Прикажи у менију предефинисаних поставки
+	User	Корисничке
+	Save current settings as:	Сачувај тренутна подешавања као:
+	Export presets	Предефинисане поставке за извоз
+	Import: no file chosen (agents: export.presets.import {path})	Увоз: ниједна датотека није изабрана (за агенте: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Извоз: ниједна датотека није изабрана (за агенте: export.presets.export {path, names})
+	Quick Export: open a sequence first	Брзи извоз: прво отворите секвенцу
+	File Name & Location	Назив датотеке и локација
+	Quick Export: {path}	Брзи извоз: {path}
+	Graphics problem: switched to software compositing	Проблем са графиком: пребачено на софтверско компоновање
+	GPU acceleration is unavailable; preview renders on the CPU	GPU убрзање није доступно; преглед се рендерује на CPU
+	Exporting	Извоз у току
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Кликните да изаберете, или кликните на празан простор и превуците да изаберете оквиром. Користите Shift, Opt и Cmd за остале опције.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Кликните да изаберете све клипове удесно на свим тракама. Shift-клик за једну траку.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Кликните да изаберете све клипове улево на свим тракама. Shift-клик за једну траку.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Превуците тачку реза за рипл тримовање; наредни клипови се померају да празнина остане затворена.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Превуците тачку реза за ролинг: крај једног клипа и почетак следећег померају се заједно.
+	Drag an edge to change the clip's speed so it fills the new duration.	Превуците ивицу да промените брзину клипа тако да испуни ново трајање.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Превуците ивицу музичког клипа да га ремиксујете на ново трајање уз музички подударне ритмове.
+	Click to split a clip. Shift-click to split all tracks.	Кликните да поделите клип. Shift-клик за поделу свих трака.
+	Drag a clip to slip its source in/out without moving it.	Превуците клип да проклизате његов улаз/излаз извора без померања клипа.
+	Drag a clip to slide it between its neighbours.	Превуците клип да га клизно померите између суседних клипова.
+	Drag to scroll the timeline.	Превуците да скролујете временску линију.
+	Click to zoom in; Opt-click to zoom out.	Кликните да зумирате; Opt-клик за умањивање.
+	Toma hit an error	Toma је наишао на грешку
+	Details: {path}	Детаљи: {path}
+	Opened {url}	Отворено: {url}
+	(empty)	(празно)
+	Step Back 1 Frame	Корак уназад за 1 кадар
+	Step Forward 1 Frame	Корак унапред за 1 кадар
+	Match Playhead	Поклопи показивач репродукције
+	Gang to Program	Повежи са програмом
+	AAC Audio	AAC аудио
+	AAC Audio 48 kHz 320 kbps	AAC аудио 48 kHz 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	MPEG-4 аудио (.m4a), стерео 48 kHz AAC-LC при 320 kbps
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	MPEG аудио (.mp3), заједнички стерео 48 kHz при 320 kbps
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16-бит
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, стерео 48 kHz 16-бит PCM
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24-бит
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, стерео 48 kHz 24-бит, без губитака
+	FLAC (lossless)	FLAC (без губитака)
+	Compression Level	Ниво компресије
+	0 fastest, 8 smallest	0 најбрже, 8 најмање
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Анаморфно 2:1 (2.0)
+	Animated GIF	Анимирани GIF
+	Animated GIF 640×360	Анимирани GIF 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 са алфом
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Апликација
+	Apply Guide Template	Примени шаблон водиља
+	Auto Save Now	Аутоматски сачувај сада
+	Auto-Match Loudness	Аутоматско усклађивање гласноће
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	OP-Atom у стилу Avid-а: DNxHR HQ датотека слике плус једна 24-бит 48 kHz PCM датотека по каналу (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	BMP секвенца
+	Baseline	Основна линија
+	Begin Text Editing for a Graphic Layer	Почни уређивање текста за графички слој
+	Begins With	Почиње са
+	Blur In	Замућење (улаз)
+	Blur Out	Замућење (излаз)
+	Brightens inside a feathered circular mask	Осветљава унутар кружне маске са меким ивицама
+	Broadcast	Емитовање
+	CBR	CBR
+	Cancel Dynamic Trim	Откажи динамичко тримовање
+	Cancel Queued Export	Откажи извоз у реду
+	Center Left	Центар лево
+	Center Right	Центар десно
+	Center align text	Центрирај текст
+	Change Mask	Промени маску
+	Clear All Events	Обриши све догађаје
+	Clear Edit Point Selection	Поништи избор тачака реза
+	Clear Finished Exports	Обриши завршене извозе
+	Clear Poster Frame	Обриши постер кадар
+	Close Bin	Затвори фасциклу
+	Close Sequence	Затвори секвенцу
+	Contains	Садржи
+	Cut to Camera 1	Рез на камеру 1
+	Cut to Camera 2	Рез на камеру 2
+	Cut to Camera 3	Рез на камеру 3
+	Cut to Camera 4	Рез на камеру 4
+	Cut to Camera 5	Рез на камеру 5
+	Cut to Camera 6	Рез на камеру 6
+	Cut to Camera 7	Рез на камеру 7
+	Cut to Camera 8	Рез на камеру 8
+	Cut to Camera 9	Рез на камеру 9
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0.9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1.0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1.5)
+	Darkens outside a feathered oval mask	Затамњује изван овалне маске са меким ивицама
+	Decrease Audio Tracks Height	Смањи висину аудио трака
+	Decrease Clip Volume	Смањи јачину звука клипа
+	Decrease Clip Volume Many	Смањи јачину звука клипа (већи корак)
+	Decrease Font Size by Five Units	Смањи величину фонта за пет јединица
+	Decrease Font Size by One Unit	Смањи величину фонта за једну јединицу
+	Decrease Leading by Five Units	Смањи проред за пет јединица
+	Decrease Leading by One Unit	Смањи проред за једну јединицу
+	Decrease Video Tracks Height	Смањи висину видео трака
+	Delete Captions	Обриши титлове
+	Delete Graphic Layer	Обриши графички слој
+	Delete Guide Template	Обриши шаблон водиља
+	Delete Media Cache Files	Обриши датотеке кеша медија
+	Discard Unsaved Changes	Одбаци несачуване измене
+	Does Not Contain	Не садржи
+	Download Speech Model	Преузми модел говора
+	Dynamic Trim Stop	Заустави динамичко тримовање
+	Edit Caption Text	Уреди текст титла
+	Ellipse Tool	Алатка елипса
+	Ends With	Завршава се са
+	Entire Source	Цео извор
+	EssentialSound	Основни звук
+	Export Frame	Извези кадар
+	Extend Next Edit To Playhead	Продужи следећи рез до показивача репродукције
+	Extend Previous Edit To Playhead	Продужи претходни рез до показивача репродукције
+	Extend Selected Edit to Playhead	Продужи изабрани рез до показивача репродукције
+	Extend Selection Down	Прошири избор надоле
+	Extend Selection Left	Прошири избор улево
+	Extend Selection Right	Прошири избор удесно
+	Extend Selection Up	Прошири избор нагоре
+	Fade In	Постепено појављивање
+	Gaussian Blur from 0 to 60 over the last second	Гаусово замућење од 0 до 60 током последње секунде
+	Gaussian Blur from 60 to 0 over the first second	Гаусово замућење од 60 до 0 током прве секунде
+	Generate Ducking Keyframes	Направи кључне кадрове за утишавање
+	Go to Next Edit Point	Иди на следећу тачку реза
+	Go to Next Edit Point on Any Track	Иди на следећу тачку реза на било којој траци
+	Go to Previous Edit Point	Иди на претходну тачку реза
+	Go to Previous Edit Point on Any Track	Иди на претходну тачку реза на било којој траци
+	Go to Selected Clip End	Иди на крај изабраног клипа
+	Go to Selected Clip Start	Иди на почетак изабраног клипа
+	Go to Sequence End	Иди на крај секвенце
+	Go to Sequence Start	Иди на почетак секвенце
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 за сајтове за дељење видеа, VBR 1 пролаз, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 пролаз, циљ 20 Mbps, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 пролаза, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 за сајтове за дељење видеа, VBR 1 пролаз, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 пролаз, циљ 60 Mbps, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 пролаза, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 усправно за кратке видео-снимке на друштвеним мрежама, скалирано да попуни кадар, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 у величини и брзини кадрова секвенце; 0,05 бита по пикселу
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 у величини и брзини кадрова секвенце; 0,1 бита по пикселу
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 у величини и брзини кадрова секвенце; брзина преноса се прилагођава величини кадра (0,2 бита по пикселу)
+	HD Anamorphic 1080 (1.333)	HD анаморфно 1080 (1.333)
+	Hand Tool	Алатка шака
+	High Quality 1080p HD	Висок квалитет 1080p HD
+	High Quality 2160p 4K	Висок квалитет 2160p 4K
+	Image Sequence	Секвенца слика
+	Increase Audio Tracks Height	Повећај висину аудио трака
+	Increase Clip Volume	Повећај јачину звука клипа
+	Increase Clip Volume Many	Повећај јачину звука клипа (већи корак)
+	Increase Font Size by Five Units	Повећај величину фонта за пет јединица
+	Increase Font Size by One Unit	Повећај величину фонта за једну јединицу
+	Increase Leading by Five Units	Повећај проред за пет јединица
+	Increase Leading by One Unit	Повећај проред за једну јединицу
+	Increase Video Tracks Height	Повећај висину видео трака
+	Large blocks resolving to the picture over the first second	Велики блокови који се током прве секунде претварају у слику
+	Left align text	Poravnaj tekst levo
+	Looping GIF, 640×360 at 15 fps	GIF у петљи, 640×360 при 15 fps
+	Lower First	Доње поље прво
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8-бит 4:2:2), 24-бит 48 kHz PCM, почетни тајмкод
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0,3 бита по пикселу), 24-бит 48 kHz PCM
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, 24-бит 48 kHz PCM, почетни тајмкод
+	Main	Главни
+	Mark In (Hover Scrub)	Постави почетну тачку (преглед преласком миша)
+	Mark Out (Hover Scrub)	Постави крајњу тачку (преглед преласком миша)
+	Masks	Маске
+	Match Source – Adaptive High Bitrate	Као извор – прилагодљива висока брзина преноса
+	Match Source – Adaptive Low Bitrate	Као извор – прилагодљива ниска брзина преноса
+	Match Source – Adaptive Medium Bitrate	Као извор – прилагодљива средња брзина преноса
+	Matches	Подударања
+	Maximize or Restore Active Frame	Увећај или врати активни оквир
+	Maximize or Restore Frame Under Cursor	Увећај или врати оквир испод курсора
+	Media Browser Settings	Подешавања прегледача медија
+	MediaBrowser	Прегледач медија
+	MediaCache	Кеш медија
+	Merge Captions	Споји титлове
+	Mixer	Миксер
+	Mosaic In	Мозаик (улаз)
+	Move All Audio Targets Down	Помери све аудио циљеве надоле
+	Move All Audio Targets Up	Помери све аудио циљеве нагоре
+	Move All Video Targets Down	Помери све видео циљеве надоле
+	Move All Video Targets Up	Помери све видео циљеве нагоре
+	Move Selection Down	Помери избор надоле
+	Move Selection End	Помери избор на крај
+	Move Selection Home	Помери избор на почетак
+	Move Selection Left	Помери избор улево
+	Move Selection Page Down	Помери избор за страницу надоле
+	Move Selection Page Up	Помери избор за страницу нагоре
+	Move Selection Right	Помери избор удесно
+	Move Selection Up	Помери избор нагоре
+	Multi-Camera Record On/Off Toggle	Укључи/искључи снимање са више камера
+	Multicam	Мултикам
+	Navigate to End of Segment	Иди на крај сегмента
+	Navigate to Next Line	Иди на следећи ред
+	Navigate to Next Word	Иди на следећу реч
+	Navigate to Previous Line	Иди на претходни ред
+	Navigate to Previous Word	Иди на претходну реч
+	Navigate to Start of Segment	Иди на почетак сегмента
+	Navigation	Навигација
+	Next Multi-Camera Page	Следећа страница са више камера
+	Nudge Clip Selection Down	Нежно помери изабране клипове надоле
+	Nudge Clip Selection Left Five Frames	Нежно помери изабране клипове улево за пет кадрова
+	Nudge Clip Selection Left One Frame	Нежно помери изабране клипове улево за један кадар
+	Nudge Clip Selection Right Five Frames	Нежно помери изабране клипове удесно за пет кадрова
+	Nudge Clip Selection Right One Frame	Нежно помери изабране клипове удесно за један кадар
+	Nudge Clip Selection Up	Нежно помери изабране клипове нагоре
+	Nudge Selected Object down by five	Нежно помери изабрани објекат надоле за пет
+	Nudge Selected Object down by one	Нежно помери изабрани објекат надоле за један
+	Nudge Selected Object to left by five	Нежно помери изабрани објекат улево за пет
+	Nudge Selected Object to left by one	Нежно помери изабрани објекат улево за један
+	Nudge Selected Object to right by five	Нежно помери изабрани објекат удесно за пет
+	Nudge Selected Object to right by one	Нежно помери изабрани објекат удесно за један
+	Nudge Selected Object up by five	Нежно помери изабрани објекат нагоре за пет
+	Nudge Selected Object up by one	Нежно помери изабрани објекат нагоре за један
+	Nudge Volume +1dB	Нежно промени јачину звука за +1 dB
+	Nudge Volume +3dB	Нежно промени јачину звука за +3 dB
+	Nudge Volume -1dB	Нежно промени јачину звука за −1 dB
+	Nudge Volume -3dB	Нежно промени јачину звука за −3 dB
+	Numbered BMP stills (24-bit)	Нумерисане BMP слике (24-бит)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	JPEG секвенца
+	Targa Sequence	Targa секвенца
+	DPX Sequence	DPX секвенца
+	Numbered JPEG stills (quality 90)	Нумерисане JPEG слике (квалитет 90)
+	Numbered Targa stills (24-bit, uncompressed)	Нумерисане Targa слике (24-бит, некомпримоване)
+	Numbered DPX stills (10-bit RGB)	Нумерисане DPX слике (10-бит RGB)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	OpenEXR секвенца
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Нумерисане OpenEXR слике (half float, линеарно, некомпримовано)
+	Numbered PNG stills at the sequence's frame size	Нумерисане PNG слике у величини кадра секвенце
+	Numbered TIFF stills (RGB, 8-bit)	Нумерисане TIFF слике (RGB, 8-бит)
+	Opacity 0 → 100 % over the first second	Непрозирност 0 → 100 % током прве секунде
+	Opacity 100 → 0 % over the last second	Непрозирност 100 → 0 % током последње секунде
+	Open Bin	Отвори фасциклу
+	Open Search	Отвори претрагу
+	PNG	PNG
+	PNG Sequence	PNG секвенца
+	Panel	Панел
+	Pen Tool	Алатка перо
+	PiP 35% Upper Right	Слика у слици 35 % горе десно
+	Picture-in-picture: 35 % scale in the upper right	Слика у слици: размера 35 % горе десно
+	Play Around	Репродукуј около
+	Play In to Out with Preroll/Postroll	Репродукуј од почетне до крајње тачке са претходним/накнадним одсечком
+	Play from Playhead to Out Point	Репродукуј од показивача репродукције до крајње тачке
+	Play/Stop	Репродукуј/заустави
+	Previous Multi-Camera Page	Претходна страница са више камера
+	Progressive	Прогресивно
+	ProjectPanel	Панел пројекта
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10-бит 4:2:2), 24-бит 48 kHz PCM
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12-бит 4:2:2), 24-бит 48 kHz PCM
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8-бит 4:2:2), 24-бит 48 kHz PCM
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8-бит 4:2:2), 24-бит 48 kHz PCM
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8-бит 4:2:2), 24-бит 48 kHz PCM
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, 24-бит 48 kHz PCM
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, 24-бит 48 kHz PCM
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, 24-бит 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), 24-бит 48 kHz PCM
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) са алфа каналом, 24-бит 48 kHz PCM
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), 24-бит 48 kHz PCM
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, 24-бит 48 kHz PCM
+	Quit Toma	Изађи из програма Toma
+	Rate Stretch Tool	Алатка за промену брзине
+	Razor Tool	Алатка бритва
+	Rectangle Tool	Alatka pravougaonik
+	Remix Tool	Алатка за ремикс
+	Right align text	Poravnaj tekst desno
+	Ripple Edit Tool	Алатка за рипл монтажу
+	Ripple Trim Next Edit to Playhead	Рипл тримуј следећи рез до показивача репродукције
+	Ripple Trim Previous Edit to Playhead	Рипл тримуј претходни рез до показивача репродукције
+	Rolling Edit Tool	Алатка за ролинг монтажу
+	Select Camera 1	Изабери камеру 1
+	Select Camera 2	Изабери камеру 2
+	Select Camera 3	Изабери камеру 3
+	Select Camera 4	Изабери камеру 4
+	Select Camera 5	Изабери камеру 5
+	Select Camera 6	Изабери камеру 6
+	Select Camera 7	Изабери камеру 7
+	Select Camera 8	Изабери камеру 8
+	Select Camera 9	Изабери камеру 9
+	Select Clip at Playhead	Изабери клип на показивачу репродукције
+	Select Find Box	Изабери поље за претрагу
+	Select Next Clip	Изабери следећи клип
+	Select Next Panel	Изабери следећи панел
+	Select Previous Clip	Изабери претходни клип
+	Select Previous Panel	Изабери претходни панел
+	Select to Next Line	Изабери до следећег реда
+	Select to Next Word	Изабери до следеће речи
+	Select to Previous Line	Изабери до претходног реда
+	Select to Previous Word	Изабери до претходне речи
+	Select to Segment End	Изабери до краја сегмента
+	Select to Segment Start	Изабери до почетка сегмента
+	Selection Tool	Алатка за избор
+	Set Comparison Reference	Постави референцу за поређење
+	Set Creative Look	Постави креативни изглед
+	Set Input LUT	Постави улазни LUT
+	Set Project Panel View	Постави приказ панела пројекта
+	Show Next Screen	Прикажи следећи екран
+	Show Previous Screen	Прикажи претходни екран
+	Show Program Transcript	Прикажи транскрипт програма
+	Shuttle Left	Шатл улево
+	Shuttle Right	Шатл удесно
+	Shuttle Slow Left	Спори шатл улево
+	Shuttle Slow Right	Спори шатл удесно
+	Shuttle Stop	Заустави шатл
+	Slide Clip Selection Left Five Frames	Клизно помери изабране клипове улево за пет кадрова
+	Slide Clip Selection Left One Frame	Клизно помери изабране клипове улево за један кадар
+	Slide Clip Selection Right Five Frames	Клизно помери изабране клипове удесно за пет кадрова
+	Slide Clip Selection Right One Frame	Клизно помери изабране клипове удесно за један кадар
+	Slide Tool	Алатка за клизање
+	Slip Clip Selection Left Five Frames	Проклизај изабране клипове улево за пет кадрова
+	Slip Clip Selection Left One Frame	Проклизај изабране клипове улево за један кадар
+	Slip Clip Selection Right Five Frames	Проклизај изабране клипове удесно за пет кадрова
+	Slip Clip Selection Right One Frame	Проклизај изабране клипове удесно за један кадар
+	Slip Tool	Алатка за проклизавање
+	Social Vertical 1080×1920	Друштвене мреже усправно 1080×1920
+	Soft Vignette	Меки вињетаж
+	Source In/Out	Почетак/крај извора
+	Split Caption	Подели титл
+	Square Pixels (1.0)	Квадратни пиксели (1.0)
+	Stack Clips	Сложи клипове
+	Start Export Queue	Покрени ред за извоз
+	Start Voice-over Recording	Почни снимање гласовног коментара
+	Step Back Five Frames	Корак уназад за пет кадрова
+	Step Back One Frame	Корак уназад за један кадар
+	Step Forward Five Frames	Корак унапред за пет кадрова
+	Step Forward One Frame	Корак унапред за један кадар
+	Stop Export Queue	Заустави ред за извоз
+	Stop Multi-Camera Recording	Заустави снимање са више камера
+	Stop Voice-over Recording	Заустави снимање гласовног коментара
+	Sync Voice-over Capture	Синхронизуј снимање гласовног коментара
+	TIFF	TIFF
+	TIFF Sequence	TIFF секвенца
+	TextPanel	Панел текста
+	Thumbnail Size Next	Следећа величина сличице
+	Thumbnail Size Previous	Претходна величина сличице
+	Toggle All Audio Targets	Укључи/искључи све аудио циљеве
+	Toggle All Source Audio	Укључи/искључи сав аудио извора
+	Toggle All Source Video	Укључи/искључи сав видео извора
+	Toggle All Video Targets	Укључи/искључи све видео циљеве
+	Toggle Audio During Scrubbing	Укључи/искључи звук током превлачења
+	Toggle Full Screen	Укључи/искључи приказ преко целог екрана
+	Toggle Mute for All Targeted Audio Tracks	Укључи/искључи утишавање свих циљаних аудио трака
+	Toggle Solo for All Targeted Audio Tracks	Укључи/искључи соло свих циљаних аудио трака
+	Toggle Source/Program Monitor Focus	Пребаци фокус између монитора извора и програма
+	Toggle Target Audio 1	Укључи/искључи циљ Аудио 1
+	Toggle Target Audio 2	Укључи/искључи циљ Аудио 2
+	Toggle Target Audio 3	Укључи/искључи циљ Аудио 3
+	Toggle Target Audio 4	Укључи/искључи циљ Аудио 4
+	Toggle Target Audio 5	Укључи/искључи циљ Аудио 5
+	Toggle Target Audio 6	Укључи/искључи циљ Аудио 6
+	Toggle Target Audio 7	Укључи/искључи циљ Аудио 7
+	Toggle Target Audio 8	Укључи/искључи циљ Аудио 8
+	Toggle Target Video 1	Укључи/искључи циљ Видео 1
+	Toggle Target Video 2	Укључи/искључи циљ Видео 2
+	Toggle Target Video 3	Укључи/искључи циљ Видео 3
+	Toggle Target Video 4	Укључи/искључи циљ Видео 4
+	Toggle Target Video 5	Укључи/искључи циљ Видео 5
+	Toggle Target Video 6	Укључи/искључи циљ Видео 6
+	Toggle Target Video 7	Укључи/искључи циљ Видео 7
+	Toggle Target Video 8	Укључи/искључи циљ Видео 8
+	Toggle Track Output for All Targeted Video Tracks	Укључи/искључи излаз траке за све циљане видео траке
+	Toggle Trim Type	Промени тип тримовања
+	Toggle View	Промени приказ
+	Track Select Backward Tool	Алатка за избор траке уназад
+	Track Select Forward Tool	Алатка за избор траке унапред
+	Track Selected Mask	Прати изабрану маску
+	Trim Next Edit to Playhead	Тримуј следећи рез до показивача репродукције
+	Trim Previous Edit to Playhead	Тримуј претходни рез до показивача репродукције
+	Trimming	Тримовање
+	Type Tool	Алатка за текст
+	Unstack Clips	Раздвоји клипове
+	Upper First	Горње поље прво
+	VBR, 1 pass	VBR, 1 пролаз
+	VBR, 2 pass	VBR, 2 пролаза
+	CRF (constant quality)	CRF (константан квалитет)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Снимање гласовног коментара
+	Voiceover	Гласовни коментар
+	WAV, stereo 48 kHz 16-bit PCM	WAV, стерео 48 kHz 16-бит PCM
+	WAV, stereo 48 kHz 24-bit PCM	WAV, стерео 48 kHz 24-бит PCM
+	Warm Tint	Топла нијанса
+	Warm highlights, brown shadows	Топла светла, браон сенке
+	Waveform Audio	Waveform Audio
+	Waveform Audio 48 kHz 16-bit	Waveform Audio 48 kHz 16-бит
+	Waveform Audio 48 kHz 24-bit	Waveform Audio 48 kHz 24-бит
+	Web & Social	Веб и друштвене мреже
+	Work Area	Радна област
+	Write Automation	Упиши аутоматизацију
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Зумирај монитор програма на 100%
+	Zoom Program Monitor to Fit	Зумирај монитор програма да стане у оквир
+	Zoom Source Monitor to 100%	Зумирај монитор извора на 100%
+	Zoom Source Monitor to Fit	Зумирај монитор извора да стане у оквир
+	Zoom Tool	Алатка за зумирање
+	with:	са:
+	Interface Language	Језик интерфејса
+	System Language	Језик система
+	Cinematic	Филмски
+	Film Emulation	Емулација филма
+	Technical	Технички
+	Teal Shadows, Warm Skin	Тиркизне сенке, топла кожа
+	Night Exterior	Ноћни екстеријер
+	Golden Dusk	Златни сумрак
+	Steel Blue	Челично плава
+	Hard Sun	Оштро сунце
+	Faded Print	Избледела копија
+	Silver Retention	Задржавање сребра
+	Cross Processed	Унакрсна обрада
+	Warm Negative	Топли негатив
+	Neutral Mono	Неутрална монохромија
+	Hard Mono	Оштра монохромија
+	Sepia Tone	Сепија тон
+	Cold Mono	Хладна монохромија
+	Lift Shadows	Подигни сенке
+	Protect Highlights	Заштити светла
+	Half Saturation	Пола засићења
+	Boost Vibrance	Појачај живост
+	Legal Range Squeeze	Сабијање на дозвољени опсег
+	A boxed label with a round pointer; move the label and the pointer follows.	Оквирена ознака са округлим показивачем; померите ознаку и показивач ће је пратити.
+	A rounded tag that fits its text, with a status dot.	Заобљена ознака која се прилагођава тексту, са тачком статуса.
+	A title on a rounded card with a soft shadow.	Наслов на заобљеној картици са меком сенком.
+	Accent Color	Боја акцента
+	Bar Color	Боја траке
+	Box Color	Боја оквира
+	Box Opacity	Непрозирност оквира
+	Callout – Pointer	Напомена – показивач
+	Callout – Tag	Напомена – ознака
+	Callouts	Напомене
+	Credits	Шпица
+	Dot Color	Боја тачке
+	Heading	Наслов
+	Large centred title, accent rule and subtitle.	Велики централни наслов, линија акцента и поднаслов.
+	Lower Third – Rule	Доња трећина – линија
+	Lower Third – Slab	Доња трећина – плоча
+	Lower Thirds	Доње трећине
+	Name Color	Боја имена
+	Name Size	Величина имена
+	Name and role on a coloured slab that widens with the name.	Име и улога на обојеној плочи која се шири са именом.
+	Name over a thin rule that always matches the name's width.	Име изнад танке линије која увек одговара ширини имена.
+	Pointer Color	Боја показивача
+	Role	Улога
+	Rule Color	Боја линије
+	Show Dot	Прикажи тачку
+	Show Role	Прикажи улогу
+	Slab Color	Боја плоче
+	Tag Color	Боја ознаке
+	Title Color	Боја наслова
+	Title Size	Величина наслова
+	Title – Boxed	Наслов – у оквиру
+	Title – Centered	Наслов – центриран
+	Titles	Наслови
+	Select an item to preview it	Изаберите ставку за преглед
+	End Credits	Завршна шпица
+	End Credits – Roll	Завршна шпица – клизна
+	Ticker – Crawl	Трака вести – пузећа
+	Centred credits that roll up from below the frame and leave at the top.	Централна шпица која се помера увис испод кадра и излази на врху.
+	A news-style line that crawls in from the right and leaves at the left.	Ред у стилу вести који улази здесна и излази слева.
+	out	излаз
+	in	улаз
+	The language changed but could not be saved: {e}	Језик је промењен, али није могао бити сачуван: {e}
+	no Chinese font is installed on this system; the interface stays in English	на овом систему није инсталиран кинески фонт; интерфејс остаје на енглеском
+	no Korean font is installed on this system; the interface stays in English	на овом систему није инсталиран корејски фонт; интерфејс остаје на енглеском
+	no Japanese font is installed on this system; the interface stays in English	на овом систему није инсталиран јапански фонт; интерфејс остаје на енглеском
+	Show	Прикажи
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	Аудио излаз није успео: репродукција без звука (проверите Подешавања > Аудио хардвер)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	Аудио излаз не одговара: репродукција без звука (проверите Подешавања > Аудио хардвер)
+	Clip Speed / Duration	Брзина / трајање клипа
+	Speed:	Брзина:
+	Reverse Speed	Обрнута брзина
+	Maintain Audio Pitch	Задржи висину тона
+	Ripple Edit, Shifting Trailing Clips	Рипл монтажа, померање клипова који следе
+	About	О апликацији
+	Contributors	Сарадници
+	Models	Модели
+	Main (8-bit)	Main (8-бита)
+	Main 10 (10-bit, HDR)	Main 10 (10-бита, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8-бита; Main 10 за HDR секвенце)
+	Encoder	Кодер
+	Hardware (H.265 has no software encoder)	Хардверски (H.265 нема софтверски кодер)
+	Hardware (AV1 has no software encoder)	Хардверски (AV1 нема софтверски кодер)
+	Text Properties	Својства текста
+	Text Box Height	Висина оквира за текст
+	Paragraph Text	Текст у пасусу
+	Point Text	Текст у тачки
+	Text Layer Type	Тип текстуалног слоја
+	Text Styling	Стилизовање текста
+	New Color Matte	Нова позадина у боји
+	Color Matte Color	Боја позадине
+	Color:	Боја:
+	 · {time} left	· преостало {time}
+	Discard take	Одбаци снимак
+	Voice-over take discarded	Снимак нарације је одбачен
+	Deselect All Project Items	Поништи избор свих ставки пројекта
+	H.265 (HEVC)	H.265 (HEVC)
+	Select All Project Items	Изабери све ставке пројекта
+	Vertical Type Tool	Alatka za vertikalni tekst
+	Go to previous keyframe	Иди на претходни кључни кадар
+	Go to next keyframe	Иди на следећи кључни кадар
+	Add keyframe	Додај кључни кадар
+	Remove keyframe	Уклони кључни кадар
+	Turn on animation and add keyframe	Укључи анимацију и додај кључни кадар
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Кликните да изаберете или кликните на празан простор и превуците да изаберете оквиром. Користите Shift, Alt и Ctrl за остале опције.
+	Click to zoom in; Alt-click to zoom out.	Кликните да увећате; Alt-клик за умањење.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Превлачење: премештање · Alt-клик: глатка/угаона тачка · Ctrl-клик: брисање
+	Drag inward to round the corners	Превуците ка унутра да заобљите углове
+	Include Alpha Channel	Укључи алфа канал
+	Sequence Settings	Подешавања секвенце
+	Color Management	Upravljanje bojama
+	VR Properties	VR својства
+	Editing Mode:	Режим монтаже:
+	Timebase:	Временска база:
+	Frame Size:	Величина кадра:
+	Pixel Aspect Ratio:	Однос страна пиксела:
+	Fields:	Поља:
+	Channel Format:	Формат канала:
+	Number of Channels:	Број канала:
+	Preview File Format:	Формат датотеке прегледа:
+	Working Color Space:	Радни простор боја:
+	Projection:	Пројекција:
+	Layout:	Распоред:
+	Captured View:	Снимљени приказ:
+	Video Previews	Видео прегледи
+	No Fields (Progressive Scan)	Без поља (прогресивно скенирање)
+	Custom ({ratio})	Прилагођено ({ratio})
+	{rate} frames/second	{rate} кадрова/секунди
+	{rate} fps Drop-Frame Timecode	{rate} fps тајмкод са испуштањем кадрова
+	{rate} fps Non Drop-Frame Timecode	{rate} fps тајмкод без испуштања кадрова
+	{rate} fps Timecode	{rate} fps тајмкод
+	horizontal	хоризонтално
+	vertical	вертикално
+	Scale motion effects proportionally when changing frame size	Пропорционално скалирај ефекте кретања при промени величине кадра
+	Maximum Bit Depth	Максимална дубина бита
+	Maximum Render Quality	Максимални квалитет рендеровања
+	Composite in Linear Color	Слагање у линеарној боји
+	Auto Tone Map Media (HDR and log into SDR)	Аутоматско мапирање тонова медија (HDR и лог у SDR)
+	Configure…	Подеси…
+	Not supported in Toma yet	Још није подржано у програму Toma
+	Toma always composites in linear light	Toma увек слаже слике у линеарном светлу
+	Loop marked range	Понављај означени опсег
+	Play Source	Репродукуј извор
+	Source Play/Stop	Репродукција/заустављање извора
+	Stop Source	Заустави извор
+	New Sequence	Нова секвенца
+	Tracks	Траке
+	tracks	траке
+	Clear Transition	Уклони прелаз
+	Set Transition Duration	Подеси трајање прелаза
+	Active	Активно
+	Appearance Mode	Režim izgleda
+	Dark Theme	Тамна тема
+	Light Theme	Светла тема
+	Next Appearance Mode	Sledeći režim izgleda
+	Sync with system	Usklađeno sa sistemom
+	UI Scale	Размера интерфејса
+	Auto (system)	Аутоматски (систем)
+	In	Улаз
+	Out	Излаз
+	Export Markers as CSV…	Извези маркере као CSV…
+	Fill Type	Тип попуне
+	Gradient Angle	Угао градијента
+	Linear Gradient	Linearni gradijent
+	Solid	Једнобојно
+	GPU Rendering	GPU рендеровање
+	Composite on the GPU when available	Слагај на GPU-у када је доступан
+	Text to Speech	Текст у говор
+	Edit Narration	Уреди нарацију
+	Dock Panel	Усидри панел
+	Undock Panel	Откачи панел
+	Docking Action	Радња сидрења
+	Resize floating panel	Промени величину плутајућег панела
+	Project Notes	Белешке о пројекту
+	Get Project Notes	Преузми белешке о пројекту
+	Edit Project Notes	Уреди белешке о пројекту
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	Белешке за овај пројекат: задаци, упутства, бројеви кадрова… Чувају се уз пројекат.
+	Use Effect Shutter Angle	Користи угао бленде ефекта
+	Appearance Settings…	Podešavanja izgleda…
+	Add to favorites	Dodaj u omiljene
+	Remove from favorites	Ukloni iz omiljenih
+	Compression	Компресија
+	ZIP (1 scan line)	ZIP (1 линија скенирања)
+	ZIP (16 scan lines)	ZIP (16 линија скенирања)
+	Safe graphics mode: {mode}	Безбедни графички режим: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	Раније покретање није успело са подразумеваном графиком. Ажурирање графичког драјвера обично решава проблем.
+	Use Default Graphics	Користи подразумевану графику
+	The default graphics are used from the next start.	Подразумевана графика се користи од следећег покретања.
+	DirectX 12 only	Само DirectX 12
+	software rendering	софтверско рендеровање
+	integrated GPU	интегрисани GPU
+	Label Color Presets	Унапред подешене боје ознака
+	{name} (Modified)	{name} (измењено)
+	Revert to the preset's colors and names	Врати боје и називе из унапред подешене поставке
+	Import a preset file…	Увези датотеку унапред подешених поставки…
+	Export the labels to a preset file…	Извези ознаке у датотеку унапред подешених поставки…
+	Show the presets folder	Прикажи фасциклу са унапред подешеним поставкама
+	Delete this preset	Обриши ову унапред подешену поставку
+	Saves this session's log and shows it in your file manager.	Чува дневник ове сесије и приказује га у менаџеру датотека.
+	Shows a report on this computer.	Приказује извештај о овом рачунару.
+	Shows the version, community links and credits in a Toma window.	Приказује верзију, везе ка заједници и захвалнице у прозору програма Toma.
+	Couldn't open your web browser	Није могуће отворити веб прегледач
+	Open this address in your browser yourself:	Отворите ову адресу у прегледачу ручно:
+	Reset Interface Zoom	Поништи зумирање интерфејса
+	Track Color	Боја траке
+	Open a sequence to search its graphics	Отворите секвенцу да претражите њену графику
+	No text graphics in this sequence. Add text with the Type tool.	У овој секвенци нема текстуалне графике. Додајте текст алатком за текст.
+	No matching text.	Нема одговарајућег текста.
+	Edit Marker…	Уреди маркер…
+	In:	Улаз:
+	Marker Color:	Боја маркера:
+	Options:	Опције:
+	Comment Marker	Маркер коментара
+	Chapter Marker	Маркер поглавља
+	Segmentation Marker	Маркер сегментације
+	Web Link	Веб веза
+	Flash Cue Point	Flash кју тачка
+	Invalid duration: {error}	Неважеће трајање: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Toma has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) захтева хардверски кодер (NVENC на NVIDIA GPU-овима, VideoToolbox на macOS-у); на овом рачунару ниједан није пронађен, а Toma још нема софтверски H.265 кодер. Уместо тога изаберите H.264 или ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and Toma has no software AV1 encoder yet.	AV1 захтева хардверски кодер; на овом рачунару ниједан није пронађен, а Toma још нема софтверски AV1 кодер.
+	Enter a positive duration within the supported speed range.	Унесите позитивно трајање у оквиру подржаног опсега брзине.
+	Show Video Names	Прикажи називе видеа
+	Show Audio Names	Прикажи називе звука
+	Video Names	Називи видеа
+	Audio Names	Називи звука
+	The control server is disabled: TOMA_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	Контролни сервер је онемогућен: TOMA_CONTROL_TOKEN мора садржати 64 насумична хексадецимална знака (погледајте docs/control-protocol.md)
+	Clip Mismatch Warning	Упозорење о неусклађености клипа
+	This clip does not match the sequence settings.	Овај клип се не поклапа са подешавањима секвенце.
+	Clip: {settings}	Клип: {settings}
+	Sequence: {settings}	Секвенца: {settings}
+	Change the sequence to match the clip's settings?	Променити секвенцу да одговара подешавањима клипа?
+	Change Sequence Settings	Промени подешавања секвенце
+	Keep Existing Settings	Задржи постојећа подешавања
+	Temporal Interpolation	Временска интерполација
+	Select items to clear	Изаберите ставке за уклањање
+	Opens in your web browser: {url}	Отвара се у веб прегледачу: {url}
+	A range marker needs a positive duration	Маркер опсега захтева позитивно трајање
+	Add Custom Color	Додај прилагођену боју
+	Add and apply	Додај и примени
+	Add color	Додај боју
+	Add custom color	Додај прилагођену боју
+	Add custom color…	Додај прилагођену боју…
+	Author	Аутор
+	Chapter	Поглавље
+	Choose Color…	Изабери боју…
+	Choose color with system picker	Изабери боју системским бирачем
+	Color picker	Бирач боје
+	Color selected markers	Обоји изабране маркере
+	Custom Color…	Прилагођена боја…
+	Delete Marker	Обриши маркер
+	Delete selected markers	Обриши изабране маркере
+	Edit Custom Color	Уреди прилагођену боју
+	Edit Marker	Уреди маркер
+	Edit color	Уреди боју
+	Editing or removing a swatch leaves assigned colors unchanged.	Уређивање или уклањање узорка не мења већ додељене боје.
+	Enter six hex digits, for example FF80C0.	Унесите шест хексадецималних цифара, на пример FF80C0.
+	Hex	Hex
+	Hex color	Hex боја
+	Manage Colors	Управљај бојама
+	Manage Colors…	Управљај бојама…
+	Marker owner is unavailable	Власник маркера није доступан
+	No markers	Нема маркера
+	No matching markers	Нема одговарајућих маркера
+	No saved colors	Нема сачуваних боја
+	No sequence open	Ниједна секвенца није отворена
+	No source clip open	Ниједан изворни клип није отворен
+	Notes	Белешке
+	Project Colors	Боје пројекта
+	Range marker	Маркер опсега
+	Remove saved color	Уклони сачувану боју
+	Save color	Сачувај боју
+	Search markers	Претражи маркере
+	Search name, notes, author	Претражи назив, белешке, аутора
+	Select all	Изабери све
+	Select all visible markers	Изабери све видљиве маркере
+	Sequence: {name}	Секвенца: {name}
+	Source: {name}	Izvor: {name}
+	Source: {name} (shared source markers)	Извор: {name} (дељени маркери извора)
+	System color picker unavailable: {error}	Системски бирач боје није доступан: {error}
+	Time is outside the supported range	Време је ван подржаног опсега
+	{count} selected	Изабрано: {count}
+	Remove Custom Color	Уклони прилагођену боју
+	Edit Markers	Уреди маркере
+	Delete Markers	Обриши маркере
+	Marker changed or was removed. Reopen it to continue.	Маркер је измењен или уклоњен. Поново га отворите да наставите.
+	URL	URL
+	Open Link	Отвори везу
+	Opens this address in your web browser	Отвара ову адресу у веб прегледачу
+	Enter a valid HTTP or HTTPS URL without credentials	Унесите важећи HTTP или HTTPS URL без акредитива
+	Previous	Претходно
+	Next	Следеће
+	Enter a valid HH:MM:SS:FF timecode	Унесите важећи тајмкод у формату HH:MM:SS:FF
+	Open Presets Folder	Отвори фасциклу са унапред подешеним поставкама
+	Scan Presets Folder	Скенирај фасциклу са унапред подешеним поставкама
+	From preset file:	Из датотеке унапред подешених поставки:
+	No presets folder: the app has no data directory	Нема фасцикле са унапред подешеним поставкама: апликација нема директоријум података
+	Imported {n} preset(s)	Увезено унапред подешених поставки: {n}
+	Imported {n} preset(s); {skipped} skipped	Увезено унапред подешених поставки: {n}; прескочено: {skipped}
+	Imported {n} preset(s); {warnings} with unsupported parameters	Увезено унапред подешених поставки: {n}; са неподржаним параметрима: {warnings}
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	Увезено унапред подешених поставки: {n}; прескочено: {skipped}, са неподржаним параметрима: {warnings}
+	Imported {n} preset(s); not imported: {error}	Увезено унапред подешених поставки: {n}; није увезено: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Библиотека унапред подешених поставки је ажурирана: учитано {imported}, уклоњено {removed}
+	Preset library updated	Библиотека унапред подешених поставки је ажурирана
+	Preset library is up to date	Библиотека унапред подешених поставки је ажурна
+	High 10	High 10
+	10-bit color	10-битна боја
+	All Intra	All Intra
+	Every frame a keyframe (edit-friendly, larger files)	Сваки кадар је кључни кадар (погодно за монтажу, веће датотеке)
+	H.264 High 10 Master	H.264 High 10 Master
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-битно 4:2:0) у величини секвенце, константан квалитет CRF 16, AAC 320 kbps; 10-битни мастер
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-битно 4:2:0, сваки кадар је кључни кадар), CRF 12, AAC 320 kbps; међуформат погодан за монтажу
+	List Color Grading Presets	Наведи унапред подешене поставке корекције боја
+	Apply Color Grading Preset	Примени унапред подешену поставку корекције боја
+	Color Grading Preset Thumbnails	Минијатуре унапред подешених поставки корекције боја
+	Toggle Color Grading Section	Укључи/искључи одељак корекције боја
+	Color Grading Section	Одељак корекције боја
+	Read Video Scopes	Очитај видео скопове
+	New project	Нови пројекат
+	Open project…	Отвори пројекат…
+	Recent projects	Недавни пројекти
+	Import media	Увези медије
+	Main Menu	Главни мени
+	Minimize	Умањи
+	Maximize	Увећај
+	Open-source video editing in pure Rust.	Видео монтажа отвореног кода у чистом Rust-у.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1). Icons: Nodalia Design (MIT).	Део Nodalia. MIT ИЛИ Apache-2.0. Фонтови: Inter, Noto Serif и JetBrains Mono (SIL OFL 1.1). Иконице: Nodalia Design (MIT).
+	Looks for a newer Toma release and offers to update.	Тражи новије издање програма Toma и нуди ажурирање.
+	This preference is not available yet.	Ова поставка још није доступна.
+	Project saved to {path}	Пројекат је сачуван у {path}
+	Copy of the project saved to {path}	Копија пројекта је сачувана у {path}
+	Add Track	Додај траку
+	Delete Track	Обриши траку
+	Set as Default Transition	Постави као подразумевани прелаз
+	Caption Export Settings	Подешавања извоза титлова
+	Caption Track	Трака титлова
+	Exported {path} as {format}, from its file extension	Извезено {path} као {format}, према екстензији датотеке
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} већ постоји, па ништа није извезено. Да бисте га заменили, изаберите га у дијалогу за чување.
+	Cube LUT	Cube LUT
+	Export .cube…	Извези .cube…
+	Exported {path}; not in the LUT: {effects}	Извезено {path}; није у LUT-у: {effects}
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Респонзивни дизајн – Време поново мапира кључне кадрове слојева графике; ефекти клипа попут Провидности и Кретања задржавају време медија
+	Ticked attributes are removed from the selected clips.	Означени атрибути се уклањају из изабраних клипова.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Када је омогућено, GIF провидност је укључена/искључена: алфа испод 128 је провидна; 128 и више је непровидно.
+	1 frame ({seconds} s)	1 кадар ({seconds} s)
+	{frames} frames ({seconds} s)	{frames} кадрова ({seconds} s)
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	Улаз/излаз извора је само 1 кадар. Изаберите Цео извор да извезете целу секвенцу.
+	Check for Updates…	Proveri ažuriranja…
+	Delete Clips	Обриши клипове
+	Desktop's own	Сопствене радне површине
+	Full Screen Program Monitor	Програмски монитор преко целог екрана
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 10 Mbps, loudness normalized to −14 LUFS	H.264 9:16 усправно, скалирано да попуни, VBR 1 пролаз, 10 Mbps, јачина звука нормализована на −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 12 Mbps, loudness normalized to −14 LUFS	H.264 9:16 усправно, скалирано да попуни, VBR 1 пролаз, 12 Mbps, јачина звука нормализована на −14 LUFS
+	H.264 9:16 portrait, scaled to fill, VBR 1 pass, 8 Mbps, loudness normalized to −14 LUFS	H.264 9:16 усправно, скалирано да попуни, VBR 1 пролаз, 8 Mbps, јачина звука нормализована на −14 LUFS
+	Highlight Balance	Баланс светлих делова
+	Highlight Hue	Нијанса светлих делова
+	Highlight Level	Ниво светлих делова
+	Highlight Softness	Мекоћа светлих делова
+	Instagram Reels 1080×1920	Instagram Reels 1080×1920
+	Key Out Brights	Уклони светле делове (кеинг)
+	Midtone Balance	Баланс средњих тонова
+	Midtone Hue	Нијанса средњих тонова
+	Midtone Level	Ниво средњих тонова
+	Nodalia	Nodalia
+	Set Work Area Bar In Point	Постави улазну тачку траке радног подручја
+	Set Work Area Bar Out Point	Постави излазну тачку траке радног подручја
+	Shadow Balance	Баланс сенки
+	Shadow Hue	Нијанса сенки
+	Shadow Level	Ниво сенки
+	Shadow Softness	Мекоћа сенки
+	Shadow Threshold	Праг сенки
+	Three-Way Color Corrector	Трокраки коректор боје
+	TikTok 1080×1920	TikTok 1080×1920
+	Time Format	Формат времена
+	Tonal Range	Тонски опсег
+	Window Controls	Контроле прозора
+	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
+	Lower Third – Minimal	Доња трећина – минимална
+	Lower Third – Split	Доња трећина – подељена
+	Title – Opening	Наслов – уводни
+	Title – Chapter	Наслов – поглавље
+	Title – Quote	Наслов – цитат
+	Callout – Location	Истицање – локација
+	Callout – Info Card	Истицање – информативна картица
+	End Credits – Thank You	Завршна шпица – Хвала
+	A name and role beside a thin vertical rule, with no background.	Име и улога поред танке вертикалне линије, без позадине.
+	Name on a dark slab with the role on a light one below; both widen with their text.	Име на тамној плочи са улогом на светлој испод; обе се шире у складу са текстом.
+	A left-aligned opening title with a kicker above, a short rule and a tagline.	Уводни наслов поравнат улево са надтекстом изнад, кратком линијом и слоганом.
+	A chapter card: small label, large number, short rule and the chapter name.	Картица поглавља: мала ознака, велики број, кратка линија и назив поглавља.
+	A centred quote in italics with a large opening mark and its author.	Центрирани цитат курзивом са великим наводником и његовим аутором.
+	A place name and a detail line on a rounded card with a marker dot.	Назив места и ред са детаљима на заобљеној картици са тачком-маркером.
+	A heading and a short fact on a rounded card that fits its text.	Наслов и кратка информација на заобљеној картици која се прилагођава тексту.
+	A still closing card: a thank-you, a short rule and a parting line.	Статична завршна картица: захвалница, кратка линија и опроштајни ред.
+	Body	Тело текста
+	Card Color	Боја картице
+	Details	Детаљи
+	Kicker	Надтекст
+	Mark Color	Боја ознаке
+	Message	Порука
+	Message Size	Величина поруке
+	Name Slab Color	Боја плоче са именом
+	Number	Број
+	Place	Место
+	Quote	Цитат
+	Quote Color	Боја цитата
+	Quote Size	Величина цитата
+	Role Color	Боја улоге
+	Role Slab Color	Боја плоче са улогом
+	Tagline	Слоган
+	Add pause	Додај паузу
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	„Додај паузу“ умеће [pause 1s]. Промените број за дужу или краћу паузу, нпр. [pause 500ms] или [pause 2s].
+	Add to timeline	Додај на временску линију
+	Basic voices (built in)	Основни гласови (уграђени)
+	Cannot check export destination: {e}	Није могуће проверити одредиште извоза: {e}
+	Depth:	Дубина:
+	Download	Преузми
+	Download natural voices ({mb} MB)…	Преузми природне гласове ({mb} MB)…
+	Download of the natural voices failed: {e}	Преузимање природних гласова није успело: {e}
+	Download the natural voices? {mb} MB, once.	Преузети природне гласове? {mb} MB, једном.
+	Editing the selected narration	Уређивање изабране нарације
+	Exported frame to {path}	Кадар је извезен у {path}
+	Extra high	Врло високо
+	Extra low	Врло ниско
+	Format:	Формат:
+	Frame time: {time}	Време кадра: {time}
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	Из {source} и github.com/cmusphinx/cmudict (изговори). Лиценца: {licence}. Свака датотека се проверава у односу на фиксирани SHA-256.
+	Hear this voice	Чуј овај глас
+	Import into project	Увези у пројекат
+	Keep existing file	Задржи постојећу датотеку
+	Narration added on an audio track	Нарација је додата на звучну траку
+	Narration added on {track}	Нарација је додата на {track}
+	Narration updated	Нарација је ажурирана
+	Natural voices	Природни гласови
+	Natural voices installed	Природни гласови су инсталирани
+	Natural voices need a one-time download.	Природни гласови захтевају једнократно преузимање.
+	New narration	Нова нарација
+	Pace	Темпо
+	Path:	Путања:
+	Synthesizing narration…	Синтеза нарације…
+	Synthesizing…	Синтеза…
+	Text to Speech: {e}	Текст у говор: {e}
+	This file already exists: {path}	Ова датотека већ постоји: {path}
+	Type what you want the voice to say	Унесите шта желите да глас изговори
+	Vocal pitch	Висина гласа
+	{bits} Bit	{bits} бита
+	{kind} — {width} × {height}	{kind} — {width} × {height}
+	{name} (download)	{name} (преузимање)
+	Includes work by other open-source authors (see NOTICE).	Садржи рад других аутора отвореног кода (погледајте NOTICE).
+	MIT OR Apache-2.0. Open source, no telemetry.	MIT ИЛИ Apache-2.0. Отворени код, без телеметрије.
+	Part of the Nodalia suite of open creative tools.	Део Nodalia пакета отворених креативних алата.
