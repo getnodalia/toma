@@ -15,8 +15,8 @@ list (author, source, license) is in ATTRIBUTION.md.
 Inter font (assets/fonts/Inter-*.ttf) — OFL-1.1. See assets/fonts/OFL-Inter.txt.
 Noto Serif font (assets/fonts/NotoSerif-Regular.ttf) — OFL-1.1. See assets/fonts/OFL-NotoSerif.txt.
 JetBrains Mono font (assets/fonts/JetBrainsMono-Regular.ttf) — OFL-1.1. See assets/fonts/OFL-JetBrainsMono.txt.
-Builds made with craft-fonts (CRAFT_FONTS_DIR; all official releases) also embed the fonts listed in
-https://github.com/storytold/craft-fonts/blob/main/ATTRIBUTION.md (BIZ UDPGothic, Shippori Mincho,
+Builds made with nodalia-fonts (NODALIA_FONTS_DIR; all official releases) also embed the fonts listed in
+https://github.com/getnodalia/foundation/blob/nodalia/fonts/ATTRIBUTION.md (BIZ UDPGothic, Shippori Mincho,
 BIZ UDMincho, Noto Sans CJK SC, Noto Sans Arabic, Noto Sans Thai, Noto Sans Georgian) — OFL-1.1. Their licence texts ship with the packages as OFL-<family>.txt.
 Public-domain film and NASA frames and CC0 music shown in README screenshots (docs/images/) — public domain / CC0-1.0. See ATTRIBUTION.md.
 
@@ -40,7 +40,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 Noto Emoji font (dependency asset)
 ----------------------------------
 epaint_default_fonts 0.37, pinned with egui 0.37 at
-https://github.com/storytold/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts,
+https://github.com/getnodalia/foundation/tree/vendor/egui/nodalia-subtle-bounce-6d518fc/crates/epaint_default_fonts/fonts,
 embeds NotoEmoji-Regular.ttf, the monochrome emoji fallback used when egui's
 `monochrome_emoji_fonts` feature is enabled. The font's copyright notice and the
 upstream SIL Open Font License 1.1 text follow unchanged.
@@ -143,7 +143,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 Ubuntu Light font (dependency asset)
 ------------------------------------
 epaint_default_fonts 0.37, pinned with egui 0.37 at
-https://github.com/storytold/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts,
+https://github.com/getnodalia/foundation/tree/vendor/egui/nodalia-subtle-bounce-6d518fc/crates/epaint_default_fonts/fonts,
 embeds Ubuntu-Light.ttf as a default fallback. The font's copyright notice and the
 upstream Ubuntu Font Licence 1.0 text follow unchanged.
 
@@ -249,7 +249,7 @@ DEALINGS IN THE FONT SOFTWARE.
 Hack font (dependency asset)
 ----------------------------
 epaint_default_fonts 0.37, pinned with egui 0.37 at
-https://github.com/storytold/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts,
+https://github.com/getnodalia/foundation/tree/vendor/egui/nodalia-subtle-bounce-6d518fc/crates/epaint_default_fonts/fonts,
 embeds Hack-Regular.ttf as the default monospace fallback. The upstream notice and
 licences follow unchanged.
 
