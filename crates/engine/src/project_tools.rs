@@ -646,7 +646,8 @@ fn save_as_template(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn sanitize(n: &str) -> String {
-    n.chars().map(|c| if c.is_alphanumeric() || " -_().".contains(c) { c } else { '_' }).collect::<String>().trim().to_string()
+    let kept: String = n.chars().map(|c| if c.is_alphanumeric() || " -_().".contains(c) { c } else { '_' }).collect();
+    crate::safe_name::file_component(kept.trim())
 }
 
 fn list_templates(s: &mut Session, _: &Value) -> Result<Value> {
