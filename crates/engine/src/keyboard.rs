@@ -555,7 +555,7 @@ fn has_graphic(s: &Session) -> std::result::Result<(), String> {
 // ------------------------------------------------------------------ export frame, poster frame
 
 fn sanitize(name: &str) -> String {
-    name.chars().map(|c| if matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') { '_' } else { c }).collect()
+    crate::safe_name::file_component(name)
 }
 
 /// A monitor frame captured when Export Frame opens. Export uses original media, never proxies.
