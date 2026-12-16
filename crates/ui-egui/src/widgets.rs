@@ -471,7 +471,6 @@ pub fn search_field(ui: &mut Ui, text: &mut String, hint: &str, width: f32, t: &
     let h = 22.0;
     let (rect, _) = ui.allocate_exact_size(vec2(width, h), Sense::hover());
     ui.painter().rect_filled(rect, h / 2.0, t.field_bg);
-    ui.painter().rect_stroke(rect, h / 2.0, Stroke::new(1.0, t.field_border), StrokeKind::Inside);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.min.x + 12.0, rect.center().y), vec2(12.0, 12.0)), Icon::Search, t.text_dim);
     let inner = Rect::from_min_max(pos2(rect.min.x + 22.0, rect.min.y + 2.0), pos2(rect.max.x - 8.0, rect.max.y - 2.0));
     // centred across the field: a text edit aligns its text to the top unless told otherwise
@@ -494,15 +493,9 @@ pub fn search_field(ui: &mut Ui, text: &mut String, hint: &str, width: f32, t: &
 
 /// Premiere-style dropdown text ("Fit ▾").
 pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::Id) -> Response {
-    // Premiere: 24 pt, #0e0e0e fill, 1 pt #303030 border, radius 4, chevron at the right.
+    // No outline: the fill, a shade off the panel, shows the control; hovering changes the shade.
     let resp = ui.interact(rect, id, Sense::click());
-    ui.painter().rect_filled(rect, 4.0, t.field_bg);
-    ui.painter().rect_stroke(
-        rect,
-        4.0,
-        Stroke::new(1.0, if resp.hovered() { Color32::from_rgb(0x4b, 0x4b, 0x4b) } else { t.field_border }),
-        StrokeKind::Inside,
-    );
+    ui.painter().rect_filled(rect, 4.0, if resp.hovered() { t.hover } else { t.field_bg });
     ui.painter().text(pos2(rect.min.x + 9.0, rect.center().y), Align2::LEFT_CENTER, text, Tokens::ui(12.0), t.text);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.max.x - 11.0, rect.center().y), vec2(9.0, 9.0)), Icon::ChevronDown, t.text_dim);
     resp

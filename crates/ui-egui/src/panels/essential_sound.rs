@@ -610,7 +610,6 @@ fn button(ui: &mut egui::Ui, cx: &mut Ctx, r: Rect, text: &str, id: &str) -> boo
     let t = cx.t;
     let resp = ui.interact(r, egui::Id::unique(("es-btn", id)), Sense::click());
     ui.painter().rect_filled(r, 4.0, if resp.hovered() { cx.t.button_hover } else { t.field_bg });
-    ui.painter().rect_stroke(r, 4.0, Stroke::new(1.0, cx.t.button_border), StrokeKind::Inside);
     ui.painter().text(r.center(), Align2::CENTER_CENTER, text, Tokens::ui(12.0), t.text);
     cx.auto.add(id, r, text);
     resp.clicked()

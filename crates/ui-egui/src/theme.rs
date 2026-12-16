@@ -359,7 +359,9 @@ impl Tokens {
             icon_active: c(p.text_primary),
             hover: c(p.control_bg_hover),
             pressed: c(p.control_bg_pressed),
-            field_bg: c(p.control_field_bg),
+            // Fields have no outline, so their fill must differ from the island they sit on: the
+            // light palette's field colour is the island's, and there fields take the control fill.
+            field_bg: if c(p.control_field_bg) == island { c(p.control_bg) } else { c(p.control_field_bg) },
             field_border: c(p.border_default),
             separator: c(p.border_subtle),
             row_selected: c(p.selection_bg),
@@ -598,13 +600,18 @@ pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
     v.widgets.noninteractive.weak_bg_fill = t.panel_bg;
     v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, t.separator);
     v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, t.text);
+    // Buttons and fields have no outline: a fill a shade off the panel shows them.
+    let rest = t.panel_bg.lerp_to_gamma(t.hover, 0.65);
     v.widgets.inactive.bg_fill = t.field_bg;
-    v.widgets.inactive.weak_bg_fill = t.field_bg;
-    v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.field_border);
+    v.widgets.inactive.weak_bg_fill = rest;
+    v.widgets.inactive.bg_stroke = Stroke::NONE;
+    if t.field_bg == t.panel_bg {
+        v.text_edit_bg_color = Some(rest);
+    }
     v.widgets.inactive.fg_stroke = Stroke::new(1.0, t.text);
     v.widgets.hovered.bg_fill = t.hover;
     v.widgets.hovered.weak_bg_fill = t.hover;
-    v.widgets.hovered.bg_stroke = Stroke::new(1.0, t.field_border);
+    v.widgets.hovered.bg_stroke = Stroke::NONE;
     v.widgets.hovered.fg_stroke = Stroke::new(1.0, t.tab_text_active);
     v.widgets.active.bg_fill = t.pressed;
     v.widgets.active.weak_bg_fill = t.pressed;
