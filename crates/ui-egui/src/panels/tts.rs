@@ -12,7 +12,7 @@
 //! `tts.pitch`, `tts.pace`, `tts.text`, `tts.addPause`, `tts.preview`, `tts.save`, `tts.new`,
 //! `tts.download`, `tts.download.confirm`, `tts.download.cancel`.
 
-use egui::{Align2, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
+use egui::{Align2, Rect, Sense, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use toma_project::{ClipId, VocalPitch};
@@ -474,9 +474,6 @@ fn button(ui: &mut egui::Ui, t: &Tokens, r: Rect, icon: Icon, text: &str, primar
         (false, true) => (if resp.hovered() { t.hover } else { t.field_bg }, t.text),
     };
     p.rect_filled(r, 4.0, bg);
-    if !primary {
-        p.rect_stroke(r, 4.0, Stroke::new(1.0, t.field_border), StrokeKind::Inside);
-    }
     let g = p.layout_no_wrap(text.to_string(), Tokens::semibold(12.5), fg);
     let total = 18.0 + g.size().x;
     let x0 = r.center().x - total / 2.0;

@@ -419,10 +419,9 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     let up_resp = ui.interact(up, egui::Id::unique((&pre, "up")), Sense::click()).on_hover_text(tl!("Up one level"));
     app.auto.add(&format!("{pre}.up"), up, "Up one level");
     let can_up = v.bin != top;
-    // a bordered button while there is a level to go up to, so it reads as clickable
+    // a filled button while there is a level to go up to, so it reads as clickable
     if can_up {
         ui.painter().rect_filled(up, 3.0, if up_resp.hovered() { t.hover } else { t.field_bg });
-        ui.painter().rect_stroke(up, 3.0, Stroke::new(1.0, t.field_border), egui::StrokeKind::Inside);
     }
     icons::paint(ui.painter(), Rect::from_center_size(up.center(), vec2(14.0, 14.0)), Icon::ArrowUp, if can_up { t.text } else { t.text_faint });
     if up_resp.clicked() && can_up {

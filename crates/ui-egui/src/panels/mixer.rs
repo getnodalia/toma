@@ -189,7 +189,6 @@ fn small_text(ui: &egui::Ui, pos: egui::Pos2, align: Align2, s: &str, size: f32,
 fn slot_box(ui: &mut egui::Ui, r: Rect, text: &str, filled: bool, dim: bool, t: &Tokens, id: egui::Id) -> egui::Response {
     let resp = ui.interact(r, id, Sense::click());
     ui.painter().rect_filled(r, 2.0, if resp.hovered() { t.hover } else { t.field_bg });
-    ui.painter().rect_stroke(r, 2.0, Stroke::new(1.0, t.field_border), StrokeKind::Inside);
     let col = if !filled || dim { t.text_faint } else { t.text };
     let galley = ui.painter().layout_no_wrap(text.to_string(), Tokens::ui(10.0), col);
     let clip = ui.painter().with_clip_rect(r.shrink(1.0).intersect(ui.clip_rect()));
