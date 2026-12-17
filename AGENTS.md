@@ -199,3 +199,7 @@ The crate map, the layers and the engine/UI seam are in `docs/architecture.md`; 
 ## Release
 
 Merging a version bump with its notes (`docs/release-notes/vX.Y.Z.md`, format in that folder's README) releases it: `release-auto.yml` tags the merge through Foundation's `release-tag`, builds the packages with `release-linux.yml`, `release-macos.yml` (DMG on a standard macOS runner) and `release-windows.yml`, and publishes the release. Nobody pushes a tag by hand.
+
+## Parity and superiority directive
+
+This repository follows Foundation's [parity and superiority directive](https://github.com/getnodalia/foundation/blob/main/standards/parity-directive.md): a pull request that implements, fixes or validates a feature updates the matching rows of this repository's parity matrix in the same PR ([schema](https://github.com/getnodalia/foundation/blob/main/standards/parity-matrix-schema.md)). The matrix in this repository is the source of truth.
