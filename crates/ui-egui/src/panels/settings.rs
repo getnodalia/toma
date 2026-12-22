@@ -430,7 +430,8 @@ fn combo(app: &mut TomaApp, ui: &mut Ui, key: &str, label: &str, current: &str, 
     let mut chosen = None;
     let mut items: Vec<(String, Rect, String)> = Vec::new();
     // the current choice is cut to the box's width (the open list shows it whole)
-    let r = nodalia_ui::ComboBox::from_id_salt(("settings", key)).icon(crate::widgets::combo_chevron)
+    let r = nodalia_ui::ComboBox::from_id_salt(("settings", key))
+        .icon(crate::widgets::combo_chevron)
         .selected_text(RichText::new(crate::i18n::t(&shown)).size(12.5))
         .width(width.min(ui.available_width()))
         .truncate()

@@ -614,10 +614,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
                 let r = ui.button(tl!("Cancel"));
                 push(&mut elems, "pm.cancel", &r, "Cancel");
                 keep &= !r.clicked();
-                let r = ui.add_enabled(
-                    !d.destination.is_empty() && !d.sequences.is_empty(),
-                    crate::widgets::primary_button(tl!("OK"), &app.tokens),
-                );
+                let r = ui.add_enabled(!d.destination.is_empty() && !d.sequences.is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 push(&mut elems, "pm.ok", &r, "OK");
                 ok = r.clicked();
             });

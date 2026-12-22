@@ -297,8 +297,7 @@ pub fn timecode_field(
     let select_all_id = id.with("select-all");
     if let Some(mut buf) = ui.data(|d| d.get_temp::<String>(editing_id)) {
         arrows_start_from_the_end(ui, edit_id, &buf);
-        let r =
-            accessible_name(ui.put(rect, text_line(&mut buf).id(edit_id).font(Tokens::timecode()).desired_width(rect.width())), "Timecode");
+        let r = accessible_name(ui.put(rect, text_line(&mut buf).id(edit_id).font(Tokens::timecode()).desired_width(rect.width())), "Timecode");
         if r.lost_focus() {
             ui.data_mut(|d| d.remove::<String>(editing_id));
             if ui.input(|i| i.key_pressed(egui::Key::Escape)) {

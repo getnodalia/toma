@@ -370,7 +370,10 @@ pub(super) fn draw_transition(p: &egui::Painter, r: Rect, trn: &toma_project::Tr
     }
     if !audio {
         // the outgoing picture gives way to the incoming one: a diagonal from corner to corner
-        cp.add(egui::Shape::line(vec![r.left_bottom() + vec2(radius, -1.0), r.right_top() + vec2(-radius, 1.0)], Stroke::new(1.0, Color32::from_white_alpha(150))));
+        cp.add(egui::Shape::line(
+            vec![r.left_bottom() + vec2(radius, -1.0), r.right_top() + vec2(-radius, 1.0)],
+            Stroke::new(1.0, Color32::from_white_alpha(150)),
+        ));
     }
     cp.rect_stroke(r, radius, Stroke::new(1.0, Color32::from_white_alpha(90)), StrokeKind::Inside);
     if selected {

@@ -428,16 +428,18 @@ pub fn template_controls(
                     Some(ParamValue::Text(s)) => s,
                     _ => String::new(),
                 };
-                let r = nodalia_ui::ComboBox::from_id_salt(("gfx-tpl-font", clip.0, c.id.as_str())).icon(crate::widgets::combo_chevron).selected_text(&fam).width(170.0).height(360.0).show_ui(
-                    &mut vui,
-                    |ui| {
+                let r = nodalia_ui::ComboBox::from_id_salt(("gfx-tpl-font", clip.0, c.id.as_str()))
+                    .icon(crate::widgets::combo_chevron)
+                    .selected_text(&fam)
+                    .width(170.0)
+                    .height(360.0)
+                    .show_ui(&mut vui, |ui| {
                         for (f, _) in toma_text::picker_families() {
                             if ui.selectable_label(f == fam, &f).clicked() {
                                 set(json!(f), actions);
                             }
                         }
-                    },
-                );
+                    });
                 autos.push((id, r.response.rect, c.name.clone()));
             }
             ControlKind::Position => {
@@ -473,11 +475,15 @@ pub fn responsive_time(app: &TomaApp, ui: &mut egui::Ui, clip: ClipId, it: &Trac
     }
     let mut vui = row_label(ui, tl!("Roll"), &t);
     let mut mode = m.roll.mode;
-    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-roll", clip.0)).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(mode.label())).width(120.0).show_ui(&mut vui, |ui| {
-        for x in RollMode::ALL {
-            ui.selectable_value(&mut mode, x, crate::i18n::t(x.label()));
-        }
-    });
+    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-roll", clip.0))
+        .icon(crate::widgets::combo_chevron)
+        .selected_text(crate::i18n::t(mode.label()))
+        .width(120.0)
+        .show_ui(&mut vui, |ui| {
+            for x in RollMode::ALL {
+                ui.selectable_value(&mut mode, x, crate::i18n::t(x.label()));
+            }
+        });
     autos.push(("graphics.roll.mode".into(), r.response.rect, "Roll".into()));
     if mode != m.roll.mode {
         let name = match mode {
@@ -541,23 +547,27 @@ pub fn responsive_position(
             .unwrap_or_default(),
     };
     let mut vui = row_label(ui, tl!("Pin To"), &t);
-    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-pin", clip.0, layer)).icon(crate::widgets::combo_chevron).selected_text(&target_name).width(150.0).show_ui(&mut vui, |ui| {
-        if ui.selectable_label(pin.is_none(), tl!("None")).clicked() {
-            actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "none"})));
-        }
-        let on_frame = matches!(pin.as_ref().map(|p| p.to), Some(toma_project::PinTarget::Frame));
-        if ui.selectable_label(on_frame, tl!("Video Frame")).clicked() {
-            actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "frame"})));
-        }
-        for (i, &e) in idx.iter().enumerate() {
-            if i != layer {
-                let n = layer_display_name(&it.effects[e], i);
-                if ui.selectable_label(n == target_name, &n).clicked() {
-                    actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": i})));
+    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-pin", clip.0, layer))
+        .icon(crate::widgets::combo_chevron)
+        .selected_text(&target_name)
+        .width(150.0)
+        .show_ui(&mut vui, |ui| {
+            if ui.selectable_label(pin.is_none(), tl!("None")).clicked() {
+                actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "none"})));
+            }
+            let on_frame = matches!(pin.as_ref().map(|p| p.to), Some(toma_project::PinTarget::Frame));
+            if ui.selectable_label(on_frame, tl!("Video Frame")).clicked() {
+                actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "frame"})));
+            }
+            for (i, &e) in idx.iter().enumerate() {
+                if i != layer {
+                    let n = layer_display_name(&it.effects[e], i);
+                    if ui.selectable_label(n == target_name, &n).clicked() {
+                        actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": i})));
+                    }
                 }
             }
-        }
-    });
+        });
     autos.push(("graphics.pin.to".into(), r.response.rect, "Pin To".into()));
     let Some(p) = pin else { return };
     let mut vui = row_label(ui, tl!("Pinned Edges"), &t);
@@ -766,18 +776,26 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             fams.dedup();
             ui.horizontal(|ui| {
                 ui.label(tl!("Replace:"));
-                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-from").icon(crate::widgets::combo_chevron).selected_text(&d.from).width(160.0).show_ui(ui, |ui| {
-                    for f in &fams {
-                        ui.selectable_value(&mut d.from, f.clone(), f);
-                    }
-                });
+                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-from").icon(crate::widgets::combo_chevron).selected_text(&d.from).width(160.0).show_ui(
+                    ui,
+                    |ui| {
+                        for f in &fams {
+                            ui.selectable_value(&mut d.from, f.clone(), f);
+                        }
+                    },
+                );
                 elems.push(("replaceFonts.from".into(), r.response.rect, "Replace".into()));
                 ui.label(tl!("with:"));
-                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-to").icon(crate::widgets::combo_chevron).selected_text(&d.to).width(160.0).height(360.0).show_ui(ui, |ui| {
-                    for (f, _) in toma_text::picker_families() {
-                        ui.selectable_value(&mut d.to, f.clone(), &f);
-                    }
-                });
+                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-to")
+                    .icon(crate::widgets::combo_chevron)
+                    .selected_text(&d.to)
+                    .width(160.0)
+                    .height(360.0)
+                    .show_ui(ui, |ui| {
+                        for (f, _) in toma_text::picker_families() {
+                            ui.selectable_value(&mut d.to, f.clone(), &f);
+                        }
+                    });
                 elems.push(("replaceFonts.to".into(), r.response.rect, "With".into()));
             });
             if !d.error.is_empty() {

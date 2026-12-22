@@ -230,16 +230,17 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Preset:")).size(13.0).color(t.text_dim));
         let shown = if modified { tlf!("{active} (modified)", active) } else { active.clone() };
-        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-preset").icon(crate::widgets::combo_chevron).width(280.0).selected_text(shown).show_ui(ui, |ui| {
-            for name in builtin.iter().chain(custom.iter()) {
-                let r = ui.selectable_label(*name == active && !modified, name);
-                app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
-                if r.clicked() {
-                    exec(app, "shortcuts.loadPreset", json!({"name": name}));
-                    app.shortcut_editor.message = tlf!("Loaded “{name}”", name);
+        let r =
+            nodalia_ui::ComboBox::from_id_salt("shortcuts-preset").icon(crate::widgets::combo_chevron).width(280.0).selected_text(shown).show_ui(ui, |ui| {
+                for name in builtin.iter().chain(custom.iter()) {
+                    let r = ui.selectable_label(*name == active && !modified, name);
+                    app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
+                    if r.clicked() {
+                        exec(app, "shortcuts.loadPreset", json!({"name": name}));
+                        app.shortcut_editor.message = tlf!("Loaded “{name}”", name);
+                    }
                 }
-            }
-        });
+            });
         app.auto.add("shortcuts.preset", r.response.rect, "Preset");
         ui.add_space(8.0);
         if small_button(app, ui, "shortcuts.saveAs", tl!("Save As…"), true) {
@@ -299,7 +300,8 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Commands:")).size(13.0).color(t.text_dim));
         let cur = app.shortcut_editor.context.clone();
-        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-context").icon(crate::widgets::combo_chevron)
+        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-context")
+            .icon(crate::widgets::combo_chevron)
             .width(280.0)
             .selected_text(crate::i18n::t(if cur.is_empty() { APPLICATION } else { &cur }))
             .show_ui(ui, |ui| {
@@ -981,9 +983,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) -> Option<bool> {
             app.auto.add("shortcuts.message", r.rect, &msg);
         });
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let ok = ui.add(
-                crate::widgets::primary_button(tl!("OK"), &t).min_size(vec2(72.0, 28.0)).corner_radius(14.0),
-            );
+            let ok = ui.add(crate::widgets::primary_button(tl!("OK"), t).min_size(vec2(72.0, 28.0)).corner_radius(14.0));
             app.auto.add("shortcuts.ok", ok.rect, "OK");
             if ok.clicked() {
                 close = Some(true);

@@ -78,7 +78,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 if f.name == "Label" {
                     let cur = Label::from_name(&f.value).unwrap_or(Label::Violet);
                     let mut sel = cur;
-                    let r = nodalia_ui::ComboBox::from_id_salt(("md-label", item.0)).icon(crate::widgets::combo_chevron)
+                    let r = nodalia_ui::ComboBox::from_id_salt(("md-label", item.0))
+                        .icon(crate::widgets::combo_chevron)
                         .selected_text(crate::i18n::t(cur.name()))
                         .width(ui.available_width().min(200.0))
                         .show_ui(ui, |ui| {

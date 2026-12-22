@@ -833,13 +833,17 @@ fn param_value_widget(
             fit_to_row(vui);
             // (narrower when the effect list is narrow, so it stays left of the divider)
             let w = vui.available_width().min(130.0);
-            let combo = nodalia_ui::ComboBox::from_id_salt(id).icon(crate::widgets::combo_chevron).selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o))).width(w).show_ui(vui, |ui| {
-                for (i, o) in opts.iter().enumerate() {
-                    if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
-                        set = Some(json!(i));
+            let combo = nodalia_ui::ComboBox::from_id_salt(id)
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o)))
+                .width(w)
+                .show_ui(vui, |ui| {
+                    for (i, o) in opts.iter().enumerate() {
+                        if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
+                            set = Some(json!(i));
+                        }
                     }
-                }
-            });
+                });
             crate::widgets::accessible_name(combo.response, crate::i18n::t(pd.label));
         }
         (ParamKind::Color, ParamValue::Color(c)) => {
@@ -872,7 +876,8 @@ fn param_value_widget(
             // as the hex field in Settings ▸ Appearance.
             let hex_id = id.with("hex");
             let mut text = vui.data(|m| m.get_temp::<String>(hex_id)).unwrap_or_else(|| toma_color::to_hex([c[0], c[1], c[2], 1.0]));
-            let h = vui.add(crate::widgets::text_line(&mut text).desired_width((vui.available_width() - 8.0).clamp(24.0, 70.0)).font(egui::TextStyle::Monospace));
+            let h =
+                vui.add(crate::widgets::text_line(&mut text).desired_width((vui.available_width() - 8.0).clamp(24.0, 70.0)).font(egui::TextStyle::Monospace));
             app.auto.add(&format!("effectControls.{}.{}.hex", e.effect, pkey), h.rect, "Hex");
             if h.has_focus() {
                 vui.data_mut(|m| m.insert_temp(hex_id, text.clone()));
@@ -957,7 +962,8 @@ fn param_value_widget(
         (ParamKind::Text, ParamValue::Text(cur)) => {
             let input = pd.id == "input_lut";
             let auto_id = format!("effectControls.{}.{}", e.effect, pkey);
-            let (rect, pick) = crate::panels::lumetri::lut_menu(vui, app, ("fx-lut", clip.0, idx, pkey), cur, input, 160.0, &auto_id);
+            let (rect, pick) =
+                crate::panels::lumetri::lut_menu(vui, app, ("fx-lut", clip.0, idx, pkey), cur, input, vui.available_width().min(160.0), &auto_id);
             app.auto.add(&auto_id, rect, pd.label);
             match pick {
                 Some(crate::panels::lumetri::LutPick::Lut(r)) => set = Some(json!(r)),

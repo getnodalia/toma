@@ -83,7 +83,12 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         } else if resp.hovered() {
             ui.painter().rect_filled(r.shrink(1.0), t.radius_sm, t.hover);
         }
-        icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(17.0, 17.0)), current.icon(), if active { crate::theme::Tokens::ink_on(t.accent) } else { t.icon });
+        icons::paint(
+            ui.painter(),
+            Rect::from_center_size(r.center(), vec2(17.0, 17.0)),
+            current.icon(),
+            if active { crate::theme::Tokens::ink_on(t.accent) } else { t.icon },
+        );
         if resp.has_focus() {
             ui.painter().rect_stroke(r.shrink(2.0), t.radius_sm, egui::Stroke::new(1.5, t.focus), egui::StrokeKind::Inside);
         }

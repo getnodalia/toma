@@ -67,15 +67,16 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             Level::Warning => tl!("Warnings and Errors"),
             Level::Error => tl!("Errors Only"),
         };
-        let r = nodalia_ui::ComboBox::from_id_salt("events-filter").icon(crate::widgets::combo_chevron).selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
-            for l in [Level::Info, Level::Warning, Level::Error] {
-                let r = ui.selectable_label(min == l, label(l));
-                elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
-                if r.clicked() {
-                    level = Some(l);
+        let r =
+            nodalia_ui::ComboBox::from_id_salt("events-filter").icon(crate::widgets::combo_chevron).selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
+                for l in [Level::Info, Level::Warning, Level::Error] {
+                    let r = ui.selectable_label(min == l, label(l));
+                    elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
+                    if r.clicked() {
+                        level = Some(l);
+                    }
                 }
-            }
-        });
+            });
         elems.push(("events.filter".into(), r.response.rect, label(min).into()));
         let log = &app.session.log;
         for l in [Level::Error, Level::Warning, Level::Info] {

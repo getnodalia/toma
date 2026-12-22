@@ -542,8 +542,11 @@ fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64,
 fn combo(ui: &mut egui::Ui, cx: &mut Ctx, key: &str, names: &[&str], current: &str, active: bool) {
     let mut picked = None;
     ui.add_enabled_ui(active, |ui| {
-        let cb =
-            nodalia_ui::ComboBox::from_id_salt(("es-combo", key)).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(current)).width(ui.available_width() - 4.0).show_ui(ui, |ui| {
+        let cb = nodalia_ui::ComboBox::from_id_salt(("es-combo", key))
+            .icon(crate::widgets::combo_chevron)
+            .selected_text(crate::i18n::t(current))
+            .width(ui.available_width() - 4.0)
+            .show_ui(ui, |ui| {
                 for n in names {
                     if ui.selectable_label(*n == current, crate::i18n::t(n)).clicked() {
                         picked = Some(n.to_string());

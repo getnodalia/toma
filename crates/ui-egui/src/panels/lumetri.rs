@@ -106,7 +106,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             ui.horizontal(|ui| {
                 ui.add_sized(vec2(110.0, 20.0), egui::Label::new(egui::RichText::new(tl!("Look")).color(t.text_dim)));
                 let mut sel = look;
-                nodalia_ui::ComboBox::from_id_salt("lumetri-look").icon(crate::widgets::combo_chevron)
+                nodalia_ui::ComboBox::from_id_salt("lumetri-look")
+                    .icon(crate::widgets::combo_chevron)
                     .selected_text(opts.get(look).map_or(tl!("None"), |o| crate::i18n::t(o)))
                     .width((ui.available_width() - 40.0).max(60.0))
                     .show_ui(ui, |ui| {
@@ -345,7 +346,7 @@ pub(crate) fn lut_menu(
     width: f32,
     auto_id: &str,
 ) -> (Rect, Option<LutPick>) {
-    let shown = toma_render::luts::label(Some(&app.session.project), cur);
+    let shown = if cur.is_empty() { tl!("None").to_string() } else { toma_render::luts::label(Some(&app.session.project), cur) };
     let mut entries: Vec<(String, String)> = vec![(String::new(), tl!("None").into())];
     let builtins: Vec<&toma_render::luts::Builtin> = if input {
         toma_render::luts::input_builtins().collect()

@@ -283,7 +283,8 @@ impl Ctx<'_> {
             _ => 0,
         };
         let mut sel = cur;
-        let r = nodalia_ui::ComboBox::from_id_salt(("gfxc", self.clip.0, self.layer, id)).icon(crate::widgets::combo_chevron)
+        let r = nodalia_ui::ComboBox::from_id_salt(("gfxc", self.clip.0, self.layer, id))
+            .icon(crate::widgets::combo_chevron)
             .selected_text(opts.get(cur).map_or("", |o| crate::i18n::t(o)))
             .width(width)
             .show_ui(vui, |ui| {
@@ -679,34 +680,43 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             };
             let fams = toma_text::picker_families();
             let (_, mut vui) = cx.row(ui, tl!("Font"));
-            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-font", clip.0, l)).icon(crate::widgets::combo_chevron).selected_text(&family).width(170.0).height(400.0).show_ui(&mut vui, |ui| {
-                for (f, _) in &fams {
-                    if ui.selectable_label(*f == family, f).clicked() {
-                        cx.set("font", json!(f));
+            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-font", clip.0, l))
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(&family)
+                .width(170.0)
+                .height(400.0)
+                .show_ui(&mut vui, |ui| {
+                    for (f, _) in &fams {
+                        if ui.selectable_label(*f == family, f).clicked() {
+                            cx.set("font", json!(f));
+                        }
                     }
-                }
-            });
+                });
             let response = crate::widgets::accessible_name(r.response, "Font");
             cx.auto("font", response.rect, "Font");
             let styles: Vec<String> = fams.iter().find(|(f, _)| f.eq_ignore_ascii_case(&family)).map(|(_, s)| s.clone()).unwrap_or_default();
             let (_, mut vui) = cx.row(ui, tl!("Font Style"));
-            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-style", clip.0, l)).icon(crate::widgets::combo_chevron).selected_text(&style).width(170.0).show_ui(&mut vui, |ui| {
-                for st in styles.iter().map(String::as_str).chain(["Bold", "Italic", "Bold Italic"]).filter({
-                    let mut seen = Vec::new();
-                    move |x: &&str| {
-                        if seen.contains(x) {
-                            false
-                        } else {
-                            seen.push(*x);
-                            true
+            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-style", clip.0, l))
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(&style)
+                .width(170.0)
+                .show_ui(&mut vui, |ui| {
+                    for st in styles.iter().map(String::as_str).chain(["Bold", "Italic", "Bold Italic"]).filter({
+                        let mut seen = Vec::new();
+                        move |x: &&str| {
+                            if seen.contains(x) {
+                                false
+                            } else {
+                                seen.push(*x);
+                                true
+                            }
+                        }
+                    }) {
+                        if ui.selectable_label(st == style, st).clicked() {
+                            cx.set("font_style", json!(st));
                         }
                     }
-                }) {
-                    if ui.selectable_label(st == style, st).clicked() {
-                        cx.set("font_style", json!(st));
-                    }
-                }
-            });
+                });
             let response = crate::widgets::accessible_name(r.response, "Font Style");
             cx.auto("font_style", response.rect, "Font Style");
             cx.number(ui, tl!("Font Size"), NumberField { id: "size", speed: 0.5, range: (1.0, 2000.0), decimals: 0, unit: "" });
@@ -873,16 +883,19 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             close = true;
         }
         ui.label(tl!("Text Layer Type"));
-        let r = nodalia_ui::ComboBox::from_id_salt("gfx-text-type").icon(crate::widgets::combo_chevron).selected_text(name(d.paragraph)).width(190.0).show_ui(ui, |ui| {
-            for paragraph in [false, true] {
-                // vertical text has no box to wrap in
-                let r = ui.add_enabled_ui(!(paragraph && d.vertical), |ui| ui.selectable_label(d.paragraph == paragraph, name(paragraph))).inner;
-                elems.push((format!("graphics.textProperties.type.{}", if paragraph { "paragraph" } else { "point" }), r.rect, name(paragraph)));
-                if r.clicked() {
-                    d.paragraph = paragraph;
+        let r = nodalia_ui::ComboBox::from_id_salt("gfx-text-type").icon(crate::widgets::combo_chevron).selected_text(name(d.paragraph)).width(190.0).show_ui(
+            ui,
+            |ui| {
+                for paragraph in [false, true] {
+                    // vertical text has no box to wrap in
+                    let r = ui.add_enabled_ui(!(paragraph && d.vertical), |ui| ui.selectable_label(d.paragraph == paragraph, name(paragraph))).inner;
+                    elems.push((format!("graphics.textProperties.type.{}", if paragraph { "paragraph" } else { "point" }), r.rect, name(paragraph)));
+                    if r.clicked() {
+                        d.paragraph = paragraph;
+                    }
                 }
-            }
-        });
+            },
+        );
         elems.push(("graphics.textProperties.type".into(), r.response.rect, "Text Layer Type"));
         ui.add_space(6.0);
         ui.label(tl!("Text Styling"));

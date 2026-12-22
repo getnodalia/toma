@@ -1054,7 +1054,17 @@ fn bin_card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, b: &Bin, v: &View, ac
     let mut resp = ui.interact(r.expand(2.0), egui::Id::unique((&v.prefix, "bincard", b.id.0)), Sense::click_and_drag());
     let selected = app.ui.project_panel.selected_bin == Some(b.id.0);
     let bg = Rect::from_min_max(th.min - vec2(6.0, 6.0), pos2(th.max.x + 6.0, r.max.y + 2.0));
-    ui.painter().rect_filled(bg, t.radius_sm + 4.0, if selected { t.row_selected } else if resp.hovered() { t.hover } else { t.panel_bg });
+    ui.painter().rect_filled(
+        bg,
+        t.radius_sm + 4.0,
+        if selected {
+            t.row_selected
+        } else if resp.hovered() {
+            t.hover
+        } else {
+            t.panel_bg
+        },
+    );
     // a quiet well: the media beside it carries the colour
     ui.painter().rect_filled(th, t.radius_sm, t.field_bg);
     icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);

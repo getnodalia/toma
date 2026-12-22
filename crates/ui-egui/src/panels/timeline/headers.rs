@@ -1,8 +1,8 @@
 use super::layout::Row;
 use super::menus::{run_track_menu, track_column_menu, track_header_popup};
 use super::{
-    Align2, Color32, CursorIcon, Icon, MASTER_H, Rect, Sense, Sequence, Stroke, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json,
-    label_color, pos2, vec2,
+    Align2, Color32, CursorIcon, Icon, MASTER_H, Rect, Sense, Sequence, Stroke, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json, label_color, pos2,
+    vec2,
 };
 
 /// A track-header button: the source patch, in the accent colour, or the track target, a quiet chip.
@@ -108,15 +108,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         app.auto.add(&format!("timeline.track.{label}.sourcePatch"), pr, "Source patch");
         if patch_button(
             ui,
-            PatchButton {
-                rect: pr,
-                clip: visible,
-                label: &label,
-                active: patched,
-                source: true,
-                id: egui::Id::unique(("patch", r.track.0)),
-                tokens: t,
-            },
+            PatchButton { rect: pr, clip: visible, label: &label, active: patched, source: true, id: egui::Id::unique(("patch", r.track.0)), tokens: t },
         )
         .clicked()
         {
@@ -148,15 +140,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         app.auto.add(&format!("timeline.track.{label}.target"), trr, "Toggle track targeting");
         if patch_button(
             ui,
-            PatchButton {
-                rect: trr,
-                clip: visible,
-                label: &label,
-                active: targeted,
-                source: false,
-                id: egui::Id::unique(("target", r.track.0)),
-                tokens: t,
-            },
+            PatchButton { rect: trr, clip: visible, label: &label, active: targeted, source: false, id: egui::Id::unique(("target", r.track.0)), tokens: t },
         )
         .clicked()
         {

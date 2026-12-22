@@ -137,7 +137,8 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
             let shown = crate::i18n::t(align.label());
             let r = ui
                 .add_enabled_ui(!one_sided, |ui| {
-                    nodalia_ui::ComboBox::from_id_salt(("tr-align", id.0)).icon(crate::widgets::combo_chevron)
+                    nodalia_ui::ComboBox::from_id_salt(("tr-align", id.0))
+                        .icon(crate::widgets::combo_chevron)
                         .selected_text(shown)
                         .width(170.0)
                         .show_ui(ui, |ui| {
@@ -507,15 +508,18 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             let shown = opts.get(*c as usize).copied().unwrap_or("");
             let mut picked = None;
             let mut options = Vec::new();
-            let r = nodalia_ui::ComboBox::from_id_salt(("tr-param", pid.to_string())).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(shown)).show_ui(ui, |ui| {
-                for (i, o) in opts.iter().enumerate() {
-                    let r = ui.selectable_label(i == *c as usize, crate::i18n::t(o));
-                    if r.clicked() && i != *c as usize {
-                        picked = Some(i);
+            let r = nodalia_ui::ComboBox::from_id_salt(("tr-param", pid.to_string()))
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(crate::i18n::t(shown))
+                .show_ui(ui, |ui| {
+                    for (i, o) in opts.iter().enumerate() {
+                        let r = ui.selectable_label(i == *c as usize, crate::i18n::t(o));
+                        if r.clicked() && i != *c as usize {
+                            picked = Some(i);
+                        }
+                        options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
                     }
-                    options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
-                }
-            });
+                });
             elems.extend(options);
             let response = crate::widgets::accessible_name(r.response, label);
             elems.push((eid, response.rect, shown.to_string()));

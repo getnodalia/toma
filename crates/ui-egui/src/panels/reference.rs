@@ -129,12 +129,15 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut display = st.display;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(dr));
     let label = |d: RefDisplay| if d == RefDisplay::Composite { tl!("Composite Video") } else { tl!("Video Scopes") };
-    let cb = nodalia_ui::ComboBox::from_id_salt("reference-display").icon(crate::widgets::combo_chevron).selected_text(label(display)).width(134.0).show_ui(&mut child, |ui| {
-        for d in [RefDisplay::Composite, RefDisplay::Scopes] {
-            let r = ui.selectable_value(&mut display, d, label(d));
-            elems.push((format!("reference.display.{}", if d == RefDisplay::Composite { "composite" } else { "scopes" }), r.rect, label(d).into()));
-        }
-    });
+    let cb = nodalia_ui::ComboBox::from_id_salt("reference-display").icon(crate::widgets::combo_chevron).selected_text(label(display)).width(134.0).show_ui(
+        &mut child,
+        |ui| {
+            for d in [RefDisplay::Composite, RefDisplay::Scopes] {
+                let r = ui.selectable_value(&mut display, d, label(d));
+                elems.push((format!("reference.display.{}", if d == RefDisplay::Composite { "composite" } else { "scopes" }), r.rect, label(d).into()));
+            }
+        },
+    );
     elems.push(("reference.display".into(), cb.response.rect, label(display).into()));
     if st.ganged {
         ui.painter().rect_stroke(area, 0.0, Stroke::new(1.0, t.focus.gamma_multiply(0.5)), egui::StrokeKind::Inside);

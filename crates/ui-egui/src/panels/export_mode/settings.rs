@@ -49,24 +49,29 @@ fn combo_tips(
     let mut chosen = None;
     // no row limit of our own: the list grows to the popup limit, so Frame Rate's last rates
     // (119.88, 120) show without scrolling (the default 200 px cut them off)
-    let r = nodalia_ui::ComboBox::from_id_salt(id).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(selected)).width(width).height(f32::INFINITY).show_ui(ui, |ui| {
-        for (i, (label, why)) in options.iter().enumerate() {
-            let enabled = why.is_none();
-            let resp = ui.add_enabled(enabled, egui::Button::selectable(label == selected, crate::i18n::t(label)));
-            let resp = match why {
-                Some(why) => resp.on_disabled_hover_text(*why),
-                None => resp,
-            };
-            let resp = match tip(i) {
-                Some(t) => resp.on_hover_text(t),
-                None => resp,
-            };
-            reg.add(format!("{id}.option.{i}"), resp.rect, label.clone());
-            if resp.clicked() {
-                chosen = Some(i);
+    let r = nodalia_ui::ComboBox::from_id_salt(id)
+        .icon(crate::widgets::combo_chevron)
+        .selected_text(crate::i18n::t(selected))
+        .width(width)
+        .height(f32::INFINITY)
+        .show_ui(ui, |ui| {
+            for (i, (label, why)) in options.iter().enumerate() {
+                let enabled = why.is_none();
+                let resp = ui.add_enabled(enabled, egui::Button::selectable(label == selected, crate::i18n::t(label)));
+                let resp = match why {
+                    Some(why) => resp.on_disabled_hover_text(*why),
+                    None => resp,
+                };
+                let resp = match tip(i) {
+                    Some(t) => resp.on_hover_text(t),
+                    None => resp,
+                };
+                reg.add(format!("{id}.option.{i}"), resp.rect, label.clone());
+                if resp.clicked() {
+                    chosen = Some(i);
+                }
             }
-        }
-    });
+        });
     let current = options.iter().position(|(l, _)| l == selected);
     if let Some(t) = current.and_then(&tip) {
         r.response.clone().on_hover_text(t);
@@ -282,7 +287,8 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
             });
             // Preset: favourites, then every preset by category, then More presets…
             row(ui, &t, tl!("Preset"), |ui| {
-                let r = nodalia_ui::ComboBox::from_id_salt("export.preset").icon(crate::widgets::combo_chevron)
+                let r = nodalia_ui::ComboBox::from_id_salt("export.preset")
+                    .icon(crate::widgets::combo_chevron)
                     .selected_text(crate::i18n::t(&ex.preset))
                     .width(ui.available_width() - 4.0)
                     .show_ui(ui, |ui| {

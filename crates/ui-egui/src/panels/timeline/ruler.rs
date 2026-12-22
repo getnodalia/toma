@@ -126,7 +126,10 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         let x = layout.x_of(rate.tick_of(f));
         let major = f % label_step == 0;
         let h = if major { 10.0 } else { 4.0 };
-        clip.line_segment([pos2(x, tick_base - h), pos2(x, tick_base)], Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }));
+        clip.line_segment(
+            [pos2(x, tick_base - h), pos2(x, tick_base)],
+            Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }),
+        );
         if major {
             let label = format_time(rate.tick_of(f), rate, seq.settings.drop_frame, seq.settings.display, 48000);
             clip.text(pos2(x + 1.0, label_y), Align2::CENTER_CENTER, label, Tokens::ui(11.0), t.tl_ruler_text);

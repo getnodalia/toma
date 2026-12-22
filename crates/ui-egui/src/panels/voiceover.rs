@@ -258,17 +258,20 @@ fn settings_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             ui.label(tl!("Source:"));
             let shown = if d.prefs.source.is_empty() { tl!("Default Input").to_string() } else { d.prefs.source.clone() };
             let previous_source = d.prefs.source.clone();
-            let cb = nodalia_ui::ComboBox::from_id_salt("voiceover-source").icon(crate::widgets::combo_chevron).selected_text(&shown).width(220.0).show_ui(ui, |ui| {
-                let mut opts = vec![(String::new(), tl!("Default Input").to_string())];
-                opts.extend(d.devices.iter().map(|x| (x.clone(), x.clone())));
-                for (i, (val, label)) in opts.into_iter().enumerate() {
-                    let r = ui.selectable_label(d.prefs.source == val, &label);
-                    elems.push((format!("voiceover.source.{i}"), r.rect, label));
-                    if r.clicked() {
-                        d.prefs.source = val;
+            let cb = nodalia_ui::ComboBox::from_id_salt("voiceover-source").icon(crate::widgets::combo_chevron).selected_text(&shown).width(220.0).show_ui(
+                ui,
+                |ui| {
+                    let mut opts = vec![(String::new(), tl!("Default Input").to_string())];
+                    opts.extend(d.devices.iter().map(|x| (x.clone(), x.clone())));
+                    for (i, (val, label)) in opts.into_iter().enumerate() {
+                        let r = ui.selectable_label(d.prefs.source == val, &label);
+                        elems.push((format!("voiceover.source.{i}"), r.rect, label));
+                        if r.clicked() {
+                            d.prefs.source = val;
+                        }
                     }
-                }
-            });
+                },
+            );
             elems.push(("voiceover.source".into(), cb.response.rect, shown));
             if d.prefs.source != previous_source {
                 let device = if d.prefs.source.is_empty() { app.session.prefs.audio_hardware.default_input.as_str() } else { d.prefs.source.as_str() };
@@ -282,16 +285,17 @@ fn settings_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             let n = u32::from(d.channels.clamp(1, 64));
             d.prefs.input_channel = d.prefs.input_channel.min(63);
             let cur = tlf!("Channel {n}", n = d.prefs.input_channel + 1);
-            let cb = nodalia_ui::ComboBox::from_id_salt("voiceover-input").icon(crate::widgets::combo_chevron).selected_text(&cur).width(220.0).show_ui(ui, |ui| {
-                for c in 0..n.max(d.prefs.input_channel + 1) {
-                    let label = tlf!("Channel {n}", n = c + 1);
-                    let r = ui.selectable_label(d.prefs.input_channel == c, &label);
-                    elems.push((format!("voiceover.input.{c}"), r.rect, label));
-                    if r.clicked() {
-                        d.prefs.input_channel = c;
+            let cb =
+                nodalia_ui::ComboBox::from_id_salt("voiceover-input").icon(crate::widgets::combo_chevron).selected_text(&cur).width(220.0).show_ui(ui, |ui| {
+                    for c in 0..n.max(d.prefs.input_channel + 1) {
+                        let label = tlf!("Channel {n}", n = c + 1);
+                        let r = ui.selectable_label(d.prefs.input_channel == c, &label);
+                        elems.push((format!("voiceover.input.{c}"), r.rect, label));
+                        if r.clicked() {
+                            d.prefs.input_channel = c;
+                        }
                     }
-                }
-            });
+                });
             elems.push(("voiceover.input".into(), cb.response.rect, cur));
             ui.end_row();
             ui.label("");

@@ -461,11 +461,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.8),
             vsplit(
                 Ratio(0.5),
-                hsplit(
-                    Ratio(0.42),
-                    tabs(&[Source, EffectControls, Project, AudioClipMixer, MediaBrowser, Info, Markers, History], 1),
-                    tabs(&[Program], 0),
-                ),
+                hsplit(Ratio(0.42), tabs(&[Source, EffectControls, Project, AudioClipMixer, MediaBrowser, Info, Markers, History], 1), tabs(&[Program], 0)),
                 bottom_editing(),
             ),
             vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[EssentialGraphics], 0)),
@@ -647,6 +643,21 @@ pub fn sequence_tabs_width(ui: &egui::Ui, seqs: &SeqTabs) -> f32 {
     sequence_widths(ui, seqs).iter().map(|w| w + 8.0).sum::<f32>() + 12.0
 }
 
+/// Dragging a sequence tab sideways: it changes places with a neighbour when the pointer passes
+/// that neighbour's middle.
+fn reorder_dragged(ui: &egui::Ui, seqs: &SeqTabs, rects: &[(u64, Rect)], id: u64) -> Option<SeqAction> {
+    let px = ui.input(|i| i.pointer.latest_pos())?.x;
+    let at = rects.iter().position(|(s, _)| *s == id)?;
+    let index = seqs.open.iter().position(|(s, _)| *s == id)?;
+    if at.checked_sub(1).and_then(|k| rects.get(k)).is_some_and(|(_, r)| px < r.center().x) {
+        Some(SeqAction::Move(id, index.saturating_sub(1)))
+    } else if rects.get(at + 1).is_some_and(|(_, r)| px > r.center().x) {
+        Some(SeqAction::Move(id, index + 1))
+    } else {
+        None
+    }
+}
+
 /// Draw the Timeline panel's sequence tabs in `strip`: one tab per open sequence, × on the active
 /// one, drag to reorder, middle-click to close, the wheel to step through them, and a » list
 /// when they don't fit.
@@ -771,21 +782,7 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
         }
         x += w + 8.0;
     }
-    // Dragging a sequence tab sideways: it changes places with a neighbour when the pointer
-    // passes that neighbour's middle.
-    if let Some(id) = dragged
-        && let Some(px) = ui.input(|i| i.pointer.latest_pos()).map(|p| p.x)
-        && let Some(at) = seq_rects.iter().position(|(s, _)| *s == id)
-        && let Some(index) = seqs.open.iter().position(|(s, _)| *s == id)
-    {
-        let before = at.checked_sub(1).and_then(|k| seq_rects.get(k));
-        let after = seq_rects.get(at + 1);
-        if before.is_some_and(|(_, r)| px < r.center().x) {
-            actions.push(SeqAction::Move(id, index.saturating_sub(1)));
-        } else if after.is_some_and(|(_, r)| px > r.center().x) {
-            actions.push(SeqAction::Move(id, index + 1));
-        }
-    }
+    actions.extend(dragged.and_then(|id| reorder_dragged(ui, seqs, &seq_rects, id)));
     // the » list: every open sequence, the shown one ticked
     let list_open = ui.ctx().data(|d| d.get_temp::<bool>(list_id)).unwrap_or(false);
     if let Some(r) = more.filter(|_| list_open) {
