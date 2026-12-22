@@ -283,7 +283,7 @@ impl Ctx<'_> {
             _ => 0,
         };
         let mut sel = cur;
-        let r = nodalia_ui::ComboBox::from_id_salt(("gfxc", self.clip.0, self.layer, id))
+        let r = nodalia_ui::ComboBox::from_id_salt(("gfxc", self.clip.0, self.layer, id)).icon(crate::widgets::combo_chevron)
             .selected_text(opts.get(cur).map_or("", |o| crate::i18n::t(o)))
             .width(width)
             .show_ui(vui, |ui| {
@@ -397,7 +397,7 @@ fn glyph_button(ui: &mut egui::Ui, how: &str, tip: &str, on: bool, t: &Tokens) -
     if on {
         ui.painter().rect_filled(r, 3.0, Color32::from_rgb(0x4b, 0x4b, 0x4b));
     } else if resp.hovered() {
-        ui.painter().rect_filled(r, 3.0, t.hover);
+        ui.painter().rect_filled(r, t.radius_sm, t.hover);
     }
     align_glyph(ui.painter(), Rect::from_center_size(r.center(), vec2(16.0, 14.0)), how, if resp.hovered() || on { t.text } else { t.text_dim });
     resp.on_hover_text(tip)
@@ -424,7 +424,7 @@ fn letter_button(ui: &mut egui::Ui, text: &str, tip: &str, on: bool, t: &Tokens,
     if on {
         ui.painter().rect_filled(r, 3.0, Color32::from_rgb(0x4b, 0x4b, 0x4b));
     } else if resp.hovered() {
-        ui.painter().rect_filled(r, 3.0, t.hover);
+        ui.painter().rect_filled(r, t.radius_sm, t.hover);
     }
     ui.painter().text(r.center(), Align2::CENTER_CENTER, text, font, if on || resp.hovered() { t.text } else { t.text_dim });
     resp.on_hover_text(tip)
@@ -488,7 +488,7 @@ fn layers_section(
             if on {
                 ui.painter().rect_filled(r, 2.0, Color32::from_rgb(0x2e, 0x3d, 0x55));
             } else if resp.hovered() {
-                ui.painter().rect_filled(r, 2.0, t.hover);
+                ui.painter().rect_filled(r, t.radius_sm, t.hover);
             }
             let kind = if e.effect == graphic::TEXT_LAYER { "T" } else { "◆" };
             ui.painter().text(pos2(r.min.x + 22.0, r.center().y), Align2::CENTER_CENTER, kind, Tokens::semibold(12.0), t.text_dim);
@@ -679,7 +679,7 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             };
             let fams = toma_text::picker_families();
             let (_, mut vui) = cx.row(ui, tl!("Font"));
-            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-font", clip.0, l)).selected_text(&family).width(170.0).height(400.0).show_ui(&mut vui, |ui| {
+            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-font", clip.0, l)).icon(crate::widgets::combo_chevron).selected_text(&family).width(170.0).height(400.0).show_ui(&mut vui, |ui| {
                 for (f, _) in &fams {
                     if ui.selectable_label(*f == family, f).clicked() {
                         cx.set("font", json!(f));
@@ -690,7 +690,7 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             cx.auto("font", response.rect, "Font");
             let styles: Vec<String> = fams.iter().find(|(f, _)| f.eq_ignore_ascii_case(&family)).map(|(_, s)| s.clone()).unwrap_or_default();
             let (_, mut vui) = cx.row(ui, tl!("Font Style"));
-            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-style", clip.0, l)).selected_text(&style).width(170.0).show_ui(&mut vui, |ui| {
+            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-style", clip.0, l)).icon(crate::widgets::combo_chevron).selected_text(&style).width(170.0).show_ui(&mut vui, |ui| {
                 for st in styles.iter().map(String::as_str).chain(["Bold", "Italic", "Bold Italic"]).filter({
                     let mut seen = Vec::new();
                     move |x: &&str| {
@@ -873,7 +873,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             close = true;
         }
         ui.label(tl!("Text Layer Type"));
-        let r = nodalia_ui::ComboBox::from_id_salt("gfx-text-type").selected_text(name(d.paragraph)).width(190.0).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt("gfx-text-type").icon(crate::widgets::combo_chevron).selected_text(name(d.paragraph)).width(190.0).show_ui(ui, |ui| {
             for paragraph in [false, true] {
                 // vertical text has no box to wrap in
                 let r = ui.add_enabled_ui(!(paragraph && d.vertical), |ui| ui.selectable_label(d.paragraph == paragraph, name(paragraph))).inner;
@@ -889,11 +889,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
         let r = ui.checkbox(&mut d.ligatures, tl!("Ligatures"));
         elems.push(("graphics.textProperties.ligatures".into(), r.rect, "Ligatures"));
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        crate::widgets::dialog_buttons(ui, |ui| {
             let r = ui.button(tl!("Cancel"));
             elems.push(("graphics.textProperties.cancel".into(), r.rect, "Cancel"));
             close |= r.clicked();
-            let r = ui.button(tl!("OK"));
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
             elems.push(("graphics.textProperties.ok".into(), r.rect, "OK"));
             ok |= r.clicked();
         });

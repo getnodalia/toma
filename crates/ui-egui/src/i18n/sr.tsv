@@ -3843,3 +3843,7 @@
 	Includes work by other open-source authors (see NOTICE).	Садржи рад других аутора отвореног кода (погледајте NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT ИЛИ Apache-2.0. Отворени код, без телеметрије.
 	Part of the Nodalia suite of open creative tools.	Део Nodalia пакета отворених креативних алата.
+	Hardware Encoding	Хардверско кодирање
+	Use the hardware encoder when available	Користи хардверски кодер када је доступан
+	Audio hardware: the default output device cannot be opened; using '{device}'	Аудио-хардвер: подразумевани излазни уређај не може да се отвори; користи се '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Није пронађен излазни аудио-уређај: репродукција без звука (погледајте Подешавања > Аудио хардвер)

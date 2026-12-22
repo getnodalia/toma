@@ -67,7 +67,7 @@ fn tool_button(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, icon: Icon, id: &s
     let t = app.tokens;
     let resp = ui.interact(r, egui::Id::unique(("text-tool", id)), if enabled { Sense::click() } else { Sense::hover() });
     if enabled && resp.hovered() {
-        ui.painter().rect_filled(r, 3.0, t.hover);
+        ui.painter().rect_filled(r, t.radius_sm, t.hover);
     }
     icons::paint(ui.painter(), r.shrink(5.0), icon, if enabled { t.icon } else { t.text_faint });
     app.auto.add(id, r, label);
@@ -97,7 +97,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let r = Rect::from_center_size(c + vec2(0.0, 26.0 + i as f32 * 34.0), vec2(200.0, 26.0));
             let resp = ui.interact(r, egui::Id::unique(id), Sense::click());
             ui.painter().rect_filled(r, 13.0, if i == 0 { if resp.hovered() { t.accent_hover } else { t.accent } } else { t.field_bg });
-            ui.painter().text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(12.0), if i == 0 { Color32::WHITE } else { t.text });
+            ui.painter().text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(12.0), if i == 0 { Tokens::ink_on(t.accent) } else { t.text });
             app.auto.add(id, r, label);
             if resp.clicked() {
                 actions.push((cmd.into(), json!({})));
@@ -234,7 +234,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                             let mut buf = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| tc(val));
                             let resp = crate::widgets::accessible_name(
                                 ui.add(
-                                    egui::TextEdit::singleline(&mut buf)
+                                    crate::widgets::text_line(&mut buf)
                                         .id(key.with("te"))
                                         .desired_width(88.0)
                                         .font(Tokens::mono(11.0))
@@ -522,7 +522,7 @@ pub fn caption_properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let key = egui::Id::unique(("props-cap-tc", c.id.0, edge));
             let mut buf = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| tc(val));
             let resp = crate::widgets::accessible_name(
-                ui.add(egui::TextEdit::singleline(&mut buf).id(key.with("te")).desired_width(100.0).font(Tokens::mono(11.5))),
+                ui.add(crate::widgets::text_line(&mut buf).id(key.with("te")).desired_width(100.0).font(Tokens::mono(11.5))),
                 if edge == "in" { "In" } else { "Out" },
             );
             app.auto.add(&format!("properties.caption.{edge}"), resp.rect, &tc(val));
@@ -694,7 +694,7 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(r).id_salt("caption-style"));
     child.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = egui::vec2(6.0, 4.0);
-        let r = nodalia_ui::ComboBox::from_id_salt(("caption-font", tr.id.0)).selected_text(&st.font).width(130.0).height(400.0).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt(("caption-font", tr.id.0)).icon(crate::widgets::combo_chevron).selected_text(&st.font).width(130.0).height(400.0).show_ui(ui, |ui| {
             if !toma_text::fonts::system_scanned() {
                 toma_text::fonts::scan_system();
             }
@@ -715,7 +715,7 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
         // the styles of the track's family, next to the font
         let styles = toma_text::families().into_iter().find(|(f, _)| f.eq_ignore_ascii_case(&st.font)).map(|(_, v)| v).unwrap_or_default();
         let r =
-            nodalia_ui::ComboBox::from_id_salt(("caption-font-style", tr.id.0)).selected_text(&st.font_style).width(100.0).height(300.0).show_ui(ui, |ui| {
+            nodalia_ui::ComboBox::from_id_salt(("caption-font-style", tr.id.0)).icon(crate::widgets::combo_chevron).selected_text(&st.font_style).width(100.0).height(300.0).show_ui(ui, |ui| {
                 for name in &styles {
                     let resp = ui.selectable_label(name.eq_ignore_ascii_case(&st.font_style), name);
                     let visible = resp.rect.intersect(ui.clip_rect());

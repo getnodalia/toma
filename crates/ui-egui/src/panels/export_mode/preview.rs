@@ -151,15 +151,8 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
     let go = Rect::from_min_size(pos2(rect.max.x - 120.0, rect.max.y - 44.0), vec2(104.0, 30.0));
     let queue = Rect::from_min_size(pos2(go.min.x - 132.0, go.min.y), vec2(122.0, 30.0));
     let qresp = ui.interact(queue, egui::Id::unique("export-queue-send"), if busy { Sense::hover() } else { Sense::click() });
-    let stroke_color = if busy {
-        t.text_faint
-    } else if qresp.hovered() {
-        t.text
-    } else {
-        t.text_dim
-    };
     let text_color = if busy { t.text_faint } else { t.text };
-    ui.painter().rect_stroke(queue, 15.0, egui::Stroke::new(1.0, stroke_color), egui::StrokeKind::Inside);
+    ui.painter().rect_filled(queue, 15.0, if qresp.hovered() && !busy { t.pressed } else { t.hover });
     ui.painter().text(queue.center(), Align2::CENTER_CENTER, tl!("Send to Queue"), Tokens::semibold(12.5), text_color);
     reg.add("export.sendToQueue", queue, "Send to Queue");
 
@@ -182,7 +175,7 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
         t.accent
     };
     ui.painter().rect_filled(go, 15.0, fill_color);
-    ui.painter().text(go.center(), Align2::CENTER_CENTER, button_label, Tokens::semibold(13.0), if go_enabled { Color32::WHITE } else { t.text_faint });
+    ui.painter().text(go.center(), Align2::CENTER_CENTER, button_label, Tokens::semibold(13.0), if go_enabled { Tokens::ink_on(fill_color) } else { t.text_faint });
     reg.add("export.button", go, button_label);
     reg.flush(app);
 

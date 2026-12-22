@@ -230,7 +230,7 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Preset:")).size(13.0).color(t.text_dim));
         let shown = if modified { tlf!("{active} (modified)", active) } else { active.clone() };
-        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-preset").width(280.0).selected_text(shown).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-preset").icon(crate::widgets::combo_chevron).width(280.0).selected_text(shown).show_ui(ui, |ui| {
             for name in builtin.iter().chain(custom.iter()) {
                 let r = ui.selectable_label(*name == active && !modified, name);
                 app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
@@ -278,7 +278,7 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     if let Some(mut name) = app.shortcut_editor.save_name.clone() {
         ui.horizontal(|ui| {
             ui.label(RichText::new(tl!("Save preset as:")).size(13.0).color(t.text_dim));
-            let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut name).desired_width(260.0)), "Preset name");
+            let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut name).desired_width(260.0)), "Preset name");
             app.auto.add("shortcuts.saveAs.name", r.rect, "Preset name");
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             if small_button(app, ui, "shortcuts.saveAs.ok", tl!("Save"), !name.trim().is_empty()) || enter {
@@ -299,7 +299,7 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Commands:")).size(13.0).color(t.text_dim));
         let cur = app.shortcut_editor.context.clone();
-        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-context")
+        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-context").icon(crate::widgets::combo_chevron)
             .width(280.0)
             .selected_text(crate::i18n::t(if cur.is_empty() { APPLICATION } else { &cur }))
             .show_ui(ui, |ui| {
@@ -789,7 +789,7 @@ fn command_list(app: &mut TomaApp, ui: &mut egui::Ui, height: f32, t: &Tokens) {
     ui.horizontal(|ui| {
         let mut q = app.shortcut_editor.search.clone();
         let r = crate::widgets::accessible_name(
-            ui.add(egui::TextEdit::singleline(&mut q).hint_text(tl!("Search commands or keys")).desired_width(320.0)),
+            ui.add(crate::widgets::text_line(&mut q).hint_text(tl!("Search commands or keys")).desired_width(320.0)),
             "Search commands or keys",
         );
         app.auto.add("shortcuts.search", r.rect, "Search");
@@ -863,9 +863,9 @@ fn command_list(app: &mut TomaApp, ui: &mut egui::Ui, height: f32, t: &Tokens) {
             };
             let cresp = ui.interact(cell, egui::Id::unique(("shortcut-cell", &id)), Sense::click());
             if recording {
-                ui.painter().rect(cell, 3.0, t.field_bg, Stroke::new(1.5, t.accent), StrokeKind::Inside);
+                ui.painter().rect(cell, 6.0, t.field_bg, Stroke::new(1.5, t.accent), StrokeKind::Inside);
             } else if cresp.hovered() {
-                ui.painter().rect_stroke(cell, 3.0, Stroke::new(1.0, t.field_border), StrokeKind::Inside);
+                ui.painter().rect_filled(cell, 6.0, t.hover);
             }
             ui.painter().text(cell.left_center() + vec2(6.0, 0.0), Align2::LEFT_CENTER, &text, Tokens::ui(12.5), if recording { t.accent } else { t.hot_text });
             app.auto.add(&format!("shortcuts.cell.{id}"), cell, &text);
@@ -982,7 +982,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) -> Option<bool> {
         });
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let ok = ui.add(
-                egui::Button::new(RichText::new(tl!("OK")).size(13.0).color(Color32::WHITE)).fill(t.accent).min_size(vec2(72.0, 28.0)).corner_radius(14.0),
+                crate::widgets::primary_button(tl!("OK"), &t).min_size(vec2(72.0, 28.0)).corner_radius(14.0),
             );
             app.auto.add("shortcuts.ok", ok.rect, "OK");
             if ok.clicked() {

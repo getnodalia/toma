@@ -158,7 +158,6 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
     let mut elems: Elems = Vec::new();
     let mut keep = true;
     let mut action: Option<&str> = None;
-    let accent = app.tokens.accent;
     let sel_path = d.candidate.and_then(|c| d.candidates.get(c)).map(|c| c.0.clone());
     let preview = sel_path.as_deref().and_then(|p| preview_texture(app, ctx, p));
     let rows_max_h = (ctx.content_rect().height() * 0.3).clamp(90.0, 320.0);
@@ -226,7 +225,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tl!("Search in:"));
                     let r = crate::widgets::accessible_name(
-                        ui.add(egui::TextEdit::singleline(&mut d.folder).desired_width((ui.available_width() * 0.5).min(360.0)).hint_text(tl!("Folder"))),
+                        ui.add(crate::widgets::text_line(&mut d.folder).desired_width((ui.available_width() * 0.5).min(360.0)).hint_text(tl!("Folder"))),
                         "Folder",
                     );
                     push(&mut elems, "linkMedia.folder", &r, "folder");
@@ -297,7 +296,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                         action = Some(id);
                     }
                 }
-                let r = ui.add_enabled(d.candidate.is_some(), egui::Button::new(RichText::new(tl!("Link")).color(Color32::WHITE)).fill(accent));
+                let r = ui.add_enabled(d.candidate.is_some(), crate::widgets::primary_button(tl!("Link"), &app.tokens));
                 push(&mut elems, "linkMedia.link", &r, "Link");
                 if r.clicked() {
                     action = Some("link");
@@ -410,11 +409,11 @@ fn make_offline(app: &mut TomaApp, ctx: &egui::Context) {
             if r.clicked() {
                 delete = true;
             }
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let r = ui.button(tl!("Cancel"));
                 push(&mut elems, "makeOffline.cancel", &r, "Cancel");
                 keep &= !r.clicked();
-                let r = ui.button(tl!("OK"));
+                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 push(&mut elems, "makeOffline.ok", &r, "OK");
                 ok = r.clicked();
             });
@@ -464,7 +463,7 @@ fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
             ui.horizontal(|ui| {
                 let r = crate::widgets::accessible_name(
                     ui.add(
-                        egui::TextEdit::singleline(&mut d.destination).desired_width(320.0).hint_text(tl!("Next to the original media, in a Proxies folder")),
+                        crate::widgets::text_line(&mut d.destination).desired_width(320.0).hint_text(tl!("Next to the original media, in a Proxies folder")),
                     ),
                     "Destination",
                 );
@@ -474,11 +473,11 @@ fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
                 browse = r.clicked();
             });
             ui.label(RichText::new(tl!("Proxies are made in the background and attached when done. Export always uses full-resolution media.")).weak());
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let r = ui.button(tl!("Cancel"));
                 push(&mut elems, "proxies.cancel", &r, "Cancel");
                 keep &= !r.clicked();
-                let r = ui.add(egui::Button::new(RichText::new(tl!("OK")).color(Color32::WHITE)).fill(app.tokens.accent));
+                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 push(&mut elems, "proxies.ok", &r, "OK");
                 ok = r.clicked();
             });
@@ -591,7 +590,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             ui.separator();
             ui.label(RichText::new(tl!("Destination Path")).strong());
             ui.horizontal(|ui| {
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.destination).desired_width(360.0)), "Destination");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.destination).desired_width(360.0)), "Destination");
                 push(&mut elems, "pm.destination", &r, "destination");
                 let r = ui.button(tl!("Browse…"));
                 push(&mut elems, "pm.browse", &r, "Browse…");
@@ -611,13 +610,13 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             if !d.message.is_empty() {
                 ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
             }
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let r = ui.button(tl!("Cancel"));
                 push(&mut elems, "pm.cancel", &r, "Cancel");
                 keep &= !r.clicked();
                 let r = ui.add_enabled(
                     !d.destination.is_empty() && !d.sequences.is_empty(),
-                    egui::Button::new(RichText::new(tl!("OK")).color(Color32::WHITE)).fill(app.tokens.accent),
+                    crate::widgets::primary_button(tl!("OK"), &app.tokens),
                 );
                 push(&mut elems, "pm.ok", &r, "OK");
                 ok = r.clicked();

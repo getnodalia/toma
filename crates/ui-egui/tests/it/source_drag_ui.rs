@@ -20,7 +20,9 @@ fn harness(item: u64) -> Harness<'static, TomaApp> {
     s.execute("file.openDemoProject", json!({})).unwrap();
     s.execute("file.newSequence", json!({"name":"Drop test","width":1280,"height":720,"fps":24})).unwrap();
     s.execute("source.open", json!({"item":item})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).build_eframe(move |_cc| TomaApp::new(s));
+    let mut app = TomaApp::new(s);
+    crate::two_monitors(&mut app);
+    let mut h = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).build_eframe(move |_cc| app);
     for _ in 0..4 {
         step(&mut h);
     }

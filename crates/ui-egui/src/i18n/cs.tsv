@@ -3868,3 +3868,7 @@
 	Includes work by other open-source authors (see NOTICE).	Obsahuje práci dalších autorů open source (viz NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, bez telemetrie.
 	Part of the Nodalia suite of open creative tools.	Součást sady otevřených kreativních nástrojů Nodalia.
+	Hardware Encoding	Hardwarové kódování
+	Use the hardware encoder when available	Použít hardwarový kodér, je-li k dispozici
+	Audio hardware: the default output device cannot be opened; using '{device}'	Zvukový hardware: výchozí výstupní zařízení nelze otevřít; používá se '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nenalezeno žádné výstupní zvukové zařízení: přehrává se bez zvuku (viz Nastavení > Zvukový hardware)

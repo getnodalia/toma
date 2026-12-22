@@ -3843,3 +3843,7 @@
 	Includes work by other open-source authors (see NOTICE).	Bao gồm tác phẩm của các tác giả mã nguồn mở khác (xem NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Mã nguồn mở, không thu thập dữ liệu từ xa.
 	Part of the Nodalia suite of open creative tools.	Thuộc bộ công cụ sáng tạo mở Nodalia.
+	Hardware Encoding	Mã hóa bằng phần cứng
+	Use the hardware encoder when available	Dùng bộ mã hóa phần cứng khi có sẵn
+	Audio hardware: the default output device cannot be opened; using '{device}'	Phần cứng âm thanh: không thể mở thiết bị đầu ra mặc định; đang dùng '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Không tìm thấy thiết bị đầu ra âm thanh: phát không có tiếng (xem Cài đặt > Phần cứng âm thanh)

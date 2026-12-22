@@ -60,8 +60,30 @@ impl Label {
             Label::Yellow => "Yellow",
         }
     }
-    /// Label colours (Premiere 26 Spectrum defaults, measured; see plan/premiere/02-ui-ux.md §1.5).
+    /// Label colours: sixteen hues at about the same lightness, so clips sit together on the
+    /// Timeline and a light name reads on every one of them.
     pub fn rgb(self) -> [u8; 3] {
+        match self {
+            Label::Violet => [0x65, 0x55, 0x9f],
+            Label::Iris => [0x24, 0x68, 0x96],
+            Label::Caribbean => [0x3c, 0x73, 0x2f],
+            Label::Lavender => [0x7e, 0x4c, 0x8d],
+            Label::Cerulean => [0x20, 0x6f, 0x78],
+            Label::Forest => [0x5b, 0x6b, 0x2c],
+            Label::Rose => [0x99, 0x43, 0x52],
+            Label::Mango => [0x96, 0x4c, 0x20],
+            Label::Purple => [0x73, 0x50, 0x97],
+            Label::Blue => [0x43, 0x60, 0xa4],
+            Label::Teal => [0x27, 0x71, 0x65],
+            Label::Magenta => [0x90, 0x45, 0x72],
+            Label::Tan => [0x7c, 0x6b, 0x59],
+            Label::Green => [0x2a, 0x74, 0x48],
+            Label::Brown => [0x6c, 0x4a, 0x2b],
+            Label::Yellow => [0x86, 0x74, 0x2a],
+        }
+    }
+    /// The colours labels had up to 0.11, which saved settings may still hold as their defaults.
+    pub fn former_rgb(self) -> [u8; 3] {
         match self {
             Label::Violet => [0x38, 0x0e, 0xa7],
             Label::Iris => [0x1d, 0x4a, 0x64],

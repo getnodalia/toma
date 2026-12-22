@@ -63,18 +63,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     for name in ["Browse", "Edit"] {
         let shown = if name == "Browse" { tl!("Browse") } else { tl!("Edit") };
         let g = painter.layout_no_wrap(shown.to_string(), Tokens::ui(12.5), t.text);
-        let r = Rect::from_min_size(pos2(x, ty - 9.0), vec2(g.size().x, 20.0));
+        let r = Rect::from_min_size(pos2(x - 4.0, ty - 11.0), vec2(g.size().x + 20.0, 22.0));
         let resp = ui.interact(r, egui::Id::unique(("es-tab", name)), Sense::click());
-        let col = if name == tab || resp.hovered() { t.text } else { t.text_dim };
-        painter.text(pos2(x, ty), Align2::LEFT_CENTER, shown, Tokens::ui(12.5), col);
-        if name == tab {
-            painter.line_segment([pos2(x, ty + 10.0), pos2(x + g.size().x, ty + 10.0)], Stroke::new(1.5, t.text));
-        }
+        crate::widgets::pill_tab(&painter, r, shown, name == tab, resp.hovered(), &t);
         cx.auto.add(&format!("essentialSound.tab.{name}"), r, name);
         if resp.clicked() {
             new_tab = Some(name.to_string());
         }
-        x += g.size().x + 22.0;
+        x += r.width() + 4.0;
     }
     let body = Rect::from_min_max(pos2(rect.min.x, rect.min.y + 32.0), rect.max);
     if tab == "Browse" {
@@ -122,7 +118,7 @@ fn browse(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, presets: &[es::Preset], i
             for p in presets.iter().filter(|p| p.kind == kind) {
                 let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 22.0), Sense::click());
                 if resp.hovered() {
-                    ui.painter().rect_filled(r, 2.0, t.hover);
+                    ui.painter().rect_filled(r, t.radius_sm, t.hover);
                 }
                 let name = if p.builtin { crate::i18n::t(&p.name).to_string() } else { tlf!("{name} (user)", name = p.name) };
                 ui.painter().text(
@@ -176,8 +172,7 @@ fn edit(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, items: &[TrackItem], preset
                 for kind in AudioType::ALL {
                     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::click());
                     let p = ui.painter();
-                    p.rect_filled(r.shrink(2.0), 4.0, if resp.hovered() { t.hover } else { t.field_bg });
-                    p.rect_stroke(r.shrink(2.0), 4.0, Stroke::new(1.0, t.field_border), StrokeKind::Inside);
+                    p.rect_filled(r.shrink(2.0), t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
                     type_icon(p, Rect::from_center_size(pos2(r.min.x + 26.0, r.center().y), vec2(22.0, 22.0)), kind, t.text);
                     p.text(pos2(r.min.x + 50.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(kind.label()), Tokens::semibold(13.0), t.text);
                     cx.auto.add(&format!("essentialSound.type.{}", kind.label()), r, kind.label());
@@ -214,7 +209,7 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
     let mut draft: Option<String> = ui.data(|d| d.get_temp(draft_id));
     ui.horizontal(|ui| {
         let w = ui.available_width() - 56.0;
-        let cb = nodalia_ui::ComboBox::from_id_salt("es-preset").selected_text(&current).width(w).show_ui(ui, |ui| {
+        let cb = nodalia_ui::ComboBox::from_id_salt("es-preset").icon(crate::widgets::combo_chevron).selected_text(&current).width(w).show_ui(ui, |ui| {
             for p in &mine {
                 if ui.selectable_label(p.name == st.preset, &p.name).clicked() {
                     picked = Some(p.name.clone());
@@ -243,7 +238,7 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
         let mut done = false;
         ui.horizontal(|ui| {
             let r = crate::widgets::accessible_name(
-                ui.add(egui::TextEdit::singleline(&mut d).hint_text(tl!("Preset name")).desired_width(ui.available_width() - 70.0)),
+                ui.add(crate::widgets::text_line(&mut d).hint_text(tl!("Preset name")).desired_width(ui.available_width() - 70.0)),
                 "Preset name",
             );
             cx.auto.add("essentialSound.preset.name", r.rect, "Preset name");
@@ -548,7 +543,7 @@ fn combo(ui: &mut egui::Ui, cx: &mut Ctx, key: &str, names: &[&str], current: &s
     let mut picked = None;
     ui.add_enabled_ui(active, |ui| {
         let cb =
-            nodalia_ui::ComboBox::from_id_salt(("es-combo", key)).selected_text(crate::i18n::t(current)).width(ui.available_width() - 4.0).show_ui(ui, |ui| {
+            nodalia_ui::ComboBox::from_id_salt(("es-combo", key)).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(current)).width(ui.available_width() - 4.0).show_ui(ui, |ui| {
                 for n in names {
                     if ui.selectable_label(*n == current, crate::i18n::t(n)).clicked() {
                         picked = Some(n.to_string());

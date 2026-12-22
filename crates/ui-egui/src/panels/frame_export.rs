@@ -119,11 +119,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         egui::Frame::NONE.inner_margin(14).show(ui, |ui| {
             egui::Grid::new("frame-export-settings").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
                 ui.label(tl!("Name:"));
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(300.0)), "Name");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(300.0)), "Name");
                 elems.push(("exportFrame.name".into(), r.rect, d.name.clone()));
                 ui.end_row();
                 ui.label(tl!("Format:"));
-                let combo = nodalia_ui::ComboBox::from_id_salt("frame-export-format").width(292.0).selected_text(d.format.label()).show_ui(ui, |ui| {
+                let combo = nodalia_ui::ComboBox::from_id_salt("frame-export-format").icon(crate::widgets::combo_chevron).width(292.0).selected_text(d.format.label()).show_ui(ui, |ui| {
                     for format in StillFormat::ALL {
                         let r = ui.selectable_value(&mut d.format, format, format.label());
                         elems.push((format!("exportFrame.format.{}", format.extension()), r.rect, format.label().into()));
@@ -140,7 +140,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 ui.label(tl!("Depth:"));
                 let combo =
-                    nodalia_ui::ComboBox::from_id_salt("frame-export-depth").width(292.0).selected_text(tlf!("{bits} Bit", bits = d.depth)).show_ui(ui, |ui| {
+                    nodalia_ui::ComboBox::from_id_salt("frame-export-depth").icon(crate::widgets::combo_chevron).width(292.0).selected_text(tlf!("{bits} Bit", bits = d.depth)).show_ui(ui, |ui| {
                         for bits in [8, 16] {
                             let r = ui.add_enabled(bits == 8 || d.format.supports_16(), egui::Button::selectable(d.depth == bits, tlf!("{bits} Bit", bits)));
                             if r.clicked() {
@@ -156,7 +156,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 elems.push(("exportFrame.depth".into(), combo.response.rect, format!("{} Bit", d.depth)));
                 ui.end_row();
                 ui.label(tl!("Path:"));
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.folder).desired_width(300.0)), "Path");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.folder).desired_width(300.0)), "Path");
                 elems.push(("exportFrame.path".into(), r.rect, d.folder.clone()));
                 ui.end_row();
             });
@@ -194,7 +194,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     elems.push(("exportFrame.cancel".into(), r.rect, "Cancel".into()));
                     let r = ui.add_enabled(
                         !d.name.trim().is_empty() && !d.folder.trim().is_empty(),
-                        egui::Button::new(egui::RichText::new(tl!("OK")).color(egui::Color32::WHITE)).fill(app.tokens.accent),
+                        crate::widgets::primary_button(tl!("OK"), &app.tokens),
                     );
                     apply = r.clicked();
                     elems.push(("exportFrame.export".into(), r.rect, "OK".into()));

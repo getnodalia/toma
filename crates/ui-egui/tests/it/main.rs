@@ -1,3 +1,20 @@
+/// Source, with Effect Controls behind it, beside Program, with the inspectors, the media and the
+/// Timeline in view: for the tests that use several of those panels at once, whatever the built-in
+/// workspaces show.
+fn two_monitors(app: &mut toma_ui_egui::TomaApp) {
+    use nodalia_ui::docking::{Layout, Node};
+    use nodalia_ui::layout::{SplitAxis::*, SplitSize::*};
+    use toma_ui_egui::dock::PanelKind::{self, *};
+    let tabs = |panels: &[PanelKind]| Node::Tabs { panels: panels.to_vec(), active: 0 };
+    let split = |axis, size, a, b| Node::Split { axis, size, first: Box::new(a), second: Box::new(b) };
+    let monitors = split(Horizontal, Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer, Metadata]), tabs(&[Program]));
+    let top = split(Horizontal, Ratio(0.72), monitors, tabs(&[Properties, EssentialGraphics, Text]));
+    let timeline = split(Horizontal, FixedSecond(108.0), tabs(&[Timeline]), tabs(&[AudioMeters]));
+    let media = tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History]);
+    let bottom = split(Horizontal, Ratio(0.29), media, split(Horizontal, FixedFirst(48.0), tabs(&[Tools]), timeline));
+    app.ui.dock = Layout { root: Some(split(Vertical, Ratio(0.57), top, bottom)), floating: vec![] };
+}
+
 mod audio51_ui;
 mod audio_fx_editor_ui;
 mod caption_copy_paste_ui;

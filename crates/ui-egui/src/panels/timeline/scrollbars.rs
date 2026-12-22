@@ -1,5 +1,5 @@
 use super::layout::{min_pps, timeline_extent};
-use super::{Drag, Rect, Sense, Stroke, Tokens, TomaApp, pos2, vec2};
+use super::{Drag, Rect, Sense, Tokens, TomaApp, pos2, vec2};
 use crate::widgets::ZoomThumbPart;
 
 /// The narrowest the zoom scroll bar's thumb gets: room for its two handles and a part between
@@ -24,18 +24,12 @@ fn zoom_thumb(bar: Rect, seq_seconds: f64, scroll: f64, pps: f64) -> (f32, f32, 
 /// registered for automation.
 pub(super) fn zoom_scrollbar(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, seq_seconds: f64, t: &Tokens) {
     let p = ui.painter();
-    p.rect_filled(bar, bar.height() / 2.0, t.separator);
     let v = &mut app.ui.timeline;
     let vis = bar.width() as f64 / v.pps;
     let total = timeline_extent(seq_seconds).max(vis);
     let (left, w, per_point) = zoom_thumb(bar, seq_seconds, v.scroll, v.pps);
     let thumb = Rect::from_min_max(pos2(left, bar.min.y), pos2(left + w, bar.max.y));
-    let hover = ui.rect_contains_pointer(thumb);
-    p.rect_filled(thumb, thumb.height() / 2.0, if hover { t.scroll_thumb_hover } else { t.scroll_thumb });
-    for x in [thumb.min.x + thumb.height() / 2.0, thumb.max.x - thumb.height() / 2.0] {
-        p.circle_filled(pos2(x, thumb.center().y), 4.5, t.panel_bg);
-        p.circle_stroke(pos2(x, thumb.center().y), 4.5, Stroke::new(1.5, t.icon_active));
-    }
+    crate::widgets::zoom_capsule(p, bar, thumb, ui.rect_contains_pointer(thumb), t);
     app.auto.add("timeline.zoomBar", thumb, "zoom scroll bar");
     app.auto.add("timeline.zoomBar.track", bar, "zoom scroll bar track");
     let resp = ui.interact(bar, egui::Id::unique("tl-zoombar"), Sense::click_and_drag());
@@ -124,7 +118,7 @@ pub(super) fn vertical_scrollbar(ui: &mut egui::Ui, bar: Rect, value: &mut f32, 
     let h = (bar.height() * frac_vis).max(18.0);
     let pos = if invert { 1.0 - *value / max } else { *value / max };
     let y = bar.min.y + (bar.height() - h) * pos;
-    let track = bar.shrink2(vec2(2.0, 0.0));
+    let track = bar.shrink2(vec2(3.0, 3.0));
     let thumb = Rect::from_min_size(pos2(track.min.x, y), vec2(track.width(), h));
     p.rect_filled(track, track.width() / 2.0, t.separator);
     let hover = ui.rect_contains_pointer(thumb);

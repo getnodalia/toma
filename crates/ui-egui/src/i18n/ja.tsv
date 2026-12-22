@@ -3880,3 +3880,7 @@
 	Includes work by other open-source authors (see NOTICE).	他のオープンソース作者の成果物を含みます (NOTICE を参照)。
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0。オープンソースで、テレメトリーはありません。
 	Part of the Nodalia suite of open creative tools.	Nodalia のオープンなクリエイティブツール群の一部です。
+	Hardware Encoding	ハードウェアエンコード
+	Use the hardware encoder when available	利用可能な場合はハードウェアエンコーダーを使用
+	Audio hardware: the default output device cannot be opened; using '{device}'	オーディオハードウェア：既定の出力デバイスを開けないため、'{device}' を使用します
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	オーディオ出力デバイスが見つからないため、音声なしで再生します（設定 > オーディオハードウェア を確認）

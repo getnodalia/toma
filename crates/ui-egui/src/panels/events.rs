@@ -67,7 +67,7 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             Level::Warning => tl!("Warnings and Errors"),
             Level::Error => tl!("Errors Only"),
         };
-        let r = nodalia_ui::ComboBox::from_id_salt("events-filter").selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt("events-filter").icon(crate::widgets::combo_chevron).selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
             for l in [Level::Info, Level::Warning, Level::Error] {
                 let r = ui.selectable_label(min == l, label(l));
                 elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
@@ -120,7 +120,7 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     });
     if let Some(sel) = st.selected.and_then(|id| entries.iter().find(|e| e.id == id)) {
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), details_h - 4.0), Sense::hover());
-        ui.painter().rect_filled(r, 3.0, t.field_bg);
+        ui.painter().rect_filled(r, t.radius_sm, t.field_bg);
         let text = format!("{} · {} · {}\n{}", crate::i18n::t(sel.level.label()), sel.source, ago(sel.time_ms), sel.message);
         let g = ui.painter().layout(text, Tokens::ui(11.5), t.text, r.width() - 12.0);
         ui.painter().with_clip_rect(r).galley(r.min + vec2(6.0, 4.0), g, t.text);
@@ -185,7 +185,7 @@ pub fn progress(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }),
             };
             let bar = Rect::from_min_max(pos2(r.min.x + 8.0, r.min.y + 24.0), pos2(r.max.x - 36.0, r.min.y + 30.0));
-            ui.painter().rect_filled(bar, 3.0, t.field_bg);
+            ui.painter().rect_filled(bar, t.radius_sm, t.field_bg);
             let fill = if err.is_some() && done { t.danger } else { t.accent };
             let f = if done && err.is_none() { 1.0 } else { frac };
             ui.painter().rect_filled(Rect::from_min_max(bar.min, pos2(bar.min.x + bar.width() * f, bar.max.y)), 3.0, fill);

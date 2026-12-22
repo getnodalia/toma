@@ -3873,3 +3873,7 @@
 	Includes work by other open-source authors (see NOTICE).	Enthält Arbeiten anderer Open-Source-Autoren (siehe NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open Source, keine Telemetrie.
 	Part of the Nodalia suite of open creative tools.	Teil der Nodalia-Suite offener Kreativwerkzeuge.
+	Hardware Encoding	Hardwarekodierung
+	Use the hardware encoder when available	Hardware-Encoder verwenden, wenn verfügbar
+	Audio hardware: the default output device cannot be opened; using '{device}'	Audiohardware: Das Standardausgabegerät kann nicht geöffnet werden; '{device}' wird verwendet
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Kein Audioausgabegerät gefunden: Wiedergabe ohne Ton (siehe Einstellungen > Audiohardware)

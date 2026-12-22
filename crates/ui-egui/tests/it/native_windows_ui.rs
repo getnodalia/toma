@@ -70,7 +70,8 @@ impl Driver {
         s.prefs.timeline.clip_mismatch_warning = false;
         s.execute("source.open", json!({"item": source})).unwrap();
         let (tx, rx) = channel();
-        let app = TomaApp::new(s).with_control(rx);
+        let mut app = TomaApp::new(s).with_control(rx);
+        crate::two_monitors(&mut app);
         let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000).build_eframe(move |cc| {
             toma_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
             app

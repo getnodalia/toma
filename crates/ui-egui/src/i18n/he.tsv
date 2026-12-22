@@ -3843,3 +3843,7 @@
 	Includes work by other open-source authors (see NOTICE).	כולל עבודות של מחברי קוד פתוח אחרים (ראו NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. קוד פתוח, ללא טלמטריה.
 	Part of the Nodalia suite of open creative tools.	חלק ממערך הכלים היצירתיים הפתוחים של Nodalia.
+	Hardware Encoding	קידוד בחומרה
+	Use the hardware encoder when available	שימוש במקודד החומרה כשהוא זמין
+	Audio hardware: the default output device cannot be opened; using '{device}'	חומרת שמע: לא ניתן לפתוח את התקן הפלט המוגדר כברירת מחדל; נעשה שימוש ב-'{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	לא נמצא התקן פלט שמע: הניגון ללא קול (בדקו בהגדרות > חומרת אודיו)

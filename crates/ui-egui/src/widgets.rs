@@ -2,7 +2,7 @@
 
 pub mod color_picker;
 
-use egui::{Align2, Color32, Rect, Response, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
+use egui::{Align2, Color32, Rect, Response, Sense, Stroke, Ui, pos2, vec2};
 use toma_time::{FrameRate, Tick, TimeDisplay, parse_time_display};
 
 use crate::icons::{self, Icon};
@@ -93,7 +93,7 @@ fn hot_number_editor(ui: &mut Ui, label: &str, id: egui::Id, value: f64, range: 
     arrows_start_from_the_end(ui, edit_id, buf);
     // Up/Down step the typed value and commit it, leaving it selected (before the `TextEdit` sees the key)
     let stepped = step_typed_value(ui, edit_id, buf, value, range, suffix);
-    let r = accessible_name(ui.add(egui::TextEdit::singleline(buf).id(edit_id).desired_width(56.0).font(Tokens::ui(12.0))), label);
+    let r = accessible_name(ui.add(text_line(buf).id(edit_id).desired_width(56.0).font(Tokens::ui(12.0))), label);
     let mut out = stepped;
     if r.lost_focus() {
         // the field's own unit can be typed anywhere; calc ignores the common ones
@@ -298,7 +298,7 @@ pub fn timecode_field(
     if let Some(mut buf) = ui.data(|d| d.get_temp::<String>(editing_id)) {
         arrows_start_from_the_end(ui, edit_id, &buf);
         let r =
-            accessible_name(ui.put(rect, egui::TextEdit::singleline(&mut buf).id(edit_id).font(Tokens::timecode()).desired_width(rect.width())), "Timecode");
+            accessible_name(ui.put(rect, text_line(&mut buf).id(edit_id).font(Tokens::timecode()).desired_width(rect.width())), "Timecode");
         if r.lost_focus() {
             ui.data_mut(|d| d.remove::<String>(editing_id));
             if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
@@ -447,10 +447,7 @@ pub fn letter_toggle_clipped(ui: &mut Ui, rect: Rect, clip: Rect, letter: &str, 
     } else {
         Color32::TRANSPARENT
     };
-    p.rect_filled(rect, 2.0, bg);
-    if !on {
-        p.rect_stroke(rect, 2.0, Stroke::new(1.0, t.separator), StrokeKind::Inside);
-    }
+    p.rect_filled(rect.expand(1.0), 5.0, bg);
     p.text(rect.center(), Align2::CENTER_CENTER, letter, Tokens::semibold(10.5), if on { Color32::BLACK } else { t.text_dim });
     resp
 }
@@ -459,11 +456,50 @@ pub fn letter_toggle_clipped(ui: &mut Ui, rect: Rect, clip: Rect, letter: &str, 
 pub fn icon_toggle(ui: &mut Ui, rect: Rect, icon: Icon, on: bool, t: &Tokens, id: egui::Id, on_color: Option<Color32>) -> Response {
     let resp = ui.interact(rect, id, Sense::click());
     if resp.hovered() {
-        ui.painter().rect_filled(rect, 2.0, t.hover);
+        ui.painter().rect_filled(rect, 5.0, t.hover);
     }
     let col = if on { on_color.unwrap_or(t.icon) } else { t.text_faint };
     icons::paint(ui.painter(), rect.shrink(rect.width() * 0.16), icon, col);
     resp
+}
+
+/// A one-line text field with its text centred across the height, as every other control has it.
+pub fn text_line(text: &mut dyn egui::TextBuffer) -> egui::TextEdit<'_> {
+    egui::TextEdit::singleline(text).align(egui::Align2::LEFT_CENTER)
+}
+
+/// The button that confirms a dialog, as the creator suite's dialogs have it: filled with the text's
+/// colour, so it reads in every theme and leaves the accent to selections.
+pub fn primary_button(label: &str, t: &Tokens) -> egui::Button<'static> {
+    egui::Button::new(egui::RichText::new(label.to_string()).color(t.panel_bg)).fill(t.text)
+}
+
+/// The row of buttons that ends a dialog, against its right edge and in the order they are added:
+/// Cancel first, the one that confirms last, as in every dialog of the creator suite.
+pub fn dialog_buttons<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::InnerResponse<R> {
+    ui.add_space(4.0);
+    let id = ui.scope_id().with("dialog-buttons");
+    let width = ui.data(|d| d.get_temp::<f32>(id));
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 8.0;
+        ui.spacing_mut().button_padding = vec2(14.0, 5.0);
+        if let Some(w) = width {
+            ui.add_space((ui.available_width() - w).max(0.0));
+        }
+        let start = ui.cursor().min.x;
+        let inner = add(ui);
+        let w = ui.min_rect().max.x - start;
+        if width != Some(w) {
+            ui.data_mut(|d| d.insert_temp(id, w));
+            ui.ctx().request_repaint();
+        }
+        inner
+    })
+}
+
+/// A set of related controls in a dialog: a faint rounded fill, never an outline.
+pub fn group<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::InnerResponse<R> {
+    egui::Frame::new().fill(ui.visuals().text_color().gamma_multiply(0.03)).corner_radius(10.0).inner_margin(egui::Margin::symmetric(12, 10)).show(ui, add)
 }
 
 /// Search field with a magnifier icon.
@@ -475,8 +511,11 @@ pub fn search_field(ui: &mut Ui, text: &mut String, hint: &str, width: f32, t: &
     let inner = Rect::from_min_max(pos2(rect.min.x + 22.0, rect.min.y + 2.0), pos2(rect.max.x - 8.0, rect.max.y - 2.0));
     // centred across the field: a text edit aligns its text to the top unless told otherwise
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner));
+    // a text edit is as tall as a control unless told otherwise, which hangs it below the field
+    child.spacing_mut().interact_size.y = 0.0;
     let resp = accessible_name(
-        child.add(
+        child.put(
+            inner,
             egui::TextEdit::singleline(text)
                 .hint_text(hint)
                 .frame(egui::Frame::NONE)
@@ -491,11 +530,38 @@ pub fn search_field(ui: &mut Ui, text: &mut String, hint: &str, width: f32, t: &
     resp
 }
 
+/// The mark of a drop-down list: the thin chevron every other list in the app has.
+pub fn combo_chevron(ui: &Ui, rect: Rect, visuals: &egui::style::WidgetVisuals, _open: bool) {
+    icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(11.0, 11.0)), Icon::ChevronDown, visuals.fg_stroke.color);
+}
+
+/// One choice of a panel's own tabs (Browse | Edit): a filled pill when shown, as the dock's tabs.
+pub fn pill_tab(p: &egui::Painter, r: Rect, label: &str, on: bool, hovered: bool, t: &Tokens) {
+    if on || hovered {
+        p.rect_filled(r, 7.0, if on { t.pressed } else { t.hover });
+    }
+    p.text(r.center(), egui::Align2::CENTER_CENTER, label, Tokens::ui(12.0), if on || hovered { t.tab_text_active } else { t.tab_text });
+}
+
+/// A zoom scroll bar: Nodalia's thick capsule, with a short grip at each end of the thumb where a
+/// drag zooms instead of scrolling.
+pub fn zoom_capsule(p: &egui::Painter, bar: Rect, thumb: Rect, hover: bool, t: &Tokens) {
+    let track = bar.shrink2(vec2(0.0, 1.0));
+    p.rect_filled(track, track.height() / 2.0, t.hover.gamma_multiply(0.6));
+    let body = thumb.shrink2(vec2(0.0, 1.0));
+    p.rect_filled(body, body.height() / 2.0, if hover { t.scroll_thumb_hover } else { t.scroll_thumb });
+    let half = (body.height() / 2.0 - 3.0).max(1.0);
+    for x in [body.min.x + body.height() * 0.6, body.max.x - body.height() * 0.6] {
+        let grip = Rect::from_center_size(pos2(x, body.center().y), vec2(2.0, half * 2.0));
+        p.rect_filled(grip, 1.0, t.text.gamma_multiply(0.55));
+    }
+}
+
 /// Premiere-style dropdown text ("Fit ▾").
 pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::Id) -> Response {
     // No outline: the fill, a shade off the panel, shows the control; hovering changes the shade.
     let resp = ui.interact(rect, id, Sense::click());
-    ui.painter().rect_filled(rect, 4.0, if resp.hovered() { t.hover } else { t.field_bg });
+    ui.painter().rect_filled(rect, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
     ui.painter().text(pos2(rect.min.x + 9.0, rect.center().y), Align2::LEFT_CENTER, text, Tokens::ui(12.0), t.text);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.max.x - 11.0, rect.center().y), vec2(9.0, 9.0)), Icon::ChevronDown, t.text_dim);
     resp
@@ -564,6 +630,9 @@ pub fn meter_bar(painter: &egui::Painter, rect: Rect, db: f32, peak_db: f32, t: 
             };
             painter.rect_filled(Rect::from_min_max(pos2(rect.min.x, y0), pos2(rect.max.x, y1)), 0.0, c);
         }
+    }
+    if norm(peak_db) <= 0.0 {
+        return;
     }
     let py = (rect.max.y - rect.height() * norm(peak_db)).min(rect.max.y - 1.0);
     painter.line_segment(
@@ -816,7 +885,7 @@ mod tests {
         let mut field_id = egui::Id::NULL;
         for events in frames.into_iter().chain(std::iter::repeat_with(Vec::new).take(3)) {
             ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| {
-                let r = ui.add(egui::TextEdit::singleline(&mut buf).desired_width(160.0));
+                let r = ui.add(text_line(&mut buf).desired_width(160.0));
                 select_all_on_focus(ui, &r, &buf);
                 field_id = r.id;
             })

@@ -1,35 +1,38 @@
 use super::layout::Row;
 use super::menus::{run_track_menu, track_column_menu, track_header_popup};
 use super::{
-    Align2, Color32, CursorIcon, Icon, MASTER_H, Rect, Sense, Sequence, Stroke, StrokeKind, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json,
+    Align2, Color32, CursorIcon, Icon, MASTER_H, Rect, Sense, Sequence, Stroke, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json,
     label_color, pos2, vec2,
 };
 
-/// A Premiere track-header button (patch / target): highlight-blue fill when on, full track height.
+/// A track-header button: the source patch, in the accent colour, or the track target, a quiet chip.
 struct PatchButton<'a> {
     rect: Rect,
     clip: Rect,
     label: &'a str,
     active: bool,
-    show_inactive: bool,
+    /// The source patch (absent when unpatched) rather than the track target.
+    source: bool,
     id: egui::Id,
     tokens: &'a Tokens,
 }
 
 fn patch_button(ui: &mut egui::Ui, button: PatchButton<'_>) -> egui::Response {
-    let PatchButton { rect: r, clip, label, active: on, show_inactive: show_off, id, tokens: t } = button;
+    let PatchButton { rect: r, clip, label, active: on, source, id, tokens: t } = button;
     let resp = ui.interact(r.intersect(clip), id, Sense::click());
     let p = ui.painter().with_clip_rect(clip);
-    if on {
-        p.rect_filled(r, 2.0, t.track_target);
-        p.text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(10.0), Color32::from_rgb(0xeb, 0xeb, 0xeb));
-    } else if show_off {
-        if resp.hovered() {
-            p.rect_filled(r, 2.0, t.hover);
-        }
-        p.text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(10.0), t.text_dim);
-    } else if resp.hovered() {
-        p.rect_stroke(r, 2.0, Stroke::new(1.0, t.separator), StrokeKind::Inside);
+    // a chip in the middle of the row; the whole height of the row stays its target
+    let chip = Rect::from_center_size(r.center(), vec2(r.width(), r.height().min(22.0)));
+    let (fill, ink) = match (on, source) {
+        (true, true) => (Some(t.track_target), Tokens::ink_on(t.track_target)),
+        (true, false) => (Some(t.pressed), t.text),
+        (false, _) => (resp.hovered().then_some(t.hover), t.text_dim),
+    };
+    if let Some(fill) = fill {
+        p.rect_filled(chip, 6.0, fill);
+    }
+    if on || !source {
+        p.text(chip.center(), Align2::CENTER_CENTER, label, Tokens::semibold(10.5), ink);
     }
     resp
 }
@@ -110,7 +113,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
                 clip: visible,
                 label: &label,
                 active: patched,
-                show_inactive: false,
+                source: true,
                 id: egui::Id::unique(("patch", r.track.0)),
                 tokens: t,
             },
@@ -150,7 +153,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
                 clip: visible,
                 label: &label,
                 active: targeted,
-                show_inactive: true,
+                source: false,
                 id: egui::Id::unique(("target", r.track.0)),
                 tokens: t,
             },

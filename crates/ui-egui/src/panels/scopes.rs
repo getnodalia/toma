@@ -87,8 +87,9 @@ pub fn frame_signal(app: &mut TomaApp, ctx: &egui::Context, slot: &str, frame: i
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let st = app.ui.panels.scopes.clone();
-    let area = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.max.y - FOOTER_H));
-    ui.painter().rect_filled(area, 0.0, Color32::BLACK);
+    // a black well with the island's margin around it
+    let area = Rect::from_min_max(rect.min + vec2(8.0, 4.0), pos2(rect.max.x - 8.0, rect.max.y - FOOTER_H));
+    ui.painter().rect_filled(area, t.radius_sm, Color32::BLACK);
     let ctx = ui.ctx().clone();
     let frame = app.session.state.active_sequence.map(|_| app.session.sequence_rate().frame_at(app.session.playhead()));
     // while playing, scopes come after the Program monitor's prefetch
@@ -119,7 +120,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, space: Option<ColorSpac
     let sr = Rect::from_min_size(pos2(r.max.x - scale_w - 6.0, r.min.y + 4.0), vec2(scale_w, 22.0));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(sr));
     let mut scale = scale0;
-    let cb = nodalia_ui::ComboBox::from_id_salt("scopes-scale").selected_text(crate::i18n::t(scale.label())).width(scale_w - 8.0).show_ui(&mut child, |ui| {
+    let cb = nodalia_ui::ComboBox::from_id_salt("scopes-scale").icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(scale.label())).width(scale_w - 8.0).show_ui(&mut child, |ui| {
         for s in Scale::ALL {
             let r = ui.selectable_value(&mut scale, s, crate::i18n::t(s.label()));
             app.auto.add(&format!("scopes.menu.scale.{}", s.label().replace(' ', "")), r.rect, s.label());

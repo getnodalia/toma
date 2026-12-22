@@ -78,7 +78,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 if f.name == "Label" {
                     let cur = Label::from_name(&f.value).unwrap_or(Label::Violet);
                     let mut sel = cur;
-                    let r = nodalia_ui::ComboBox::from_id_salt(("md-label", item.0))
+                    let r = nodalia_ui::ComboBox::from_id_salt(("md-label", item.0)).icon(crate::widgets::combo_chevron)
                         .selected_text(crate::i18n::t(cur.name()))
                         .width(ui.available_width().min(200.0))
                         .show_ui(ui, |ui| {
@@ -123,7 +123,7 @@ fn text_field(ui: &mut egui::Ui, item: ItemId, f: &Field, elems: &mut Vec<(Strin
     let id = egui::Id::unique(("md-draft", item.0, f.name.clone()));
     let mut draft: String = ui.data(|d| d.get_temp(id)).unwrap_or_else(|| f.value.clone());
     let r = crate::widgets::accessible_name(
-        ui.add(egui::TextEdit::singleline(&mut draft).desired_width(ui.available_width()).id_salt(("md-edit", item.0, f.name.clone()))),
+        ui.add(crate::widgets::text_line(&mut draft).desired_width(ui.available_width()).id_salt(("md-edit", item.0, f.name.clone()))),
         f.name.clone(),
     );
     elems.push((field_id(&f.name), r.rect, f.value.clone()));

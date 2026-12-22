@@ -417,9 +417,9 @@ mod legacy {
 }
 
 /// The width of the Tools panel in the built-in workspaces, in points.
-const TOOLS_WIDTH: f32 = 64.0;
+const TOOLS_WIDTH: f32 = 48.0;
 /// The width of the Audio Meters in the built-in workspaces, in points.
-const METERS_WIDTH: f32 = 116.0;
+const METERS_WIDTH: f32 = 108.0;
 
 /// The default layout of a named workspace.
 pub fn workspace(name: &str) -> Layout {
@@ -452,8 +452,8 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.79),
             vsplit(
                 Ratio(0.58),
-                hsplit(Ratio(0.42), tabs(&[LumetriScopes, Source, EffectControls], 0), tabs(&[Program], 0)),
-                hsplit(Ratio(0.3), tabs(&[Project, Info, Markers, History], 0), bottom_editing()),
+                hsplit(Ratio(0.36), tabs(&[LumetriScopes, Source, EffectControls, Project, Info, Markers, History], 0), tabs(&[Program], 0)),
+                bottom_editing(),
             ),
             tabs(&[LumetriColor, Effects], 0),
         ),
@@ -461,8 +461,12 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.8),
             vsplit(
                 Ratio(0.5),
-                hsplit(Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer], 1), tabs(&[Program], 0)),
-                hsplit(Ratio(0.3), tabs(&[Project, MediaBrowser, Info, Markers, History], 0), bottom_editing()),
+                hsplit(
+                    Ratio(0.42),
+                    tabs(&[Source, EffectControls, Project, AudioClipMixer, MediaBrowser, Info, Markers, History], 1),
+                    tabs(&[Program], 0),
+                ),
+                bottom_editing(),
             ),
             vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[EssentialGraphics], 0)),
         ),
@@ -470,8 +474,12 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.8),
             vsplit(
                 Ratio(0.5),
-                hsplit(Ratio(0.5), tabs(&[AudioTrackMixer, Source, AudioClipMixer, EffectControls], 0), tabs(&[Program], 0)),
-                hsplit(Ratio(0.3), tabs(&[Project, MediaBrowser, Effects, Markers, History], 0), bottom_editing()),
+                hsplit(
+                    Ratio(0.5),
+                    tabs(&[AudioTrackMixer, Project, Source, AudioClipMixer, EffectControls, Effects, MediaBrowser, Markers, History], 0),
+                    tabs(&[Program], 0),
+                ),
+                bottom_editing(),
             ),
             tabs(&[EssentialSound, TextToSpeech], 0),
         ),
@@ -479,8 +487,8 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.79),
             vsplit(
                 Ratio(0.5),
-                hsplit(Ratio(0.4), tabs(&[Text, Source, EffectControls], 0), tabs(&[Program], 0)),
-                hsplit(Ratio(0.3), tabs(&[Project, MediaBrowser, Libraries], 0), bottom_editing()),
+                hsplit(Ratio(0.38), tabs(&[Text, Project, Source, EffectControls, MediaBrowser, Libraries], 0), tabs(&[Program], 0)),
+                bottom_editing(),
             ),
             tabs(&[EssentialGraphics, Properties], 0),
         ),
@@ -508,16 +516,18 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             hsplit(Ratio(0.26), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
         ),
-        // Editing (default), Learning, Review — Premiere 26 factory layout:
-        // top: Source group | Program | Properties; bottom: Project group | Tools | Timeline | Meters.
+        // Editing (default), Learning, Review: the picture leads. The media on the left, the monitors
+        // in the middle (Source comes to the front when a clip opens in it, Program when the Timeline
+        // is used), the selection's controls on the right, and the Timeline across the whole window.
+        // Assembly keeps the two monitors side by side.
         _ => vsplit(
-            Ratio(0.57),
+            Ratio(0.56),
             hsplit(
-                Ratio(0.72),
-                hsplit(Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer, Metadata], 0), tabs(&[Program], 0)),
-                tabs(&[Properties, EssentialGraphics, Text], 0),
+                Ratio(0.25),
+                tabs(&[Project, Effects, MediaBrowser, Libraries, Info, Markers, History], 0),
+                hsplit(Ratio(0.68), tabs(&[Source, Program], 1), tabs(&[Properties, EffectControls, EssentialGraphics, Text, AudioClipMixer, Metadata], 0)),
             ),
-            hsplit(Ratio(0.29), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
+            bottom_editing(),
         ),
     }
 }
@@ -708,6 +718,9 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
             node.set_role(egui::accesskit::Role::Tab);
             node.set_selected(is_active);
         });
+        if is_active || resp.hovered() {
+            painter.rect_filled(tab_rect.shrink2(vec2(0.0, 4.0)), 7.0, if is_active { t.pressed } else { t.hover });
+        }
         paint_widget_focus(&painter, &resp, t);
         seq_rects.push((*id, tab_rect));
         if resp.dragged_by(egui::PointerButton::Primary) {
@@ -727,7 +740,6 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
         reg.add_response(&format!("timeline.tab.{id}"), &resp, name);
         let label_x = tab_rect.min.x + 8.0 + close_w;
         let col = if is_active || resp.hovered() { t.tab_text_active } else { t.tab_text };
-        let label_w = galley.size().x;
         painter.galley_with_override_text_color(pos2(label_x, text_y - galley.size().y / 2.0), galley, col);
         let mut closed = false;
         if is_active {
@@ -744,8 +756,6 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
                 actions.push(SeqAction::Close(*id));
                 closed = true;
             }
-            let uy = strip.max.y - 2.0;
-            painter.line_segment([pos2(label_x, uy), pos2(label_x + label_w, uy)], Stroke::new(1.0, t.tab_text_active));
         }
         if (resp.clicked() || resp.drag_started_by(egui::PointerButton::Primary)) && !closed && !is_active {
             actions.push(SeqAction::Open(*id));
@@ -817,7 +827,25 @@ pub(crate) fn paint_widget_focus(painter: &egui::Painter, response: &egui::Respo
 
 /// Placeholder body for panels that are not implemented yet.
 pub fn placeholder(ui: &mut egui::Ui, rect: Rect, t: &Tokens, text: &str) {
-    ui.painter().text(rect.center(), Align2::CENTER_CENTER, text, Tokens::ui(12.0), t.text_faint);
+    // The strings name what is missing in brackets ("(no clip selected)"); on an empty panel they
+    // read as a sentence of their own.
+    let text = text.strip_prefix('(').and_then(|s| s.strip_suffix(')')).unwrap_or(text);
+    let mut letters = text.chars();
+    let text: String = letters.next().map(|c| c.to_uppercase().chain(letters).collect()).unwrap_or_default();
+    let width = (rect.width() - 32.0).clamp(1.0, 260.0);
+    let mut job = egui::text::LayoutJob::simple(text, Tokens::ui(13.0), t.text_dim, width);
+    job.halign = egui::Align::Center;
+    let galley = ui.painter().layout_job(job);
+    const TILE: f32 = 44.0;
+    let roomy = rect.height() >= 130.0 && rect.width() >= 120.0;
+    let top = rect.center().y - (galley.size().y + if roomy { TILE + 12.0 } else { 0.0 }) / 2.0;
+    if roomy {
+        let tile = Rect::from_min_size(pos2(rect.center().x - TILE / 2.0, top), vec2(TILE, TILE));
+        ui.painter().rect_filled(tile, 12.0, t.hover);
+        crate::icons::paint(ui.painter(), tile.shrink(12.0), crate::icons::Icon::Film, t.text_faint);
+    }
+    let y = top + if roomy { TILE + 12.0 } else { 0.0 };
+    ui.painter().galley(pos2(rect.center().x, y), galley, t.text_dim);
 }
 
 #[cfg(test)]

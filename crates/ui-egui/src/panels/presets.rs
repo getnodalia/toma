@@ -332,10 +332,10 @@ pub fn save_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             let r = crate::widgets::accessible_name(ui.text_edit_multiline(&mut d.description), tl!("Description"));
             app.auto.add("savePreset.description", r.rect, "Description");
             ui.add_space(6.0);
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let c = ui.button(tl!("Cancel"));
                 app.auto.add("savePreset.cancel", c.rect, "Cancel");
-                let o = ui.add_enabled(!d.name.trim().is_empty(), egui::Button::new(tl!("OK")));
+                let o = ui.add_enabled(!d.name.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 app.auto.add("savePreset.ok", o.rect, "OK");
                 apply = o.clicked();
                 close = apply || c.clicked();

@@ -60,7 +60,7 @@ pub(crate) fn effect_rows(
         let br = Rect::from_center_size(pos2(r.min.x + 40.0 + i as f32 * 24.0, r.center().y), vec2(20.0, 18.0));
         let resp = ui.interact(br, egui::Id::unique(("mask-new", clip.0, idx, kind)), Sense::click()).on_hover_text(tip);
         if resp.hovered() {
-            ui.painter().rect_filled(br, 3.0, t.hover);
+            ui.painter().rect_filled(br, t.radius_sm, t.hover);
         }
         let on = kind == "pen" && pen_on;
         icons::paint(ui.painter(), br.shrink(3.0), icon, if on { t.accent } else { t.icon });
@@ -120,7 +120,7 @@ pub(crate) fn effect_rows(
         let mut mode = m.mode;
         crate::panels::effect_controls::fit_to_row(&mut mui);
         let combo =
-            nodalia_ui::ComboBox::from_id_salt(("mask-mode", clip.0, idx, k)).selected_text(crate::i18n::t(mode.label())).width(88.0).show_ui(&mut mui, |ui| {
+            nodalia_ui::ComboBox::from_id_salt(("mask-mode", clip.0, idx, k)).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(mode.label())).width(88.0).show_ui(&mut mui, |ui| {
                 for md in MaskMode::ALL {
                     if ui.selectable_value(&mut mode, md, crate::i18n::t(md.label())).changed() {
                         actions.push(("masks.set".into(), json!({"clip": clip.0, "effect": idx, "mask": k, "mode": md.label()})));
@@ -949,7 +949,7 @@ pub fn path_value(app: &mut TomaApp, ui: &mut egui::Ui, clip: ClipId, effect: us
         let (r, resp) = ui.allocate_exact_size(vec2(20.0, 18.0), Sense::click());
         let resp = resp.on_hover_text(if running.is_some() { tl!("Stop tracking") } else { tip });
         if resp.hovered() {
-            ui.painter().rect_filled(r, 3.0, t.hover);
+            ui.painter().rect_filled(r, t.radius_sm, t.hover);
         }
         icons::paint(ui.painter(), r.shrink(3.0), icon, if running.is_some() { t.accent } else { t.icon });
         app.auto.add(&format!("{base}.track.{id}"), r, tip);

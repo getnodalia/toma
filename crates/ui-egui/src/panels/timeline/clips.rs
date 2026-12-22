@@ -209,15 +209,16 @@ pub(super) fn draw_clip(
     } else {
         base
     };
-    p.rect_filled(body, 0.0, fill);
-    // 1 pt lighter top edge
-    p.line_segment([pos2(body.min.x, body.min.y + 0.5), pos2(body.max.x, body.min.y + 0.5)], Stroke::new(1.0, lighten(fill, 0.15)));
+    // a hair of the lane shows between neighbours, so cuts read without a black edge
+    let body = Rect::from_min_max(body.min, pos2((body.max.x - 1.0).max(body.min.x + 1.0), body.max.y));
+    let radius = clip_radius(body);
+    p.rect_filled(body, radius, fill);
     let name_h = 16.0;
     let w = body.width();
     // video thumbnails, aspect-correct, below the name band: the head frame, head and tail, or
     // frames side by side across the clip (Show Video Thumbnails in the wrench menu)
     if kind == TrackKind::Video && app.ui.timeline.show_thumbnails && body.height() > 28.0 && w > 20.0 && it.enabled {
-        let th = Rect::from_min_max(pos2(body.min.x + 1.0, body.min.y + name_h), pos2(body.max.x - 1.0, body.max.y - 1.0));
+        let th = Rect::from_min_max(pos2(body.min.x + 2.0, body.min.y + name_h + 1.0), pos2(body.max.x - 2.0, body.max.y - 2.0));
         let aspect = app.session.project.item(it.item).and_then(|pi| match &pi.kind {
             toma_project::ItemKind::Media(m) => m.info.video.as_ref().map(|v| v.width as f32 / v.height as f32),
             toma_project::ItemKind::Sequence(s) => Some(s.settings.width as f32 / s.settings.height as f32),
@@ -244,14 +245,14 @@ pub(super) fn draw_clip(
                     .unwrap_or((it.item, mt));
                 if let Some((tex, _)) = app.thumbnail(ctx, thumb_item, mt, 160) {
                     let r = Rect::from_min_size(pos2(x, th.min.y), vec2(w, th.height()));
-                    cp.image(tex, r, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+                    paint_thumbnail(&cp, tex, r, th, (radius - 2.0).max(0.0));
                 }
             }
         }
     }
-    // waveform (audio): rectified, lower 40 %
+    // waveform (audio): rectified, lower 40 %, a light tint of the clip's own colour
     if kind == TrackKind::Audio && app.ui.timeline.show_waveforms && w > 3.0 {
-        draw_waveform(app, p, body, it, Color32::from_rgb(fill.r() / 2, fill.g() / 2, fill.b() / 2));
+        draw_waveform(app, p, body, it, if it.enabled { lighten(fill, 0.42) } else { lighten(fill, 0.18) });
     }
     let clip_p = p.with_clip_rect(body.shrink2(vec2(1.0, 0.0)).intersect(p.clip_rect()));
     // name band (View ▸ the wrench menu's Show Video Names / Show Audio Names)
@@ -269,16 +270,16 @@ pub(super) fn draw_clip(
     let badge = (it.has_standard_effects() || it.has_modified_intrinsics()) && w > 40.0;
     if w > 24.0 && !label.is_empty() {
         // the name stops short of the fx badge
-        let room = Rect::from_min_max(body.min, pos2(body.max.x - if badge { 22.0 } else { 0.0 }, body.max.y));
+        let room = Rect::from_min_max(body.min, pos2(body.max.x - if badge { 26.0 } else { 0.0 }, body.max.y));
         clip_p.with_clip_rect(room.intersect(clip_p.clip_rect())).text(
-            pos2(body.min.x + 6.0, body.min.y + 8.5),
+            pos2(body.min.x + 8.0, body.min.y + 9.0),
             Align2::LEFT_CENTER,
             label,
-            Tokens::ui(11.5),
-            if it.custom_label_color.is_some() && u32::from(fill.r()) * 299 + u32::from(fill.g()) * 587 + u32::from(fill.b()) * 114 > 140_000 {
+            Tokens::medium(11.5),
+            if u32::from(fill.r()) * 299 + u32::from(fill.g()) * 587 + u32::from(fill.b()) * 114 > 140_000 {
                 Color32::BLACK
             } else if it.enabled {
-                Color32::from_rgb(0xd9, 0xd9, 0xd9)
+                Color32::from_gray(0xf2)
             } else {
                 t.text_faint
             },
@@ -286,37 +287,53 @@ pub(super) fn draw_clip(
     }
     // fx badge right-aligned in the header (italic-ish "fx")
     if badge {
-        let col = if it.has_standard_effects() { Color32::from_rgb(0xe8, 0xc5, 0x4a) } else { Color32::from_rgb(0x91, 0xa2, 0xac) };
+        let col = if it.has_standard_effects() { Color32::from_rgb(0xe8, 0xc5, 0x4a) } else { lighten(fill, 0.6) };
         clip_p.text(
-            pos2(body.max.x - 6.0, body.min.y + 8.5),
+            pos2(body.max.x - 8.0, body.min.y + 9.0),
             Align2::RIGHT_CENTER,
             "fx",
             egui::FontId::new(11.0, egui::FontFamily::Name("semibold".into())),
             col,
         );
     }
-    // corner triangles where the clip reaches the media's first/last frame (no handles)
+    // a short cap at the edge where the clip reaches the media's first/last frame (no handles)
     let media_dur = app.session.project.item(it.item).map(|i| i.duration());
     let no_head = it.source_in <= Tick::ZERO;
     let no_tail = media_dur.is_some_and(|d| d.0 > 0 && it.source_out() >= d - rate.frame_duration());
-    let tri = 5.0;
-    if no_head && w > 12.0 {
-        clip_p.add(egui::Shape::convex_polygon(
-            vec![body.min, body.min + vec2(tri, 0.0), body.min + vec2(0.0, tri)],
-            Color32::from_white_alpha(220),
-            Stroke::NONE,
-        ));
+    let cap = |x: f32| {
+        let r = Rect::from_min_max(pos2(x, body.min.y + radius), pos2(x + 2.0, body.max.y - radius));
+        clip_p.rect_filled(r, 1.0, Color32::from_white_alpha(120));
+    };
+    if no_head && w > 24.0 && body.height() >= 18.0 {
+        cap(body.min.x);
     }
-    if no_tail && w > 12.0 {
-        let tr = pos2(body.max.x, body.min.y);
-        clip_p.add(egui::Shape::convex_polygon(vec![tr, tr + vec2(0.0, tri), tr - vec2(tri, 0.0)], Color32::from_white_alpha(220), Stroke::NONE));
+    if no_tail && w > 24.0 && body.height() >= 18.0 {
+        cap(body.max.x - 2.0);
     }
-    // 1 pt black separator at the clip's left edge
-    p.line_segment([pos2(body.min.x + 0.5, body.min.y), pos2(body.min.x + 0.5, body.max.y)], Stroke::new(1.0, Color32::BLACK));
     if selected {
-        p.rect_stroke(body.shrink(1.0), 0.0, Stroke::new(1.0, Color32::BLACK), StrokeKind::Inside);
-        p.rect_stroke(body, 0.0, Stroke::new(2.0, t.clip_selected_border), StrokeKind::Inside);
+        p.rect_stroke(body, radius, Stroke::new(2.0, t.clip_selected_border), StrokeKind::Inside);
     }
+}
+
+/// The corner radius of a clip: smaller on short tracks and on slivers.
+fn clip_radius(body: Rect) -> f32 {
+    6.0_f32.min(body.height() / 4.0).min(body.width() / 3.0).max(0.0)
+}
+
+/// One thumbnail in the picture area `area` of a clip, cut to the area and with its two lower
+/// corners rounded where it meets the clip's own.
+fn paint_thumbnail(p: &egui::Painter, tex: egui::TextureId, r: Rect, area: Rect, radius: f32) {
+    let shown = r.intersect(area);
+    if shown.width() <= 0.0 || shown.height() <= 0.0 || r.width() <= 0.0 || r.height() <= 0.0 {
+        return;
+    }
+    let uv = Rect::from_min_max(
+        pos2((shown.min.x - r.min.x) / r.width(), (shown.min.y - r.min.y) / r.height()),
+        pos2((shown.max.x - r.min.x) / r.width(), (shown.max.y - r.min.y) / r.height()),
+    );
+    let corner = |at_edge: bool| if at_edge { radius.min(shown.width() / 2.0).round() as u8 } else { 0 };
+    let rounding = egui::CornerRadius { nw: 0, ne: 0, sw: corner(shown.min.x <= area.min.x + 0.5), se: corner(shown.max.x >= area.max.x - 0.5) };
+    p.add(egui::epaint::RectShape::filled(shown, rounding, Color32::WHITE).with_texture(tex, uv));
 }
 
 /// 45° hatching over `r` (transitions, and the empty end of a nested sequence clip).
@@ -332,8 +349,8 @@ pub(super) fn paint_hatch(p: &egui::Painter, r: Rect) {
 
 pub(super) fn draw_transition(p: &egui::Painter, r: Rect, trn: &toma_project::Transition, selected: bool, t: &Tokens) {
     let cp = p.with_clip_rect(r.intersect(p.clip_rect()));
-    cp.rect_filled(r, 0.0, Color32::from_black_alpha(90));
-    paint_hatch(p, r);
+    let radius = clip_radius(r);
+    cp.rect_filled(r, radius, Color32::from_black_alpha(130));
     let audio = matches!(trn.effect.def().map(|d| d.kind), Some(toma_project::EffectKind::AudioTransition));
     if audio {
         // crossing fade curves
@@ -351,14 +368,21 @@ pub(super) fn draw_transition(p: &egui::Painter, r: Rect, trn: &toma_project::Tr
         cp.add(egui::Shape::line(a, Stroke::new(1.0, Color32::WHITE)));
         cp.add(egui::Shape::line(b, Stroke::new(1.0, Color32::WHITE)));
     }
-    cp.rect_stroke(r, 0.0, Stroke::new(1.0, Color32::from_rgb(0xeb, 0xeb, 0xeb)), StrokeKind::Inside);
+    if !audio {
+        // the outgoing picture gives way to the incoming one: a diagonal from corner to corner
+        cp.add(egui::Shape::line(vec![r.left_bottom() + vec2(radius, -1.0), r.right_top() + vec2(-radius, 1.0)], Stroke::new(1.0, Color32::from_white_alpha(150))));
+    }
+    cp.rect_stroke(r, radius, Stroke::new(1.0, Color32::from_white_alpha(90)), StrokeKind::Inside);
     if selected {
-        cp.rect_stroke(r, 0.0, Stroke::new(2.0, t.accent), StrokeKind::Inside);
+        cp.rect_stroke(r, radius, Stroke::new(2.0, t.accent), StrokeKind::Inside);
     }
     if r.width() > 34.0 && !audio {
         let name = trn.effect.def().map(|d| d.name).unwrap_or(&trn.effect.effect);
-        let tr = Rect::from_min_size(r.min + vec2(2.0, 2.0), vec2((r.width() - 4.0).min(80.0), 13.0));
-        cp.rect_filled(tr, 0.0, Color32::from_black_alpha(170));
-        cp.text(pos2(tr.min.x + 3.0, tr.center().y), Align2::LEFT_CENTER, name, Tokens::ui(10.5), Color32::from_rgb(0xd9, 0xd9, 0xd9));
+        let ink = Color32::from_white_alpha(230);
+        let galley = cp.layout_no_wrap(crate::i18n::t(name).to_string(), Tokens::ui(10.5), ink);
+        // a name cut mid-word says less than the diagonal alone
+        if galley.size().x <= r.width() - 10.0 {
+            cp.galley(r.min + vec2(5.0, 3.0), galley, ink);
+        }
     }
 }
