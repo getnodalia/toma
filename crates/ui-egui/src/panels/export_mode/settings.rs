@@ -18,6 +18,8 @@ fn row<R>(ui: &mut egui::Ui, t: &Tokens, label: &str, add: impl FnOnce(&mut egui
             ui.set_min_width(LABEL_W);
             ui.add(egui::Label::new(egui::RichText::new(label).color(t.text_dim).size(12.0)).truncate());
         });
+        // a long choice ends in … at the column's edge, not under the scroll bar
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
         add(ui)
     })
     .inner
@@ -269,6 +271,8 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 10.0))).id_salt("export-settings"));
     let ex = &mut app.ui.export;
     egui::ScrollArea::vertical().id_salt("export-settings-scroll").auto_shrink([false, false]).show(&mut child, |ui| {
+        // room for the scroll bar, which floats over the column
+        ui.set_max_width(ui.available_width() - 18.0);
         ui.add_enabled_ui(!busy, |ui| {
             ui.label(egui::RichText::new(tl!("Media File")).strong().size(14.0));
             ui.add_space(6.0);

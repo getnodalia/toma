@@ -178,7 +178,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let r = crate::widgets::search_field(ui, &mut st.query, tl!("Search templates"), w, &t);
         elems.push(("gfxTemplates.search".into(), r.rect, "Search".into()));
         let cur = if st.category.is_empty() { tl!("All Categories").to_string() } else { crate::i18n::t(&st.category).to_string() };
-        let r = nodalia_ui::ComboBox::from_id_salt("gfx-cat").icon(crate::widgets::combo_chevron).selected_text(cur).width(list).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt("gfx-cat").icon(crate::widgets::combo_chevron).selected_text(cur).truncate().width(list).show_ui(ui, |ui| {
             ui.selectable_value(&mut st.category, String::new(), tl!("All Categories"));
             for c in &cats {
                 ui.selectable_value(&mut st.category, c.clone(), crate::i18n::t(c));

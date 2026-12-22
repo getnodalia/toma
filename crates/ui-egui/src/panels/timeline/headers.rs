@@ -117,9 +117,13 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         // 2. track lock
         let small = |x: f32, y: f32| Rect::from_center_size(pos2(hrect.min.x + x, y), vec2(18.0, 18.0));
         let lock_r = small(49.0, hrect.center().y);
+        // a header scrolled partly out of view cuts its icons, instead of squeezing them into what is
+        // left of the row
+        let mut row_ui = ui.new_child(egui::UiBuilder::new().max_rect(hrect).id_salt(("header", r.track.0)));
+        row_ui.set_clip_rect(visible);
         let lresp = crate::widgets::icon_toggle(
-            ui,
-            lock_r.intersect(visible),
+            &mut row_ui,
+            lock_r,
             if tr.locked { Icon::Lock } else { Icon::Unlock },
             true,
             t,
@@ -147,7 +151,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
             actions.push(("timeline.setTargeting".into(), json!({"track": r.track.0, "targeted": !targeted})));
         }
         // 4. upper line icons
-        header_line_buttons(app, ui, seq, r, tr, visible, hrect, &label, t, &mut actions, &mut vo_action);
+        header_line_buttons(app, &mut row_ui, seq, r, tr, visible, hrect, &label, t, &mut actions, &mut vo_action);
         // 5. name on the lower line (or inline when short)
         if hrect.height() >= 40.0 {
             p.text(pos2(hrect.min.x + 94.0, hrect.min.y + 34.0), Align2::LEFT_CENTER, &tr.name, Tokens::ui(11.0), t.text_dim);
@@ -217,8 +221,7 @@ fn header_line_buttons(
     let small = |x: f32, y: f32| Rect::from_center_size(pos2(hrect.min.x + x, y), vec2(18.0, 18.0));
     let mut x = 102.0;
     let sr = small(x, upper_y);
-    let sresp =
-        crate::widgets::icon_toggle(ui, sr.intersect(visible), Icon::SyncLock, tr.sync_lock, t, egui::Id::unique(("syncLock", r.track.0)), Some(t.text_dim));
+    let sresp = crate::widgets::icon_toggle(ui, sr, Icon::SyncLock, tr.sync_lock, t, egui::Id::unique(("syncLock", r.track.0)), Some(t.text_dim));
     app.auto.add(&format!("timeline.track.{label}.syncLock"), sr, "Toggle Sync Lock");
     if sresp.clicked() {
         actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "syncLock": !tr.sync_lock})));
@@ -228,7 +231,7 @@ fn header_line_buttons(
         let er = small(x, upper_y);
         let eresp = crate::widgets::icon_toggle(
             ui,
-            er.intersect(visible),
+            er,
             if tr.enabled { Icon::Eye } else { Icon::EyeOff },
             true,
             t,

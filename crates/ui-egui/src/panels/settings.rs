@@ -902,6 +902,8 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 ui.set_width(W - LIST_W - 60.0);
                 ui.set_height(BODY_H);
                 let page = egui::ScrollArea::vertical().id_salt(("settings-page", cat.id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
+                    // room for the scroll bar, which floats over the page
+                    ui.set_max_width(ui.available_width() - 14.0);
                     ui.spacing_mut().item_spacing.y = 6.0;
                     rows(app, ui, &mut d, cat.rows);
                     if !d.message.is_empty() {

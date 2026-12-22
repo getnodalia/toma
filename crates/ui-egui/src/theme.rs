@@ -316,6 +316,7 @@ impl Tokens {
                 button_hover: Color32::from_gray(210),
                 button_border: Color32::from_gray(170),
                 icon_active: Color32::from_rgb(34, 34, 34),
+                clip_selected_border: Color32::from_gray(24),
                 caption_track_bg: Color32::from_rgb(222, 215, 233),
                 scroll_thumb: Color32::from_gray(150),
                 scroll_thumb_hover: Color32::from_gray(130),
