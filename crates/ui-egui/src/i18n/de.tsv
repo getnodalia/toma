@@ -3773,6 +3773,14 @@
 	Video Names	Videonamen
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Wenn aktiviert, ist die GIF-Transparenz an oder aus: Alpha unter 128 ist transparent, ab 128 deckend.
 	Window Controls	Fenstersteuerelemente
+	Show the loading banner	Ladebanner anzeigen
+	Keep the banner on screen	Banner auf dem Bildschirm lassen
+	Until the app is ready	Bis die App bereit ist
+	At least 1 s	Mindestens 1 s
+	At least 2 s	Mindestens 2 s
+	At least 3 s	Mindestens 3 s
+	At least 5 s	Mindestens 5 s
+	Starting…	Wird gestartet…
 	Work Area Bar	Arbeitsbereichsleiste
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{frames} frames ({seconds} s)	{frames} Frames ({seconds} s)

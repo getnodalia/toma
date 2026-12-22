@@ -3766,6 +3766,14 @@
 	Web Link	Webový odkaz
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Je-li zapnuto, průhlednost GIF je jen zapnutá/vypnutá: alfa pod 128 je průhledná, od 128 výš neprůhledná.
 	Window Controls	Ovládací prvky okna
+	Show the loading banner	Zobrazit úvodní banner při načítání
+	Keep the banner on screen	Ponechat banner na obrazovce
+	Until the app is ready	Dokud není aplikace připravena
+	At least 1 s	Alespoň 1 s
+	At least 2 s	Alespoň 2 s
+	At least 3 s	Alespoň 3 s
+	At least 5 s	Alespoň 5 s
+	Starting…	Spouštění…
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{count} selected	Vybráno: {count}
 	{frames} frames ({seconds} s)	{frames} snímků ({seconds} s)

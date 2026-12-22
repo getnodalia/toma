@@ -3792,6 +3792,14 @@
 	Tonal Range	トーン範囲
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	オンにすると、GIF の透明度はオン/オフになります。アルファが 128 未満は透明、128 以上は不透明です。
 	Window Controls	ウィンドウコントロール
+	Show the loading banner	読み込みバナーを表示
+	Keep the banner on screen	バナーを表示する時間
+	Until the app is ready	アプリの準備ができるまで
+	At least 1 s	1 秒以上
+	At least 2 s	2 秒以上
+	At least 3 s	3 秒以上
+	At least 5 s	5 秒以上
+	Starting…	起動中…
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{frames} frames ({seconds} s)	{frames} フレーム（{seconds} 秒）
 	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} はすでに存在するため、何も書き出しませんでした。置き換えるには、保存ダイアログでそのファイルを選んでください。

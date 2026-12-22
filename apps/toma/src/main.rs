@@ -40,6 +40,7 @@ mod logging;
 mod native_color;
 #[cfg(target_os = "macos")]
 mod native_menu;
+mod splash;
 mod window_raise;
 
 use args::{Cli, Launch};
@@ -356,175 +357,181 @@ fn app_creator(
                 }
             }),
         );
-        let mut session = Session::default();
-        if let Some(dir) = data_dir.clone().or_else(default_data_dir) {
-            let mut cfg = AutosaveConfig::new(dir);
-            cfg.local_offset = local_offset;
-            if let Err(e) = session.start_autosave(cfg) {
-                log::warn!("auto-save and crash recovery unavailable: {e}");
+        let render_state = cc.wgpu_render_state.clone();
+        // An agent's run (`--control`) gets the app at once.
+        let banner = if control.is_none() { splash::banner(&cc.egui_ctx, data_dir.clone().or_else(default_data_dir).as_deref()) } else { None };
+        let load = move |ctx: &egui::Context, ()| {
+            let mut session = Session::default();
+            if let Some(dir) = data_dir.clone().or_else(default_data_dir) {
+                let mut cfg = AutosaveConfig::new(dir);
+                cfg.local_offset = local_offset;
+                if let Err(e) = session.start_autosave(cfg) {
+                    log::warn!("auto-save and crash recovery unavailable: {e}");
+                }
             }
-        }
-        // voice-over recording reads the microphone through cpal
-        session.voiceover.input = Some(Box::new(audio_in::CpalIn::new(&session.prefs.audio_hardware.device_class)));
-        let (project, media) = args::project_and_media(&files);
-        if let Some(p) = project {
-            if let Err(e) = session.execute("file.open", json!({"path": p})) {
-                log::error!("{e}");
-            }
-        } else if !startup_flag && session.prefs.general.at_startup == "openMostRecent" {
-            // Settings ▸ General ▸ At Startup ▸ Open Most Recent
-            let recent = session.prefs.general.recent_projects.iter().find(|p| std::path::Path::new(p).exists()).cloned();
-            match recent {
-                Some(p) => {
-                    if let Err(e) = session.execute("file.open", json!({"path": p})) {
-                        log::error!("{e}");
+            // voice-over recording reads the microphone through cpal
+            session.voiceover.input = Some(Box::new(audio_in::CpalIn::new(&session.prefs.audio_hardware.device_class)));
+            let (project, media) = args::project_and_media(&files);
+            if let Some(p) = project {
+                if let Err(e) = session.execute("file.open", json!({"path": p})) {
+                    log::error!("{e}");
+                }
+            } else if !startup_flag && session.prefs.general.at_startup == "openMostRecent" {
+                // Settings ▸ General ▸ At Startup ▸ Open Most Recent
+                let recent = session.prefs.general.recent_projects.iter().find(|p| std::path::Path::new(p).exists()).cloned();
+                match recent {
+                    Some(p) => {
+                        if let Err(e) = session.execute("file.open", json!({"path": p})) {
+                            log::error!("{e}");
+                        }
+                    }
+                    None => {
+                        let _ = session.execute("file.openFilmProject", json!({}));
                     }
                 }
-                None => {
-                    let _ = session.execute("file.openFilmProject", json!({}));
+            } else if !startup_flag && session.prefs.general.at_startup == "emptyProject" {
+            } else if demo {
+                let _ = session.execute("file.openFilmProject", json!({}));
+            }
+            if !media.is_empty() {
+                let _ = session.execute("file.import", json!({"paths": media}));
+            }
+            if recover == Some(true) && !session.recovery_candidates().is_empty() {
+                let id = session.recovery_candidates()[0].id.clone();
+                match session.execute("file.recover", json!({"id": id})) {
+                    Ok(r) => log::info!("recovered {r}"),
+                    Err(e) => log::error!("recovery failed: {e}"),
                 }
             }
-        } else if !startup_flag && session.prefs.general.at_startup == "emptyProject" {
-        } else if demo {
-            let _ = session.execute("file.openFilmProject", json!({}));
-        }
-        if !media.is_empty() {
-            let _ = session.execute("file.import", json!({"paths": media}));
-        }
-        if recover == Some(true) && !session.recovery_candidates().is_empty() {
-            let id = session.recovery_candidates()[0].id.clone();
-            match session.execute("file.recover", json!({"id": id})) {
-                Ok(r) => log::info!("recovered {r}"),
-                Err(e) => log::error!("recovery failed: {e}"),
+            let mut app = TomaApp::new(session);
+            {
+                let ctx = ctx.clone();
+                opener.set_wake(move || ctx.request_repaint());
+                app.hooks.poll_open_files = Some(Box::new(move || opener.take_files()));
             }
-        }
-        let mut app = TomaApp::new(session);
-        {
-            let ctx = cc.egui_ctx.clone();
-            opener.set_wake(move || ctx.request_repaint());
-            app.hooks.poll_open_files = Some(Box::new(move || opener.take_files()));
-        }
-        app.set_startup_update_check(true);
-        app.graphics_notice = notice;
-        if recover == Some(false) {
-            app.dialog = None;
-        }
-        app.integrated_titlebar = cfg!(target_os = "macos");
-        app.custom_titlebar = nodalia_title_bar(data_dir.as_deref());
-        if let Some(rs) = cc.wgpu_render_state.clone()
-            && std::env::var_os("TOMA_CPU_COMPOSITE").is_none()
-        {
-            app.set_wgpu(rs);
-        }
-        // Keep device selection available even when the default device is unavailable.
-        // Settings ▸ Audio Hardware is applied on the first frame (`apply_prefs`).
-        app.audio = Some(Box::new(audio::CpalOut::new()));
-        // The scrub grain gets its own output on its own thread (#2633): opening a device stream
-        // can take ~0.6 s, which must never happen in a playhead-drag frame.
-        let document_rate = app.session.active_sequence().map(|q| q.settings.sample_rate);
-        app.scrub_out = Some(Box::new(audio::CpalScrubOut::new(&app.session.prefs.audio_hardware, document_rate)));
-        app.hooks.pick_files = Some(Box::new(|exts: &[&str]| {
-            rfd::FileDialog::new()
-                .add_filter(toma_ui_egui::i18n::t("Media"), &file_filters::extensions(exts))
-                .pick_files()
-                .unwrap_or_default()
-                .into_iter()
-                .map(|p| p.to_string_lossy().to_string())
-                .collect()
-        }));
-        // Link Media ▸ Locate…, Attach Proxies, Reconnect Full Resolution: one path, not imported.
-        app.hooks.pick_file_for_relink = Some(Box::new(|exts: &[&str], _hint| {
-            rfd::FileDialog::new()
-                .add_filter(toma_ui_egui::i18n::t("Media"), &file_filters::extensions(exts))
-                .pick_file()
-                .map(|p| p.to_string_lossy().to_string())
-        }));
-        app.hooks.pick_save = Some(Box::new(|name: &str| {
-            rfd::FileDialog::new()
-                .add_filter(toma_ui_egui::i18n::t("Toma Project"), &file_filters::extensions(&["toma", "fcproj"]))
-                .set_file_name(name)
-                .save_file()
-                .map(|p| p.to_string_lossy().to_string())
-        }));
-        app.hooks.pick_save_as = Some(Box::new(|filter: &str, exts: &[&str], name: &str| {
-            // a full path (Quick Export, Export mode) opens the dialog in its folder
-            let path = std::path::Path::new(name);
-            let mut dialog = rfd::FileDialog::new()
-                .add_filter(toma_ui_egui::i18n::t(filter), &file_filters::extensions(exts))
-                .set_file_name(path.file_name().map_or(name.into(), std::ffi::OsStr::to_string_lossy));
-            if let Some(dir) = path.parent().filter(|d| d.is_dir()) {
-                dialog = dialog.set_directory(dir);
+            app.set_startup_update_check(true);
+            app.graphics_notice = notice;
+            if recover == Some(false) {
+                app.dialog = None;
             }
-            dialog.save_file().map(|p| p.to_string_lossy().to_string())
-        }));
-        app.hooks.pick_folder = Some(Box::new(|| rfd::FileDialog::new().pick_folder().map(|p| p.to_string_lossy().to_string())));
-        app.hooks.pick_folder_at =
-            Some(Box::new(|dir: &str| rfd::FileDialog::new().set_directory(dir).pick_folder().map(|p| p.to_string_lossy().into_owned())));
-        // Linux: the XDG portal call blocks until the user chooses, which would stop the frame
-        // loop (GNOME offers to force-quit the window after about five seconds, #260). Show the
-        // dialog on its own thread instead; the app keeps running and acts on the answer.
-        #[cfg(target_os = "linux")]
-        {
-            app.hooks.run_dialog = Some(Box::new(run_dialog_off_thread));
-        }
-        app.hooks.open_path = Some(Box::new(open_path));
-        // Help menu, About and Home links (#642): eframe is built without its `links`
-        // feature, so `ctx.open_url` does nothing on the desktop. Detached, so a launcher
-        // that waits for the browser never freezes the UI.
-        app.hooks.open_url = Some(Box::new(|url: &str| open::that_detached(url).map_err(|e| e.to_string())));
-        app.hooks.clipboard_media = Some(Box::new(clipboard_media));
-        // Settings ▸ General ▸ Interface Language ▸ System Language (#218).
-        app.hooks.cursor_screen_position = Some(Box::new(toma_platform::cursor::cursor_screen_position));
-        app.hooks.system_languages = Some(Box::new(|| sys_locale::get_locales().collect()));
-        // Settings ▸ Appearance ▸ Appearance Mode ▸ Sync with system on Linux desktops whose
-        // compositor reports no theme to winit (no polling: see appearance.rs).
-        app.hooks.system_theme = appearance::service();
-        app.hooks.raise_without_focus = Some(Box::new(|| {
-            window_raise::raise_without_focus();
-        }));
-        app.hooks.pick_open_file = Some(Box::new(|filter: &str, exts: &[&str]| {
-            rfd::FileDialog::new()
-                .add_filter(toma_ui_egui::i18n::t(filter), &file_filters::extensions(exts))
-                .pick_file()
-                .map(|p| p.to_string_lossy().to_string())
-        }));
-        app.hooks.pick_open_project = Some(Box::new(|| {
-            rfd::FileDialog::new()
-                .add_filter(toma_ui_egui::i18n::t("Toma Project"), &file_filters::extensions(&["toma", "fcproj"]))
-                // #1644: where the system MIME database doesn't know `.toma`, the project
-                // filter hides every saved project; "All files" keeps them reachable.
-                .add_filter(toma_ui_egui::i18n::t("All files"), &file_filters::all_files())
-                .pick_file()
-                .map(|p| p.to_string_lossy().to_string())
-        }));
-        #[cfg(target_os = "macos")]
-        {
-            let (rx, update, text_menu) = native_menu::install(&app, cc.egui_ctx.clone());
-            app.hooks.pick_color = Some(native_color::picker(text_menu));
-            app.command_inbox = Some(rx);
-            app.hooks.menu_changed = Some(update);
-            app.ui.show_menu_bar = false;
-        }
-        // Linux: the menus go to the top bar when the desktop has a global menu (Nodalix), and
-        // the in-window bar shows only while it doesn't.
-        #[cfg(target_os = "linux")]
-        if let Some(menu) = linux_menu::install(&cc.egui_ctx, &app) {
-            app.command_inbox = Some(menu.commands);
-            app.hooks.menu_changed = Some(menu.update);
-            app.hooks.global_menu_shown = Some(menu.shown);
-        }
-        if let Some((rx, ready, disabled)) = control {
-            app = if control_input_only { app.with_control_input_only(rx) } else { app.with_control(rx) };
-            // The token cause is shown in the app as a fully translated sentence (the English
-            // `reason()` stays for the log and the input-only error); a bind failure stays in the
-            // log for now — port-collision reporting is #3318's rework.
-            if let Some(control_server::DisabledWhy::Token) = &disabled {
-                app = app.with_control_notice(toma_ui_egui::ControlNotice::Token);
+            app.integrated_titlebar = cfg!(target_os = "macos");
+            app.custom_titlebar = nodalia_title_bar(data_dir.as_deref());
+            if let Some(rs) = render_state
+                && std::env::var_os("TOMA_CPU_COMPOSITE").is_none()
+            {
+                app.set_wgpu(rs);
             }
-            // From here the app drains the queue on its first pass: stop rejecting requests.
-            ready.store(true, Ordering::Relaxed);
-        }
-        Ok(Box::new(app))
+            // Keep device selection available even when the default device is unavailable.
+            // Settings ▸ Audio Hardware is applied on the first frame (`apply_prefs`).
+            app.audio = Some(Box::new(audio::CpalOut::new()));
+            // The scrub grain gets its own output on its own thread (#2633): opening a device stream
+            // can take ~0.6 s, which must never happen in a playhead-drag frame.
+            let document_rate = app.session.active_sequence().map(|q| q.settings.sample_rate);
+            app.scrub_out = Some(Box::new(audio::CpalScrubOut::new(&app.session.prefs.audio_hardware, document_rate)));
+            app.hooks.pick_files = Some(Box::new(|exts: &[&str]| {
+                rfd::FileDialog::new()
+                    .add_filter(toma_ui_egui::i18n::t("Media"), &file_filters::extensions(exts))
+                    .pick_files()
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|p| p.to_string_lossy().to_string())
+                    .collect()
+            }));
+            // Link Media ▸ Locate…, Attach Proxies, Reconnect Full Resolution: one path, not imported.
+            app.hooks.pick_file_for_relink = Some(Box::new(|exts: &[&str], _hint| {
+                rfd::FileDialog::new()
+                    .add_filter(toma_ui_egui::i18n::t("Media"), &file_filters::extensions(exts))
+                    .pick_file()
+                    .map(|p| p.to_string_lossy().to_string())
+            }));
+            app.hooks.pick_save = Some(Box::new(|name: &str| {
+                rfd::FileDialog::new()
+                    .add_filter(toma_ui_egui::i18n::t("Toma Project"), &file_filters::extensions(&["toma", "fcproj"]))
+                    .set_file_name(name)
+                    .save_file()
+                    .map(|p| p.to_string_lossy().to_string())
+            }));
+            app.hooks.pick_save_as = Some(Box::new(|filter: &str, exts: &[&str], name: &str| {
+                // a full path (Quick Export, Export mode) opens the dialog in its folder
+                let path = std::path::Path::new(name);
+                let mut dialog = rfd::FileDialog::new()
+                    .add_filter(toma_ui_egui::i18n::t(filter), &file_filters::extensions(exts))
+                    .set_file_name(path.file_name().map_or(name.into(), std::ffi::OsStr::to_string_lossy));
+                if let Some(dir) = path.parent().filter(|d| d.is_dir()) {
+                    dialog = dialog.set_directory(dir);
+                }
+                dialog.save_file().map(|p| p.to_string_lossy().to_string())
+            }));
+            app.hooks.pick_folder = Some(Box::new(|| rfd::FileDialog::new().pick_folder().map(|p| p.to_string_lossy().to_string())));
+            app.hooks.pick_folder_at =
+                Some(Box::new(|dir: &str| rfd::FileDialog::new().set_directory(dir).pick_folder().map(|p| p.to_string_lossy().into_owned())));
+            // Linux: the XDG portal call blocks until the user chooses, which would stop the frame
+            // loop (GNOME offers to force-quit the window after about five seconds, #260). Show the
+            // dialog on its own thread instead; the app keeps running and acts on the answer.
+            #[cfg(target_os = "linux")]
+            {
+                app.hooks.run_dialog = Some(Box::new(run_dialog_off_thread));
+            }
+            app.hooks.open_path = Some(Box::new(open_path));
+            // Help menu, About and Home links (#642): eframe is built without its `links`
+            // feature, so `ctx.open_url` does nothing on the desktop. Detached, so a launcher
+            // that waits for the browser never freezes the UI.
+            app.hooks.open_url = Some(Box::new(|url: &str| open::that_detached(url).map_err(|e| e.to_string())));
+            app.hooks.clipboard_media = Some(Box::new(clipboard_media));
+            // Settings ▸ General ▸ Interface Language ▸ System Language (#218).
+            app.hooks.cursor_screen_position = Some(Box::new(toma_platform::cursor::cursor_screen_position));
+            app.hooks.system_languages = Some(Box::new(|| sys_locale::get_locales().collect()));
+            // Settings ▸ Appearance ▸ Appearance Mode ▸ Sync with system on Linux desktops whose
+            // compositor reports no theme to winit (no polling: see appearance.rs).
+            app.hooks.system_theme = appearance::service();
+            app.hooks.raise_without_focus = Some(Box::new(|| {
+                window_raise::raise_without_focus();
+            }));
+            app.hooks.pick_open_file = Some(Box::new(|filter: &str, exts: &[&str]| {
+                rfd::FileDialog::new()
+                    .add_filter(toma_ui_egui::i18n::t(filter), &file_filters::extensions(exts))
+                    .pick_file()
+                    .map(|p| p.to_string_lossy().to_string())
+            }));
+            app.hooks.pick_open_project = Some(Box::new(|| {
+                rfd::FileDialog::new()
+                    .add_filter(toma_ui_egui::i18n::t("Toma Project"), &file_filters::extensions(&["toma", "fcproj"]))
+                    // #1644: where the system MIME database doesn't know `.toma`, the project
+                    // filter hides every saved project; "All files" keeps them reachable.
+                    .add_filter(toma_ui_egui::i18n::t("All files"), &file_filters::all_files())
+                    .pick_file()
+                    .map(|p| p.to_string_lossy().to_string())
+            }));
+            #[cfg(target_os = "macos")]
+            {
+                let (rx, update, text_menu) = native_menu::install(&app, ctx.clone());
+                app.hooks.pick_color = Some(native_color::picker(text_menu));
+                app.command_inbox = Some(rx);
+                app.hooks.menu_changed = Some(update);
+                app.ui.show_menu_bar = false;
+            }
+            // Linux: the menus go to the top bar when the desktop has a global menu (Nodalix), and
+            // the in-window bar shows only while it doesn't.
+            #[cfg(target_os = "linux")]
+            if let Some(menu) = linux_menu::install(ctx, &app) {
+                app.command_inbox = Some(menu.commands);
+                app.hooks.menu_changed = Some(menu.update);
+                app.hooks.global_menu_shown = Some(menu.shown);
+            }
+            if let Some((rx, ready, disabled)) = control {
+                app = if control_input_only { app.with_control_input_only(rx) } else { app.with_control(rx) };
+                // The token cause is shown in the app as a fully translated sentence (the English
+                // `reason()` stays for the log and the input-only error); a bind failure stays in the
+                // log for now — port-collision reporting is #3318's rework.
+                if let Some(control_server::DisabledWhy::Token) = &disabled {
+                    app = app.with_control_notice(toma_ui_egui::ControlNotice::Token);
+                }
+                // From here the app drains the queue on its first pass: stop rejecting requests.
+                ready.store(true, Ordering::Relaxed);
+            }
+            app
+        };
+        Ok(Box::new(nodalia_splash::Boot::start(&cc.egui_ctx, banner, |_| (), load)))
     })
 }
 

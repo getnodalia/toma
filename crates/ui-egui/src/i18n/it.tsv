@@ -3774,6 +3774,14 @@
 	Transparency Grid	Griglia di trasparenza
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Se attivo, la trasparenza GIF è attiva o disattiva: un alfa sotto 128 è trasparente, da 128 in su è opaco.
 	Window Controls	Controlli della finestra
+	Show the loading banner	Mostra il banner di caricamento
+	Keep the banner on screen	Mantieni il banner sullo schermo
+	Until the app is ready	Finché l’app non è pronta
+	At least 1 s	Almeno 1 s
+	At least 2 s	Almeno 2 s
+	At least 3 s	Almeno 3 s
+	At least 5 s	Almeno 5 s
+	Starting…	Avvio in corso…
 	Work Area Bar	Barra dell'area di lavoro
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	no Korean font is installed on this system; the interface stays in English	nessun font coreano è installato su questo sistema; l'interfaccia resta in inglese
