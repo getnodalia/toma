@@ -3758,6 +3758,14 @@
 	Web Link	Link internetowy
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Po włączeniu przezroczystość GIF jest tylko włączona lub wyłączona: alfa poniżej 128 jest przezroczysta, od 128 nieprzezroczysta.
 	Window Controls	Przyciski okna
+	Show the loading banner	Pokazuj ekran ładowania
+	Keep the banner on screen	Pozostaw baner na ekranie
+	Until the app is ready	Dopóki aplikacja nie będzie gotowa
+	At least 1 s	Co najmniej 1 s
+	At least 2 s	Co najmniej 2 s
+	At least 3 s	Co najmniej 3 s
+	At least 5 s	Co najmniej 5 s
+	Starting…	Uruchamianie…
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{count} selected	Zaznaczono: {count}
 	{frames} frames ({seconds} s)	{frames} klatek ({seconds} s)

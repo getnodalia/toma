@@ -92,6 +92,10 @@ pub struct AppearancePrefs {
     /// "Window Controls" (Linux): `nodalia` (default: Nodalia's round controls in Toma's own
     /// title bar) | `system` (the desktop's title bar and buttons). Applies on the next start.
     pub window_controls: String,
+    /// "Show the loading banner": the desktop app shows its banner while it gets ready.
+    pub loading_banner: bool,
+    /// Seconds the loading banner stays at least: "0", "1", "2", "3" or "5".
+    pub loading_banner_stay: String,
 }
 
 impl Default for AppearancePrefs {
@@ -107,6 +111,8 @@ impl Default for AppearancePrefs {
             ui_scale: "auto".into(),
             animations: true,
             window_controls: "nodalia".into(),
+            loading_banner: true,
+            loading_banner_stay: "0".into(),
         }
     }
 }

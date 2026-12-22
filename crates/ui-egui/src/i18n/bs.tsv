@@ -3754,6 +3754,14 @@
 	Web Link	Web link
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Kada je uključeno, prozirnost GIF-a je samo uključena/isključena: alfa ispod 128 je prozirna, od 128 naviše neprozirna.
 	Window Controls	Kontrole prozora
+	Show the loading banner	Prikaži ekran učitavanja
+	Keep the banner on screen	Zadrži baner na ekranu
+	Until the app is ready	Dok aplikacija ne bude spremna
+	At least 1 s	Najmanje 1 s
+	At least 2 s	Najmanje 2 s
+	At least 3 s	Najmanje 3 s
+	At least 5 s	Najmanje 5 s
+	Starting…	Pokretanje…
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{count} selected	Odabrano: {count}
 	{frames} frames ({seconds} s)	{frames} sličica ({seconds} s)

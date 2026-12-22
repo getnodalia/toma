@@ -26,6 +26,8 @@ neural-voices = ["toma-engine/neural-voices"]
 [dependencies]
 nodalia-control-protocol = { workspace = true }
 nodalia-open = { workspace = true }
+# The loading banner (NDL), shared by the Engineering and Creator apps.
+nodalia-splash = { workspace = true, features = ["boot", "jpeg"] }
 toma-engine = { workspace = true }
 toma-export = { workspace = true }
 toma-project = { workspace = true }

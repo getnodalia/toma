@@ -3602,6 +3602,14 @@
 	Width:	Ширина:
 	Wiggle	Тремтіння
 	Window Controls	Кнопки вікна
+	Show the loading banner	Показувати банер завантаження
+	Keep the banner on screen	Тримати банер на екрані
+	Until the app is ready	Доки програма не буде готова
+	At least 1 s	Щонайменше 1 с
+	At least 2 s	Щонайменше 2 с
+	At least 3 s	Щонайменше 3 с
+	At least 5 s	Щонайменше 5 с
+	Starting…	Запуск…
 	Wipe	Шторка
 	Wipe Angle	Кут шторки
 	Without keyframes	Без ключових кадрів

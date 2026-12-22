@@ -3791,6 +3791,14 @@
 	Tonal Range	Plage tonale
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Si activé, la transparence GIF est tout ou rien : un alpha inférieur à 128 est transparent ; 128 et plus est opaque.
 	Window Controls	Commandes de fenêtre
+	Show the loading banner	Afficher la bannière de chargement
+	Keep the banner on screen	Garder la bannière à l’écran
+	Until the app is ready	Jusqu’à ce que l’app soit prête
+	At least 1 s	Au moins 1 s
+	At least 2 s	Au moins 2 s
+	At least 3 s	Au moins 3 s
+	At least 5 s	Au moins 5 s
+	Starting…	Démarrage…
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{frames} frames ({seconds} s)	{frames} images ({seconds} s)
 	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} existe déjà, rien n'a donc été exporté. Pour le remplacer, choisissez-le dans la boîte de dialogue d'enregistrement.

@@ -3761,6 +3761,14 @@
 	Web Link	Web Bağlantısı
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Etkinleştirildiğinde GIF saydamlığı açık/kapalıdır: 128'in altındaki alfa saydam, 128 ve üzeri opaktır.
 	Window Controls	Pencere Denetimleri
+	Show the loading banner	Yükleme afişini göster
+	Keep the banner on screen	Afişi ekranda tut
+	Until the app is ready	Uygulama hazır olana kadar
+	At least 1 s	En az 1 sn
+	At least 2 s	En az 2 sn
+	At least 3 s	En az 3 sn
+	At least 5 s	En az 5 sn
+	Starting…	Başlatılıyor…
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{count} selected	{count} seçili
 	{frames} frames ({seconds} s)	{frames} kare ({seconds} sn)

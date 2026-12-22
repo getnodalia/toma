@@ -3769,6 +3769,14 @@
 	Transparency Grid	투명 격자
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	켜면 GIF 투명도는 켜짐/꺼짐만 있습니다. 알파가 128 미만이면 투명하고 128 이상이면 불투명합니다.
 	Window Controls	창 컨트롤
+	Show the loading banner	로딩 배너 표시
+	Keep the banner on screen	배너를 화면에 유지
+	Until the app is ready	앱이 준비될 때까지
+	At least 1 s	최소 1초
+	At least 2 s	최소 2초
+	At least 3 s	최소 3초
+	At least 5 s	최소 5초
+	Starting…	시작하는 중…
 	Work Area Bar	작업 영역 막대
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	{frames} frames ({seconds} s)	{frames}프레임({seconds}초)

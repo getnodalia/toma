@@ -3775,6 +3775,14 @@
 	Use Default Graphics	Gunakan Grafis Bawaan
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Jika diaktifkan, transparansi GIF hanya hidup/mati: alfa di bawah 128 transparan; 128 ke atas buram.
 	Window Controls	Kontrol Jendela
+	Show the loading banner	Tampilkan spanduk pemuatan
+	Keep the banner on screen	Pertahankan banner di layar
+	Until the app is ready	Sampai aplikasi siap
+	At least 1 s	Minimal 1 dtk
+	At least 2 s	Minimal 2 dtk
+	At least 3 s	Minimal 3 dtk
+	At least 5 s	Minimal 5 dtk
+	Starting…	Memulai…
 	Work Area Bar	Bilah Area Kerja
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	ZIP (1 scan line)	ZIP (1 baris pindai)
