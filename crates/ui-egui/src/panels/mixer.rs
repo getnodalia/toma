@@ -543,7 +543,7 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                 match snd {
                     Some(s) => {
                         let mut lvl = s.level_db;
-                        let sl = ui.add(egui::Slider::new(&mut lvl, FADER_MIN_DB..=FADER_MAX_DB).text("dB"));
+                        let sl = ui.add(nodalia_theme::slider::Slider::new(&mut lvl, FADER_MIN_DB..=FADER_MAX_DB).text("dB"));
                         app.auto.add(&format!("{ap}.send.{k}.level"), sl.rect, "Send level");
                         if sl.changed() {
                             cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "levelDb": lvl}));

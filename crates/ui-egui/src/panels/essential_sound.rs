@@ -517,31 +517,15 @@ fn slider(ui: &mut egui::Ui, cx: &mut Ctx, label: &str, key: &str, v: f64, range
     slider_track(ui, cx, track, key, v, range, active);
 }
 
-/// The bare slider: 1 pt track, hollow ring knob. Sends `essentialSound.set` while dragged.
+/// The bare slider: NDL's capsule. Sends `essentialSound.set` while dragged.
 fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64, (lo, hi): (f64, f64), active: bool) {
-    let t = cx.t;
-    let y = track.center().y;
     let f = ((v - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
-    let kx = track.min.x + f * track.width();
     let resp = ui.interact(track.expand2(vec2(6.0, 4.0)), egui::Id::unique(("es-slider", key)), Sense::click_and_drag());
-    let line = if active { cx.t.switch_border } else { cx.t.slider_disabled_track };
-    ui.painter().line_segment([pos2(track.min.x, y), pos2(kx - 7.0, y)], Stroke::new(1.5, line));
-    ui.painter().line_segment([pos2(kx + 7.0, y), pos2(track.max.x, y)], Stroke::new(1.5, line));
-    ui.painter().circle_filled(pos2(kx, y), 6.0, t.panel_bg);
-    ui.painter().circle_stroke(
-        pos2(kx, y),
-        6.0,
-        Stroke::new(
-            1.6,
-            if resp.dragged() {
-                t.hot_text
-            } else if active {
-                cx.t.switch_fill
-            } else {
-                cx.t.slider_disabled_knob
-            },
-        ),
-    );
+    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(16.0).enabled(active);
+    if lo < 0.0 && hi > 0.0 {
+        capsule = capsule.from((-lo / (hi - lo)) as f32);
+    }
+    capsule.paint(ui, &resp);
     cx.auto.add(&format!("essentialSound.{key}"), track, key);
     if !active {
         return;

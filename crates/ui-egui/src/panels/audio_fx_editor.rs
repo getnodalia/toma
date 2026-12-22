@@ -174,7 +174,12 @@ impl Ed<'_> {
     fn slider(&mut self, ui: &mut egui::Ui, pid: &str, label: &str, log: bool) {
         let (min, max, unit) = self.range(pid);
         let mut v = self.v(pid);
-        let r = ui.add(egui::Slider::new(&mut v, min..=max).text(format!("{label} {unit}").trim().to_string()).logarithmic(log && min > 0.0).max_decimals(2));
+        let r = ui.add(
+            nodalia_theme::slider::Slider::new(&mut v, min..=max)
+                .text(format!("{label} {unit}").trim().to_string())
+                .logarithmic(log && min > 0.0)
+                .max_decimals(2),
+        );
         self.auto(format!("fxEditor.{}.param.{pid}", self.fx), r.rect, label);
         if r.dragged() {
             self.drafts.insert(pid.to_string(), v);
@@ -194,8 +199,12 @@ impl Ed<'_> {
         };
         let unit = self.range(pid).2;
         let mut v = self.v(pid);
-        let r =
-            ui.add(egui::Slider::new(&mut v, lo..=hi).clamping(egui::SliderClamping::Never).text(format!("{label} {unit}").trim().to_string()).max_decimals(2));
+        let r = ui.add(
+            nodalia_theme::slider::Slider::new(&mut v, lo..=hi)
+                .clamping(egui::SliderClamping::Never)
+                .text(format!("{label} {unit}").trim().to_string())
+                .max_decimals(2),
+        );
         self.auto(format!("fxEditor.{}.param.{pid}", self.fx), r.rect, label);
         if r.dragged() {
             self.drafts.insert(pid.to_string(), v);
