@@ -94,6 +94,16 @@ fn sources(app: &mut TomaApp, ui: &mut egui::Ui, look: &nodalia_theme::creator::
 /// Recent projects listed on Home, as in File ▸ Open Recent.
 const RECENT_ROWS: usize = 6;
 const RECENT_ROW_H: f32 = 34.0;
+/// A row's height and picture when Preferences shows a frame of each project.
+const RECENT_THUMB_ROW_H: f32 = 56.0;
+const RECENT_THUMB: egui::Vec2 = vec2(78.0, 44.0);
+
+/// A frame fitted in `slot`, at its own aspect ratio.
+fn paint_frame(ui: &egui::Ui, slot: Rect, texture: egui::TextureId, size: egui::Vec2) {
+    let scale = (slot.width() / size.x.max(1.0)).min(slot.height() / size.y.max(1.0));
+    let r = Rect::from_center_size(slot.center(), size * scale);
+    egui::Image::new((texture, r.size())).corner_radius(5).paint_at(ui, r);
+}
 
 /// Recent Projects (newest first, file name with its folder beside it); a click opens one. Nothing
 /// when there are none.
@@ -107,8 +117,11 @@ fn recent(app: &mut TomaApp, ui: &mut egui::Ui, look: &nodalia_theme::creator::L
     ui.add_space(10.0);
     let mut open = None;
     let width = ui.available_width().min(640.0);
+    let thumbnails = app.session.prefs.general.show_recent_thumbnails && cfg!(not(target_arch = "wasm32"));
+    app.recent_thumbs.set_enabled(thumbnails);
+    let (row_h, icon_x, text_x) = if thumbnails { (RECENT_THUMB_ROW_H, 47.0, 98.0) } else { (RECENT_ROW_H, 18.0, 38.0) };
     for (i, path) in paths.iter().enumerate() {
-        let (row, resp) = ui.allocate_exact_size(vec2(width, RECENT_ROW_H), Sense::click());
+        let (row, resp) = ui.allocate_exact_size(vec2(width, row_h), Sense::click());
         let name = crate::menus::recent_name(path);
         let resp = resp.on_hover_text(path.as_str()).on_hover_cursor(egui::CursorIcon::PointingHand);
         app.auto.add(&format!("import.recent.{i}"), row, &name);
@@ -116,8 +129,12 @@ fn recent(app: &mut TomaApp, ui: &mut egui::Ui, look: &nodalia_theme::creator::L
             ui.painter().rect_filled(row, 10.0, t.hover);
         }
         let p = ui.painter().with_clip_rect(row);
-        crate::icons::paint(&p, Rect::from_center_size(pos2(row.min.x + 18.0, row.center().y), vec2(16.0, 16.0)), crate::icons::Icon::Sequence, t.text_dim);
-        let name_r = p.text(pos2(row.min.x + 38.0, row.center().y), Align2::LEFT_CENTER, &name, crate::theme::Tokens::ui(13.0), t.text);
+        let slot = Rect::from_center_size(pos2(row.min.x + icon_x, row.center().y), RECENT_THUMB);
+        match if thumbnails && ui.is_rect_visible(row) { app.recent_thumbs.get(ui.ctx(), path) } else { None } {
+            Some((texture, size)) => paint_frame(ui, slot, texture, size),
+            None => crate::icons::paint(&p, Rect::from_center_size(slot.center(), vec2(16.0, 16.0)), crate::icons::Icon::Sequence, t.text_dim),
+        }
+        let name_r = p.text(pos2(row.min.x + text_x, row.center().y), Align2::LEFT_CENTER, &name, crate::theme::Tokens::ui(13.0), t.text);
         if let Some(folder) = std::path::Path::new(path).parent() {
             p.text(pos2(name_r.max.x + 12.0, row.center().y), Align2::LEFT_CENTER, folder.to_string_lossy(), crate::theme::Tokens::ui(11.5), t.text_dim);
         }

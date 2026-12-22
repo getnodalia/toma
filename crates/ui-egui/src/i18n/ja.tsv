@@ -3872,3 +3872,5 @@
 	Includes work by other open-source authors (see NOTICE).	他のオープンソース作者の成果物を含みます (NOTICE を参照)。
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0。オープンソースで、テレメトリーはありません。
 	Part of the Nodalia suite of open creative tools.	Nodalia のオープンなクリエイティブツール群の一部です。
+	Show thumbnails of recent files	最近使ったファイルのサムネイルを表示する
+	Clear thumbnail cache	サムネイルのキャッシュを消去

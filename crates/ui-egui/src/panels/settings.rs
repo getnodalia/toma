@@ -784,6 +784,17 @@ fn custom(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, name: &str) {
             let files = d.cache_info["files"].as_u64().unwrap_or(0);
             note(ui, &t, &tlf!("Currently: {loc} — {files} file(s), {size}", loc, files, size));
         }
+        "recentThumbnailCache" => {
+            let kept = app.recent_thumbs.cache_bytes();
+            if kept > 0 {
+                ui.horizontal(|ui| {
+                    if button(app, ui, "settings.clearRecentThumbnails", tl!("Clear thumbnail cache"), false) {
+                        app.recent_thumbs.clear();
+                    }
+                    note(ui, &t, &mb(kept));
+                });
+            }
+        }
         "outputMapping" => {
             let ch = d.devices.as_ref().map(|x| x.output_channels).unwrap_or(0);
             let l = get(&d.values, "audioHardware.mapLeft").as_u64().unwrap_or(0) + 1;

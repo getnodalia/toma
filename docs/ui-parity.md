@@ -29,10 +29,12 @@ open interaction reports (about 40 of the 188 open issues).
 | Drag and drop | OS files into Project / Timeline, clipboard paste | OS drops into the timeline (#517); no clipboard paste of images / files (#611) | 70% | #519, #611 | 5–10 h |
 | Theme and appearance | dark / light, brightness | dark / light / system (#505, #555) | 85% | macOS window controls (#637), Wayland title bar (#433), X11 scale (#457) | 5–10 h |
 | Context menus | per panel and per item | most panels; check against Premiere not done | 70% | — | 5–10 h |
+| Home, recent projects | list with thumbnails | list with a frame of each project, drawn in the background and cached; can be hidden and cleared in Preferences (0.9.0) | 90% | — | — |
 | Accessibility | screen reader partial, keyboard navigation | keyboard navigation; every widget has an automation id; no screen-reader support | 30% | — | 15–30 h |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-22 | minor | Recent projects show a frame of each project |
 | 2026-10-10 | major | Created: UI areas against Premiere 26.5.2, menu label diff, keyboard parity from keyboard.md, open UI issues itemized |

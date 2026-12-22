@@ -3860,3 +3860,5 @@
 	Includes work by other open-source authors (see NOTICE).	Obsahuje práci dalších autorů open source (viz NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, bez telemetrie.
 	Part of the Nodalia suite of open creative tools.	Součást sady otevřených kreativních nástrojů Nodalia.
+	Show thumbnails of recent files	Zobrazovat miniatury posledních souborů
+	Clear thumbnail cache	Vymazat mezipaměť miniatur

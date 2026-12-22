@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	Más nyílt forráskódú szerzők munkáját is tartalmazza (lásd: NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Nyílt forráskódú, telemetria nélkül.
 	Part of the Nodalia suite of open creative tools.	A Nodalia nyílt kreatív eszközökből álló csomagjának része.
+	Show thumbnails of recent files	A legutóbbi fájlok bélyegképeinek megjelenítése
+	Clear thumbnail cache	Bélyegkép-gyorsítótár ürítése

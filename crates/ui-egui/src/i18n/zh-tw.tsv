@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	包含其他開源作者的作品（請參閱 NOTICE）。
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0。開源，無遙測。
 	Part of the Nodalia suite of open creative tools.	Nodalia 開放創作工具套件的一部分。
+	Show thumbnails of recent files	顯示最近檔案的縮圖
+	Clear thumbnail cache	清除縮圖快取

@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	Садржи рад других аутора отвореног кода (погледајте NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT ИЛИ Apache-2.0. Отворени код, без телеметрије.
 	Part of the Nodalia suite of open creative tools.	Део Nodalia пакета отворених креативних алата.
+	Show thumbnails of recent files	Прикажи сличице недавних датотека
+	Clear thumbnail cache	Обриши кеш сличица

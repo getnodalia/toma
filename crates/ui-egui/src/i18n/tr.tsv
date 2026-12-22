@@ -3855,3 +3855,5 @@
 	Includes work by other open-source authors (see NOTICE).	Diğer açık kaynak yazarlarının çalışmalarını içerir (bkz. NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT VEYA Apache-2.0. Açık kaynak, telemetri yok.
 	Part of the Nodalia suite of open creative tools.	Açık yaratıcı araçlardan oluşan Nodalia paketinin bir parçası.
+	Show thumbnails of recent files	Son dosyaların küçük resimlerini göster
+	Clear thumbnail cache	Küçük resim önbelleğini temizle

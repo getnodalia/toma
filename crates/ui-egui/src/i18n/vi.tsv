@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	Bao gồm tác phẩm của các tác giả mã nguồn mở khác (xem NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Mã nguồn mở, không thu thập dữ liệu từ xa.
 	Part of the Nodalia suite of open creative tools.	Thuộc bộ công cụ sáng tạo mở Nodalia.
+	Show thumbnails of recent files	Hiện hình thu nhỏ của các tệp gần đây
+	Clear thumbnail cache	Xóa bộ nhớ đệm hình thu nhỏ

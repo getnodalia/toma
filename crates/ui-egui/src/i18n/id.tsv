@@ -3866,3 +3866,5 @@
 	Includes work by other open-source authors (see NOTICE).	Mencakup karya penulis sumber terbuka lainnya (lihat NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Sumber terbuka, tanpa telemetri.
 	Part of the Nodalia suite of open creative tools.	Bagian dari rangkaian alat kreatif terbuka Nodalia.
+	Show thumbnails of recent files	Tampilkan gambar mini file terbaru
+	Clear thumbnail cache	Bersihkan cache gambar mini

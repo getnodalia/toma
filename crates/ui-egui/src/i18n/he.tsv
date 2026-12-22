@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	כולל עבודות של מחברי קוד פתוח אחרים (ראו NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. קוד פתוח, ללא טלמטריה.
 	Part of the Nodalia suite of open creative tools.	חלק ממערך הכלים היצירתיים הפתוחים של Nodalia.
+	Show thumbnails of recent files	הצג תמונות ממוזערות של קבצים אחרונים
+	Clear thumbnail cache	נקה את מטמון התמונות הממוזערות

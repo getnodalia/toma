@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	Sisältää muiden avoimen lähdekoodin tekijöiden työtä (katso NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Avoin lähdekoodi, ei telemetriaa.
 	Part of the Nodalia suite of open creative tools.	Osa Nodalian avointen luovien työkalujen valikoimaa.
+	Show thumbnails of recent files	Näytä viimeisimpien tiedostojen pikkukuvat
+	Clear thumbnail cache	Tyhjennä pikkukuvien välimuisti

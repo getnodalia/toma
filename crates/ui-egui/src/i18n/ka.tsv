@@ -3835,3 +3835,5 @@
 	Includes work by other open-source authors (see NOTICE).	შეიცავს სხვა ღია კოდის ავტორების ნამუშევრებს (იხ. NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. ღია კოდი, ტელემეტრიის გარეშე.
 	Part of the Nodalia suite of open creative tools.	ღია შემოქმედებითი ინსტრუმენტების Nodalia-ს კომპლექტის ნაწილი.
+	Show thumbnails of recent files	ბოლო ფაილების მინიატურების ჩვენება
+	Clear thumbnail cache	მინიატურების ქეშის გასუფთავება
