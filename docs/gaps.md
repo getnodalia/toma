@@ -1,6 +1,6 @@
 # Where Toma falls short of Premiere Pro
 
-> **Last reviewed:** 2026-10-12 · **Last updated:** 2026-11-09 · **Change:** minor (G10: uncompressed / PackBits YCbCr TIFF stills apply their Orientation tag) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
+> **Last reviewed:** 2026-10-12 · **Last updated:** 2026-12-21 · **Change:** minor (G2: `.prproj` projects open and import; G10: uncompressed / PackBits YCbCr TIFF stills apply their Orientation tag) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
 
 > **Naming update (2026-11-08):** First-party feature labels now follow the selected Nodalia naming scheme in PR #1880. Capabilities, estimates and parity scores were not re-measured.
 
@@ -17,7 +17,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 | # | Gap | Kind | Blocks beta | Estimate |
 |---|---|---|---|---|
 | G1 | Nothing compares our output with Premiere's | measurement | no, but every ready number depends on it | 40–70 h |
-| G2 | Premiere's `.prproj` cannot be opened | file format | **yes** | 60–120 h |
+| G2 | Premiere's `.prproj` is read only in part | file format | **yes** | 30–60 h |
 | G3 | 10-bit and 4:2:2 camera media needs hardware | codec | yes | 30–50 h |
 | G4 | Crashes at start-up, and no test CI on pull requests | stability | yes | 40–80 h |
 | G5 | Hardware acceleration is partial | hardware | partly | 120–200 h |
@@ -52,18 +52,22 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   from one command; Premiere output stays local in `plan/premiere/` (gitignored). Owner runs
   Premiere (installed). **40–70 h.** Doc: [target-app-parity.md](target-app-parity.md).
 
-## G2. Premiere's `.prproj` cannot be opened
+## G2. Premiere's `.prproj` is read only in part
 
-- **Missing:** import of Premiere project files. `grep -ri prproj crates apps` finds nothing.
-  Today an editor must export FCP7 XML, AAF or OTIO from Premiere first, losing bins, effects and
-  most metadata; there is no "Selection as Premiere Project" export either.
-- **Impact:** the beta bar requires opening the target's main format; every switching editor's
-  existing work is behind this.
-- **Approach:** `.prproj` is gzip-compressed XML. Clean-room from projects we author ourselves in
-  Premiere (the owner has `plan/premiere/fixtures/toma_ref.prproj`): sequences, tracks, clips,
-  in/out, speed, transitions, markers, bins, labels, then the common effect parameters (Motion,
-  Opacity, Color Grading basic, Volume). Report what was not imported. Export later. **60–120 h.**
-  Doc: [file-format-parity.md](file-format-parity.md).
+- **Works:** File ▸ Open, File ▸ Import and the Media Browser read a project directly
+  (`crates/interchange/src/prproj.rs`): bins, labels, media, stills, adjustment layers, sequences
+  and nests, tracks, clips, speed and reverse, transitions, effects and their keyframes, track
+  volume, links, markers and the work area. What is not carried over is listed in the import report.
+- **Missing:** writing `.prproj` ("Selection as Premiere Project"); graphics and titles, captions
+  and time remapping (the report names them); multicam and clip gain, which it does not name.
+- **Evidence:** 11 tests on projects written by hand and one real project (openly licensed,
+  2026-12-21), whose clip list was compared but whose media was not available, so no picture was
+  compared. Markers, links, adjustment layers, reversed clips, drop-frame codes and multichannel
+  audio have not been seen on a real file.
+- **Impact:** the beta bar requires opening the target's main format reliably, which one file does
+  not show.
+- **Done when:** a set of real projects from several versions opens with its report checked against
+  Premiere. **30–60 h.** Doc: [file-format-parity.md](file-format-parity.md).
 
 ## G3. 10-bit and 4:2:2 camera media needs hardware
 
@@ -366,3 +370,4 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 | 2026-10-24 | minor | G8: dragging the cut on a transition's timeline in Effect Controls moves the cut, and the transition moves with it (#577) |
 | 2026-10-26 | minor | G13: optional GIF binary transparency, threshold and frame-disposal regression coverage (#3396); estimates unchanged |
 | 2026-11-09 | minor | G10: uncompressed and PackBits YCbCr TIFF stills turn upright by their Orientation tag |
+| 2026-12-21 | minor | G2 shrunk: `.prproj` projects open and import; real-project coverage, graphics and export remain; 60–120 h → 30–60 h |
