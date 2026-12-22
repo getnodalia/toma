@@ -230,14 +230,12 @@ pub(crate) fn file_stem(path: &str) -> &str {
     }
 }
 
-#[cfg(test)]
 pub(crate) fn extension(path: &str) -> String {
     let n = file_name(path);
     n.rfind('.').map(|i| n[i + 1..].to_ascii_lowercase()).unwrap_or_default()
 }
 
 /// Media kind guess from a file extension.
-#[cfg(test)]
 pub(crate) fn kind_from_ext(path: &str) -> MediaKind {
     match extension(path).as_str() {
         "wav" | "aif" | "aiff" | "mp3" | "aac" | "m4a" | "flac" | "ogg" | "opus" | "bwf" => MediaKind::AudioOnly,

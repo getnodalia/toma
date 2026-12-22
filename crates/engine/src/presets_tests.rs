@@ -228,7 +228,7 @@ fn mask_geometry_scales_to_the_target_frame_size() {
 
 /// A host without a filesystem (the web): files exist only through `Services`.
 #[derive(Default)]
-struct MemFs(Mutex<BTreeMap<String, Vec<u8>>>);
+pub(crate) struct MemFs(Mutex<BTreeMap<String, Vec<u8>>>);
 
 impl Services for MemFs {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
@@ -325,6 +325,16 @@ fn parse_prfpset_extracts_presets_cleanly() {
     assert_eq!(parsed.presets[0].name, "Sample Black and White");
     assert_eq!(parsed.presets[0].effects.len(), 1);
     assert_eq!(parsed.presets[0].effects[0].effect, "black_white");
+}
+
+/// Premiere compresses the presets it exports.
+#[test]
+fn compressed_presets_read_like_plain_ones() {
+    use std::io::Write;
+    let mut gzip = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+    gzip.write_all(SAMPLE_PRFPSET_XML.as_bytes()).unwrap();
+    let parsed = crate::presets::parse_file_detailed(&gzip.finish().unwrap()).expect("parse compressed prfpset");
+    assert_eq!(parsed.presets.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Sample Black and White"]);
 }
 
 #[test]

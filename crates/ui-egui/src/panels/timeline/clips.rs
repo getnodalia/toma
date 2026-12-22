@@ -266,8 +266,11 @@ pub(super) fn draw_clip(
         let speed = format!("[{}%]", ((if it.reverse { -1.0 } else { 1.0 }) * it.speed * 100.0).round());
         label = if label.is_empty() { speed } else { format!("{label} {speed}") };
     }
+    let badge = (it.has_standard_effects() || it.has_modified_intrinsics()) && w > 40.0;
     if w > 24.0 && !label.is_empty() {
-        clip_p.text(
+        // the name stops short of the fx badge
+        let room = Rect::from_min_max(body.min, pos2(body.max.x - if badge { 22.0 } else { 0.0 }, body.max.y));
+        clip_p.with_clip_rect(room.intersect(clip_p.clip_rect())).text(
             pos2(body.min.x + 6.0, body.min.y + 8.5),
             Align2::LEFT_CENTER,
             label,
@@ -282,7 +285,7 @@ pub(super) fn draw_clip(
         );
     }
     // fx badge right-aligned in the header (italic-ish "fx")
-    if (it.has_standard_effects() || it.has_modified_intrinsics()) && w > 40.0 {
+    if badge {
         let col = if it.has_standard_effects() { Color32::from_rgb(0xe8, 0xc5, 0x4a) } else { Color32::from_rgb(0x91, 0xa2, 0xac) };
         clip_p.text(
             pos2(body.max.x - 6.0, body.min.y + 8.5),
