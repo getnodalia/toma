@@ -3778,6 +3778,14 @@
 	Use Default Graphics	Usar gráficos padrão
 	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Quando ativado, a transparência do GIF é liga/desliga: alfa abaixo de 128 é transparente; 128 ou mais é opaco.
 	Window Controls	Controles da janela
+	Show the loading banner	Mostrar a tela de carregamento
+	Keep the banner on screen	Manter o banner na tela
+	Until the app is ready	Até o app estar pronto
+	At least 1 s	Pelo menos 1 s
+	At least 2 s	Pelo menos 2 s
+	At least 3 s	Pelo menos 3 s
+	At least 5 s	Pelo menos 5 s
+	Starting…	Iniciando…
 	Work Area Bar	Barra da região de trabalho
 	YouTube Shorts 1080×1920	YouTube Shorts 1080×1920
 	ZIP (1 scan line)	ZIP (1 linha de varredura)

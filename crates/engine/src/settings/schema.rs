@@ -128,6 +128,9 @@ const PROJECT_OPEN: &[(&str, &str)] = &[("openNewTab", "Open new tab"), ("openNe
 
 const THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark"), ("light", "Light")];
 
+pub const BANNER_STAYS: &[(&str, &str)] =
+    &[("0", "Until the app is ready"), ("1", "At least 1 s"), ("2", "At least 2 s"), ("3", "At least 3 s"), ("5", "At least 5 s")];
+
 pub const WINDOW_CONTROLS: &[(&str, &str)] = &[("nodalia", "Nodalia"), ("system", "Desktop's own")];
 
 pub const APPEARANCE_MODES: &[(&str, &str)] = &[("auto", "Sync with system"), ("dark", "Dark"), ("light", "Light")];
@@ -301,6 +304,8 @@ pub(super) static CATEGORIES: &[Category] = &[
             f("appearance.uiScale", "UI Scale", Kind::Choice(UI_SCALES), true),
             b("appearance.animations", "Animate zoom, scrolling and menus", true),
             f("appearance.windowControls", "Window Controls", Kind::Choice(WINDOW_CONTROLS), true),
+            b("appearance.loadingBanner", "Show the loading banner", true),
+            f("appearance.loadingBannerStay", "Keep the banner on screen", Kind::Choice(BANNER_STAYS), true),
         ],
     },
     Category {
