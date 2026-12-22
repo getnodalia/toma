@@ -48,6 +48,7 @@ nodalia-docpath = { workspace = true }
 web-time = "1"
 
 [dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 toma-testkit = { workspace = true }
 tempfile = "3"
 toma-audio-dsp = { workspace = true, features = ["test-util"] }

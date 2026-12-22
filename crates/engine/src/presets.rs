@@ -537,7 +537,8 @@ pub fn parse_file_detailed(bytes: &[u8]) -> std::result::Result<crate::prfpset::
     if bytes.len() as u64 > crate::prfpset::MAX_BYTES {
         return Err(format!("preset file is too large ({} MB; the limit is {} MB)", bytes.len() / (1024 * 1024), crate::prfpset::MAX_BYTES / (1024 * 1024)));
     }
-    let text = std::str::from_utf8(bytes).map_err(|_| "effect presets must be UTF-8 text".to_string())?;
+    let bytes = toma_interchange::premiere::unpack(bytes, crate::prfpset::MAX_BYTES)?;
+    let text = std::str::from_utf8(&bytes).map_err(|_| "effect presets must be UTF-8 text".to_string())?;
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let trimmed = text.trim_start();
     if trimmed.starts_with('<') {

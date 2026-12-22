@@ -1,4 +1,4 @@
-//! Interchange documents (CMX 3600 EDL, FCP7 XML, FCPXML, OTIO, AAF, OMF) ↔ the session's project.
+//! Interchange documents (CMX 3600 EDL, FCP7 XML, FCPXML, OTIO, AAF, OMF, Premiere projects) ↔ the session's project.
 
 use serde_json::{Value, json};
 
@@ -9,7 +9,7 @@ use crate::{EngineError, Result, Session};
 
 /// File extensions of the interchange documents `file.import` reads (lower case). The Media
 /// Browser lists the same set.
-pub const EXTENSIONS: [&str; 7] = ["edl", "xml", "fcpxml", "otio", "aaf", "omf", "omfi"];
+pub const EXTENSIONS: [&str; 8] = ["edl", "xml", "fcpxml", "otio", "aaf", "omf", "omfi", "prproj"];
 
 /// The interchange format of a file, if it is one (by content, with the extension as a hint).
 pub fn detect(path: &str, bytes: &[u8]) -> Option<Format> {
@@ -65,7 +65,15 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, bin: Op
         name: p.file_stem().map(|n| n.to_string_lossy().to_string()),
         ..Default::default()
     };
+    // Premiere projects also say where each file was relative to them, for media that moved along.
+    let mut relative = std::collections::HashMap::new();
     let (fragment, report) = match format {
+        Format::Prproj => {
+            let mut report = toma_interchange::Report::default();
+            let read = toma_interchange::prproj::import(bytes, &opts, &mut report).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+            relative = read.relative_paths;
+            (read.imported, report)
+        }
         // AAF / OMF may embed audio: write it next to the document (the media items point there)
         Format::Aaf | Format::Omf => {
             let r = if format == Format::Aaf { toma_interchange::aaf::import(bytes, &opts) } else { toma_interchange::omf::import(bytes, &opts) };
@@ -121,16 +129,23 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, bin: Op
     let mut linked = 0;
     let mut offline = Vec::new();
     for (id, mpath) in new_media {
-        let file = match s.media.follow(&mpath) {
-            Ok(file) => file,
-            Err(why) => {
-                log::warn!("{mpath} is not opened: {why}");
-                offline.push(mpath);
-                continue;
+        // The path as stored, then the one relative to the document.
+        let mut found = None;
+        for stored in std::iter::once(&mpath).chain(relative.get(&mpath)) {
+            s.media.add_stored_paths([stored.clone()], Some(path));
+            match s.media.follow(stored) {
+                Ok(file) => {
+                    if let Ok(src) = s.media.open_file(&file, &*s.services) {
+                        found = Some((stored == &mpath, file, src));
+                        break;
+                    }
+                }
+                Err(why) => log::warn!("{stored} is not opened: {why}"),
             }
-        };
-        match s.media.open_file(&file, &*s.services).ok() {
-            Some(src) => {
+        }
+        match found {
+            Some((as_stored, file, src)) => {
+                let mpath = if as_stored { mpath } else { file.clone() };
                 let info = src.info().clone();
                 let identity = crate::relink::identity_of(&*s.services, &file).ok();
                 let rebase = (format == Format::Edl).then_some(info.start_timecode).flatten();
@@ -140,6 +155,7 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, bin: Op
                     {
                         let rate = info.video.as_ref().map(|v| v.frame_rate);
                         m.info = info.clone();
+                        m.media = MediaRef::File { path: mpath.clone() };
                         m.offline = false;
                         m.identity = identity;
                         if let (Some(tc), Some(rate)) = (rebase, rate) {

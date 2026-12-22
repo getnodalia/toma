@@ -5416,7 +5416,25 @@ pub(crate) fn install_project(s: &mut Session, proj: toma_project::Project, path
     crate::project_tools::warn_untrusted_scratch(s);
 }
 
+/// A Premiere project opens as a new, unsaved project: Toma never writes over the original.
+fn open_premiere_project(s: &mut Session, path: &str) -> Result<Value> {
+    let bytes = s.services.read_file_bounded(path, toma_format::MAX_PROJECT_BYTES).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let format = toma_interchange::Format::Prproj;
+    // Read it before the open project is closed: a damaged file must not cost the current work.
+    toma_interchange::import(&bytes, format, None).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let name = std::path::Path::new(path).file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    s.execute("file.newProject", json!({ "name": name }))?;
+    let r = crate::interchange::import(s, path, &bytes, format, None)?;
+    if let Some(seq) = s.state.active_sequence {
+        s.events.push(crate::Event::OpenSequence(seq));
+    }
+    Ok(r)
+}
+
 fn open_project(s: &mut Session, path: &str) -> Result<Value> {
+    if std::path::Path::new(path).extension().is_some_and(|e| e.eq_ignore_ascii_case("prproj")) {
+        return open_premiere_project(s, path);
+    }
     let bytes = s.services.read_file_bounded(path, toma_format::MAX_PROJECT_BYTES).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let loaded = toma_format::decode(&bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let (from, migrated) = (loaded.schema_version, loaded.migrated());
