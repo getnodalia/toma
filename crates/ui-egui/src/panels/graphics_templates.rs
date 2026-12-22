@@ -414,7 +414,7 @@ pub fn template_controls(
             ControlKind::Slider => {
                 let mut v = pv.and_then(|v| v.as_f64()).unwrap_or(0.0);
                 let (lo, hi) = (c.min.unwrap_or(0.0), c.max.unwrap_or(100.0));
-                let r = vui.add(egui::Slider::new(&mut v, lo..=hi));
+                let r = vui.add(nodalia_theme::slider::Slider::new(&mut v, lo..=hi));
                 autos.push((id, r.rect, c.name.clone()));
                 if r.changed() {
                     set(json!(v), actions);

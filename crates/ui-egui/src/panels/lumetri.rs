@@ -442,37 +442,25 @@ fn slider(
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::hover());
     ui.painter().text(pos2(row.min.x + 4.0, row.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
     let track = Rect::from_min_max(pos2(row.min.x + 112.0, row.center().y - 1.0), pos2(row.max.x - 58.0, row.center().y + 1.0));
-    match grad {
-        Some(g) => {
-            let n = 24;
-            for i in 0..n {
-                let f0 = i as f32 / n as f32;
-                let c = match g {
-                    Gradient::Temp => lerp_col(Color32::from_rgb(70, 120, 230), Color32::from_rgb(240, 150, 50), f0),
-                    Gradient::Tint => lerp_col(Color32::from_rgb(60, 190, 80), Color32::from_rgb(220, 70, 200), f0),
-                    Gradient::Hue => {
-                        let rgb = toma_color::hsl_to_rgb(f0, 0.8, 0.5);
-                        Color32::from_rgb((rgb[0] * 255.0) as u8, (rgb[1] * 255.0) as u8, (rgb[2] * 255.0) as u8)
-                    }
-                };
-                let x0 = track.min.x + track.width() * f0;
-                ui.painter().rect_filled(Rect::from_min_max(pos2(x0, track.min.y - 1.0), pos2(x0 + track.width() / n as f32 + 0.5, track.max.y + 1.0)), 0.0, c);
-            }
-        }
-        None => {
-            ui.painter().rect_filled(track, 0.0, Color32::from_rgb(0x6e, 0x6e, 0x6e));
-        }
-    }
+    let stops: Vec<Color32> = match grad {
+        Some(Gradient::Temp) => vec![Color32::from_rgb(70, 120, 230), Color32::from_rgb(240, 150, 50)],
+        Some(Gradient::Tint) => vec![Color32::from_rgb(60, 190, 80), Color32::from_rgb(220, 70, 200)],
+        Some(Gradient::Hue) => (0..=24)
+            .map(|i| {
+                let rgb = toma_color::hsl_to_rgb(i as f32 / 24.0, 0.8, 0.5);
+                Color32::from_rgb((rgb[0] * 255.0) as u8, (rgb[1] * 255.0) as u8, (rgb[2] * 255.0) as u8)
+            })
+            .collect(),
+        None => Vec::new(),
+    };
     let f = ((v - soft_min) / (soft_max - soft_min)).clamp(0.0, 1.0) as f32;
-    let kx = track.min.x + f * track.width();
     let hit = Rect::from_min_max(pos2(track.min.x - 6.0, row.min.y), pos2(track.max.x + 6.0, row.max.y));
     let resp = ui.interact(hit, egui::Id::unique(("lslider", clip.0, id)), Sense::click_and_drag());
-    ui.painter().circle_filled(pos2(kx, track.center().y), 5.0, t.panel_bg);
-    ui.painter().circle_stroke(
-        pos2(kx, track.center().y),
-        5.0,
-        Stroke::new(1.5, if resp.dragged() { t.hot_text } else { Color32::from_rgb(0xb0, 0xb0, 0xb0) }),
-    );
+    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(16.0).gradient(&stops);
+    if soft_min < 0.0 && soft_max > 0.0 {
+        capsule = capsule.from((-soft_min / (soft_max - soft_min)) as f32);
+    }
+    capsule.paint(ui, &resp);
     let mut out = None;
     if (resp.dragged() || resp.clicked())
         && let Some(p) = resp.interact_pointer_pos()
@@ -499,11 +487,6 @@ fn slider(
         actions.push(json!({"clip": clip.0, "effect": idx, "param": id, "value": (nv * 10f64.powi(decimals as i32)).round() / 10f64.powi(decimals as i32)}));
     }
     row
-}
-
-fn lerp_col(a: Color32, b: Color32, f: f32) -> Color32 {
-    let l = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * f) as u8;
-    Color32::from_rgb(l(a.r(), b.r()), l(a.g(), b.g()), l(a.b(), b.b()))
 }
 
 /// Curve editor: drag points, click the curve to add, double-click a point to remove. Returns its

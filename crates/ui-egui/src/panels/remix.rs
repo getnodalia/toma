@@ -67,11 +67,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 elems.push(("remixProperties.duration".into(), r.rect, format!("{:.2} s", d.seconds)));
                 ui.end_row();
                 ui.label(tl!("Segments:"));
-                let r = ui.add(egui::Slider::new(&mut d.segments, 0.0..=100.0).step_by(1.0).text(tl!("Fewer · More")));
+                let r = ui.add(nodalia_theme::slider::Slider::new(&mut d.segments, 0.0..=100.0).step_by(1.0).text(tl!("Fewer · More")));
                 elems.push(("remixProperties.segments".into(), r.rect, format!("{:.0}", d.segments)));
                 ui.end_row();
                 ui.label(tl!("Variations:"));
-                let r = ui.add(egui::Slider::new(&mut d.variations, 0.0..=100.0).step_by(1.0).text(tl!("Fewer · More")));
+                let r = ui.add(nodalia_theme::slider::Slider::new(&mut d.variations, 0.0..=100.0).step_by(1.0).text(tl!("Fewer · More")));
                 elems.push(("remixProperties.variations".into(), r.rect, format!("{:.0}", d.variations)));
                 ui.end_row();
             });
