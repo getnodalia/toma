@@ -1,9 +1,9 @@
-//! The window's own title bar on Linux, where Toma draws Nodalia's window controls and the window
+//! The window's own title bar on Linux and Windows, where Toma draws the window controls and the window
 //! has no OS decorations ([`TomaApp::custom_titlebar`]): empty space in the app bar drags the
-//! window and a double-click there maximizes it, the round controls at the far right minimize,
-//! maximize/restore and close, and thin invisible zones along the window's edges resize it. On
+//! window and a double-click there maximizes it, the controls at the far right minimize,
+//! maximize/restore and close (Nodalia's round ones on Linux, Windows' style on Windows), and thin invisible zones along the window's edges resize it. On
 //! macOS the app bar sits under the system's transparent title bar and only its [`drag_area`] is
-//! used; Windows keeps the system's frame.
+//! used.
 
 use egui::{CursorIcon, Id, LayerId, Order, PointerButton, Rect, ResizeDirection, Sense, Ui, ViewportCommand, pos2, vec2};
 
@@ -11,9 +11,9 @@ use nodalia_theme::titlebar::{Placement, Side};
 
 use crate::TomaApp;
 
-/// The room the round window controls take at the app bar's right end, with their gap to the
-/// window's edge.
-pub const WIDTH: f32 = nodalia_theme::window_controls::WIDTH + EDGE_GAP;
+/// The room the window controls take at the app bar's right end, with their gap to the window's
+/// edge (Windows' caption buttons are flush with it).
+pub const WIDTH: f32 = if nodalia_caption::WANTED { nodalia_caption::WIDTH } else { nodalia_theme::window_controls::WIDTH + EDGE_GAP };
 /// The controls' distance from the window's right edge.
 const EDGE_GAP: f32 = 8.0;
 /// Resize zone thickness along an edge, and the side of a corner zone.
@@ -59,13 +59,20 @@ fn handed_to_os(ctx: &egui::Context) {
 /// The end of the app bar Nodalia's controls sit at: the side the desktop keeps its own on (the
 /// right unless the desktop's button layout puts them at the left). `None` without them.
 pub fn side(app: &TomaApp) -> Option<Side> {
-    app.custom_titlebar.then(nodalia_theme::titlebar::system_side)
+    app.custom_titlebar.then(|| if nodalia_caption::WANTED { Side::Right } else { nodalia_theme::titlebar::system_side() })
 }
 
-/// Nodalia's minimize, maximize/restore and close at the desktop's side of `bar`. Close closes the
+/// The minimize, maximize/restore and close buttons at the desktop's side of `bar`. Close closes the
 /// window, as the system's would (unsaved work stays in the recovery journal).
 pub fn window_controls(app: &mut TomaApp, ui: &mut Ui, bar: Rect) {
     let ctx = ui.ctx().clone();
+    if nodalia_caption::WANTED {
+        let labels = nodalia_caption::Labels { minimize: tl!("Minimize"), maximize: tl!("Maximize"), restore: tl!("Restore"), close: tl!("Close") };
+        if let Some(command) = nodalia_caption::show(ui, bar, labels) {
+            ctx.send_viewport_cmd(command);
+        }
+        return;
+    }
     let t = app.tokens;
     let mode = if t.dark() { nodalia_theme::Mode::Dark } else { nodalia_theme::Mode::Light };
     let palette = crate::theme::ndl_palette(t.kind);
@@ -127,6 +134,12 @@ pub fn resize_zones(ui: &mut Ui) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_room_kept_for_the_controls_fits_the_ones_drawn() {
+        assert_eq!(nodalia_caption::WANTED, cfg!(windows));
+        const { assert!(WIDTH >= if cfg!(windows) { nodalia_caption::WIDTH } else { nodalia_theme::window_controls::WIDTH }) };
+    }
 
     #[test]
     fn corner_zones_win_over_edges_and_stay_inside_the_window() {

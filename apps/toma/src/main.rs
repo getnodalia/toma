@@ -290,12 +290,12 @@ fn panic_text(panic: &(dyn std::any::Any + Send)) -> &str {
     panic.downcast_ref::<String>().map(String::as_str).or_else(|| panic.downcast_ref::<&str>().copied()).unwrap_or("no message")
 }
 
-/// Whether the window draws Nodalia's own title bar and round window controls: on Linux, unless
-/// Preferences ▸ Appearance ▸ Window Controls asks for the desktop's. macOS and Windows keep the
-/// system's controls. Read once at start, as the window is created with or without decorations.
+/// Whether the window draws Toma's own title bar and window controls: always on Windows (caption
+/// buttons in Windows' style), and on Linux unless Preferences ▸ Appearance ▸ Window Controls asks
+/// for the desktop's. macOS keeps the system's controls. Read once at start, as the window is created with or without decorations.
 fn nodalia_title_bar(data_dir: Option<&std::path::Path>) -> bool {
     if !cfg!(target_os = "linux") {
-        return false;
+        return cfg!(windows);
     }
     let dir = data_dir.map(std::path::Path::to_path_buf).or_else(default_data_dir);
     dir.is_none_or(|d| toma_engine::autosave::Preferences::load(&d.join("preferences.json")).appearance.window_controls != "system")
