@@ -609,7 +609,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
     if v.mode == ViewMode::List && !app.session.prefs.project_panel.thumbnails {
         sui.disable();
     }
-    let resp = crate::widgets::accessible_name(sui.put(sr, egui::Slider::new(&mut sz, 48.0..=400.0).show_value(false)), tl!("Zoom"));
+    let resp = crate::widgets::accessible_name(sui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 48.0..=400.0).show_value(false)), tl!("Zoom"));
     app.auto.add(&format!("{pre}.iconSize"), sr, "Zoom");
     // a drag ended by Escape goes back to the size it started from (#580)
     let orig_id = egui::Id::unique((pre, "icon-size-before-drag"));

@@ -769,7 +769,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.horizontal(|ui| {
                     ui.label(tl!("Sensitivity:"));
                     let mut v = p["sensitivity"].as_f64().unwrap_or(50.0);
-                    let r = ui.add(egui::Slider::new(&mut v, 0.0..=100.0));
+                    let r = ui.add(nodalia_theme::slider::Slider::new(&mut v, 0.0..=100.0));
                     push(&mut elems, "sceneDetect.sensitivity", &r, "Sensitivity");
                     p["sensitivity"] = json!(v);
                 });

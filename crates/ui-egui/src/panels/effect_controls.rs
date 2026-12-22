@@ -1086,7 +1086,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     ui.add_sized(vec2(110.0, 18.0), egui::Label::new(egui::RichText::new(crate::i18n::t(pd.label)).size(12.0)));
                     if let (ParamKind::Float { min, max, soft_min, soft_max, .. }, ParamValue::Float(x)) = (&pd.kind, &v) {
                         let mut val = *x;
-                        let s = ui.add(egui::Slider::new(&mut val, *soft_min..=*soft_max).show_value(false));
+                        let s = ui.add(nodalia_theme::slider::Slider::new(&mut val, *soft_min..=*soft_max).show_value(false));
                         let (_, nv) = crate::widgets::hot_number(
                             ui,
                             crate::i18n::t(pd.label),
