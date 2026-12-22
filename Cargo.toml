@@ -101,7 +101,7 @@ egui_kittest = "0.37"
 # In-app updates from this app's GitHub releases, with the update windows for egui.
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
 # The loading banner. Its own pin: nodalia-design#181.
-nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "e577401c881460d2db54ad312284c43d697a8c93" }
+nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8118086a9cbe03eb7e734bbffd306bfcffc118b9" }
 rfd = "0.17"
 
