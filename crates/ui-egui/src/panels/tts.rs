@@ -367,7 +367,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             ui.add_space(10.0);
             label(ui, &t, tl!("Pace"));
             ui.spacing_mut().slider_width = w - 56.0;
-            let s = ui.add(egui::Slider::new(&mut d.pace, toma_tts::MIN_PACE..=toma_tts::MAX_PACE).step_by(0.05).fixed_decimals(2).suffix("×"));
+            let s = ui.add(nodalia_theme::slider::Slider::new(&mut d.pace, toma_tts::MIN_PACE..=toma_tts::MAX_PACE).step_by(0.05).fixed_decimals(2).suffix("×"));
             auto.add("tts.pace", visible(ui, s.rect), "Pace");
             let (r, _) = ui.allocate_exact_size(vec2(w - 56.0, 14.0), Sense::hover());
             for (x, l) in [(0.0, "0.5×"), (1.0 / 3.0, "1×"), (1.0, "2×")] {

@@ -243,7 +243,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let sr = Rect::from_min_size(pos2(rect.max.x - 130.0, rect.max.y - 20.0), vec2(120.0, 16.0));
         let shown = app.ui.media_browser.thumbnail_drag.unwrap_or(prefs.thumbnail_size);
         let mut sz = shown;
-        let resp = ui.put(sr, egui::Slider::new(&mut sz, 60.0..=320.0).show_value(false));
+        let resp = ui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 60.0..=320.0).show_value(false));
         app.auto.add("mediaBrowser.thumbnailSize", sr, "Thumbnail size");
         // a drag ended by Escape goes back to the size it started from (#580)
         let orig_id = egui::Id::unique("media-browser-thumbnail-size-before-drag");
