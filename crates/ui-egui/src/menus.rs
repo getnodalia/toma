@@ -22,6 +22,8 @@ macro_rules! uic {
 }
 
 pub const UI_COMMANDS: &[UiCommand] = &[
+    #[cfg(not(target_arch = "wasm32"))]
+    uic!("window.assistant", "Assistant", ["Window"], None),
     uic!("window.dockAction", "Docking Action", [], None),
     uic!("window.dockPanel", "Dock Panel", [], None),
     uic!("window.floatPanel", "Undock Panel", [], None),
@@ -171,6 +173,8 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("app.keyboardShortcuts", "Keyboard Shortcuts…", ["Edit"], Some("Cmd+Alt+K")),
     uic!("app.settings.general", "General…", ["Edit", "Preferences"], Some("Cmd+,")),
     uic!("app.settings.appearance", "Appearance…", ["Edit", "Preferences"], None),
+    #[cfg(not(target_arch = "wasm32"))]
+    uic!("app.settings.assistant", "Assistant…", ["Edit", "Preferences"], None),
     uic!("app.settings.audio", "Audio…", ["Edit", "Preferences"], None),
     uic!("app.settings.audioHardware", "Audio Hardware…", ["Edit", "Preferences"], None),
     uic!("app.settings.autoSave", "Auto Save…", ["Edit", "Preferences"], None),
@@ -351,6 +355,10 @@ pub fn invoke_command(app: &mut TomaApp, ctx: &egui::Context, id: &str, mut para
     if id == "perf.stats" {
         // the engine's counters plus playback, frame workers and UI timings
         return Ok(crate::perf::stats(app));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    if id == "window.assistant" {
+        return app.assistant_command(&params);
     }
     if let Some(result) = crate::dock_ui::route(app, ctx, id, &params) {
         return result;

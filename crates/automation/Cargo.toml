@@ -12,6 +12,8 @@ workspace = true
 [dependencies]
 nodalia-jsonrpc = { workspace = true }
 nodalia-control-protocol = { workspace = true }
+nodalia-assistant = { workspace = true }
+toma-agent = { workspace = true }
 toma-engine = { workspace = true }
 toma-time = { workspace = true }
 serde = { workspace = true }

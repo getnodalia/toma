@@ -194,6 +194,10 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("quick-export-toggled"), true));
     }
     crate::panels::export_mode::quick_export(app, ui.ctx(), pos2((qe.right() - 340.0).max(rect.min.x + 8.0), rect.max.y + 4.0));
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        rx = app.assistant_button(ui, rx, cy, BUTTON);
+    }
     // Search: the Effects panel, where effects and presets are found.
     let search = square(rx - BUTTON);
     rx = search.min.x;

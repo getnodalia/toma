@@ -505,6 +505,13 @@ pub fn handle(app: &mut TomaApp, ctx: &egui::Context, req: &ControlRequest) -> O
             Ok(v) => ok(v),
             Err(e) => err(e),
         },
+        #[cfg(not(target_arch = "wasm32"))]
+        "agent.tools" => ok(app.with_agent(|host| toma_agent::tools_json(host))),
+        #[cfg(not(target_arch = "wasm32"))]
+        "agent.call" => match app.with_agent(|host| toma_agent::call_json(host, p)) {
+            Ok(v) => ok(v),
+            Err(e) => err(e),
+        },
         "ui.menu.list" => ok(serde_json::to_value(crate::menus::menu_items_with_focus(app, ctx)).unwrap_or_default()),
         "ui.inspect" => ok(inspect(app, ctx)),
         "ui.docking" => {

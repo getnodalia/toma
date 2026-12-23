@@ -25,6 +25,7 @@ neural-voices = ["toma-engine/neural-voices"]
 
 [dependencies]
 nodalia-region.workspace = true
+nodalia-assistant = { workspace = true }
 nodalia-control-protocol = { workspace = true }
 nodalia-open = { workspace = true }
 # The loading banner (NDL), shared by the Engineering and Creator apps.

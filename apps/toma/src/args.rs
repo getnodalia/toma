@@ -13,6 +13,9 @@ Options:
                      64 random hex characters; see docs/control-protocol.md)
   --control-input-only  accept widget input only from the control server
                      (requires --control or TOMA_CONTROL_PORT)
+  --mcp              connect an AI agent (MCP over standard input and output)
+                     to the Toma that is open, when Preferences > Assistant
+                     allows it; only as the first argument
   --demo             open the demo project
   --empty            start with an empty project
   --recover          recover the newest unsaved changes without asking

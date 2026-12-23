@@ -47,6 +47,8 @@ impl TomaApp {
             // Unsaved changes left by a session that died are offered first thing.
             dialog: recovery.then_some(Dialog::Recovery),
             updates_rt: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            assistant_rt: Default::default(),
             file_dialogs: Default::default(),
             native_dialog: None,
             overwrite_prompt: None,
@@ -284,7 +286,10 @@ impl TomaApp {
         self.frames.set_context(ctx);
         updates_ui::tick(self, ctx);
         #[cfg(not(target_arch = "wasm32"))]
-        self.tick_media_refresh(ctx, now);
+        {
+            self.tick_media_refresh(ctx, now);
+            self.tick_assistant(ctx);
+        }
     }
 
     /// Apply engine events that change the active sequence/view, IME target, toast or project.

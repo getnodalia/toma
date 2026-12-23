@@ -1,6 +1,6 @@
 # Parity with Adobe Premiere Pro
 
-> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-21 · **Change:** minor (`.prproj` import; percentages not re-measured; AVI import #650, E-AC-3 decode #647 and Russian menus #610 no longer counted as missing; percentages and hours not re-measured) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
+> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-23 · **Change:** minor (`.prproj` import; percentages not re-measured; AVI import #650, E-AC-3 decode #647 and Russian menus #610 no longer counted as missing; percentages and hours not re-measured) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
 
 > **Naming update (2026-11-08):** First-party feature labels now follow the selected Nodalia naming scheme in PR #1880. Capabilities, estimates and parity scores were not re-measured.
 
@@ -164,7 +164,8 @@ Evidence for the cross-cutting rows:
   UXP panels (#325). Needs an owner decision (FFI). MCP, CLI and the control channel are ahead of
   Premiere's scripting.
 - **AI ~25%.** Speech to text exists (local Whisper) but is off in release builds; text-to-speech
-  narration with Kokoro-82M landed 10-10 (#278, beyond Premiere); scene edit detection; Enhance
+  narration with Kokoro-82M landed 10-10 (#278, beyond Premiere); an assistant that edits the open
+  project, in the window and over MCP (next release); scene edit detection; Enhance
   Speech and Auto Reframe are DSP / heuristics. Missing: Object Mask (#406, #694), Generative
   Extend, media-intelligence search, caption translation, auto colour.
 
@@ -356,6 +357,7 @@ control surfaces), and validation in Avid Media Composer / Pro Tools.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-23 | minor | The assistant (next release) noted under AI; percentages and hours not re-measured |
 | 2026-12-21 | minor | `.prproj` projects open and import; its beta row 60–120 h → 30–60 h; percentages and the other hours not re-measured; stage unchanged |
 | 2026-10-12 | minor | Outdated entries corrected from merged work: AVI import (#650) and E-AC-3 decode (#647, via #788) removed from the failing lists; VP8 WebM decodes (#432, via #1064); localization "4 of 12" now 9 of 12 (localization-parity.md); scores and hours not re-measured |
 | 2026-10-10 | minor | Readiness table: hours to ~95% for each audience (full ~1,450–2,600, mainstream ~500–850, essentials ~180–350); full number confirmed as an additive weighted sum (no change) |
