@@ -3878,3 +3878,5 @@
 	Use the hardware encoder when available	Usar el codificador por hardware cuando esté disponible
 	Audio hardware: the default output device cannot be opened; using '{device}'	Hardware de audio: no se puede abrir el dispositivo de salida predeterminado; se usa '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	No se encontró ningún dispositivo de salida de audio: se reproduce sin sonido (consulta Ajustes > Hardware de audio)
+	Show thumbnails of recent files	Mostrar miniaturas de los archivos recientes
+	Clear thumbnail cache	Vaciar la caché de miniaturas

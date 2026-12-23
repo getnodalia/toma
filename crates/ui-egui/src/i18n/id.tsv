@@ -3878,3 +3878,5 @@
 	Use the hardware encoder when available	Gunakan enkoder perangkat keras bila tersedia
 	Audio hardware: the default output device cannot be opened; using '{device}'	Perangkat keras audio: perangkat keluaran bawaan tidak dapat dibuka; memakai '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Tidak ada perangkat keluaran audio: diputar tanpa suara (periksa Pengaturan > Perangkat Keras Audio)
+	Show thumbnails of recent files	Tampilkan gambar mini file terbaru
+	Clear thumbnail cache	Bersihkan cache gambar mini

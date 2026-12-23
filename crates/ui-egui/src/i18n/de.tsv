@@ -3877,3 +3877,5 @@
 	Use the hardware encoder when available	Hardware-Encoder verwenden, wenn verfügbar
 	Audio hardware: the default output device cannot be opened; using '{device}'	Audiohardware: Das Standardausgabegerät kann nicht geöffnet werden; '{device}' wird verwendet
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Kein Audioausgabegerät gefunden: Wiedergabe ohne Ton (siehe Einstellungen > Audiohardware)
+	Show thumbnails of recent files	Miniaturansichten der zuletzt verwendeten Dateien anzeigen
+	Clear thumbnail cache	Miniaturansichten-Cache leeren
