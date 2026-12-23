@@ -3867,3 +3867,5 @@
 	Use the hardware encoder when available	Kullanılabildiğinde donanım kodlayıcısını kullan
 	Audio hardware: the default output device cannot be opened; using '{device}'	Ses donanımı: varsayılan çıkış aygıtı açılamıyor; '{device}' kullanılıyor
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Ses çıkış aygıtı bulunamadı: ses olmadan oynatılıyor (Ayarlar > Ses Donanımı bölümüne bakın)
+	Show thumbnails of recent files	Son dosyaların küçük resimlerini göster
+	Clear thumbnail cache	Küçük resim önbelleğini temizle

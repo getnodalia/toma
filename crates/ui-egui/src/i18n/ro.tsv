@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	Folosește codorul hardware când este disponibil
 	Audio hardware: the default output device cannot be opened; using '{device}'	Hardware audio: dispozitivul de ieșire implicit nu poate fi deschis; se folosește '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nu s-a găsit niciun dispozitiv de ieșire audio: redare fără sunet (vezi Setări > Hardware audio)
+	Show thumbnails of recent files	Afișare miniaturi ale fișierelor recente
+	Clear thumbnail cache	Golire cache de miniaturi

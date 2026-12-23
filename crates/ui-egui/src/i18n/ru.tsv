@@ -3863,3 +3863,5 @@
 	Use the hardware encoder when available	Использовать аппаратный кодировщик, если он доступен
 	Audio hardware: the default output device cannot be opened; using '{device}'	Звуковое оборудование: не удаётся открыть устройство вывода по умолчанию; используется '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Устройство вывода звука не найдено: воспроизведение без звука (см. Настройки > Аудиооборудование)
+	Show thumbnails of recent files	Показывать миниатюры последних файлов
+	Clear thumbnail cache	Очистить кэш миниатюр

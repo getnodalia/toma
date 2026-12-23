@@ -404,6 +404,7 @@ fn app_creator(
                 }
             }
             let mut app = TomaApp::new(session);
+            app.cache_recent_thumbnails();
             {
                 let ctx = ctx.clone();
                 opener.set_wake(move || ctx.request_repaint());

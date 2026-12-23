@@ -93,6 +93,7 @@ mod audio;
 mod gpu;
 mod hooks;
 mod raw_input;
+mod recent_thumbs;
 
 use audio::shuttle_mix_rate;
 pub use audio::{AUDIO_RETRY_S, AUDIO_STALL_S, playback_mix};
@@ -193,6 +194,8 @@ pub enum ControlNotice {
 
 pub struct TomaApp {
     pub session: Session,
+    /// Frames of the recent projects shown on Home.
+    pub(crate) recent_thumbs: recent_thumbs::RecentThumbs,
     pub ui: UiState,
     pub tokens: Tokens,
     pub frames: Arc<FrameServer>,

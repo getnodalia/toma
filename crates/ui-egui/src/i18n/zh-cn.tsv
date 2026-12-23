@@ -3881,3 +3881,5 @@
 	Use the hardware encoder when available	可用时使用硬件编码器
 	Audio hardware: the default output device cannot be opened; using '{device}'	音频硬件：无法打开默认输出设备；正在使用“{device}”
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	未找到音频输出设备：将无声播放（请检查 设置 > 音频硬件）
+	Show thumbnails of recent files	显示最近文件的缩略图
+	Clear thumbnail cache	清除缩略图缓存

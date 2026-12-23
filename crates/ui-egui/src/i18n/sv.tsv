@@ -3874,3 +3874,5 @@
 	Use the hardware encoder when available	Använd maskinvarukodaren när den är tillgänglig
 	Audio hardware: the default output device cannot be opened; using '{device}'	Ljudmaskinvara: standardenheten för utmatning kan inte öppnas; använder '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Ingen ljudutgångsenhet hittades: spelar upp utan ljud (se Inställningar > Ljudhårdvara)
+	Show thumbnails of recent files	Visa miniatyrer av de senaste filerna
+	Clear thumbnail cache	Rensa miniatyrcachen
