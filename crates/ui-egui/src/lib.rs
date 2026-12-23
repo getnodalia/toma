@@ -314,6 +314,9 @@ pub struct TomaApp {
     pub(crate) loudness: Option<(toma_audio_dsp::LoudnessMeter, i64)>,
     /// Status message last shown and when it first appeared (messages expire after a few seconds).
     status_seen: (String, f64),
+    /// The open project (`Session::document_epoch`) while Home is showing: when another one
+    /// opens, Home gives way to it (`leave_home_for_a_new_project`).
+    home_epoch: Option<u64>,
     /// Admitted `ui.screenshot` requests and their completion slots.
     pub(crate) shots: capture::Shots,
     /// Fresh raw-input surface geometry, refreshed in `raw_input_hook` for UI and logic callbacks.
