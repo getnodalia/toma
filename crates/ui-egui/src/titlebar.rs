@@ -68,6 +68,8 @@ pub fn window_controls(app: &mut TomaApp, ui: &mut Ui, bar: Rect) {
     let ctx = ui.ctx().clone();
     if nodalia_caption::WANTED {
         let labels = nodalia_caption::Labels { minimize: tl!("Minimize"), maximize: tl!("Maximize"), restore: tl!("Restore"), close: tl!("Close") };
+        let close = Rect::from_min_max(pos2(bar.right() - nodalia_caption::BUTTON_WIDTH, bar.top()), bar.right_bottom());
+        app.auto.add("header.window.close", close, "Close");
         if let Some(command) = nodalia_caption::show(ui, bar, labels) {
             ctx.send_viewport_cmd(command);
         }

@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	Bruk maskinvarekoderen når den er tilgjengelig
 	Audio hardware: the default output device cannot be opened; using '{device}'	Lydmaskinvare: standardenheten for utgang kan ikke åpnes; bruker '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Fant ingen lydutgangsenhet: spiller av uten lyd (se Innstillinger > Lydmaskinvare)
+	Show thumbnails of recent files	Vis miniatyrbilder av nylige filer
+	Clear thumbnail cache	Tøm hurtigbufferen for miniatyrbilder

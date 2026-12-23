@@ -3883,3 +3883,5 @@
 	Use the hardware encoder when available	Utiliser l’encodeur matériel s’il est disponible
 	Audio hardware: the default output device cannot be opened; using '{device}'	Matériel audio : impossible d’ouvrir le périphérique de sortie par défaut ; utilisation de '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Aucun périphérique de sortie audio trouvé : lecture sans son (voir Réglages > Matériel audio)
+	Show thumbnails of recent files	Afficher les miniatures des fichiers récents
+	Clear thumbnail cache	Vider le cache des miniatures

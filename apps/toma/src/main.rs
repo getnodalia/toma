@@ -413,6 +413,7 @@ fn app_creator(
             if home {
                 app.ui.mode = toma_ui_egui::state::Mode::Import;
             }
+            app.cache_recent_thumbnails();
             {
                 let ctx = ctx.clone();
                 opener.set_wake(move || ctx.request_repaint());

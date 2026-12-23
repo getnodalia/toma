@@ -3857,3 +3857,5 @@
 	Use the hardware encoder when available	Koristi hardverski koder kada je dostupan
 	Audio hardware: the default output device cannot be opened; using '{device}'	Audio hardver: zadani izlazni uređaj se ne može otvoriti; koristi se '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nije pronađen audio izlazni uređaj: reprodukcija bez zvuka (provjerite Postavke > Audio hardver)
+	Show thumbnails of recent files	Prikaži sličice nedavnih datoteka
+	Clear thumbnail cache	Obriši predmemoriju sličica

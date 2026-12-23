@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	Dùng bộ mã hóa phần cứng khi có sẵn
 	Audio hardware: the default output device cannot be opened; using '{device}'	Phần cứng âm thanh: không thể mở thiết bị đầu ra mặc định; đang dùng '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Không tìm thấy thiết bị đầu ra âm thanh: phát không có tiếng (xem Cài đặt > Phần cứng âm thanh)
+	Show thumbnails of recent files	Hiện hình thu nhỏ của các tệp gần đây
+	Clear thumbnail cache	Xóa bộ nhớ đệm hình thu nhỏ

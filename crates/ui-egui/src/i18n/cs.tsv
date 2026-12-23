@@ -3872,3 +3872,5 @@
 	Use the hardware encoder when available	Použít hardwarový kodér, je-li k dispozici
 	Audio hardware: the default output device cannot be opened; using '{device}'	Zvukový hardware: výchozí výstupní zařízení nelze otevřít; používá se '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nenalezeno žádné výstupní zvukové zařízení: přehrává se bez zvuku (viz Nastavení > Zvukový hardware)
+	Show thumbnails of recent files	Zobrazovat miniatury posledních souborů
+	Clear thumbnail cache	Vymazat mezipaměť miniatur

@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	აპარატული კოდერის გამოყენება, როცა ხელმისაწვდომია
 	Audio hardware: the default output device cannot be opened; using '{device}'	აუდიოაპარატურა: ნაგულისხმევი გამომავალი მოწყობილობა ვერ იხსნება; გამოიყენება '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	აუდიოს გამომავალი მოწყობილობა ვერ მოიძებნა: დაკვრა უხმოდ (იხილეთ პარამეტრები > აუდიო აპარატურა)
+	Show thumbnails of recent files	ბოლო ფაილების მინიატურების ჩვენება
+	Clear thumbnail cache	მინიატურების ქეშის გასუფთავება

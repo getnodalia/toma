@@ -3884,3 +3884,5 @@
 	Use the hardware encoder when available	利用可能な場合はハードウェアエンコーダーを使用
 	Audio hardware: the default output device cannot be opened; using '{device}'	オーディオハードウェア：既定の出力デバイスを開けないため、'{device}' を使用します
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	オーディオ出力デバイスが見つからないため、音声なしで再生します（設定 > オーディオハードウェア を確認）
+	Show thumbnails of recent files	最近使ったファイルのサムネイルを表示する
+	Clear thumbnail cache	サムネイルのキャッシュを消去

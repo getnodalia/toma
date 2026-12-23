@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	استخدام مُرمِّز العتاد عند توفره
 	Audio hardware: the default output device cannot be opened; using '{device}'	عتاد الصوت: تعذّر فتح جهاز الإخراج الافتراضي؛ يُستخدم '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	لم يُعثر على جهاز إخراج صوت: التشغيل دون صوت (راجع الإعدادات > عتاد الصوت)
+	Show thumbnails of recent files	إظهار الصور المصغرة للملفات الأخيرة
+	Clear thumbnail cache	مسح ذاكرة التخزين المؤقت للصور المصغرة

@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	可用時使用硬體編碼器
 	Audio hardware: the default output device cannot be opened; using '{device}'	音訊硬體：無法開啟預設輸出裝置；正在使用「{device}」
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	找不到音訊輸出裝置：將無聲播放（請檢查 設定 > 音訊硬體）
+	Show thumbnails of recent files	顯示最近檔案的縮圖
+	Clear thumbnail cache	清除縮圖快取

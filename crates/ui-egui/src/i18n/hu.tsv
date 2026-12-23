@@ -3847,3 +3847,5 @@
 	Use the hardware encoder when available	A hardveres kódoló használata, ha elérhető
 	Audio hardware: the default output device cannot be opened; using '{device}'	Hanghardver: az alapértelmezett kimeneti eszköz nem nyitható meg; használatban: '{device}'
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nem található hangkimeneti eszköz: lejátszás hang nélkül (lásd Beállítások > Audiohardver)
+	Show thumbnails of recent files	A legutóbbi fájlok bélyegképeinek megjelenítése
+	Clear thumbnail cache	Bélyegkép-gyorsítótár ürítése

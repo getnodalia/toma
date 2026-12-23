@@ -268,6 +268,11 @@ impl MediaPool {
         })
     }
 
+    /// Whether an item drawn or opened so far has no media behind it.
+    pub(crate) fn any_offline(&self) -> bool {
+        !self.offline.read().unwrap_or_else(PoisonError::into_inner).is_empty()
+    }
+
     /// Why an item last rendered offline (None = online or not opened yet).
     pub fn offline_status(&self, item: ItemId) -> Option<OfflineStatus> {
         self.offline.read().unwrap_or_else(PoisonError::into_inner).get(&item).cloned()
