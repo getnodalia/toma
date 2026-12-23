@@ -89,6 +89,7 @@ impl TomaApp {
             escape_cancel: false,
             loudness: None,
             status_seen: (String::new(), 0.0),
+            home_epoch: None,
             shots: capture::Shots::default(),
             capture_geometry: None,
             capture_epoch: 0,

@@ -232,6 +232,26 @@ fn home_recent_with_unsaved_changes_asks_first() {
 }
 
 #[test]
+fn home_gives_way_to_a_project_opened_by_any_route() {
+    let mut d = Driver::new();
+    let (dir, _, other) = projects(&mut d, "homeAnyRoute");
+    for (command, params) in [("file.open", json!({"path": other})), ("file.newProject", json!({"name": "New"})), ("file.openFilmProject", json!({}))] {
+        d.click("header.home");
+        d.frames(3);
+        assert_eq!(d.app().ui.mode, Mode::Import, "Home stays while nothing opens");
+        d.exec(command, params);
+        d.frames(1);
+        assert_eq!(d.app().ui.mode, Mode::Edit, "{command} from Home shows the project it opened");
+    }
+    // the project that is already open does not push Home away when it is edited
+    d.click("header.home");
+    d.edit();
+    d.frames(2);
+    assert_eq!(d.app().ui.mode, Mode::Import);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn home_recent_save_on_a_never_saved_project_switches_to_edit_once_it_opens() {
     let mut d = Driver::new();
     let (dir, _, other) = projects(&mut d, "homeNeverSaved");

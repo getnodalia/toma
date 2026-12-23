@@ -37,6 +37,22 @@ impl TomaApp {
         ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));
     }
 
+    /// Home shows while no project has been chosen, so whatever opens one while it is up (New project,
+    /// Open project…, a menu, the file manager, a recovery) goes to Edit.
+    fn leave_home_for_a_new_project(&mut self) {
+        if self.ui.mode != state::Mode::Import {
+            self.home_epoch = None;
+            return;
+        }
+        let epoch = self.session.document_epoch;
+        if self.home_epoch.is_some_and(|shown| shown != epoch) {
+            self.ui.mode = state::Mode::Edit;
+            self.home_epoch = None;
+        } else {
+            self.home_epoch = Some(epoch);
+        }
+    }
+
     /// Top-level UI pass: set the language, honor the injected panic test hook, lay out header, body and status bar, and dispatch the active mode.
     pub(super) fn frame(&mut self, ui: &mut egui::Ui) {
         i18n::set_current(self.ui.language);
@@ -70,6 +86,7 @@ impl TomaApp {
         let top = if self.ui.show_header { header.max.y } else { full.min.y + gap };
         let bottom = full.max.y - if self.ui.show_status_bar { status_h } else { gap };
         let body = egui::Rect::from_min_max(egui::pos2(full.min.x + gap, top), egui::pos2(full.max.x - gap, bottom));
+        self.leave_home_for_a_new_project();
         match self.ui.mode {
             state::Mode::Edit => self.dock_area(ui, body),
             state::Mode::Import => panels::import_mode::show(self, ui, body),
