@@ -48,3 +48,36 @@ fn the_first_tab_fill_is_painted_before_its_island_corner_is_cut() {
     }
     assert!(!cuts.is_empty() && covered > 0, "no island with a tab fill in its corner: {} cuts", cuts.len());
 }
+
+#[test]
+fn the_first_tab_pill_keeps_clear_of_its_islands_edge() {
+    let mut session = Session::default();
+    session.execute("file.openDemoProject", json!({})).unwrap();
+    let mut app = TomaApp::new(session);
+    crate::two_monitors(&mut app);
+    let mut harness = Harness::builder().with_size(vec2(1440.0, 900.0)).build_eframe(move |_| app);
+    harness.run_steps(6);
+
+    let mut shapes = Vec::new();
+    harness.output().shapes.iter().for_each(|c| flatten(&c.shape, &mut shapes));
+    let islands: Vec<_> = shapes
+        .iter()
+        .filter_map(|s| match s {
+            Shape::Rect(r) if r.stroke_kind == StrokeKind::Outside && r.stroke.width >= 8.0 => Some(r.rect),
+            _ => None,
+        })
+        .collect();
+    let mut pills = 0;
+    for island in islands {
+        for s in &shapes {
+            let Shape::Rect(r) = s else { continue };
+            // a selected tab's pill at the top of this island
+            if r.fill != Color32::TRANSPARENT && r.corner_radius == CornerRadius::same(7) && island.contains_rect(r.rect) && r.rect.top() < island.top() + 10.0
+            {
+                assert!(r.rect.left() >= island.left() + 7.0, "pill {:?} hugs the edge of {island:?}", r.rect);
+                pills += 1;
+            }
+        }
+    }
+    assert!(pills >= 3, "only {pills} tab pills found");
+}

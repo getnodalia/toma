@@ -377,28 +377,36 @@ impl TomaApp {
         let hits = DockArea::<PanelKind>::hit_rects(ctx, area_id());
         let pointer = ui.input(|i| i.pointer.hover_pos()).filter(|pos| ctx.layer_id_at(*pos).is_none_or(|layer| layer == ui.layer_id()));
         let painter = ui.painter().with_clip_rect(body);
-        for (hit, rect) in &hits {
-            let Hit::Tab(panel) = hit else { continue };
-            if !self.ui.dock.is_docked(*panel) || !body.contains_rect(*rect) {
-                continue;
-            }
-            let shown = self.ui.dock.is_visible(*panel);
-            if !shown && !pointer.is_some_and(|pos| rect.contains(pos)) {
-                continue;
-            }
-            let pill = rect.shrink2(vec2(2.0, 4.0));
+        let tabs: Vec<(PanelKind, Rect)> = hits
+            .iter()
+            .filter_map(|(hit, rect)| match hit {
+                Hit::Tab(panel) if self.ui.dock.is_docked(*panel) && body.contains_rect(*rect) => Some((*panel, *rect)),
+                _ => None,
+            })
+            .collect();
+        // every cover first: a shifted pill reaches into the next tab's rect
+        for (_, rect) in &tabs {
             // inset by a point: the focused island's edge runs along the strip
             painter.rect_filled(rect.shrink(1.0), 0.0, t.panel_bg);
-            painter.rect_filled(pill, 7.0, if shown { t.pressed } else { t.hover });
+        }
+        for (panel, rect) in &tabs {
+            let shown = self.ui.dock.is_visible(*panel);
+            let hovered = pointer.is_some_and(|pos| rect.contains(pos));
+            // moved in from the strip's start, so the first pill keeps clear of the island's edge
+            let at = rect.translate(vec2(TAB_INSET, 0.0));
+            if shown || hovered {
+                painter.rect_filled(at.shrink2(vec2(2.0, 4.0)), 7.0, if shown { t.pressed } else { t.hover });
+            }
             let name = match panel {
                 PanelKind::Timeline if self.session.state.open_sequences.is_empty() => SeqTabs::default().label(),
                 PanelKind::AudioMeters => tl!("Audio").to_string(),
                 _ => crate::i18n::t(panel.title()).to_string(),
             };
-            let mut job = egui::text::LayoutJob::simple_singleline(name, Tokens::ui(12.0), t.tab_text_active);
+            let color = if shown { t.tab_text_active } else { t.tab_text };
+            let mut job = egui::text::LayoutJob::simple_singleline(name, Tokens::ui(12.0), color);
             job.wrap = egui::text::TextWrapping::truncate_at_width((rect.width() - 24.0).max(0.0));
             let galley = painter.layout_job(job);
-            painter.galley(egui::pos2(rect.left() + 12.0, rect.center().y - galley.size().y / 2.0), galley, t.tab_text_active);
+            painter.galley(egui::pos2(at.left() + 12.0, rect.center().y - galley.size().y / 2.0), galley, color);
         }
     }
 
@@ -485,6 +493,9 @@ impl TomaApp {
 fn path_id(path: &[bool]) -> String {
     path.iter().map(|second| if *second { 'b' } else { 'a' }).collect()
 }
+
+/// How far the tab names and pills sit from where the dock area lays them out.
+const TAB_INSET: f32 = 6.0;
 
 /// Toma's window is all groups: drops on all four window edges, Ctrl/Cmd-drag undocks, a
 /// release over no target cancels, and a floating window's title bar only moves it.
