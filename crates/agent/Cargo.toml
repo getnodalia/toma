@@ -1,0 +1,23 @@
+[package]
+name = "toma-agent"
+description = "Toma's tools for AI agents: the assistant in the window and MCP clients work through the same ones"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+nodalia-assistant = { workspace = true }
+toma-engine = { workspace = true }
+toma-media = { workspace = true }
+toma-project = { workspace = true }
+toma-render = { workspace = true }
+toma-time = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+base64 = "0.23"

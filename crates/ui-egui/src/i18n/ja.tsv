@@ -3886,3 +3886,6 @@
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	オーディオ出力デバイスが見つからないため、音声なしで再生します（設定 > オーディオハードウェア を確認）
 	Show thumbnails of recent files	最近使ったファイルのサムネイルを表示する
 	Clear thumbnail cache	サムネイルのキャッシュを消去
+	Assistant	アシスタント
+	Assistant…	アシスタント…
+	The assistant is not available here.	ここではアシスタントを使用できません。

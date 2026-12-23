@@ -48,6 +48,7 @@ Methods (handlers in `crates/ui-egui/src/control.rs`):
 |---|---|---|
 | `engine.execute` / `ui.menu.invoke` | `{command, params}` | any engine or UI command id |
 | `engine.commands` / `ui.menu.list` | – | command registry / menu tree |
+| `agent.tools` / `agent.call` | – / `{tool, input?}` | the assistant's tools as `[{name, description, inputSchema, …}]`, and running one of them as the assistant does: `{value, images: [{mediaType, data}]}`, the pictures in base64 (desktop only; [agents.md](agents.md)) |
 | `ui.inspect` | – | UI state (tool, workspace, dock, timeline view, playback, fps…) |
 | `ui.docking` | – | the panel layout (nodalia-ui `Layout`), the focused and maximized panel, and `hitRects`: each docking gesture source drawn last frame (`{hit, rect}`) |
 | `ui.elements` | `{prefix?}` | every on-screen interactive element: id, label, rect (`status.text` carries the status bar's whole message or hint, even when the bar shows it shortened); `window` (the `n` of `panel.float.<n>`) marks an element drawn in a floating panel's own OS window, whose rect is in that window's coordinates |
@@ -220,6 +221,10 @@ Time is in ticks (254 016 000 000 per second); commands also accept `seconds`, `
 | `window.floatPanel` | `{panel?, rect?: [x,y,width,height]}` | Move an existing panel into a floating group. Omitted panel uses the focused panel; without a rect it floats inside the dock area, 24 points from its top-left corner, at the size a drag floats it at. |
 | `window.dockPanel` | `{panel?, anchor?, zone?: "center"\|"left"\|"right"\|"top"\|"bottom", before?}` | Move into the anchor's tab group or a side split; `before` names an existing destination tab for precise ordering. Floating destinations accept tabs only. Without `anchor`, a side `zone` docks the panel along that edge of the whole workspace, at a quarter of its width or height. |
 | `window.closePanel` | `{panel?}` | Close a docked or floating panel without closing its project documents. |
+
+`window.assistant {open?: bool}` opens or closes the assistant's chat (without `open`, the other way
+round) and answers `{open}`. When the assistant is turned off it opens its Preferences page instead,
+which is also `app.settings.assistant`.
 
 Invalid source/target identities and non-finite or out-of-range geometry return an error with
 the layout unchanged. `ui.inspect.ui.dock.floating` reports floating windows and their

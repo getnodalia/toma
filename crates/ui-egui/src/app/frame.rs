@@ -70,6 +70,8 @@ impl TomaApp {
         let top = if self.ui.show_header { header.max.y } else { full.min.y + gap };
         let bottom = full.max.y - if self.ui.show_status_bar { status_h } else { gap };
         let body = egui::Rect::from_min_max(egui::pos2(full.min.x + gap, top), egui::pos2(full.max.x - gap, bottom));
+        #[cfg(not(target_arch = "wasm32"))]
+        let body = self.assistant_panel(ui, body);
         match self.ui.mode {
             state::Mode::Edit => self.dock_area(ui, body),
             state::Mode::Import => panels::import_mode::show(self, ui, body),

@@ -1,6 +1,6 @@
 # UI and interaction parity
 
-> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-22 · **Change:** major (new file: tools, handles, panels, keyboard and feel against Premiere Pro 26.5.2, with the open UI issues) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
+> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-23 · **Change:** major (new file: tools, handles, panels, keyboard and feel against Premiere Pro 26.5.2, with the open UI issues) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
 
 How Toma looks, feels and responds compared with Premiere: tools, on-screen handles, snapping,
 nudging, modifier keys, shortcuts, drag behaviour, numeric entry, panels, context menus. Keyboard
@@ -30,12 +30,14 @@ open interaction reports (about 40 of the 188 open issues).
 | Theme and appearance | dark / light, brightness | dark / light / system (#505, #555); Nodalia look across panels, monitors, timeline and dialogs (0.12.0) | 85% | macOS window controls (#637), Wayland title bar (#433), X11 scale (#457) | 5–10 h |
 | Context menus | per panel and per item | most panels; check against Premiere not done | 70% | — | 5–10 h |
 | Home, recent projects | list with thumbnails | list with a frame of each project, drawn in the background and cached; can be hidden and cleared in Preferences (0.13.0) | 90% | — | — |
+| Assistant | none that edits the whole project | chat beside the panels that cuts, titles, captions, looks at its result and reviews it, each call one undo step; the same tools for outside agents over MCP (0.14.0). Not yet tried with a live provider | 80% | — | 5–10 h |
 | Accessibility | screen reader partial, keyboard navigation | keyboard navigation; every widget has an automation id; no screen-reader support | 30% | — | 15–30 h |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-23 | minor | New row: the assistant (0.14.0) |
 | 2026-12-22 | minor | Recent projects show a frame of each project |
 | 2026-12-22 | minor | Interface redesign (0.12.0): timeline filmstrip on by default, theme row; scores unchanged |
 | 2026-10-10 | major | Created: UI areas against Premiere 26.5.2, menu label diff, keyboard parity from keyboard.md, open UI issues itemized |

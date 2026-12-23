@@ -28,6 +28,11 @@ const W: f32 = 900.0;
 const BODY_H: f32 = 600.0;
 const LIST_W: f32 = 216.0;
 const LABEL_W: f32 = 250.0;
+/// The page of the AI assistant, whose choices are not the engine's: the Nodalia apps share them.
+#[cfg(not(target_arch = "wasm32"))]
+const ASSISTANT: &str = crate::assistant::PAGE;
+#[cfg(target_arch = "wasm32")]
+const ASSISTANT: &str = "assistant";
 
 /// The open dialog: current page and the preferences being edited (the whole preferences
 /// document, as `prefs.get` returns it).
@@ -54,10 +59,22 @@ pub struct SettingsDraft {
 
 /// Open the dialog on a category page.
 pub fn open(app: &mut TomaApp, page: &str) -> Result<Value, String> {
-    let cat = settings::category(page).ok_or_else(|| format!("unknown settings category `{page}`"))?;
-    app.ui.settings = Some(SettingsDraft { page: cat.id.into(), values: app.session.prefs.to_value(), ..Default::default() });
+    let known = settings::category(page).map(|c| c.id).or_else(|| (page == ASSISTANT).then_some(ASSISTANT));
+    let id = known.ok_or_else(|| format!("unknown settings category `{page}`"))?;
+    app.ui.settings = Some(SettingsDraft { page: id.into(), values: app.session.prefs.to_value(), ..Default::default() });
     app.dialog = Some(Dialog::Preferences);
-    Ok(json!({"dialog": "settings", "page": cat.id}))
+    Ok(json!({"dialog": "settings", "page": id}))
+}
+
+/// The dialog's pages, id and title, in alphabetical order after General: the engine's categories
+/// and, on the desktop, the assistant's.
+fn pages() -> impl Iterator<Item = (&'static str, &'static str)> {
+    let mut all: Vec<_> = settings::categories().iter().map(|c| (c.id, c.title)).collect();
+    if cfg!(not(target_arch = "wasm32")) {
+        let after = all.iter().position(|(id, _)| *id == "appearance").map_or(all.len(), |i| i + 1);
+        all.insert(after, (ASSISTANT, "Assistant"));
+    }
+    all.into_iter()
 }
 
 /// `app.settings.<category>` (and the older `app.preferences[.autoSave]` ids).
@@ -896,33 +913,38 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             let (list, _) = ui.allocate_exact_size(vec2(LIST_W, BODY_H), Sense::hover());
             let mut nav = ui.new_child(egui::UiBuilder::new().max_rect(list).layout(Layout::top_down(Align::Min)));
             nav.spacing_mut().item_spacing.y = 2.0;
-            for c in settings::categories() {
-                let sel = d.page == c.id;
-                let title = crate::i18n::t(c.title);
-                let r = nodalia_theme::creator::nav_row(&mut nav, &look, title, sel, false);
-                app.auto.add(&format!("settings.category.{}", c.id), r.rect, c.title);
+            for (id, title) in pages() {
+                let sel = d.page == id;
+                let r = nodalia_theme::creator::nav_row(&mut nav, &look, crate::i18n::t(title), sel, false);
+                app.auto.add(&format!("settings.category.{id}"), r.rect, title);
                 if r.clicked() {
-                    d.page = c.id.into();
+                    d.page = id.into();
                     d.message.clear();
                 }
             }
             ui.add_space(20.0);
             // the page
-            let Some(cat) = settings::category(&d.page) else { return };
+            let Some((id, title)) = pages().find(|(id, _)| *id == d.page) else { return };
             ui.vertical(|ui| {
                 ui.set_width(W - LIST_W - 60.0);
                 ui.set_height(BODY_H);
-                let page = egui::ScrollArea::vertical().id_salt(("settings-page", cat.id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
+                let page = egui::ScrollArea::vertical().id_salt(("settings-page", id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
                     // room for the scroll bar, which floats over the page
                     ui.set_max_width(ui.available_width() - 14.0);
                     ui.spacing_mut().item_spacing.y = 6.0;
-                    rows(app, ui, &mut d, cat.rows);
+                    match settings::category(id) {
+                        Some(cat) => rows(app, ui, &mut d, cat.rows),
+                        #[cfg(not(target_arch = "wasm32"))]
+                        None => app.assistant_preferences(ui),
+                        #[cfg(target_arch = "wasm32")]
+                        None => {}
+                    }
                     if !d.message.is_empty() {
                         ui.add_space(6.0);
                         note(ui, &t, &d.message);
                     }
                 });
-                app.auto.add("settings.page", page.inner_rect, cat.title);
+                app.auto.add("settings.page", page.inner_rect, title);
             });
         });
         ui.add_space(14.0);
@@ -931,7 +953,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             if button(app, ui, "settings.help", tl!("Help"), false) {
                 crate::links::open(app, ctx, &format!("{}/blob/main/docs/project-files.md#settings", crate::links::GITHUB));
             }
-            if button(app, ui, "settings.reset", tl!("Reset…"), false) {
+            if d.page != ASSISTANT && button(app, ui, "settings.reset", tl!("Reset…"), false) {
                 // this category back to its defaults (OK applies it)
                 let defaults = toma_engine::autosave::Preferences::default().to_value();
                 let keep = get(&d.values, "general.recentProjects").clone();

@@ -4,7 +4,7 @@ members = ["crates/*", "apps/*", "xtask"]
 default-members = ["crates/*", "apps/*", "xtask"]
 
 [workspace.package]
-version = "0.13.0"
+version = "0.14.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -46,6 +46,7 @@ toma-export = { path = "crates/export" }
 toma-format = { path = "crates/format" }
 toma-engine = { path = "crates/engine" }
 toma-ui-egui = { path = "crates/ui-egui" }
+toma-agent = { path = "crates/agent" }
 toma-automation = { path = "crates/automation" }
 toma-platform = { path = "crates/platform" }
 toma-testkit = { path = "crates/testkit" }
@@ -103,7 +104,9 @@ egui_kittest = "0.37"
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
 # The loading banner. Its own pin: nodalia-design#181.
 nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d" }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "45c9df5de2edf7a03a1d29723589c0b3a5e12562" }
+# TEMP LOCAL
+nodalia-theme = { path = "/home/user/nd-creator/packages/egui/crate" }
+nodalia-assistant = { path = "/home/user/nd-creator/packages/assistant/crate" }
 rfd = "0.17"
 
 [workspace.lints.rust]

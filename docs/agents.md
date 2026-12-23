@@ -5,6 +5,27 @@ Toma from an agent. Part 2 covers developing Toma as an agent.
 
 # Part 1: driving Toma
 
+## 0. The assistant, and agents in the open window
+
+The desktop app has an AI assistant: the button in the app bar opens a chat beside the panels. It
+works on the open project with the person's own provider and key (Preferences ▸ Assistant; the key
+stays in the system keychain, and the Nodalia apps share the choice). Its tools are `toma-agent`'s
+(`crates/agent`): look at the footage, start a sequence, `build_cut` a whole piece in one call,
+look at it, review it, and run any command that does not touch files. Every call is one undo step
+or changes nothing, and it cannot import, open, save or export: those stay with the person.
+
+Another agent can use the same tools on the same window. When Preferences ▸ Assistant ▸ *Let agents
+on this computer work in the Nodalia apps* is on (it is off by default), register the app itself as
+a server; **Copy MCP configuration** on that page gives the text to paste:
+
+```json
+{ "mcpServers": { "toma": { "command": "/abs/path/toma", "args": ["--mcp"] } } }
+```
+
+`toma --mcp` opens no window: it carries MCP between standard input and output and the Toma that is
+open, over loopback with a secret made at each launch. `toma-cli mcp`, below, is the other way in:
+it needs no window, and it can also read and write files.
+
 ## 1. MCP server
 
 `toma-cli mcp` serves MCP on stdio. It has two modes:
@@ -84,6 +105,10 @@ claude mcp add toma -- toma-cli mcp
 | `sequence_inspect` | both | the active sequence: tracks, clips (`start` / `end` and `sourceIn` / `sourceOut` in ticks, frames, `speed`, `reverse`: the clip plays its `sourceIn` to `sourceOut` stretch backward, `gainDb`), effects, transitions, markers (name and `comment`), playhead, selection |
 | `media_import` | both | import files by absolute path (`paths`, an array; optional `bin`, `image_sequence`) |
 | `render_frame` | both | PNG of the program frame at `seconds` (headless renders; bridge screenshots the Program monitor). Read-only: the playhead and selection are left as they were. Parallel bridge calls take turns, so each returns its own frame |
+| `read_media`, `view_media` | both | the project's footage as a list (`item`, seconds, size, sound), and frames of it as one picture |
+| `start_sequence` | both | a new sequence in a format (`16:9`, `9:16`, `1:1`…) and frame rate |
+| `build_cut` | both | a whole cut in one undoable call: shots (in and out or seconds, speed, movement, look, transition), titles, sound and captions; times in seconds |
+| `read_sequence`, `view_sequence`, `review_sequence` | both | what the sequence holds, frames along it as one picture, and what to fix (offline files, black gaps, flashes, bars, titles too short to read, music over speech…) |
 | `ui_inspect` | bridge | UI state: tool, workspace, panels, zoom, playback, fps |
 | `ui_elements` | bridge | on-screen interactive elements with id, label and rect (`prefix` filter) |
 | `ui_click` | bridge | click by `id` or `x`,`y`; `button`, `count`, `modifiers` |
