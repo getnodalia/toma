@@ -1,6 +1,4 @@
-Toma 0.14.0 estrena los iconos propios de Nodalia y un icono de aplicación nuevo.
-
-*Toma 0.14.0 brings Nodalia's own icons and a new app icon.*
+# Pendiente para la próxima versión · Pending for the next release
 
 ## Español
 
@@ -19,18 +17,3 @@ Toma 0.14.0 estrena los iconos propios de Nodalia y un icono de aplicación nuev
 - **One language.** All the Creator apps draw their icons from the same set, so the same command looks the same in every one.
 - **Sharp in light and dark.** Edges are fitted to the pixels of the screen, and a disabled command is drawn in a single tone.
 - **A new app icon.** Georges Méliès is still the face of Toma, now drawn by Nodalia, in front of his moon, among stars. The Creator apps are in full colour, so they are recognised together at a glance.
-
-## Descargas · Downloads
-
-| Sistema · System | Archivo · File |
-|---|---|
-| macOS (Apple Silicon e Intel) | `toma-0.14.0-macos-universal.dmg` |
-| macOS · línea de comandos / CLI | `toma-cli-0.14.0-macos-universal.zip` |
-| Windows x64 | `toma-0.14.0-windows-x64.msi` · `toma-0.14.0-windows-x64-portable.zip` |
-| Linux x86_64 · AppImage | `toma-0.14.0-linux-x86_64.AppImage` |
-| Debian, Ubuntu | `toma-0.14.0-linux-x86_64.deb` |
-| Fedora, openSUSE | `toma-0.14.0-linux-x86_64.rpm` |
-| Linux x86_64 · tar.gz | `toma-0.14.0-linux-x86_64.tar.gz` |
-
-- **AppImage:** `chmod +x toma-0.14.0-linux-x86_64.AppImage` y ábrela · *then run it*.
-- Sumas SHA-256 en `SHA256SUMS`, `SHA256SUMS-macos` y `SHA256SUMS-windows`.
