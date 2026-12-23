@@ -3860,3 +3860,7 @@
 	Includes work by other open-source authors (see NOTICE).	다른 오픈 소스 저작자의 작업물이 포함되어 있습니다(NOTICE 참조).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. 오픈 소스, 원격 측정 없음.
 	Part of the Nodalia suite of open creative tools.	Nodalia 오픈 크리에이티브 도구 모음의 일부입니다.
+	Hardware Encoding	하드웨어 인코딩
+	Use the hardware encoder when available	사용 가능한 경우 하드웨어 인코더 사용
+	Audio hardware: the default output device cannot be opened; using '{device}'	오디오 하드웨어: 기본 출력 장치를 열 수 없어 '{device}'을(를) 사용합니다
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	오디오 출력 장치를 찾을 수 없어 소리 없이 재생합니다(설정 > 오디오 하드웨어 확인)

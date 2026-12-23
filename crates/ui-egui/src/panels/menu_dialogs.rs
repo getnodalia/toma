@@ -422,7 +422,7 @@ fn text(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &st
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
-        let r = ui.add(egui::TextEdit::singleline(&mut v).desired_width(width));
+        let r = ui.add(crate::widgets::text_line(&mut v).desired_width(width));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -467,7 +467,7 @@ fn combo(ui: &mut egui::Ui, elems: &mut Elems, id: &str, label: &str, value: &mu
         }
         let cur = value.as_str().unwrap_or_default().to_string();
         let shown = options.iter().find(|o| o.0 == cur).map(|o| o.1.clone()).unwrap_or(cur.clone());
-        let r = nodalia_ui::ComboBox::from_id_salt(id).selected_text(crate::i18n::t(&shown)).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt(id).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(&shown)).show_ui(ui, |ui| {
             for (k, l) in options {
                 if ui.selectable_label(cur == *k, crate::i18n::t(l)).clicked() {
                     *value = json!(k);
@@ -524,7 +524,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     let mut t = p["rows"][0]["text"].as_str().unwrap_or_default().to_string();
                     ui.horizontal(|ui| {
                         ui.label(tl!("Find:"));
-                        let r = ui.add(egui::TextEdit::singleline(&mut t).desired_width(240.0));
+                        let r = ui.add(crate::widgets::text_line(&mut t).desired_width(240.0));
                         push(&mut elems, "find.row.0.text", &r, "Find");
                     });
                     p["rows"][0]["text"] = json!(t);
@@ -546,7 +546,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                             combo(ui, &mut elems, &format!("find.row.{n}.column"), "", &mut row["column"], &cols);
                             combo(ui, &mut elems, &format!("find.row.{n}.operator"), "", &mut row["operator"], &ops);
                             let mut t = row["text"].as_str().unwrap_or_default().to_string();
-                            let r = ui.add(egui::TextEdit::singleline(&mut t).desired_width(160.0));
+                            let r = ui.add(crate::widgets::text_line(&mut t).desired_width(160.0));
                             push(&mut elems, format!("find.row.{n}.text"), &r, "Find What");
                             row["text"] = json!(t);
                         });
@@ -598,7 +598,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                             ui.label(RichText::new(l).strong());
                             ui.horizontal(|ui| {
                                 let mut v = p[k].as_str().unwrap_or_default().to_string();
-                                let r = ui.add(egui::TextEdit::singleline(&mut v).hint_text(tl!("Same as Project")).desired_width(240.0));
+                                let r = ui.add(crate::widgets::text_line(&mut v).hint_text(tl!("Same as Project")).desired_width(240.0));
                                 push(&mut elems, format!("projectSettings.scratch.{k}"), &r, l);
                                 if r.changed() {
                                     p[k] = if v.is_empty() { Value::Null } else { json!(v) };
@@ -634,7 +634,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                         ui.horizontal(|ui| {
                             ui.label(tl!("Destination:"));
                             let mut v = ing["destination"].as_str().unwrap_or_default().to_string();
-                            let r = ui.add(egui::TextEdit::singleline(&mut v).hint_text(tl!("Next to the media")).desired_width(220.0));
+                            let r = ui.add(crate::widgets::text_line(&mut v).hint_text(tl!("Next to the media")).desired_width(220.0));
                             push(&mut elems, "projectSettings.ingest.destination", &r, "Destination");
                             if r.changed() {
                                 ing["destination"] = if v.is_empty() { Value::Null } else { json!(v) };

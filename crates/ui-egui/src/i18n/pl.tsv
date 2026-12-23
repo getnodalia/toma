@@ -3860,3 +3860,7 @@
 	Includes work by other open-source authors (see NOTICE).	Zawiera prace innych autorów open source (zob. NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT LUB Apache-2.0. Otwarte oprogramowanie, bez telemetrii.
 	Part of the Nodalia suite of open creative tools.	Część pakietu otwartych narzędzi twórczych Nodalia.
+	Hardware Encoding	Kodowanie sprzętowe
+	Use the hardware encoder when available	Używaj kodera sprzętowego, gdy jest dostępny
+	Audio hardware: the default output device cannot be opened; using '{device}'	Sprzęt audio: nie można otworzyć domyślnego urządzenia wyjściowego; używane jest '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nie znaleziono urządzenia wyjściowego audio: odtwarzanie bez dźwięku (sprawdź Ustawienia > Sprzęt audio)

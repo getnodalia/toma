@@ -3854,3 +3854,7 @@
 	Includes work by other open-source authors (see NOTICE).	Містить роботи інших авторів відкритого коду (див. NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT АБО Apache-2.0. Відкритий код, без телеметрії.
 	Part of the Nodalia suite of open creative tools.	Частина набору відкритих творчих інструментів Nodalia.
+	Hardware Encoding	Апаратне кодування
+	Use the hardware encoder when available	Використовувати апаратний кодувальник, якщо він доступний
+	Audio hardware: the default output device cannot be opened; using '{device}'	Звукове обладнання: не вдається відкрити типовий пристрій виведення; використовується '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Пристрій виведення звуку не знайдено: відтворення без звуку (див. Налаштування > Аудіообладнання)

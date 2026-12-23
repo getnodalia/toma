@@ -316,6 +316,7 @@ impl Tokens {
                 button_hover: Color32::from_gray(210),
                 button_border: Color32::from_gray(170),
                 icon_active: Color32::from_rgb(34, 34, 34),
+                clip_selected_border: Color32::from_gray(24),
                 caption_track_bg: Color32::from_rgb(222, 215, 233),
                 scroll_thumb: Color32::from_gray(150),
                 scroll_thumb_hover: Color32::from_gray(130),
@@ -370,13 +371,14 @@ impl Tokens {
             button_hover: c(p.control_bg_hover),
             button_border: c(p.border_default),
             tl_bg: island,
-            tl_track_bg: island,
-            tl_track_bg_alt: island,
+            // the lanes stand a shade off the island, so an empty track still reads as one
+            tl_track_bg: island.lerp_to_gamma(c(p.text_primary), 0.025),
+            tl_track_bg_alt: island.lerp_to_gamma(c(p.text_primary), 0.025),
             tl_header_bg: island,
             tl_ruler_bg: island,
             monitor_bg: island,
             // a light island takes a light well for the meters, not a grey slab
-            meter_bg: if self.kind == ThemeKind::Light { c(p.control_field_bg) } else { self.meter_bg },
+            meter_bg: if self.kind == ThemeKind::Light { c(p.control_bg) } else { self.meter_bg },
             playhead: c(p.accent_default),
             timecode: c(p.accent_text),
             track_target: c(p.accent_pressed),
@@ -457,6 +459,14 @@ impl Tokens {
     pub fn semibold(size: f32) -> FontId {
         FontId::new(size, FontFamily::Name("semibold".into()))
     }
+    pub fn medium(size: f32) -> FontId {
+        FontId::new(size, FontFamily::Name("medium".into()))
+    }
+    /// The colour of text and icons over `fill`: white, or black where the fill is light.
+    pub fn ink_on(fill: Color32) -> Color32 {
+        let light = u32::from(fill.r()) * 299 + u32::from(fill.g()) * 587 + u32::from(fill.b()) * 114 > 150_000;
+        if light { Color32::from_gray(0x14) } else { Color32::WHITE }
+    }
     /// The big blue timecode over the timeline and under the monitors: regular weight, as in
     /// Premiere (Premiere's reads 10 px tall and 76 px wide for 00:00:16:05 at 1x).
     pub fn timecode() -> FontId {
@@ -479,25 +489,31 @@ fn rgba(c: Color32) -> nodalia_theme::Rgba {
     nodalia_theme::Rgba::new(c.r(), c.g(), c.b(), c.a())
 }
 
-/// Nodalia's palette with Toma's accent for `kind`: Dark lifts NDL's near-black surfaces a step.
+/// Nodalia's palette with Toma's accent for `kind`. NDL's dark is near black, which swallows the
+/// islands and makes a picture look washed out beside it: Dark lifts it to the neutral charcoal the
+/// other Creator apps use, and Medium goes a step lighter.
 pub(crate) fn ndl_palette(kind: ThemeKind) -> nodalia_theme::Palette {
     let mode = if kind == ThemeKind::Light { nodalia_theme::Mode::Light } else { nodalia_theme::Mode::Dark };
     let mut p = mode.palette_with(TOMA);
-    if kind == ThemeKind::Medium {
-        let lift = |c: nodalia_theme::Rgba, k: f32| {
-            let m = |v: u8| (f32::from(v) + (255.0 - f32::from(v)) * k).round() as u8;
-            nodalia_theme::Rgba::new(m(c.r), m(c.g), m(c.b), c.a)
-        };
-        p.surface_window = lift(p.surface_window, 0.08);
-        p.surface_panel = lift(p.surface_panel, 0.09);
-        p.surface_raised = lift(p.surface_raised, 0.09);
-        p.surface_overlay = lift(p.surface_overlay, 0.09);
-        p.control_bg = lift(p.control_bg, 0.09);
-        p.control_bg_hover = lift(p.control_bg_hover, 0.09);
-        p.control_bg_pressed = lift(p.control_bg_pressed, 0.09);
-        p.control_field_bg = lift(p.control_field_bg, 0.06);
-        p.border_subtle = lift(p.border_subtle, 0.09);
-    }
+    let step = match kind {
+        ThemeKind::Light => return p,
+        ThemeKind::Dark => 0.0,
+        ThemeKind::Medium => 0.06,
+    };
+    let lift = |c: &mut nodalia_theme::Rgba, k: f32| {
+        let m = |v: u8| (f32::from(v) + (255.0 - f32::from(v)) * (k + step)).round() as u8;
+        *c = nodalia_theme::Rgba::new(m(c.r), m(c.g), m(c.b), c.a);
+    };
+    lift(&mut p.surface_window, 0.06);
+    lift(&mut p.surface_panel, 0.09);
+    lift(&mut p.surface_raised, 0.10);
+    lift(&mut p.surface_overlay, 0.10);
+    lift(&mut p.control_bg, 0.10);
+    lift(&mut p.control_bg_hover, 0.10);
+    lift(&mut p.control_bg_pressed, 0.10);
+    lift(&mut p.control_field_bg, 0.05);
+    lift(&mut p.border_subtle, 0.10);
+    lift(&mut p.text_tertiary, 0.10);
     p
 }
 
@@ -624,6 +640,8 @@ pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
         s.spacing.item_spacing = egui::vec2(6.0, 4.0);
         s.spacing.button_padding = egui::vec2(8.0, 3.0);
         s.spacing.interact_size.y = 24.0;
+        // dialogs breathe: their controls stay clear of the rounded corners
+        s.spacing.window_margin = egui::Margin::same(16);
         s.spacing.menu_margin = egui::Margin::same(4);
         s.text_styles.insert(TextStyle::Body, FontId::new(12.0, FontFamily::Proportional));
         s.text_styles.insert(TextStyle::Button, FontId::new(12.0, FontFamily::Proportional));

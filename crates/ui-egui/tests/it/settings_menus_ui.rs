@@ -21,7 +21,8 @@ impl Driver {
         let mut session = Session::default();
         session.execute("file.openDemoProject", json!({})).expect("demo project");
         let (tx, rx) = channel();
-        let app = TomaApp::new(session).with_control(rx);
+        let mut app = TomaApp::new(session).with_control(rx);
+        crate::two_monitors(&mut app);
         let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000).build_eframe(move |_cc| app);
         let mut d = Driver { harness, tx };
         d.frames(4);

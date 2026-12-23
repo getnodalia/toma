@@ -216,11 +216,8 @@ fn shown_view(saved: &crate::state::MonitorView, cinema: bool) -> crate::state::
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
-    let stacked_controls = rect.width() < 540.0;
-    let separate_source_drag = which == Which::Source && stacked_controls && rect.width() < 310.0;
-    let source_drag_h = if separate_source_drag { 26.0 } else { 0.0 };
     let cinema = app.ui.fullscreen_program && which == Which::Program;
-    let (controls_h, pad) = if cinema { (0.0, 0.0) } else { (28.0 + 24.0 + 15.0 + 36.0 + if stacked_controls { 26.0 } else { 0.0 } + source_drag_h, 4.0) };
+    let (controls_h, pad) = if cinema { (0.0, 0.0) } else { (ControlsLayout::of(rect.width(), which, transport_count(app, which)).height(), 4.0) };
     let video_area = Rect::from_min_max(rect.min + vec2(pad, pad), pos2(rect.max.x - pad, rect.max.y - controls_h));
     // the Source monitor's time ruler starts at `origin` (a subclip restricted to its range)
     let mut origin = Tick::ZERO;
@@ -419,7 +416,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
 
     // ---- controls row: timecode | zoom | res | wrench | duration
     let dur_tc = format_time(mark_out.map(|o| o + rate.frame_duration()).unwrap_or(duration) - range_start, rate, drop_frame, time_display, 48000);
-    let (bar, zoom_bar) = controls_row(app, ui, rect, which, time, rate, drop_frame, time_display, origin, &dur_tc);
+    let (bar, zoom_bar, transport_row) = controls_row(app, ui, rect, which, time, rate, drop_frame, time_display, origin, &dur_tc);
 
     // ---- mini timeline / scrub bar
     follow_playhead(app, which, origin, duration, time);
@@ -427,12 +424,55 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
     mini_timeline(app, ui, bar, which, origin, time, duration, rate, mark_in, mark_out);
 
     // ---- transport buttons
-    let row3 = Rect::from_min_size(pos2(rect.min.x, zoom_bar.max.y + 4.0), vec2(rect.width(), 32.0));
-    transport(app, ui, row3, which);
+    transport(app, ui, transport_row, which);
+}
+
+/// How a monitor's controls are laid out under its picture, by the monitor's width.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum ControlsLayout {
+    /// The time ruler, then one row: timecodes, transport, view settings.
+    OneRow,
+    /// Timecodes and view settings, the ruler, the transport.
+    TwoRows,
+    /// As two rows, the view settings on a row of their own.
+    Stacked,
+    /// As stacked, the Source monitor's drag controls on a row of their own too.
+    StackedDrag,
+}
+
+impl ControlsLayout {
+    /// `buttons` is how many the monitor's transport shows: they go beside the timecodes and the
+    /// view settings only where every one of them fits, never into the overflow menu for it.
+    fn of(width: f32, which: Which, buttons: usize) -> Self {
+        let beside = if which == Which::Source { 560.0 } else { 450.0 };
+        let one_row = (beside + buttons as f32 * (TRANSPORT_BUTTON + 2.0)).max(660.0);
+        if width >= one_row {
+            Self::OneRow
+        } else if width >= 540.0 {
+            Self::TwoRows
+        } else if which == Which::Source && width < 310.0 {
+            Self::StackedDrag
+        } else {
+            Self::Stacked
+        }
+    }
+    fn stacked(self) -> bool {
+        matches!(self, Self::Stacked | Self::StackedDrag)
+    }
+    /// The height the controls take under the picture.
+    fn height(self) -> f32 {
+        const RULERS: f32 = 24.0 + 15.0 + 36.0;
+        match self {
+            Self::OneRow => RULERS + 6.0,
+            Self::TwoRows => RULERS + 28.0,
+            Self::Stacked => RULERS + 28.0 + 26.0,
+            Self::StackedDrag => RULERS + 28.0 + 26.0 + 26.0,
+        }
+    }
 }
 
 /// The controls row under the picture: timecode, duration, zoom, resolution, the wrench menu
-/// and the source-drag controls. Returns the mini-timeline and zoom bars below it.
+/// and the source-drag controls. Returns the mini-timeline, the zoom bar and the transport's row.
 #[allow(clippy::too_many_arguments)]
 fn controls_row(
     app: &mut TomaApp,
@@ -445,19 +485,22 @@ fn controls_row(
     time_display: TimeDisplay,
     origin: Tick,
     dur_tc: &str,
-) -> (Rect, Rect) {
+) -> (Rect, Rect, Rect) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
     let mv = monitor_view::view(app, which).clone();
     let prefix = if which == Which::Program { "program" } else { "source" };
-    let stacked_controls = rect.width() < 540.0;
-    let separate_source_drag = which == Which::Source && stacked_controls && rect.width() < 310.0;
+    let layout = ControlsLayout::of(rect.width(), which, transport_count(app, which));
+    let one_row = layout == ControlsLayout::OneRow;
+    let stacked_controls = layout.stacked();
+    let separate_source_drag = layout == ControlsLayout::StackedDrag;
     let source_drag_h = if separate_source_drag { 26.0 } else { 0.0 };
-    let controls_h = 28.0 + 24.0 + 15.0 + 36.0 + if stacked_controls { 26.0 } else { 0.0 } + source_drag_h;
+    let controls_h = layout.height();
     // ---- controls row: timecode | zoom | res | wrench | duration
-    let row1 = Rect::from_min_size(pos2(rect.min.x + 14.0, rect.max.y - controls_h + 2.0), vec2(rect.width() - 28.0, 26.0));
+    let row1_y = if one_row { rect.max.y - 34.0 } else { rect.max.y - controls_h + 2.0 };
+    let row1 = Rect::from_min_size(pos2(rect.min.x + 14.0, row1_y), vec2(rect.width() - 28.0, 26.0));
     let tc = format_time(time, rate, drop_frame, time_display, 48000);
-    let tc_rect = Rect::from_min_size(row1.min, vec2(110.0, row1.height()));
+    let tc_rect = Rect::from_min_size(row1.min, vec2(if one_row { 92.0 } else { 110.0 }, row1.height()));
     let min = if which == Which::Program { Tick::ZERO } else { origin };
     match crate::widgets::timecode_field(ui, egui::Id::unique((prefix, "timecode")), tc_rect, &tc, time, min, rate, drop_frame, time_display, t.timecode) {
         Some(Ok(to)) => {
@@ -470,10 +513,17 @@ fn controls_row(
         None => {}
     }
     app.auto.add(&format!("{prefix}.timecode"), tc_rect, &tc);
-    ui.painter().text(pos2(row1.max.x, row1.center().y), Align2::RIGHT_CENTER, dur_tc, Tokens::timecode(), t.text_dim);
+    let left_end = if one_row {
+        ui.painter().text(pos2(tc_rect.max.x + 12.0, row1.center().y), Align2::LEFT_CENTER, dur_tc, Tokens::ui(12.5), t.text_faint).max.x
+    } else {
+        ui.painter().text(pos2(row1.max.x, row1.center().y), Align2::RIGHT_CENTER, dur_tc, Tokens::ui(14.0), t.text_dim);
+        tc_rect.max.x
+    };
     // At compact widths, timecodes and view settings need separate rows.
-    let settings_y = row1.min.y + if stacked_controls { 26.0 } else { 0.0 };
-    let zoom_x = if stacked_controls && which == Which::Source && !separate_source_drag {
+    let settings_y = row1.min.y + if one_row { 1.0 } else { 0.0 } + if stacked_controls { 26.0 } else { 0.0 };
+    let zoom_x = if one_row {
+        row1.max.x - 22.0 - 6.0 - 62.0 - 6.0 - 70.0
+    } else if stacked_controls && which == Which::Source && !separate_source_drag {
         row1.min.x
     } else if stacked_controls {
         row1.center().x - 83.0
@@ -489,7 +539,9 @@ fn controls_row(
     app.auto.add(&format!("{prefix}.zoom"), zr, "Select Zoom Level");
     monitor_view::zoom_menu(app, &zresp, which);
     let res = mv.res;
-    let resolution_x = if stacked_controls && which == Which::Source && !separate_source_drag {
+    let resolution_x = if one_row {
+        zr.max.x + 6.0
+    } else if stacked_controls && which == Which::Source && !separate_source_drag {
         row1.max.x - 90.0
     } else if stacked_controls {
         zr.max.x + 6.0
@@ -497,7 +549,11 @@ fn controls_row(
         row1.max.x - 196.0
     };
     let rr = Rect::from_min_size(pos2(resolution_x, settings_y), vec2(62.0, 24.0));
-    if which == Which::Source && rr.min.x > zr.max.x + 12.0 {
+    let mut right_start = zr.min.x;
+    if one_row && which == Which::Source {
+        right_start -= 110.0;
+        crate::panels::source_drag::controls(app, ui, Rect::from_min_size(pos2(right_start, settings_y), vec2(104.0, 24.0)));
+    } else if which == Which::Source && rr.min.x > zr.max.x + 12.0 {
         crate::panels::source_drag::controls(app, ui, Rect::from_min_max(pos2(zr.max.x + 6.0, settings_y), pos2(rr.min.x - 6.0, settings_y + 24.0)));
     }
     if separate_source_drag {
@@ -570,9 +626,15 @@ fn controls_row(
             }
         }
     });
-    let bar = Rect::from_min_size(pos2(rect.min.x + 14.0, settings_y + 28.0 + source_drag_h), vec2(rect.width() - 28.0, 22.0));
-    let zoom_bar = Rect::from_min_size(pos2(bar.min.x, bar.max.y + 2.0), vec2(bar.width(), 13.0));
-    (bar, zoom_bar)
+    let bar_y = if one_row { rect.max.y - controls_h + 2.0 } else { settings_y + 28.0 + source_drag_h };
+    let bar = Rect::from_min_size(pos2(rect.min.x + 14.0, bar_y), vec2(rect.width() - 28.0, 22.0));
+    let zoom_bar = Rect::from_min_size(pos2(bar.min.x, bar.max.y + 3.0), vec2(bar.width(), 12.0));
+    let transport_row = if one_row {
+        Rect::from_min_max(pos2(left_end + 12.0, row1.min.y - 3.0), pos2(right_start - 4.0, row1.max.y + 3.0))
+    } else {
+        Rect::from_min_size(pos2(rect.min.x, zoom_bar.max.y + 4.0), vec2(rect.width(), 32.0))
+    };
+    (bar, zoom_bar, transport_row)
 }
 
 /// How many of a paused monitor's latest requests are remembered ([`asked_before`]): about a
@@ -838,13 +900,7 @@ fn time_zoom_bar(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, which: Which, 
     let per_point = if travel > 0.5 { range / travel as f64 } else { 0.0 };
     let thumb = Rect::from_min_max(pos2(left, bar.min.y), pos2(left + w, bar.max.y));
     let p = ui.painter();
-    p.rect_filled(bar, bar.height() / 2.0, t.separator);
-    let hover = ui.rect_contains_pointer(thumb);
-    p.rect_filled(thumb, thumb.height() / 2.0, if hover { t.scroll_thumb_hover } else { t.scroll_thumb });
-    for x in [thumb.min.x + thumb.height() / 2.0, thumb.max.x - thumb.height() / 2.0] {
-        p.circle_filled(pos2(x, thumb.center().y), 4.5, t.panel_bg);
-        p.circle_stroke(pos2(x, thumb.center().y), 4.5, Stroke::new(1.5, t.icon_active));
-    }
+    crate::widgets::zoom_capsule(p, bar, thumb, ui.rect_contains_pointer(thumb), &t);
     app.auto.add(&format!("{prefix}.zoomBar"), thumb, "zoom scroll bar");
     app.auto.add(&format!("{prefix}.zoomBar.track"), bar, "zoom scroll bar track");
     let resp = ui.interact(bar, egui::Id::unique((prefix, "zoomBar")), Sense::click_and_drag());
@@ -957,7 +1013,7 @@ fn mini_timeline(
     let a = xof(a_t);
     let b = xof(b_t).max(a);
     if mark_in.is_some() || mark_out.is_some() {
-        p.rect_filled(Rect::from_min_max(pos2(a, bar.min.y + 8.0), pos2(b, bar.max.y)), 0.0, Color32::from_rgba_unmultiplied(0x5c, 0x5c, 0x5c, 128));
+        p.rect_filled(Rect::from_min_max(pos2(a, bar.min.y + 8.0), pos2(b, bar.max.y)), 0.0, t.accent.gamma_multiply(0.22));
     }
     if mark_in.is_some() || mark_out.is_some() {
         // Curly braces sit inside the gray band, with their waist at its exact range edge.
@@ -1076,6 +1132,12 @@ fn set_transport_visible(hidden: &mut Vec<String>, command: &str, visible: bool)
     } else if transport_visible(hidden, command) {
         hidden.push(command.to_owned());
     }
+}
+
+/// How many buttons a monitor's transport shows, by the choices made in its button editor.
+fn transport_count(app: &TomaApp, which: Which) -> usize {
+    let all: usize = if which == Which::Source { 12 } else { 15 };
+    all.saturating_sub(monitor_view::view(app, which).transport_hidden.len())
 }
 
 /// Width and height of a transport button.
@@ -1197,13 +1259,13 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
         let response = ui.interact(rect, egui::Id::unique((prefix, "transport-more")), Sense::click()).on_hover_text(tl!("More transport controls"));
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("More transport controls")));
         if response.hovered() {
-            ui.painter().rect_filled(rect, 4.0, t.hover);
+            ui.painter().rect_filled(rect, t.radius_sm, t.hover);
         }
         for offset in [-6.0, 0.0, 6.0] {
             ui.painter().circle_filled(rect.center() + vec2(offset, 0.0), 2.0, t.icon);
         }
         if response.has_focus() {
-            ui.painter().rect_stroke(rect.shrink(2.0), 2.0, Stroke::new(1.0, t.focus), StrokeKind::Inside);
+            ui.painter().rect_stroke(rect.shrink(1.0), t.radius_sm, Stroke::new(1.0, t.focus), StrokeKind::Inside);
         }
         app.auto.add_response(&format!("{prefix}.transport.more"), &response, "More transport controls");
         egui::Popup::menu(&response).show(|ui| {
@@ -1246,14 +1308,19 @@ fn transport_button(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, prefix: &s
     let response = ui.interact(rect, egui::Id::unique((prefix, command)), Sense::click()).on_hover_text(label);
     app.auto.add_response(&format!("{prefix}.transport.{command}"), &response, label);
     if response.hovered() {
-        ui.painter().rect_filled(rect, 4.0, t.hover);
+        ui.painter().rect_filled(rect, t.radius_sm, t.hover);
     }
-    let size = if matches!(command, "playback.toggle" | "source.playback.toggle") { 20.0 } else { 18.0 };
+    let play = matches!(command, "playback.toggle" | "source.playback.toggle");
+    if play {
+        // the one control of the row that is always looked for: a filled disc
+        ui.painter().circle_filled(rect.center(), rect.height() / 2.0, if response.hovered() { t.hover } else { t.pressed });
+    }
+    let size = 18.0;
     // Loop shows as active (accent) while looping is on; both monitors use this command id, so check the prefix.
     let loop_enabled = transport_loop_on(app, prefix.starts_with("source"));
     let color = if transport_is_lit(command, app.session.media.use_proxies(), loop_enabled) {
         t.accent
-    } else if response.hovered() {
+    } else if response.hovered() || play {
         t.tab_text_active
     } else {
         t.icon

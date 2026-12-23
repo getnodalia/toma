@@ -323,7 +323,7 @@ fn tab_strip(app: &mut TomaApp, ui: &mut egui::Ui, strip: Rect, docked: &[usize]
         let resp = ui.interact(r, egui::Id::unique(&id), Sense::click());
         app.auto.add(&id, r, &label);
         if is_active || resp.hovered() {
-            ui.painter().rect_filled(r, 3.0, if is_active { t.pressed } else { t.hover });
+            ui.painter().rect_filled(r, t.radius_sm, if is_active { t.pressed } else { t.hover });
         }
         ui.painter().galley(pos2(r.min.x + 8.0, r.center().y - g.size().y / 2.0), g, if is_active { t.tab_text_active } else { t.tab_text });
         if resp.clicked() {
@@ -421,7 +421,7 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     let can_up = v.bin != top;
     // a filled button while there is a level to go up to, so it reads as clickable
     if can_up {
-        ui.painter().rect_filled(up, 3.0, if up_resp.hovered() { t.hover } else { t.field_bg });
+        ui.painter().rect_filled(up, t.radius_sm, if up_resp.hovered() { t.hover } else { t.field_bg });
     }
     icons::paint(ui.painter(), Rect::from_center_size(up.center(), vec2(14.0, 14.0)), Icon::ArrowUp, if can_up { t.text } else { t.text_faint });
     if up_resp.clicked() && can_up {
@@ -578,9 +578,9 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
         let resp = ui.interact(r, egui::Id::unique((pre, "pv", tip)), Sense::click()).on_hover_text(tip);
         app.auto.add(&format!("{pre}.view.{mode:?}"), r, tip);
         if v.mode == mode {
-            ui.painter().rect_filled(r, 4.0, t.pressed);
+            ui.painter().rect_filled(r, t.radius_sm, t.pressed);
         } else if resp.hovered() {
-            ui.painter().rect_filled(r, 4.0, t.hover);
+            ui.painter().rect_filled(r, t.radius_sm, t.hover);
         }
         icons::paint(ui.painter(), r.shrink(5.0), icon, if v.mode == mode { t.icon_active } else { t.icon });
         if resp.clicked() {
@@ -599,7 +599,10 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
     if v.mode == ViewMode::List && !app.session.prefs.project_panel.thumbnails {
         sui.disable();
     }
-    let resp = crate::widgets::accessible_name(sui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 48.0..=400.0).show_value(false)), tl!("Zoom"));
+    let resp = crate::widgets::accessible_name(
+        sui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 48.0..=400.0).height(16.0).width(sw).show_value(false)),
+        tl!("Zoom"),
+    );
     app.auto.add(&format!("{pre}.iconSize"), sr, "Zoom");
     // a drag ended by Escape goes back to the size it started from (#580)
     let orig_id = egui::Id::unique((pre, "icon-size-before-drag"));
@@ -632,7 +635,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
         let resp = ui.interact(r, egui::Id::unique((pre, "sortIcons")), Sense::click()).on_hover_text(tl!("Sort Icons"));
         app.auto.add(&format!("{pre}.sortIcons"), r, "Sort Icons");
         if resp.hovered() {
-            ui.painter().rect_filled(r, 3.0, t.hover);
+            ui.painter().rect_filled(r, t.radius_sm, t.hover);
         }
         icons::paint(ui.painter(), r.shrink(5.0), Icon::SortIcons, t.icon);
         egui::Popup::menu(&resp).show(|ui| sort_icons_menu(app, ui, pre, actions));
@@ -658,7 +661,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
         let resp = ui.interact(r, egui::Id::unique((pre, "pb", id)), Sense::click()).on_hover_text(tip);
         app.auto.add(&format!("{pre}.button.{id}"), r, tip);
         if resp.hovered() && enabled {
-            ui.painter().rect_filled(r, 3.0, t.hover);
+            ui.painter().rect_filled(r, t.radius_sm, t.hover);
         }
         icons::paint(ui.painter(), r.shrink(5.0), icon, if enabled { t.icon } else { t.text_faint });
         if id == "new-item" {

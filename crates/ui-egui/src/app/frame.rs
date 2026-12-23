@@ -64,7 +64,7 @@ impl TomaApp {
         if self.ui.show_header {
             header::show(self, ui, header);
         }
-        let status_h = if self.ui.show_status_bar { 22.0 } else { 0.0 };
+        let status_h = if self.ui.show_status_bar { 26.0 } else { 0.0 };
         // Nodalia: the modes sit in the window colour as islands, a gap from every edge.
         let gap = crate::theme::ISLAND_GAP;
         let top = if self.ui.show_header { header.max.y } else { full.min.y + gap };
@@ -119,12 +119,12 @@ impl TomaApp {
         if resp.clicked() {
             self.ui.status.clear();
         }
-        let right = self.job_status(ui, sb, &t).unwrap_or(sb.max.x);
+        let right = self.job_status(ui, sb, &t).unwrap_or_else(|| self.sequence_status(ui, sb, &t));
         // A label, not painted text, so a path or an error can be selected and copied (#2295);
         // too long a message ends in "…" before the job's progress and shows in full on hover.
-        let text = egui::Rect::from_min_max(egui::pos2(sb.min.x + 10.0, sb.min.y), egui::pos2((right - 10.0).max(sb.min.x + 10.0), sb.max.y));
+        let text = egui::Rect::from_min_max(egui::pos2(sb.min.x + 14.0, sb.min.y), egui::pos2((right - 10.0).max(sb.min.x + 14.0), sb.max.y));
         let mut row = ui.new_child(egui::UiBuilder::new().max_rect(text).id_salt("status-text").layout(egui::Layout::left_to_right(egui::Align::Center)));
-        let shown = row.add(egui::Label::new(egui::RichText::new(&hint).font(Tokens::ui(11.0)).color(t.text_dim)).selectable(true).truncate());
+        let shown = row.add(egui::Label::new(egui::RichText::new(&hint).font(Tokens::ui(11.5)).color(t.text_dim)).selectable(true).truncate());
         self.auto.add("status.text", shown.rect, &hint);
     }
 
@@ -203,6 +203,18 @@ impl TomaApp {
             self.watched_render = None;
         }
         Some(start)
+    }
+
+    /// The open sequence's frame size and rate at the right end of the status bar, while no job
+    /// needs the place. Returns where the text starts.
+    fn sequence_status(&mut self, ui: &egui::Ui, sb: egui::Rect, t: &Tokens) -> f32 {
+        let Some(q) = self.session.active_sequence() else { return sb.max.x };
+        let fps = format!("{:.3}", q.settings.frame_rate.as_f64());
+        let fps = fps.trim_end_matches('0').trim_end_matches('.');
+        let text = format!("{} × {}   {fps} fps", q.settings.width, q.settings.height);
+        let shown = ui.painter().text(egui::pos2(sb.max.x - 14.0, sb.center().y), egui::Align2::RIGHT_CENTER, &text, Tokens::ui(11.5), t.text_dim);
+        self.auto.add("status.sequence", shown, &text);
+        shown.min.x
     }
 
     /// Contextual hint for the status bar (Premiere shows tool/gesture hints here).

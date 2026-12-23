@@ -126,10 +126,7 @@ fn thumb_texture(ctx: &egui::Context, e: &LibraryEntry) -> egui::TextureHandle {
 
 fn tab_button(ui: &mut egui::Ui, r: Rect, label: &str, on: bool, t: &Tokens) -> egui::Response {
     let resp = ui.interact(r, egui::Id::unique(("eg-tab", label)), Sense::click());
-    if on {
-        ui.painter().line_segment([pos2(r.min.x + 6.0, r.max.y - 1.5), pos2(r.max.x - 6.0, r.max.y - 1.5)], Stroke::new(2.0, t.accent));
-    }
-    ui.painter().text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(12.0), if on { t.text } else { t.text_dim });
+    crate::widgets::pill_tab(ui.painter(), r.shrink2(vec2(0.0, 4.0)), label, on, resp.hovered(), t);
     resp
 }
 
@@ -143,7 +140,6 @@ pub fn essential_graphics(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         _ => "browse",
     };
     let head = Rect::from_min_size(rect.min, vec2(rect.width(), 30.0));
-    ui.painter().line_segment([head.left_bottom(), head.right_bottom()], Stroke::new(1.0, t.separator));
     let mut elems: Elems = Vec::new();
     for (i, (id, label)) in [("browse", tl!("Browse")), ("edit", tl!("Edit"))].into_iter().enumerate() {
         let r = Rect::from_min_size(pos2(head.min.x + 8.0 + i as f32 * 80.0, head.min.y), vec2(76.0, 30.0));
@@ -177,13 +173,12 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     b.set_clip_rect(rect);
     let st = &mut app.ui.gfx_templates;
     b.horizontal(|ui| {
-        let r = crate::widgets::accessible_name(
-            ui.add(egui::TextEdit::singleline(&mut st.query).hint_text(tl!("Search templates")).desired_width((ui.available_width() - 230.0).max(110.0))),
-            "Search templates",
-        );
+        let list = 124.0;
+        let w = (ui.available_width() - list - ui.spacing().item_spacing.x).max(90.0);
+        let r = crate::widgets::search_field(ui, &mut st.query, tl!("Search templates"), w, &t);
         elems.push(("gfxTemplates.search".into(), r.rect, "Search".into()));
         let cur = if st.category.is_empty() { tl!("All Categories").to_string() } else { crate::i18n::t(&st.category).to_string() };
-        let r = nodalia_ui::ComboBox::from_id_salt("gfx-cat").selected_text(cur).width(130.0).show_ui(ui, |ui| {
+        let r = nodalia_ui::ComboBox::from_id_salt("gfx-cat").icon(crate::widgets::combo_chevron).selected_text(cur).truncate().width(list).show_ui(ui, |ui| {
             ui.selectable_value(&mut st.category, String::new(), tl!("All Categories"));
             for c in &cats {
                 ui.selectable_value(&mut st.category, c.clone(), crate::i18n::t(c));
@@ -191,9 +186,6 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         });
         let r = crate::widgets::accessible_name(r.response, "Category");
         elems.push(("gfxTemplates.category".into(), r.rect, "Category".into()));
-        let r = ui.button(tl!("Install…")).on_hover_text(tl!("Install Motion Graphics Template (.fcgt)"));
-        elems.push(("gfxTemplates.install".into(), r.rect, "Install".into()));
-        install = r.clicked();
     });
     b.add_space(6.0);
     let q = st.query.trim();
@@ -283,8 +275,11 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         {
             actions.push(("graphics.template.remove".into(), json!({"template": id})));
         }
+        let r = ui.button(tl!("Install…")).on_hover_text(tl!("Install Motion Graphics Template (.fcgt)"));
+        elems.push(("gfxTemplates.install".into(), r.rect, "Install".into()));
+        install = r.clicked();
         if let Some(e) = sel_entry {
-            ui.label(egui::RichText::new(tlf!("{n} editable properties", n = e.template.controls.len())).color(t.text_faint));
+            ui.add(egui::Label::new(egui::RichText::new(tlf!("{n} editable properties", n = e.template.controls.len())).color(t.text_faint)).truncate());
         }
     });
     if let Some(s) = new_sel {
@@ -394,7 +389,7 @@ pub fn template_controls(
                     _ => String::new(),
                 };
                 let before = s.clone();
-                let r = crate::widgets::accessible_name(vui.add(egui::TextEdit::singleline(&mut s).desired_width(vui.available_width() - 4.0)), c.name.clone());
+                let r = crate::widgets::accessible_name(vui.add(crate::widgets::text_line(&mut s).desired_width(vui.available_width() - 4.0)), c.name.clone());
                 autos.push((id, r.rect, c.name.clone()));
                 if s != before {
                     set(json!(s), actions);
@@ -433,16 +428,18 @@ pub fn template_controls(
                     Some(ParamValue::Text(s)) => s,
                     _ => String::new(),
                 };
-                let r = nodalia_ui::ComboBox::from_id_salt(("gfx-tpl-font", clip.0, c.id.as_str())).selected_text(&fam).width(170.0).height(360.0).show_ui(
-                    &mut vui,
-                    |ui| {
+                let r = nodalia_ui::ComboBox::from_id_salt(("gfx-tpl-font", clip.0, c.id.as_str()))
+                    .icon(crate::widgets::combo_chevron)
+                    .selected_text(&fam)
+                    .width(170.0)
+                    .height(360.0)
+                    .show_ui(&mut vui, |ui| {
                         for (f, _) in toma_text::picker_families() {
                             if ui.selectable_label(f == fam, &f).clicked() {
                                 set(json!(f), actions);
                             }
                         }
-                    },
-                );
+                    });
                 autos.push((id, r.response.rect, c.name.clone()));
             }
             ControlKind::Position => {
@@ -478,11 +475,15 @@ pub fn responsive_time(app: &TomaApp, ui: &mut egui::Ui, clip: ClipId, it: &Trac
     }
     let mut vui = row_label(ui, tl!("Roll"), &t);
     let mut mode = m.roll.mode;
-    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-roll", clip.0)).selected_text(crate::i18n::t(mode.label())).width(120.0).show_ui(&mut vui, |ui| {
-        for x in RollMode::ALL {
-            ui.selectable_value(&mut mode, x, crate::i18n::t(x.label()));
-        }
-    });
+    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-roll", clip.0))
+        .icon(crate::widgets::combo_chevron)
+        .selected_text(crate::i18n::t(mode.label()))
+        .width(120.0)
+        .show_ui(&mut vui, |ui| {
+            for x in RollMode::ALL {
+                ui.selectable_value(&mut mode, x, crate::i18n::t(x.label()));
+            }
+        });
     autos.push(("graphics.roll.mode".into(), r.response.rect, "Roll".into()));
     if mode != m.roll.mode {
         let name = match mode {
@@ -546,23 +547,27 @@ pub fn responsive_position(
             .unwrap_or_default(),
     };
     let mut vui = row_label(ui, tl!("Pin To"), &t);
-    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-pin", clip.0, layer)).selected_text(&target_name).width(150.0).show_ui(&mut vui, |ui| {
-        if ui.selectable_label(pin.is_none(), tl!("None")).clicked() {
-            actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "none"})));
-        }
-        let on_frame = matches!(pin.as_ref().map(|p| p.to), Some(toma_project::PinTarget::Frame));
-        if ui.selectable_label(on_frame, tl!("Video Frame")).clicked() {
-            actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "frame"})));
-        }
-        for (i, &e) in idx.iter().enumerate() {
-            if i != layer {
-                let n = layer_display_name(&it.effects[e], i);
-                if ui.selectable_label(n == target_name, &n).clicked() {
-                    actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": i})));
+    let r = nodalia_ui::ComboBox::from_id_salt(("gfx-pin", clip.0, layer))
+        .icon(crate::widgets::combo_chevron)
+        .selected_text(&target_name)
+        .width(150.0)
+        .show_ui(&mut vui, |ui| {
+            if ui.selectable_label(pin.is_none(), tl!("None")).clicked() {
+                actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "none"})));
+            }
+            let on_frame = matches!(pin.as_ref().map(|p| p.to), Some(toma_project::PinTarget::Frame));
+            if ui.selectable_label(on_frame, tl!("Video Frame")).clicked() {
+                actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": "frame"})));
+            }
+            for (i, &e) in idx.iter().enumerate() {
+                if i != layer {
+                    let n = layer_display_name(&it.effects[e], i);
+                    if ui.selectable_label(n == target_name, &n).clicked() {
+                        actions.push(("graphics.pin".into(), json!({"clip": clip.0, "layer": layer, "to": i})));
+                    }
                 }
             }
-        }
-    });
+        });
     autos.push(("graphics.pin.to".into(), r.response.rect, "Pin To".into()));
     let Some(p) = pin else { return };
     let mut vui = row_label(ui, tl!("Pinned Edges"), &t);
@@ -667,15 +672,15 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             }
             egui::Grid::new("gfx-export-grid").num_columns(2).show(ui, |ui| {
                 ui.label(tl!("Name:"));
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(260.0)), "Name");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(260.0)), "Name");
                 elems.push(("exportTemplate.name".into(), r.rect, "Name".into()));
                 ui.end_row();
                 ui.label(tl!("Category:"));
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.category).desired_width(260.0)), "Category");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.category).desired_width(260.0)), "Category");
                 elems.push(("exportTemplate.category".into(), r.rect, "Category".into()));
                 ui.end_row();
                 ui.label(tl!("Description:"));
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(260.0)), "Description");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.description).desired_width(260.0)), "Description");
                 elems.push(("exportTemplate.description".into(), r.rect, "Description".into()));
                 ui.end_row();
             });
@@ -687,7 +692,7 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                         let r = ui.checkbox(&mut c.on, "");
                         elems.push((format!("exportTemplate.control.{n}"), r.rect, c.name.clone()));
                         crate::widgets::accessible_name(
-                            ui.add(egui::TextEdit::singleline(&mut c.name).desired_width(220.0)),
+                            ui.add(crate::widgets::text_line(&mut c.name).desired_width(220.0)),
                             format!("{} property name", c.param),
                         );
                         ui.label(egui::RichText::new(c.param.replace('_', " ")).weak());
@@ -698,8 +703,8 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             if !d.error.is_empty() {
                 ui.colored_label(Color32::from_rgb(0xff, 0x80, 0x80), &d.error);
             }
-            ui.horizontal(|ui| {
-                let ok = ui.button(tl!("Export"));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let ok = ui.add(crate::widgets::primary_button(tl!("Export"), &app.tokens));
                 elems.push(("exportTemplate.ok".into(), ok.rect, "Export".into()));
                 let cancel = ui.button(tl!("Cancel"));
                 elems.push(("exportTemplate.cancel".into(), cancel.rect, "Cancel".into()));
@@ -771,25 +776,33 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             fams.dedup();
             ui.horizontal(|ui| {
                 ui.label(tl!("Replace:"));
-                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-from").selected_text(&d.from).width(160.0).show_ui(ui, |ui| {
-                    for f in &fams {
-                        ui.selectable_value(&mut d.from, f.clone(), f);
-                    }
-                });
+                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-from").icon(crate::widgets::combo_chevron).selected_text(&d.from).width(160.0).show_ui(
+                    ui,
+                    |ui| {
+                        for f in &fams {
+                            ui.selectable_value(&mut d.from, f.clone(), f);
+                        }
+                    },
+                );
                 elems.push(("replaceFonts.from".into(), r.response.rect, "Replace".into()));
                 ui.label(tl!("with:"));
-                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-to").selected_text(&d.to).width(160.0).height(360.0).show_ui(ui, |ui| {
-                    for (f, _) in toma_text::picker_families() {
-                        ui.selectable_value(&mut d.to, f.clone(), &f);
-                    }
-                });
+                let r = nodalia_ui::ComboBox::from_id_salt("gfx-rf-to")
+                    .icon(crate::widgets::combo_chevron)
+                    .selected_text(&d.to)
+                    .width(160.0)
+                    .height(360.0)
+                    .show_ui(ui, |ui| {
+                        for (f, _) in toma_text::picker_families() {
+                            ui.selectable_value(&mut d.to, f.clone(), &f);
+                        }
+                    });
                 elems.push(("replaceFonts.to".into(), r.response.rect, "With".into()));
             });
             if !d.error.is_empty() {
                 ui.colored_label(Color32::from_rgb(0xff, 0x80, 0x80), &d.error);
             }
-            ui.horizontal(|ui| {
-                let ok = ui.button(tl!("OK"));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let ok = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 elems.push(("replaceFonts.ok".into(), ok.rect, "OK".into()));
                 let cancel = ui.button(tl!("Cancel"));
                 elems.push(("replaceFonts.cancel".into(), cancel.rect, "Cancel".into()));

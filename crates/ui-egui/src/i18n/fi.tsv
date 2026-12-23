@@ -3843,3 +3843,7 @@
 	Includes work by other open-source authors (see NOTICE).	Sisältää muiden avoimen lähdekoodin tekijöiden työtä (katso NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Avoin lähdekoodi, ei telemetriaa.
 	Part of the Nodalia suite of open creative tools.	Osa Nodalian avointen luovien työkalujen valikoimaa.
+	Hardware Encoding	Laitteistokoodaus
+	Use the hardware encoder when available	Käytä laitteistokooderia, kun se on saatavilla
+	Audio hardware: the default output device cannot be opened; using '{device}'	Äänilaitteisto: oletustoistolaitetta ei voi avata; käytetään laitetta '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Äänen toistolaitetta ei löytynyt: toistetaan ilman ääntä (katso Asetukset > Äänilaitteisto)

@@ -630,7 +630,7 @@ fn draw_clips(
             let x1 = layout.x_of(g.range.end()).min(content.max.x + 1.0);
             if x1 > x0 {
                 let gap = Rect::from_min_max(pos2(x0, r.rect.min.y + 1.0), pos2(x1, r.rect.max.y - 1.0));
-                p.rect_filled(gap, 0.0, GAP_FILL);
+                p.rect_filled(gap, 6.0, GAP_FILL);
                 app.auto.add("timeline.gap", gap.intersect(content), "Selected gap");
             }
         }
@@ -694,8 +694,9 @@ fn draw_clips(
                 app.auto.add(&format!("timeline.clip.{}.copy", cid.0), body.intersect(content), &it.name);
             }
         }
-        paint_track_edits(app, painter, seq, rows, layout, content, vclip, aclip, t, copying);
     }
+    // once, over every row: painted per row, the translucent transitions darkened with each pass
+    paint_track_edits(app, painter, seq, rows, layout, content, vclip, aclip, t, copying);
 }
 
 /// Per-track details over the clips: through-edit bow-ties, the selected edit points, the
@@ -838,7 +839,7 @@ fn empty_state(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let resp = ui.interact(b, egui::Id::unique("tl-open-demo"), Sense::click());
     app.auto.add("timeline.openDemo", b, "Open Demo Project");
     ui.painter().rect_filled(b, 13.0, if resp.hovered() { t.accent_hover } else { t.accent });
-    ui.painter().text(b.center(), Align2::CENTER_CENTER, tl!("Open Demo Project"), Tokens::semibold(12.0), Color32::WHITE);
+    ui.painter().text(b.center(), Align2::CENTER_CENTER, tl!("Open Demo Project"), Tokens::semibold(12.0), Tokens::ink_on(t.accent));
     if resp.clicked() {
         let _ = app.session.execute("file.openDemoProject", json!({}));
     }

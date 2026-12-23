@@ -138,6 +138,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
             let r = ui
                 .add_enabled_ui(!one_sided, |ui| {
                     nodalia_ui::ComboBox::from_id_salt(("tr-align", id.0))
+                        .icon(crate::widgets::combo_chevron)
                         .selected_text(shown)
                         .width(170.0)
                         .show_ui(ui, |ui| {
@@ -507,15 +508,18 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             let shown = opts.get(*c as usize).copied().unwrap_or("");
             let mut picked = None;
             let mut options = Vec::new();
-            let r = nodalia_ui::ComboBox::from_id_salt(("tr-param", pid.to_string())).selected_text(crate::i18n::t(shown)).show_ui(ui, |ui| {
-                for (i, o) in opts.iter().enumerate() {
-                    let r = ui.selectable_label(i == *c as usize, crate::i18n::t(o));
-                    if r.clicked() && i != *c as usize {
-                        picked = Some(i);
+            let r = nodalia_ui::ComboBox::from_id_salt(("tr-param", pid.to_string()))
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(crate::i18n::t(shown))
+                .show_ui(ui, |ui| {
+                    for (i, o) in opts.iter().enumerate() {
+                        let r = ui.selectable_label(i == *c as usize, crate::i18n::t(o));
+                        if r.clicked() && i != *c as usize {
+                            picked = Some(i);
+                        }
+                        options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
                     }
-                    options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
-                }
-            });
+                });
             elems.extend(options);
             let response = crate::widgets::accessible_name(r.response, label);
             elems.push((eid, response.rect, shown.to_string()));
@@ -578,7 +582,6 @@ pub fn duration_dialog(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let Some((_, _, max_frames)) = lookup(app, id) else { return false };
     let Some(seq) = app.session.active_sequence() else { return false };
     let (rate, drop_frame) = (seq.settings.frame_rate.sane(), seq.settings.drop_frame);
-    let accent = app.tokens.accent;
     let (mut keep, mut apply) = (true, false);
     let mut elems: Elems = Vec::new();
     egui::Window::new(tl!("Set Transition Duration"))
@@ -602,7 +605,7 @@ pub fn duration_dialog(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             // one row high: a right-to-left layout would otherwise take the window's whole height
             let row = egui::vec2(ui.available_width().max(220.0), ui.spacing().interact_size.y);
             ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let o = ui.add(egui::Button::new(RichText::new(tl!("OK")).color(egui::Color32::WHITE)).fill(accent));
+                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
                 apply |= o.clicked();
                 let c = ui.button(tl!("Cancel"));

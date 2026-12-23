@@ -385,24 +385,17 @@ fn button(app: &mut TomaApp, ui: &mut Ui, id: &str, label: &str, primary: bool) 
     r.clicked()
 }
 
-/// Premiere's "fieldset" group box: a 1-px rounded border with the title inset in the top edge.
+/// Related settings under their title, on a faint rounded fill.
 fn group(ui: &mut Ui, t: &Tokens, title: &str, add: impl FnOnce(&mut Ui)) {
-    ui.add_space(10.0);
-    let r = Frame::new()
-        .stroke(Stroke::new(1.0, t.field_border))
-        .corner_radius(CornerRadius::same(4))
-        .inner_margin(Margin { left: 14, right: 14, top: 16, bottom: 10 })
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.spacing_mut().item_spacing.y = 8.0;
-            add(ui);
-        });
-    let rect = r.response.rect;
-    let galley = ui.painter().layout_no_wrap(crate::i18n::t(title).to_string(), Tokens::ui(12.0), t.text_dim);
-    let pos = rect.left_top() + vec2(12.0, -galley.size().y / 2.0);
-    ui.painter().rect_filled(Rect::from_min_size(pos - vec2(4.0, 0.0), galley.size() + vec2(8.0, 0.0)), 0.0, t.panel_bg);
-    ui.painter().galley(pos, galley, t.text_dim);
-    ui.add_space(4.0);
+    ui.add_space(8.0);
+    ui.label(RichText::new(crate::i18n::t(title)).font(Tokens::medium(13.0)).color(t.text));
+    ui.add_space(2.0);
+    crate::widgets::group(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.spacing_mut().item_spacing.y = 8.0;
+        add(ui);
+    });
+    ui.add_space(6.0);
 }
 
 /// A right-aligned field label in the fixed label column. A label longer than the column (French,
@@ -438,6 +431,7 @@ fn combo(app: &mut TomaApp, ui: &mut Ui, key: &str, label: &str, current: &str, 
     let mut items: Vec<(String, Rect, String)> = Vec::new();
     // the current choice is cut to the box's width (the open list shows it whole)
     let r = nodalia_ui::ComboBox::from_id_salt(("settings", key))
+        .icon(crate::widgets::combo_chevron)
         .selected_text(RichText::new(crate::i18n::t(&shown)).size(12.5))
         .width(width.min(ui.available_width()))
         .truncate()
@@ -584,7 +578,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
                     } else {
                         ui.available_width().clamp(60.0, 220.0)
                     };
-                    let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut s).desired_width(width).hint_text(hint)), f.label);
+                    let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut s).desired_width(width).hint_text(hint)), f.label);
                     app.auto.add(&format!("settings.{}", f.key), r.rect, f.label);
                     if r.changed() {
                         put(&mut d.values, f.key, json!(s));
@@ -628,7 +622,7 @@ fn color_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, key: &str,
     let draft_id = egui::Id::unique(("settings-hex", key));
     let mut text = ui.data(|m| m.get_temp::<String>(draft_id)).unwrap_or_else(|| choice_text(get(&d.values, key)));
     let t = crate::widgets::accessible_name(
-        ui.add(egui::TextEdit::singleline(&mut text).desired_width(70.0).font(egui::TextStyle::Monospace)),
+        ui.add(crate::widgets::text_line(&mut text).desired_width(70.0).font(egui::TextStyle::Monospace)),
         format!("{label} hex"),
     );
     app.auto.add(&format!("settings.{key}.hex"), t.rect, label);
@@ -751,7 +745,7 @@ fn custom(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, name: &str) {
                         let nk = format!("labels.colors.{id}.name");
                         let mut name = choice_text(get(&d.values, &nk));
                         let r = crate::widgets::accessible_name(
-                            ui.add_sized(vec2(136.0, 22.0), egui::TextEdit::singleline(&mut name)),
+                            ui.add_sized(vec2(136.0, 22.0), crate::widgets::text_line(&mut name)),
                             format!("{} name", l.name()),
                         );
                         app.auto.add(&format!("settings.{nk}"), r.rect, l.name());
@@ -908,6 +902,8 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 ui.set_width(W - LIST_W - 60.0);
                 ui.set_height(BODY_H);
                 let page = egui::ScrollArea::vertical().id_salt(("settings-page", cat.id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
+                    // room for the scroll bar, which floats over the page
+                    ui.set_max_width(ui.available_width() - 14.0);
                     ui.spacing_mut().item_spacing.y = 6.0;
                     rows(app, ui, &mut d, cat.rows);
                     if !d.message.is_empty() {

@@ -280,7 +280,12 @@ fn row<R>(ui: &mut egui::Ui, label_w: f32, label: &str, enabled: bool, add: impl
 fn fixed_combo(ui: &mut egui::Ui, elems: &mut Elems, id: &str, value: &str, width: f32, hint: &str) {
     let r = ui
         .add_enabled_ui(false, |ui| {
-            nodalia_ui::ComboBox::from_id_salt(("seq-settings-fixed", id)).selected_text(t(value)).width(width).show_ui(ui, |_| {}).response
+            nodalia_ui::ComboBox::from_id_salt(("seq-settings-fixed", id))
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(t(value))
+                .width(width)
+                .show_ui(ui, |_| {})
+                .response
         })
         .inner
         .on_disabled_hover_text(t(hint));
@@ -295,8 +300,8 @@ fn fixed_value(ui: &mut egui::Ui, elems: &mut Elems, id: &str, value: &str) {
 
 fn section(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui)) {
     ui.add_space(6.0);
-    ui.label(egui::RichText::new(t(title)).strong());
-    ui.group(|ui| {
+    ui.label(egui::RichText::new(t(title)).font(crate::theme::Tokens::medium(13.0)));
+    crate::widgets::group(ui, |ui| {
         ui.set_width(ui.available_width());
         add(ui);
     });
@@ -310,7 +315,7 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
         .fold(0.0, f32::max);
     let list_w = 260.0;
     row(ui, label_w, "Sequence Name:", true, |ui| {
-        let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(list_w)), "Sequence Name");
+        let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(list_w)), "Sequence Name");
         elems.push(("sequenceSettings.name".into(), r.rect, d.name.clone()));
     });
     row(ui, label_w, "Editing Mode:", false, |ui| fixed_combo(ui, elems, "editingMode", "Custom", list_w, NOT_YET));
@@ -324,20 +329,25 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
         // no row limit of our own: the list grows to egui's popup limit (`Spacing::default_area_size`,
         // 400 px), so every rate up to 119.88 shows without scrolling (the default 200 px stopped
         // before 29.97)
-        let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-timebase").selected_text(&shown).width(list_w).height(f32::INFINITY).show_ui(ui, |ui| {
-            for (num, den) in choices {
-                let label = timebase_label(FrameRate { num, den });
-                let o = ui.selectable_label((d.fps_num, d.fps_den) == (num, den), &label);
-                // a new timebase starts on its usual timecode (drop-frame for the NTSC rates);
-                // picking the current one again keeps the Display Format chosen for it
-                if o.clicked() && (d.fps_num, d.fps_den) != (num, den) {
-                    d.fps_num = num;
-                    d.fps_den = den;
-                    d.drop_frame = FrameRate { num, den }.supports_drop_frame();
+        let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-timebase")
+            .icon(crate::widgets::combo_chevron)
+            .selected_text(&shown)
+            .width(list_w)
+            .height(f32::INFINITY)
+            .show_ui(ui, |ui| {
+                for (num, den) in choices {
+                    let label = timebase_label(FrameRate { num, den });
+                    let o = ui.selectable_label((d.fps_num, d.fps_den) == (num, den), &label);
+                    // a new timebase starts on its usual timecode (drop-frame for the NTSC rates);
+                    // picking the current one again keeps the Display Format chosen for it
+                    if o.clicked() && (d.fps_num, d.fps_den) != (num, den) {
+                        d.fps_num = num;
+                        d.fps_den = den;
+                        d.drop_frame = FrameRate { num, den }.supports_drop_frame();
+                    }
+                    elems.push((format!("sequenceSettings.timebase.option.{num}/{den}"), o.rect, label));
                 }
-                elems.push((format!("sequenceSettings.timebase.option.{num}/{den}"), o.rect, label));
-            }
-        });
+            });
         elems.push(("sequenceSettings.timebase".into(), resp.response.rect, shown));
     });
     section(ui, "Video", |ui| {
@@ -364,36 +374,44 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
             let chosen = if r.supports_drop_frame() { if d.drop_frame { "df" } else { "ndf" } } else { "tc" };
             let shown =
                 if film { t(d.display.label()).to_string() } else { formats.iter().find(|(id, _)| *id == chosen).map(|(_, l)| l.clone()).unwrap_or_default() };
-            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-video-display").selected_text(&shown).width(list_w).show_ui(ui, |ui| {
-                for (id, label) in &formats {
-                    let o = ui.selectable_label(!film && *id == chosen, label);
-                    if o.clicked() {
-                        d.drop_frame = *id == "df";
-                        d.display = TimeDisplay::Timecode;
+            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-video-display")
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(&shown)
+                .width(list_w)
+                .show_ui(ui, |ui| {
+                    for (id, label) in &formats {
+                        let o = ui.selectable_label(!film && *id == chosen, label);
+                        if o.clicked() {
+                            d.drop_frame = *id == "df";
+                            d.display = TimeDisplay::Timecode;
+                        }
+                        elems.push((format!("sequenceSettings.videoDisplay.option.{id}"), o.rect, label.clone()));
                     }
-                    elems.push((format!("sequenceSettings.videoDisplay.option.{id}"), o.rect, label.clone()));
-                }
-                for display in [TimeDisplay::Feet16, TimeDisplay::Feet35, TimeDisplay::Frames] {
-                    let label = t(display.label()).to_string();
-                    let o = ui.selectable_label(d.display == display, &label);
-                    if o.clicked() {
-                        d.display = display;
+                    for display in [TimeDisplay::Feet16, TimeDisplay::Feet35, TimeDisplay::Frames] {
+                        let label = t(display.label()).to_string();
+                        let o = ui.selectable_label(d.display == display, &label);
+                        if o.clicked() {
+                            d.display = display;
+                        }
+                        elems.push((format!("sequenceSettings.videoDisplay.option.{}", display.id()), o.rect, label));
                     }
-                    elems.push((format!("sequenceSettings.videoDisplay.option.{}", display.id()), o.rect, label));
-                }
-            });
+                });
             elems.push(("sequenceSettings.videoDisplay".into(), resp.response.rect, shown));
         });
     });
     section(ui, "Audio", |ui| {
         row(ui, label_w, "Channel Format:", true, |ui| {
             let shown = d.mix.clone();
-            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-mix").selected_text(t(&shown)).width(120.0).show_ui(ui, |ui| {
-                for m in MIXES {
-                    let o = ui.selectable_value(&mut d.mix, m.to_string(), t(m));
-                    elems.push((format!("sequenceSettings.channelFormat.option.{m}"), o.rect, m.to_string()));
-                }
-            });
+            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-mix")
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(t(&shown))
+                .width(120.0)
+                .show_ui(ui, |ui| {
+                    for m in MIXES {
+                        let o = ui.selectable_value(&mut d.mix, m.to_string(), t(m));
+                        elems.push((format!("sequenceSettings.channelFormat.option.{m}"), o.rect, m.to_string()));
+                    }
+                });
             elems.push(("sequenceSettings.channelFormat".into(), resp.response.rect, shown));
             ui.add_enabled(false, egui::Label::new(tl!("Number of Channels:")));
             let n = match d.mix.as_str() {
@@ -410,13 +428,17 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
                 rates.insert(0, d.sample_rate);
             }
             let shown = format!("{} Hz", d.sample_rate);
-            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-sample-rate").selected_text(&shown).width(list_w).show_ui(ui, |ui| {
-                for hz in rates {
-                    let label = format!("{hz} Hz");
-                    let o = ui.selectable_value(&mut d.sample_rate, hz, &label);
-                    elems.push((format!("sequenceSettings.sampleRate.option.{hz}"), o.rect, label));
-                }
-            });
+            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-sample-rate")
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(&shown)
+                .width(list_w)
+                .show_ui(ui, |ui| {
+                    for hz in rates {
+                        let label = format!("{hz} Hz");
+                        let o = ui.selectable_value(&mut d.sample_rate, hz, &label);
+                        elems.push((format!("sequenceSettings.sampleRate.option.{hz}"), o.rect, label));
+                    }
+                });
             elems.push(("sequenceSettings.sampleRate".into(), resp.response.rect, shown));
         });
         let shown = if audio_samples { "Audio Samples" } else { "Milliseconds" };
@@ -451,12 +473,16 @@ fn color(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, elems: &mut Elems) {
     let label_w = ui.painter().layout_no_wrap(tl!("Working Color Space:").to_string(), font, egui::Color32::WHITE).size().x;
     row(ui, label_w, "Working Color Space:", true, |ui| {
         let shown = WorkingSpace::parse(&d.working_space).map_or(d.working_space.clone(), |w| t(w.label()).to_string());
-        let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-working-space").selected_text(&shown).width(220.0).show_ui(ui, |ui| {
-            for w in WorkingSpace::ALL {
-                let o = ui.selectable_value(&mut d.working_space, w.id().to_string(), t(w.label()));
-                elems.push((format!("sequenceSettings.workingSpace.option.{}", w.id()), o.rect, w.label().to_string()));
-            }
-        });
+        let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-working-space")
+            .icon(crate::widgets::combo_chevron)
+            .selected_text(&shown)
+            .width(220.0)
+            .show_ui(ui, |ui| {
+                for w in WorkingSpace::ALL {
+                    let o = ui.selectable_value(&mut d.working_space, w.id().to_string(), t(w.label()));
+                    elems.push((format!("sequenceSettings.workingSpace.option.{}", w.id()), o.rect, w.label().to_string()));
+                }
+            });
         elems.push(("sequenceSettings.workingSpace".into(), resp.response.rect, shown));
     });
     ui.add_space(4.0);
@@ -492,7 +518,6 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
         (q.settings.clone(), name)
     };
     let audio_samples = app.session.project.settings.audio_display_samples;
-    let accent = app.tokens.accent;
     let mut d = app.ui.sequence_settings.clone();
     crate::widgets::revert_drag_on_escape(ctx, egui::Id::unique("sequence-settings-before-drag"), &mut d);
     let mut keep = true;
@@ -537,7 +562,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             });
             ui.add_space(10.0);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let o = ui.add(egui::Button::new(egui::RichText::new(tl!("OK")).color(egui::Color32::WHITE)).fill(accent));
+                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 elems.push(("sequenceSettings.ok".into(), o.rect, "OK".into()));
                 if o.clicked() {
                     apply = true;

@@ -309,9 +309,9 @@ fn marker_and_clip_aliases_resolve_to_the_same_unchanged_presets() {
         s.execute("markers.filterColors", json!({"color":alias,"visible":false})).unwrap();
         assert!(s.state.hidden_marker_colors.contains(&preset));
     }
-    assert_eq!(Label::Rose.rgb(), [0x80, 0x18, 0x36]);
-    assert_eq!(Label::Mango.rgb(), [0x80, 0x3f, 0x17]);
-    assert_eq!(Label::Teal.rgb(), [0x1f, 0x4d, 0x45]);
+    assert_eq!(Label::Rose.rgb(), [0x99, 0x43, 0x52]);
+    assert_eq!(Label::Mango.rgb(), [0x96, 0x4c, 0x20]);
+    assert_eq!(Label::Teal.rgb(), [0x27, 0x71, 0x65]);
 }
 
 #[test]

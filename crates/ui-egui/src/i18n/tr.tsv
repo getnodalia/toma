@@ -3863,3 +3863,7 @@
 	Includes work by other open-source authors (see NOTICE).	Diğer açık kaynak yazarlarının çalışmalarını içerir (bkz. NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT VEYA Apache-2.0. Açık kaynak, telemetri yok.
 	Part of the Nodalia suite of open creative tools.	Açık yaratıcı araçlardan oluşan Nodalia paketinin bir parçası.
+	Hardware Encoding	Donanım kodlaması
+	Use the hardware encoder when available	Kullanılabildiğinde donanım kodlayıcısını kullan
+	Audio hardware: the default output device cannot be opened; using '{device}'	Ses donanımı: varsayılan çıkış aygıtı açılamıyor; '{device}' kullanılıyor
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Ses çıkış aygıtı bulunamadı: ses olmadan oynatılıyor (Ayarlar > Ses Donanımı bölümüne bakın)

@@ -158,13 +158,13 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.end_row();
         });
         ui.add_space(8.0);
-        ui.horizontal(|ui| {
+        crate::widgets::dialog_buttons(ui, |ui| {
             let c = ui.button(tl!("Cancel"));
             elems.push((format!("{p}.cancel"), c.rect, "Cancel".into()));
             if c.clicked() {
                 close = true;
             }
-            let o = ui.add(egui::Button::new(egui::RichText::new(tl!("OK")).color(egui::Color32::WHITE)).fill(app.tokens.accent));
+            let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
             elems.push((format!("{p}.ok"), o.rect, "OK".into()));
             if o.clicked() {
                 apply = true;

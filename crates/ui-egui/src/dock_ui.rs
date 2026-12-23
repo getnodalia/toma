@@ -278,12 +278,19 @@ impl TomaApp {
         let FilmContent { seq_actions, mut menu, seq_menu_viewport, bodies, restore_workspace, .. } = content;
         // Nodalia's islands: each docked group, its tab strip included, with rounded corners
         // cut into the window colour around it. Floating windows keep their own frames.
-        for (_, r, layer) in &bodies {
+        for (panel, r, layer) in &bodies {
             let group = Rect::from_min_max(egui::pos2(r.min.x, r.min.y - t.tab_h), r.max);
             if body.expand(1.0).contains_rect(group) && layer.order == child.layer_id().order {
-                crate::theme::round_island_corners(&ctx.layer_painter(*layer).with_clip_rect(body), &t, group);
+                let painter = ctx.layer_painter(*layer).with_clip_rect(body);
+                crate::theme::round_island_corners(&painter, &t, group);
+                // The focused panel's island takes a quiet accent edge that follows its corners,
+                // painted after the bodies so nothing in them hides it (#1075).
+                if self.ui.focused == *panel {
+                    painter.rect_stroke(group, t.radius, Stroke::new(1.0, t.focus), StrokeKind::Inside);
+                }
             }
         }
+        self.paint_tab_pills(&ctx, &child, body, &t);
         ctx.data_mut(|data| data.insert_temp(bodies_id(), bodies));
         if let Some(panel) = output.focused {
             self.ui.focused = panel;
@@ -359,6 +366,38 @@ impl TomaApp {
         let hits = DockArea::<PanelKind>::hit_rects(&ctx, area_id());
         self.register_dock_hits(&hits);
         panels::panel_menu_popup(self, ui);
+    }
+
+    /// The shown tab of each docked group as a filled pill, and a fainter one under the pointer:
+    /// nodalia-ui fills whole tabs with square corners, and on an island that is one colour with
+    /// its tab strip that leaves nothing to tell the shown tab by.
+    fn paint_tab_pills(&self, ctx: &egui::Context, ui: &egui::Ui, body: Rect, t: &Tokens) {
+        let hits = DockArea::<PanelKind>::hit_rects(ctx, area_id());
+        let pointer = ui.input(|i| i.pointer.hover_pos()).filter(|pos| ctx.layer_id_at(*pos).is_none_or(|layer| layer == ui.layer_id()));
+        let painter = ui.painter().with_clip_rect(body);
+        for (hit, rect) in &hits {
+            let Hit::Tab(panel) = hit else { continue };
+            if !self.ui.dock.is_docked(*panel) || !body.contains_rect(*rect) {
+                continue;
+            }
+            let shown = self.ui.dock.is_visible(*panel);
+            if !shown && !pointer.is_some_and(|pos| rect.contains(pos)) {
+                continue;
+            }
+            let pill = rect.shrink2(vec2(2.0, 4.0));
+            // inset by a point: the focused island's edge runs along the strip
+            painter.rect_filled(rect.shrink(1.0), 0.0, t.panel_bg);
+            painter.rect_filled(pill, 7.0, if shown { t.pressed } else { t.hover });
+            let name = match panel {
+                PanelKind::Timeline if self.session.state.open_sequences.is_empty() => SeqTabs::default().label(),
+                PanelKind::AudioMeters => tl!("Audio").to_string(),
+                _ => crate::i18n::t(panel.title()).to_string(),
+            };
+            let mut job = egui::text::LayoutJob::simple_singleline(name, Tokens::ui(12.0), t.tab_text_active);
+            job.wrap = egui::text::TextWrapping::truncate_at_width((rect.width() - 24.0).max(0.0));
+            let galley = painter.layout_job(job);
+            painter.galley(egui::pos2(rect.left() + 12.0, rect.center().y - galley.size().y / 2.0), galley, t.tab_text_active);
+        }
     }
 
     /// The Timeline's tabs stand for its open sequences: a close from the dock area (a tab's
@@ -467,6 +506,10 @@ fn dock_style(ui: &egui::Ui, t: &Tokens) -> DockStyle {
     style.background = t.panel_bg;
     style.tab_background = t.tab_bg;
     style.active_background = t.panel_bg;
+    // names read whole; the tabs with no room go to the "…" list instead of being cut short
+    style.min_tab_width = 150.0;
+    // the empty end of a tab strip moves the group; the meters' column has only this much to spare
+    style.drag_bar_width = 24.0;
     style.floating_background = t.panel_bg;
     style.text = t.tab_text_active;
     style.inactive_text = t.tab_text;
@@ -494,7 +537,6 @@ struct FilmContent<'a> {
 
 impl DockContent<PanelKind> for FilmContent<'_> {
     fn body(&mut self, ui: &mut egui::Ui, panel: &PanelKind) {
-        let t = self.tokens;
         let frame = ui.max_rect();
         let rect = frame;
         self.bodies.push((*panel, rect, ui.layer_id()));
@@ -514,10 +556,6 @@ impl DockContent<PanelKind> for FilmContent<'_> {
         self.app.auto.viewport = egui::ViewportId::ROOT;
         // The body fills its frame; allocating it lets a floated panel take its full size.
         ui.allocate_rect(ui.max_rect(), Sense::hover());
-        // Painted after the body so child backgrounds cannot hide the focus outline (#1075).
-        if self.app.ui.focused == *panel {
-            ui.painter().rect_stroke(frame, 0.0, Stroke::new(1.0, t.focus), StrokeKind::Inside);
-        }
     }
 
     /// A native floating window drew its last body: its end-of-pass IME check, for the Program
@@ -545,9 +583,14 @@ impl DockContent<PanelKind> for FilmContent<'_> {
         }
     }
 
-    /// With no sequence open, the Timeline's tab says so.
+    /// With no sequence open, the Timeline's tab says so. The meters stand in a column too narrow
+    /// for their full name, which would leave only "…" there.
     fn label(&mut self, _ui: &egui::Ui, panel: &PanelKind, logical: &str, _font: &egui::FontId, _color: egui::Color32) -> egui::WidgetText {
-        if *panel == PanelKind::Timeline && self.seqs.open.is_empty() { self.seqs.label().into() } else { logical.into() }
+        match panel {
+            PanelKind::Timeline if self.seqs.open.is_empty() => self.seqs.label().into(),
+            PanelKind::AudioMeters => tl!("Audio").into(),
+            _ => logical.into(),
+        }
     }
 
     /// Toma's own panel items head a tab's context menu, as in its ≡ menu; nodalia-ui adds
