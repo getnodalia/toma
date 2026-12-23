@@ -50,6 +50,7 @@ mod graphics_ui;
 mod hot_number_ui;
 mod interchange_export_ui;
 mod interface_zoom_ui;
+mod island_corners;
 mod keyboard_ui;
 mod keyframes_ui;
 mod links_ui;

@@ -203,7 +203,13 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     c.add_space(12.0);
     let mut seq = prefs.import_as_image_sequence;
-    let r = c.checkbox(&mut seq, tl!("Import as Image Sequence"));
+    // a long name is cut with an ellipsis (hover shows it whole) rather than sliced by the edge
+    let r = c
+        .scope(|ui| {
+            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+            ui.checkbox(&mut seq, tl!("Import as Image Sequence")).on_hover_text(tl!("Import as Image Sequence"))
+        })
+        .inner;
     app.auto.add("mediaBrowser.importAsImageSequence", r.rect, "Import as Image Sequence");
     if r.changed() {
         exec(app, &ctx, "mediaBrowser.settings", json!({"importAsImageSequence": seq}));
