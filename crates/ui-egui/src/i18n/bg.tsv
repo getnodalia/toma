@@ -3843,5 +3843,9 @@
 	Includes work by other open-source authors (see NOTICE).	Включва работа на други автори с отворен код (вижте NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Отворен код, без телеметрия.
 	Part of the Nodalia suite of open creative tools.	Част от пакета Nodalia с отворени творчески инструменти.
+	Hardware Encoding	Хардуерно кодиране
+	Use the hardware encoder when available	Използване на хардуерния кодер, когато е наличен
+	Audio hardware: the default output device cannot be opened; using '{device}'	Аудиохардуер: изходното устройство по подразбиране не може да се отвори; използва се '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Няма намерено изходно аудиоустройство: възпроизвеждане без звук (проверете Настройки > Аудио хардуер)
 	Show thumbnails of recent files	Показване на миниатюри на последните файлове
 	Clear thumbnail cache	Изчистване на кеша с миниатюри

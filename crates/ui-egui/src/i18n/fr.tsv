@@ -3879,5 +3879,9 @@
 	Includes work by other open-source authors (see NOTICE).	Inclut des travaux d'autres auteurs open source (voir NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Open source, sans télémétrie.
 	Part of the Nodalia suite of open creative tools.	Fait partie de la suite Nodalia d'outils créatifs ouverts.
+	Hardware Encoding	Encodage matériel
+	Use the hardware encoder when available	Utiliser l’encodeur matériel s’il est disponible
+	Audio hardware: the default output device cannot be opened; using '{device}'	Matériel audio : impossible d’ouvrir le périphérique de sortie par défaut ; utilisation de '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Aucun périphérique de sortie audio trouvé : lecture sans son (voir Réglages > Matériel audio)
 	Show thumbnails of recent files	Afficher les miniatures des fichiers récents
 	Clear thumbnail cache	Vider le cache des miniatures

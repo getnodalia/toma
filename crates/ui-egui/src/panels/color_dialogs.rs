@@ -47,10 +47,10 @@ fn radio(app: &mut TomaApp, ui: &mut egui::Ui, id: &str, selected: bool, label: 
 fn buttons(app: &mut TomaApp, ui: &mut egui::Ui) -> (bool, bool) {
     let mut out = (false, false);
     ui.add_space(6.0);
-    ui.horizontal(|ui| {
+    crate::widgets::dialog_buttons(ui, |ui| {
         let c = ui.button(tl!("Cancel"));
         app.auto.add("colorDialog.cancel", c.rect, "Cancel");
-        let o = ui.button(tl!("OK"));
+        let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
         app.auto.add("colorDialog.ok", o.rect, "OK");
         out = (o.clicked(), c.clicked());
     });

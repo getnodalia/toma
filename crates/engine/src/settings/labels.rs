@@ -111,7 +111,8 @@ impl LabelPrefs {
     pub(crate) fn sanitize_labels(&mut self) {
         for l in Label::ALL {
             let c = self.colors.entry(label_id(l)).or_insert_with(|| default_label_color(l));
-            if parse_hex(&c.color).is_none() {
+            // a colour the person never changed follows the default palette
+            if parse_hex(&c.color).is_none_or(|rgb| rgb == l.former_rgb()) {
                 c.color = hex(l.rgb());
             }
             c.name = c.name.chars().take(64).collect();

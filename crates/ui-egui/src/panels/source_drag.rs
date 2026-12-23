@@ -46,7 +46,7 @@ pub fn controls(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect) {
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, label));
         let t = app.tokens;
         if response.hovered() || response.dragged() {
-            ui.painter().rect_filled(rect, 2.0, t.hover);
+            ui.painter().rect_filled(rect, t.radius_sm, t.hover);
         }
         let color = if !enabled {
             t.text_faint

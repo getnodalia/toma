@@ -54,7 +54,7 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         None => {}
     }
     app.auto.add("timeline.timecode", tc_rect, &tc);
-    // toolbar: 30 × 30 buttons, "on" = #4b4b4b fill
+    // toolbar: 28 pt buttons 30 apart, filled when on
     let mut x = rect.min.x + 12.0;
     let y = rect.min.y + 26.0;
     let toggles: [(Icon, &str, bool, bool, &str); 6] = [
@@ -70,9 +70,9 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         let resp = ui.interact(r, egui::Id::unique(("tl-toggle", key)), Sense::click()).on_hover_text(tip);
         app.auto.add(&format!("timeline.toggle.{key}"), r, tip);
         if toggle && on {
-            p.rect_filled(r, 4.0, t.pressed);
+            p.rect_filled(r, t.radius_sm, t.pressed);
         } else if resp.hovered() {
-            p.rect_filled(r, 4.0, t.hover);
+            p.rect_filled(r, t.radius_sm, t.hover);
         }
         icons::paint(&p, r.shrink(7.0), icon, if toggle && on { t.text } else { t.text_dim });
         if resp.clicked() {
@@ -99,17 +99,18 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
     if seq.mark_in.is_some() || seq.mark_out.is_some() {
         let a = layout.x_of(seq.mark_in.unwrap_or(Tick::ZERO));
         let b = layout.x_of(seq.mark_out.map(|o| o + rate.frame_duration()).unwrap_or(seq.duration()));
-        clip.rect_filled(Rect::from_min_max(pos2(a, label_y + 7.0), pos2(b, tick_base)), 0.0, Color32::from_rgb(0x5c, 0x5c, 0x5c));
+        clip.rect_filled(Rect::from_min_max(pos2(a, label_y + 7.0), pos2(b, tick_base)), 3.0, t.accent.gamma_multiply(0.28));
     }
     // split points: a short bracket with a V or A tag (video above, audio below)
     let sp = seq.split;
+    let ink = t.text;
     for (t, is_in, tag, low) in
         [(sp.video_in, true, "V", false), (sp.video_out, false, "V", false), (sp.audio_in, true, "A", true), (sp.audio_out, false, "A", true)]
     {
         let Some(t) = t else { continue };
         let x = layout.x_of(if is_in { t } else { t + rate.frame_duration() });
         let y0 = if low { tick_base - 7.0 } else { label_y + 7.0 };
-        let col = Color32::from_rgb(0xd0, 0xd0, 0xd0);
+        let col = ink;
         let dx = if is_in { 4.0 } else { -4.0 };
         clip.line_segment([pos2(x, y0), pos2(x, y0 + 7.0)], Stroke::new(1.5, col));
         clip.line_segment([pos2(x, y0), pos2(x + dx, y0)], Stroke::new(1.5, col));
@@ -125,7 +126,10 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         let x = layout.x_of(rate.tick_of(f));
         let major = f % label_step == 0;
         let h = if major { 10.0 } else { 4.0 };
-        clip.line_segment([pos2(x, tick_base - h), pos2(x, tick_base)], Stroke::new(1.0, t.tl_ruler_tick));
+        clip.line_segment(
+            [pos2(x, tick_base - h), pos2(x, tick_base)],
+            Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }),
+        );
         if major {
             let label = format_time(rate.tick_of(f), rate, seq.settings.drop_frame, seq.settings.display, 48000);
             clip.text(pos2(x + 1.0, label_y), Align2::CENTER_CENTER, label, Tokens::ui(11.0), t.tl_ruler_text);

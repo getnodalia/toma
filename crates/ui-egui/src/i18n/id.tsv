@@ -3874,5 +3874,9 @@
 	Includes work by other open-source authors (see NOTICE).	Mencakup karya penulis sumber terbuka lainnya (lihat NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Sumber terbuka, tanpa telemetri.
 	Part of the Nodalia suite of open creative tools.	Bagian dari rangkaian alat kreatif terbuka Nodalia.
+	Hardware Encoding	Enkode perangkat keras
+	Use the hardware encoder when available	Gunakan enkoder perangkat keras bila tersedia
+	Audio hardware: the default output device cannot be opened; using '{device}'	Perangkat keras audio: perangkat keluaran bawaan tidak dapat dibuka; memakai '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Tidak ada perangkat keluaran audio: diputar tanpa suara (periksa Pengaturan > Perangkat Keras Audio)
 	Show thumbnails of recent files	Tampilkan gambar mini file terbaru
 	Clear thumbnail cache	Bersihkan cache gambar mini

@@ -142,7 +142,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     // one bar per channel of the Mix (2, or 6 for a 5.1 Mix)
     let nch = app.session.active_sequence().map(|q| toma_render::mixer::width_of(q.settings.audio_master)).unwrap_or(2);
     let names = toma_audio_dsp::channels::Layout::from_channels(nch).names();
-    // Premiere: black meter area, scale 0 … −57 dB in 3 dB steps on the right, "dB" at the foot.
+    // Each bar in its own well, scale 0 … −57 dB in 3 dB steps on the right, "dB" at the foot.
     // Loudness readout (BS.1770 / EBU R128) under the bars.
     let parts = parts(rect, names, |text, font| ui.painter().layout_no_wrap(text.to_string(), font, t.text).size());
     let area = parts.area;
@@ -150,7 +150,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let (m, s, i, tp) = app.loudness.as_ref().map_or((f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY), |(l, _)| {
             (l.momentary(), l.short_term(), l.integrated(), l.true_peak_dbtp())
         });
-        ui.painter().rect_filled(lr, 2.0, t.meter_readout_bg);
+        ui.painter().rect_filled(lr, t.radius_sm, t.field_bg);
         let rows = [("M", lufs_text(m)), ("S", lufs_text(s)), ("I", lufs_text(i)), ("TP", lufs_text(tp))];
         for (k, (label, val)) in rows.iter().enumerate() {
             let y = lr.min.y + 8.0 + k as f32 * 14.0;
@@ -172,10 +172,10 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         }
         app.auto.add("audioMeters.loudness", lr, &format!("M {} S {} I {} LUFS TP {} dBTP", lufs_text(m), lufs_text(s), lufs_text(i), lufs_text(tp)));
     }
-    ui.painter().rect_filled(Rect::from_min_max(pos2(rect.min.x + 4.0, rect.min.y + 4.0), pos2(rect.max.x - 4.0, area.max.y + 4.0)), 0.0, t.meter_bg);
     let (w, pitch) = bar_pitch(area, names.len());
     for (c, name) in names.iter().enumerate() {
         let r = Rect::from_min_size(pos2(area.min.x + c as f32 * pitch, area.min.y), vec2(w, area.height()));
+        ui.painter().rect_filled(r, 4.0, t.field_bg);
         let m = st.get(c).copied().unwrap_or([-90.0; 2]);
         crate::widgets::meter_bar(ui.painter(), r, m[0], m[1], &t);
         app.auto.add(&format!("audioMeters.channel.{name}"), r, &format!("{name} {:.1} dB", m[0]));

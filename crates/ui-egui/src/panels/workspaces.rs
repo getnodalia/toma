@@ -194,11 +194,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         let r = ui.text_edit_singleline(name);
                         push("workspaces.save.name", &r, "Name");
                     });
-                    ui.horizontal(|ui| {
+                    crate::widgets::dialog_buttons(ui, |ui| {
                         let r = ui.button(tl!("Cancel"));
                         push("workspaces.save.cancel", &r, "Cancel");
                         close |= r.clicked();
-                        let r = ui.button(tl!("OK"));
+                        let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                         push("workspaces.save.ok", &r, "OK");
                         if r.clicked() {
                             act = Some(("window.workspace.saveAs", json!({"name": name.clone()})));
@@ -219,7 +219,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                     let own = sel.as_deref().is_some_and(|s| !is_builtin(s));
                     ui.horizontal(|ui| {
                         ui.label(tl!("Name:"));
-                        let r = crate::widgets::accessible_name(ui.add_enabled(own, egui::TextEdit::singleline(name)), "Name");
+                        let r = crate::widgets::accessible_name(ui.add_enabled(own, crate::widgets::text_line(name)), "Name");
                         push("workspaces.edit.name", &r, "Name");
                         let r = ui.add_enabled(own && sel.as_deref() != Some(name.trim()), egui::Button::new(tl!("Rename")));
                         push("workspaces.edit.rename", &r, "Rename");

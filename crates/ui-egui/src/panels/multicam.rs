@@ -103,7 +103,6 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     };
     let mut elems: Elems = Vec::new();
     let mut action: Option<&str> = None;
-    let accent = app.tokens.accent;
     let names: Vec<String> = d.items.iter().filter_map(|i| app.session.project.item(ItemId(*i)).map(|it| it.name.clone())).collect();
     egui::Window::new(title)
         // NDL: its own header (the title and the round close button) instead of egui's title bar.
@@ -121,7 +120,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             if pre != "sync" {
                 ui.horizontal(|ui| {
                     ui.label(if pre == "merge" { tl!("Clip Name:") } else { tl!("Sequence Name:") });
-                    let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(300.0)), "Sequence Name");
+                    let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(300.0)), "Sequence Name");
                     push(&mut elems, format!("{pre}.name"), &r, "name");
                 });
                 ui.label(RichText::new(tlf!("{n} clip(s): {names}", n = names.len(), names = names.join(", "))).weak().small());
@@ -130,7 +129,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 let n = app.session.state.selection.len();
                 ui.label(RichText::new(tlf!("{n} clip(s) selected; the clip on the reference track stays put.", n)).weak().small());
             }
-            ui.group(|ui| {
+            crate::widgets::group(ui, |ui| {
                 ui.set_min_width(400.0);
                 ui.label(RichText::new(tl!("Synchronize Point")).strong());
                 for (m, label) in methods() {
@@ -149,7 +148,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                                 let r = crate::widgets::accessible_name(
                                     ui.add_enabled(
                                         d.method == "marker",
-                                        egui::TextEdit::singleline(&mut d.marker).hint_text(tl!("first marker")).desired_width(140.0),
+                                        crate::widgets::text_line(&mut d.marker).hint_text(tl!("first marker")).desired_width(140.0),
                                     ),
                                     "first marker",
                                 );
@@ -170,7 +169,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Reference track:"));
                         let r = crate::widgets::accessible_name(
-                            ui.add(egui::TextEdit::singleline(&mut d.track).hint_text(tl!("lowest (V1…)")).desired_width(90.0)),
+                            ui.add(crate::widgets::text_line(&mut d.track).hint_text(tl!("lowest (V1…)")).desired_width(90.0)),
                             "Reference track",
                         );
                         push(&mut elems, "sync.track", &r, "reference track");
@@ -181,7 +180,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                     push(&mut elems, "merge.removeVideoAudio", &r, "Remove Audio from AV Clip");
                 }
                 _ => {
-                    ui.group(|ui| {
+                    crate::widgets::group(ui, |ui| {
                         ui.set_min_width(400.0);
                         ui.label(RichText::new(tl!("Audio")).strong());
                         ui.horizontal(|ui| {
@@ -212,13 +211,13 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
             }
             ui.add_space(6.0);
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let r = ui.button(tl!("Cancel"));
                 push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
                 if r.clicked() {
                     action = Some("cancel");
                 }
-                let r = ui.add(egui::Button::new(RichText::new(tl!("OK")).color(Color32::WHITE)).fill(accent));
+                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 push(&mut elems, format!("{pre}.ok"), &r, "OK");
                 if r.clicked() {
                     action = Some("ok");
@@ -401,7 +400,7 @@ pub fn grid(app: &mut TomaApp, ui: &mut egui::Ui, area: Rect) {
             } else {
                 tl!("Next page")
             });
-            ui.painter().rect_filled(r, 3.0, if resp.hovered() && enabled { t.hover } else { t.field_bg });
+            ui.painter().rect_filled(r, t.radius_sm, if resp.hovered() && enabled { t.hover } else { t.field_bg });
             ui.painter().text(r.center(), Align2::CENTER_CENTER, label, Tokens::ui(10.0), if enabled { t.text } else { t.text_faint });
             app.auto.add(&format!("program.multicam.{id}"), r, label);
             if resp.clicked() && enabled {
@@ -498,7 +497,7 @@ pub fn show_edit_cameras(app: &mut TomaApp, ctx: &egui::Context) {
                         elems.push((format!("editCameras.thumb.{a}"), tr, format!("Camera {}", a + 1)));
                         ui.label(format!("{}", a + 1));
                         let r = crate::widgets::accessible_name(
-                            ui.add(egui::TextEdit::singleline(&mut d.names[a]).desired_width(180.0)),
+                            ui.add(crate::widgets::text_line(&mut d.names[a]).desired_width(180.0)),
                             format!("Camera {}", a + 1),
                         );
                         push(&mut elems, format!("editCameras.name.{a}"), &r, "Camera name");
@@ -506,13 +505,13 @@ pub fn show_edit_cameras(app: &mut TomaApp, ctx: &egui::Context) {
                 }
             });
             ui.add_space(6.0);
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let r = ui.button(tl!("Cancel"));
                 push(&mut elems, "editCameras.cancel", &r, "Cancel");
                 if r.clicked() {
                     action = Some("cancel");
                 }
-                let r = ui.add(egui::Button::new(RichText::new(tl!("OK")).color(Color32::WHITE)).fill(tokens.accent));
+                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &tokens));
                 push(&mut elems, "editCameras.ok", &r, "OK");
                 if r.clicked() {
                     action = Some("ok");

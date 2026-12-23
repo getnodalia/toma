@@ -213,10 +213,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let head = Rect::from_min_size(rect.min + vec2(8.0, 4.0), vec2(split - rect.min.x - 12.0, 24.0));
     // Premiere: two pill tabs — "Source · clip" and "Sequence · clip" (active)
     let pill = |ui: &mut egui::Ui, r: Rect, text: &str, active: bool| {
-        ui.painter().rect_filled(r, 4.0, if active { t.pill_active_bg } else { t.panel_bg });
-        if !active {
-            ui.painter().rect_stroke(r, 4.0, Stroke::new(1.0, t.separator), egui::StrokeKind::Inside);
-        }
+        ui.painter().rect_filled(r, t.radius_sm, if active { t.pill_active_bg } else { t.field_bg });
         let cp = ui.painter().with_clip_rect(r.shrink(2.0));
         cp.text(pos2(r.min.x + 8.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), if active { t.text } else { t.text_dim });
     };
@@ -458,7 +455,7 @@ fn custom_setup_row(app: &mut TomaApp, ui: &mut egui::Ui, body: Rect, lane: &Rec
     ui.painter().text(pos2(r.min.x + 42.0, r.center().y), Align2::LEFT_CENTER, tl!("Custom Setup"), Tokens::ui(12.0), t.text_dim);
     let br = Rect::from_min_size(pos2(r.min.x + 160.0, r.min.y + 2.0), vec2(60.0, ROW_H - 4.0));
     let resp = ui.interact(br, egui::Id::unique(("fx-custom-setup", clip.0, idx)), Sense::click());
-    ui.painter().rect_filled(br, 3.0, if resp.hovered() { t.hover } else { t.field_bg });
+    ui.painter().rect_filled(br, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
     ui.painter().text(br.center(), Align2::CENTER_CENTER, tl!("Edit…"), Tokens::ui(11.5), t.text);
     app.auto.add(&format!("effectControls.effect.{effect}.edit"), br, "Edit…");
     if resp.clicked() {
@@ -836,13 +833,17 @@ fn param_value_widget(
             fit_to_row(vui);
             // (narrower when the effect list is narrow, so it stays left of the divider)
             let w = vui.available_width().min(130.0);
-            let combo = nodalia_ui::ComboBox::from_id_salt(id).selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o))).width(w).show_ui(vui, |ui| {
-                for (i, o) in opts.iter().enumerate() {
-                    if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
-                        set = Some(json!(i));
+            let combo = nodalia_ui::ComboBox::from_id_salt(id)
+                .icon(crate::widgets::combo_chevron)
+                .selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o)))
+                .width(w)
+                .show_ui(vui, |ui| {
+                    for (i, o) in opts.iter().enumerate() {
+                        if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
+                            set = Some(json!(i));
+                        }
                     }
-                }
-            });
+                });
             crate::widgets::accessible_name(combo.response, crate::i18n::t(pd.label));
         }
         (ParamKind::Color, ParamValue::Color(c)) => {
@@ -875,7 +876,8 @@ fn param_value_widget(
             // as the hex field in Settings ▸ Appearance.
             let hex_id = id.with("hex");
             let mut text = vui.data(|m| m.get_temp::<String>(hex_id)).unwrap_or_else(|| toma_color::to_hex([c[0], c[1], c[2], 1.0]));
-            let h = vui.add(egui::TextEdit::singleline(&mut text).desired_width(70.0).font(egui::TextStyle::Monospace));
+            let h =
+                vui.add(crate::widgets::text_line(&mut text).desired_width((vui.available_width() - 8.0).clamp(24.0, 70.0)).font(egui::TextStyle::Monospace));
             app.auto.add(&format!("effectControls.{}.{}.hex", e.effect, pkey), h.rect, "Hex");
             if h.has_focus() {
                 vui.data_mut(|m| m.insert_temp(hex_id, text.clone()));
@@ -905,7 +907,7 @@ fn param_value_widget(
             let w = 150.0_f32.min(vui.available_width()).max(40.0);
             let prefix = format!("effectControls.text.{}.{}.option", idx, pd.id);
             let combo = if pd.id == "font" {
-                nodalia_ui::ComboBox::from_id_salt(salt).selected_text(current).width(w).height(400.0).show_ui(vui, |ui| {
+                nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(current).width(w).height(400.0).show_ui(vui, |ui| {
                     for (f, _) in &fams {
                         let r = ui.selectable_label(f == current, f);
                         app.auto.add(&format!("{prefix}.{f}"), r.rect, f);
@@ -926,7 +928,7 @@ fn param_value_widget(
                         styles.push(extra);
                     }
                 }
-                nodalia_ui::ComboBox::from_id_salt(salt).selected_text(current).width(w).show_ui(vui, |ui| {
+                nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(current).width(w).show_ui(vui, |ui| {
                     for st in styles {
                         let r = ui.selectable_label(st == current, st);
                         app.auto.add(&format!("{prefix}.{st}"), r.rect, st);
@@ -942,7 +944,7 @@ fn param_value_widget(
         (ParamKind::Text, ParamValue::Text(s)) if !pd.id.ends_with("_lut") => {
             // edited in a buffer; committed (one undo step) when the field loses focus
             let mut buf = vui.data_mut(|d| d.get_temp::<String>(id)).unwrap_or_else(|| s.clone());
-            let r = crate::widgets::accessible_name(vui.add(egui::TextEdit::singleline(&mut buf).desired_width(160.0)), crate::i18n::t(pd.label));
+            let r = crate::widgets::accessible_name(vui.add(crate::widgets::text_line(&mut buf).desired_width(160.0)), crate::i18n::t(pd.label));
             app.auto.add(&format!("effectControls.text.{}.{}", idx, pd.id), r.rect, pd.label);
             crate::widgets::select_all_on_focus(vui, &r, &buf);
             if r.lost_focus() {
@@ -960,7 +962,8 @@ fn param_value_widget(
         (ParamKind::Text, ParamValue::Text(cur)) => {
             let input = pd.id == "input_lut";
             let auto_id = format!("effectControls.{}.{}", e.effect, pkey);
-            let (rect, pick) = crate::panels::lumetri::lut_menu(vui, app, ("fx-lut", clip.0, idx, pkey), cur, input, 160.0, &auto_id);
+            let (rect, pick) =
+                crate::panels::lumetri::lut_menu(vui, app, ("fx-lut", clip.0, idx, pkey), cur, input, vui.available_width().min(160.0), &auto_id);
             app.auto.add(&auto_id, rect, pd.label);
             match pick {
                 Some(crate::panels::lumetri::LutPick::Lut(r)) => set = Some(json!(r)),
@@ -1324,8 +1327,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         // speed footer
         bui.add_space(12.0);
         let (br, bresp) = bui.allocate_exact_size(vec2(118.0, 26.0), Sense::click());
-        bui.painter().rect_filled(br, 4.0, if bresp.hovered() { t.hover } else { t.panel_bg });
-        bui.painter().rect_stroke(br, 4.0, Stroke::new(1.0, t.separator), egui::StrokeKind::Inside);
+        bui.painter().rect_filled(br, t.radius_sm, if bresp.hovered() { t.hover } else { t.field_bg });
         bui.painter().text(br.center(), Align2::CENTER_CENTER, tlf!("Speed {n}%", n = format!("{:.0}", it.speed * 100.0)), Tokens::ui(12.0), t.text);
         app.auto.add("properties.speed", br, "Speed");
         open_speed = bresp.clicked();

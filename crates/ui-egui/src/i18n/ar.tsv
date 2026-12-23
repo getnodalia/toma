@@ -3843,5 +3843,9 @@
 	Includes work by other open-source authors (see NOTICE).	يتضمن أعمالًا لمؤلفين آخرين مفتوحي المصدر (راجع NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. مفتوح المصدر، بلا تتبع.
 	Part of the Nodalia suite of open creative tools.	جزء من مجموعة Nodalia للأدوات الإبداعية المفتوحة.
+	Hardware Encoding	الترميز بالعتاد
+	Use the hardware encoder when available	استخدام مُرمِّز العتاد عند توفره
+	Audio hardware: the default output device cannot be opened; using '{device}'	عتاد الصوت: تعذّر فتح جهاز الإخراج الافتراضي؛ يُستخدم '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	لم يُعثر على جهاز إخراج صوت: التشغيل دون صوت (راجع الإعدادات > عتاد الصوت)
 	Show thumbnails of recent files	إظهار الصور المصغرة للملفات الأخيرة
 	Clear thumbnail cache	مسح ذاكرة التخزين المؤقت للصور المصغرة

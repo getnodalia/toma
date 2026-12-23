@@ -202,11 +202,11 @@ pub fn history_dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                 close = true;
             }
             ui.label(tl!("Delete the dimmed actions after the current state? They cannot be redone."));
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let r = ui.button(tl!("Cancel"));
                 app.auto.add("history.deleteRedoable.cancel", r.rect, "Cancel");
                 close |= r.clicked();
-                let r = ui.button(tl!("OK"));
+                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 app.auto.add("history.deleteRedoable.ok", r.rect, "OK");
                 if r.clicked() {
                     if let Err(e) = app.session.execute("history.deleteRedoable", serde_json::json!({})) {

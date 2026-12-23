@@ -100,7 +100,7 @@ pub fn show_failed(app: &mut crate::TomaApp, ctx: &egui::Context) {
             ui.label(tl!("Open this address in your browser yourself:"));
             ui.horizontal(|ui| {
                 let mut text = link.url.as_str();
-                let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut text).desired_width(340.0)), "Link address");
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut text).desired_width(340.0)), "Link address");
                 elems.push(("failedLink.url", r.rect, link.url.clone()));
                 let c = ui.button(tl!("Copy"));
                 elems.push(("failedLink.copy", c.rect, "Copy".into()));

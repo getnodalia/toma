@@ -75,6 +75,13 @@ fn main_menu(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let look = t.creator();
+    // In light the tabs' own fill is the window's colour: the chosen mode is an island's white in
+    // a shaded well instead.
+    let light = t.kind == crate::theme::ThemeKind::Light;
+    let mut mode_look = look.clone();
+    if light {
+        mode_look.palette.control_bg_hover = mode_look.palette.surface_panel;
+    }
     let p = ui.painter().clone();
     // The bar is the window's frame around the islands: window colour, no line under it.
     p.rect_filled(rect, 0.0, t.app_bg);
@@ -107,14 +114,19 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let tabs = Rect::from_min_max(pos2(x, rect.min.y), pos2(rect.max.x, rect.max.y));
     let mut tu = ui.new_child(egui::UiBuilder::new().max_rect(tabs).layout(egui::Layout::left_to_right(egui::Align::Center)));
     tu.spacing_mut().item_spacing.x = 2.0;
+    let well = tu.painter().add(egui::Shape::Noop);
     for (m, label, shown) in [(Mode::Import, "Import", tl!("Import")), (Mode::Edit, "Edit", tl!("Edit")), (Mode::Export, "Export", tl!("Export"))] {
-        let resp = nodalia_theme::creator::tab(&mut tu, &look, shown, app.ui.mode == m);
+        let resp = nodalia_theme::creator::tab(&mut tu, &mode_look, shown, app.ui.mode == m);
         app.auto.add(&format!("header.mode.{}", label.to_ascii_lowercase()), resp.rect, label);
         if resp.clicked() {
             app.ui.mode = m;
         }
     }
-    let mut left_end = tu.min_rect().max.x;
+    let modes = tu.min_rect();
+    // the three modes are one choice: they share a well a shade off the window
+    let well_rect = Rect::from_center_size(pos2(modes.center().x, cy), vec2(modes.width() + 6.0, 34.0));
+    tu.painter().set(well, egui::Shape::rect_filled(well_rect, 10.0, if light { t.pressed } else { t.hover.gamma_multiply(0.5) }));
+    let mut left_end = well_rect.max.x;
     // In-window menus when there is no menu bar of the desktop's or the system's.
     if app.ui.show_menu_bar && !app.hooks.global_menu_shown.as_ref().is_some_and(|shown| shown()) {
         let x = left_end + 10.0;

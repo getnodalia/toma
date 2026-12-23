@@ -160,7 +160,7 @@ fn every_schema_key_exists_with_a_valid_default() {
     assert_eq!(p.get("timeline.stillImageDuration"), Some(json!(5.0)));
     assert_eq!(p.get("playback.stepManyFrames"), Some(json!(5)));
     assert_eq!(p.get("media.indeterminateTimebase"), Some(json!("29.97df")));
-    assert_eq!(p.get("labels.colors.violet.color"), Some(json!("#380ea7")));
+    assert_eq!(p.get("labels.colors.violet.color"), Some(json!("#65559f")));
     assert_eq!(p.get("labels.defaults.movie"), Some(json!("Iris")));
     assert_eq!(p.get("audioHardware.bufferSize"), Some(json!(512)));
     assert_eq!(p.version, settings::PREFS_VERSION);
@@ -1249,4 +1249,21 @@ fn selection_follows_playhead_is_in_the_settings_registry() {
     assert_eq!(cat, "timeline");
     assert!(matches!(f.kind, Kind::Bool));
     assert_eq!(settings::field("timeline.selectionFollowsPlayhead").map(|f| f.key), Some("timeline.selectionFollowsPlayhead"));
+}
+
+/// Settings saved before the label palette changed hold the old colours by value: a label nobody
+/// recoloured follows the new palette, and one the person chose stays as it is.
+#[test]
+fn saved_labels_follow_the_new_palette_unless_recoloured() {
+    let hex = |rgb: [u8; 3]| format!("#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2]);
+    let mut labels = settings::LabelPrefs::default();
+    if let Some(c) = labels.colors.get_mut("violet") {
+        c.color = hex(toma_project::Label::Violet.former_rgb());
+    }
+    if let Some(c) = labels.colors.get_mut("iris") {
+        c.color = "#123456".into();
+    }
+    labels.sanitize_labels();
+    assert_eq!(labels.colors["violet"].color, hex(toma_project::Label::Violet.rgb()));
+    assert_eq!(labels.colors["iris"].color, "#123456");
 }
