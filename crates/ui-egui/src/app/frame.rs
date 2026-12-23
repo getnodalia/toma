@@ -90,7 +90,10 @@ impl TomaApp {
         #[cfg(not(target_arch = "wasm32"))]
         let body = self.assistant_panel(ui, body);
         match self.ui.mode {
-            state::Mode::Edit => self.dock_area(ui, body),
+            state::Mode::Edit => {
+                let body = self.rail(ui, body);
+                self.dock_area(ui, body);
+            }
             state::Mode::Import => panels::import_mode::show(self, ui, body),
             state::Mode::Export => panels::export_mode::show(self, ui, body),
         }

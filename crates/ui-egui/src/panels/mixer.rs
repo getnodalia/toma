@@ -45,7 +45,7 @@ const TAPER: [(f64, f32); 10] =
 const SCALE: [f64; 10] = [15.0, 6.0, 0.0, -6.0, -12.0, -20.0, -30.0, -40.0, -60.0, -96.0];
 const STRIP_W: f32 = 98.0;
 /// Narrowest Clip Mixer strip: the M / S / keyframe buttons side by side.
-const CLIP_STRIP_MIN_W: f32 = 66.0;
+const CLIP_STRIP_MIN_W: f32 = 62.0;
 const SLOT_H: f32 = 15.0;
 const RED: Color32 = Color32::from_rgb(0xd8, 0x50, 0x3f);
 const MUTE_ON: Color32 = Color32::from_rgb(0x2d, 0x9d, 0x78);

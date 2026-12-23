@@ -461,7 +461,7 @@ impl ControlsLayout {
     }
     /// The height the controls take under the picture.
     fn height(self) -> f32 {
-        const RULERS: f32 = 24.0 + 15.0 + 36.0;
+        const RULERS: f32 = 24.0 + 15.0 + 50.0;
         match self {
             Self::OneRow => RULERS + 6.0,
             Self::TwoRows => RULERS + 28.0,
@@ -497,7 +497,7 @@ fn controls_row(
     let source_drag_h = if separate_source_drag { 26.0 } else { 0.0 };
     let controls_h = layout.height();
     // ---- controls row: timecode | zoom | res | wrench | duration
-    let row1_y = if one_row { rect.max.y - 34.0 } else { rect.max.y - controls_h + 2.0 };
+    let row1_y = if one_row { rect.max.y - 44.0 } else { rect.max.y - controls_h + 2.0 };
     let row1 = Rect::from_min_size(pos2(rect.min.x + 14.0, row1_y), vec2(rect.width() - 28.0, 26.0));
     let tc = format_time(time, rate, drop_frame, time_display, 48000);
     let tc_rect = Rect::from_min_size(row1.min, vec2(if one_row { 92.0 } else { 110.0 }, row1.height()));
@@ -630,9 +630,9 @@ fn controls_row(
     let bar = Rect::from_min_size(pos2(rect.min.x + 14.0, bar_y), vec2(rect.width() - 28.0, 22.0));
     let zoom_bar = Rect::from_min_size(pos2(bar.min.x, bar.max.y + 3.0), vec2(bar.width(), 12.0));
     let transport_row = if one_row {
-        Rect::from_min_max(pos2(left_end + 12.0, row1.min.y - 3.0), pos2(right_start - 4.0, row1.max.y + 3.0))
+        Rect::from_min_max(pos2(left_end + 12.0, row1.center().y - CLUSTER_H / 2.0), pos2(right_start - 4.0, row1.center().y + CLUSTER_H / 2.0))
     } else {
-        Rect::from_min_size(pos2(rect.min.x, zoom_bar.max.y + 4.0), vec2(rect.width(), 32.0))
+        Rect::from_min_size(pos2(rect.min.x, zoom_bar.max.y + 2.0), vec2(rect.width(), CLUSTER_H))
     };
     (bar, zoom_bar, transport_row)
 }
@@ -1142,6 +1142,23 @@ fn transport_count(app: &TomaApp, which: Which) -> usize {
 
 /// Width and height of a transport button.
 const TRANSPORT_BUTTON: f32 = 28.0;
+/// Play / Pause: the one control of the row that is always looked for, so it is bigger.
+const PLAY_BUTTON: f32 = 40.0;
+/// The capsule that holds the playback cluster.
+const CLUSTER_H: f32 = 46.0;
+
+fn is_play(command: &str) -> bool {
+    matches!(command, "playback.toggle" | "source.playback.toggle")
+}
+
+/// The commands that move the playhead, drawn together in one capsule around Play.
+fn in_cluster(command: &str, source: bool) -> bool {
+    if source {
+        matches!(command, "src.goIn" | "src.stepBack" | "source.playback.toggle" | "src.stepFwd" | "src.goOut")
+    } else {
+        matches!(command, "playhead.prevEdit" | "playhead.stepBack" | "playback.toggle" | "playhead.stepForward" | "playhead.nextEdit")
+    }
+}
 
 /// Draw a monitor's Source or Program transport. Row buttons use `transport_button`; overflow-menu entries call `invoke_transport` directly.
 fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
@@ -1191,7 +1208,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
     if row.width() >= 30.0 {
         // Keep the existing button-editor affordance only when it has its own space.
         // Customize this monitor's transport separately from the other monitor.
-        let r = Rect::from_min_size(pos2(row.max.x - 30.0, row.min.y + 5.0), vec2(22.0, 22.0));
+        let r = Rect::from_center_size(pos2(row.max.x - 19.0, row.center().y), vec2(22.0, 22.0));
         let resp = ui.interact(r, egui::Id::unique((prefix, "btn-editor")), Sense::click()).on_hover_text(tl!("Button Editor"));
         app.auto.add(&format!("{prefix}.transport.editor"), r, "Button Editor");
         icons::paint(ui.painter(), r.shrink(5.0), Icon::Plus, if resp.hovered() { t.tab_text_active } else { t.text_dim });
@@ -1224,10 +1241,10 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
         }
     }
     let available = (row.width() - 46.0).max(0.0);
-    let widths = vec![TRANSPORT_BUTTON; buttons.len()];
+    let widths: Vec<f32> = buttons.iter().map(|(_, command, _)| if is_play(command) { PLAY_BUTTON } else { TRANSPORT_BUTTON }).collect();
     // roomy spacing when every button fits with it, tight spacing before any goes to the overflow menu
     let count = buttons.len() as f32;
-    let gap = if count * TRANSPORT_BUTTON + (count - 1.0).max(0.0) * 6.0 <= available { 6.0 } else { 2.0 };
+    let gap = if widths.iter().sum::<f32>() + (count - 1.0).max(0.0) * 6.0 <= available { 6.0 } else { 2.0 };
     let Some(fit) = nodalia_ui::layout::fit_toolbar(&widths, available, gap, TRANSPORT_BUTTON) else {
         ui.scope_builder(egui::UiBuilder::new().max_rect(Rect::from_min_max(row.min, pos2((row.right() - 30.0).max(row.left()), row.bottom()))), |ui| {
             egui::ScrollArea::horizontal().id_salt((prefix, "transport-scroll")).show(ui, |ui| {
@@ -1243,19 +1260,33 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
         });
         return;
     };
-    let pitch = TRANSPORT_BUTTON + gap;
-    let total = fit.shown.len() as f32 * pitch - gap + if fit.overflow.is_empty() { 0.0 } else { pitch };
+    let shown: Vec<(usize, f32)> = fit.shown.iter().map(|(index, _)| (*index, widths.get(*index).copied().unwrap_or(TRANSPORT_BUTTON))).collect();
+    let more = if fit.overflow.is_empty() { 0.0 } else { TRANSPORT_BUTTON + gap };
+    let total = shown.iter().map(|(_, w)| w + gap).sum::<f32>() - gap + more;
     let mut x = row.center().x - 15.0 - total.max(TRANSPORT_BUTTON) / 2.0;
-    for (index, _) in &fit.shown {
-        let Some((icon, command, label)) = buttons.get(*index) else { continue };
-        let rect = Rect::from_min_size(pos2(x, row.min.y + 2.0), vec2(TRANSPORT_BUTTON, TRANSPORT_BUTTON));
+    let mid = row.center().y;
+    let mut rects = Vec::with_capacity(shown.len());
+    let mut cluster: Option<Rect> = None;
+    for (index, width) in shown {
+        let rect = Rect::from_center_size(pos2(x + width / 2.0, mid), vec2(width, width));
+        if buttons.get(index).is_some_and(|(_, command, _)| in_cluster(command, src)) {
+            cluster = Some(cluster.map_or(rect, |c| c.union(rect)));
+        }
+        rects.push((index, rect));
+        x += width + gap;
+    }
+    if let Some(c) = cluster {
+        let capsule = Rect::from_min_max(pos2(c.left() - gap / 2.0, mid - CLUSTER_H / 2.0), pos2(c.right() + gap / 2.0, mid + CLUSTER_H / 2.0));
+        ui.painter().rect_filled(capsule, CLUSTER_H / 2.0, t.field_bg);
+    }
+    for (index, rect) in rects {
+        let Some((icon, command, label)) = buttons.get(index) else { continue };
         if transport_button(app, ui, rect, prefix, *icon, command, label) {
             invoke_transport(app, ui.ctx(), which, command);
         }
-        x += pitch;
     }
     if !fit.overflow.is_empty() {
-        let rect = Rect::from_min_size(pos2(x, row.min.y + 2.0), vec2(TRANSPORT_BUTTON, TRANSPORT_BUTTON));
+        let rect = Rect::from_center_size(pos2(x + TRANSPORT_BUTTON / 2.0, mid), vec2(TRANSPORT_BUTTON, TRANSPORT_BUTTON));
         let response = ui.interact(rect, egui::Id::unique((prefix, "transport-more")), Sense::click()).on_hover_text(tl!("More transport controls"));
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("More transport controls")));
         if response.hovered() {
@@ -1307,20 +1338,26 @@ fn transport_button(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, prefix: &s
     let t = app.tokens;
     let response = ui.interact(rect, egui::Id::unique((prefix, command)), Sense::click()).on_hover_text(label);
     app.auto.add_response(&format!("{prefix}.transport.{command}"), &response, label);
-    if response.hovered() {
-        ui.painter().rect_filled(rect, t.radius_sm, t.hover);
-    }
-    let play = matches!(command, "playback.toggle" | "source.playback.toggle");
+    let play = is_play(command);
+    let radius = rect.height() / 2.0;
     if play {
-        // the one control of the row that is always looked for: a filled disc
-        ui.painter().circle_filled(rect.center(), rect.height() / 2.0, if response.hovered() { t.hover } else { t.pressed });
+        // NDL's play button: a solid disc in the text colour
+        let fill = if response.hovered() { t.text.gamma_multiply(0.85) } else { t.text };
+        ui.painter().circle_filled(rect.center(), radius, fill);
+    } else if response.hovered() {
+        ui.painter().circle_filled(rect.center(), radius, t.hover);
     }
-    let size = 18.0;
+    if response.has_focus() {
+        ui.painter().circle_stroke(rect.center(), radius - 1.0, Stroke::new(1.5, t.focus));
+    }
+    let size = if play { 22.0 } else { 18.0 };
     // Loop shows as active (accent) while looping is on; both monitors use this command id, so check the prefix.
     let loop_enabled = transport_loop_on(app, prefix.starts_with("source"));
-    let color = if transport_is_lit(command, app.session.media.use_proxies(), loop_enabled) {
+    let color = if play {
+        t.panel_bg
+    } else if transport_is_lit(command, app.session.media.use_proxies(), loop_enabled) {
         t.accent
-    } else if response.hovered() || play {
+    } else if response.hovered() {
         t.tab_text_active
     } else {
         t.icon

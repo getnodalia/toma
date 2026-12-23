@@ -199,6 +199,13 @@ pub(super) fn draw_clip(
         },
     );
     let inr = in_range(app, it);
+    // audio clips sit on a darker tone of their label colour, so the bright bars read
+    let tone = base;
+    let base = if kind == TrackKind::Audio {
+        Color32::from_rgb((u16::from(base.r()) * 9 / 20) as u8, (u16::from(base.g()) * 9 / 20) as u8, (u16::from(base.b()) * 9 / 20) as u8)
+    } else {
+        base
+    };
     let fill = if !it.enabled {
         // Keep the configured label hue when disabled, with an opaque darker fill (#1190).
         Color32::from_rgb(base.r() / 2, base.g() / 2, base.b() / 2)
@@ -213,12 +220,11 @@ pub(super) fn draw_clip(
     let body = Rect::from_min_max(body.min, pos2((body.max.x - 1.0).max(body.min.x + 1.0), body.max.y));
     let radius = clip_radius(body);
     p.rect_filled(body, radius, fill);
-    let name_h = 16.0;
     let w = body.width();
-    // video thumbnails, aspect-correct, below the name band: the head frame, head and tail, or
+    // video thumbnails, aspect-correct, inside a thin frame of the label colour: the head frame, head and tail, or
     // frames side by side across the clip (Show Video Thumbnails in the wrench menu)
     if kind == TrackKind::Video && app.ui.timeline.show_thumbnails && body.height() > 28.0 && w > 20.0 && it.enabled {
-        let th = Rect::from_min_max(pos2(body.min.x + 2.0, body.min.y + name_h + 1.0), pos2(body.max.x - 2.0, body.max.y - 2.0));
+        let th = body.shrink(2.0);
         let aspect = app.session.project.item(it.item).and_then(|pi| match &pi.kind {
             toma_project::ItemKind::Media(m) => m.info.video.as_ref().map(|v| v.width as f32 / v.height as f32),
             toma_project::ItemKind::Sequence(s) => Some(s.settings.width as f32 / s.settings.height as f32),
@@ -252,7 +258,7 @@ pub(super) fn draw_clip(
     }
     // waveform (audio): rectified, lower 40 %, a light tint of the clip's own colour
     if kind == TrackKind::Audio && app.ui.timeline.show_waveforms && w > 3.0 {
-        draw_waveform(app, p, body, it, if it.enabled { lighten(fill, 0.42) } else { lighten(fill, 0.18) });
+        draw_waveform(app, p, body, it, if it.enabled { lighten(tone, 0.3) } else { lighten(fill, 0.22) });
     }
     let clip_p = p.with_clip_rect(body.shrink2(vec2(1.0, 0.0)).intersect(p.clip_rect()));
     // name band (View ▸ the wrench menu's Show Video Names / Show Audio Names)
@@ -268,33 +274,28 @@ pub(super) fn draw_clip(
         label = if label.is_empty() { speed } else { format!("{label} {speed}") };
     }
     let badge = (it.has_standard_effects() || it.has_modified_intrinsics()) && w > 40.0;
-    if w > 24.0 && !label.is_empty() {
+    // the name and the fx badge sit on dark chips, readable over any picture or colour
+    let chip_h = (body.height() - 4.0).min(17.0);
+    let chip_fill = Color32::from_black_alpha(185);
+    let chip_top = body.min.y + 4.0_f32.min((body.height() - chip_h) / 2.0);
+    if w > 24.0 && chip_h >= 8.0 && !label.is_empty() {
         // the name stops short of the fx badge
-        let room = Rect::from_min_max(body.min, pos2(body.max.x - if badge { 26.0 } else { 0.0 }, body.max.y));
-        clip_p.with_clip_rect(room.intersect(clip_p.clip_rect())).text(
-            pos2(body.min.x + 8.0, body.min.y + 9.0),
-            Align2::LEFT_CENTER,
-            label,
-            Tokens::medium(11.5),
-            if u32::from(fill.r()) * 299 + u32::from(fill.g()) * 587 + u32::from(fill.b()) * 114 > 140_000 {
-                Color32::BLACK
-            } else if it.enabled {
-                Color32::from_gray(0xf2)
-            } else {
-                t.text_faint
-            },
-        );
+        let room = w - 10.0 - if badge { 24.0 } else { 0.0 };
+        let ink = if it.enabled { Color32::from_gray(0xf4) } else { Color32::from_gray(0xa0) };
+        let mut job = egui::text::LayoutJob::simple_singleline(label, Tokens::medium(11.0), ink);
+        job.wrap = egui::text::TextWrapping::truncate_at_width((room - 12.0).max(1.0));
+        let galley = clip_p.layout_job(job);
+        let chip = Rect::from_min_size(pos2(body.min.x + 5.0, chip_top), vec2((galley.size().x + 12.0).min(room.max(0.0)), chip_h));
+        let cp = clip_p.with_clip_rect(chip.intersect(clip_p.clip_rect()));
+        cp.rect_filled(chip, chip_h / 2.0, chip_fill);
+        cp.galley(pos2(chip.min.x + 6.0, chip.center().y - galley.size().y / 2.0), galley, ink);
     }
-    // fx badge right-aligned in the header (italic-ish "fx")
-    if badge {
-        let col = if it.has_standard_effects() { Color32::from_rgb(0xe8, 0xc5, 0x4a) } else { lighten(fill, 0.6) };
-        clip_p.text(
-            pos2(body.max.x - 8.0, body.min.y + 9.0),
-            Align2::RIGHT_CENTER,
-            "fx",
-            egui::FontId::new(11.0, egui::FontFamily::Name("semibold".into())),
-            col,
-        );
+    // fx badge right-aligned at the top
+    if badge && chip_h >= 8.0 {
+        let col = if it.has_standard_effects() { Color32::from_rgb(0xe8, 0xc5, 0x4a) } else { Color32::from_gray(0xc8) };
+        let chip = Rect::from_min_size(pos2(body.max.x - 27.0, chip_top), vec2(22.0, chip_h));
+        clip_p.rect_filled(chip, chip_h / 2.0, chip_fill);
+        clip_p.text(chip.center(), Align2::CENTER_CENTER, "fx", egui::FontId::new(11.0, egui::FontFamily::Name("semibold".into())), col);
     }
     // a short cap at the edge where the clip reaches the media's first/last frame (no handles)
     let media_dur = app.session.project.item(it.item).map(|i| i.duration());
@@ -317,11 +318,11 @@ pub(super) fn draw_clip(
 
 /// The corner radius of a clip: smaller on short tracks and on slivers.
 fn clip_radius(body: Rect) -> f32 {
-    6.0_f32.min(body.height() / 4.0).min(body.width() / 3.0).max(0.0)
+    10.0_f32.min(body.height() / 4.0).min(body.width() / 3.0).max(0.0)
 }
 
-/// One thumbnail in the picture area `area` of a clip, cut to the area and with its two lower
-/// corners rounded where it meets the clip's own.
+/// One thumbnail in the picture area `area` of a clip, cut to the area and with its corners
+/// rounded where it meets the area's own.
 fn paint_thumbnail(p: &egui::Painter, tex: egui::TextureId, r: Rect, area: Rect, radius: f32) {
     let shown = r.intersect(area);
     if shown.width() <= 0.0 || shown.height() <= 0.0 || r.width() <= 0.0 || r.height() <= 0.0 {
@@ -332,7 +333,8 @@ fn paint_thumbnail(p: &egui::Painter, tex: egui::TextureId, r: Rect, area: Rect,
         pos2((shown.max.x - r.min.x) / r.width(), (shown.max.y - r.min.y) / r.height()),
     );
     let corner = |at_edge: bool| if at_edge { radius.min(shown.width() / 2.0).round() as u8 } else { 0 };
-    let rounding = egui::CornerRadius { nw: 0, ne: 0, sw: corner(shown.min.x <= area.min.x + 0.5), se: corner(shown.max.x >= area.max.x - 0.5) };
+    let (left, right) = (corner(shown.min.x <= area.min.x + 0.5), corner(shown.max.x >= area.max.x - 0.5));
+    let rounding = egui::CornerRadius { nw: left, ne: right, sw: left, se: right };
     p.add(egui::epaint::RectShape::filled(shown, rounding, Color32::WHITE).with_texture(tex, uv));
 }
 

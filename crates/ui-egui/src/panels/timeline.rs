@@ -1336,10 +1336,10 @@ mod waveform_zone_tests {
 
     #[test]
     fn a_compact_clip_has_its_whole_height_for_the_waveform_and_a_tall_one_the_lower_part() {
-        // tall clips are as before
-        assert_eq!(waveform_zone_height(100.0), 42.0);
-        assert!((waveform_zone_height(60.0) - 25.2).abs() < 1e-4);
-        // compact ones fill the clip (a point of margin each side), where 42 % was 12 points of 28
+        // tall clips keep the strip of the name chip clear
+        assert_eq!(waveform_zone_height(100.0), 78.0);
+        assert_eq!(waveform_zone_height(60.0), 38.0);
+        // compact ones fill the clip (a point of margin each side)
         assert_eq!(waveform_zone_height(28.0), 26.0);
         assert_eq!(waveform_zone_height(49.0), 47.0);
         // never smaller than the minimum

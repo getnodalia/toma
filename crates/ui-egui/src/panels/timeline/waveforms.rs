@@ -1,10 +1,10 @@
-use super::{Align2, Arc, Color32, ItemId, Rect, Tick, Tokens, TomaApp, TrackItem, pos2, vec2};
+use super::{Arc, Color32, ItemId, Rect, Tick, TomaApp, TrackItem, pos2};
 
-/// The height of a clip's waveform for a clip body `body_height` tall: the lower part of a tall clip,
-/// under the name strip; the whole clip on a compact track (under 50 points), where a share of it
+/// The height of a clip's waveform for a clip body `body_height` tall: all of a tall clip below
+/// the name chip; the whole clip on a compact track (under 50 points), where a share of it
 /// would be too small to read and the name is drawn over the waveform.
 pub(super) fn waveform_zone_height(body_height: f32) -> f32 {
-    if body_height < 50.0 { (body_height - 2.0).max(8.0) } else { (body_height * 0.42).max(8.0) }
+    if body_height < 50.0 { (body_height - 2.0).max(8.0) } else { (body_height - 22.0).max(8.0) }
 }
 
 pub(super) fn draw_waveform(app: &mut TomaApp, p: &egui::Painter, body: Rect, it: &TrackItem, col: Color32) {
@@ -29,13 +29,22 @@ pub(super) fn draw_waveform(app: &mut TomaApp, p: &egui::Painter, body: Rect, it
     };
     let gain = waveform_display_gain(peak, it.gain_db);
     let dynamic = app.ui.extras.dynamic_waveforms;
-    let mut mesh = egui::Mesh::default();
+    // rounded bars about the middle line, placed from the clip's start so they hold still on scroll
+    const STEP: f32 = 3.0;
+    const BAR: f32 = 2.0;
     let dur_px = body.width().max(1.0);
-    for x in (clip.min.x.floor() as i32)..(clip.max.x.ceil() as i32) {
-        let f0 = (x as f32 - body.min.x) / dur_px;
-        let f1 = (x as f32 + 1.0 - body.min.x) / dur_px;
+    let mid = area.center().y;
+    let first = ((clip.min.x - body.min.x) / STEP).floor().max(0.0) as i64;
+    let last = ((clip.max.x - body.min.x) / STEP).ceil().max(0.0) as i64;
+    for i in first..last {
+        let x = body.min.x + i as f32 * STEP;
+        let f0 = (x - body.min.x) / dur_px;
+        let f1 = (x + STEP - body.min.x) / dur_px;
+        if f0 >= 1.0 {
+            break;
+        }
         let t0 = it.start + Tick((it.duration.0 as f64 * f0 as f64) as i64);
-        let t1 = it.start + Tick((it.duration.0 as f64 * f1 as f64) as i64);
+        let t1 = it.start + Tick((it.duration.0 as f64 * f1.min(1.0) as f64) as i64);
         let s0 = (it.source_time_at(t0).seconds() * sr / spp) as usize;
         let s1 = ((it.source_time_at(t1).seconds() * sr / spp) as usize).max(s0 + 1);
         let mut m = 0f32;
@@ -53,15 +62,9 @@ pub(super) fn draw_waveform(app: &mut TomaApp, p: &egui::Painter, body: Rect, it
             (m * gain).clamp(0.0, 1.0) * area.height()
         };
         if h > 0.3 {
-            mesh.add_colored_rect(Rect::from_min_max(pos2(x as f32, area.max.y - h), pos2(x as f32 + 1.0, area.max.y)), col);
+            let h = h.max(BAR);
+            p.rect_filled(Rect::from_min_max(pos2(x, mid - h / 2.0), pos2(x + BAR, mid + h / 2.0)), BAR / 2.0, col);
         }
-    }
-    p.add(mesh);
-    // channel label box
-    let cb = Rect::from_min_size(pos2(body.min.x + 3.0, body.max.y - 11.0), vec2(8.0, 9.0));
-    if body.width() > 30.0 {
-        p.rect_filled(cb, 1.0, Color32::from_black_alpha(160));
-        p.text(cb.center(), Align2::CENTER_CENTER, "1", Tokens::ui(7.5), Color32::from_rgb(0xd9, 0xd9, 0xd9));
     }
 }
 

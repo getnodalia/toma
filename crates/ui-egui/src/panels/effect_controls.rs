@@ -1146,18 +1146,16 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         r
     };
     let section = |ui: &mut egui::Ui, app: &mut TomaApp, name: &str, reset: Option<(usize, u64)>, actions: &mut Vec<(String, Value)>| -> bool {
-        ui.add_space(4.0);
         let key = format!("props:{name}");
         let open = !app.ui.collapsed_fx.contains(&key);
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
-        ui.painter().line_segment([r.left_top(), r.right_top()], Stroke::new(1.0, t.separator));
         icons::paint(
             ui.painter(),
-            Rect::from_center_size(pos2(r.min.x + 6.0, r.center().y), vec2(10.0, 10.0)),
+            Rect::from_center_size(pos2(r.min.x + 9.0, r.center().y), vec2(10.0, 10.0)),
             if open { Icon::ChevronDown } else { Icon::ChevronRight },
             t.text_dim,
         );
-        ui.painter().text(pos2(r.min.x + 18.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
+        ui.painter().text(pos2(r.min.x + 20.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
         if let Some((idx, c)) = reset {
             let rr = Rect::from_center_size(pos2(r.max.x - PROPS_NAV_X, r.center().y), vec2(14.0, 14.0));
             icons::paint(ui.painter(), rr, Icon::Reset, t.text_dim);
@@ -1182,6 +1180,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let eff_idx = |id: &str| it.effects.iter().position(|e| e.effect == id);
         let val = |eid: &str, p: &str| it.effect(eid).and_then(|e| e.param(p)).map(|p| p.value_at(mt));
         if kind == TrackKind::Video {
+            let card = card_start(bui);
             if section(bui, app, "Transform", eff_idx("motion").map(|i| (i, clip.0)), &mut actions) {
                 for (label, p, unit, speed, range) in [
                     (tl!("Position"), "position", "", 1.0, (-100_000.0, 100_000.0)),
@@ -1234,6 +1233,17 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         _ => {}
                     }
                     properties_nav(app, bui, r, clip, &it, mt, "motion", p, &mut actions);
+                    let slider = match p {
+                        "scale" => Some(((0.0, 200.0), 100.0)),
+                        "rotation" => Some(((-180.0, 180.0), 0.0)),
+                        _ => None,
+                    };
+                    if let Some((range, reset)) = slider
+                        && let Some(ParamValue::Float(v)) = val("motion", p)
+                        && let Some(nv) = capsule_row(bui, ("pc", p, clip.0), v, range, reset)
+                    {
+                        actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "motion", "param": p, "value": nv.round()})));
+                    }
                 }
                 let r = row(bui, tl!("Opacity"));
                 let mut vui = bui.new_child(
@@ -1254,7 +1264,68 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     }
                 }
                 properties_nav(app, bui, r, clip, &it, mt, "opacity", "opacity", &mut actions);
+                if let Some(ParamValue::Float(v)) = val("opacity", "opacity")
+                    && let Some(nv) = capsule_row(bui, ("pc-op", clip.0), v, (0.0, 100.0), 100.0)
+                {
+                    actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "opacity", "param": "opacity", "value": nv.round()})));
+                }
             }
+            card_end(bui, card, &t);
+        }
+        let card = card_start(bui);
+        if let Some((clip, it, _)) = clips.iter().find(|c| c.2 == TrackKind::Audio)
+            && section(bui, app, "Audio", it.effects.iter().position(|e| e.effect == "volume").map(|i| (i, clip.0)), &mut actions)
+        {
+            let clip = *clip;
+            let mt = it.effect_time_at(ph.clamp(it.start, (it.end() - Tick(1)).max(it.start)));
+            let val = |eid: &str, p: &str| it.effect(eid).and_then(|e| e.param(p)).map(|p| p.value_at(mt));
+            let r = row(bui, tl!("Level"));
+            let mut vui = bui.new_child(
+                egui::UiBuilder::new()
+                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
+                    .layout(egui::Layout::left_to_right(egui::Align::Center)),
+            );
+            let v = val("volume", "level").and_then(|v| v.as_f64()).unwrap_or(0.0);
+            let (_, nv) = crate::widgets::hot_number(
+                &mut vui,
+                tl!("Level"),
+                egui::Id::unique(("pp-vol", clip.0)),
+                v,
+                HotNumberOptions::new(0.1, (-96.0, 15.0), 1, " dB", &t),
+            );
+            if let Some(nv) = nv {
+                actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": nv})));
+            }
+            properties_nav(app, bui, r, clip, it, mt, "volume", "level", &mut actions);
+            if let Some(nv) = capsule_row(bui, ("pc-vol", clip.0), v, (-48.0, 15.0), 0.0) {
+                actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": (nv * 10.0).round() / 10.0})));
+            }
+            let r = row(bui, tl!("Pan"));
+            let mut vui = bui.new_child(
+                egui::UiBuilder::new()
+                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
+                    .layout(egui::Layout::left_to_right(egui::Align::Center)),
+            );
+            let v = val("panner", "balance").and_then(|v| v.as_f64()).unwrap_or(0.0);
+            let (_, nv) = crate::widgets::hot_number(
+                &mut vui,
+                tl!("Pan"),
+                egui::Id::unique(("pp-pan", clip.0)),
+                v,
+                HotNumberOptions::new(0.5, (-100.0, 100.0), 0, "", &t),
+            );
+            if let Some(nv) = nv {
+                actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv})));
+            }
+            if let Some(nv) = capsule_row(bui, ("pc-pan", clip.0), v, (-100.0, 100.0), 0.0) {
+                actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv.round()})));
+            }
+        }
+        card_end(bui, card, &t);
+        if kind == TrackKind::Video {
+            let eff_idx = |id: &str| it.effects.iter().position(|e| e.effect == id);
+            let val = |eid: &str, p: &str| it.effect(eid).and_then(|e| e.param(p)).map(|p| p.value_at(mt));
+            let card = card_start(bui);
             let crop = eff_idx("crop");
             if section(bui, app, "Crop", crop.map(|i| (i, clip.0)), &mut actions) {
                 for (label, p) in [(tl!("Left"), "left"), (tl!("Top"), "top"), (tl!("Right"), "right"), (tl!("Bottom"), "bottom")] {
@@ -1281,48 +1352,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     properties_nav(app, bui, r, clip, &it, mt, "crop", p, &mut actions);
                 }
             }
-        }
-        if let Some((clip, it, _)) = clips.iter().find(|c| c.2 == TrackKind::Audio)
-            && section(bui, app, "Audio", it.effects.iter().position(|e| e.effect == "volume").map(|i| (i, clip.0)), &mut actions)
-        {
-            let clip = *clip;
-            let mt = it.effect_time_at(ph.clamp(it.start, (it.end() - Tick(1)).max(it.start)));
-            let val = |eid: &str, p: &str| it.effect(eid).and_then(|e| e.param(p)).map(|p| p.value_at(mt));
-            let r = row(bui, tl!("Level"));
-            let mut vui = bui.new_child(
-                egui::UiBuilder::new()
-                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                    .layout(egui::Layout::left_to_right(egui::Align::Center)),
-            );
-            let v = val("volume", "level").and_then(|v| v.as_f64()).unwrap_or(0.0);
-            let (_, nv) = crate::widgets::hot_number(
-                &mut vui,
-                tl!("Level"),
-                egui::Id::unique(("pp-vol", clip.0)),
-                v,
-                HotNumberOptions::new(0.1, (-96.0, 15.0), 1, " dB", &t),
-            );
-            if let Some(nv) = nv {
-                actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": nv})));
-            }
-            properties_nav(app, bui, r, clip, it, mt, "volume", "level", &mut actions);
-            let r = row(bui, tl!("Pan"));
-            let mut vui = bui.new_child(
-                egui::UiBuilder::new()
-                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                    .layout(egui::Layout::left_to_right(egui::Align::Center)),
-            );
-            let v = val("panner", "balance").and_then(|v| v.as_f64()).unwrap_or(0.0);
-            let (_, nv) = crate::widgets::hot_number(
-                &mut vui,
-                tl!("Pan"),
-                egui::Id::unique(("pp-pan", clip.0)),
-                v,
-                HotNumberOptions::new(0.5, (-100.0, 100.0), 0, "", &t),
-            );
-            if let Some(nv) = nv {
-                actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv})));
-            }
+            card_end(bui, card, &t);
         }
         // speed footer
         bui.add_space(12.0);
@@ -1337,6 +1367,48 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if open_speed && let Err(e) = crate::menus::invoke(app, ui.ctx(), "clip.speedDuration", json!({})) {
         app.ui.status = e;
     }
+}
+
+/// The start of a properties card: a place under its rows for the card's fill, and its top.
+fn card_start(ui: &mut egui::Ui) -> (egui::layers::ShapeIdx, f32) {
+    let slot = ui.painter().add(egui::Shape::Noop);
+    (slot, ui.cursor().min.y)
+}
+
+/// Fill the card behind what was added since [`card_start`]; nothing when nothing was.
+fn card_end(ui: &mut egui::Ui, (slot, top): (egui::layers::ShapeIdx, f32), t: &Tokens) {
+    let bottom = ui.min_rect().max.y;
+    if bottom <= top + 1.0 {
+        return;
+    }
+    let card = Rect::from_min_max(pos2(ui.max_rect().min.x, top), pos2(ui.max_rect().max.x, bottom + 4.0));
+    let fill = t.panel_bg.lerp_to_gamma(t.text, 0.05);
+    ui.painter().set(slot, egui::epaint::RectShape::filled(card, 12.0, fill));
+    ui.add_space(10.0);
+}
+
+/// The wide capsule slider under a property's row: drag or click to set, double-click to reset.
+/// Returns the new value.
+fn capsule_row(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: f64, (lo, hi): (f64, f64), reset: f64) -> Option<f64> {
+    let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 22.0), Sense::hover());
+    let track = Rect::from_min_max(pos2(row.min.x + 24.0, row.center().y - 1.0), pos2(row.max.x - 14.0, row.center().y + 1.0));
+    if track.width() < 24.0 {
+        return None;
+    }
+    let f = ((value - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
+    let hit = Rect::from_min_max(pos2(track.min.x - 6.0, row.min.y), pos2(track.max.x + 6.0, row.max.y));
+    let resp = ui.interact(hit, egui::Id::unique(id), Sense::click_and_drag());
+    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(16.0);
+    if lo < 0.0 && reset == 0.0 {
+        capsule = capsule.from((-lo / (hi - lo)) as f32);
+    }
+    capsule.paint(ui, &resp);
+    if resp.double_clicked() {
+        return Some(reset);
+    }
+    let p = resp.interact_pointer_pos().filter(|_| resp.dragged() || resp.clicked())?;
+    let f = f64::from(((p.x - track.min.x) / track.width()).clamp(0.0, 1.0));
+    Some(lo + f * (hi - lo))
 }
 
 /// Where a row's highlight (hover, selection) is painted: the row less its first point, which is
