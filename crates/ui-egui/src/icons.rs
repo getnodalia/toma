@@ -314,11 +314,25 @@ fn ndl_name(icon: Icon) -> Option<&'static str> {
     })
 }
 
+/// The faint colour disabled icons are drawn in, kept where [`paint`] can read it.
+pub(crate) fn set_faint(ctx: &egui::Context, faint: Color32) {
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new("icons-faint"), faint));
+}
+
+/// The colour of an icon's accent piece: the app's accent, or the icon's own when it is disabled.
+fn accent_for(ctx: &egui::Context, color: Color32) -> Color32 {
+    if ctx.data(|d| d.get_temp(egui::Id::new("icons-faint"))) == Some(color) {
+        return color;
+    }
+    ctx.global_style().visuals.hyperlink_color
+}
+
 /// Paint `icon` centred in `rect`.
 pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
     if let Some(glyph) = ndl_name(icon).and_then(nodalia_theme::icons::get) {
         // NDL draws on a 24 grid with a 2 px margin; the menu mark fills a 16 grid edge to edge
-        nodalia_theme::icons::paint(painter, rect.expand(rect.width() / 12.0), glyph, nodalia_theme::icons::Style::bold(color));
+        let accent = accent_for(painter.ctx(), color);
+        nodalia_theme::icons::suite::paint_tool(painter, rect.expand(rect.width() / 12.0), glyph, color, accent);
         return;
     }
     // the bold stroke of NDL's icons at this size (2.25 on 24 is 1.5 on 16)
@@ -360,6 +374,16 @@ mod tests {
     use super::*;
     use Icon::*;
     use egui::epaint::{ColorMode, Shape};
+
+    #[test]
+    fn a_disabled_icon_has_no_accent_piece() {
+        let ctx = egui::Context::default();
+        ctx.global_style_mut(|s| s.visuals.hyperlink_color = Color32::RED);
+        let (ink, faint) = (Color32::WHITE, Color32::GRAY);
+        set_faint(&ctx, faint);
+        assert_eq!(accent_for(&ctx, ink), Color32::RED);
+        assert_eq!(accent_for(&ctx, faint), faint);
+    }
 
     #[test]
     fn every_ndl_icon_toma_names_exists() {

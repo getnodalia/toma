@@ -36,6 +36,7 @@ open interaction reports (about 40 of the 188 open issues).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-23 | minor | next release: Nodalia's own icon set (`nodalia_theme::icons::suite`) draws the tools and the panels, and the app icon is redrawn. Scores unchanged |
 | 2026-12-22 | minor | Recent projects show a frame of each project |
 | 2026-12-22 | minor | Interface redesign (0.12.0): timeline filmstrip on by default, theme row; scores unchanged |
 | 2026-10-10 | major | Created: UI areas against Premiere 26.5.2, menu label diff, keyboard parity from keyboard.md, open UI issues itemized |

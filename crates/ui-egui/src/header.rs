@@ -31,7 +31,8 @@ fn icon_button(ui: &mut egui::Ui, t: &Tokens, rect: Rect, icon: &str, id: &str, 
     ui.painter().rect_filled(rect, nodalia_theme::component::CONTROL_RADIUS, fill);
     if let Some(glyph) = nodalia_theme::icons::get(icon) {
         let ink = if selected || resp.hovered() { t.text } else { t.text_dim };
-        nodalia_theme::icons::paint(ui.painter(), rect.shrink(6.0), glyph, nodalia_theme::icons::Style::bold(ink));
+        let accent = ui.visuals().hyperlink_color;
+        nodalia_theme::icons::suite::paint_tool(ui.painter(), rect.shrink(6.0), glyph, ink, accent);
     }
     resp
 }
