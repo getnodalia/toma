@@ -112,7 +112,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
                 ui.label(egui::RichText::new(tlf!("Estimated file size: {size}", size = est.as_deref().unwrap_or("–"))).color(t.text_dim).size(11.5));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let r = ui.add(
-                        egui::Button::new(egui::RichText::new(tl!("Export")).color(Color32::WHITE))
+                        egui::Button::new(egui::RichText::new(tl!("Export")).color(crate::theme::Tokens::ink_on(t.accent)))
                             .fill(t.accent)
                             .corner_radius(12.0)
                             .min_size(vec2(90.0, 26.0)),
@@ -160,7 +160,7 @@ pub(super) fn list_row(ui: &mut egui::Ui, t: &Tokens, selected: bool, text: &str
     } else {
         Color32::TRANSPARENT
     };
-    ui.painter().rect_filled(r, 3.0, bg);
-    ui.painter().text(pos2(r.min.x + 6.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(12.5), if selected { Color32::WHITE } else { t.text });
+    ui.painter().rect_filled(r, 6.0, bg);
+    ui.painter().text(pos2(r.min.x + 6.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(12.5), if selected { Tokens::ink_on(t.accent) } else { t.text });
     resp
 }

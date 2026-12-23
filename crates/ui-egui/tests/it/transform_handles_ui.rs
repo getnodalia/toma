@@ -27,7 +27,8 @@ impl Driver {
         let mut session = Session::default();
         session.execute("file.openDemoProject", json!({})).expect("demo project");
         let (tx, rx) = channel();
-        let app = TomaApp::new(session).with_control(rx);
+        let mut app = TomaApp::new(session).with_control(rx);
+        crate::two_monitors(&mut app);
         let shots = std::env::var_os("TOMA_UI_SHOTS").map(std::path::PathBuf::from);
         // frames 1/60 s apart, so that two clicks make a double-click
         let mut b = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_step_dt(1.0 / 60.0).with_max_steps(10_000);
@@ -459,7 +460,9 @@ fn handles_stay_in_reach_when_the_picture_is_past_the_edge() {
     let (hx, hy) = d.center("program.transform.handle.2");
     assert!(hx < 1600.0 && hy < 980.0, "the bottom-right handle is on screen: ({hx}, {hy})");
     // (its true place is about 280 points right of the picture, past the monitor)
-    assert!(hx <= pic[0] + pic[2] + 40.0 && hy <= pic[1] + pic[3] + 40.0, "and on the monitor: ({hx}, {hy}), picture {pic:?}");
+    let mon = d.rect("panel.Program");
+    assert!(hx <= mon[0] + mon[2] && hy <= mon[1] + mon[3], "and on the monitor: ({hx}, {hy}), monitor {mon:?}");
+    assert!(pic[0] + pic[2] * 1.5 > mon[0] + mon[2], "the true corner is past the monitor: picture {pic:?}, monitor {mon:?}");
     let p0 = d.point(clip, "motion", "position");
     d.drag("program.transform.handle.2", -30.0, -30.0);
     let s = d.num(clip, "motion", "scale");

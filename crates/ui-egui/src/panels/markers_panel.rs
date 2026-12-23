@@ -39,7 +39,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             super::palette_manager::open(app);
         }
     });
-    let response = ui.add(egui::TextEdit::singleline(&mut state.search).hint_text(tl!("Search name, notes, author")).desired_width(f32::INFINITY));
+    let response = ui.add(crate::widgets::text_line(&mut state.search).hint_text(tl!("Search name, notes, author")).desired_width(f32::INFINITY));
     app.auto.add_response("markers.search", &response, tl!("Search markers"));
     let owner = Owner::current(app, state.source);
     if owner != state.owner || state.project.as_ref().is_none_or(|p| !std::sync::Arc::ptr_eq(p, &app.session.project_instance)) {
@@ -141,7 +141,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 42.0), Sense::click());
             let t = app.tokens;
             if selected || response.hovered() {
-                ui.painter().rect_filled(rect, 3.0, if selected { t.row_selected } else { t.hover });
+                ui.painter().rect_filled(rect, t.radius_sm, if selected { t.row_selected } else { t.hover });
             }
             let [r, g, b] = m.custom_color.map_or_else(|| app.session.prefs.labels.rgb(m.color), |c| c.0);
             ui.painter().rect_filled(Rect::from_min_size(rect.min + vec2(4.0, 6.0), vec2(4.0, 30.0)), 2.0, Color32::from_rgb(r, g, b));

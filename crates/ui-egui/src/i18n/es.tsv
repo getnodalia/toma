@@ -3874,3 +3874,7 @@
 	Includes work by other open-source authors (see NOTICE).	Incluye trabajo de otros autores de código abierto (véase NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Código abierto, sin telemetría.
 	Part of the Nodalia suite of open creative tools.	Parte de la suite de herramientas creativas abiertas de Nodalia.
+	Hardware Encoding	Codificación por hardware
+	Use the hardware encoder when available	Usar el codificador por hardware cuando esté disponible
+	Audio hardware: the default output device cannot be opened; using '{device}'	Hardware de audio: no se puede abrir el dispositivo de salida predeterminado; se usa '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	No se encontró ningún dispositivo de salida de audio: se reproduce sin sonido (consulta Ajustes > Hardware de audio)

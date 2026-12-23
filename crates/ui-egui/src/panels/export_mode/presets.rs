@@ -84,7 +84,7 @@ pub(super) fn preset_manager(app: &mut TomaApp, ctx: &egui::Context) {
             ui.horizontal(|ui| {
                 ui.label(tl!("Save current settings as:"));
                 let r = crate::widgets::accessible_name(
-                    ui.add(egui::TextEdit::singleline(&mut m.save_name).hint_text(tl!("Preset name")).desired_width(200.0)),
+                    ui.add(crate::widgets::text_line(&mut m.save_name).hint_text(tl!("Preset name")).desired_width(200.0)),
                     "Preset name",
                 );
                 reg.add("presetManager.saveName", r.rect, "Preset name");

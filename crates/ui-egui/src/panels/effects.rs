@@ -104,7 +104,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 for d in items.iter().filter(|d| sub(d) == s) {
                     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click_and_drag());
                     if resp.hovered() {
-                        ui.painter().rect_filled(r, 0.0, t.hover);
+                        ui.painter().rect_filled(r, t.radius_sm, t.hover);
                     }
                     // inside the top folder, or inside its sub-folder
                     let x = r.min.x + tree_x(if s.is_empty() { 1 } else { 2 }) + 30.0;
@@ -116,13 +116,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     } else {
                         ui.painter().text(icon_r.center(), Align2::CENTER_CENTER, "fx", Tokens::ui(8.0), t.text_dim);
                     }
-                    ui.painter().text(pos2(x, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(d.name), Tokens::ui(12.0), t.text);
+                    let badges = [d.yuv, d.float32, d.accelerated].into_iter().filter(|on| *on).count();
+                    row_name(ui, x, r, r.max.x - 12.0 - badges as f32 * 24.0, crate::i18n::t(d.name), &t);
                     // badges: accelerated / 32-bit / YUV
                     let mut bx = r.max.x - 8.0;
                     for (on, label) in [(d.yuv, "YUV"), (d.float32, "32"), (d.accelerated, "⚡")] {
                         if on {
                             let br = Rect::from_min_size(pos2(bx - 22.0, r.min.y + 3.0), vec2(20.0, 14.0));
-                            ui.painter().rect_filled(br, 2.0, t.field_border);
+                            ui.painter().rect_filled(br, 4.0, t.hover);
                             ui.painter().text(br.center(), Align2::CENTER_CENTER, label, Tokens::ui(8.5), t.text_dim);
                             bx -= 24.0;
                         }
@@ -167,6 +168,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
 }
 
+/// A tree row's name from `x`, cut with "…" before `end` instead of at the panel's edge.
+fn row_name(ui: &egui::Ui, x: f32, row: Rect, end: f32, name: &str, t: &Tokens) {
+    let mut job = egui::text::LayoutJob::simple_singleline(name.to_string(), Tokens::ui(12.0), t.text);
+    job.wrap = egui::text::TextWrapping::truncate_at_width((end - x).max(0.0));
+    let galley = ui.painter().layout_job(job);
+    ui.painter().galley(pos2(x, row.center().y - galley.size().y / 2.0), galley, t.text);
+}
+
 /// Where a tree row at `depth` starts (its chevron): folders at 0 (top) and 1 (sub-folders), and
 /// what a folder holds one level deeper than the folder (#2329), so an effect is never level with,
 /// or left of, the folder it is in. A row's icon is centred 18 points in, its label 30.
@@ -179,7 +188,7 @@ fn presets_folder_row(app: &mut TomaApp, ui: &mut egui::Ui, key: &str, depth: us
     let mut open = !filter.is_empty() || app.ui.expanded_fx.iter().any(|k| k == key);
     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click());
     if resp.hovered() {
-        ui.painter().rect_filled(r, 0.0, t.hover);
+        ui.painter().rect_filled(r, t.radius_sm, t.hover);
     }
     let x = r.min.x + tree_x(depth);
     icons::paint(
@@ -190,7 +199,7 @@ fn presets_folder_row(app: &mut TomaApp, ui: &mut egui::Ui, key: &str, depth: us
     );
     icons::paint(ui.painter(), Rect::from_center_size(pos2(x + 18.0, r.center().y), vec2(13.0, 13.0)), Icon::Folder, t.text_dim);
     let name = if depth == 0 { key } else { key.split_once('/').map_or(key, |(_, folder)| folder) };
-    ui.painter().text(pos2(x + 30.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::ui(12.0), t.text);
+    row_name(ui, x + 30.0, r, r.max.x - 8.0, crate::i18n::t(name), &t);
     app.auto.add(&format!("effects.folder.{key}"), r, name);
 
     resp.context_menu(|ui| {
@@ -238,7 +247,7 @@ fn folder_row(app: &mut TomaApp, ui: &mut egui::Ui, key: &str, depth: usize, fil
     let open = !filter.is_empty() || app.ui.expanded_fx.iter().any(|saved| folder_key_matches(saved, key));
     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click());
     if resp.hovered() {
-        ui.painter().rect_filled(r, 0.0, t.hover);
+        ui.painter().rect_filled(r, t.radius_sm, t.hover);
     }
     let x = r.min.x + tree_x(depth);
     icons::paint(
@@ -251,7 +260,7 @@ fn folder_row(app: &mut TomaApp, ui: &mut egui::Ui, key: &str, depth: usize, fil
     // a sub-folder key is `<top>/<folder>`; folder names may themselves contain a slash
     // (Audio Effects ▸ Noise Reduction/Restoration), so split once, after the top folder
     let name = if depth == 0 { toma_project::vtransition::effect_folder_label(key) } else { key.split_once('/').map_or(key, |(_, folder)| folder) };
-    ui.painter().text(pos2(x + 30.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::ui(12.0), t.text);
+    row_name(ui, x + 30.0, r, r.max.x - 8.0, crate::i18n::t(name), &t);
     app.auto.add(&format!("effects.folder.{key}"), r, name);
     if let Some(tail) = key.strip_prefix(toma_project::vtransition::COLOR_PRESETS_FOLDER_KEY) {
         for alias in ["Color Grade Presets", "Color Grading Presets"] {
@@ -346,7 +355,7 @@ fn lumetri_rows(app: &mut TomaApp, ui: &mut egui::Ui, filter: &str) -> Option<St
         for p in items {
             let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click_and_drag());
             if resp.hovered() {
-                ui.painter().rect_filled(r, 0.0, t.hover);
+                ui.painter().rect_filled(r, t.radius_sm, t.hover);
             }
             let tex = preset_texture(app, ui.ctx(), p, 64);
             // inside a Color Grading Presets sub-folder: one level deeper than it
@@ -390,7 +399,7 @@ fn preset_grid(app: &mut TomaApp, ui: &mut egui::Ui, area: Rect) -> Option<Strin
         let pic = Rect::from_min_size(cell.min, vec2(cw, ch));
         let tex = preset_texture(app, ui.ctx(), p, 160);
         let resp = ui.interact(cell, egui::Id::unique(("lumetri-grid", p.name)), Sense::click_and_drag()).on_hover_text(crate::i18n::t(p.description));
-        ui.painter().rect_filled(cell, 3.0, if resp.hovered() { t.hover } else { t.field_bg });
+        ui.painter().rect_filled(cell, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
         ui.painter().image(tex, pic.shrink(2.0), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
         let label = ui.painter().layout(crate::i18n::t(p.name).to_string(), Tokens::ui(11.0), t.text, cw - 6.0);
         ui.painter().galley(pos2(cell.min.x + 4.0, pic.max.y + 2.0), label, t.text);

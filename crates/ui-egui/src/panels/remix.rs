@@ -79,13 +79,13 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             let i = ui.weak(&d.info);
             elems.push(("remixProperties.info".into(), i.rect, d.info.clone()));
             ui.add_space(8.0);
-            ui.horizontal(|ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let c = ui.button(tl!("Cancel"));
                 elems.push(("remixProperties.cancel".into(), c.rect, "Cancel".into()));
                 if c.clicked() {
                     close = true;
                 }
-                let o = ui.add(egui::Button::new(egui::RichText::new(tl!("OK")).color(egui::Color32::WHITE)).fill(app.tokens.accent));
+                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 elems.push(("remixProperties.ok".into(), o.rect, "OK".into()));
                 if o.clicked() {
                     apply = true;

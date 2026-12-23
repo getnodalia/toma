@@ -754,7 +754,7 @@ pub fn compare_bar(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, rate: toma_t
         let r = Rect::from_min_max(pos2(x - 34.0, bar.min.y + 1.0), pos2(x - 2.0, bar.max.y - 1.0));
         x -= 34.0;
         let resp = ui.interact(r, egui::Id::unique(("compare", key)), Sense::click()).on_hover_text(tip);
-        ui.painter().rect_filled(r, 3.0, if resp.hovered() { t.hover } else { t.field_bg });
+        ui.painter().rect_filled(r, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
         ui.painter().text(r.center(), Align2::CENTER_CENTER, label, Tokens::ui(10.0), t.text);
         app.auto.add(&format!("program.compare.{key}"), r, tip);
         if resp.clicked() {
@@ -909,11 +909,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         let r = ui.add(crate::widgets::number_drag(position).speed(1.0).suffix(" px"));
                         push(&mut elems, "guides.add.position", &r, "Position");
                     });
-                    ui.horizontal(|ui| {
+                    crate::widgets::dialog_buttons(ui, |ui| {
                         let r = ui.button(tl!("Cancel"));
                         push(&mut elems, "guides.add.cancel", &r, "Cancel");
                         close |= r.clicked();
-                        let r = ui.button(tl!("OK"));
+                        let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                         push(&mut elems, "guides.add.ok", &r, "OK");
                         if r.clicked() {
                             act = Some((
@@ -930,11 +930,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         let r = ui.text_edit_singleline(name);
                         push(&mut elems, "guides.save.name", &r, "Name");
                     });
-                    ui.horizontal(|ui| {
+                    crate::widgets::dialog_buttons(ui, |ui| {
                         let r = ui.button(tl!("Cancel"));
                         push(&mut elems, "guides.save.cancel", &r, "Cancel");
                         close |= r.clicked();
-                        let r = ui.button(tl!("OK"));
+                        let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                         push(&mut elems, "guides.save.ok", &r, "OK");
                         if r.clicked() {
                             act = Some(("view.guideTemplates.save".into(), json!({"monitor": m, "name": name.clone()})));

@@ -13,7 +13,13 @@ const LABEL_W: f32 = 132.0;
 /// A labelled settings row.
 fn row<R>(ui: &mut egui::Ui, t: &Tokens, label: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     ui.horizontal(|ui| {
-        ui.add_sized(vec2(LABEL_W, 20.0), egui::Label::new(egui::RichText::new(label).color(t.text_dim).size(12.0)).truncate());
+        // names end where the controls begin, so the eye crosses a short, even gap
+        ui.allocate_ui_with_layout(vec2(LABEL_W, 20.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.set_min_width(LABEL_W);
+            ui.add(egui::Label::new(egui::RichText::new(label).color(t.text_dim).size(12.0)).truncate());
+        });
+        // a long choice ends in … at the column's edge, not under the scroll bar
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
         add(ui)
     })
     .inner
@@ -45,24 +51,29 @@ fn combo_tips(
     let mut chosen = None;
     // no row limit of our own: the list grows to the popup limit, so Frame Rate's last rates
     // (119.88, 120) show without scrolling (the default 200 px cut them off)
-    let r = nodalia_ui::ComboBox::from_id_salt(id).selected_text(crate::i18n::t(selected)).width(width).height(f32::INFINITY).show_ui(ui, |ui| {
-        for (i, (label, why)) in options.iter().enumerate() {
-            let enabled = why.is_none();
-            let resp = ui.add_enabled(enabled, egui::Button::selectable(label == selected, crate::i18n::t(label)));
-            let resp = match why {
-                Some(why) => resp.on_disabled_hover_text(*why),
-                None => resp,
-            };
-            let resp = match tip(i) {
-                Some(t) => resp.on_hover_text(t),
-                None => resp,
-            };
-            reg.add(format!("{id}.option.{i}"), resp.rect, label.clone());
-            if resp.clicked() {
-                chosen = Some(i);
+    let r = nodalia_ui::ComboBox::from_id_salt(id)
+        .icon(crate::widgets::combo_chevron)
+        .selected_text(crate::i18n::t(selected))
+        .width(width)
+        .height(f32::INFINITY)
+        .show_ui(ui, |ui| {
+            for (i, (label, why)) in options.iter().enumerate() {
+                let enabled = why.is_none();
+                let resp = ui.add_enabled(enabled, egui::Button::selectable(label == selected, crate::i18n::t(label)));
+                let resp = match why {
+                    Some(why) => resp.on_disabled_hover_text(*why),
+                    None => resp,
+                };
+                let resp = match tip(i) {
+                    Some(t) => resp.on_hover_text(t),
+                    None => resp,
+                };
+                reg.add(format!("{id}.option.{i}"), resp.rect, label.clone());
+                if resp.clicked() {
+                    chosen = Some(i);
+                }
             }
-        }
-    });
+        });
     let current = options.iter().position(|(l, _)| l == selected);
     if let Some(t) = current.and_then(&tip) {
         r.response.clone().on_hover_text(t);
@@ -138,7 +149,7 @@ pub(super) fn check(ui: &mut egui::Ui, reg: &mut Reg, id: &str, v: &mut bool, la
 }
 
 fn text(ui: &mut egui::Ui, reg: &mut Reg, id: &str, v: &mut String, hint: &str) {
-    let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(v).hint_text(hint).desired_width(f32::INFINITY)), hint);
+    let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(v).hint_text(hint).desired_width(f32::INFINITY)), hint);
     reg.add(id, r.rect, hint);
 }
 
@@ -149,7 +160,7 @@ fn text(ui: &mut egui::Ui, reg: &mut Reg, id: &str, v: &mut String, hint: &str) 
 pub(super) fn draft_text(ui: &mut egui::Ui, reg: &mut Reg, id: &str, stored: &str, hint: &str) -> Option<String> {
     let draft_id = egui::Id::unique(("export-draft", id));
     let mut v = ui.data(|m| m.get_temp::<String>(draft_id)).unwrap_or_else(|| stored.to_string());
-    let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut v).hint_text(hint).desired_width(f32::INFINITY)), hint);
+    let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut v).hint_text(hint).desired_width(f32::INFINITY)), hint);
     reg.add(id, r.rect, hint);
     if r.has_focus() {
         ui.data_mut(|m| m.insert_temp(draft_id, v.clone()));
@@ -260,6 +271,8 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 10.0))).id_salt("export-settings"));
     let ex = &mut app.ui.export;
     egui::ScrollArea::vertical().id_salt("export-settings-scroll").auto_shrink([false, false]).show(&mut child, |ui| {
+        // room for the scroll bar, which floats over the column
+        ui.set_max_width(ui.available_width() - 18.0);
         ui.add_enabled_ui(!busy, |ui| {
             ui.label(egui::RichText::new(tl!("Media File")).strong().size(14.0));
             ui.add_space(6.0);
@@ -279,6 +292,7 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
             // Preset: favourites, then every preset by category, then More presets…
             row(ui, &t, tl!("Preset"), |ui| {
                 let r = nodalia_ui::ComboBox::from_id_salt("export.preset")
+                    .icon(crate::widgets::combo_chevron)
                     .selected_text(crate::i18n::t(&ex.preset))
                     .width(ui.available_width() - 4.0)
                     .show_ui(ui, |ui| {
@@ -601,9 +615,9 @@ fn video_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &T
             // every machine without one keeps the built-in encoder.
             // H.265 and AV1 have only hardware encoders: choosing the format is the opt-in.
             if !hevc {
-                row(ui, t, "Hardware Encoding", |ui| {
+                row(ui, t, tl!("Hardware Encoding"), |ui| {
                     let mut on = s.hardware_encoding == HardwareEncoding::Auto;
-                    if check(ui, reg, "export.video.hardwareEncoding", &mut on, "Use the hardware encoder when available") {
+                    if check(ui, reg, "export.video.hardwareEncoding", &mut on, tl!("Use the hardware encoder when available")) {
                         s.hardware_encoding = if on { HardwareEncoding::Auto } else { HardwareEncoding::Off };
                     }
                 });

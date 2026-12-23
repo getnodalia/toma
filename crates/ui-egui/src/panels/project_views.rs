@@ -492,7 +492,7 @@ fn rename_field(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, item: Option<u64>
     let mut text = rn.text;
     let id = egui::Id::unique(("rename-field", pre, item, bin));
     let resp = crate::widgets::accessible_name(
-        ui.put(r, egui::TextEdit::singleline(&mut text).id(id).font(egui::FontId::proportional(font(app))).margin(vec2(3.0, 1.0))),
+        ui.put(r, crate::widgets::text_line(&mut text).id(id).font(egui::FontId::proportional(font(app))).margin(vec2(3.0, 1.0))),
         "Rename",
     );
     app.auto.add(&format!("{pre}.rename"), r, "Rename");
@@ -956,9 +956,9 @@ fn card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, id: ItemId, pre: &str, sh
     let th = Rect::from_min_size(r.min, vec2(r.width(), r.width() * 9.0 / 16.0));
     let selected = app.session.state.project_selection.contains(&id);
     let card_bg = Rect::from_min_max(th.min - vec2(6.0, 6.0), pos2(th.max.x + 6.0, r.max.y + 2.0));
-    ui.painter().rect_filled(card_bg, 4.0, if selected { t.row_selected } else { t.panel_bg });
+    ui.painter().rect_filled(card_bg, t.radius_sm, if selected { t.row_selected } else { t.panel_bg });
     if selected {
-        ui.painter().rect_stroke(card_bg, 4.0, Stroke::new(1.5, t.accent), StrokeKind::Inside);
+        ui.painter().rect_stroke(card_bg, t.radius_sm, Stroke::new(1.5, t.accent), StrokeKind::Inside);
         app.auto.add(&format!("{pre}.item.{}.selected", id.0), card_bg.intersect(ui.clip_rect()), "Selected");
     }
     let at = hover_time(app, ui, &resp, th, &it);
@@ -1054,19 +1054,26 @@ fn bin_card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, b: &Bin, v: &View, ac
     let mut resp = ui.interact(r.expand(2.0), egui::Id::unique((&v.prefix, "bincard", b.id.0)), Sense::click_and_drag());
     let selected = app.ui.project_panel.selected_bin == Some(b.id.0);
     let bg = Rect::from_min_max(th.min - vec2(6.0, 6.0), pos2(th.max.x + 6.0, r.max.y + 2.0));
-    ui.painter().rect_filled(bg, 4.0, if selected { t.row_selected } else { t.panel_bg });
-    if selected {
-        ui.painter().rect_stroke(bg, 4.0, Stroke::new(1.5, t.accent), StrokeKind::Inside);
-    }
-    // NDL: a soft accent well with the folder in the accent, as on Home's cards
-    ui.painter().rect_filled(th, t.radius_sm, t.accent.gamma_multiply(0.14));
-    icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.hot_text);
+    ui.painter().rect_filled(
+        bg,
+        t.radius_sm + 4.0,
+        if selected {
+            t.row_selected
+        } else if resp.hovered() {
+            t.hover
+        } else {
+            t.panel_bg
+        },
+    );
+    // a quiet well: the media beside it carries the colour
+    ui.painter().rect_filled(th, t.radius_sm, t.field_bg);
+    icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);
     let mut n = Vec::new();
     b.all_items(&mut n);
     let f = font(app);
     let nr = Rect::from_min_max(pos2(th.min.x, th.max.y + 2.0), pos2(th.max.x, th.max.y + 20.0));
     if !rename_field(app, ui, nr, None, Some(b.id.0), &v.prefix) {
-        let cg = ui.painter().layout_no_wrap(tlf!("{n} items", n = n.len()), Tokens::ui(f - 1.5), t.text_dim);
+        let cg = ui.painter().layout_no_wrap(n.len().to_string(), Tokens::ui(f - 1.5), t.text_dim);
         let cw = cg.size().x;
         ui.painter().galley(pos2(th.max.x - cw, th.max.y + 11.0 - cg.size().y / 2.0), cg, t.text_dim);
         // The name gets only what is left beside the count. At the smallest icon sizes that can be

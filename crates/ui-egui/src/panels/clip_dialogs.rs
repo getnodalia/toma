@@ -331,7 +331,7 @@ fn text(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &st
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
-        let r = ui.add(egui::TextEdit::singleline(&mut v).desired_width(width));
+        let r = ui.add(crate::widgets::text_line(&mut v).desired_width(width));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -465,7 +465,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.horizontal(|ui| {
                     ui.label(tl!("Name:"));
                     let id = egui::Id::unique("nest-name");
-                    let r = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut v).desired_width(240.0).id(id)), tl!("Name:"));
+                    let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut v).desired_width(240.0).id(id)), tl!("Name:"));
                     push(&mut elems, format!("{pre}.name"), &r, "Name:");
                     if r.changed() {
                         p["name"] = json!(v);
@@ -486,7 +486,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.horizontal(|ui| {
                     ui.label(tl!("Name:"));
                     let id = egui::Id::unique("rename-name");
-                    let r = ui.add(egui::TextEdit::singleline(&mut v).desired_width(240.0).id(id));
+                    let r = ui.add(crate::widgets::text_line(&mut v).desired_width(240.0).id(id));
                     push(&mut elems, format!("{pre}.name"), &r, "Name:");
                     if r.changed() {
                         p["name"] = json!(v);
@@ -667,7 +667,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             "file.closeProject" | "app.quit" | "file.open" => {
                 ui.label(tlf!("Save changes to “{project_name}” before closing?", project_name));
                 ui.add_space(8.0);
-                ui.horizontal(|ui| {
+                crate::widgets::dialog_buttons(ui, |ui| {
                     let r = ui.button(tl!("Cancel"));
                     push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
                     if r.clicked() {
@@ -678,7 +678,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     if r.clicked() {
                         action = Some("dontSave");
                     }
-                    let r = ui.add_enabled(can_save, egui::Button::new(tl!("Save")));
+                    let r = ui.add_enabled(can_save, crate::widgets::primary_button(tl!("Save"), &app.tokens));
                     push(&mut elems, format!("{pre}.save"), &r, "Save");
                     if r.clicked() {
                         action = Some("save");
@@ -692,13 +692,13 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.colored_label(egui::Color32::from_rgb(0xe0, 0x60, 0x60), &d.error);
         }
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        crate::widgets::dialog_buttons(ui, |ui| {
             let r = ui.button(tl!("Cancel"));
             push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
             if r.clicked() {
                 action = Some("cancel");
             }
-            let r = ui.add_enabled(valid, egui::Button::new(tl!("OK")));
+            let r = ui.add_enabled(valid, crate::widgets::primary_button(tl!("OK"), &app.tokens));
             push(&mut elems, format!("{pre}.ok"), &r, "OK");
             if r.clicked() {
                 action = Some("ok");

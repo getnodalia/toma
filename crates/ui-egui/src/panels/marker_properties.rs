@@ -282,7 +282,7 @@ fn timecode_field(ui: &mut egui::Ui, value: &mut String, rate: toma_time::FrameR
     let margin = egui::Margin::symmetric(4, 3);
     let width = ui.painter().layout_no_wrap(sample.into(), font.clone(), ui.visuals().text_color()).size().x + margin.sum().x + 2.0;
     crate::widgets::accessible_name(
-        ui.add(egui::TextEdit::singleline(&mut TimecodeBuffer(value, sample.len())).font(font).margin(margin).desired_width(width)),
+        ui.add(crate::widgets::text_line(&mut TimecodeBuffer(value, sample.len())).font(font).margin(margin).desired_width(width)),
         label,
     )
 }
@@ -328,7 +328,7 @@ fn field_row_height(ui: &mut egui::Ui, label: &str, min_height: f32, contents: i
 
 fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_time::FrameRate) {
     field_row(ui, tl!("Name"), |ui| {
-        let response = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut draft.name).desired_width(f32::INFINITY)), tl!("Name"));
+        let response = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut draft.name).desired_width(f32::INFINITY)), tl!("Name"));
         app.auto.add_response("markerProperties.name", &response, tl!("Name"));
         if draft.focus_name {
             response.request_focus();
@@ -338,7 +338,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
     ui.add_space(6.0);
     // Useful for multi-user projects: attribution belongs to the marker, not the current OS user.
     field_row(ui, tl!("Author"), |ui| {
-        let response = crate::widgets::accessible_name(ui.add(egui::TextEdit::singleline(&mut draft.author).desired_width(f32::INFINITY)), tl!("Author"));
+        let response = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut draft.author).desired_width(f32::INFINITY)), tl!("Author"));
         app.auto.add_response("markerProperties.author", &response, tl!("Author"));
     });
     ui.add_space(10.0);
@@ -369,7 +369,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
         });
     });
     ui.add_space(14.0);
-    ui.group(|ui| {
+    crate::widgets::group(ui, |ui| {
         ui.set_width(ui.available_width().max(100.0));
         ui.label(tl!("Options"));
         ui.label(tl!("Color"));
@@ -425,7 +425,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
                     app.auto.add_response(&format!("markerProperties.kind.{}", kind_id(kind)), &response, label);
                     if kind == MarkerKind::WebLink && draft.kind == MarkerKind::WebLink {
                         let response = ui.add(
-                            egui::TextEdit::singleline(&mut draft.url)
+                            crate::widgets::text_line(&mut draft.url)
                                 .desired_width((ui.available_size_before_wrap().x - ui.spacing().item_spacing.x - 24.0).max(60.0))
                                 .char_limit(8192)
                                 .hint_text("https://"),
@@ -553,7 +553,7 @@ fn color_dialog(app: &mut TomaApp, ctx: &egui::Context, draft: &mut Draft) {
             ui.colored_label(ui.visuals().error_fg_color, &draft.error);
         }
         ui.separator();
-        ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let response = ui.add_enabled(editor.value().is_some(), egui::Button::new(tl!("Add color")));
             app.auto.add_response("markerColor.add", &response, tl!("Add color"));
             add = response.clicked();

@@ -142,7 +142,7 @@ pub fn poll_meters(app: &mut TomaApp, ui: &egui::Ui) -> HashMap<u64, Vec<[f32; 2
 /// One bar per channel (level, peak hold) with a clip light on top; 5.1 meters carry channel names.
 fn draw_meters(ui: &egui::Ui, r: Rect, m: &[[f32; 2]], channels: usize, t: &Tokens) {
     let p = ui.painter();
-    p.rect_filled(r, 0.0, t.meter_bg);
+    p.rect_filled(r, 3.0, t.meter_bg);
     let n = channels.max(1);
     let gap = if n > 2 { 1.0 } else { 2.0 };
     let w = (r.width() - gap * (n as f32 - 1.0)) / n as f32;
@@ -152,7 +152,7 @@ fn draw_meters(ui: &egui::Ui, r: Rect, m: &[[f32; 2]], channels: usize, t: &Toke
         crate::widgets::meter_bar(p, br, v[0], v[1], t);
         // clip light
         let lr = Rect::from_min_size(pos2(br.min.x, r.min.y), vec2(w, 4.0));
-        p.rect_filled(lr, 0.0, if v[1] >= -0.1 { RED } else { t.meter_clip_off });
+        p.rect_filled(lr, 1.0, if v[1] >= -0.1 { RED } else { t.meter_clip_off });
     }
 }
 
@@ -188,7 +188,7 @@ fn small_text(ui: &egui::Ui, pos: egui::Pos2, align: Align2, s: &str, size: f32,
 
 fn slot_box(ui: &mut egui::Ui, r: Rect, text: &str, filled: bool, dim: bool, t: &Tokens, id: egui::Id) -> egui::Response {
     let resp = ui.interact(r, id, Sense::click());
-    ui.painter().rect_filled(r, 2.0, if resp.hovered() { t.hover } else { t.field_bg });
+    ui.painter().rect_filled(r, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
     let col = if !filled || dim { t.text_faint } else { t.text };
     let galley = ui.painter().layout_no_wrap(text.to_string(), Tokens::ui(10.0), col);
     let clip = ui.painter().with_clip_rect(r.shrink(1.0).intersect(ui.clip_rect()));
@@ -344,7 +344,7 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     voff = voff.clamp(0.0, max_voff);
     if max_voff > 0.0 {
         let bar = Rect::from_min_max(pos2(body.max.x - 7.0, clip.min.y + 2.0), pos2(body.max.x - 2.0, clip.max.y - 2.0));
-        ui.painter().rect_filled(bar, 3.0, t.field_bg);
+        ui.painter().rect_filled(bar, t.radius_sm, t.field_bg);
         let kh = (bar.height() * clip.height() / (need + 4.0)).max(20.0);
         let ky = bar.min.y + (bar.height() - kh) * voff / max_voff;
         let knob = Rect::from_min_size(pos2(bar.min.x, ky), vec2(bar.width(), kh));
@@ -393,7 +393,7 @@ fn strip_scroll(app: &mut TomaApp, ui: &egui::Ui, body: Rect, x0: f32, total: f3
     off = off.clamp(0.0, max_off);
     if max_off > 0.0 {
         let bar = Rect::from_min_max(pos2(x0, body.max.y - 10.0), pos2(body.max.x - 4.0, body.max.y - 2.0));
-        ui.painter().rect_filled(bar, 4.0, t.field_bg);
+        ui.painter().rect_filled(bar, t.radius_sm, t.field_bg);
         let kw = (bar.width() * avail / total).max(20.0);
         let kx = bar.min.x + (bar.width() - kw) * off / max_off;
         let knob = Rect::from_min_size(pos2(kx, bar.min.y), vec2(kw, bar.height()));
@@ -606,8 +606,7 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
     let ap = format!("mixer.{label}");
     let is_master = id == MASTER_STRIP;
     let sid = json!(id.0);
-    ui.painter().rect_filled(sr, 3.0, t.control_surface);
-    ui.painter().line_segment([pos2(sr.max.x + 1.0, sr.min.y), pos2(sr.max.x + 1.0, sr.max.y)], Stroke::new(1.0, t.separator));
+    ui.painter().rect_filled(sr, t.radius_sm, t.hover.gamma_multiply(0.35));
     let x = sr.min.x;
     let w = sr.width();
     let mut y = sr.min.y + 4.0;
@@ -738,7 +737,6 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
             ui.painter().line_segment([pos2(x + 28.0, yy), pos2(x + 31.0, yy)], Stroke::new(1.0, t.text_faint));
         }
         ui.painter().rect_filled(track, 2.0, t.control_well);
-        ui.painter().rect_stroke(track, 2.0, Stroke::new(1.0, t.control_border), StrokeKind::Inside);
         let vol = shown(app, &tr, LANE_VOLUME, cx.now);
         let cy = ypos(vol);
         let cap = Rect::from_center_size(pos2(track.center().x, cy), vec2(18.0, 26.0));
@@ -746,8 +744,8 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
             ui.interact(cap.expand(3.0), egui::Id::unique((&ap, "fader")), Sense::click_and_drag()).on_hover_text(tl!("Volume (drag; double-click: 0 dB)"));
         let held = app.session.previews.live.get(id, LANE_VOLUME).is_some();
         let col = if fresp.dragged() || held { t.accent } else { t.control_handle };
-        ui.painter().rect_filled(cap, 3.0, t.control_handle_bg);
-        ui.painter().rect_stroke(cap, 3.0, Stroke::new(2.0, col), StrokeKind::Inside);
+        ui.painter().rect_filled(cap, 5.0, t.control_handle_bg);
+        ui.painter().rect_stroke(cap, 5.0, Stroke::new(1.5, col), StrokeKind::Inside);
         ui.painter().line_segment([pos2(cap.min.x + 5.0, cy), pos2(cap.max.x - 5.0, cy)], Stroke::new(2.0, col));
         app.auto.add(&format!("{ap}.fader"), cap, &format!("Volume {}", db_text(vol)));
         if fresp.dragged() {
@@ -955,7 +953,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, cx: &mut Ctx) {
         let resp = ui.interact(r, egui::Id::unique(("mixer-transport", cmd)), Sense::click()).on_hover_text(tip);
         app.auto.add(&format!("mixer.transport.{cmd}"), r, tip);
         if resp.hovered() {
-            ui.painter().rect_filled(r, 4.0, t.hover);
+            ui.painter().rect_filled(r, t.radius_sm, t.hover);
         }
         let on = cmd == "playback.loop" && app.playback.looping;
         let col = if on {
@@ -1022,7 +1020,7 @@ pub fn clip_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let sr = Rect::from_min_max(pos2(x, rect.min.y + 4.0), pos2(x + sw, view.max.y - 4.0));
         let label = format!("A{}", i + 1);
         let ap = format!("clipMixer.{label}");
-        ui.painter().rect_filled(sr, 3.0, t.control_surface);
+        ui.painter().rect_filled(sr, t.radius_sm, t.hover.gamma_multiply(0.35));
         let clip = tr.item_at(now).filter(|c| c.enabled);
         let active = clip.is_some();
         let dimc = |c: Color32| if active { c } else { c.gamma_multiply(0.4) };
@@ -1116,8 +1114,8 @@ pub fn clip_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let cy = ypos(vol);
             let cap = Rect::from_center_size(pos2(track.center().x, cy), vec2(18.0, 26.0));
             let fresp = ui.interact(cap.expand(3.0), egui::Id::unique((&ap, "fader")), Sense::click_and_drag());
-            ui.painter().rect_filled(cap, 3.0, t.control_handle_bg);
-            ui.painter().rect_stroke(cap, 3.0, Stroke::new(2.0, dimc(t.control_handle)), StrokeKind::Inside);
+            ui.painter().rect_filled(cap, 5.0, t.control_handle_bg);
+            ui.painter().rect_stroke(cap, 5.0, Stroke::new(1.5, dimc(t.control_handle)), StrokeKind::Inside);
             ui.painter().line_segment([pos2(cap.min.x + 5.0, cy), pos2(cap.max.x - 5.0, cy)], Stroke::new(2.0, dimc(t.control_handle)));
             app.auto.add(&format!("{ap}.fader"), cap, &format!("Clip volume {}", db_text(vol)));
             if fresp.dragged() && active && fresp.drag_delta().y != 0.0 {

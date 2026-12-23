@@ -1,35 +1,38 @@
 use super::layout::Row;
 use super::menus::{run_track_menu, track_column_menu, track_header_popup};
 use super::{
-    Align2, Color32, CursorIcon, Icon, MASTER_H, Rect, Sense, Sequence, Stroke, StrokeKind, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json,
-    label_color, pos2, vec2,
+    Align2, Color32, CursorIcon, Icon, MASTER_H, Rect, Sense, Sequence, Stroke, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json, label_color, pos2,
+    vec2,
 };
 
-/// A Premiere track-header button (patch / target): highlight-blue fill when on, full track height.
+/// A track-header button: the source patch, in the accent colour, or the track target, a quiet chip.
 struct PatchButton<'a> {
     rect: Rect,
     clip: Rect,
     label: &'a str,
     active: bool,
-    show_inactive: bool,
+    /// The source patch (absent when unpatched) rather than the track target.
+    source: bool,
     id: egui::Id,
     tokens: &'a Tokens,
 }
 
 fn patch_button(ui: &mut egui::Ui, button: PatchButton<'_>) -> egui::Response {
-    let PatchButton { rect: r, clip, label, active: on, show_inactive: show_off, id, tokens: t } = button;
+    let PatchButton { rect: r, clip, label, active: on, source, id, tokens: t } = button;
     let resp = ui.interact(r.intersect(clip), id, Sense::click());
     let p = ui.painter().with_clip_rect(clip);
-    if on {
-        p.rect_filled(r, 2.0, t.track_target);
-        p.text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(10.0), Color32::from_rgb(0xeb, 0xeb, 0xeb));
-    } else if show_off {
-        if resp.hovered() {
-            p.rect_filled(r, 2.0, t.hover);
-        }
-        p.text(r.center(), Align2::CENTER_CENTER, label, Tokens::semibold(10.0), t.text_dim);
-    } else if resp.hovered() {
-        p.rect_stroke(r, 2.0, Stroke::new(1.0, t.separator), StrokeKind::Inside);
+    // a chip in the middle of the row; the whole height of the row stays its target
+    let chip = Rect::from_center_size(r.center(), vec2(r.width(), r.height().min(22.0)));
+    let (fill, ink) = match (on, source) {
+        (true, true) => (Some(t.track_target), Tokens::ink_on(t.track_target)),
+        (true, false) => (Some(t.pressed), t.text),
+        (false, _) => (resp.hovered().then_some(t.hover), t.text_dim),
+    };
+    if let Some(fill) = fill {
+        p.rect_filled(chip, 6.0, fill);
+    }
+    if on || !source {
+        p.text(chip.center(), Align2::CENTER_CENTER, label, Tokens::semibold(10.5), ink);
     }
     resp
 }
@@ -105,15 +108,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         app.auto.add(&format!("timeline.track.{label}.sourcePatch"), pr, "Source patch");
         if patch_button(
             ui,
-            PatchButton {
-                rect: pr,
-                clip: visible,
-                label: &label,
-                active: patched,
-                show_inactive: false,
-                id: egui::Id::unique(("patch", r.track.0)),
-                tokens: t,
-            },
+            PatchButton { rect: pr, clip: visible, label: &label, active: patched, source: true, id: egui::Id::unique(("patch", r.track.0)), tokens: t },
         )
         .clicked()
         {
@@ -122,9 +117,13 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         // 2. track lock
         let small = |x: f32, y: f32| Rect::from_center_size(pos2(hrect.min.x + x, y), vec2(18.0, 18.0));
         let lock_r = small(49.0, hrect.center().y);
+        // a header scrolled partly out of view cuts its icons, instead of squeezing them into what is
+        // left of the row
+        let mut row_ui = ui.new_child(egui::UiBuilder::new().max_rect(hrect).id_salt(("header", r.track.0)));
+        row_ui.set_clip_rect(visible);
         let lresp = crate::widgets::icon_toggle(
-            ui,
-            lock_r.intersect(visible),
+            &mut row_ui,
+            lock_r,
             if tr.locked { Icon::Lock } else { Icon::Unlock },
             true,
             t,
@@ -145,22 +144,14 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         app.auto.add(&format!("timeline.track.{label}.target"), trr, "Toggle track targeting");
         if patch_button(
             ui,
-            PatchButton {
-                rect: trr,
-                clip: visible,
-                label: &label,
-                active: targeted,
-                show_inactive: true,
-                id: egui::Id::unique(("target", r.track.0)),
-                tokens: t,
-            },
+            PatchButton { rect: trr, clip: visible, label: &label, active: targeted, source: false, id: egui::Id::unique(("target", r.track.0)), tokens: t },
         )
         .clicked()
         {
             actions.push(("timeline.setTargeting".into(), json!({"track": r.track.0, "targeted": !targeted})));
         }
         // 4. upper line icons
-        header_line_buttons(app, ui, seq, r, tr, visible, hrect, &label, t, &mut actions, &mut vo_action);
+        header_line_buttons(app, &mut row_ui, seq, r, tr, visible, hrect, &label, t, &mut actions, &mut vo_action);
         // 5. name on the lower line (or inline when short)
         if hrect.height() >= 40.0 {
             p.text(pos2(hrect.min.x + 94.0, hrect.min.y + 34.0), Align2::LEFT_CENTER, &tr.name, Tokens::ui(11.0), t.text_dim);
@@ -230,8 +221,7 @@ fn header_line_buttons(
     let small = |x: f32, y: f32| Rect::from_center_size(pos2(hrect.min.x + x, y), vec2(18.0, 18.0));
     let mut x = 102.0;
     let sr = small(x, upper_y);
-    let sresp =
-        crate::widgets::icon_toggle(ui, sr.intersect(visible), Icon::SyncLock, tr.sync_lock, t, egui::Id::unique(("syncLock", r.track.0)), Some(t.text_dim));
+    let sresp = crate::widgets::icon_toggle(ui, sr, Icon::SyncLock, tr.sync_lock, t, egui::Id::unique(("syncLock", r.track.0)), Some(t.text_dim));
     app.auto.add(&format!("timeline.track.{label}.syncLock"), sr, "Toggle Sync Lock");
     if sresp.clicked() {
         actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "syncLock": !tr.sync_lock})));
@@ -241,7 +231,7 @@ fn header_line_buttons(
         let er = small(x, upper_y);
         let eresp = crate::widgets::icon_toggle(
             ui,
-            er.intersect(visible),
+            er,
             if tr.enabled { Icon::Eye } else { Icon::EyeOff },
             true,
             t,

@@ -3843,3 +3843,7 @@
 	Includes work by other open-source authors (see NOTICE).	Inneholder arbeid av andre forfattere med åpen kildekode (se NOTICE).
 	MIT OR Apache-2.0. Open source, no telemetry.	MIT OR Apache-2.0. Åpen kildekode, ingen telemetri.
 	Part of the Nodalia suite of open creative tools.	En del av Nodalias suite av åpne kreative verktøy.
+	Hardware Encoding	Maskinvarekoding
+	Use the hardware encoder when available	Bruk maskinvarekoderen når den er tilgjengelig
+	Audio hardware: the default output device cannot be opened; using '{device}'	Lydmaskinvare: standardenheten for utgang kan ikke åpnes; bruker '{device}'
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Fant ingen lydutgangsenhet: spiller av uten lyd (se Innstillinger > Lydmaskinvare)
