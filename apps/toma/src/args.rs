@@ -51,6 +51,30 @@ pub struct Launch {
     pub graphics: Option<crate::graphics::Mode>,
 }
 
+/// What the window opens on when the command line names no project.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Start {
+    Home,
+    Recent(String),
+    EmptyProject,
+    SampleFilm,
+}
+
+impl Launch {
+    /// `--demo` and `--empty` win; then Settings ▸ General ▸ At Startup, where Open Most Recent
+    /// with nothing left to open (`recent` is None) is Home. A `--control` run on the default
+    /// setting keeps the sample film: agents and the showcase scripts drive its sequence.
+    pub fn start(&self, at_startup: &str, recent: Option<String>) -> Start {
+        match (self.startup_flag, at_startup, recent) {
+            (true, _, _) if self.demo => Start::SampleFilm,
+            (true, _, _) | (false, "emptyProject", _) => Start::EmptyProject,
+            (false, "openMostRecent", Some(path)) => Start::Recent(path),
+            (false, _, _) if self.control_port.is_some() => Start::SampleFilm,
+            (false, _, _) => Start::Home,
+        }
+    }
+}
+
 /// Parse the arguments after the program name. `env_control_port` is the value of
 /// `TOMA_CONTROL_PORT`, used when `--control` is not given (an empty value counts as unset).
 ///
@@ -221,6 +245,22 @@ mod tests {
         // a good one is the default
         assert_eq!(parse_env(Some("1234"), &[]), Ok(Cli::Run(Launch { control_port: Some(1234), ..launch(&[]) })));
         assert_eq!(parse_env(Some("1234"), &["--control", "9"]).map(|c| matches!(c, Cli::Run(l) if l.control_port == Some(9))), Ok(true));
+    }
+
+    #[test]
+    fn toma_starts_on_home_unless_told_otherwise() {
+        let recent = || Some("/p/cut.toma".to_string());
+        assert_eq!(launch(&[]).start("showHome", recent()), Start::Home);
+        assert_eq!(launch(&[]).start("a value from a newer version", None), Start::Home);
+        assert_eq!(launch(&[]).start("openMostRecent", recent()), Start::Recent("/p/cut.toma".into()));
+        assert_eq!(launch(&[]).start("openMostRecent", None), Start::Home);
+        assert_eq!(launch(&[]).start("emptyProject", recent()), Start::EmptyProject);
+        // a flag wins over the setting
+        assert_eq!(launch(&["--demo"]).start("emptyProject", recent()), Start::SampleFilm);
+        assert_eq!(launch(&["--empty"]).start("openMostRecent", recent()), Start::EmptyProject);
+        // an agent's run keeps the sample film on the default setting
+        assert_eq!(launch(&["--control", "9876"]).start("showHome", recent()), Start::SampleFilm);
+        assert_eq!(launch(&["--control", "9876", "--empty"]).start("showHome", None), Start::EmptyProject);
     }
 
     #[test]

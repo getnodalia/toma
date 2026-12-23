@@ -4,8 +4,8 @@
 //! [project.toma | media files…]`; `--help` prints the options, `--version` the version. An
 //! unknown option is an error (exit code 2), not a file to open.
 //!
-//! Without a project, `--demo` or `--empty`, Settings ▸ General ▸ At Startup decides: Show Home
-//! (the demo project), Open Most Recent, or an empty project.
+//! Without a project, `--demo` or `--empty`, Settings ▸ General ▸ At Startup decides: Show Home,
+//! Open Most Recent, or an empty project. A `--control` run opens the sample film instead of Home.
 //!
 //! `--control <port>` (or `TOMA_CONTROL_PORT`) starts a localhost JSON-lines control server;
 //! `TOMA_CONTROL_TOKEN` is required (see `docs/control-protocol.md`).
@@ -332,7 +332,8 @@ fn app_creator(
     created: Arc<AtomicBool>,
     opener: std::rc::Rc<nodalia_open::Opener>,
 ) -> eframe::AppCreator<'static> {
-    let Launch { control_port, control_input_only, files, demo, startup_flag, recover, data_dir, graphics: _ } = launch;
+    let options = launch.clone();
+    let Launch { control_port, control_input_only, files, recover, data_dir, .. } = launch;
     Box::new(move |cc| {
         toma_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
         created.store(true, Ordering::Relaxed);
@@ -372,26 +373,28 @@ fn app_creator(
             // voice-over recording reads the microphone through cpal
             session.voiceover.input = Some(Box::new(audio_in::CpalIn::new(&session.prefs.audio_hardware.device_class)));
             let (project, media) = args::project_and_media(&files);
+            let mut home = false;
             if let Some(p) = project {
                 if let Err(e) = session.execute("file.open", json!({"path": p})) {
                     log::error!("{e}");
                 }
-            } else if !startup_flag && session.prefs.general.at_startup == "openMostRecent" {
-                // Settings ▸ General ▸ At Startup ▸ Open Most Recent
-                let recent = session.prefs.general.recent_projects.iter().find(|p| std::path::Path::new(p).exists()).cloned();
-                match recent {
-                    Some(p) => {
-                        if let Err(e) = session.execute("file.open", json!({"path": p})) {
-                            log::error!("{e}");
-                        }
+            } else {
+                let general = &session.prefs.general;
+                let recent = general.recent_projects.iter().find(|p| std::path::Path::new(p).exists()).cloned();
+                let opened = match options.start(&general.at_startup, recent) {
+                    // media named on the command line goes to the editor, not behind Home
+                    args::Start::Home => {
+                        home = media.is_empty();
+                        Ok(json!(null))
                     }
-                    None => {
-                        let _ = session.execute("file.openFilmProject", json!({}));
-                    }
+                    args::Start::Recent(path) => session.execute("file.open", json!({"path": path})),
+                    args::Start::EmptyProject => Ok(json!(null)),
+                    args::Start::SampleFilm => session.execute("file.openFilmProject", json!({})),
+                };
+                if let Err(e) = opened {
+                    log::error!("{e}");
+                    home = true;
                 }
-            } else if !startup_flag && session.prefs.general.at_startup == "emptyProject" {
-            } else if demo {
-                let _ = session.execute("file.openFilmProject", json!({}));
             }
             if !media.is_empty() {
                 let _ = session.execute("file.import", json!({"paths": media}));
@@ -399,11 +402,17 @@ fn app_creator(
             if recover == Some(true) && !session.recovery_candidates().is_empty() {
                 let id = session.recovery_candidates()[0].id.clone();
                 match session.execute("file.recover", json!({"id": id})) {
-                    Ok(r) => log::info!("recovered {r}"),
+                    Ok(r) => {
+                        home = false;
+                        log::info!("recovered {r}");
+                    }
                     Err(e) => log::error!("recovery failed: {e}"),
                 }
             }
             let mut app = TomaApp::new(session);
+            if home {
+                app.ui.mode = toma_ui_egui::state::Mode::Import;
+            }
             {
                 let ctx = ctx.clone();
                 opener.set_wake(move || ctx.request_repaint());

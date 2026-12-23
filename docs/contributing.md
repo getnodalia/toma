@@ -26,8 +26,8 @@ macOS.
 ## 2. Build and run
 
 ```sh
-cargo run --release -p toma                      # desktop app with the demo project
-cargo run --release -p toma -- --empty           # start without the demo project
+cargo run --release -p toma                      # desktop app, on Home (`-- --demo`: the sample film)
+cargo run --release -p toma -- --empty           # start in an empty project
 cargo run --release -p toma -- --control 9876    # plus the JSON-lines control server
 cargo run --release -p toma -- a.mp4 b.wav       # import media (or open a .toma)
 cargo run --release -p toma-cli -- commands      # list engine commands
