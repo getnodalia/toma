@@ -316,12 +316,12 @@ fn ndl_name(icon: Icon) -> Option<&'static str> {
 
 /// The faint colour disabled icons are drawn in, kept where [`paint`] can read it.
 pub(crate) fn set_faint(ctx: &egui::Context, faint: Color32) {
-    ctx.data_mut(|d| d.insert_temp(egui::Id::new("icons-faint"), faint));
+    ctx.data_mut(|d| d.insert_temp(egui::Id::unique("icons-faint"), faint));
 }
 
 /// The colour of an icon's accent piece: the app's accent, or the icon's own when it is disabled.
 fn accent_for(ctx: &egui::Context, color: Color32) -> Color32 {
-    if ctx.data(|d| d.get_temp(egui::Id::new("icons-faint"))) == Some(color) {
+    if ctx.data(|d| d.get_temp(egui::Id::unique("icons-faint"))) == Some(color) {
         return color;
     }
     ctx.global_style().visuals.hyperlink_color

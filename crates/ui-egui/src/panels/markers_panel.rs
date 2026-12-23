@@ -130,7 +130,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             });
             app.auto.add_response("markers.bulkColor", &menu.response, tl!("Color selected markers"));
         });
-        ui.label(tlf!("{count} selected", count = state.selected.len()));
+        // Extended, so it moves to the next row whole instead of wrapping over the buttons.
+        ui.add(egui::Label::new(tlf!("{count} selected", count = state.selected.len())).extend());
     });
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
         if shown.is_empty() {

@@ -74,7 +74,8 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
             } else {
                 tlf!("{frames} frames ({seconds} s)", frames = frames, seconds = seconds)
             };
-            let resp = ui.label(egui::RichText::new(&label).color(t.text_dim));
+            // Extended, so in a narrow column it takes the next row whole.
+            let resp = ui.add(egui::Label::new(egui::RichText::new(&label).color(t.text_dim)).extend());
             reg.add("export.range.duration", resp.rect, label);
         });
         let (start, end) = range_ticks(ex, &q);

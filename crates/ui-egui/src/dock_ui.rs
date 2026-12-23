@@ -276,6 +276,9 @@ impl TomaApp {
         };
         let output = area.show_content(&mut child, &layout, &style, &mut content);
         let FilmContent { seq_actions, mut menu, seq_menu_viewport, bodies, restore_workspace, .. } = content;
+        // Before the corners are cut: the pills' square fill reaches the island's corner when the
+        // shown or hovered tab is the first one.
+        self.paint_tab_pills(&ctx, &child, body, &t);
         // Nodalia's islands: each docked group, its tab strip included, with rounded corners
         // cut into the window colour around it. Floating windows keep their own frames.
         for (panel, r, layer) in &bodies {
@@ -290,7 +293,6 @@ impl TomaApp {
                 }
             }
         }
-        self.paint_tab_pills(&ctx, &child, body, &t);
         ctx.data_mut(|data| data.insert_temp(bodies_id(), bodies));
         if let Some(panel) = output.focused {
             self.ui.focused = panel;

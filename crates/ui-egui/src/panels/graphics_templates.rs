@@ -172,9 +172,13 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut b = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(10.0, 6.0))).id_salt("gfx-browse"));
     b.set_clip_rect(rect);
     let st = &mut app.ui.gfx_templates;
-    b.horizontal(|ui| {
-        let list = 124.0;
-        let w = (ui.available_width() - list - ui.spacing().item_spacing.x).max(90.0);
+    // A narrow panel gives the category filter its own row, so its name is read whole.
+    let stacked = b.available_width() < 340.0;
+    let row = if stacked { egui::Layout::top_down(egui::Align::Min) } else { egui::Layout::left_to_right(egui::Align::Center) };
+    let size = vec2(b.available_width(), if stacked { 56.0 } else { 28.0 });
+    b.allocate_ui_with_layout(size, row, |ui| {
+        let list = if stacked { ui.available_width() } else { 170.0 };
+        let w = if stacked { list } else { (ui.available_width() - list - ui.spacing().item_spacing.x).max(90.0) };
         let r = crate::widgets::search_field(ui, &mut st.query, tl!("Search templates"), w, &t);
         elems.push(("gfxTemplates.search".into(), r.rect, "Search".into()));
         let cur = if st.category.is_empty() { tl!("All Categories").to_string() } else { crate::i18n::t(&st.category).to_string() };
@@ -201,9 +205,12 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         })
         .collect();
     let selected = st.selected.clone();
-    let card = vec2(160.0, 90.0 + 34.0);
-    let avail = (b.available_width()).max(card.x);
-    let cols = ((avail + 8.0) / (card.x + 8.0)).floor().max(1.0) as usize;
+    // Cards share the panel's width (less the floating scroll bar), so none leaves it half empty.
+    let avail = (b.available_width() - 14.0).max(120.0);
+    let cols = ((avail + 8.0) / (130.0 + 8.0)).floor().max(1.0) as usize;
+    let card_w = ((avail - 8.0 * (cols - 1) as f32) / cols as f32).min(240.0);
+    let thumb_h = ((card_w - 10.0) * 0.56).round();
+    let card = vec2(card_w, thumb_h + 5.0 + 38.0);
     let mut new_sel: Option<String> = None;
     let mut apply: Option<String> = None;
     egui::ScrollArea::vertical().id_salt("gfx-browse-scroll").max_height((rect.max.y - b.cursor().min.y - 40.0).max(60.0)).auto_shrink([false, false]).show(
@@ -228,7 +235,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                                 t.field_bg
                             },
                         );
-                        let ir = Rect::from_min_size(r.min + vec2(5.0, 5.0), vec2(card.x - 10.0, 84.0));
+                        let ir = Rect::from_min_size(r.min + vec2(5.0, 5.0), vec2(card.x - 10.0, thumb_h));
                         // dark checker-free backdrop so white titles read
                         ui.painter().rect_filled(ir, 2.0, Color32::from_rgb(0x2a, 0x30, 0x3a));
                         let tex = thumb_texture(ui.ctx(), e);
@@ -236,15 +243,21 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let k = (ir.width() / sz.x).min(ir.height() / sz.y);
                         let tr = Rect::from_center_size(ir.center(), sz * k);
                         ui.painter().image(tex.id(), tr, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-                        ui.painter().text(pos2(r.min.x + 6.0, ir.max.y + 6.0), Align2::LEFT_TOP, crate::i18n::t(&e.template.name), Tokens::ui(11.5), t.text);
+                        let line = |text: String, font, color, y: f32| {
+                            let mut job = egui::text::LayoutJob::simple_singleline(text, font, color);
+                            job.wrap = egui::text::TextWrapping::truncate_at_width(card.x - 12.0);
+                            ui.painter().galley(pos2(r.min.x + 6.0, y), ui.painter().layout_job(job), color);
+                        };
+                        line(crate::i18n::t(&e.template.name).to_string(), Tokens::ui(11.5), t.text, ir.max.y + 6.0);
                         let category = crate::i18n::t(&e.template.category);
                         let sub = if e.path.is_some() { tlf!("{category} · My Template", category) } else { category.to_string() };
-                        ui.painter().text(pos2(r.min.x + 6.0, ir.max.y + 20.0), Align2::LEFT_TOP, sub, Tokens::ui(10.0), t.text_faint);
+                        line(sub, Tokens::ui(10.0), t.text_faint, ir.max.y + 21.0);
                         if on {
                             ui.painter().rect_stroke(r, 4.0, Stroke::new(1.5, t.accent), StrokeKind::Inside);
                         }
                         elems.push((format!("gfxTemplates.item.{}", e.template.id), r, e.template.name.clone()));
-                        let resp = resp.on_hover_text(crate::i18n::t(&e.template.description));
+                        let (name, about) = (crate::i18n::t(&e.template.name), crate::i18n::t(&e.template.description));
+                        let resp = resp.on_hover_text(format!("{name}\n{about}"));
                         if resp.drag_started_by(egui::PointerButton::Primary) {
                             crate::panels::start_drag_template(ui, &e.template.id, &e.template.name);
                         }

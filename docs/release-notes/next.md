@@ -14,6 +14,11 @@
 - **Otros agentes, por MCP.** Si lo permites en la misma página, un agente de tu equipo puede trabajar en la ventana abierta con `toma --mcp`. Viene desactivado.
 - **También sin ventana.** `toma-cli mcp` ofrece las mismas herramientas de montaje.
 
+### Arreglos
+
+- **Las pestañas respetan las esquinas.** La pestaña de un extremo ya no asoma por fuera del borde redondeado de su panel.
+- **Textos que se ven enteros.** Las plantillas de gráficos, los marcadores, el monitor de referencia, Texto a voz, los subtítulos, los eventos, la información y la exportación ya no cortan ni pisan sus textos en columnas estrechas.
+
 ### Notas
 
 - El asistente necesita una clave de un proveedor de IA o un modelo en tu equipo. Puede equivocarse: comprueba lo importante.
@@ -31,6 +36,11 @@
 - **Your provider.** In Preferences › Assistant you choose the provider and the model and save your key, which stays in the system keychain. The Nodalia apps share that choice.
 - **Other agents, over MCP.** If you allow it on the same page, an agent on your computer can work in the open window with `toma --mcp`. It is off by default.
 - **Without a window too.** `toma-cli mcp` offers the same editing tools.
+
+### Fixes
+
+- **Tabs stay inside the corners.** A panel's end tab no longer sticks out past its rounded edge.
+- **Text that reads whole.** Graphics templates, markers, the reference monitor, Text to Speech, captions, events, info and export no longer cut or overlap their text in narrow columns.
 
 ### Notes
 

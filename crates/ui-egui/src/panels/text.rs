@@ -84,9 +84,14 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut actions: Vec<(String, Value)> = Vec::new();
     if seq.caption_tracks.is_empty() {
         let c = rect.center();
-        icons::paint(ui.painter(), Rect::from_center_size(c - vec2(0.0, 70.0), vec2(40.0, 40.0)), Icon::Captions, t.text_dim);
-        ui.painter().text(c - vec2(0.0, 30.0), Align2::CENTER_CENTER, tl!("Add captions"), Tokens::semibold(16.0), t.text);
-        ui.painter().text(c - vec2(0.0, 8.0), Align2::CENTER_CENTER, tl!("Create a caption track or import a caption file."), Tokens::ui(12.0), t.text_dim);
+        icons::paint(ui.painter(), Rect::from_center_size(c - vec2(0.0, 82.0), vec2(40.0, 40.0)), Icon::Captions, t.text_dim);
+        ui.painter().text(c - vec2(0.0, 42.0), Align2::CENTER_CENTER, tl!("Add captions"), Tokens::semibold(16.0), t.text);
+        let hint = tl!("Create a caption track or import a caption file.").to_string();
+        let mut job = egui::text::LayoutJob::simple(hint, Tokens::ui(12.0), t.text_dim, (rect.width() - 24.0).max(40.0));
+        job.halign = egui::Align::Center;
+        let galley = ui.painter().layout_job(job);
+        // grows upwards, so the two buttons below stay where they are
+        ui.painter().galley(pos2(c.x, c.y - galley.size().y), galley, t.text_dim);
         for (i, (id, label, cmd)) in [
             ("text.captions.newTrack", tl!("Create new caption track"), "captions.newTrack"),
             ("text.captions.import", tl!("Import captions file…"), "captions.import"),
