@@ -335,6 +335,8 @@ fn app_creator(
     let options = launch.clone();
     let Launch { control_port, control_input_only, files, recover, data_dir, .. } = launch;
     Box::new(move |cc| {
+        // Number fields and sliders follow the system's decimal mark.
+        cc.egui_ctx.options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);
         toma_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
         created.store(true, Ordering::Relaxed);
         // Start the control server before anything touches recovery state: `file.recover`
