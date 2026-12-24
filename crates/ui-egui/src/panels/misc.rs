@@ -315,8 +315,8 @@ pub fn info(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let ui = &mut child;
     let line = |ui: &mut egui::Ui, k: &str, v: String| {
         ui.horizontal(|ui| {
-            ui.add_sized(vec2(90.0, 16.0), egui::Label::new(egui::RichText::new(k).color(t.text_dim)));
-            ui.label(v);
+            ui.add_sized(vec2(90.0, 16.0), egui::Label::new(egui::RichText::new(k).color(t.text_dim)).truncate());
+            ui.add(egui::Label::new(v).truncate());
         });
     };
     if let Some(item) = super::metadata::target(app).and_then(|id| app.session.project.item(id)).cloned() {

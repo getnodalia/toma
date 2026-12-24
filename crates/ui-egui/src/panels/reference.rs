@@ -27,6 +27,28 @@ pub fn frame(app: &TomaApp) -> Option<i64> {
     Some(rate.frame_at(t).clamp(0, last))
 }
 
+fn frame_timecode(rate: toma_time::FrameRate, frame: i64, drop_frame: bool) -> String {
+    format_time(rate.tick_of(frame), rate, drop_frame, TimeDisplay::Timecode, 48000)
+}
+
+/// Places controls left to right, starting a new row when one doesn't fit: (x, row) each, and the row count.
+fn flow(widths: &[f32], avail: f32) -> (Vec<(f32, usize)>, usize) {
+    let (mut x, mut row) = (0.0, 0);
+    let slots = widths
+        .iter()
+        .map(|w| {
+            if x > 0.0 && x + w > avail {
+                x = 0.0;
+                row += 1;
+            }
+            let at = (x, row);
+            x += w + 4.0;
+            at
+        })
+        .collect();
+    (slots, row + 1)
+}
+
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
@@ -37,7 +59,19 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let Some(frame) = frame(app) else { return };
     let Some(q) = app.session.active_sequence().cloned() else { return };
     let rate = q.settings.frame_rate;
-    let bar_h = 34.0;
+    // The control bar flows onto more rows when the panel is narrow, so no control is cut or covered.
+    let tc = frame_timecode(rate, frame, q.settings.drop_frame);
+    let text_w = |text: &str, font| ui.painter().layout_no_wrap(text.to_string(), font, t.text).size().x;
+    let widths = [
+        text_w(&tc, Tokens::timecode()) + 12.0,
+        24.0,
+        24.0,
+        text_w(tl!("Match Playhead"), Tokens::ui(11.5)) + 16.0,
+        text_w(tl!("Gang to Program"), Tokens::ui(11.5)) + 16.0,
+        142.0,
+    ];
+    let (slots, rows) = flow(&widths, rect.width() - 14.0);
+    let bar_h = 8.0 + rows as f32 * 26.0;
     let area = Rect::from_min_max(rect.min + vec2(4.0, 4.0), pos2(rect.max.x - 4.0, rect.max.y - bar_h));
     let st = app.ui.panels.reference.clone();
     let mut elems: Vec<(String, Rect, String)> = Vec::new();
@@ -91,16 +125,20 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     // ---- control bar: timecode · ◀ ▶ · Match Playhead · Gang · [Composite Video ▾]
     let bar = Rect::from_min_max(pos2(rect.min.x, area.max.y + 4.0), rect.max);
-    let tc = format_time(rate.tick_of(frame), rate, q.settings.drop_frame, TimeDisplay::Timecode, 48000);
-    let tr = ui.painter().text(pos2(bar.min.x + 10.0, bar.center().y), Align2::LEFT_CENTER, &tc, Tokens::timecode(), t.timecode);
+    let slot = |i: usize| {
+        let (x, row) = slots.get(i).copied().unwrap_or((0.0, 0));
+        pos2(bar.min.x + 10.0 + x, bar.min.y + 4.0 + row as f32 * 26.0 + 13.0)
+    };
+    let tr = ui.painter().text(slot(0), Align2::LEFT_CENTER, &tc, Tokens::timecode(), t.timecode);
     elems.push(("reference.timecode".into(), tr, tc.clone()));
     let mut step = 0i64;
-    let mut x = tr.max.x + 16.0;
+    let mut next = 1;
     let mut button = |ui: &mut egui::Ui, id: &str, label: &str, icon: Option<Icon>, on: bool, elems: &mut Vec<(String, Rect, String)>| -> bool {
         let galley_w = if icon.is_some() { 0.0 } else { ui.painter().layout_no_wrap(label.into(), Tokens::ui(11.5), t.text).size().x };
         let w = if icon.is_some() { 24.0 } else { galley_w + 16.0 };
-        let r = Rect::from_min_size(pos2(x, bar.center().y - 11.0), vec2(w, 22.0));
-        x = r.max.x + 4.0;
+        let at = slot(next);
+        next += 1;
+        let r = Rect::from_min_size(pos2(at.x, at.y - 11.0), vec2(w, 22.0));
         let resp = ui.interact(r, egui::Id::unique(("reference-btn", id.to_string())), Sense::click());
         if on {
             ui.painter().rect_filled(r, t.radius_sm, t.pressed);
@@ -124,8 +162,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     let matched = button(ui, "reference.matchPlayhead", tl!("Match Playhead"), None, false, &mut elems);
     let gang = button(ui, "reference.gang", tl!("Gang to Program"), None, st.ganged, &mut elems);
-    // display dropdown at the right
-    let dr = Rect::from_min_size(pos2(bar.max.x - 150.0, bar.center().y - 11.0), vec2(142.0, 22.0));
+    // display dropdown at the right of its row
+    let at = slot(5);
+    let dr = Rect::from_min_size(pos2((bar.max.x - 150.0).max(at.x), at.y - 11.0), vec2(142.0, 22.0));
     let mut display = st.display;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(dr));
     let label = |d: RefDisplay| if d == RefDisplay::Composite { tl!("Composite Video") } else { tl!("Video Scopes") };

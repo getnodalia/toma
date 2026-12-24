@@ -25,7 +25,7 @@ fn panic_message(p: Box<dyn std::any::Any + Send>) -> String {
 }
 
 /// A failed blocking task: a panic is reported as an internal error and the session stays usable.
-fn join_error(e: tokio::task::JoinError) -> AutomationError {
+pub(crate) fn join_error(e: tokio::task::JoinError) -> AutomationError {
     match e.try_into_panic() {
         Ok(p) => AutomationError::Other(format!("internal error: {}", panic_message(p))),
         Err(e) => AutomationError::Other(e.to_string()),
@@ -185,7 +185,7 @@ pub struct ControlParams {
 fn ok_json(v: &Value) -> CallToolResult {
     CallToolResult::success(vec![Content::text(serde_json::to_string_pretty(v).unwrap_or_default())])
 }
-fn fail(e: impl std::fmt::Display) -> CallToolResult {
+pub(crate) fn fail(e: impl std::fmt::Display) -> CallToolResult {
     CallToolResult::error(vec![Content::text(e.to_string())])
 }
 fn png_result(png: &[u8], note: &str) -> CallToolResult {
@@ -200,10 +200,20 @@ fn wrap(r: Result<Value, AutomationError>) -> Result<CallToolResult, McpError> {
 
 impl TomaMcp {
     pub fn headless(session: Session) -> Self {
-        Self { backend: Arc::new(Backend::Headless(Arc::new(Mutex::new(session)))), render_lock: Arc::default(), tool_router: Self::tool_router() }
+        Self { backend: Arc::new(Backend::Headless(Arc::new(Mutex::new(session)))), render_lock: Arc::default(), tool_router: Self::all_tools() }
     }
     pub fn bridge(addr: &str) -> Result<Self, AutomationError> {
-        Ok(Self { backend: Arc::new(Backend::Bridge(Arc::new(BridgeClient::new(addr)?))), render_lock: Arc::default(), tool_router: Self::tool_router() })
+        Ok(Self { backend: Arc::new(Backend::Bridge(Arc::new(BridgeClient::new(addr)?))), render_lock: Arc::default(), tool_router: Self::all_tools() })
+    }
+
+    fn all_tools() -> ToolRouter<Self> {
+        let mut router = Self::tool_router();
+        crate::jobs::add_to(&mut router);
+        router
+    }
+
+    pub(crate) fn backend(&self) -> &Backend {
+        &self.backend
     }
 
     pub async fn serve_stdio(self) -> Result<(), AutomationError> {
@@ -577,7 +587,7 @@ impl TomaMcp {
     }
 }
 
-const INSTRUCTIONS: &str = "Toma video editor (Premiere Pro-class). Every edit is an engine command: `command_list` to discover ids/params, `command_run` to execute (undoable; `command_batch` runs several). `doc_inspect` (or `project_inspect`/`sequence_inspect`) returns ids you can pass to commands; `render_preview` shows the result. In bridge mode the `ui_*` tools drive the live app: `ui_elements` lists clickable ids, `ui_click`/`ui_drag`/`ui_key` operate it, `ui_screenshot` shows it. Time is in ticks: 254016000000 per second (commands also accept `seconds`, `frame` or `timecode`).";
+const INSTRUCTIONS: &str = "Toma video editor (Premiere Pro-class). Every edit is an engine command: `command_list` to discover ids/params, `command_run` to execute (undoable; `command_batch` runs several). `doc_inspect` (or `project_inspect`/`sequence_inspect`) returns ids you can pass to commands; `render_preview` shows the result. For a whole video use the job tools: `view_media` shows the footage, `start_sequence` and `build_cut` lay down the shots, titles, music and captions in one call (times in seconds), `view_sequence` and `review_sequence` check it. In bridge mode the `ui_*` tools drive the live app: `ui_elements` lists clickable ids, `ui_click`/`ui_drag`/`ui_key` operate it, `ui_screenshot` shows it. Time is in ticks: 254016000000 per second (commands also accept `seconds`, `frame` or `timecode`).";
 
 /// Resources: the project (as `doc_inspect`) and the command catalog (as `command_list`).
 const DOCUMENT_URI: &str = "toma://document";

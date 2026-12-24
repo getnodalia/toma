@@ -66,4 +66,7 @@ tempfile = "3"
 # build.rs bakes contributors/contributors.json into the binary (About ▸ Contributors).
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The AI assistant, desktop only: a browser build has no keychain and no sockets.
+nodalia-assistant = { workspace = true, features = ["egui"] }
 nodalia-update = { workspace = true }
+toma-agent = { workspace = true }

@@ -1,8 +1,7 @@
 Toma app icon (toma.svg, toma-small.svg and every file derived from them in this
 directory, and the web favicon where the project has one).
 
-The icon is a portrait of Georges Méliès cut out, converted to black and white and placed over the
-app colour. It belongs to the Nodalia icon family: one historical figure per app.
+The icon is a drawing of Georges Méliès in flat tones, after the portrait below. It belongs to the Nodalia icon family: one historical figure per app.
 
 Source portrait: "Méliès portrait (cropped).png", from Wikimedia Commons
 (https://commons.wikimedia.org/wiki/File:Méliès_portrait_(cropped).png).

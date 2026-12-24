@@ -15,6 +15,7 @@ fn two_monitors(app: &mut toma_ui_egui::TomaApp) {
     app.ui.dock = Layout { root: Some(split(Vertical, Ratio(0.57), top, bottom)), floating: vec![] };
 }
 
+mod assistant_ui;
 mod audio51_ui;
 mod audio_fx_editor_ui;
 mod caption_copy_paste_ui;
@@ -49,6 +50,7 @@ mod graphics_ui;
 mod hot_number_ui;
 mod interchange_export_ui;
 mod interface_zoom_ui;
+mod island_corners;
 mod keyboard_ui;
 mod keyframes_ui;
 mod links_ui;

@@ -236,7 +236,13 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let auto = &mut app.auto;
     let d = &mut app.ui.tts;
 
-    let body = Rect::from_min_max(pos2(rect.min.x + PAD, rect.min.y + 8.0), pos2(rect.max.x - PAD, rect.max.y - FOOTER_H));
+    // The footer's two buttons stack when their names don't fit side by side.
+    let save_label = if editing.is_some() { tl!("Save") } else { tl!("Add to timeline") };
+    let fits =
+        |text: &str| ui.painter().layout_no_wrap(text.to_string(), Tokens::semibold(12.5), t.text).size().x + 30.0 <= (rect.width() - PAD * 2.0 - 10.0) / 2.0;
+    let stacked = !(fits(save_label) && fits(tl!("Preview")) && fits(tl!("Synthesizing…")));
+    let footer_h = if stacked { FOOTER_H + 34.0 } else { FOOTER_H };
+    let body = Rect::from_min_max(pos2(rect.min.x + PAD, rect.min.y + 8.0), pos2(rect.max.x - PAD, rect.max.y - footer_h));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(body).id_salt("tts-body"));
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 6.0);
@@ -287,7 +293,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         auto.add("tts.voice", visible(ui, cb.response.rect), "Voice");
         if !available {
             ui.add_space(4.0);
-            ui.label(egui::RichText::new("Natural voices are not included in this build.").color(t.text_dim).size(11.5));
+            ui.label(egui::RichText::new(tl!("Natural voices are not included in this build.")).color(t.text_dim).size(11.5));
         }
         let natural = toma_tts::catalog::find(&d.voice).is_some();
         if natural && offer_natural_download(available, installed) {
@@ -404,8 +410,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     });
 
     // footer: Preview | Save
-    let fy = rect.max.y - FOOTER_H + 10.0;
-    let half = (rect.width() - PAD * 2.0 - 10.0) / 2.0;
+    let fy = rect.max.y - footer_h + 10.0;
+    let full = rect.width() - PAD * 2.0;
+    let half = if stacked { full } else { (full - 10.0) / 2.0 };
     let natural = toma_tts::catalog::find(&d.voice).is_some();
     let can_say = toma_tts::check_text(&d.text).is_ok() && (!natural || installed) && !busy;
     let pr = Rect::from_min_size(pos2(rect.min.x + PAD, fy), vec2(half, 28.0));
@@ -413,9 +420,10 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         actions.push(Action::Run("tts.preview", d.params(), true));
     }
     auto.add("tts.preview", pr, "Preview");
-    let sr = Rect::from_min_size(pos2(pr.max.x + 10.0, fy), vec2(half, 28.0));
+    let save_at = if stacked { pos2(pr.min.x, pr.max.y + 6.0) } else { pos2(pr.max.x + 10.0, fy) };
+    let sr = Rect::from_min_size(save_at, vec2(half, 28.0));
     let can_save = can_say && app.session.active_sequence().is_some();
-    if button(ui, &t, sr, Icon::Plus, if editing.is_some() { tl!("Save") } else { tl!("Add to timeline") }, true, can_save, "tts-save").clicked() && can_save {
+    if button(ui, &t, sr, Icon::Plus, save_label, true, can_save, "tts-save").clicked() && can_save {
         let mut p = d.params();
         match editing {
             Some(c) => {
@@ -469,7 +477,7 @@ fn button(ui: &mut egui::Ui, t: &Tokens, r: Rect, icon: Icon, text: &str, primar
     let resp = ui.interact(r, egui::Id::unique(id), Sense::click());
     let p = ui.painter();
     let (bg, fg) = match (primary, active) {
-        (true, true) => (if resp.hovered() { t.accent_hover } else { t.accent }, egui::Color32::WHITE),
+        (true, true) => (if resp.hovered() { t.accent_hover } else { t.accent }, Tokens::ink_on(t.accent)),
         (_, false) => (t.field_bg, t.text_faint),
         (false, true) => (if resp.hovered() { t.hover } else { t.field_bg }, t.text),
     };

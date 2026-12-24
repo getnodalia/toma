@@ -3859,6 +3859,7 @@
 	Natural voices	Voces naturales
 	Natural voices installed	Voces naturales instaladas
 	Natural voices need a one-time download.	Las voces naturales necesitan una descarga única.
+	Natural voices are not included in this build.	Las voces naturales no vienen incluidas en esta versión.
 	New narration	Narración nueva
 	Pace	Ritmo
 	Path:	Ruta:
@@ -3880,3 +3881,6 @@
 	No audio output device found: playing without sound (check Settings > Audio Hardware)	No se encontró ningún dispositivo de salida de audio: se reproduce sin sonido (consulta Ajustes > Hardware de audio)
 	Show thumbnails of recent files	Mostrar miniaturas de los archivos recientes
 	Clear thumbnail cache	Vaciar la caché de miniaturas
+	Assistant	Asistente
+	Assistant…	Asistente…
+	The assistant is not available here.	El asistente no está disponible aquí.

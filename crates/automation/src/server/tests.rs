@@ -110,11 +110,48 @@ async fn tools_are_titled_and_annotated() {
         }
     }
     let names: Vec<&str> = tools.iter().filter_map(|t| t["name"].as_str()).collect();
-    for want in ["command_list", "command_run", "command_batch", "doc_inspect", "render_preview", "project_inspect", "render_frame", "ui_click"] {
+    for want in [
+        "command_list",
+        "command_run",
+        "command_batch",
+        "doc_inspect",
+        "render_preview",
+        "project_inspect",
+        "render_frame",
+        "ui_click",
+        "view_media",
+        "build_cut",
+        "review_sequence",
+    ] {
         assert!(names.contains(&want), "{want} not listed");
     }
     let ro = |n: &str| tools.iter().find(|t| t["name"] == n).map(|t| t["annotations"]["readOnlyHint"].clone());
     assert_eq!((ro("command_list"), ro("command_run")), (Some(json!(true)), Some(json!(false))));
+}
+
+/// A whole video over the raw protocol: footage in, a cut with a title, a picture of it, one undo.
+#[tokio::test(flavor = "multi_thread")]
+async fn job_tools_cut_a_video() {
+    let mut s = Session::new(Arc::new(toma_engine::FsServices));
+    s.execute("file.importDemoFootage", json!({})).unwrap();
+    let mut c = Client::start(s);
+    c.init().await;
+    let text = |r: &Value| serde_json::from_str::<Value>(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
+    let media = text(&c.call(1, "read_media", json!({})).await);
+    let item = |i: usize| media["items"][i]["item"].clone();
+    c.call(2, "start_sequence", json!({"name": "Trip", "format": "16:9", "fps": 25})).await;
+    let cut = json!({"shots": [{"item": item(0), "seconds": 3}, {"item": item(1), "seconds": 2}], "titles": [{"text": "The coast", "on_shot": 1, "at": 0, "seconds": 3}]});
+    let built = c.call(3, "build_cut", cut).await;
+    assert_eq!(text(&built)["sequence_seconds"], 5.0, "{built}");
+    let seen = c.call(4, "view_sequence", json!({})).await;
+    assert_eq!(seen["result"]["content"][1]["mimeType"], "image/png");
+    // What it cannot do is an error the client can act on, and an unknown argument is named.
+    let refused = c.call(5, "build_cut", json!({"shots": [{"item": 9999, "seconds": 1}]})).await;
+    assert_eq!(refused["result"]["isError"], true, "{refused}");
+    let unknown = c.call(6, "build_cut", json!({"clips": []})).await;
+    assert_eq!(unknown["error"]["code"], -32602, "{unknown}");
+    c.call(7, "command_run", json!({"id": "edit.undo"})).await;
+    assert_eq!(text(&c.call(8, "read_sequence", json!({})).await)["seconds"], 0.0);
 }
 
 /// Strict arguments, malformed JSON, batch, doc_inspect and render_preview over the raw line

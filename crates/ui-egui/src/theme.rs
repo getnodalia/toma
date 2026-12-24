@@ -602,6 +602,7 @@ pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
     v.selection.bg_fill = t.row_selected;
     v.selection.stroke = Stroke::new(1.0, t.text);
     nodalia_theme::slider::set_accent(ctx, t.accent);
+    crate::icons::set_faint(ctx, t.text_faint);
     v.hyperlink_color = t.accent;
     v.window_stroke = Stroke::new(1.0, t.field_border);
     // NDL: dialogs are islands (16), menus and popovers take the control radius (10).

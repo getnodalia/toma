@@ -70,6 +70,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("format", 3),
     ("engine", 4),
     ("platform", 5),
+    ("agent", 5),
     ("ui-egui", 5),
     ("automation", 5),
     ("toma", 6),
@@ -92,6 +93,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("export", "render"),
     ("scopes", "gpu"),
     ("gpu", "render"),
+    ("ui-egui", "agent"),
+    ("automation", "agent"),
     ("cli", "toma"),
     ("tts", "tts-text"),
 ];

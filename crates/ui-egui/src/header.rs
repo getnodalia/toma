@@ -31,7 +31,8 @@ fn icon_button(ui: &mut egui::Ui, t: &Tokens, rect: Rect, icon: &str, id: &str, 
     ui.painter().rect_filled(rect, nodalia_theme::component::CONTROL_RADIUS, fill);
     if let Some(glyph) = nodalia_theme::icons::get(icon) {
         let ink = if selected || resp.hovered() { t.text } else { t.text_dim };
-        nodalia_theme::icons::paint(ui.painter(), rect.shrink(6.0), glyph, nodalia_theme::icons::Style::bold(ink));
+        let accent = ui.visuals().hyperlink_color;
+        nodalia_theme::icons::suite::paint_tool(ui.painter(), rect.shrink(6.0), glyph, ink, accent);
     }
     resp
 }
@@ -193,6 +194,10 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("quick-export-toggled"), true));
     }
     crate::panels::export_mode::quick_export(app, ui.ctx(), pos2((qe.right() - 340.0).max(rect.min.x + 8.0), rect.max.y + 4.0));
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        rx = app.assistant_button(ui, rx, cy, BUTTON);
+    }
     // Search: the Effects panel, where effects and presets are found.
     let search = square(rx - BUTTON);
     rx = search.min.x;

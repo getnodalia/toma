@@ -7,6 +7,9 @@
 //! Without a project, `--demo` or `--empty`, Settings ▸ General ▸ At Startup decides: Show Home,
 //! Open Most Recent, or an empty project. A `--control` run opens the sample film instead of Home.
 //!
+//! `--mcp` opens no window: it carries an agent's MCP messages between standard input and output
+//! and the Toma that is open, when the person allowed it in Preferences ▸ Assistant.
+//!
 //! `--control <port>` (or `TOMA_CONTROL_PORT`) starts a localhost JSON-lines control server;
 //! `TOMA_CONTROL_TOKEN` is required (see `docs/control-protocol.md`).
 //! see `toma_ui_egui::control` for the methods. A port that is not a number is an error from
@@ -92,6 +95,17 @@ fn main() -> eframe::Result {
         options.wgpu_options.wgpu_setup
     };
     if let Some(code) = graphics::probe::child_main(&args, test_setup) {
+        std::process::exit(code);
+    }
+    // `toma --mcp`: an agent started this copy to reach the window that is open.
+    if nodalia_assistant::live::wanted() {
+        let code = match nodalia_assistant::live::stdio("toma", "Toma") {
+            Ok(()) => 0,
+            Err(e) => {
+                eprintln!("{e}");
+                1
+            }
+        };
         std::process::exit(code);
     }
     // First, so the panic hook and every start-up record are logged (`logging`).
@@ -335,6 +349,8 @@ fn app_creator(
     let options = launch.clone();
     let Launch { control_port, control_input_only, files, recover, data_dir, .. } = launch;
     Box::new(move |cc| {
+        // Number fields and sliders follow the system's decimal mark.
+        cc.egui_ctx.options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);
         toma_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
         created.store(true, Ordering::Relaxed);
         // Start the control server before anything touches recovery state: `file.recover`
@@ -420,6 +436,7 @@ fn app_creator(
                 app.hooks.poll_open_files = Some(Box::new(move || opener.take_files()));
             }
             app.set_startup_update_check(true);
+            app.enable_assistant();
             app.graphics_notice = notice;
             if recover == Some(false) {
                 app.dialog = None;

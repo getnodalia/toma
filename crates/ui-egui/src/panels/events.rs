@@ -61,7 +61,7 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut level = None;
     let mut select = None;
     // toolbar: [All ▾]  counts …  [Clear All]
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         let label = |l: Level| match l {
             Level::Info => tl!("All Events"),
             Level::Warning => tl!("Warnings and Errors"),
@@ -82,13 +82,11 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         for l in [Level::Error, Level::Warning, Level::Info] {
             let (gr, _) = ui.allocate_exact_size(vec2(14.0, 14.0), Sense::hover());
             glyph(ui.painter(), gr.center(), l);
-            ui.label(RichText::new(log.count(l).to_string()).color(t.text_dim));
+            ui.add(egui::Label::new(RichText::new(log.count(l).to_string()).color(t.text_dim)).extend());
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let r = ui.button(tl!("Clear All"));
-            elems.push(("events.clearAll".into(), r.rect, "Clear All".into()));
-            clear = r.clicked();
-        });
+        let r = ui.button(tl!("Clear All"));
+        elems.push(("events.clearAll".into(), r.rect, "Clear All".into()));
+        clear = r.clicked();
     });
     ui.add_space(4.0);
     let details_h = if st.selected.is_some() { 70.0 } else { 0.0 };
