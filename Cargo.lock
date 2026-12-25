@@ -4139,8 +4139,8 @@ dependencies = [
 
 [[package]]
 name = "nodalia-web-api"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=d7ea04f218751dc7992b6c830361381b5ccea9a1#d7ea04f218751dc7992b6c830361381b5ccea9a1"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
 dependencies = [
  "js-sys",
  "serde_json",
@@ -4150,9 +4150,10 @@ dependencies = [
 
 [[package]]
 name = "nodalia-web-host"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=d7ea04f218751dc7992b6c830361381b5ccea9a1#d7ea04f218751dc7992b6c830361381b5ccea9a1"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
 dependencies = [
+ "js-sys",
  "wasm-bindgen",
  "web-sys",
 ]

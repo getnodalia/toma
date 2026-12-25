@@ -16,10 +16,10 @@ crate-type = ["cdylib", "rlib"]
 # and clippy stay cheap). Build with `cargo xtask web` (see docs/web.md).
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 toma-engine = { workspace = true }
-# The host messages (getnodalia/foundation (nodalia/libs)): one contract and one bridge for the web builds.
+# Foundation's own 1.0 web bridge and page API.
 # The page command API: the request plumbing behind window.toma.
-nodalia-web-api = { git = "https://github.com/getnodalia/foundation", rev = "d7ea04f218751dc7992b6c830361381b5ccea9a1", version = "0.1.0" }
-nodalia-web-host = { git = "https://github.com/getnodalia/foundation", rev = "d7ea04f218751dc7992b6c830361381b5ccea9a1", version = "0.1.0" }
+nodalia-web-api = { git = "https://github.com/getnodalia/foundation", rev = "98a42a44e8260daa522c950fb3f2a79a62761b12", version = "1.0.0" }
+nodalia-web-host = { git = "https://github.com/getnodalia/foundation", rev = "98a42a44e8260daa522c950fb3f2a79a62761b12", version = "1.0.0" }
 toma-ui-egui = { workspace = true }
 toma-media = { workspace = true }
 toma-codecs = { workspace = true }
