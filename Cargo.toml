@@ -79,7 +79,7 @@ nodalia-tga = { version = "0.1.0", git = "https://github.com/getnodalia/foundati
 # Shared OMF Bento container; its object model stays in Toma.
 nodalia-aaf = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "56e432034c53a0c33c867671a9f5be0063d67113" }
 nodalia-cfb = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "ac6da55733bfb6ff92f0e0c3ee58c7421c8e50ea" }
-nodalia-docpath = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "25fc44ee6cb9179ef0641fdb5e2c4003592d865f" }
+nodalia-docpath = { version = "1.0.0", git = "https://github.com/getnodalia/foundation", rev = "98a42a44e8260daa522c950fb3f2a79a62761b12" }
 # The audio codecs (AAC, AC-3, FLAC, MP1/MP2, Opus) and the containers come from nodalia-libs. Both
 # are on one commit, so the types they share (CodecParams, ByteSource) are the same.
 nodalia-media = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "1be19808c3c8446f21278f4f4f86e41795305be4", default-features = false }
