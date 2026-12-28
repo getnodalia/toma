@@ -108,6 +108,7 @@ nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev =
 nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
 # The AI assistant: the chat, the providers and the MCP door, shared by the suite.
+nodalia-cloud-ui = { git = "https://github.com/getnodalia/nodalia-design", rev = "58ead60f95cd426ec04c8688108e6444889756f4" }
 nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
 rfd = "0.17"
 
