@@ -560,10 +560,12 @@ pub fn install(ctx: &egui::Context, t: &Tokens) {
     fonts.families.insert(FontFamily::Name("medium".into()), vec!["inter-medium".into(), "inter".into()]);
     // Japanese before Chinese: the two share code points, and Japanese text must keep Japanese
     // glyph forms; Chinese faces still cover the hanzi Japanese fonts lack
+    // Install Emoji before appending script fallbacks, including in the named
+    // weights that have no built-in emoji face to anchor it.
+    nodalia_arco::install!(egui, fonts, UI);
     add_nodalia_fonts(&mut fonts);
     crate::cjk::install(&mut fonts);
     crate::rtl::install(&mut fonts);
-    nodalia_arco::install!(egui, fonts, UI);
     ctx.set_fonts(fonts);
     apply_visuals(ctx, t);
 }
