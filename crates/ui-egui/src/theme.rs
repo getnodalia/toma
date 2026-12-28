@@ -560,6 +560,9 @@ pub fn install(ctx: &egui::Context, t: &Tokens) {
     fonts.families.insert(FontFamily::Name("medium".into()), vec!["inter-medium".into(), "inter".into()]);
     // Japanese before Chinese: the two share code points, and Japanese text must keep Japanese
     // glyph forms; Chinese faces still cover the hanzi Japanese fonts lack
+    // Install Emoji before appending script fallbacks, including in the named
+    // weights that have no built-in emoji face to anchor it.
+    nodalia_arco::install!(egui, fonts, UI);
     add_nodalia_fonts(&mut fonts);
     crate::cjk::install(&mut fonts);
     crate::rtl::install(&mut fonts);
@@ -861,8 +864,10 @@ mod tests {
         ctx.fonts_mut(|fonts| {
             let defs = fonts.definitions().clone();
             assert_eq!(defs.font_data.keys().filter(|k| k.starts_with("nodalia:")).count(), n);
-            assert_eq!(defs.families[&FontFamily::Proportional].first().map(String::as_str), Some("inter"));
-            assert_eq!(defs.families[&FontFamily::Monospace].first().map(String::as_str), Some("jbmono"));
+            assert_eq!(defs.families[&FontFamily::Proportional][0], "Nodalia-UI-Regular");
+            assert_eq!(defs.families[&FontFamily::Proportional][1], "inter");
+            assert_eq!(defs.families[&FontFamily::Monospace][0], "Nodalia-UI-Mono");
+            assert_eq!(defs.families[&FontFamily::Monospace][1], "jbmono");
             assert!(fonts.has_glyph(&FontId::new(13.0, FontFamily::Proportional), 'A'));
             if n == 0 {
                 assert!(defs.families.values().flatten().all(|name| !name.starts_with("nodalia:")));

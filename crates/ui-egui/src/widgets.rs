@@ -766,11 +766,31 @@ mod tests {
                 widths.push(tabular_text(ui.painter(), s, &Tokens::ui(11.0), Color32::WHITE).1);
             }
             let plain = |s: &str| ui.painter().layout_no_wrap(s.to_string(), Tokens::ui(11.0), Color32::WHITE).size().x;
-            assert!(plain("11:11") < plain("88:08"), "the font's own digits differ in width");
+            assert!((plain("11:11") - plain("88:08")).abs() < 0.01, "Arco uses tabular figures by default");
         })
         .textures_delta
         .clear();
         assert!((widths[0] - widths[1]).abs() < 0.01, "{widths:?}");
+    }
+
+    // The fallback still exercises the centring code with genuinely proportional figures.
+    #[test]
+    fn tabular_text_equalises_proportional_inter_digits() {
+        let ctx = egui::Context::default();
+        let mut defs = egui::FontDefinitions::default();
+        let face = egui::FontData::from_static(toma_text::fonts::INTER_REGULAR);
+        defs.font_data.insert("inter".into(), std::sync::Arc::new(face));
+        defs.families.insert(egui::FontFamily::Proportional, vec!["inter".into()]);
+        ctx.set_fonts(defs);
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let font = Tokens::ui(11.0);
+            let plain = |s: &str| ui.painter().layout_no_wrap(s.to_string(), font.clone(), Color32::WHITE).size().x;
+            let tabular = |s: &str| tabular_text(ui.painter(), s, &font, Color32::WHITE).1;
+            assert!(plain("11:11") < plain("88:08"), "the font's own digits differ in width");
+            assert!((tabular("11:11") - tabular("88:08")).abs() < 0.01);
+        })
+        .textures_delta
+        .clear();
     }
 
     #[test]
