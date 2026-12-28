@@ -3751,11 +3751,11 @@ dependencies = [
 [[package]]
 name = "nodalia-aaf"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113#56e432034c53a0c33c867671a9f5be0063d67113"
+source = "git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc#97bb8fba82a164098eec0590d853dfd6c18c61bc"
 dependencies = [
- "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113)",
- "nodalia-cfb 0.1.0 (git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113)",
- "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113)",
+ "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc)",
+ "nodalia-cfb 0.1.0 (git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc)",
+ "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc)",
  "thiserror 2.0.21",
 ]
 
@@ -3789,24 +3789,24 @@ dependencies = [
 [[package]]
 name = "nodalia-audio"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4#1be19808c3c8446f21278f4f4f86e41795305be4"
+source = "git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc#97bb8fba82a164098eec0590d853dfd6c18c61bc"
 dependencies = [
  "log",
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
- "nodalia-xml 0.1.0",
- "rayon",
- "symphonia 0.6.1",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc)",
+ "nodalia-xml",
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "nodalia-audio"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113#56e432034c53a0c33c867671a9f5be0063d67113"
+source = "git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef#e816c500f9d7e60681a88316e9bdf2044d38bfef"
 dependencies = [
  "log",
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113)",
- "nodalia-xml 0.1.0",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
+ "nodalia-xml",
+ "rayon",
+ "symphonia 0.6.1",
  "thiserror 2.0.21",
 ]
 
@@ -3822,17 +3822,17 @@ dependencies = [
 [[package]]
 name = "nodalia-captions"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697#729ae014767817b4630447158ed1a0eb025f1697"
+source = "git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30#b54573a4f72de24124ea05332eacc610aebf4a30"
 dependencies = [
- "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697)",
- "nodalia-xml 0.1.0",
+ "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30)",
+ "nodalia-xml",
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "nodalia-cfb"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113#56e432034c53a0c33c867671a9f5be0063d67113"
+source = "git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc#97bb8fba82a164098eec0590d853dfd6c18c61bc"
 
 [[package]]
 name = "nodalia-cfb"
@@ -3891,14 +3891,6 @@ dependencies = [
 
 [[package]]
 name = "nodalia-fonts-build"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
-dependencies = [
- "nodalia-fonts-build 1.0.0",
-]
-
-[[package]]
-name = "nodalia-fonts-build"
 version = "1.0.0"
 source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
 
@@ -3909,14 +3901,6 @@ source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f
 dependencies = [
  "serde",
  "zbus",
-]
-
-[[package]]
-name = "nodalia-i18n"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
-dependencies = [
- "nodalia-i18n 1.0.0",
 ]
 
 [[package]]
@@ -3969,17 +3953,17 @@ dependencies = [
 [[package]]
 name = "nodalia-media"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4#1be19808c3c8446f21278f4f4f86e41795305be4"
+source = "git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc#97bb8fba82a164098eec0590d853dfd6c18c61bc"
 dependencies = [
- "chrono",
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "nodalia-media"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113#56e432034c53a0c33c867671a9f5be0063d67113"
+source = "git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef#e816c500f9d7e60681a88316e9bdf2044d38bfef"
 dependencies = [
+ "chrono",
  "thiserror 2.0.21",
 ]
 
@@ -4084,7 +4068,7 @@ dependencies = [
 [[package]]
 name = "nodalia-time"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113#56e432034c53a0c33c867671a9f5be0063d67113"
+source = "git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc#97bb8fba82a164098eec0590d853dfd6c18c61bc"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -4093,7 +4077,7 @@ dependencies = [
 [[package]]
 name = "nodalia-time"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697#729ae014767817b4630447158ed1a0eb025f1697"
+source = "git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30#b54573a4f72de24124ea05332eacc610aebf4a30"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -4102,18 +4086,18 @@ dependencies = [
 [[package]]
 name = "nodalia-timeline"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113#56e432034c53a0c33c867671a9f5be0063d67113"
+source = "git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc#97bb8fba82a164098eec0590d853dfd6c18c61bc"
 dependencies = [
- "nodalia-time 0.1.0 (git+https://github.com/getnodalia/foundation?rev=56e432034c53a0c33c867671a9f5be0063d67113)",
+ "nodalia-time 0.1.0 (git+https://github.com/getnodalia/foundation?rev=97bb8fba82a164098eec0590d853dfd6c18c61bc)",
 ]
 
 [[package]]
 name = "nodalia-timeline"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697#729ae014767817b4630447158ed1a0eb025f1697"
+source = "git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30#b54573a4f72de24124ea05332eacc610aebf4a30"
 dependencies = [
- "nodalia-time 0.1.0 (git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697)",
- "nodalia-xml 0.1.0",
+ "nodalia-time 0.1.0 (git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30)",
+ "nodalia-xml",
  "serde",
  "serde_json",
 ]
@@ -4121,14 +4105,14 @@ dependencies = [
 [[package]]
 name = "nodalia-ui"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=25fc44ee6cb9179ef0641fdb5e2c4003592d865f#25fc44ee6cb9179ef0641fdb5e2c4003592d865f"
+source = "git+https://github.com/getnodalia/foundation?rev=1618a56030c85671898f8b60d6d4c601b3814671#1618a56030c85671898f8b60d6d4c601b3814671"
 dependencies = [
  "egui",
  "epaint",
  "js-sys",
  "log",
- "nodalia-fonts-build 0.1.0",
- "nodalia-i18n 0.1.0",
+ "nodalia-fonts-build",
+ "nodalia-i18n",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
@@ -4153,9 +4137,9 @@ dependencies = [
 [[package]]
 name = "nodalia-video"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4#1be19808c3c8446f21278f4f4f86e41795305be4"
+source = "git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef#e816c500f9d7e60681a88316e9bdf2044d38bfef"
 dependencies = [
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "rav1e",
  "rayon",
  "thiserror 2.0.21",
@@ -4180,14 +4164,6 @@ dependencies = [
  "js-sys",
  "wasm-bindgen",
  "web-sys",
-]
-
-[[package]]
-name = "nodalia-xml"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
-dependencies = [
- "nodalia-xml 1.0.0",
 ]
 
 [[package]]
@@ -7137,7 +7113,7 @@ dependencies = [
 name = "toma-bitstream"
 version = "0.15.0"
 dependencies = [
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
 ]
 
 [[package]]
@@ -7162,7 +7138,7 @@ dependencies = [
 name = "toma-cli"
 version = "0.15.0"
 dependencies = [
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "serde_json",
  "tempfile",
  "tokio",
@@ -7185,9 +7161,9 @@ version = "0.15.0"
 dependencies = [
  "image",
  "log",
- "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "nodalia-jpeg 0.1.0 (git+https://github.com/getnodalia/foundation?rev=ca4898e104f0578c1bc1b316461a97ec578a2fce)",
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "nodalia-video",
  "nodalia-y4m",
  "rayon",
@@ -7249,7 +7225,7 @@ dependencies = [
  "image",
  "log",
  "nodalia-docpath",
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "roxmltree",
  "serde",
  "serde_json",
@@ -7286,11 +7262,11 @@ dependencies = [
  "flate2",
  "image",
  "log",
- "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "nodalia-dpx",
  "nodalia-exr",
  "nodalia-jpeg 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e80c73f55de372dfccd30869770dd848c3865864)",
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "nodalia-tga",
  "nodalia-video",
  "rayon",
@@ -7387,8 +7363,8 @@ version = "0.15.0"
 dependencies = [
  "flate2",
  "nodalia-aaf",
- "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
- "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697)",
+ "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
+ "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30)",
  "proptest",
  "roxmltree",
  "serde",
@@ -7406,7 +7382,7 @@ dependencies = [
 name = "toma-isobmff"
 version = "0.15.0"
 dependencies = [
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "proptest",
  "serde_json",
  "toma-testkit",
@@ -7416,7 +7392,7 @@ dependencies = [
 name = "toma-matroska"
 version = "0.15.0"
 dependencies = [
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "serde_json",
  "toma-testkit",
 ]
@@ -7426,9 +7402,9 @@ name = "toma-media"
 version = "0.15.0"
 dependencies = [
  "image",
- "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-audio 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "nodalia-dpx",
- "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=1be19808c3c8446f21278f4f4f86e41795305be4)",
+ "nodalia-media 0.1.0 (git+https://github.com/getnodalia/foundation?rev=e816c500f9d7e60681a88316e9bdf2044d38bfef)",
  "nodalia-psd",
  "nodalia-tga",
  "nodalia-tiff 0.1.0 (git+https://github.com/getnodalia/foundation?rev=0019851fd428d4b9beaf36460ef834bd46996ceb)",
@@ -7559,7 +7535,7 @@ dependencies = [
 name = "toma-time"
 version = "0.15.0"
 dependencies = [
- "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=729ae014767817b4630447158ed1a0eb025f1697)",
+ "nodalia-timeline 0.1.0 (git+https://github.com/getnodalia/foundation?rev=b54573a4f72de24124ea05332eacc610aebf4a30)",
 ]
 
 [[package]]
