@@ -941,6 +941,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                     // room for the scroll bar, which floats over the page
                     ui.set_max_width(ui.available_width() - 14.0);
                     ui.spacing_mut().item_spacing.y = 6.0;
+                    #[cfg(not(target_arch = "wasm32"))]
+                    if id == "general" {
+                        nodalia_cloud_ui::preferences(ui, "toma", crate::i18n::current().code());
+                    }
                     match settings::category(id) {
                         Some(cat) => rows(app, ui, &mut d, cat.rows),
                         #[cfg(not(target_arch = "wasm32"))]
