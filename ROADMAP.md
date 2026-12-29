@@ -7,7 +7,8 @@
 
 **Stage: alpha** · next: beta, ~19 points of ready-for-real-work and ~400–700 h away, plus proving Premiere `.prproj` import on real projects ([why](docs/target-app-parity.md#stage); passes the [core-workflow gate](docs/roadmap.md#alpha-gate))
 
-> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-23 · **Change:** minor (`.prproj` import; ProRes alpha final-run conformance and native macOS validation; language table: Czech, #1156) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
+> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-29 · **Change:** minor (Foundation gzip and frame encoding, scores unchanged).
+> Previous update (`.prproj` import; ProRes alpha final-run conformance and native macOS validation; language table: Czech, #1156) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
 
 > **Naming update (2026-11-08):** First-party feature labels now follow the selected Nodalia naming scheme in PR #1880. Capabilities, estimates and parity scores were not re-measured.
 
@@ -113,6 +114,8 @@ Ranked; detail and "done when" in [docs/roadmap.md](docs/roadmap.md) and [docs/g
 8. **Plugin hosting** (VST3 / AU, then OpenFX). Owner decision needed. 200–400 h.
 
 ## Progress log
+
+- **2026-12-29** · Premiere projects and effect presets now share a single limit across gzip members. MCP render results use Foundation Base64.
 
 - **2026-12-23:** the assistant: a chat beside the panels that works on the open project (footage and result as pictures, a whole cut with titles, music and captions in one undoable call, a review), and the same tools for outside agents over `toma --mcp` and `toma-cli mcp` (next release).
 - **2026-12-21:** Premiere projects open: File ▸ Open, Import and the Media Browser read `.prproj` (bins, media, sequences and nests, clips, speed, transitions, effects and keyframes, links, markers), with a report of what was not carried over. Gzip-compressed `.prfpset` presets import too. Tried on one real project; percentages not re-measured.

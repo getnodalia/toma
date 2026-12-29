@@ -1,6 +1,7 @@
 # Roadmap detail
 
-> **Last reviewed:** 2026-10-12 · **Last updated:** 2026-12-21 · **Change:** minor (B2: `.prproj` import; M8: Fujifilm F-Log / F-Log2 / F-Log2 C colour spaces; E-AC-3 #788, AVI #650, Russian #610, French #804, Indonesian #878, pt-BR #866 and German #630 no longer listed as open) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
+> **Last reviewed:** 2026-10-12 · **Last updated:** 2026-12-29 · **Change:** minor (Foundation gzip and frame encoding, scores unchanged).
+> Previous update (B2: `.prproj` import; M8: Fujifilm F-Log / F-Log2 / F-Log2 C colour spaces; E-AC-3 #788, AVI #650, Russian #610, French #804, Indonesian #878, pt-BR #866 and German #630 no longer listed as open) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
 
 > **Naming update (2026-11-08):** First-party feature labels now follow the selected Nodalia naming scheme in PR #1880. Capabilities, estimates and parity scores were not re-measured.
 

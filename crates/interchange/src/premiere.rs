@@ -7,7 +7,6 @@
 
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
-use std::io::Read;
 
 use roxmltree::Node;
 use toma_geom::Vec2;
@@ -29,9 +28,10 @@ pub fn unpack(bytes: &[u8], limit: u64) -> Result<Cow<'_, [u8]>, String> {
     if !bytes.starts_with(&[0x1f, 0x8b]) {
         return if bytes.len() as u64 > limit { Err(too_large()) } else { Ok(Cow::Borrowed(bytes)) };
     }
-    let mut out = Vec::new();
-    flate2::read::MultiGzDecoder::new(bytes).take(limit + 1).read_to_end(&mut out).map_err(|e| format!("damaged compressed data: {e}"))?;
-    if out.len() as u64 > limit { Err(too_large()) } else { Ok(Cow::Owned(out)) }
+    nodalia_inflate::read_gzip_members(bytes, limit).map(Cow::Owned).map_err(|error| match error {
+        nodalia_inflate::Error::Limit => too_large(),
+        other => format!("damaged compressed data: {other}"),
+    })
 }
 
 /// What the normalised points of a component are relative to.
@@ -926,4 +926,40 @@ fn compact(text: &str) -> String {
         }
     }
     out
+}
+#[cfg(test)]
+mod compressed_project_tests {
+    use super::unpack;
+    use std::borrow::Cow;
+    use std::io::Write;
+
+    fn member(bytes: &[u8]) -> Vec<u8> {
+        let mut writer = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+        writer.write_all(bytes).unwrap();
+        writer.finish().unwrap()
+    }
+
+    #[test]
+    fn one_budget_for_all_members_including_empty_members() {
+        let xml = b"<P>abc</P>";
+        let input = [member(&xml[..4]), member(&[]), member(&xml[4..])].concat();
+        assert_eq!(unpack(&input, xml.len() as u64).unwrap().as_ref(), xml);
+        assert!(unpack(&input, xml.len() as u64 - 1).unwrap_err().contains("larger than"));
+        assert_eq!(unpack(&input, u64::MAX).unwrap().as_ref(), xml);
+        assert!(matches!(unpack(xml, xml.len() as u64), Ok(Cow::Borrowed(_))));
+        assert!(unpack(xml, 0).is_err());
+        assert!(unpack(&member(&[]), 0).unwrap().is_empty());
+    }
+
+    #[test]
+    fn never_returns_partial_xml_after_a_damaged_member() {
+        let mut input = [member(b"<P/>"), member(&[])].concat();
+        let size = input.len();
+        assert!(unpack(&input[..size - 1], 4).is_err());
+        input[size - 8] ^= 1;
+        assert!(unpack(&input, 4).unwrap_err().contains("damaged compressed data"));
+        input[size - 8] ^= 1;
+        input.push(0x42);
+        assert!(unpack(&input, 4).is_err());
+    }
 }
