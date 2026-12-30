@@ -550,19 +550,23 @@ pub fn font_families() -> Vec<FontFamily> {
 /// egui visuals. Document names keep their glyphs in every interface language.
 pub fn install(ctx: &egui::Context, t: &Tokens) {
     let mut fonts = FontDefinitions::default();
+    // Nodalia Arco draws the interface; Inter, which titles use, stays behind it for the few signs Arco lacks.
     fonts.font_data.insert("inter".into(), Arc::new(FontData::from_static(toma_text::fonts::INTER_REGULAR)));
-    fonts.font_data.insert("inter-medium".into(), Arc::new(FontData::from_static(toma_text::fonts::INTER_MEDIUM)));
-    fonts.font_data.insert("inter-semibold".into(), Arc::new(FontData::from_static(toma_text::fonts::INTER_SEMIBOLD)));
-    fonts.font_data.insert("jbmono".into(), Arc::new(FontData::from_static(toma_text::fonts::JETBRAINS_MONO_REGULAR)));
-    fonts.families.entry(FontFamily::Proportional).or_default().insert(0, "inter".into());
-    fonts.families.entry(FontFamily::Monospace).or_default().insert(0, "jbmono".into());
-    fonts.families.insert(FontFamily::Name("semibold".into()), vec!["inter-semibold".into(), "inter".into()]);
-    fonts.families.insert(FontFamily::Name("medium".into()), vec!["inter-medium".into(), "inter".into()]);
+    let [regular, medium, semibold, _] = nodalia_arco::UI;
+    for (name, face) in [("arco", regular), ("arco-medium", medium), ("arco-semibold", semibold), ("arco-mono", nodalia_arco::MONO)] {
+        fonts.font_data.insert(name.into(), Arc::new(FontData::from_static(face)));
+    }
+    fonts.families.entry(FontFamily::Proportional).or_default().splice(0..0, ["arco".into(), "inter".into()]);
+    fonts.families.entry(FontFamily::Monospace).or_default().insert(0, "arco-mono".into());
+    fonts.families.insert(FontFamily::Name("semibold".into()), vec!["arco-semibold".into(), "arco".into(), "inter".into()]);
+    fonts.families.insert(FontFamily::Name("medium".into()), vec!["arco-medium".into(), "arco".into(), "inter".into()]);
     // Japanese before Chinese: the two share code points, and Japanese text must keep Japanese
     // glyph forms; Chinese faces still cover the hanzi Japanese fonts lack
     add_nodalia_fonts(&mut fonts);
     crate::cjk::install(&mut fonts);
     crate::rtl::install(&mut fonts);
+    // Korean, Arabic and Armenian in Arco's own drawing, right behind it.
+    nodalia_arco::scripts!(egui, fonts);
     ctx.set_fonts(fonts);
     apply_visuals(ctx, t);
 }
@@ -861,8 +865,8 @@ mod tests {
         ctx.fonts_mut(|fonts| {
             let defs = fonts.definitions().clone();
             assert_eq!(defs.font_data.keys().filter(|k| k.starts_with("nodalia:")).count(), n);
-            assert_eq!(defs.families[&FontFamily::Proportional].first().map(String::as_str), Some("inter"));
-            assert_eq!(defs.families[&FontFamily::Monospace].first().map(String::as_str), Some("jbmono"));
+            assert_eq!(defs.families[&FontFamily::Proportional].first().map(String::as_str), Some("arco"));
+            assert_eq!(defs.families[&FontFamily::Monospace].first().map(String::as_str), Some("arco-mono"));
             assert!(fonts.has_glyph(&FontId::new(13.0, FontFamily::Proportional), 'A'));
             if n == 0 {
                 assert!(defs.families.values().flatten().all(|name| !name.starts_with("nodalia:")));

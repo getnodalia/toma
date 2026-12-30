@@ -30,6 +30,7 @@ toma-scopes = { workspace = true }
 egui = { workspace = true }
 nodalia-caption = { workspace = true }
 nodalia-app-icon = { workspace = true }
+nodalia-arco = { workspace = true }
 nodalia-theme = { workspace = true, features = ["creator"] }
 egui_extras = { workspace = true }
 eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }

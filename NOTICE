@@ -12,6 +12,9 @@ Third-party material
 This product bundles third-party material under its own licenses, listed below. The per-file
 list (author, source, license) is in ATTRIBUTION.md.
 
+Nodalia Arco and Nodalia Arco Mono, with their Korean, Arabic and Armenian faces (the interface typefaces, compiled in by nodalia-design's
+nodalia-arco crate) — SIL Open Font License 1.1, Copyright 2026 The Nodalia Project Authors
+(https://github.com/getnodalia/foundation). The licence text is nodalia_arco::LICENCE.
 Inter font (assets/fonts/Inter-*.ttf) — OFL-1.1. See assets/fonts/OFL-Inter.txt.
 Noto Serif font (assets/fonts/NotoSerif-Regular.ttf) — OFL-1.1. See assets/fonts/OFL-NotoSerif.txt.
 JetBrains Mono font (assets/fonts/JetBrainsMono-Regular.ttf) — OFL-1.1. See assets/fonts/OFL-JetBrainsMono.txt.
