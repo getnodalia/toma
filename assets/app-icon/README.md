@@ -2,15 +2,16 @@
 
 **Figure:** Georges Méliès. A pioneer of film editing and special effects.
 
-**Style:** the figure in flat colours, head and shoulders, with skin, hair and clothes each in
-their own tones and the features in a layer of ink, full colour, over one big drawing of its trade: the Moon under the stars. Pure vector:
-no raster, no gradients. Nodalia icon family: one historical figure per app, one treatment per suite.
+**Style:** the tile is the figure's face, in flat geometric shapes, and one feature is a piece of what
+the app does: one eye is the play button. Pure vector: no raster, no gradients. Nodalia icon family: one historical
+figure per app, one treatment per suite. This is the official icon; Preferences offers two more
+drawings of the same idea, which come from the `nodalia-app-icon` crate.
 
 **Tile:** 512 × 512 viewBox, rounded square `rx=112`, clipped; no border or roundel.
 
-**Provenance:** the portrait is "Méliès portrait (cropped).png" from
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Méliès_portrait_(cropped).png) (public domain). It was redrawn in flat pieces.
-Licence: see [LICENSE.txt](LICENSE.txt).
+**Provenance:** an original drawing by Nodalia, written in code in
+[nodalia-design](https://github.com/getnodalia/nodalia-design)'s `packages/app-icon`. No portrait or
+other picture is traced or copied.
 
 **Linux:** the hicolor icons (`hicolor/scalable` and every PNG size) put the tile on the Nodalix
 app grid, like the Colloid icons around it: a 224 px tile inside a 256 px canvas (16 px margin),

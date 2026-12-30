@@ -333,6 +333,15 @@ fn appearance_modes(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft) {
         theme_card(app, ui, d, "appearance.darkTheme", "Dark Theme", settings::DARK_THEMES, !light_active, width);
     });
     ui.add_space(6.0);
+    // The web build installs no icon to choose.
+    if nodalia_app_icon::installed(ui.ctx()) {
+        let language = crate::i18n::current().code();
+        ui.horizontal_top(|ui| {
+            field_label(ui, nodalia_app_icon::texts(language).title);
+            nodalia_app_icon::preferences(ui, language);
+        });
+        ui.add_space(6.0);
+    }
 }
 
 /// Patch the open dialog's draft (`ui.set {"settings": {"page": "trim", "values": {key: value}}}`).

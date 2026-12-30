@@ -57,7 +57,7 @@ cargo run --release -p toma
 | Area | State |
 |---|---|
 | Package and binary names | Done: the desktop binary is called `toma` |
-| App icon | Done: portrait of Georges Méliès |
+| App icon | Done: the face of Georges Méliès, with two more drawings to choose in Preferences |
 | Nodalia interface | Not started |
 | Shared interface resources | Planned: the Nodalia apps will share interface components and styles |
 | Installable packages | None published |

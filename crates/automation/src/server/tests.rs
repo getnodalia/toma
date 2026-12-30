@@ -1,6 +1,18 @@
 use super::*;
 
 #[test]
+fn frame_payload_stays_standard_base64() {
+    use base64::Engine as _;
+    for len in [0, 1, 2, 3, 767, 768, 769, 16_385] {
+        let bytes: Vec<u8> = (0..len).map(|i| (i * 197 + 251) as u8).collect();
+        let v = serde_json::to_value(png_result(&bytes, "frame")).unwrap();
+        assert_eq!(v["content"][0]["data"], base64::engine::general_purpose::STANDARD.encode(&bytes));
+        assert_eq!(v["content"][0]["mimeType"], "image/png");
+        assert_eq!(v["content"][1]["text"], "frame");
+    }
+}
+
+#[test]
 fn render_scale_zero_means_no_limit() {
     assert_eq!(render_scale(0, 1920, 1080), 1.0);
     assert_eq!(render_scale(960, 1920, 1080), 0.5);

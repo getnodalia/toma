@@ -1,6 +1,7 @@
 # File format parity
 
-> **Last reviewed:** 2026-10-12 · **Last updated:** 2026-12-21 · **Change:** minor (`.prproj` import; uncompressed / PackBits YCbCr TIFF stills apply their Orientation tag) · **Target:** Adobe Premiere Pro 2026 (26.5.2) and Media Encoder 2026
+> **Last reviewed:** 2026-10-12 · **Last updated:** 2026-12-29 · **Change:** minor (Foundation gzip and frame encoding, scores unchanged).
+> Previous update (`.prproj` import; uncompressed / PackBits YCbCr TIFF stills apply their Orientation tag) · **Target:** Adobe Premiere Pro 2026 (26.5.2) and Media Encoder 2026
 
 Containers, stills, audio files, project and interchange files, captions and presets. Codecs inside
 the containers are in [codec-parity.md](codec-parity.md). Our import list is
@@ -13,7 +14,7 @@ only). "Tested" names the evidence.
 
 | Format | Premiere | Read | Write | Tested | % |
 |---|---|---|---|---|---|
-| **Premiere project `.prproj`** | native | yes, in part (no graphics, captions, multicam or time remapping) | **no** | tests on projects written by hand; one real project, clip list compared, not rendered | ~45% (estimated; [G2](gaps.md#g2-premieres-prproj-is-read-only-in-part)) |
+| **Premiere project `.prproj`** | native | yes, in part (no graphics, captions, multicam or time remapping) | **no** | Compressed parts share one byte budget and require valid checksums. Tests on projects written by hand; one real project, clip list compared, not rendered | ~45% (estimated; [G2](gaps.md#g2-premieres-prproj-is-read-only-in-part)) |
 | Our project `.toma` | — | yes, schema migrations | yes, atomic, auto-save, recovery journal | migration tests | — |
 | FCP7 XML (`xmeml`) | read + write | yes | yes | round-trip tests; Premiere-exported XML slow (#461) | 75% |
 | FCPXML | read (via XtoCC) | yes | yes | round-trip tests | 80% |

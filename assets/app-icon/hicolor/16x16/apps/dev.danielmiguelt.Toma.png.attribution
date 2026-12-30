@@ -1,8 +1,8 @@
 asset:        dev.danielmiguelt.Toma.png
 title:        Toma app icon, Linux hicolor theme 16 px
-author:       Toma contributors; source portrait: unknown artist or photographer (public domain)
-source:       https://commons.wikimedia.org/wiki/File:Méliès_portrait_(cropped).png
-license:      MIT OR Apache-2.0 (derived image); source portrait: public domain
+author:       Toma contributors
+source:       original work (nodalia-design packages/app-icon)
+license:      MIT OR Apache-2.0
 license-file: assets/app-icon/LICENSE.txt
 added:        2026-10-02 by Claude (agent) for Brandon Thomas
-notes:        Drawing after a portrait of Georges Méliès, from Wikimedia Commons ("Méliès portrait (cropped).png"), public domain. Redrawn by Nodalia in flat tones with nodalia-design tools/app-icon; see assets/app-icon/README.md.
+notes:        The face of Georges Méliès in flat shapes; one eye is the play button. Drawn in code by Nodalia with nodalia-design packages/app-icon; see assets/app-icon/README.md.

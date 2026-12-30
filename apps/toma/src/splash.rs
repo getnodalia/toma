@@ -1,4 +1,4 @@
-//! The loading banner: Toma's portrait beside a frame of Méliès's *A Trip to the Moon* while the window gets
+//! The loading banner: Toma's icon beside a frame of Méliès's *A Trip to the Moon* while the window gets
 //! ready. The Nodalia apps share it (`nodalia-splash`).
 
 use nodalia_splash::{Colors, Splash};
@@ -23,7 +23,7 @@ pub fn banner(ctx: &egui::Context, data_dir: Option<&std::path::Path>) -> Option
     let colors = Colors::new(t.app_bg, t.panel_bg, t.text, t.text_dim, t.accent, t.separator);
     // "System Language" (the default) is what the computer is set to.
     let language = Language::parse(&prefs.general.interface_language).unwrap_or_else(|| Language::from_locales(&sys_locale::get_locales().collect::<Vec<_>>()));
-    let icon = crate::app_icon();
+    let icon = crate::app_icon(data_dir).picture(256);
     let mut splash =
         Splash::new("Toma", env!("CARGO_PKG_VERSION"), colors).with_status(language.tr("Starting…")).with_backdrop_jpeg(BACKDROP).with_credit(CREDIT);
     if icon.width > 0 && icon.height > 0 {

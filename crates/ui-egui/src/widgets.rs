@@ -766,7 +766,8 @@ mod tests {
                 widths.push(tabular_text(ui.painter(), s, &Tokens::ui(11.0), Color32::WHITE).1);
             }
             let plain = |s: &str| ui.painter().layout_no_wrap(s.to_string(), Tokens::ui(11.0), Color32::WHITE).size().x;
-            assert!(plain("11:11") < plain("88:08"), "the font's own digits differ in width");
+            // Nodalia Arco's own digits share one width; the cells keep it so for any fallback face.
+            assert!((plain("11:11") - plain("88:08")).abs() < 0.01, "the UI font's digits differ in width");
         })
         .textures_delta
         .clear();
