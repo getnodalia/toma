@@ -309,13 +309,13 @@ fn history_icon_targets_follow_rows_scrolled_part_out() {
         let rows: Vec<&(String, egui::Rect)> = rects.iter().filter(|(id, _)| !id.ends_with(".icon")).collect();
         for (id, row) in &rows {
             let icon = rects.iter().find(|(i, _)| *i == format!("{id}.icon")).map(|(_, r)| *r);
-            if row.height() < 19.5 {
+            if row.height() < 23.5 {
                 clipped += 1;
             }
             let Some(icon) = icon else { continue };
             let inside = row.expand(0.01).contains_rect(icon);
             assert!(inside, "{id}: icon {icon:?} outside its row {row:?}");
-            assert!((icon.min.x - (row.min.x + 6.0)).abs() < 0.01, "{id}: icon {icon:?} is not at the drawn icon's left edge in {row:?}");
+            assert!((icon.min.x - (row.min.x + 9.0)).abs() < 0.01, "{id}: icon {icon:?} is not at the drawn icon's left edge in {row:?}");
             assert!(icon.height() <= 14.01 && icon.height() > 0.0, "{id}: icon {icon:?}");
         }
         let Some((last, _)) = rows.last() else { panic!("no History rows") };
@@ -716,10 +716,10 @@ fn info_follows_the_timeline_item_and_keeps_sequence_information() {
     let (mut d, _, b, _) = inspector_selection_driver();
     let name = d.app().session.project.item(b).unwrap().name.clone();
     d.click("panel.tab.Info");
-    assert!(d.harness.query_by_label(&name).is_some(), "Info must show the selected Timeline item's name");
+    assert!(d.harness.query_all_by_label(&name).next().is_some(), "Info must show the selected Timeline item's name");
     assert_eq!(d.label("info.item"), name, "the item header belongs to Info, not another panel");
     assert!(!d.label("info.sequence").is_empty());
-    assert!(d.harness.query_by_label("Settings:").is_some(), "Info keeps its lower sequence-information section");
+    assert!(d.harness.query_all_by_label("Settings:").next().is_some(), "Info keeps its lower sequence-information section");
     d.snapshot("panels-info-timeline-selection", None);
 }
 

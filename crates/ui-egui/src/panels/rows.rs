@@ -2,13 +2,14 @@
 //! Browser. Only the rows in view exist. The icons of a row are painted over it by whoever shows it.
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::ops::Range;
 use std::rc::Rc;
 
 use egui::{Color32, Rect, Sense, Stroke, pos2, vec2};
 use nodui_kit_core::geometry::Point;
 use nodui_kit_core::reactive::Signal;
-use nodui_kit_core::scene::{Color, TextStyle};
+use nodui_kit_core::scene::{Color, Family, TextStyle};
 use nodui_kit_core::view::{self, Align, FrameStyle, ItemAction, Scroll, View};
 use nodui_kit_egui::Host;
 
@@ -45,11 +46,15 @@ pub(super) struct Cell {
 /// What a row shows.
 #[derive(Clone, PartialEq)]
 pub(super) struct Row {
-    /// It says something and does nothing, as a title.
+    /// It says something and does nothing, as a title or a fact: its columns are as clear as its name.
     pub(super) still: bool,
+    /// The title of the rows after it.
+    pub(super) strong: bool,
     pub(super) chosen: bool,
     pub(super) chip: Option<Color>,
     pub(super) name: Rc<str>,
+    /// A second line under the name, such as when it is: none if it is empty.
+    pub(super) under: Rc<str>,
     /// Where the name starts, and how much of its column after it stays free.
     pub(super) at: f32,
     pub(super) free: f32,
@@ -60,7 +65,18 @@ pub(super) struct Row {
 
 impl Default for Row {
     fn default() -> Self {
-        Self { still: false, chosen: false, chip: None, name: Rc::from(""), at: 0.0, free: 0.0, ink: Color::default(), cells: Vec::new() }
+        Self {
+            still: false,
+            strong: false,
+            chosen: false,
+            chip: None,
+            name: Rc::from(""),
+            under: Rc::from(""),
+            at: 0.0,
+            free: 0.0,
+            ink: Color::default(),
+            cells: Vec::new(),
+        }
     }
 }
 
@@ -80,6 +96,20 @@ pub(crate) struct Rows {
     pub(super) menu: Option<usize>,
     /// Whether to go back to the first column.
     home: bool,
+}
+
+/// The lists on screen that are the only one of their kind, by their name, kept between passes.
+#[derive(Default)]
+pub(crate) struct Lists(HashMap<&'static str, Rows>);
+
+impl Lists {
+    pub(super) fn take(&mut self, name: &'static str, look: Look) -> Rows {
+        Rows::made(look, self.0.remove(name))
+    }
+
+    pub(super) fn keep(&mut self, name: &'static str, rows: Rows) {
+        self.0.insert(name, rows);
+    }
 }
 
 /// What a list tells in a pass.
@@ -222,17 +252,32 @@ fn draw(look: &Look, row: Signal<Row>, widths: Signal<Rc<[f32]>>, on: impl Fn(It
 }
 
 fn words(look: &Look, row: &Row, widths: &[f32]) -> View {
-    let dim = color(look.tokens.text_dim);
-    let small = TextStyle::new(look.font - 0.5).one_line();
-    let mut parts = vec![space(CHIP.start)];
-    let chip = row.chip.map(|c| dab(c, CHIP.end - CHIP.start));
-    parts.push(chip.unwrap_or_else(|| space(CHIP.end - CHIP.start)));
+    let (small, dim) = if row.still { (look.font, look.tokens.text) } else { (look.font - 0.5, look.tokens.text_dim) };
+    let (small, dim) = (TextStyle::new(small).one_line(), color(dim));
+    let mut parts = Vec::new();
+    let mut at = row.at;
+    if let Some(chip) = row.chip {
+        parts.extend([space(CHIP.start), dab(chip, CHIP.end - CHIP.start)]);
+        at -= CHIP.end;
+    }
+    parts.push(space(at));
     let first = widths.first().copied().unwrap_or_default();
-    let (at, end) = (row.at.max(CHIP.end), look.lead + first);
-    parts.push(space(at - CHIP.end));
-    let name = view::styled_text(Rc::clone(&row.name), TextStyle::new(look.font).one_line(), row.ink);
-    parts.push(view::sized(Some((end - at - row.free).max(0.0)), None, name));
-    parts.push(space(row.free.min(end - at)));
+    let end = look.lead + first;
+    let font = TextStyle::new(look.font).one_line();
+    let font = if row.strong { font.family(Family::Named("semibold")) } else { font };
+    let name = view::styled_text(Rc::clone(&row.name), font, row.ink);
+    if row.strong {
+        parts.push(name.flex(1.0));
+        return view::row_with(0.0, Align::Center, parts);
+    }
+    let name = if row.under.is_empty() {
+        name
+    } else {
+        let font = TextStyle::new(look.font - 1.0).family(Family::Monospace).one_line();
+        view::column_with(3.0, Align::Stretch, [name, view::styled_text(Rc::clone(&row.under), font, color(look.tokens.hot_text))])
+    };
+    parts.push(view::sized(Some((end - row.at - row.free).max(0.0)), None, name));
+    parts.push(space(row.free.min(end - row.at)));
     for (cell, width) in row.cells.iter().zip(widths.iter().skip(1)) {
         let text = view::styled_text(Rc::clone(&cell.text), small, dim).flex(1.0);
         let inside = match cell.chip {

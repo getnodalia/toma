@@ -9,7 +9,7 @@ use toma_engine::media_browser::{self as mb, Entry};
 use toma_media::MediaInfo;
 
 use super::media_browser::{PROBE_POLL, entry_menu, exec, folder_menu, listing, open_entry, refresh, select_entry, start_file_drag, toggle};
-use super::rows::{Cell, Heading, Headings, Look, Row, Rows, whole_name};
+use super::rows::{Cell, Heading, Headings, Look, Row, whole_name};
 use crate::TomaApp;
 use crate::icons::{self, Icon};
 use crate::own::color;
@@ -24,13 +24,6 @@ const NAME: f32 = 26.0;
 /// How far a folder is to the right of the one it is in.
 const STEP: f32 = 12.0;
 const HEAD: f32 = 22.0;
-
-/// The two lists on screen, kept between passes.
-#[derive(Default)]
-pub(crate) struct BrowserLists {
-    files: Option<Rows>,
-    folders: Option<Rows>,
-}
 
 /// What a column says about an entry.
 fn words(e: &Entry, column: &str, info: Option<&MediaInfo>) -> String {
@@ -64,7 +57,7 @@ pub(super) fn files(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, entries: &[En
     let head = Rect::from_min_size(r.min, vec2(r.width(), HEAD));
     let body = Rect::from_min_max(pos2(r.min.x, head.max.y), r.max);
     let look = Look { tokens: t, font: FONT, height: HEIGHT, lead: LEAD };
-    let mut rows = Rows::made(look, app.browser_lists.files.take());
+    let mut rows = app.lists.take("mb-files", look);
     let probes = ["Frame Rate", "Media Duration", "Video Info", "Audio Info", "Video Codec", "Audio Codec"];
     let probes = columns.iter().any(|(c, _)| probes.contains(&c.as_str()));
     let visible = rows.visible(entries.len(), body.height());
@@ -110,7 +103,7 @@ pub(super) fn files(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, entries: &[En
         shown.response.context_menu(|ui| entry_menu(app, ui, e));
     }
     headings(app, ui, head, &columns, shown.origin.x + LEAD);
-    app.browser_lists.files = Some(rows);
+    app.lists.keep("mb-files", rows);
 }
 
 /// The columns and how wide they are.
@@ -201,12 +194,12 @@ fn lines(app: &mut TomaApp, ctx: &egui::Context) -> Vec<Line> {
 pub(super) fn folders(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, dir: &str) {
     let t = app.tokens;
     let all = lines(app, ui.ctx());
-    let mut rows = Rows::made(Look { tokens: t, font: FONT - 0.5, height: HEIGHT, lead: 0.0 }, app.browser_lists.folders.take());
+    let mut rows = app.lists.take("mb-folders", Look { tokens: t, font: FONT - 0.5, height: HEIGHT, lead: 0.0 });
     let visible = rows.visible(all.len(), r.height());
     for i in visible.clone() {
         let row = |name: &str, at, ink| Row { name: Rc::from(name), at, free: 4.0, ink: color(ink), ..Row::default() };
         let row = match all.get(i) {
-            Some(Line::Title { words, .. }) => Row { still: true, ..row(words, 10.0, t.text_dim) },
+            Some(Line::Title { words, .. }) => Row { still: true, ..row(words, 19.0, t.text_dim) },
             Some(Line::Nothing) => Row { still: true, ..row(tl!("  (none)").trim_start(), 22.0, t.text_faint) },
             Some(Line::Folder(f)) => Row { chosen: f.path == dir, ..row(&f.name, start(f) + 30.0, t.text) },
             None => continue,
@@ -248,7 +241,7 @@ pub(super) fn folders(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, dir: &str) 
     if let Some(Line::Folder(f)) = rows.menu.and_then(|i| all.get(i)) {
         shown.response.context_menu(|ui| folder_menu(app, ui, &f.path, f.part == "recent"));
     }
-    app.browser_lists.folders = Some(rows);
+    app.lists.keep("mb-folders", rows);
 }
 
 fn start(f: &Folder) -> f32 {

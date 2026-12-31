@@ -3,7 +3,7 @@
 
 pub mod audio_fx_editor;
 pub(crate) mod browser_cards;
-pub(crate) mod browser_list;
+mod browser_list;
 pub mod caption_export;
 mod cards;
 pub mod clip_dialogs;

@@ -174,7 +174,7 @@ fn id(line: &Line) -> String {
 pub(super) fn show(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, filter: &str) -> Option<Asked> {
     let t = app.tokens;
     let all = lines(app, filter);
-    let mut rows = Rows::made(Look { tokens: t, font: FONT, height: HEIGHT, lead: 0.0 }, app.effects_rows.take());
+    let mut rows = app.lists.take("effects", Look { tokens: t, font: FONT, height: HEIGHT, lead: 0.0 });
     let visible = rows.visible(all.len(), r.height());
     for i in visible.clone() {
         let Some(line) = all.get(i) else { continue };
@@ -204,7 +204,7 @@ pub(super) fn show(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, filter: &str) 
         }
     }
     let asked = respond(app, &inside, &mut rows, &shown, &all);
-    app.effects_rows = Some(rows);
+    app.lists.keep("effects", rows);
     asked
 }
 
