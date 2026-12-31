@@ -874,7 +874,6 @@
 	Select audio clips to edit them here	オーディオクリップを選択すると、ここで編集できます
 	Multiple Clips Selected	複数のクリップを選択中
 	The selected clips have different audio types. Assign one type to edit them together.	選択したクリップはオーディオの種類が異なります。1 つの種類を割り当てると、まとめて編集できます。
-	Assign an audio type to the selection:	選択したクリップにオーディオの種類を割り当て:
 	Clear Audio Type	オーディオの種類をクリア
 	Preset:	プリセット:
 	(Custom)	(カスタム)
@@ -3895,3 +3894,10 @@
 	A project from disk	ディスクのプロジェクト
 	To try Toma	Toma を試す
 	Drop files or folders anywhere in the window.	ファイルやフォルダーはウィンドウのどこにでもドロップできます。
+	High Quality	高画質
+	For Sharing	共有用
+	All settings	すべての設定
+	Looks	ルック
+	Color Wheels	カラーホイール
+	Original	オリジナル
+	What is this clip?	このクリップは何ですか？

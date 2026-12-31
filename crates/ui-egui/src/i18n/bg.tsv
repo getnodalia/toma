@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Изберете аудио клипове, за да ги редактирате тук
 	Multiple Clips Selected	Избрани са няколко клипа
 	The selected clips have different audio types. Assign one type to edit them together.	Избраните клипове са с различни аудио типове. Задайте един тип, за да ги редактирате заедно.
-	Assign an audio type to the selection:	Задаване на аудио тип на избраното:
 	Clear Audio Type	Изчистване на аудио типа
 	Preset:	Предварителна настройка:
 	(Custom)	(Персонализиран)
@@ -3858,3 +3857,10 @@
 	A project from disk	Проект от диска
 	To try Toma	За да изпробвате Toma
 	Drop files or folders anywhere in the window.	Пуснете файлове или папки навсякъде в прозореца.
+	High Quality	Високо качество
+	For Sharing	За споделяне
+	All settings	Всички настройки
+	Looks	Стилове
+	Color Wheels	Цветни колела
+	Original	Оригинал
+	What is this clip?	Какъв е този клип?

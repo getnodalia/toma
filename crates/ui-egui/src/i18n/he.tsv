@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	בחר קליפי אודיו כדי לערוך אותם כאן
 	Multiple Clips Selected	נבחרו מספר קליפים
 	The selected clips have different audio types. Assign one type to edit them together.	לקליפים הנבחרים יש סוגי אודיו שונים. הקצה סוג אחד כדי לערוך אותם יחד.
-	Assign an audio type to the selection:	הקצה סוג אודיו לבחירה:
 	Clear Audio Type	נקה סוג אודיו
 	Preset:	ערכה קבועה מראש:
 	(Custom)	(מותאם אישית)
@@ -3858,3 +3857,10 @@
 	A project from disk	פרויקט מהדיסק
 	To try Toma	כדי לנסות את Toma
 	Drop files or folders anywhere in the window.	שחררו קבצים או תיקיות בכל מקום בחלון.
+	High Quality	איכות גבוהה
+	For Sharing	לשיתוף
+	All settings	כל ההגדרות
+	Looks	מראות
+	Color Wheels	גלגלי צבע
+	Original	מקורי
+	What is this clip?	מה הקליפ הזה?

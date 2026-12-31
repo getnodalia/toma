@@ -855,7 +855,6 @@
 	Select audio clips to edit them here	Burada düzenlemek için ses kliplerini seçin
 	Multiple Clips Selected	Birden Çok Klip Seçildi
 	The selected clips have different audio types. Assign one type to edit them together.	Seçilen kliplerin ses türleri farklı. Birlikte düzenlemek için tek bir tür atayın.
-	Assign an audio type to the selection:	Seçime bir ses türü atayın:
 	Clear Audio Type	Ses Türünü Temizle
 	Preset:	Önayar:
 	(Custom)	(Özel)
@@ -3878,3 +3877,10 @@
 	A project from disk	Diskteki bir proje
 	To try Toma	Toma’yı denemek için
 	Drop files or folders anywhere in the window.	Dosya veya klasörleri pencerenin herhangi bir yerine bırakın.
+	High Quality	Yüksek Kalite
+	For Sharing	Paylaşım İçin
+	All settings	Tüm ayarlar
+	Looks	Görünümler
+	Color Wheels	Renk Çarkları
+	Original	Orijinal
+	What is this clip?	Bu klip ne?

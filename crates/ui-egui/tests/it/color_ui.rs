@@ -65,6 +65,15 @@ impl Driver {
         v["result"].clone()
     }
 
+    /// The Color workspace with the grade controls down the whole side, so every section is in
+    /// view.
+    fn grading(&mut self) {
+        self.ok("ui.set", json!({"workspace": "Color"}));
+        self.frames(2);
+        crate::classic_color(self.harness.state_mut());
+        self.frames(3);
+    }
+
     fn exec(&mut self, command: &str, params: Value) -> Value {
         self.ok("engine.execute", json!({"command": command, "params": params}))
     }
@@ -145,7 +154,7 @@ fn lumetri(d: &mut Driver, clip: u64) -> Value {
 #[test]
 fn lumetri_lut_menus_and_section_switches() {
     let mut d = Driver::demo();
-    d.ok("ui.set", json!({"workspace": "Color"}));
+    d.grading();
     d.frames(3);
     let clip = select_first_clip(&mut d);
     d.exec("lumetri.setInputLut", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709"}));
@@ -300,11 +309,13 @@ fn interpret_footage_and_sequence_color_dialogs_and_hdr_scopes() {
 #[test]
 fn apply_match_from_the_color_wheels_section() {
     let mut d = Driver::demo();
-    d.ok("ui.set", json!({"workspace": "Color"}));
+    d.grading();
     d.frames(3);
     let clip = select_first_clip(&mut d);
     d.exec("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
     d.frames(2);
+    // folded, so the section below fits in the column
+    d.click("lumetri.section.Basic Correction");
     d.click("lumetri.section.Color Wheels & Match");
     for id in ["lumetri.match.reference", "lumetri.match.faceDetection", "lumetri.match.apply"] {
         assert!(d.ids("lumetri.match").iter().any(|i| i == id), "{id} missing");
@@ -334,7 +345,7 @@ impl Driver {
 #[test]
 fn hdr_lumetri_controls_hsl_refine_and_comparison_view() {
     let mut d = Driver::demo();
-    d.ok("ui.set", json!({"workspace": "Color"}));
+    d.grading();
     d.frames(3);
     let clip = select_first_clip(&mut d);
     d.exec("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
@@ -504,11 +515,13 @@ fn interpret_footage_from_the_item_menu_takes_the_whole_selection() {
 #[test]
 fn a_dragged_lumetri_curve_point_undoes_and_redoes() {
     let mut d = Driver::demo();
-    d.ok("ui.set", json!({"workspace": "Color"}));
+    d.grading();
     d.frames(3);
     let clip = select_first_clip(&mut d);
     d.exec("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
     d.frames(3);
+    // folded, so the section below fits in the column
+    d.click("lumetri.section.Basic Correction");
     d.click("lumetri.section.Curves");
     d.frames(2);
     let curve = |d: &mut Driver| {
@@ -547,11 +560,13 @@ fn a_dragged_lumetri_curve_point_undoes_and_redoes() {
 #[test]
 fn a_click_on_the_lumetri_curve_places_a_point() {
     let mut d = Driver::demo();
-    d.ok("ui.set", json!({"workspace": "Color"}));
+    d.grading();
     d.frames(3);
     let clip = select_first_clip(&mut d);
     d.exec("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
     d.frames(3);
+    // folded, so the section below fits in the column
+    d.click("lumetri.section.Basic Correction");
     d.click("lumetri.section.Curves");
     d.frames(2);
     let points = |d: &mut Driver| {

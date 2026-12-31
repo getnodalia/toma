@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Velg lydklipp for å redigere dem her
 	Multiple Clips Selected	Flere klipp valgt
 	The selected clips have different audio types. Assign one type to edit them together.	De valgte klippene har ulike lydtyper. Tilordne én type for å redigere dem sammen.
-	Assign an audio type to the selection:	Tilordne en lydtype til utvalget:
 	Clear Audio Type	Fjern lydtype
 	Preset:	Forhåndsinnstilling:
 	(Custom)	(Egendefinert)
@@ -3858,3 +3857,10 @@
 	A project from disk	Et prosjekt fra disken
 	To try Toma	For å prøve Toma
 	Drop files or folders anywhere in the window.	Slipp filer eller mapper hvor som helst i vinduet.
+	High Quality	Høy kvalitet
+	For Sharing	For deling
+	All settings	Alle innstillinger
+	Looks	Utseender
+	Color Wheels	Fargehjul
+	Original	Original
+	What is this clip?	Hva er dette klippet?

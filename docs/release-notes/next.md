@@ -8,6 +8,9 @@
 - **Cuatro pantallas limpias.** Edición, Color, Audio y Entregar, en el centro de la cabecera. Los menús y los espacios de trabajo están en el menú ≡, y las herramientas en la propia línea de tiempo.
 - **Inicio nuevo,** con proyecto nuevo, abrir, película de muestra y tus proyectos recientes.
 - **Menos ruido.** La barra de estado y los botones secundarios de los monitores quedan ocultos por defecto (se pueden volver a mostrar), y los controles de pista aparecen al pasar el ratón.
+- **Entregar en un vistazo.** Eliges destino en tarjetas (alta calidad, para compartir, vertical o solo audio); todos los ajustes siguen en «Todos los ajustes».
+- **Color con estilos a la vista.** Los estilos se ven como miniaturas del propio clip, los ajustes son sliders anchos y las ruedas están abajo.
+- **Audio más claro.** Un mezclador de faders grandes, la pregunta «¿Qué es este clip?» y dos sliders para reducir ruido y ganar claridad. El mezclador completo sigue en su pestaña.
 - **Propiedades en tarjetas,** con sliders para escala, rotación, opacidad, nivel y balance. Doble clic para volver al valor inicial.
 
 ## English
@@ -18,4 +21,7 @@
 - **Four clean screens.** Edit, Color, Audio and Deliver, in the middle of the bar. Menus and workspaces are in the ≡ menu, and the tools are in the timeline itself.
 - **A new Home,** with a new project, open, the sample film and your recent projects.
 - **Less noise.** The status bar and the monitors' secondary buttons are hidden by default (you can bring them back), and track controls show on hover.
+- **Deliver at a glance.** Pick a destination from cards (high quality, for sharing, vertical or audio only); every setting is still under “All settings”.
+- **Color with the looks in sight.** Looks show as thumbnails of the clip itself, adjustments are wide sliders and the wheels sit below.
+- **A clearer Audio screen.** A mixer of large faders, “What is this clip?” and two sliders for noise reduction and clarity. The full mixer is still in its tab.
 - **Properties in cards,** with sliders for scale, rotation, opacity, level and pan. Double-click to reset.

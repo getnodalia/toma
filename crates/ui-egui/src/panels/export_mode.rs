@@ -40,6 +40,7 @@ mod preview;
 mod queue;
 mod quick;
 mod settings;
+mod simple;
 
 use presets::preset_manager;
 #[cfg(test)]
@@ -71,6 +72,8 @@ pub struct ExportUi {
     pub open_sections: Vec<String>,
     /// The sequence the file name was taken from.
     pub for_sequence: Option<u64>,
+    /// Every setting on screen (the "Custom" destination), rather than the simple cards.
+    pub all_settings: bool,
     /// Preset Manager (None = closed).
     pub manager: Option<PresetManager>,
     /// Quick Export popup.
@@ -96,6 +99,7 @@ impl Default for ExportUi {
             custom_end: 10.0,
             open_sections: vec!["video".into(), "audio".into()],
             for_sequence: None,
+            all_settings: false,
             manager: None,
             quick_open: false,
             quick_path: String::new(),
@@ -203,8 +207,10 @@ pub(super) fn is_export_busy(app: &TomaApp) -> bool {
 
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
+    let all = app.ui.export.all_settings;
     let left = Rect::from_min_size(rect.min, vec2(300.0, rect.height()));
-    let right = Rect::from_min_max(pos2(rect.max.x - (rect.width() * 0.4).clamp(360.0, 640.0), rect.min.y), rect.max);
+    let right_w = if all { (rect.width() * 0.4).clamp(360.0, 640.0) } else { 320.0 };
+    let right = Rect::from_min_max(pos2(rect.max.x - right_w, rect.min.y), rect.max);
     let mid = Rect::from_min_max(pos2(left.max.x + 4.0, rect.min.y), pos2(right.min.x - 4.0, rect.max.y));
     for r in [left, mid, right] {
         ui.painter().rect_filled(r, t.radius, t.panel_bg);
@@ -216,9 +222,21 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     };
     sync_sequence(app);
     let before = settings_json(&app.ui.export.settings);
-    queue_column(app, ui, left);
-    settings_column(app, ui, mid);
-    preview_column(app, ui, right, seq_id);
+    let below = simple::destination_cards(app, ui, left);
+    if all || !app.session.export_queue.items.is_empty() {
+        queue_column(app, ui, below);
+    }
+    if app.ui.export.all_settings {
+        settings_column(app, ui, mid);
+        preview_column(app, ui, right, seq_id);
+    } else {
+        if simple::same_shape(app) {
+            crate::panels::monitor::show(app, ui, mid.shrink(4.0), crate::panels::monitor::Which::Program);
+        } else {
+            preview::output_picture(app, ui, mid.shrink(16.0), seq_id);
+        }
+        simple::file_column(app, ui, right);
+    }
     // editing any setting turns the preset into "Custom"
     if settings_json(&app.ui.export.settings) != before
         && app.ui.export.preset != CUSTOM

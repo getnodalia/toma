@@ -32,6 +32,21 @@ fn classic_editing(app: &mut toma_ui_egui::TomaApp) {
     app.ui.dock = Layout { root: Some(split(Vertical, Ratio(0.56), top, bottom)), floating: vec![] };
 }
 
+/// The grade down the whole right side, over the Program and the Timeline, for the tests that reach
+/// every Color Grading section.
+fn classic_color(app: &mut toma_ui_egui::TomaApp) {
+    use nodalia_ui::docking::{Layout, Node};
+    use nodalia_ui::layout::{SplitAxis::*, SplitSize::*};
+    use toma_ui_egui::dock::PanelKind::{self, *};
+    let tabs = |panels: &[PanelKind], active| Node::Tabs { panels: panels.to_vec(), active };
+    let split = |axis, size, a, b| Node::Split { axis, size, first: Box::new(a), second: Box::new(b) };
+    let top = split(Horizontal, Ratio(0.36), tabs(&[LumetriScopes, Source, EffectControls, Project], 0), tabs(&[Program], 0));
+    let timeline = split(Horizontal, FixedSecond(108.0), tabs(&[Timeline], 0), tabs(&[AudioMeters], 0));
+    let bottom = split(Horizontal, FixedFirst(48.0), tabs(&[Tools], 0), timeline);
+    let left = split(Vertical, Ratio(0.58), top, bottom);
+    app.ui.dock = Layout { root: Some(split(Horizontal, Ratio(0.79), left, tabs(&[LumetriColor, Effects], 0))), floating: vec![] };
+}
+
 mod assistant_ui;
 mod audio51_ui;
 mod audio_fx_editor_ui;

@@ -41,10 +41,13 @@ pub enum PanelKind {
     ReferenceMonitor,
     Timecode,
     ProjectNotes,
+    ColorLooks,
+    ColorWheels,
+    SimpleMixer,
 }
 
 impl PanelKind {
-    pub const ALL: [PanelKind; 28] = [
+    pub const ALL: [PanelKind; 31] = [
         PanelKind::Project,
         PanelKind::MediaBrowser,
         PanelKind::Libraries,
@@ -73,6 +76,9 @@ impl PanelKind {
         PanelKind::ReferenceMonitor,
         PanelKind::Timecode,
         PanelKind::ProjectNotes,
+        PanelKind::ColorLooks,
+        PanelKind::ColorWheels,
+        PanelKind::SimpleMixer,
     ];
     pub fn title(self) -> &'static str {
         match self {
@@ -104,6 +110,9 @@ impl PanelKind {
             PanelKind::ReferenceMonitor => "Reference Monitor",
             PanelKind::Timecode => "Timecode",
             PanelKind::ProjectNotes => "Project Notes",
+            PanelKind::ColorLooks => "Looks",
+            PanelKind::ColorWheels => "Color Wheels",
+            PanelKind::SimpleMixer => "Mixer",
         }
     }
     pub fn id(self) -> String {
@@ -448,13 +457,16 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             bottom_editing(),
         ),
-        // Color: the looks on the left, the picture, the grade on the right, a short Timeline.
-        // Color: the looks on the left, the picture, a short Timeline, and the grade down the
-        // whole right side.
-        "Color" => hsplit(
-            Ratio(0.77),
-            vsplit(Ratio(0.62), hsplit(Ratio(0.27), tabs(&[Effects, Project, Info, Markers, History], 0), tabs(&[Source, Program], 1)), tabs(&[Timeline], 0)),
-            tabs(&[LumetriColor, LumetriScopes, EffectControls], 0),
+        // Color: the looks on the left, the picture, the grade on the right, and the wheels (with
+        // the Timeline behind them) across the whole window.
+        "Color" => vsplit(
+            Ratio(0.66),
+            hsplit(
+                Ratio(0.21),
+                tabs(&[ColorLooks, Effects, Project, Info, Markers, History], 0),
+                hsplit(Ratio(0.72), tabs(&[Source, Program], 1), tabs(&[LumetriColor, LumetriScopes, EffectControls], 0)),
+            ),
+            tabs(&[ColorWheels, Timeline], 0),
         ),
         "Effects" => hsplit(
             Ratio(0.8),
@@ -466,14 +478,16 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[EssentialGraphics], 0)),
         ),
         // Audio: the mixer, the picture and the sound controls, over a taller Timeline.
+        // Audio: the mixer on the left, the picture, the sound of the clip on the right, and the
+        // Timeline across the whole window.
         "Audio" => vsplit(
-            Ratio(0.54),
+            Ratio(0.6),
             hsplit(
-                Ratio(0.34),
-                tabs(&[AudioTrackMixer, Project, AudioClipMixer, Effects, MediaBrowser, Markers, History], 0),
-                hsplit(Ratio(0.62), tabs(&[Source, Program], 1), tabs(&[EssentialSound, TextToSpeech, EffectControls], 0)),
+                Ratio(0.28),
+                tabs(&[SimpleMixer, AudioTrackMixer, AudioClipMixer, Project, Effects, MediaBrowser, Markers, History], 0),
+                hsplit(Ratio(0.7), tabs(&[Source, Program], 1), tabs(&[EssentialSound, TextToSpeech, EffectControls], 0)),
             ),
-            hsplit(SplitSize::FixedSecond(METERS_WIDTH), tabs(&[Timeline], 0), tabs(&[AudioMeters], 0)),
+            tabs(&[Timeline], 0),
         ),
         "Captions and Graphics" => hsplit(
             Ratio(0.79),

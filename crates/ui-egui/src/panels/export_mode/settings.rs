@@ -434,11 +434,7 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
         app.ui.export.manager = Some(PresetManager { selected: app.ui.export.preset.clone(), ..Default::default() });
     }
     if pick_folder && !busy {
-        app.pick_ui(FileDialog::Folder { at: None }, |app, paths| {
-            if let Some(d) = paths.into_iter().next() {
-                app.ui.export.location = d;
-            }
-        });
+        pick_location(app);
     }
     if pick_overlay && !busy {
         app.pick_ui(FileDialog::open_file(tl!("Image"), &["png", "jpg", "jpeg"]), |app, paths| {
@@ -449,6 +445,15 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
         });
     }
     reg.flush(app);
+}
+
+/// Ask for the folder to export into.
+pub(super) fn pick_location(app: &mut TomaApp) {
+    app.pick_ui(FileDialog::Folder { at: None }, |app, paths| {
+        if let Some(d) = paths.into_iter().next() {
+            app.ui.export.location = d;
+        }
+    });
 }
 
 fn video_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &Tokens, seq_w: u32, seq_h: u32, seq_hdr: bool) {

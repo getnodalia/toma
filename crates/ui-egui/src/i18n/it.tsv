@@ -862,7 +862,6 @@
 	Select audio clips to edit them here	Seleziona le clip audio per modificarle qui
 	Multiple Clips Selected	Più clip selezionate
 	The selected clips have different audio types. Assign one type to edit them together.	Le clip selezionate hanno tipi audio diversi. Assegna un unico tipo per modificarle insieme.
-	Assign an audio type to the selection:	Assegna un tipo audio alla selezione:
 	Clear Audio Type	Cancella tipo audio
 	Preset:	Predefinito:
 	(Custom)	(Personalizzato)
@@ -3881,3 +3880,10 @@
 	A project from disk	Un progetto dal disco
 	To try Toma	Per provare Toma
 	Drop files or folders anywhere in the window.	Trascina file o cartelle in un punto qualsiasi della finestra.
+	High Quality	Alta qualità
+	For Sharing	Per la condivisione
+	All settings	Tutte le impostazioni
+	Looks	Look
+	Color Wheels	Ruote colore
+	Original	Originale
+	What is this clip?	Che cos’è questa clip?

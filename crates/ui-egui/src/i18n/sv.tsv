@@ -858,7 +858,6 @@
 	Select audio clips to edit them here	Markera ljudklipp för att redigera dem här
 	Multiple Clips Selected	Flera klipp markerade
 	The selected clips have different audio types. Assign one type to edit them together.	De markerade klippen har olika ljudtyper. Tilldela en typ för att redigera dem tillsammans.
-	Assign an audio type to the selection:	Tilldela markeringen en ljudtyp:
 	Clear Audio Type	Rensa ljudtyp
 	Preset:	Förinställning:
 	(Custom)	(Anpassad)
@@ -3885,3 +3884,10 @@
 	A project from disk	Ett projekt från disken
 	To try Toma	För att prova Toma
 	Drop files or folders anywhere in the window.	Släpp filer eller mappar var som helst i fönstret.
+	High Quality	Hög kvalitet
+	For Sharing	För delning
+	All settings	Alla inställningar
+	Looks	Utseenden
+	Color Wheels	Färghjul
+	Original	Original
+	What is this clip?	Vad är det här för klipp?

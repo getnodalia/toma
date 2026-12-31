@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	حدّد مقاطع صوتية لتحريرها هنا
 	Multiple Clips Selected	تم تحديد عدة مقاطع
 	The selected clips have different audio types. Assign one type to edit them together.	للمقاطع المحددة أنواع صوت مختلفة. عيّن نوعًا واحدًا لتحريرها معًا.
-	Assign an audio type to the selection:	تعيين نوع صوت للتحديد:
 	Clear Audio Type	مسح نوع الصوت
 	Preset:	الإعداد المسبق:
 	(Custom)	(مخصص)
@@ -3858,3 +3857,10 @@
 	A project from disk	مشروع من القرص
 	To try Toma	لتجربة Toma
 	Drop files or folders anywhere in the window.	أفلت الملفات أو المجلدات في أي مكان من النافذة.
+	High Quality	جودة عالية
+	For Sharing	للمشاركة
+	All settings	كل الإعدادات
+	Looks	المظاهر
+	Color Wheels	عجلات الألوان
+	Original	الأصلي
+	What is this clip?	ما نوع هذا المقطع؟

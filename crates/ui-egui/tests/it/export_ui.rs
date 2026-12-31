@@ -152,7 +152,7 @@ fn single_frame_in_out_warning_updates_with_range_and_marks() {
 #[test]
 fn export_mode_settings_and_summary() {
     let mut d = Driver::new("settings");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(4);
     for id in [
         "export.fileName",
@@ -204,10 +204,36 @@ fn export_mode_settings_and_summary() {
 }
 
 #[test]
+fn deliver_opens_on_destination_cards_and_custom_shows_every_setting() {
+    let mut d = Driver::new("simple");
+    d.ok("ui.set", json!({"mode": "export"}));
+    d.frames(4);
+    for id in ["export.destination.highQuality", "export.fileName", "export.location", "export.range", "export.estimate", "export.button", "export.sendToQueue"]
+    {
+        assert!(d.has(id), "{id}");
+    }
+    assert!(!d.has("export.video.matchSize") && !d.has("export.queue.start"));
+    d.click("export.destination.vertical");
+    assert_eq!(d.app().ui.export.preset, "Social Vertical 1080×1920");
+    d.click("export.destination.audio");
+    assert!(!d.app().ui.export.settings.has_video());
+    d.click("export.destination.mediaFile");
+    d.frames(2);
+    assert!(d.app().ui.export.all_settings && d.has("export.queue.start"));
+    d.click("export.destination.highQuality");
+    assert!(!d.app().ui.export.all_settings);
+    d.click("export.sendToQueue");
+    d.frames(2);
+    assert_eq!(d.queue().len(), 1);
+    assert!(d.has("export.queue.start"), "a queued export shows the queue");
+    d.snapshot("export-simple");
+}
+
+#[test]
 fn gif_export_exposes_binary_alpha_option() {
     use toma_engine::export::Format;
     let mut d = Driver::new("gif-alpha");
-    d.ok("ui.set", json!({"mode": "export", "export": {"settings": {"format": "gif"}}}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true, "settings": {"format": "gif"}}}));
     d.frames(4);
     assert_eq!(d.app().ui.export.settings.format, Format::Gif);
     assert!(d.has("export.video.alpha"));
@@ -229,7 +255,7 @@ fn the_status_bar_and_the_queue_show_the_time_left() {
     use toma_engine::Job;
     use toma_engine::export_tools::QueueStatus;
     let mut d = Driver::new("eta");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(3);
     d.exec(
         "export.queue.add",
@@ -265,7 +291,7 @@ fn the_status_bar_and_the_queue_show_the_time_left() {
 fn h265_shows_the_h264_family_controls_without_the_h264_only_ones() {
     use toma_engine::export::{ExportSettings, Format};
     let mut d = Driver::new("h265");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(4);
     // H.264, the default: profile, level and the hardware checkbox
     for id in ["export.video.profile", "export.video.level", "export.video.hardwareEncoding", "export.video.bitrateMode"] {
@@ -306,7 +332,7 @@ fn h265_shows_the_h264_family_controls_without_the_h264_only_ones() {
 #[test]
 fn preset_manager_search_favourite_save_apply() {
     let mut d = Driver::new("manager");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(3);
     d.click("export.preset.more");
     assert!(d.app().ui.export.manager.is_some(), "Preset Manager opens");
@@ -355,7 +381,7 @@ fn preset_manager_search_favourite_save_apply() {
 #[test]
 fn queue_panel_send_reorder_cancel_start_retry() {
     let mut d = Driver::new("queue");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     let loc = d.dir.to_string_lossy().to_string();
     let set = |d: &mut Driver, name: &str| {
         d.ok(
@@ -402,7 +428,7 @@ fn queue_panel_send_reorder_cancel_start_retry() {
 #[test]
 fn export_button_and_quick_export_popup() {
     let mut d = Driver::new("quick");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     let loc = d.dir.to_string_lossy().to_string();
     d.ok("ui.set", json!({"export": {"preset": "Waveform Audio 48 kHz 24-bit", "location": loc, "fileName": "button", "range": "custom", "customStart": 0.0, "customEnd": 0.5}}));
     d.frames(2);
@@ -483,7 +509,7 @@ fn quick_export_file_name_can_be_typed_and_the_folder_link_opens_the_save_dialog
 #[test]
 fn export_mode_file_name_can_be_emptied_and_retyped() {
     let mut d = Driver::new("file-name");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(3);
     d.click("export.fileName");
     d.ok("ui.key", json!({"key": "Cmd+A"}));
@@ -502,7 +528,7 @@ fn export_mode_file_name_can_be_emptied_and_retyped() {
 fn sample_size_lists_every_size_and_greys_out_what_the_format_cannot_store() {
     use toma_engine::export::{AudioCodec, ExportSettings, Format, SampleFormat};
     let mut d = Driver::new("sample-size");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(4);
     // collapse Video so the Audio section sits under the format
     d.click("export.section.video");
@@ -567,7 +593,7 @@ fn sample_size_lists_every_size_and_greys_out_what_the_format_cannot_store() {
 fn frame_rate_offers_the_high_rates_a_sequence_can_have() {
     use toma_time::FrameRate;
     let mut d = Driver::new("frame-rate");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(4);
     // Match Source off shows the list of rates
     d.click("export.video.matchRate");
@@ -590,7 +616,7 @@ fn frame_rate_offers_the_high_rates_a_sequence_can_have() {
 #[test]
 fn export_button_locks_and_cancels_during_active_export() {
     let mut d = Driver::new("lock_test");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     let loc = d.dir.to_string_lossy().to_string();
     d.ok("ui.set", json!({"export": {"preset": "Waveform Audio 48 kHz 24-bit", "location": loc, "fileName": "lock_test", "range": "custom", "customStart": 0.0, "customEnd": 20.0}}));
     d.frames(2);
@@ -614,13 +640,13 @@ fn export_button_locks_and_cancels_during_active_export() {
 #[test]
 fn the_export_range_follows_the_sequence_marks() {
     let mut d = Driver::new("range-marks");
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(2);
     assert_eq!(d.app().ui.export.range, "entire", "no marks: the whole sequence");
     d.ok("ui.set", json!({"mode": "edit"}));
     d.exec("markers.markIn", json!({"seconds": 1.0}));
     d.exec("markers.markOut", json!({"seconds": 2.0}));
-    d.ok("ui.set", json!({"mode": "export"}));
+    d.ok("ui.set", json!({"mode": "export", "export": {"allSettings": true}}));
     d.frames(2);
     assert_eq!(d.app().ui.export.range, "inOut", "marks set: their range");
     // chosen by hand (an agent here), it stays

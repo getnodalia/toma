@@ -656,7 +656,6 @@
 	Apply to Selected Clips	Застосувати до вибраних кліпів
 	Are you sure you want to discard your changes to '{file}'?	Відкинути зміни у «{file}»?
 	Aspect	Пропорції
-	Assign an audio type to the selection:	Призначити виділенню тип аудіо:
 	Assign {key} to {command}	Призначити {key} команді {command}
 	Asymmetry	Асиметрія
 	At Startup	Під час запуску
@@ -3869,3 +3868,10 @@
 	A project from disk	Проєкт із диска
 	To try Toma	Щоб спробувати Toma
 	Drop files or folders anywhere in the window.	Перетягніть файли або теки будь-куди у вікно.
+	High Quality	Висока якість
+	For Sharing	Для надсилання
+	All settings	Усі налаштування
+	Looks	Образи
+	Color Wheels	Колірні кола
+	Original	Оригінал
+	What is this clip?	Що це за кліп?

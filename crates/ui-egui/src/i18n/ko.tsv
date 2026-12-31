@@ -238,7 +238,6 @@
 	ASC CDL	ASC CDL
 	Aspect	종횡비
 	Assembly	어셈블리
-	Assign an audio type to the selection:	선택 항목에 오디오 유형 지정:
 	Assign {key} to {command}	{key}을(를) {command}에 할당
 	Asymmetry	비대칭
 	At playback end, return to beginning when restarting playback	재생 끝에서 다시 재생 시 처음으로 돌아가기
@@ -3875,3 +3874,10 @@
 	A project from disk	디스크의 프로젝트
 	To try Toma	Toma 체험하기
 	Drop files or folders anywhere in the window.	파일이나 폴더를 창 아무 곳에나 끌어 놓으세요.
+	High Quality	고품질
+	For Sharing	공유용
+	All settings	모든 설정
+	Looks	룩
+	Color Wheels	색상 휠
+	Original	원본
+	What is this clip?	이 클립은 무엇인가요?

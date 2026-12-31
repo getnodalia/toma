@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Jelöljön ki hangklipeket a szerkesztésükhöz
 	Multiple Clips Selected	Több klip kijelölve
 	The selected clips have different audio types. Assign one type to edit them together.	A kijelölt klipek hangtípusa eltérő. Rendeljen hozzájuk egy típust a közös szerkesztéshez.
-	Assign an audio type to the selection:	Hangtípus hozzárendelése a kijelöléshez:
 	Clear Audio Type	Hangtípus törlése
 	Preset:	Előbeállítás:
 	(Custom)	(Egyéni)
@@ -3858,3 +3857,10 @@
 	A project from disk	Projekt a lemezről
 	To try Toma	A Toma kipróbálásához
 	Drop files or folders anywhere in the window.	Húzzon fájlokat vagy mappákat az ablak bármely részére.
+	High Quality	Kiváló minőség
+	For Sharing	Megosztáshoz
+	All settings	Minden beállítás
+	Looks	Hangulatok
+	Color Wheels	Színkerekek
+	Original	Eredeti
+	What is this clip?	Mi ez a klip?
