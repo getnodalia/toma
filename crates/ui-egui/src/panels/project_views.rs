@@ -11,7 +11,7 @@ use toma_time::Tick;
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
-use crate::panels::project::{Actions, Hover, Inst, View, commit_rename, font, open_bin, quantize};
+use crate::panels::project::{Actions, Inst, View, commit_rename, font, open_bin, quantize};
 use crate::theme::Tokens;
 
 pub(super) const OFFLINE: Color32 = Color32::from_rgb(0xe8, 0x5c, 0x5c);
@@ -128,7 +128,7 @@ fn name_matches(name: &str, filter: &str) -> bool {
     filter.split_whitespace().all(|word| name.contains(word))
 }
 
-fn label_color(app: &TomaApp, l: toma_project::Label, custom: Option<toma_project::HexColor>) -> Color32 {
+pub(super) fn label_color(app: &TomaApp, l: toma_project::Label, custom: Option<toma_project::HexColor>) -> Color32 {
     let c = custom.map_or_else(|| app.session.prefs.labels.rgb(l), |c| c.0);
     Color32::from_rgb(c[0], c[1], c[2])
 }
@@ -173,7 +173,7 @@ pub fn items_in_view(app: &TomaApp, v: &View, filter: &str) -> Vec<ItemId> {
 
 /// Icon view order: Sort Icons column, else the bin's order (User Order). A search shows matches
 /// from sub-bins too.
-fn icon_order(app: &TomaApp, bin: &Bin, filter: &str) -> Vec<ItemId> {
+pub(super) fn icon_order(app: &TomaApp, bin: &Bin, filter: &str) -> Vec<ItemId> {
     let mut ids = Vec::new();
     if filter.is_empty() {
         for e in &bin.children {
@@ -416,7 +416,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
     }
 }
 
-fn bin_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: u64, actions: &mut Actions) {
+pub(super) fn bin_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: u64, actions: &mut Actions) {
     for (label, how) in [(tl!("Open in Place"), "inPlace"), (tl!("Open in New Tab"), "newTab"), (tl!("Open in New Window"), "newWindow")] {
         let b = ui.button(label);
         app.auto.add(&format!("{}.binMenu.{how}", v.prefix), b.rect, label);
@@ -455,7 +455,7 @@ pub fn clear_params(selection: &[toma_project::ItemId], selected_bin: Option<u64
 
 /// Drop project items dragged onto a bin: move them (the selection when the dragged item is in it).
 /// A dragged bin nests in it, unless that would put the bin inside itself.
-fn accept_bin_drop(app: &TomaApp, ui: &egui::Ui, r: Rect, bin: u64, actions: &mut Actions) -> bool {
+pub(super) fn accept_bin_drop(app: &TomaApp, ui: &egui::Ui, r: Rect, bin: u64, actions: &mut Actions) -> bool {
     let items: Vec<u64> = if let Some(item) = crate::panels::dragged_project_item(ui) {
         let sel = &app.session.state.project_selection;
         if sel.contains(&item) { sel.iter().map(|i| i.0).collect() } else { vec![item.0] }
@@ -480,7 +480,7 @@ fn accept_bin_drop(app: &TomaApp, ui: &egui::Ui, r: Rect, bin: u64, actions: &mu
 }
 
 /// A bin dropped on empty space moves into the bin the view shows (out of the bin it was nested in).
-fn accept_view_drop(app: &TomaApp, ui: &egui::Ui, r: Rect, v: &View, actions: &mut Actions) {
+pub(super) fn accept_view_drop(app: &TomaApp, ui: &egui::Ui, r: Rect, v: &View, actions: &mut Actions) {
     let Some(dragged) = crate::panels::dragged_bin(ui) else { return };
     let root = &app.session.project.root;
     // already shown here, or the view is inside the dragged bin
@@ -541,19 +541,16 @@ pub(super) fn rename_field(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, item: 
 
 /// A second click on the name of the only selected item starts renaming it (after the
 /// double-click interval, so a double-click still opens it).
-fn slow_click_rename(app: &mut TomaApp, ui: &egui::Ui, resp: &egui::Response, name_rect: Rect, id: ItemId, was_selected: bool) {
+///
+/// `clicked` is this pass's click on it: whether it was on its name, and the how manieth it was.
+pub(super) fn slow_click_rename(app: &mut TomaApp, ui: &egui::Ui, clicked: Option<(bool, u32)>, id: ItemId, was_selected: bool) {
     let key = egui::Id::unique("project-rename-pending");
     let now = ui.input(|i| i.time);
-    if resp.double_clicked() {
+    if clicked.is_some_and(|(_, times)| times > 1) {
         ui.ctx().data_mut(|d| d.remove::<(u64, f64)>(key));
         return;
     }
-    if resp.clicked()
-        && was_selected
-        && app.session.state.project_selection.len() == 1
-        && ui.input(|i| i.modifiers.is_none())
-        && resp.interact_pointer_pos().is_some_and(|p| name_rect.contains(p))
-    {
+    if clicked.is_some_and(|(on_name, _)| on_name) && was_selected && app.session.state.project_selection.len() == 1 && ui.input(|i| i.modifiers.is_none()) {
         ui.ctx().data_mut(|d| d.insert_temp(key, (id.0, now + 0.5)));
     }
     if let Some((pid, at)) = ui.ctx().data(|d| d.get_temp::<(u64, f64)>(key))
@@ -697,7 +694,7 @@ fn empty_space(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bg: &egui::Respon
     let r = Rect::from_min_size(rest.min, vec2(rest.width(), rest.height().max(40.0)));
     ui.allocate_rect(r, Sense::hover());
     app.auto.add(&format!("{}.empty", v.prefix), r.intersect(ui.clip_rect()), "Empty area");
-    marquee(app, ui, v, bg, ui.max_rect().min, actions);
+    marquee(app, ui, v, &Empty { response: bg, free: true }, ui.max_rect().min, actions);
     accept_view_drop(app, ui, r, v, actions);
     if bg.clicked() {
         app.ui.project_panel.selected_bin = None;
@@ -725,14 +722,20 @@ fn hits_id(v: &View) -> egui::Id {
 }
 
 /// Remember where an item's row or card was drawn this frame, for [`marquee`].
-fn note_hit(ui: &egui::Ui, v: &View, id: ItemId, r: Rect) {
+pub(super) fn note_hit(ui: &egui::Ui, v: &View, id: ItemId, r: Rect) {
     ui.data_mut(|d| d.get_temp_mut_or_default::<Vec<(u64, Rect)>>(hits_id(v)).push((id.0, r)));
 }
 
-/// Marquee selection: dragging `bg` (empty space) selects every item drawn this frame whose rect
+/// The empty space of a view, and whether the press that `response` tells of began on it.
+pub(super) struct Empty<'a> {
+    pub response: &'a egui::Response,
+    pub free: bool,
+}
+
+/// Marquee selection: dragging the empty space selects every item drawn this frame whose rect
 /// the rectangle touches, live. Shift/Ctrl add to the selection the drag started with; Escape
 /// cancels and restores it. `origin` is the content's top-left, so scrolling keeps the anchor.
-fn marquee(app: &mut TomaApp, ui: &egui::Ui, v: &View, bg: &egui::Response, origin: egui::Pos2, actions: &mut Actions) {
+pub(super) fn marquee(app: &mut TomaApp, ui: &egui::Ui, v: &View, empty: &Empty<'_>, origin: egui::Pos2, actions: &mut Actions) {
     // (press point relative to `origin`, selection when the drag began, adds to it)
     type Drag = (egui::Vec2, Vec<u64>, bool);
     let key = egui::Id::unique((&v.prefix, "marquee"));
@@ -740,7 +743,8 @@ fn marquee(app: &mut TomaApp, ui: &egui::Ui, v: &View, bg: &egui::Response, orig
     let current: Vec<u64> = app.session.state.project_selection.iter().map(|i| i.0).collect();
     // the left button only: right-click opens the menu, the middle button is not a selection
     let primary = egui::PointerButton::Primary;
-    if bg.drag_started_by(primary) {
+    let bg = empty.response;
+    if empty.free && bg.drag_started_by(primary) {
         let press = ui.input(|i| i.pointer.press_origin()).unwrap_or(origin);
         let m = ui.input(|i| i.modifiers);
         let add = m.shift || m.command;
@@ -778,7 +782,7 @@ fn marquee(app: &mut TomaApp, ui: &egui::Ui, v: &View, bg: &egui::Response, orig
     }
 }
 
-fn background_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: Option<u64>, actions: &mut Actions) {
+pub(super) fn background_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: Option<u64>, actions: &mut Actions) {
     for (label, cmd) in [
         (tl!("New Bin"), "file.newBin"),
         (tl!("New Search Bin"), "file.newSearchBin"),
@@ -920,7 +924,9 @@ fn list_bin(app: &mut TomaApp, ui: &mut egui::Ui, bin: &Bin, depth: usize, filte
         if selected {
             app.auto.add(&format!("{}.item.{}.selected", v.prefix, id.0), r.intersect(ui.clip_rect()), "Selected");
         }
-        slow_click_rename(app, ui, &resp, name_r, id, selected);
+        let on_name = resp.interact_pointer_pos().is_some_and(|p| name_r.contains(p));
+        let clicked = resp.clicked().then(|| (on_name, if resp.double_clicked() { 2 } else { 1 }));
+        slow_click_rename(app, ui, clicked, id, selected);
         item_interactions(app, ui, actions, ItemInteraction { view: v, response: &resp, item: id, kind: &it.kind, allow_drag: true, allow_menu: true });
     }
 }
@@ -952,15 +958,8 @@ fn thumb(app: &mut TomaApp, ui: &egui::Ui, r: Rect, it: &toma_project::ProjectIt
 
 /// Hover scrub over a thumbnail: the media time under the pointer (recorded for I / O).
 fn hover_time(app: &mut TomaApp, ui: &egui::Ui, resp: &egui::Response, r: Rect, it: &toma_project::ProjectItem) -> Option<Tick> {
-    if !(resp.hovered() && app.session.prefs.project_panel.hover_scrub) || it.duration().0 <= 0 {
-        return None;
-    }
-    let p = ui.ctx().pointer_hover_pos()?;
-    let f = ((p.x - r.min.x) / r.width()).clamp(0.0, 1.0) as f64;
-    let rate = it.frame_rate();
-    let t = rate.snap(Tick((it.duration().0 as f64 * f) as i64)).min(Tick((it.duration().0 - rate.frame_duration().0).max(0)));
-    app.ui.project_panel.hover = Some(Hover { item: it.id.0, time: t.0, frame: ui.ctx().cumulative_frame_nr() });
-    Some(t)
+    let at = ui.ctx().pointer_hover_pos().filter(|_| resp.hovered());
+    crate::panels::clips::hovered_time(app, ui, at.map(|p| (p.x - r.min.x) / r.width()), it)
 }
 
 /// A clip card: thumbnail (hover scrub, poster frame), In/Out bar, badges, name and duration.
@@ -1072,129 +1071,6 @@ pub(super) fn elided_name(ui: &egui::Ui, name: &str, font: egui::FontId, color: 
     job.wrap.break_anywhere = true;
     job.wrap.overflow_character = Some('…');
     ui.fonts_mut(|f| f.layout_job(job))
-}
-
-fn bin_card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, b: &Bin, v: &View, actions: &mut Actions) {
-    let t = app.tokens;
-    let th = Rect::from_min_size(r.min, vec2(r.width(), r.width() * 9.0 / 16.0));
-    let mut resp = ui.interact(r.expand(2.0), egui::Id::unique((&v.prefix, "bincard", b.id.0)), Sense::click_and_drag());
-    let selected = app.ui.project_panel.selected_bin == Some(b.id.0);
-    let bg = Rect::from_min_max(th.min - vec2(6.0, 6.0), pos2(th.max.x + 6.0, r.max.y + 2.0));
-    ui.painter().rect_filled(
-        bg,
-        t.radius_sm + 4.0,
-        if selected {
-            t.row_selected
-        } else if resp.hovered() {
-            t.hover
-        } else {
-            t.panel_bg
-        },
-    );
-    // a quiet well: the media beside it carries the colour
-    ui.painter().rect_filled(th, t.radius_sm, t.field_bg);
-    let mut n = Vec::new();
-    b.all_items(&mut n);
-    // A bin shows what is in it: the pictures of its first clips.
-    let project = app.session.project.clone();
-    let pictures: Vec<_> =
-        n.iter().filter_map(|id| project.item(*id)).filter(|i| matches!(&i.kind, toma_project::ItemKind::Media(m) if m.info.video.is_some())).take(4).collect();
-    if pictures.is_empty() {
-        icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);
-    } else {
-        let inner = th.shrink(3.0);
-        let (cols, rows) = if pictures.len() == 1 { (1, 1) } else { (2, pictures.len().div_ceil(2)) };
-        let size = vec2((inner.width() - 2.0 * (cols - 1) as f32) / cols as f32, (inner.height() - 2.0 * (rows - 1) as f32) / rows as f32);
-        for (i, item) in pictures.iter().enumerate() {
-            let at = inner.min + vec2((i % cols) as f32 * (size.x + 2.0), (i / cols) as f32 * (size.y + 2.0));
-            thumb(app, ui, Rect::from_min_size(at, size), item, None);
-        }
-    }
-    let f = font(app);
-    let nr = Rect::from_min_max(pos2(th.min.x, th.max.y + 2.0), pos2(th.max.x, th.max.y + 20.0));
-    if !rename_field(app, ui, nr, None, Some(b.id.0), &v.prefix) {
-        let cg = ui.painter().layout_no_wrap(n.len().to_string(), Tokens::ui(f - 1.5), t.text_dim);
-        let cw = cg.size().x;
-        ui.painter().galley(pos2(th.max.x - cw, th.max.y + 11.0 - cg.size().y / 2.0), cg, t.text_dim);
-        // The name gets only what is left beside the count. At the smallest icon sizes that can be
-        // narrower than one letter and "…", which the layout still emits, so the name is also
-        // clipped to its slot and never runs into the count (#2632).
-        let slot = Rect::from_min_max(nr.min, pos2((nr.max.x - cw - 6.0).max(nr.min.x), nr.max.y));
-        let g = elided_name(ui, &b.name, Tokens::ui(f - 0.5), t.text, slot.width());
-        let elided = g.elided || g.size().x > slot.width();
-        ui.painter().with_clip_rect(slot).galley(pos2(th.min.x, th.max.y + 11.0 - g.size().y / 2.0), g, t.text);
-        if elided {
-            resp = resp.on_hover_text(&b.name);
-        }
-    }
-    app.auto.add(&format!("{}.bin.{}", v.prefix, b.id.0), th, &b.name);
-    accept_bin_drop(app, ui, th, b.id.0, actions);
-    if resp.drag_started_by(egui::PointerButton::Primary) {
-        crate::panels::start_drag_bin(ui, b.id.0);
-    }
-    if resp.clicked() {
-        app.ui.project_panel.selected_bin = Some(b.id.0);
-        actions.push(("project.select".into(), json!({"items": []})));
-    }
-    if resp.double_clicked() {
-        let mods = click_modifiers(ui);
-        if let Err(e) = open_bin(app, v.inst, b.id.0, None, mods) {
-            app.ui.status = e;
-        }
-    }
-    resp.context_menu(|ui| bin_menu(app, ui, v, b.id.0, actions));
-}
-
-pub fn icon_view(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, filter: &str, actions: &mut Actions) {
-    let Some(bin) = app.session.project.root.find_bin(v.bin).cloned() else { return };
-    let size = v.icon_size;
-    let th_h = size * 9.0 / 16.0;
-    let cell = vec2(size + 20.0, th_h + 34.0);
-    let ids = icon_order(app, &bin, filter);
-    let bins: Vec<Bin> = if filter.is_empty() {
-        bin.children.iter().filter_map(|e| if let BinEntry::Bin(b) = e { Some(b.clone()) } else { None }).collect()
-    } else {
-        Vec::new()
-    };
-    let n = bins.len() + ids.len();
-    egui::ScrollArea::vertical().id_salt((&v.prefix, "icon-scroll")).auto_shrink([false, false]).show(ui, |ui| {
-        let bg = background(ui, v);
-        let per_row = ((rect.width() - 12.0) / cell.x).floor().max(1.0) as usize;
-        if v.inst == Inst::Main {
-            app.ui.keys.icon_columns = per_row;
-        }
-        let rows = n.div_ceil(per_row);
-        for rr in 0..rows {
-            let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), cell.y), Sense::hover());
-            for k in 0..per_row {
-                let i = rr * per_row + k;
-                if i >= n {
-                    break;
-                }
-                let r = Rect::from_min_size(pos2(row.min.x + 12.0 + k as f32 * cell.x, row.min.y + 8.0), vec2(size, th_h + 20.0));
-                if i < bins.len() {
-                    bin_card(app, ui, r, &bins[i], v, actions);
-                    continue;
-                }
-                let id = ids[i - bins.len()];
-                let Some(kind) = app.session.project.item(id).map(|x| x.kind.clone()) else { continue };
-                let was_selected = app.session.state.project_selection.contains(&id);
-                if let Some(resp) = card(app, ui, r, id, &v.prefix, true, true, Sense::click_and_drag()) {
-                    note_hit(ui, v, id, r);
-                    scroll_to_revealed(app, ui, v, id, r.expand(8.0));
-                    let name_r = Rect::from_min_max(pos2(r.min.x, r.min.y + th_h), r.max);
-                    slow_click_rename(app, ui, &resp, name_r, id, was_selected);
-                    item_interactions(
-                        app,
-                        ui,
-                        actions,
-                        ItemInteraction { view: v, response: &resp, item: id, kind: &kind, allow_drag: true, allow_menu: true },
-                    );
-                }
-            }
-        }
-        empty_space(app, ui, v, &bg, actions);
-    });
 }
 
 // ------------------------------------------------------------------------------------ freeform
@@ -1312,7 +1188,7 @@ pub fn freeform_view(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View,
             }
             resp.context_menu(|ui| card_menu(app, ui, v, c.item, width, actions));
         }
-        marquee(app, ui, v, &bg, canvas.min, actions);
+        marquee(app, ui, v, &Empty { response: &bg, free: true }, canvas.min, actions);
         if let Some((item, off)) = released {
             ui.ctx().data_mut(|d| d.remove::<(u64, egui::Vec2)>(drag_key));
             let inside = ui.ctx().pointer_latest_pos().is_some_and(|p| rect.contains(p));

@@ -4,8 +4,10 @@
 
 - **Sliders que se recuperan.** Doble clic en cualquier slider, también en los del mezclador y los efectos de audio, lo devuelve a su valor inicial; Escape mientras lo arrastras lo deja como estaba.
 - **Panel Medios más cómodo.** «Renombrar» funciona desde el menú de un clip, Suprimir quita el clip elegido en el panel (no el de la línea de tiempo), I y O marcan entrada y salida en la miniatura bajo el puntero, y Mayús selecciona en el orden en que ves los clips.
+- **Panel Proyecto.** En un panel estrecho, el buscador deja sitio al número de elementos en vez de taparlo.
 
 ## English
 
 - **Sliders you can take back.** Double-click any slider, the mixer's and the audio effects' included, to return it to its first value; Escape while dragging leaves it as it was.
 - **A handier Media panel.** “Rename” works from a clip's menu, Delete removes the clip chosen in the panel (not the one in the timeline), I and O mark In and Out on the thumbnail under the pointer, and Shift selects in the order you see the clips.
+- **Project panel.** In a narrow panel the search field makes room for the item count instead of covering it.

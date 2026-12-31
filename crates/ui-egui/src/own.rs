@@ -6,6 +6,7 @@
 use crate::theme::Tokens;
 use crate::widgets::number_drag;
 use egui::{Color32, Id, Rect};
+use nodui_kit_core::access::Role;
 use nodui_kit_core::reactive::Signal;
 use nodui_kit_core::scene::{Bitmap, Color};
 use nodui_kit_core::view::{self, Scroll, ScrollBarStyle, SliderStyle, View};
@@ -25,6 +26,14 @@ const FADED: f32 = 0.4;
 pub(crate) fn color(c: Color32) -> Color {
     let [r, g, b, a] = c.to_srgba_unmultiplied();
     Color::rgba(r, g, b, a)
+}
+
+/// Where the things of a list are on screen, in order, also the parts that are scrolled out of view.
+pub(crate) fn items_at(host: &Host, origin: egui::Pos2) -> Vec<Rect> {
+    let core = host.core();
+    let items = core.semantics().into_iter().filter(|n| n.semantics.role == Role::ListItem);
+    let place = |b: nodui_kit_core::geometry::Rect| Rect::from_min_max(egui::pos2(b.min.x, b.min.y), egui::pos2(b.max.x, b.max.y));
+    items.map(|n| place(core.bounds(n.id).unwrap_or(n.bounds)).translate(origin.to_vec2())).collect()
 }
 
 /// A frame as a picture, over black.

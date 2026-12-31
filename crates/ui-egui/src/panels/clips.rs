@@ -7,7 +7,6 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use egui::{Color32, Rect, Sense, pos2, vec2};
-use nodui_kit_core::access::Role;
 use nodui_kit_core::geometry::Point;
 use nodui_kit_core::reactive::Signal;
 use nodui_kit_core::scene::{Bitmap, Color, Stroke, TextStyle};
@@ -22,7 +21,7 @@ use super::project_views::{OFFLINE, elided_name, item_icon, item_menu, media_bad
 use crate::TomaApp;
 use crate::frames::FrameKey;
 use crate::icons::{self, Icon};
-use crate::own::{bitmap, color, scroll_bar};
+use crate::own::{bitmap, color, items_at, scroll_bar};
 use crate::theme::Tokens;
 
 const HEAD_H: f32 = 34.0;
@@ -85,14 +84,14 @@ struct Card {
 
 /// What a clip says over its picture.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-struct Marks {
+pub(super) struct Marks {
     /// Its In and Out, from 0 to 1.
-    range: Option<(f32, f32)>,
+    pub range: Option<(f32, f32)>,
     /// The time under the pointer, from 0 to 1.
-    head: Option<f32>,
-    offline: Option<&'static str>,
+    pub head: Option<f32>,
+    pub offline: Option<&'static str>,
     /// Whether the proxy it has is used.
-    proxy: Option<bool>,
+    pub proxy: Option<bool>,
 }
 
 /// The clips, kept between passes.
@@ -156,7 +155,7 @@ fn tile(t: &Tokens, font: f32, (chosen, name, picture, marks): Shows, state: Ite
         Align::Stretch,
         [
             view::frame(Point::ZERO, field, view::empty()),
-            view::dynamic(move || picture.get().map_or_else(view::empty, |b| fitted(&shown.get(), b))),
+            view::dynamic(move || picture.get().map_or_else(view::empty, |b| fitted(&shown.get(), b, ROUND, WIDE))),
             view::dynamic({
                 let marks = marks.clone();
                 move || over(marks.get(), accent)
@@ -192,14 +191,14 @@ fn gap() -> View {
 }
 
 /// The whole picture in the tile, with room at its sides or over it when it has another shape.
-fn fitted(name: &str, bitmap: Rc<Bitmap>) -> View {
+pub(super) fn fitted(name: &str, bitmap: Rc<Bitmap>, radius: f32, wide: f32) -> View {
     let shape = bitmap.width.max(1) as f32 / bitmap.height.max(1) as f32;
-    if (shape / WIDE - 1.0).abs() < 0.02 {
-        return view::image(name, bitmap, ROUND);
+    if (shape / wide - 1.0).abs() < 0.02 {
+        return view::image(name, bitmap, radius);
     }
     // a picture with bars at its sides keeps its own corners
     let parts = [view::empty().flex(1.0), view::proportion(shape, view::image(name, bitmap, 0.0)), view::empty().flex(1.0)];
-    if shape > WIDE { view::column_with(0.0, Align::Stretch, parts) } else { view::row_with(0.0, Align::Stretch, parts) }
+    if shape > wide { view::column_with(0.0, Align::Stretch, parts) } else { view::row_with(0.0, Align::Stretch, parts) }
 }
 
 /// A part of the width that a row can share out.
@@ -207,7 +206,7 @@ fn share(v: f32) -> f32 {
     v.clamp(0.0, 1.0).max(0.001)
 }
 
-fn over(m: Marks, accent: Color32) -> View {
+pub(super) fn over(m: Marks, accent: Color32) -> View {
     let solid = |c: Color32, radius: f32| FrameStyle { fill: color(c), radius, ..FrameStyle::default() };
     let mut parts = Vec::new();
     if let Some((from, to)) = m.range {
@@ -248,7 +247,7 @@ fn low(margin: f32, child: View) -> View {
     view::column_with(0.0, Align::Stretch, [view::empty().flex(1.0), child, view::sized(None, Some(margin), view::empty())])
 }
 
-fn marks_of(app: &TomaApp, it: &ProjectItem) -> Marks {
+pub(super) fn marks_of(app: &TomaApp, it: &ProjectItem) -> Marks {
     let length = it.duration();
     let (from, to) = match &it.kind {
         ItemKind::Media(m) => (m.mark_in, m.mark_out),
@@ -299,10 +298,8 @@ fn grid(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut actions: Actions = Vec::new();
     let done = panel.done.take();
     respond(app, ui, panel, &response, done, &mut actions);
-    let nodes = panel.host.core().semantics();
-    let places = nodes.iter().filter(|n| n.semantics.role == Role::ListItem).map(|n| n.bounds);
-    for (card, b) in panel.cards.iter_mut().zip(places) {
-        let r = Rect::from_min_max(pos2(b.min.x, b.min.y), pos2(b.max.x, b.max.y)).translate(body.min.to_vec2());
+    let places = items_at(&panel.host, body.min);
+    for (card, r) in panel.cards.iter_mut().zip(places) {
         show_card(app, &mut inside, card, r);
     }
     app.clips = kept;
@@ -354,7 +351,8 @@ fn show_card(app: &mut TomaApp, ui: &mut egui::Ui, card: &mut Card, tile: Rect) 
     let picture = Rect::from_min_size(tile.min + vec2(EDGE, EDGE), vec2(tile.width() - 2.0 * EDGE, (tile.width() - 2.0 * EDGE) / WIDE));
     let id = format!("media.item.{}", card.id.0);
     let mut marks = marks_of(app, &it);
-    let at = hovered_time(app, ui, card, picture, &it);
+    let along = card.pointer.get().map(|p| (p.x - EDGE) / picture.width());
+    let at = hovered_time(app, ui, along, &it);
     marks.head = at.map(|t| t.0 as f32 / it.duration().0.max(1) as f32);
     let still = || toma_engine::keyboard::poster_frame(&it).unwrap_or(Tick(it.duration().0 * 3 / 10));
     if let Some((key, Some(img))) = app.thumbnail_frame(card.id, quantize(at.unwrap_or_else(still)), (picture.width() as u32).clamp(96, 320))
@@ -394,13 +392,13 @@ fn show_card(app: &mut TomaApp, ui: &mut egui::Ui, card: &mut Card, tile: Rect) 
     }
 }
 
-/// The time under the pointer over a picture, which the I and O keys use.
-fn hovered_time(app: &mut TomaApp, ui: &egui::Ui, card: &Card, picture: Rect, it: &ProjectItem) -> Option<Tick> {
+/// The time of the picture under the pointer, which is `along` it from 0 to 1. The I and O keys use it.
+pub(super) fn hovered_time(app: &mut TomaApp, ui: &egui::Ui, along: Option<f32>, it: &ProjectItem) -> Option<Tick> {
     let length = it.duration().0;
     if !app.session.prefs.project_panel.hover_scrub || length <= 0 {
         return None;
     }
-    let along = ((card.pointer.get()?.x - EDGE) / picture.width()).clamp(0.0, 1.0);
+    let along = along?.clamp(0.0, 1.0);
     let rate = it.frame_rate();
     let last = (length - rate.frame_duration().0).max(0);
     let t = rate.snap(Tick((length as f64 * f64::from(along)) as i64)).min(Tick(last));

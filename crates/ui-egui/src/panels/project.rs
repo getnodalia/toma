@@ -441,7 +441,12 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
 
     // search row: field, item count (Find… is on the panel's foot)
     let row = Rect::from_min_size(pos2(rect.min.x + 8.0, head.max.y + 2.0), vec2(rect.width() - 16.0, 24.0));
-    let sw = (row.width() * 0.45).clamp(80.0, 240.0);
+    let total = count_items(app, v.bin);
+    let sel = app.session.state.project_selection.len();
+    let count = if sel > 0 { tlf!("{sel} of {total} items selected", sel, total) } else { tlf!("{total} items", total) };
+    let count_text = ui.painter().layout_no_wrap(count.clone(), Tokens::ui(fs - 1.0), t.text_dim);
+    // the field makes room for the count
+    let sw = (row.width() * 0.45).clamp(80.0, 240.0).min(row.width() - count_text.size().x - 10.0).max(60.0);
     let search_rect = Rect::from_min_size(row.min, vec2(sw, 22.0));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(search_rect).id_salt((&pre, "search")));
     let mut q = app.ui.project_search.clone();
@@ -449,10 +454,8 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     app.ui.project_search = q;
     app.auto.add(&format!("{pre}.search"), search_rect, "Search");
     let filter = app.ui.project_search.to_ascii_lowercase();
-    let total = count_items(app, v.bin);
-    let sel = app.session.state.project_selection.len();
-    let count = if sel > 0 { tlf!("{sel} of {total} items selected", sel, total) } else { tlf!("{total} items", total) };
-    ui.painter().text(pos2(row.max.x, row.center().y - 1.0), Align2::RIGHT_CENTER, &count, Tokens::ui(fs - 1.0), t.text_dim);
+    let at = Align2::RIGHT_CENTER.anchor_size(pos2(row.max.x, row.center().y - 1.0), count_text.size());
+    ui.painter().with_clip_rect(row.with_min_x(search_rect.max.x + 4.0)).galley(at.min, count_text, t.text_dim);
     app.auto.add(&format!("{pre}.count"), Rect::from_min_max(pos2(row.max.x - 160.0, row.min.y), row.max), &count);
 
     let mut y = row.max.y + 6.0;
@@ -467,7 +470,7 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     cui.set_clip_rect(content.intersect(ui.clip_rect()));
     match v.mode {
         ViewMode::List => crate::panels::project_views::list_view(app, &mut cui, content, v, &filter, actions),
-        ViewMode::Icon => crate::panels::project_views::icon_view(app, &mut cui, content, v, &filter, actions),
+        ViewMode::Icon => crate::panels::icon_view::show(app, &mut cui, content, v, &filter, actions),
         ViewMode::Freeform => crate::panels::project_views::freeform_view(app, &mut cui, content, v, &filter, actions),
     }
     // a revealed item the view did not draw (hidden from the panel) is not scrolled to later

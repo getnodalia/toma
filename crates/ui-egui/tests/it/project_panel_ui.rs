@@ -1972,3 +1972,17 @@ fn a_media_clip_is_skimmed_under_the_pointer() {
     assert!(m.mark_in.is_some() && m.mark_out > m.mark_in, "{:?} {:?}", m.mark_in, m.mark_out);
     assert!(d.has(&format!("{id}.inOut")));
 }
+
+#[test]
+fn a_media_clip_half_out_of_view_is_renamed_on_its_own_name() {
+    let (mut d, shown) = media_panel();
+    let (first, below) = (shown[0], format!("media.item.{}", shown[2]));
+    d.exec("projectPanel.rename", json!({"item": first, "panel": "media"}));
+    d.frames(2);
+    let (name, row) = (d.rect("media.rename")[1], d.rect(&below)[1]);
+    d.ok("ui.scroll", json!({"id": below, "dy": -30.0}));
+    d.frames(30);
+    let moved = d.rect(&below)[1] - row;
+    assert!(moved < -5.0, "scrolled: {moved}");
+    assert!((d.rect("media.rename")[1] - name - moved).abs() < 1.0, "the field went with its clip");
+}
