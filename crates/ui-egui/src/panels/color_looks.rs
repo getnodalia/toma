@@ -16,12 +16,11 @@ const LABEL_H: f32 = 22.0;
 /// `img` graded with `lut`.
 fn graded(img: &Rgba, lut: &toma_color::lut::Lut) -> Rgba {
     let mut px = img.px.clone();
-    for p in px.chunks_exact_mut(4) {
-        if let [r, g, b, _] = p {
-            let out = lut.apply([f32::from(*r) / 255.0, f32::from(*g) / 255.0, f32::from(*b) / 255.0]);
-            let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-            [*r, *g, *b] = [byte(out[0]), byte(out[1]), byte(out[2])];
-        }
+    for p in px.as_chunks_mut::<4>().0 {
+        let [r, g, b, _] = p;
+        let out = lut.apply([f32::from(*r) / 255.0, f32::from(*g) / 255.0, f32::from(*b) / 255.0]);
+        let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+        [*r, *g, *b] = [byte(out[0]), byte(out[1]), byte(out[2])];
     }
     Rgba { w: img.w, h: img.h, px }
 }
