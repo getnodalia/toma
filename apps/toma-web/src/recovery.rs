@@ -109,7 +109,7 @@ pub async fn load_snapshot() -> Option<(String, Vec<u8>)> {
         None => opfs::read(OLDER_SNAPSHOT).await?,
     };
     let name = meta.get("name").and_then(Value::as_str).unwrap_or("Recovered").to_string();
-    Some((format!("{name}.toma"), bytes))
+    Some((format!("{name}.tom"), bytes))
 }
 
 /// Keep a copy of an imported file in OPFS (background).

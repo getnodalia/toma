@@ -1,4 +1,4 @@
-//! `.toma` project files (and the older `.fcproj` ones, which still open).
+//! `.tom` project files (and the older `.toma` and `.fcproj` ones, which still open).
 //!
 //! A project file is UTF-8 JSON with an explicit schema version:
 //!
@@ -13,7 +13,7 @@
 //! - **Atomic saves.** [`atomic_write`] writes a temp file in the destination directory, fsyncs it,
 //!   renames it over the target and fsyncs the directory: a crash or power cut during a save leaves
 //!   either the old file or the new one, never a torn mix.
-//! - **Auto-save naming/rotation** lives in [`autosave`] (`<name>-YYYY-MM-DD_HH-MM-SS.toma` in an
+//! - **Auto-save naming/rotation** lives in [`autosave`] (`<name>-YYYY-MM-DD_HH-MM-SS.tom` in an
 //!   `Auto-Save` folder next to the project, oldest pruned beyond the version limit).
 //!
 //! Schema history:
@@ -56,11 +56,11 @@ pub use atomic::{atomic_write, atomic_write_new};
 pub use nodalia_fcproj_format::{FORMAT_ID, MIGRATIONS, Migration, OLDEST_SCHEMA, SCHEMA_VERSION};
 
 /// The extension of a Toma project, without the dot.
-pub const EXTENSION: &str = "toma";
+pub const EXTENSION: &str = "tom";
 
-/// Extensions of projects saved before Toma had its own. They open like `.toma` files; saving
-/// writes `.toma`.
-pub const OLDER_EXTENSIONS: &[&str] = &["fcproj"];
+/// Extensions Toma projects were saved with before. They open like `.tom` files; saving
+/// writes `.tom`.
+pub const OLDER_EXTENSIONS: &[&str] = &["toma", "fcproj"];
 
 /// Is `ext` (without the dot, any case) the extension of a Toma project, current or older?
 pub fn is_project_extension(ext: &str) -> bool {

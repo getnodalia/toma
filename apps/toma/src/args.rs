@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 /// `toma --help`.
 pub const USAGE: &str = "\
-Usage: toma [options] [project.toma | media files...]
+Usage: toma [options] [project.tom | media files...]
 
 Options:
   --control <port>   start the localhost JSON-lines control server
@@ -252,10 +252,10 @@ mod tests {
 
     #[test]
     fn toma_starts_on_home_unless_told_otherwise() {
-        let recent = || Some("/p/cut.toma".to_string());
+        let recent = || Some("/p/cut.tom".to_string());
         assert_eq!(launch(&[]).start("showHome", recent()), Start::Home);
         assert_eq!(launch(&[]).start("a value from a newer version", None), Start::Home);
-        assert_eq!(launch(&[]).start("openMostRecent", recent()), Start::Recent("/p/cut.toma".into()));
+        assert_eq!(launch(&[]).start("openMostRecent", recent()), Start::Recent("/p/cut.tom".into()));
         assert_eq!(launch(&[]).start("openMostRecent", None), Start::Home);
         assert_eq!(launch(&[]).start("emptyProject", recent()), Start::EmptyProject);
         // a flag wins over the setting
@@ -312,11 +312,22 @@ mod tests {
     /// imported as a media file instead of opened (#850).
     #[test]
     fn a_project_is_recognised_whatever_the_case_of_its_extension() {
-        for p in ["cut.toma", "CUT.TOMA", "Cut.ToMa", "/edits/a b.toma", r"C:\Edits\CUT.TOMA", "cut.fcproj", "CUT.FCPROJ", "Cut.FcProj", r"C:\Edits\CUT.FCPROJ"]
-        {
+        for p in [
+            "cut.tom",
+            "CUT.TOM",
+            "cut.toma",
+            "CUT.TOMA",
+            "Cut.ToMa",
+            "/edits/a b.tom",
+            r"C:\Edits\CUT.TOMA",
+            "cut.fcproj",
+            "CUT.FCPROJ",
+            "Cut.FcProj",
+            r"C:\Edits\CUT.FCPROJ",
+        ] {
             assert!(is_project(p), "{p}");
         }
-        for p in ["cut.mp4", "toma", "fcproj", "a.toma.mov", "a.tomax", "a.fcproj.mov", "a.fcprojx", ""] {
+        for p in ["cut.mp4", "tom", "toma", "fcproj", "a.toma.mov", "a.tomax", "a.fcproj.mov", "a.fcprojx", ""] {
             assert!(!is_project(p), "{p}");
         }
     }

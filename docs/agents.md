@@ -32,7 +32,7 @@ it needs no window, and it can also read and write files.
 
 | Mode | Command | What it drives |
 |---|---|---|
-| Headless | `toma-cli mcp --demo` or `--project p.toma` (neither = empty project) | an in-process engine session, no window |
+| Headless | `toma-cli mcp --demo` or `--project p.tom` (neither = empty project) | an in-process engine session, no window |
 | Bridge | `toma-cli mcp --bridge 127.0.0.1:9876` | the running desktop app started with `toma --control 9876` |
 
 Headless mode also takes `--data-dir DIR` (user presets). Any other option is rejected (exit 2):
@@ -271,15 +271,15 @@ failures; any other stdout write error is reported and makes the status 1.
 toma-cli commands razor                     # find ids (add --json for machine output)
 toma-cli describe timeline.razor            # one command: menu, shortcut, params, enabled now
 toma-cli --demo inspect sequence            # project / sequence as JSON
-toma-cli --project p.toma --save exec timeline.razor seconds=3.5
-toma-cli --project p.toma exec effects.apply '{"effect":"Gaussian Blur"}'
-toma-cli --project p.toma exec markers.exportCsv path=review.csv
-toma-cli --project p.toma --save import a.mov b.wav
-toma-cli --project p.toma export out.mp4  # format from the extension; waits for the job
-toma-cli --project p.toma export out --preset "YouTube 1080p Full HD" --start 0 --end 10
+toma-cli --project p.tom --save exec timeline.razor seconds=3.5
+toma-cli --project p.tom exec effects.apply '{"effect":"Gaussian Blur"}'
+toma-cli --project p.tom exec markers.exportCsv path=review.csv
+toma-cli --project p.tom --save import a.mov b.wav
+toma-cli --project p.tom export out.mp4  # format from the extension; waits for the job
+toma-cli --project p.tom export out --preset "YouTube 1080p Full HD" --start 0 --end 10
 toma-cli export --list-presets prores       # built-in + user presets (--data-dir for another library)
-toma-cli --project p.toma exec export.queue.add preset="Apple ProRes 422 HQ" path=renders/ start=true wait=true
-echo '{"id":"file.newBin","params":{"name":"Selects"}}' | toma-cli --project p.toma --save run -
+toma-cli --project p.tom exec export.queue.add preset="Apple ProRes 422 HQ" path=renders/ start=true wait=true
+echo '{"id":"file.newBin","params":{"name":"Selects"}}' | toma-cli --project p.tom --save run -
 toma-cli --bridge 127.0.0.1:9876 exec window.workspace.color   # the running app
 ```
 
