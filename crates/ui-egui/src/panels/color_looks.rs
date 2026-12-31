@@ -93,8 +93,8 @@ fn face(name: &str, picture: Picture, state: PressState, on: Memo<bool>, t: Toke
 /// `img` graded with `lut`.
 fn graded(img: &Rgba, lut: Option<&toma_color::lut::Lut>) -> Bitmap {
     let mut pixels = img.px.clone();
-    for p in pixels.chunks_exact_mut(4) {
-        if let (Some(lut), [r, g, b, _]) = (lut, p) {
+    for [r, g, b, _] in pixels.as_chunks_mut::<4>().0 {
+        if let Some(lut) = lut {
             let out = lut.apply([f32::from(*r) / 255.0, f32::from(*g) / 255.0, f32::from(*b) / 255.0]);
             let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             [*r, *g, *b] = [byte(out[0]), byte(out[1]), byte(out[2])];

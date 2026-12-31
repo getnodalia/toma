@@ -176,7 +176,7 @@ fn tile(t: &Tokens, font: f32, (chosen, name, picture, marks): Shows, state: Ite
         let on = chosen.get();
         let line = if on {
             Stroke { width: 1.5, color: accent }
-        } else if state.press.focused.get() {
+        } else if state.press.marked.get() {
             Stroke { width: 1.5, color: focus }
         } else {
             Stroke::default()
