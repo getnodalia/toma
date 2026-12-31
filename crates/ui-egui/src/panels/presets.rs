@@ -7,22 +7,20 @@
 
 use std::collections::BTreeMap;
 
-use egui::{Align2, Rect, Sense, pos2, vec2};
 use serde_json::json;
 
+use super::effects::Asked;
 use crate::TomaApp;
-use crate::icons::{self, Icon};
 use crate::native_dialogs::FileDialog;
 use crate::state::SavePresetDraft;
-use crate::theme::Tokens;
 use toma_engine::presets::EffectPreset;
 
 /// One node of the Presets bin: sub-folders and preset indices, built from the `" ▸ "` separator
 /// in preset names (Premiere bin paths arrive that way from `.prfpset` files).
 #[derive(Default)]
-struct PresetNode {
-    folders: BTreeMap<String, PresetNode>,
-    presets: Vec<usize>,
+pub(super) struct PresetNode {
+    pub(super) folders: BTreeMap<String, PresetNode>,
+    pub(super) presets: Vec<usize>,
 }
 
 impl PresetNode {
@@ -35,7 +33,7 @@ impl PresetNode {
     }
 }
 
-fn preset_tree(presets: &[EffectPreset], filter: &str) -> PresetNode {
+pub(super) fn preset_tree(presets: &[EffectPreset], filter: &str) -> PresetNode {
     let mut root = PresetNode::default();
     for (i, p) in presets.iter().enumerate() {
         if !crate::i18n::matches_query(&p.name, filter) {
@@ -47,156 +45,47 @@ fn preset_tree(presets: &[EffectPreset], filter: &str) -> PresetNode {
     root
 }
 
-/// A small action row at the top of the Presets folder (Import, Scan).
-fn action_row(app: &mut TomaApp, ui: &mut egui::Ui, id: &str, icon: Icon, label: &str) -> bool {
-    let t = app.tokens;
-    let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click());
-    if resp.hovered() {
-        ui.painter().rect_filled(r, 0.0, t.hover);
-    }
-    let x = r.min.x + crate::panels::effects::tree_x(1) + 18.0;
-    icons::paint(ui.painter(), Rect::from_center_size(pos2(x, r.center().y), vec2(13.0, 13.0)), icon, t.text_dim);
-    ui.painter().text(pos2(x + 12.0, r.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
-    app.auto.add(id, r, label);
-    resp.clicked()
+/// The menu of a folder of the Presets bin, and what was chosen in it.
+pub(super) fn folder_menu(over: &egui::Response) -> Option<Asked> {
+    let mut asked = None;
+    over.context_menu(|ui| asked = library(ui));
+    asked
 }
 
-fn preset_folder_row(app: &mut TomaApp, ui: &mut egui::Ui, key: &str, label: &str, depth: usize, filter: &str, action: &mut Option<(String, String)>) -> bool {
-    let t = app.tokens;
-    let open = !filter.is_empty() || app.ui.expanded_fx.iter().any(|k| k == key);
-    let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click());
-    if resp.hovered() {
-        ui.painter().rect_filled(r, 0.0, t.hover);
-    }
-    let x = r.min.x + crate::panels::effects::tree_x(depth + 1);
-    icons::paint(
-        ui.painter(),
-        Rect::from_center_size(pos2(x + 4.0, r.center().y), vec2(10.0, 10.0)),
-        if open { Icon::ChevronDown } else { Icon::ChevronRight },
-        t.text_dim,
-    );
-    icons::paint(ui.painter(), Rect::from_center_size(pos2(x + 18.0, r.center().y), vec2(13.0, 13.0)), Icon::Folder, t.text_dim);
-    ui.painter().text(pos2(x + 30.0, r.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text);
-    app.auto.add(&format!("effects.presetFolder.{key}"), r, label);
-
-    resp.context_menu(|ui| {
-        if ui.button(tl!("Import Presets…")).clicked() {
-            *action = Some(("presets.import".to_string(), String::new()));
-            ui.close();
-        }
-        if ui.button(tl!("Open Presets Folder")).clicked() {
-            *action = Some(("presets.revealFolder".to_string(), String::new()));
-            ui.close();
-        }
-        if ui.button(tl!("Scan Presets Folder")).clicked() {
-            *action = Some(("presets.scan".to_string(), String::new()));
-            ui.close();
-        }
-    });
-
-    if resp.clicked() {
-        if open {
-            app.ui.expanded_fx.retain(|k| k != key);
-        } else {
-            app.ui.expanded_fx.push(key.to_string());
-        }
-    }
-    open
+/// The commands about the whole library.
+fn library(ui: &mut egui::Ui) -> Option<Asked> {
+    let commands =
+        [(tl!("Import Presets…"), "presets.import"), (tl!("Open Presets Folder"), "presets.revealFolder"), (tl!("Scan Presets Folder"), "presets.scan")];
+    let chosen = commands.into_iter().filter(|c| ui.button(c.0).clicked()).last()?;
+    ui.close();
+    Some(Asked::Presets(chosen.1.to_owned(), String::new()))
 }
 
-fn preset_row(app: &mut TomaApp, ui: &mut egui::Ui, p: &EffectPreset, depth: usize, action: &mut Option<(String, String)>) {
-    let t = app.tokens;
-    let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click_and_drag());
-    if resp.hovered() {
-        ui.painter().rect_filled(r, 0.0, t.hover);
-    }
-    // inside the Presets folder (or sub-folder): icon and label one level deeper than it (#2329)
-    let x = r.min.x + crate::panels::effects::tree_x(depth + 1) + 18.0;
-    icons::paint(ui.painter(), Rect::from_center_size(pos2(x, r.center().y), vec2(13.0, 13.0)), Icon::Sparkle, if p.builtin { t.text_dim } else { t.accent });
-    ui.painter().text(pos2(x + 12.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(&p.name), Tokens::ui(12.0), t.text);
-    app.auto.add(&format!("effects.preset.{}", p.name), r, &p.name);
-    let tip = crate::i18n::t(if p.description.is_empty() { &p.name } else { &p.description }).to_string();
-    let resp = resp.on_hover_text(tip);
-    if resp.drag_started_by(egui::PointerButton::Primary) {
-        crate::panels::start_drag_effect(ui, &format!("preset:{}", p.name));
-    }
-    if resp.double_clicked() {
-        *action = Some(("presets.apply".to_string(), p.name.clone()));
-    }
-    let source = app.session.presets.source_of(&p.name).map(str::to_string);
-    resp.context_menu(|ui| {
-        if ui.button(tl!("Apply to Selected Clips")).clicked() {
-            *action = Some(("presets.apply".to_string(), p.name.clone()));
-            ui.close();
-        }
+/// The menu of a preset, and what was chosen in it.
+pub(super) fn preset_menu(app: &TomaApp, over: &egui::Response, name: &str, own: bool) -> Option<Asked> {
+    let source = app.session.presets.source_of(name).map(str::to_string);
+    let mut asked = None;
+    over.context_menu(|ui| {
+        let mut about = |ui: &mut egui::Ui, words: &str, command: &str| {
+            if ui.button(words).clicked() {
+                asked = Some(Asked::Presets(command.to_owned(), name.to_owned()));
+                ui.close();
+            }
+        };
+        about(ui, tl!("Apply to Selected Clips"), "presets.apply");
         if let Some(path) = &source {
             ui.separator();
             ui.label(format!("{} {path}", tl!("From preset file:")));
         }
-        if !p.builtin && source.is_none() && ui.button(tl!("Delete Preset")).clicked() {
-            *action = Some(("presets.delete".to_string(), p.name.clone()));
-            ui.close();
+        if own && source.is_none() {
+            about(ui, tl!("Delete Preset"), "presets.delete");
         }
-        if ui.button(tl!("Export Preset…")).clicked() {
-            *action = Some(("presets.export".to_string(), p.name.clone()));
-            ui.close();
-        }
-        if ui.button(tl!("Open Presets Folder")).clicked() {
-            *action = Some(("presets.revealFolder".to_string(), String::new()));
-            ui.close();
-        }
-        if ui.button(tl!("Import Presets…")).clicked() {
-            *action = Some(("presets.import".to_string(), String::new()));
-            ui.close();
-        }
-        if ui.button(tl!("Scan Presets Folder")).clicked() {
-            *action = Some(("presets.scan".to_string(), String::new()));
-            ui.close();
+        about(ui, tl!("Export Preset…"), "presets.export");
+        if let Some(all) = library(ui) {
+            asked = Some(all);
         }
     });
-}
-
-fn render_presets(
-    app: &mut TomaApp,
-    ui: &mut egui::Ui,
-    node: &PresetNode,
-    presets: &[EffectPreset],
-    (prefix, depth): (&str, usize),
-    filter: &str,
-    action: &mut Option<(String, String)>,
-) {
-    for (name, child) in &node.folders {
-        let path = if prefix.is_empty() { name.clone() } else { format!("{prefix} ▸ {name}") };
-        let key = format!("Presets/{path}");
-        if preset_folder_row(app, ui, &key, name, depth, filter, action) {
-            render_presets(app, ui, child, presets, (&path, depth + 1), filter, action);
-        }
-    }
-    for &i in &node.presets {
-        if let Some(p) = presets.get(i) {
-            preset_row(app, ui, p, depth, action);
-        }
-    }
-}
-
-/// The rows of the Presets folder (inside the Effects panel's scroll area). Presets whose names
-/// carry a `" ▸ "` bin path are shown as a nested folder tree, as in Premiere's Effects panel.
-pub fn folder_rows(app: &mut TomaApp, ui: &mut egui::Ui, filter: &str) -> Option<(String, String)> {
-    let mut action = None;
-    if filter.is_empty() {
-        let import = action_row(app, ui, "effects.presets.import", Icon::Import, tl!("Import Presets…"));
-        if import {
-            action = Some(("presets.import".to_string(), String::new()));
-        }
-        let scan = action_row(app, ui, "effects.presets.scan", Icon::Reset, tl!("Scan Presets Folder"));
-        if scan {
-            action = Some(("presets.scan".to_string(), String::new()));
-        }
-    }
-    let presets = app.session.presets.all();
-    let tree = preset_tree(&presets, filter);
-    render_presets(app, ui, &tree, &presets, ("", 0), filter, &mut action);
-    action
+    asked
 }
 
 /// Run a Presets-bin action.

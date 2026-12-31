@@ -67,7 +67,7 @@ impl Default for Row {
 type Done = Rc<RefCell<Vec<(usize, ItemAction)>>>;
 
 /// A list on screen, kept between passes.
-pub(super) struct Rows {
+pub(crate) struct Rows {
     look: Look,
     host: Host,
     bar: Host,

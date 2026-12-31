@@ -205,6 +205,8 @@ pub struct TomaApp {
     pub(crate) list_views: panels::list_view::ListViews,
     pub(crate) browser_cards: panels::browser_cards::BrowserCards,
     pub(crate) browser_lists: panels::browser_list::BrowserLists,
+    pub(crate) effects_rows: Option<panels::rows::Rows>,
+    pub(crate) grading_cards: panels::effects::GradingCards,
     pub ui: UiState,
     pub tokens: Tokens,
     pub frames: Arc<FrameServer>,

@@ -847,23 +847,27 @@ fn effects_are_indented_under_their_folders() {
     let mut d = Driver::demo();
     d.ok("ui.panel.show", json!({"panel": "Effects"}));
     d.frames(3);
-    // Presets is opened last: its Import/Scan rows push the Color Grading sub-folders below the
-    // panel's visible area, where they can no longer be clicked.
-    for folder in ["Video Effects", "Video Effects/Blur & Sharpen", "Color Grading Presets", "Color Grading Presets/Monochrome", "Presets"] {
-        d.click(&format!("effects.folder.{folder}"));
-    }
-    d.frames(2);
     let preset = d.app().session.presets.all()[0].name.clone();
     let lumetri = toma_render::lumetri_presets::presets().into_iter().find(|p| p.folder == "Monochrome").unwrap().name;
-    for (outer, inner) in [
-        ("Video Effects", "Blur & Sharpen"),
-        ("Blur & Sharpen", "Gaussian Blur"),
-        ("Presets", preset.as_str()),
-        ("Color Grading Presets", "Monochrome"),
-        ("Monochrome", lumetri),
-    ] {
-        let (a, b) = (text_x(&mut d, outer), text_x(&mut d, inner));
-        assert!(b >= a + 12.0, "`{inner}` ({b}) is not indented under `{outer}` ({a})");
+    // one tree at a time: only the rows in view are drawn
+    let trees: [(&[&str], &[&str]); 3] = [
+        (&["Video Effects", "Video Effects/Blur & Sharpen"], &["Video Effects", "Blur & Sharpen", "Gaussian Blur"]),
+        (&["Presets"], &["Presets", &preset]),
+        (&["Color Grading Presets", "Color Grading Presets/Monochrome"], &["Color Grading Presets", "Monochrome", lumetri]),
+    ];
+    for (folders, rows) in trees {
+        for folder in folders {
+            d.click(&format!("effects.folder.{folder}"));
+        }
+        d.frames(2);
+        for pair in rows.windows(2) {
+            let (outer, inner) = (pair[0], pair[1]);
+            let (a, b) = (text_x(&mut d, outer), text_x(&mut d, inner));
+            assert!(b >= a + 12.0, "`{inner}` ({b}) is not indented under `{outer}` ({a})");
+        }
+        for folder in folders.iter().rev() {
+            d.click(&format!("effects.folder.{folder}"));
+        }
     }
 }
 

@@ -74,6 +74,8 @@ impl TomaApp {
             list_views: Default::default(),
             browser_cards: Default::default(),
             browser_lists: Default::default(),
+            effects_rows: Default::default(),
+            grading_cards: Default::default(),
             pending_panel_raise: None,
             control_input_only: false,
             native_window_focused: None,
