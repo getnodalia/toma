@@ -62,7 +62,6 @@ pub mod panels;
 pub mod perf;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod play_ahead;
-mod rail;
 mod rtl;
 pub mod scrub;
 mod shuttle;

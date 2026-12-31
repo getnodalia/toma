@@ -15,6 +15,23 @@ fn two_monitors(app: &mut toma_ui_egui::TomaApp) {
     app.ui.dock = Layout { root: Some(split(Vertical, Ratio(0.57), top, bottom)), floating: vec![] };
 }
 
+/// The Editing layout with everything docked: media, the monitor and the inspectors over Tools, the
+/// Timeline and the Audio Meters. For the tests of those panels, whatever the built-in workspaces
+/// show.
+fn classic_editing(app: &mut toma_ui_egui::TomaApp) {
+    use nodalia_ui::docking::{Layout, Node};
+    use nodalia_ui::layout::{SplitAxis::*, SplitSize::*};
+    use toma_ui_egui::dock::PanelKind::{self, *};
+    let tabs = |panels: &[PanelKind], active| Node::Tabs { panels: panels.to_vec(), active };
+    let split = |axis, size, a, b| Node::Split { axis, size, first: Box::new(a), second: Box::new(b) };
+    let monitors =
+        split(Horizontal, Ratio(0.68), tabs(&[Source, Program], 1), tabs(&[Properties, EffectControls, EssentialGraphics, Text, AudioClipMixer, Metadata], 0));
+    let top = split(Horizontal, Ratio(0.25), tabs(&[Project, Effects, MediaBrowser, Libraries, Info, Markers, History], 0), monitors);
+    let timeline = split(Horizontal, FixedSecond(108.0), tabs(&[Timeline], 0), tabs(&[AudioMeters], 0));
+    let bottom = split(Horizontal, FixedFirst(48.0), tabs(&[Tools], 0), timeline);
+    app.ui.dock = Layout { root: Some(split(Vertical, Ratio(0.56), top, bottom)), floating: vec![] };
+}
+
 mod assistant_ui;
 mod audio51_ui;
 mod audio_fx_editor_ui;
@@ -78,7 +95,6 @@ mod perf_ui;
 mod playback_clock_ui;
 mod project_panel_ui;
 mod properties_scroll_ui;
-mod rail_ui;
 mod remix_ui;
 mod scripted;
 mod scrub_stop_ui;

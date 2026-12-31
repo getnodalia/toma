@@ -480,6 +480,9 @@ pub struct UiState {
     /// share of the panel). Dragging the divider sets it (#643).
     #[serde(default)]
     pub effect_controls_split: f32,
+    /// The menus in the bar itself; otherwise they are in the main menu (≡). Saved under a new
+    /// name so that the old default doesn't stick.
+    #[serde(default, rename = "inline_menu_bar")]
     pub show_menu_bar: bool,
     /// The header bar (Home, Import, Edit, Export, workspaces). An app that embeds Toma can hide it.
     #[serde(default = "shown")]
@@ -1028,7 +1031,7 @@ impl Default for UiState {
             lumetri_grid_folder: None,
             collapsed_fx: vec![],
             effect_controls_split: 0.0,
-            show_menu_bar: true,
+            show_menu_bar: false,
             show_header: true,
             show_status_bar: true,
             dark: true,

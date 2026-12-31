@@ -812,6 +812,9 @@ fn the_last_docked_group_cannot_float_away() {
 #[test]
 fn tools_and_meters_move_like_any_group() {
     let mut h = demo_harness();
+    crate::classic_editing(h.state_mut());
+    step(&mut h);
+    step(&mut h);
     assert!(h.state().auto.find("panel.tab.AudioMeters").is_some(), "the meters have no tab");
     let from = rect(&h, "panel.drag.Tools").center();
     let to = rect(&h, "panel.Program").center();

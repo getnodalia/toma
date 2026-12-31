@@ -161,6 +161,8 @@ fn marker_csv_menu_exports_sequence_review_notes() {
     let entry = menu.as_array().unwrap().iter().find(|i| i["id"] == "markers.exportCsv").unwrap();
     assert_eq!(entry["path"], json!(["Markers"]));
     assert_eq!(entry["enabled"], true);
+    d.ok("ui.click", json!({"id":"header.mainMenu"}));
+    d.frames(3);
     d.ok("ui.click", json!({"id":"menu.Markers"}));
     d.frames(3);
     let elements = d.ok("ui.elements", json!({"prefix":"menu.markers.exportCsv"}));

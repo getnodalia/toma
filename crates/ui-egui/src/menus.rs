@@ -1318,6 +1318,30 @@ pub fn menu_bar(app: &mut TomaApp, ui: &mut egui::Ui) {
     }
 }
 
+/// The menus as submenus of the main menu, when the bar doesn't show them.
+pub fn menu_column(app: &mut TomaApp, ui: &mut egui::Ui) {
+    ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("interface-language"), app.ui.language));
+    let items = menu_items_with_focus(app, ui.ctx());
+    let labels = app.session.prefs.labels.clone();
+    let ctx = ui.ctx().clone();
+    let mut clicked: Option<String> = None;
+    for top in MENUS {
+        let mine: Vec<&MenuItem> = items.iter().filter(|i| i.path.first().map(String::as_str) == Some(top)).collect();
+        let r = ui.menu_button(app.ui.language.tr(top), |ui| {
+            ui.set_min_width(260.0);
+            if mine.is_empty() {
+                ui.add_enabled(false, egui::Button::new(tl!("(empty)")));
+            }
+            menu_level(ui, &mine, 1, &mut clicked, &mut app.auto, &labels);
+        });
+        app.auto.add(&format!("menu.{top}"), r.response.rect, top);
+    }
+    if let Some(id) = clicked {
+        let _ = invoke(app, &ctx, &id, json!({}));
+        ui.close();
+    }
+}
+
 /// Like a native menu bar (Windows, macOS): while one top-level menu is open, hovering another
 /// top-level title opens that menu instead (#1500). egui's `MenuBar` only switches on click.
 fn switch_on_hover(ctx: &egui::Context, titles: &[egui::Response]) {

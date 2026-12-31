@@ -63,6 +63,7 @@ use waveforms::{source_peaks, waveform_display_gain, waveform_zone_height};
 
 const TOP_H: f32 = 58.0; // timecode + toolbar (left) / ruler (right)
 const RULER_H: f32 = 44.0;
+const TOOL_STRIP_H: f32 = 38.0;
 const SCROLLBAR_H: f32 = 17.0;
 const DIVIDER_H: f32 = 5.0;
 const MASTER_H: f32 = 34.0;
@@ -287,6 +288,15 @@ fn label_color(app: &TomaApp, l: toma_project::Label) -> Color32 {
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
+    // A layout without a Tools panel keeps the tools in the Timeline's own first row.
+    let rect = if app.ui.dock.contains(&crate::dock::PanelKind::Tools) {
+        rect
+    } else {
+        let strip = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + TOOL_STRIP_H));
+        ui.painter().rect_filled(strip, 0.0, t.panel_bg);
+        super::tools::show(app, ui, strip);
+        Rect::from_min_max(pos2(rect.min.x, strip.max.y), rect.max)
+    };
     let Some(seq_id) = app.session.state.active_sequence else {
         empty_state(app, ui, rect);
         return;

@@ -478,6 +478,10 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {
     for workspace in ["Editing", "Audio"] {
         let mut d = Driver::demo_with_step_dt(Some(0.1));
         d.ok("ui.set", json!({"workspace": workspace}));
+        if workspace == "Editing" {
+            crate::classic_editing(d.harness.state_mut());
+            d.frames(2);
+        }
         d.ok("ui.playback", json!({"action": "play"}));
         d.frames(10);
         let prefix = if workspace == "Audio" { "mixer.Mix.meter" } else { "audioMeters.channel." };

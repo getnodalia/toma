@@ -448,14 +448,13 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             bottom_editing(),
         ),
+        // Color: the looks on the left, the picture, the grade on the right, a short Timeline.
+        // Color: the looks on the left, the picture, a short Timeline, and the grade down the
+        // whole right side.
         "Color" => hsplit(
-            Ratio(0.79),
-            vsplit(
-                Ratio(0.58),
-                hsplit(Ratio(0.36), tabs(&[LumetriScopes, Source, EffectControls, Project, Info, Markers, History], 0), tabs(&[Program], 0)),
-                bottom_editing(),
-            ),
-            tabs(&[LumetriColor, Effects], 0),
+            Ratio(0.77),
+            vsplit(Ratio(0.62), hsplit(Ratio(0.27), tabs(&[Effects, Project, Info, Markers, History], 0), tabs(&[Source, Program], 1)), tabs(&[Timeline], 0)),
+            tabs(&[LumetriColor, LumetriScopes, EffectControls], 0),
         ),
         "Effects" => hsplit(
             Ratio(0.8),
@@ -466,18 +465,15 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[EssentialGraphics], 0)),
         ),
-        "Audio" => hsplit(
-            Ratio(0.8),
-            vsplit(
-                Ratio(0.5),
-                hsplit(
-                    Ratio(0.5),
-                    tabs(&[AudioTrackMixer, Project, Source, AudioClipMixer, EffectControls, Effects, MediaBrowser, Markers, History], 0),
-                    tabs(&[Program], 0),
-                ),
-                bottom_editing(),
+        // Audio: the mixer, the picture and the sound controls, over a taller Timeline.
+        "Audio" => vsplit(
+            Ratio(0.54),
+            hsplit(
+                Ratio(0.34),
+                tabs(&[AudioTrackMixer, Project, AudioClipMixer, Effects, MediaBrowser, Markers, History], 0),
+                hsplit(Ratio(0.62), tabs(&[Source, Program], 1), tabs(&[EssentialSound, TextToSpeech, EffectControls], 0)),
             ),
-            tabs(&[EssentialSound, TextToSpeech], 0),
+            hsplit(SplitSize::FixedSecond(METERS_WIDTH), tabs(&[Timeline], 0), tabs(&[AudioMeters], 0)),
         ),
         "Captions and Graphics" => hsplit(
             Ratio(0.79),
@@ -512,18 +508,17 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             hsplit(Ratio(0.26), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
         ),
-        // Editing (default), Learning, Review: the picture leads. The media on the left, the monitors
-        // in the middle (Source comes to the front when a clip opens in it, Program when the Timeline
-        // is used), the selection's controls on the right, and the Timeline across the whole window.
-        // Assembly keeps the two monitors side by side.
+        // Editing (default), Learning, Review: the media on the left, the picture, the selection's
+        // controls on the right and the Timeline across the whole window, with its tools in its own
+        // header. Source comes to the front when a clip opens in it.
         _ => vsplit(
-            Ratio(0.56),
+            Ratio(0.57),
             hsplit(
-                Ratio(0.25),
+                Ratio(0.22),
                 tabs(&[Project, Effects, MediaBrowser, Libraries, Info, Markers, History], 0),
-                hsplit(Ratio(0.68), tabs(&[Source, Program], 1), tabs(&[Properties, EffectControls, EssentialGraphics, Text, AudioClipMixer, Metadata], 0)),
+                hsplit(Ratio(0.71), tabs(&[Source, Program], 1), tabs(&[Properties, EffectControls, EssentialGraphics, Text, AudioClipMixer, Metadata], 0)),
             ),
-            bottom_editing(),
+            tabs(&[Timeline], 0),
         ),
     }
 }
@@ -879,14 +874,21 @@ mod tests {
         }
     }
 
-    /// In every built-in workspace Tools and the Audio Meters keep their widths as the window
-    /// resizes; every other group resizes with it.
+    /// Fixed sizes are only for Tools and the Audio Meters, where a workspace shows them; every
+    /// other group resizes with the window.
     #[test]
     fn workspaces_fix_only_tools_and_meters() {
         for w in WORKSPACES {
             let layout = workspace(w);
             let fixed = layout.root.as_ref().map(fixed_splits).unwrap_or_default();
-            assert_eq!(fixed, vec![SplitSize::FixedFirst(TOOLS_WIDTH), SplitSize::FixedSecond(METERS_WIDTH)], "{w}");
+            let mut expected = vec![];
+            if layout.contains(&PanelKind::Tools) {
+                expected.push(SplitSize::FixedFirst(TOOLS_WIDTH));
+            }
+            if layout.contains(&PanelKind::AudioMeters) {
+                expected.push(SplitSize::FixedSecond(METERS_WIDTH));
+            }
+            assert_eq!(fixed, expected, "{w}");
         }
     }
 

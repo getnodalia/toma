@@ -270,7 +270,8 @@ fn drag_with(h: &mut Harness<'_, TomaApp>, button: PointerButton, from: egui::Po
 fn only_a_left_button_drag_moves_or_resizes_a_panel() {
     let mut session = Session::default();
     session.execute("file.openDemoProject", json!({})).unwrap();
-    let app = TomaApp::new(session);
+    let mut app = TomaApp::new(session);
+    crate::classic_editing(&mut app);
     let mut h = Harness::builder().with_size(vec2(1400.0, 900.0)).with_max_steps(10_000).build_eframe(move |_| app);
     frames(&mut h, 4);
     let center = |h: &Harness<'_, TomaApp>, id: &str| {

@@ -989,6 +989,8 @@ fn big_timecodes_are_regular_weight_16pt_in_the_timecode_colour() {
 #[test]
 fn menu_bar_menus_use_the_13pt_menu_text() {
     let mut d = Driver::demo();
+    d.app().ui.show_menu_bar = true;
+    d.frames(2);
     d.click("menu.File");
     d.frames(3);
     for id in ["menu.File", "menu.file.open", "menu.file.save", "menu.file.saveAs"] {
