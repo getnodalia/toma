@@ -69,6 +69,7 @@ impl TomaApp {
             control_notice: None,
             recent_thumbs: Default::default(),
             looks: Default::default(),
+            clips: Default::default(),
             pending_panel_raise: None,
             control_input_only: false,
             native_window_focused: None,

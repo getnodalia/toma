@@ -1836,3 +1836,139 @@ fn new_items_land_in_the_bin_of_the_panel_they_were_made_in() {
     let id = newest(&mut d);
     assert_eq!(parent(&mut d, id), Some(toma_project::BinId(other)), "no bin: the shown one");
 }
+
+/// The Media panel as the Edit workspace opens it, its clips in the order shown, at 60 passes per
+/// second so that two quick clicks are a double one.
+fn media_panel() -> (Driver, Vec<u64>) {
+    let mut session = Session::default();
+    session.execute("file.openDemoProject", json!({})).expect("demo project");
+    let (tx, rx) = channel();
+    let app = TomaApp::new(session).with_control(rx);
+    let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_step_dt(1.0 / 60.0).with_max_steps(10_000).build_eframe(move |_cc| app);
+    let mut d = Driver { harness, tx, snapshots: None };
+    d.frames(10);
+    let mut shown: Vec<(u64, [f32; 4])> = Vec::new();
+    for id in d.ids("media.item.") {
+        if let Ok(item) = id.trim_start_matches("media.item.").parse() {
+            shown.push((item, d.rect(&id)));
+        }
+    }
+    shown.sort_by(|(_, a), (_, b)| (a[1], a[0]).partial_cmp(&(b[1], b[0])).unwrap());
+    let shown: Vec<u64> = shown.into_iter().map(|(item, _)| item).collect();
+    assert!(shown.len() >= 6, "{shown:?}");
+    (d, shown)
+}
+
+fn press_at(d: &mut Driver, id: &str, button: egui::PointerButton, modifiers: egui::Modifiers, times: usize) {
+    let r = d.rect(id);
+    let pos = egui::pos2(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
+    // a pause first: closer together they would go on with the last click
+    d.frames(60);
+    d.harness.input_mut().events.push(egui::Event::PointerMoved(pos));
+    d.frames(1);
+    for _ in 0..times {
+        for pressed in [true, false] {
+            let press = egui::Event::PointerButton { pos, button, pressed, modifiers };
+            d.harness.input_mut().events.extend([egui::Event::ModifiersChanged(modifiers), press]);
+            d.frames(1);
+        }
+    }
+    d.harness.input_mut().events.push(egui::Event::ModifiersChanged(egui::Modifiers::NONE));
+    d.frames(3);
+}
+
+#[test]
+fn media_clips_are_chosen_one_by_one_and_up_to_another() {
+    use egui::{Modifiers, PointerButton::Primary};
+    let (mut d, shown) = media_panel();
+    let id = |k: usize| format!("media.item.{}", shown[k]);
+    press_at(&mut d, &id(1), Primary, Modifiers::NONE, 1);
+    assert_eq!(selection(&mut d), [shown[1]]);
+    assert!(d.has(&format!("{}.selected", id(1))));
+    press_at(&mut d, &id(4), Primary, Modifiers::SHIFT, 1);
+    assert_eq!(sorted(selection(&mut d)), sorted(shown[1..=4].to_vec()), "up to it, in the order shown");
+    press_at(&mut d, &id(2), Primary, Modifiers::COMMAND, 1);
+    assert_eq!(sorted(selection(&mut d)), sorted(vec![shown[1], shown[3], shown[4]]));
+    let playhead = d.app().session.playhead();
+    d.key("Right");
+    assert!(d.app().session.playhead() > playhead, "the arrow still moves the playhead");
+}
+
+#[test]
+fn delete_in_the_media_panel_removes_the_clip_chosen_there() {
+    use egui::{Modifiers, PointerButton::Primary};
+    let (mut d, shown) = media_panel();
+    let clips = |d: &mut Driver| d.app().session.active_sequence().unwrap().video_tracks.iter().map(|t| t.items.len()).sum::<usize>();
+    // one that no sequence uses, with a clip of the timeline chosen as well
+    let q = d.app().session.active_sequence().unwrap().clone();
+    let used: Vec<ItemId> = q.video_tracks.iter().chain(&q.audio_tracks).flat_map(|t| &t.items).map(|i| i.item).collect();
+    let spare = *shown.iter().find(|i| !used.contains(&ItemId(**i))).expect("a clip that is not used");
+    let first = q.video_tracks[0].items[0].id;
+    d.exec("timeline.select", json!({"clips": [first.0]}));
+    let before = clips(&mut d);
+    press_at(&mut d, &format!("media.item.{spare}"), Primary, Modifiers::NONE, 1);
+    d.key("Backspace");
+    assert!(d.app().session.project.item(ItemId(spare)).is_none(), "the clip chosen in the panel");
+    assert_eq!(clips(&mut d), before, "and nothing of the timeline");
+}
+
+#[test]
+fn a_media_clip_opens_with_two_clicks_and_has_its_menu() {
+    use egui::{Modifiers, PointerButton};
+    let (mut d, shown) = media_panel();
+    let id = format!("media.item.{}", shown[3]);
+    press_at(&mut d, &id, PointerButton::Primary, Modifiers::NONE, 2);
+    assert_eq!(d.app().session.state.source_item, Some(ItemId(shown[3])));
+    press_at(&mut d, &format!("media.item.{}", shown[0]), PointerButton::Secondary, Modifiers::NONE, 1);
+    assert!(d.harness.query_by_label("Rename").is_some(), "the menu is open");
+    d.harness.get_by_label("Rename").click();
+    d.frames(4);
+    assert_eq!(d.app().ui.project_panel.rename.as_ref().and_then(|r| r.item), Some(shown[0]));
+    // the pointer in the field is not a click on the clip under it
+    press_at(&mut d, "media.rename", PointerButton::Primary, Modifiers::NONE, 1);
+    assert!(d.app().ui.project_panel.rename.is_some(), "it is still being written");
+    d.ok("ui.type", json!({"text": "!"}));
+    d.key("Enter");
+    d.frames(3);
+    let name = d.app().session.project.item(ItemId(shown[0])).unwrap().name.clone();
+    assert!(name.contains('!'), "{name}");
+}
+
+#[test]
+fn a_media_clip_is_dragged_to_the_timeline() {
+    let (mut d, shown) = media_panel();
+    d.exec("file.newSequence", json!({"name": "Drop", "video": 2, "audio": 2}));
+    let from = json!({"id": format!("media.item.{}", shown[0])});
+    d.ok("ui.drag", json!({"from": from, "to": {"id": "timeline.tracks", "fx": 0.3, "fy": 0.1}, "steps": 16}));
+    d.frames(4);
+    let q = d.app().session.active_sequence().unwrap().clone();
+    let placed: Vec<ItemId> = q.video_tracks.iter().flat_map(|t| &t.items).map(|i| i.item).collect();
+    assert_eq!(placed, [ItemId(shown[0])]);
+    assert!(d.app().session.state.project_selection != [ItemId(shown[0])], "a drag is not a click");
+}
+
+#[test]
+fn a_media_clip_is_skimmed_under_the_pointer() {
+    let (mut d, shown) = media_panel();
+    let id = format!("media.item.{}", shown[0]);
+    let at = |d: &mut Driver, fx: f32| {
+        d.ok("ui.move", json!({"id": id, "fx": fx, "fy": 0.5}));
+        d.frames(3);
+        let length = d.app().session.project.item(ItemId(shown[0])).unwrap().duration().0 as f64;
+        let h = d.app().ui.project_panel.hover.expect("the time under the pointer");
+        assert_eq!(h.item, shown[0]);
+        h.time as f64 / length
+    };
+    assert!((at(&mut d, 0.25) - 0.25).abs() < 0.05);
+    // pressing it gives the panel the keys
+    d.click(&id);
+    assert!((at(&mut d, 0.25) - 0.25).abs() < 0.05);
+    d.key("I");
+    assert!((at(&mut d, 0.75) - 0.75).abs() < 0.05);
+    d.key("O");
+    d.frames(2);
+    let it = d.app().session.project.item(ItemId(shown[0])).unwrap().clone();
+    let m = it.as_media().unwrap();
+    assert!(m.mark_in.is_some() && m.mark_out > m.mark_in, "{:?} {:?}", m.mark_in, m.mark_out);
+    assert!(d.has(&format!("{id}.inOut")));
+}

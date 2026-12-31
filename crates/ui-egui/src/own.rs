@@ -7,7 +7,7 @@ use crate::theme::Tokens;
 use crate::widgets::number_drag;
 use egui::{Color32, Id, Rect};
 use nodui_kit_core::reactive::Signal;
-use nodui_kit_core::scene::Color;
+use nodui_kit_core::scene::{Bitmap, Color};
 use nodui_kit_core::view::{self, Scroll, ScrollBarStyle, SliderStyle, View};
 use nodui_kit_egui::Host;
 use std::cell::RefCell;
@@ -25,6 +25,15 @@ const FADED: f32 = 0.4;
 pub(crate) fn color(c: Color32) -> Color {
     let [r, g, b, a] = c.to_srgba_unmultiplied();
     Color::rgba(r, g, b, a)
+}
+
+/// A frame as a picture, over black.
+pub(crate) fn bitmap(img: &crate::frames::Rgba) -> Bitmap {
+    let mut pixels = img.px.clone();
+    for a in pixels.iter_mut().skip(3).step_by(4) {
+        *a = 255;
+    }
+    Bitmap { width: img.w as u32, height: img.h as u32, pixels }
 }
 
 /// The scroll bar of a panel of Nodui's, like those of the others: thin until the pointer is on it.

@@ -200,6 +200,7 @@ pub struct TomaApp {
     /// Frames of the recent projects shown on Home.
     pub(crate) recent_thumbs: recent_thumbs::RecentThumbs,
     pub(crate) looks: panels::color_looks::Looks,
+    pub(crate) clips: panels::clips::Clips,
     pub ui: UiState,
     pub tokens: Tokens,
     pub frames: Arc<FrameServer>,

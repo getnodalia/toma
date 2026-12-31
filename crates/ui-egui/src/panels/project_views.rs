@@ -14,7 +14,7 @@ use crate::icons::{self, Icon};
 use crate::panels::project::{Actions, Hover, Inst, View, commit_rename, font, open_bin, quantize};
 use crate::theme::Tokens;
 
-const OFFLINE: Color32 = Color32::from_rgb(0xe8, 0x5c, 0x5c);
+pub(super) const OFFLINE: Color32 = Color32::from_rgb(0xe8, 0x5c, 0x5c);
 /// Width of the label chip lead-in before the Name column.
 const LEAD: f32 = 26.0;
 
@@ -109,7 +109,7 @@ fn name_room(b: &Badge, name_r: Rect) -> (Rect, bool) {
 
 /// Register the offline badge drawn at `rect`. An Unreadable badge shows on hover why the file
 /// cannot be read, such as "no decoder for Apple Intermediate Codec video" (#3646).
-fn offline_badge(app: &mut TomaApp, ui: &egui::Ui, rect: Rect, pre: &str, id: ItemId, badge: &Badge) {
+pub(super) fn offline_badge(app: &mut TomaApp, ui: &egui::Ui, rect: Rect, pre: &str, id: ItemId, badge: &Badge) {
     app.auto.add(&format!("{pre}.item.{}.offline", id.0), rect, badge.offline_text);
     if let Some(why) = &badge.offline_reason {
         ui.interact(rect, egui::Id::unique((pre, "offline", id.0)), Sense::hover()).on_hover_text(why);
@@ -249,44 +249,55 @@ pub(super) struct ItemInteraction<'a> {
     pub(super) allow_menu: bool,
 }
 
+/// A click on an item: it alone, with the rest of the selection, or up to the anchor in the
+/// `order` they are shown in.
+pub(super) fn select_clicked(app: &mut TomaApp, ui: &egui::Ui, id: ItemId, actions: &mut Actions, order: impl FnOnce(&TomaApp) -> Vec<ItemId>) {
+    let mods = click_modifiers(ui);
+    let order = if mods.shift { order(app) } else { Vec::new() };
+    let anchor = app.ui.project_panel.anchor.map(ItemId);
+    let sel = click_selection(&app.session.state.project_selection, &order, anchor, id, mods.shift, mods.command);
+    // a Shift-click keeps the anchor; a plain or Ctrl/Cmd click sets it
+    if !mods.shift {
+        app.ui.project_panel.anchor = Some(id.0);
+    }
+    app.ui.project_panel.selected_bin = None;
+    actions.push(("project.select".into(), json!({"items": sel.iter().map(|i| i.0).collect::<Vec<_>>()})));
+}
+
+/// A double click on an item: open it where it is looked at.
+pub(super) fn open_clicked(id: ItemId, kind: &ItemKind, actions: &mut Actions) {
+    let matte = matches!(kind, ItemKind::Media(m) if matches!(m.media, toma_engine::project::MediaRef::Generator(toma_media::Generator::ColorMatte { .. })));
+    if matte {
+        // like Premiere: double-clicking a Color Matte opens its color picker
+        actions.push(("project.select".into(), json!({"items": [id.0]})));
+        actions.push(("project.matteColor".into(), json!({})));
+    } else {
+        let cmd = if matches!(kind, ItemKind::Sequence(_)) { "sequence.open" } else { "source.open" };
+        actions.push((cmd.into(), json!({"item": id.0})));
+    }
+}
+
 pub(super) fn item_interactions(app: &mut TomaApp, ui: &egui::Ui, actions: &mut Actions, interaction: ItemInteraction<'_>) {
     let ItemInteraction { view: v, response: resp, item: id, kind, allow_drag: drag, allow_menu: menu } = interaction;
     if resp.clicked() {
-        let mods = click_modifiers(ui);
-        let order = if mods.shift { items_in_view(app, v, &app.ui.project_search.to_ascii_lowercase()) } else { Vec::new() };
-        let anchor = app.ui.project_panel.anchor.map(ItemId);
-        let sel = click_selection(&app.session.state.project_selection, &order, anchor, id, mods.shift, mods.command);
-        // a Shift-click keeps the anchor; a plain or Ctrl/Cmd click sets it
-        if !mods.shift {
-            app.ui.project_panel.anchor = Some(id.0);
-        }
-        app.ui.project_panel.selected_bin = None;
-        actions.push(("project.select".into(), json!({"items": sel.iter().map(|i| i.0).collect::<Vec<_>>()})));
+        select_clicked(app, ui, id, actions, |app| items_in_view(app, v, &app.ui.project_search.to_ascii_lowercase()));
     }
     if resp.double_clicked() {
-        let matte =
-            matches!(kind, ItemKind::Media(m) if matches!(m.media, toma_engine::project::MediaRef::Generator(toma_media::Generator::ColorMatte { .. })));
-        if matte {
-            // like Premiere: double-clicking a Color Matte opens its color picker
-            actions.push(("project.select".into(), json!({"items": [id.0]})));
-            actions.push(("project.matteColor".into(), json!({})));
-        } else {
-            let cmd = if matches!(kind, ItemKind::Sequence(_)) { "sequence.open" } else { "source.open" };
-            actions.push((cmd.into(), json!({"item": id.0})));
-        }
+        open_clicked(id, kind, actions);
     }
     if drag && resp.drag_started_by(egui::PointerButton::Primary) {
         crate::panels::start_drag_item(ui, id);
     }
     if menu {
-        resp.context_menu(|ui| item_menu(app, ui, id, kind, actions));
+        resp.context_menu(|ui| item_menu(app, ui, &v.prefix, id, kind, actions));
     }
 }
 
-fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, id: ItemId, kind: &ItemKind, actions: &mut Actions) {
+/// The menu of an item in the panel `pre` names, where it is renamed.
+pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: ItemId, kind: &ItemKind, actions: &mut Actions) {
     let sel = || json!({"items": [id.0]});
     if ui.button(tl!("Rename")).clicked() {
-        actions.push(("projectPanel.rename".into(), json!({"item": id.0})));
+        actions.push(("projectPanel.rename".into(), json!({"item": id.0, "panel": pre})));
         ui.close();
     }
     if ui.button(tl!("Open in Source Monitor")).clicked() {
@@ -484,7 +495,7 @@ fn accept_view_drop(app: &TomaApp, ui: &egui::Ui, r: Rect, v: &View, actions: &m
 }
 
 /// The inline rename field at `r`; true while it is shown.
-fn rename_field(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, item: Option<u64>, bin: Option<u64>, pre: &str) -> bool {
+pub(super) fn rename_field(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, item: Option<u64>, bin: Option<u64>, pre: &str) -> bool {
     let Some(rn) = app.ui.project_panel.rename.clone() else { return false };
     if rn.item != item || rn.bin != bin || item.is_none() && bin.is_none() || (!rn.panel.is_empty() && rn.panel != pre) {
         return false;
@@ -999,15 +1010,14 @@ pub(super) fn card(
         let x = th.min.x + th.width() * (ht.0 as f32 / dur.0 as f32);
         ui.painter().line_segment([pos2(x, th.min.y), pos2(x, th.max.y)], Stroke::new(1.0, Color32::from_rgb(0x5a, 0x9b, 0xf0)));
     }
-    // video / audio badges; the Media panel keeps its thumbnails clean
-    let plain = pre == "media";
+    // video / audio badges
     let mut bx = th.max.x - 4.0;
     for (has, icon) in [
         (it.has_audio(), Icon::Audio),
         (it.has_video() && !matches!(it.kind, ItemKind::Sequence(_)), Icon::Film),
         (matches!(it.kind, ItemKind::Sequence(_)), Icon::Sequence),
     ] {
-        if has && !plain {
+        if has {
             let br = Rect::from_min_max(pos2(bx - 15.0, th.max.y - 17.0), pos2(bx, th.max.y - 5.0));
             ui.painter().rect_filled(br, 2.0, Color32::from_black_alpha(160));
             icons::paint(ui.painter(), br.shrink(1.5), icon, Color32::from_rgb(0x8f, 0xb8, 0xf5));
@@ -1040,10 +1050,8 @@ pub(super) fn card(
     }
     let nr = Rect::from_min_max(pos2(th.min.x, th.max.y + 2.0), pos2(th.max.x - dw - 6.0, th.max.y + 20.0));
     if show_name && !rename_field(app, ui, nr, Some(id.0), None, pre) {
-        let indent = if plain { 0.0 } else { 12.0 };
-        if !plain {
-            ui.painter().rect_filled(Rect::from_min_size(pos2(th.min.x, ty - 5.0), vec2(8.0, 10.0)), 1.5, label_color(app, it.label, it.custom_label_color));
-        }
+        let indent = 12.0;
+        ui.painter().rect_filled(Rect::from_min_size(pos2(th.min.x, ty - 5.0), vec2(8.0, 10.0)), 1.5, label_color(app, it.label, it.custom_label_color));
         let g = elided_name(ui, &it.name, Tokens::ui(f - 0.5), if badge.offline { OFFLINE } else { t.text }, nr.max.x - th.min.x - indent);
         let elided = g.elided;
         ui.painter().galley(pos2(th.min.x + indent, ty - g.size().y / 2.0), g, t.text);
@@ -1057,7 +1065,7 @@ pub(super) fn card(
 
 /// A one-line item name cut to `max_width` with a trailing "…"; `elided` says whether it was cut,
 /// so the caller can show the full name on hover.
-fn elided_name(ui: &egui::Ui, name: &str, font: egui::FontId, color: Color32, max_width: f32) -> std::sync::Arc<egui::Galley> {
+pub(super) fn elided_name(ui: &egui::Ui, name: &str, font: egui::FontId, color: Color32, max_width: f32) -> std::sync::Arc<egui::Galley> {
     let mut job = egui::text::LayoutJob::single_section(name.to_owned(), egui::TextFormat::simple(font, color));
     job.wrap.max_width = max_width.max(0.0);
     job.wrap.max_rows = 1;
@@ -1401,7 +1409,7 @@ fn card_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, item: u64, width: f
     ui.separator();
     let kind = app.session.project.item(ItemId(item)).map(|x| x.kind.clone());
     if let Some(kind) = kind {
-        item_menu(app, ui, ItemId(item), &kind, actions);
+        item_menu(app, ui, &v.prefix, ItemId(item), &kind, actions);
     }
 }
 

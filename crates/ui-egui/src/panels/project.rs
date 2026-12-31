@@ -1036,7 +1036,11 @@ fn start_rename(app: &mut TomaApp, params: &Value) -> Result<Value, String> {
         (_, Some(b)) => app.session.project.root.find_bin(BinId(b)).map(|x| x.name.clone()).ok_or("no such bin")?,
         _ => return Err("rename needs an item or a bin".to_string()),
     };
-    let panel = view_of(app, shown_inst(app)).prefix;
+    let panel = match params.get("panel").and_then(Value::as_str) {
+        Some(panel) => panel.to_string(),
+        None if app.ui.focused == crate::dock::PanelKind::Media && item.is_some() => "media".into(),
+        None => view_of(app, shown_inst(app)).prefix,
+    };
     app.ui.project_panel.rename = Some(Rename { item, bin, text, panel });
     Ok(json!({"item": item, "bin": bin}))
 }
