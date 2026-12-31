@@ -18,7 +18,7 @@
 
 use crate::own::Slider;
 use crate::widgets::CenteredDialog as _;
-use egui::{Align2, RichText};
+use egui::RichText;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use toma_project::{FindOp, find::COLUMNS};
@@ -966,65 +966,6 @@ fn run(app: &mut TomaApp, d: &ClipDialogDraft) -> Result<Option<String>, String>
             }
             s.execute(cmd, q).map_err(|e| e.to_string())?;
             Ok(None)
-        }
-    }
-}
-
-/// Search bins in the Project panel's list view: one row per search bin (`project.searchBin.<id>`),
-/// expanded to its live matches. Right-click: Delete.
-pub fn search_bin_rows(
-    app: &mut TomaApp,
-    ui: &mut egui::Ui,
-    row: &mut usize,
-    actions: &mut Vec<(String, Value)>,
-    draw_items: &mut dyn FnMut(&mut TomaApp, &mut egui::Ui, &toma_project::Bin, &mut usize, &mut Vec<(String, Value)>),
-) {
-    let t = app.tokens;
-    for sb in app.session.project.search_bins.clone() {
-        let open = app.ui.expanded_bins.contains(&sb.id.0);
-        let (r, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 22.0), egui::Sense::click());
-        if *row % 2 == 1 {
-            ui.painter().rect_filled(r, 0.0, t.row_alt);
-        }
-        *row += 1;
-        let x = r.min.x + 6.0;
-        crate::icons::paint(
-            ui.painter(),
-            egui::Rect::from_center_size(egui::pos2(x + 5.0, r.center().y), egui::vec2(10.0, 10.0)),
-            if open { crate::icons::Icon::ChevronDown } else { crate::icons::Icon::ChevronRight },
-            t.text_dim,
-        );
-        crate::icons::paint(
-            ui.painter(),
-            egui::Rect::from_center_size(egui::pos2(x + 20.0, r.center().y), egui::vec2(13.0, 13.0)),
-            crate::icons::Icon::Search,
-            t.icon,
-        );
-        let matches = sb.query.find(&app.session.project);
-        ui.painter().text(
-            egui::pos2(x + 32.0, r.center().y),
-            Align2::LEFT_CENTER,
-            format!("{} ({})", sb.name, matches.len()),
-            crate::theme::Tokens::ui(12.0),
-            t.text,
-        );
-        app.auto.add(&format!("project.searchBin.{}", sb.id.0), r.intersect(ui.clip_rect()), &sb.name);
-        if resp.clicked() {
-            if open {
-                app.ui.expanded_bins.retain(|b| *b != sb.id.0);
-            } else {
-                app.ui.expanded_bins.push(sb.id.0);
-            }
-        }
-        resp.context_menu(|ui| {
-            if ui.button(tl!("Delete Search Bin")).clicked() {
-                actions.push(("project.deleteSearchBin".into(), json!({"bin": sb.id.0})));
-                ui.close();
-            }
-        });
-        if open {
-            let bin = toma_project::Bin { id: sb.id, name: sb.name.clone(), children: matches.into_iter().map(toma_project::BinEntry::Item).collect() };
-            draw_items(app, ui, &bin, row, actions);
         }
     }
 }

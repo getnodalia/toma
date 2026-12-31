@@ -985,6 +985,69 @@ fn media_browser_navigation_import_and_columns() {
 }
 
 #[test]
+fn media_browser_fits_in_a_narrow_panel() {
+    // the file types ran past the edge, the view buttons were out of sight and the zoom covered the count
+    let dir = media_dir("narrow");
+    let mut d = Driver::with(Session::default());
+    d.ok("ui.panel.show", json!({"panel": "MediaBrowser"}));
+    d.exec("mediaBrowser.navigate", json!({"path": dir.to_string_lossy()}));
+    d.exec("mediaBrowser.settings", json!({"view": "thumbnails"}));
+    d.frames(3);
+    d.wait_for("mediaBrowser.entry.b-roll.wav");
+    let panel = d.rect("panel.MediaBrowser");
+    assert!(panel[2] < 560.0, "the test needs a narrow panel, not one {} wide", panel[2]);
+    for id in ["path", "fileTypes", "view.list", "view.thumbnails", "count", "thumbnailSize"] {
+        let r = d.rect(&format!("mediaBrowser.{id}"));
+        assert!(r[0] >= panel[0] && r[0] + r[2] <= panel[0] + panel[2], "{id} at {r:?} in {panel:?}");
+    }
+    let (types, list) = (d.rect("mediaBrowser.fileTypes"), d.rect("mediaBrowser.view.list"));
+    assert!(types[0] + types[2] <= list[0], "file types {types:?}, list button {list:?}");
+    let (count, zoom) = (d.rect("mediaBrowser.count"), d.rect("mediaBrowser.thumbnailSize"));
+    assert!(count[0] + count[2] <= zoom[0], "count {count:?}, zoom {zoom:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn media_browser_rows_select_open_and_let_go() {
+    let dir = media_dir("rows");
+    let d0 = dir.to_string_lossy().to_string();
+    let (tx, rx) = channel();
+    let app = TomaApp::new(Session::default()).with_control(rx);
+    // short steps, so that the two clicks of a double one come close enough
+    let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_step_dt(1.0 / 60.0).with_max_steps(10_000).build_eframe(move |_cc| app);
+    let mut d = Driver { harness, tx, snapshots: None };
+    d.frames(4);
+    d.exec("mediaBrowser.favorite", json!({"path": d0}));
+    d.ok("ui.panel.show", json!({"panel": "MediaBrowser"}));
+    d.ok("ui.menu.invoke", json!({"id": "window.maximizeFrame"}));
+    d.exec("mediaBrowser.navigate", json!({"path": d0}));
+    d.frames(3);
+    d.wait_for("mediaBrowser.entry.b-roll.wav");
+    d.click("mediaBrowser.entry.b-roll.wav");
+    assert_eq!(d.app().session.browser.selection.len(), 1);
+    // a click under the last row leaves nothing selected
+    let last = d.rect("mediaBrowser.entry.b-roll.wav");
+    d.ok("ui.click", json!({"x": last[0] + 60.0, "y": last[1] + last[3] * 6.0}));
+    d.frames(2);
+    assert!(d.app().session.browser.selection.is_empty());
+    // the arrow of a folder at the left opens it there, and its name goes to it
+    let name = dir.file_name().unwrap().to_string_lossy().to_string();
+    let folder = d.rect(&format!("mediaBrowser.tree.favorites.{name}"));
+    d.ok("ui.click", json!({"x": folder[0] + 11.0, "y": folder[1] + folder[3] / 2.0}));
+    let inside = format!("mediaBrowser.tree.dir.{d0}/Selects");
+    d.wait_for(&inside);
+    assert!(d.has("mediaBrowser.entry.b-roll.wav"), "opening a folder at the left does not go to it");
+    d.click(&inside);
+    d.wait_for("mediaBrowser.entry.pick.wav");
+    // twice on a folder of the list goes into it
+    d.click("mediaBrowser.up");
+    d.wait_for("mediaBrowser.entry.Selects");
+    d.ok("ui.click", json!({"id": "mediaBrowser.entry.Selects", "count": 2}));
+    d.wait_for("mediaBrowser.entry.pick.wav");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn media_browser_list_columns_resize_by_their_right_edge() {
     let dir = media_dir("resize");
     let prefs_path = dir.join("preferences.json");

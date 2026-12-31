@@ -2,7 +2,10 @@
 //! effects) is carried in egui temp data so the timeline/monitors can accept drops.
 
 pub mod audio_fx_editor;
+pub(crate) mod browser_cards;
+pub(crate) mod browser_list;
 pub mod caption_export;
+mod cards;
 pub mod clip_dialogs;
 pub mod clip_mismatch;
 pub mod clips;
@@ -23,6 +26,7 @@ pub mod icon_view;
 pub mod import_mode;
 pub mod interchange_export;
 pub mod keyboard;
+pub(crate) mod list_view;
 pub mod lumetri;
 pub mod masks;
 pub mod media_browser;
@@ -44,6 +48,7 @@ pub mod project_dialogs;
 pub mod project_views;
 pub mod reference;
 pub mod remix;
+mod rows;
 pub mod scopes;
 pub mod sequence_settings;
 pub mod settings;

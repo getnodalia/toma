@@ -469,7 +469,7 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(content).id_salt((&pre, "content")));
     cui.set_clip_rect(content.intersect(ui.clip_rect()));
     match v.mode {
-        ViewMode::List => crate::panels::project_views::list_view(app, &mut cui, content, v, &filter, actions),
+        ViewMode::List => super::list_view::show(app, &mut cui, content, v, &filter, actions),
         ViewMode::Icon => crate::panels::icon_view::show(app, &mut cui, content, v, &filter, actions),
         ViewMode::Freeform => crate::panels::project_views::freeform_view(app, &mut cui, content, v, &filter, actions),
     }

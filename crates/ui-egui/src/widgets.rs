@@ -573,7 +573,8 @@ pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::
     // No outline: the fill, a shade off the panel, shows the control; hovering changes the shade.
     let resp = ui.interact(rect, id, Sense::click());
     ui.painter().rect_filled(rect, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
-    ui.painter().text(pos2(rect.min.x + 9.0, rect.center().y), Align2::LEFT_CENTER, text, Tokens::ui(12.0), t.text);
+    let words = crate::panels::project_views::elided_name(ui, text, Tokens::ui(12.0), t.text, (rect.width() - 29.0).max(0.0));
+    ui.painter().galley(pos2(rect.min.x + 9.0, rect.center().y - words.size().y / 2.0), words, t.text);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.max.x - 11.0, rect.center().y), vec2(9.0, 9.0)), Icon::ChevronDown, t.text_dim);
     resp
 }

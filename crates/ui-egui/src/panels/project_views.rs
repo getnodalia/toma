@@ -15,8 +15,6 @@ use crate::panels::project::{Actions, Inst, View, commit_rename, font, open_bin,
 use crate::theme::Tokens;
 
 pub(super) const OFFLINE: Color32 = Color32::from_rgb(0xe8, 0x5c, 0x5c);
-/// Width of the label chip lead-in before the Name column.
-const LEAD: f32 = 26.0;
 
 pub fn item_icon(k: &ItemKind) -> Icon {
     match k {
@@ -72,7 +70,7 @@ pub fn media_badge(app: &TomaApp, it: &toma_project::ProjectItem) -> Badge {
 }
 
 /// Paint the List view's offline icon and proxy chip from `at`, and register the offline badge.
-fn paint_badges(app: &mut TomaApp, ui: &egui::Ui, b: &Badge, at: egui::Pos2, pre: &str, id: ItemId) {
+pub(super) fn paint_badges(app: &mut TomaApp, ui: &egui::Ui, b: &Badge, at: egui::Pos2, pre: &str, id: ItemId) {
     let t = app.tokens;
     let mut x = at.x;
     if b.offline {
@@ -93,7 +91,7 @@ fn paint_badges(app: &mut TomaApp, ui: &egui::Ui, b: &Badge, at: egui::Pos2, pre
 /// 16 px, as [`paint_badges`] draws them) keep their room at the column's end and a long name is cut
 /// short before them, so the name never hides an Unreadable badge and its reason. Only a column too
 /// narrow for the badges leaves them out.
-fn name_room(b: &Badge, name_r: Rect) -> (Rect, bool) {
+pub(super) fn name_room(b: &Badge, name_r: Rect) -> (Rect, bool) {
     let mut w = 6.0;
     if b.offline {
         w += 18.0;
@@ -116,7 +114,7 @@ pub(super) fn offline_badge(app: &mut TomaApp, ui: &egui::Ui, rect: Rect, pre: &
     }
 }
 
-fn matches_filter(app: &TomaApp, id: ItemId, filter: &str) -> bool {
+pub(super) fn matches_filter(app: &TomaApp, id: ItemId, filter: &str) -> bool {
     app.session.project.item(id).is_some_and(|i| pp::listed(&app.session.project, i) && name_matches(&i.name, filter))
 }
 
@@ -570,143 +568,6 @@ pub(super) fn slow_click_rename(app: &mut TomaApp, ui: &egui::Ui, clicked: Optio
 
 // ------------------------------------------------------------------------------------ list view
 
-struct ListCtx {
-    cols: Vec<pp::Column>,
-    row_h: f32,
-    font: f32,
-    thumbs: bool,
-    width: f32,
-}
-
-pub fn list_view(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, filter: &str, actions: &mut Actions) {
-    let t = app.tokens;
-    let f = font(app);
-    let thumbs = app.session.prefs.project_panel.thumbnails;
-    let mut cols = app.session.prefs.project_panel.view.columns.clone();
-    if let Some((name, w)) = &app.ui.project_panel.column_drag
-        && let Some(c) = cols.iter_mut().find(|c| c.name == *name)
-    {
-        c.width = *w;
-    }
-    let row_h = if thumbs { list_thumb_row_height(v.icon_size, f) } else { (f * 2.0).max(22.0) };
-    // a zoomed thumbnail keeps room for the name beside it: the Name column is drawn wide enough
-    // (its saved width is unchanged)
-    if thumbs && let Some(name) = cols.first_mut() {
-        name.width = name.width.max(list_name_width(row_h));
-    }
-    let width = LEAD + cols.iter().map(|c| c.width).sum::<f32>() + 8.0;
-    let lc = ListCtx { row_h, font: f, thumbs, width: width.max(rect.width()), cols };
-    let header_h = (f * 1.8).max(20.0);
-    let body = Rect::from_min_max(pos2(rect.min.x, rect.min.y + header_h), rect.max);
-    let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(body).id_salt((&v.prefix, "list-body")));
-    bui.set_clip_rect(body.intersect(ui.clip_rect()));
-    let root = app.session.project.root.find_bin(v.bin).cloned().unwrap_or_default();
-    let out = egui::ScrollArea::both().id_salt((&v.prefix, "list-scroll")).auto_shrink([false, false]).show(&mut bui, |ui| {
-        ui.set_min_width(lc.width);
-        let bg = background(ui, v);
-        let mut row = 0usize;
-        list_bin(app, ui, &root, 0, filter, &mut row, actions, v, &lc);
-        if v.inst == Inst::Main && v.bin == app.session.project.root.id {
-            let mut draw = |app: &mut TomaApp, ui: &mut egui::Ui, bin: &Bin, row: &mut usize, actions: &mut Actions| {
-                list_bin(app, ui, bin, 1, "", row, actions, v, &lc);
-            };
-            crate::panels::menu_dialogs::search_bin_rows(app, ui, &mut row, actions, &mut draw);
-        }
-        empty_space(app, ui, v, &bg, actions);
-    });
-    // pinned header, scrolled horizontally with the rows
-    let hr = Rect::from_min_size(rect.min, vec2(rect.width(), header_h));
-    let hp = ui.painter().with_clip_rect(hr.intersect(ui.clip_rect()));
-    hp.rect_filled(hr, 0.0, t.panel_bg);
-    hp.line_segment([hr.left_bottom(), hr.right_bottom()], Stroke::new(1.0, t.separator));
-    let mut x = rect.min.x + LEAD - out.state.clamped_offset().x;
-    let sort = app.session.prefs.project_panel.view.sort.clone();
-    for c in &lc.cols {
-        let cr = Rect::from_min_size(pos2(x, hr.min.y), vec2(c.width, header_h));
-        let vis = cr.intersect(hr);
-        if vis.width() > 1.0 {
-            let id = egui::Id::unique((&v.prefix, "col", &c.name));
-            let resp = ui.interact(vis, id, Sense::click()).on_hover_text(crate::i18n::t(&c.name));
-            app.auto.add(&format!("{}.list.header.{}", v.prefix, c.name), vis, &c.name);
-            if resp.hovered() {
-                hp.rect_filled(cr, 0.0, t.hover);
-            }
-            let g = hp.layout_no_wrap(crate::i18n::t(&c.name).to_string(), Tokens::ui(f - 0.5), t.text_dim);
-            // The sort arrow sits in the right of the header. Leave it a gap so it does not cover the name (#1295).
-            let arrow = if sort.column == c.name { 14.0 } else { 0.0 };
-            let label = cr.shrink2(vec2(4.0, 0.0));
-            let label = egui::Rect::from_min_max(label.min, pos2((label.max.x - arrow).max(label.min.x), label.max.y)).intersect(hr);
-            hp.with_clip_rect(label).galley(pos2(cr.min.x + 6.0, cr.center().y - g.size().y / 2.0), g, t.text_dim);
-            if sort.column == c.name {
-                let ax = cr.max.x - 8.0;
-                let (a, b) = if sort.descending { (cr.center().y + 4.0, cr.center().y - 4.0) } else { (cr.center().y - 4.0, cr.center().y + 4.0) };
-                hp.line_segment([pos2(ax, b), pos2(ax, a)], Stroke::new(1.3, t.text_dim));
-                hp.line_segment([pos2(ax - 3.0, a + (b - a).signum() * 3.0), pos2(ax, a)], Stroke::new(1.3, t.text_dim));
-                hp.line_segment([pos2(ax + 3.0, a + (b - a).signum() * 3.0), pos2(ax, a)], Stroke::new(1.3, t.text_dim));
-            }
-            if resp.clicked() {
-                actions.push(("project.sort".into(), json!({"column": c.name})));
-            }
-            resp.context_menu(|ui| {
-                if ui.button(tl!("Metadata Display…")).clicked() {
-                    actions.push(("projectPanel.metadataDisplay".into(), json!({})));
-                    ui.close();
-                }
-            });
-        }
-        // resize handle on the column's right edge
-        let hr2 = Rect::from_center_size(pos2(cr.max.x, hr.center().y), vec2(8.0, header_h));
-        let visible = hr2.intersects(hr);
-        // a handle dragged past the header's end stays registered, or its release would be missed
-        let dragging = app.ui.project_panel.column_drag.as_ref().is_some_and(|(d, _)| *d == c.name);
-        if visible || dragging {
-            let id = egui::Id::unique((&v.prefix, "colsize", &c.name));
-            let resp = ui.interact(if visible { hr2.intersect(hr) } else { hr2 }, id, Sense::drag()).on_hover_cursor(egui::CursorIcon::ResizeColumn);
-            if visible {
-                app.auto.add(&format!("{}.list.resize.{}", v.prefix, c.name), hr2.intersect(hr), "Resize column");
-                hp.line_segment([pos2(cr.max.x, hr.min.y + 4.0), pos2(cr.max.x, hr.max.y - 4.0)], Stroke::new(1.0, t.separator));
-            }
-            // the width lives in UI state while dragging: had the drag changed the preferences
-            // already, the command would see nothing new and not write preferences.json
-            if resp.dragged_by(egui::PointerButton::Primary) {
-                app.ui.project_panel.column_drag = Some((c.name.clone(), (c.width + resp.drag_delta().x).clamp(30.0, 800.0)));
-            }
-            if resp.drag_stopped_by(egui::PointerButton::Primary) {
-                let w = app.ui.project_panel.column_drag.take().filter(|(d, _)| *d == c.name).map_or(c.width, |(_, w)| w);
-                actions.push(("project.columns.resize".into(), json!({"column": c.name, "width": w})));
-            }
-        }
-        x += c.width;
-    }
-}
-
-/// The List / Icon view background, under the rows and cards (call it before drawing them, so they
-/// sit on top). Starts the frame's [`note_hit`] list.
-fn background(ui: &egui::Ui, v: &View) -> egui::Response {
-    ui.data_mut(|d| d.remove::<Vec<(u64, Rect)>>(hits_id(v)));
-    ui.interact(ui.clip_rect(), egui::Id::unique((&v.prefix, "background")), Sense::click_and_drag())
-}
-
-/// Empty space under the rows / cards, and the gaps between them (`bg`): click deselects,
-/// double-click imports, right-click menu, drag selects with a marquee.
-fn empty_space(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bg: &egui::Response, actions: &mut Actions) {
-    let rest = ui.available_rect_before_wrap();
-    let r = Rect::from_min_size(rest.min, vec2(rest.width(), rest.height().max(40.0)));
-    ui.allocate_rect(r, Sense::hover());
-    app.auto.add(&format!("{}.empty", v.prefix), r.intersect(ui.clip_rect()), "Empty area");
-    marquee(app, ui, v, &Empty { response: bg, free: true }, ui.max_rect().min, actions);
-    accept_view_drop(app, ui, r, v, actions);
-    if bg.clicked() {
-        app.ui.project_panel.selected_bin = None;
-        actions.push(("project.select".into(), json!({"items": []})));
-    }
-    if bg.double_clicked() {
-        actions.push(("file.import".into(), json!({})));
-    }
-    let bin = (v.bin != app.session.project.root.id).then_some(v.bin.0);
-    bg.context_menu(|ui| background_menu(app, ui, v, bin, actions));
-}
-
 /// Reveal in Project: scroll the revealed item's Name cell (List) or card (`r`, drawn this frame
 /// inside the view's scroll area) into view, once. Only as far as needed: a row already on show
 /// stays put.
@@ -800,139 +661,8 @@ pub(super) fn background_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bi
     ui.menu_button(tl!("New Item"), |ui| crate::panels::project::new_item_menu(app, ui, &v.prefix, new_bin, actions));
 }
 
-#[allow(clippy::too_many_arguments)]
-fn list_bin(app: &mut TomaApp, ui: &mut egui::Ui, bin: &Bin, depth: usize, filter: &str, row: &mut usize, actions: &mut Actions, v: &View, lc: &ListCtx) {
-    let t = app.tokens;
-    let (bins, items) = pp::bin_children(&app.session.project, bin, &app.session.prefs.project_panel.view.sort);
-    for bid in bins {
-        let Some(b) = app.session.project.root.find_bin(bid).cloned() else { continue };
-        let open = app.ui.expanded_bins.contains(&b.id.0) || !filter.is_empty();
-        let (r, resp) = ui.allocate_exact_size(vec2(lc.width, lc.row_h), Sense::click_and_drag());
-        let selected = app.ui.project_panel.selected_bin == Some(b.id.0);
-        if selected {
-            ui.painter().rect_filled(r, 0.0, t.row_selected);
-        } else if *row % 2 == 1 {
-            ui.painter().rect_filled(r, 0.0, t.row_alt);
-        }
-        *row += 1;
-        let x = r.min.x + LEAD + depth as f32 * 14.0;
-        let tri = Rect::from_center_size(pos2(x + 5.0, r.center().y), vec2(14.0, 14.0));
-        icons::paint(ui.painter(), tri.shrink(2.0), if open { Icon::ChevronDown } else { Icon::ChevronRight }, t.text_dim);
-        icons::paint(ui.painter(), Rect::from_center_size(pos2(x + 20.0, r.center().y), vec2(14.0, 14.0)), Icon::Folder, app.tokens.hot_text);
-        let name_r = Rect::from_min_max(pos2(x + 30.0, r.min.y + 2.0), pos2((r.min.x + LEAD + lc.cols[0].width - 4.0).max(x + 80.0), r.max.y - 2.0));
-        if !rename_field(app, ui, name_r, None, Some(b.id.0), &v.prefix) {
-            ui.painter().with_clip_rect(name_r).text(pos2(name_r.min.x + 2.0, r.center().y), Align2::LEFT_CENTER, &b.name, Tokens::ui(lc.font), t.text);
-        }
-        app.auto.add(&format!("{}.bin.{}", v.prefix, b.id.0), r.intersect(ui.clip_rect()), &b.name);
-        app.auto.add(&format!("{}.bin.{}.toggle", v.prefix, b.id.0), tri, "Expand");
-        accept_bin_drop(app, ui, r, b.id.0, actions);
-        if resp.drag_started_by(egui::PointerButton::Primary) {
-            crate::panels::start_drag_bin(ui, b.id.0);
-        }
-        if resp.clicked() {
-            let on_tri = resp.interact_pointer_pos().is_some_and(|p| p.x < x + 12.0);
-            if on_tri || app.ui.project_panel.selected_bin == Some(b.id.0) && !resp.double_clicked() {
-                if open {
-                    app.ui.expanded_bins.retain(|x| *x != b.id.0);
-                } else {
-                    app.ui.expanded_bins.push(b.id.0);
-                }
-            }
-            app.ui.project_panel.selected_bin = Some(b.id.0);
-            actions.push(("project.select".into(), json!({"items": []})));
-        }
-        if resp.double_clicked() {
-            let mods = click_modifiers(ui);
-            if let Err(e) = open_bin(app, v.inst, b.id.0, None, mods) {
-                app.ui.status = e;
-            }
-        }
-        resp.context_menu(|ui| bin_menu(app, ui, v, b.id.0, actions));
-        if open {
-            list_bin(app, ui, &b, depth + 1, filter, row, actions, v, lc);
-        }
-    }
-    for id in items {
-        if !matches_filter(app, id, filter) {
-            continue;
-        }
-        let Some(it) = app.session.project.item(id).cloned() else { continue };
-        let (r, resp) = ui.allocate_exact_size(vec2(lc.width, lc.row_h), Sense::click_and_drag());
-        note_hit(ui, v, id, r);
-        let name_w = lc.cols.first().map(|c| c.width).unwrap_or(200.0);
-        // The Name cell, not the whole row: a row as wide as the view would leave the list scrolled
-        // sideways past the name.
-        scroll_to_revealed(app, ui, v, id, Rect::from_min_max(r.min, pos2(r.min.x + LEAD + name_w, r.max.y)));
-        let selected = app.session.state.project_selection.contains(&id);
-        if selected {
-            ui.painter().rect_filled(r, 0.0, t.row_selected);
-            ui.painter().rect_stroke(r, 0.0, Stroke::new(1.0, t.accent), StrokeKind::Inside);
-        } else if *row % 2 == 1 {
-            ui.painter().rect_filled(r, 0.0, t.row_alt);
-        }
-        *row += 1;
-        // label chip
-        let chip = Rect::from_center_size(pos2(r.min.x + 13.0, r.center().y), vec2(12.0, 12.0));
-        ui.painter().rect_filled(chip, 2.5, label_color(app, it.label, it.custom_label_color));
-        app.auto.add(&format!("{}.item.{}.label", v.prefix, id.0), chip, &it.label_value());
-        let mut x = r.min.x + LEAD;
-        let nx = x + depth as f32 * 14.0 + 14.0;
-        let mut icon_x = nx;
-        if lc.thumbs {
-            let th = Rect::from_min_size(pos2(nx, r.min.y + 3.0), vec2((lc.row_h - 6.0) * 16.0 / 9.0, lc.row_h - 6.0));
-            thumb(app, ui, th, &it, None);
-            icon_x = th.max.x + 4.0;
-        }
-        icons::paint(ui.painter(), Rect::from_center_size(pos2(icon_x + 7.0, r.center().y), vec2(14.0, 14.0)), item_icon(&it.kind), t.icon);
-        let name_r = Rect::from_min_max(pos2(icon_x + 18.0, r.min.y + 2.0), pos2(x + name_w - 4.0, r.max.y - 2.0));
-        let badge = media_badge(app, &it);
-        if !rename_field(app, ui, name_r, Some(id.0), None, &v.prefix) {
-            let (text_r, badges) = name_room(&badge, name_r);
-            // a name cut short ends in "…" and shows in full on hover, as on the cards
-            let color = if badge.offline { OFFLINE } else { t.text };
-            let g = elided_name(ui, &it.name, Tokens::ui(lc.font), color, text_r.max.x - name_r.min.x - 2.0);
-            let elided = g.elided;
-            let at = pos2(name_r.min.x + 2.0, r.center().y - g.size().y / 2.0);
-            let end = at.x + g.size().x;
-            ui.painter().with_clip_rect(text_r).galley(at, g, color);
-            if elided && ui.rect_contains_pointer(text_r) {
-                resp.clone().on_hover_text(&it.name);
-            }
-            if badges {
-                paint_badges(app, ui, &badge, pos2(end.min(text_r.max.x) + 6.0, r.center().y), &v.prefix, id);
-            }
-        }
-        x += name_w;
-        for c in lc.cols.iter().skip(1) {
-            let cr = Rect::from_min_size(pos2(x, r.min.y), vec2(c.width, r.height()));
-            let p = ui.painter().with_clip_rect(cr.shrink2(vec2(2.0, 0.0)).intersect(ui.clip_rect()));
-            if c.name == "Label" {
-                p.rect_filled(
-                    Rect::from_center_size(pos2(cr.min.x + 12.0, cr.center().y), vec2(10.0, 10.0)),
-                    2.0,
-                    label_color(app, it.label, it.custom_label_color),
-                );
-                p.text(pos2(cr.min.x + 22.0, cr.center().y), Align2::LEFT_CENTER, crate::i18n::t(&it.label_value()), Tokens::ui(lc.font - 0.5), t.text_dim);
-            } else {
-                let (text, _) = pp::cell(&app.session.project, &it, &c.name);
-                let text = if c.name == "Media Type" { crate::i18n::t(&text).to_string() } else { text };
-                p.text(pos2(cr.min.x + 6.0, cr.center().y), Align2::LEFT_CENTER, text, Tokens::ui(lc.font - 0.5), t.text_dim);
-            }
-            x += c.width;
-        }
-        app.auto.add(&format!("{}.item.{}", v.prefix, id.0), r.intersect(ui.clip_rect()), &it.name);
-        if selected {
-            app.auto.add(&format!("{}.item.{}.selected", v.prefix, id.0), r.intersect(ui.clip_rect()), "Selected");
-        }
-        let on_name = resp.interact_pointer_pos().is_some_and(|p| name_r.contains(p));
-        let clicked = resp.clicked().then(|| (on_name, if resp.double_clicked() { 2 } else { 1 }));
-        slow_click_rename(app, ui, clicked, id, selected);
-        item_interactions(app, ui, actions, ItemInteraction { view: v, response: &resp, item: id, kind: &it.kind, allow_drag: true, allow_menu: true });
-    }
-}
-
 /// An item's thumbnail at `t` (None: the poster frame or a third in) fitted into `r`.
-fn thumb(app: &mut TomaApp, ui: &egui::Ui, r: Rect, it: &toma_project::ProjectItem, at: Option<Tick>) {
+pub(super) fn thumb(app: &mut TomaApp, ui: &egui::Ui, r: Rect, it: &toma_project::ProjectItem, at: Option<Tick>) {
     let radius = 10.0_f32.min(r.height() / 5.0);
     ui.painter().rect_filled(r, radius, Color32::from_rgb(12, 12, 12));
     let tt = at.or_else(|| toma_engine::keyboard::poster_frame(it)).unwrap_or(Tick(it.duration().0 * 3 / 10));
@@ -1064,7 +794,7 @@ pub(super) fn card(
 
 /// A one-line item name cut to `max_width` with a trailing "…"; `elided` says whether it was cut,
 /// so the caller can show the full name on hover.
-pub(super) fn elided_name(ui: &egui::Ui, name: &str, font: egui::FontId, color: Color32, max_width: f32) -> std::sync::Arc<egui::Galley> {
+pub(crate) fn elided_name(ui: &egui::Ui, name: &str, font: egui::FontId, color: Color32, max_width: f32) -> std::sync::Arc<egui::Galley> {
     let mut job = egui::text::LayoutJob::single_section(name.to_owned(), egui::TextFormat::simple(font, color));
     job.wrap.max_width = max_width.max(0.0);
     job.wrap.max_rows = 1;
@@ -1236,14 +966,14 @@ pub(crate) fn freeform_zoom(icon_size: f32) -> f32 {
 
 /// The List view row height with thumbnails for the footer's Zoom: the thumbnail follows it
 /// (#3774), never smaller than a row without one.
-fn list_thumb_row_height(icon_size: f32, font: f32) -> f32 {
+pub(super) fn list_thumb_row_height(icon_size: f32, font: f32) -> f32 {
     let plain = (font * 2.0).max(22.0);
     if icon_size.is_finite() { (icon_size * 0.4).max(plain) } else { (font * 3.6).max(44.0) }
 }
 
 /// The narrowest Name column that shows a row's thumbnail and still 120 points of its name, for
 /// items one bin deep (the row draws the thumbnail 16:9 at the row height less 6).
-fn list_name_width(row_h: f32) -> f32 {
+pub(super) fn list_name_width(row_h: f32) -> f32 {
     (row_h - 6.0).max(0.0) * 16.0 / 9.0 + 14.0 * 2.0 + 18.0 + 120.0
 }
 
