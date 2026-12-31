@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Selectați clipuri audio pentru a le edita aici
 	Multiple Clips Selected	Mai multe clipuri selectate
 	The selected clips have different audio types. Assign one type to edit them together.	Clipurile selectate au tipuri audio diferite. Atribuiți un singur tip pentru a le edita împreună.
-	Assign an audio type to the selection:	Atribuiți un tip audio selecției:
 	Clear Audio Type	Șterge tipul audio
 	Preset:	Presetare:
 	(Custom)	(Personalizat)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	niciun adaptor GPU: se folosește compozitorul CPU
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Proiect Toma
-	{name} Selection.toma	Selecția {name}.toma
+	{name} Selection.tom	Selecția {name}.tom
 	{name} (Simplified)	{name} (simplificat)
 	Find in:	Caută în:
 	Find:	Caută:
@@ -3852,3 +3851,16 @@
 	Assistant	Asistent
 	Assistant…	Asistent…
 	The assistant is not available here.	Asistentul nu este disponibil aici.
+	Deliver	Livrare
+	What are we cutting?	Ce montăm?
+	Start from scratch	Începe de la zero
+	A project from disk	Un proiect de pe disc
+	To try Toma	Ca să încerci Toma
+	Drop files or folders anywhere in the window.	Trageți fișiere sau dosare oriunde în fereastră.
+	High Quality	Calitate înaltă
+	For Sharing	Pentru distribuire
+	All settings	Toate setările
+	Looks	Aspecte
+	Color Wheels	Roți de culoare
+	Original	Original
+	What is this clip?	Ce este acest clip?

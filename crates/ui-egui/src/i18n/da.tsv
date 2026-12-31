@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Vælg lydklip for at redigere dem her
 	Multiple Clips Selected	Flere klip valgt
 	The selected clips have different audio types. Assign one type to edit them together.	De valgte klip har forskellige lydtyper. Tildel én type for at redigere dem sammen.
-	Assign an audio type to the selection:	Tildel markeringen en lydtype:
 	Clear Audio Type	Ryd lydtype
 	Preset:	Forudindstilling:
 	(Custom)	(Brugerdefineret)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	ingen GPU-adapter: CPU-sammensætteren bruges
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma-projekt
-	{name} Selection.toma	{name} Markering.toma
+	{name} Selection.tom	{name} Markering.tom
 	{name} (Simplified)	{name} (forenklet)
 	Find in:	Find i:
 	Find:	Find:
@@ -3852,3 +3851,16 @@
 	Assistant	Assistent
 	Assistant…	Assistent…
 	The assistant is not available here.	Assistenten er ikke tilgængelig her.
+	Deliver	Levering
+	What are we cutting?	Hvad skal vi klippe?
+	Start from scratch	Start fra bunden
+	A project from disk	Et projekt fra disken
+	To try Toma	Til at prøve Toma
+	Drop files or folders anywhere in the window.	Slip filer eller mapper hvor som helst i vinduet.
+	High Quality	Høj kvalitet
+	For Sharing	Til deling
+	All settings	Alle indstillinger
+	Looks	Looks
+	Color Wheels	Farvehjul
+	Original	Original
+	What is this clip?	Hvad er dette klip?

@@ -855,7 +855,6 @@
 	Select audio clips to edit them here	Burada düzenlemek için ses kliplerini seçin
 	Multiple Clips Selected	Birden Çok Klip Seçildi
 	The selected clips have different audio types. Assign one type to edit them together.	Seçilen kliplerin ses türleri farklı. Birlikte düzenlemek için tek bir tür atayın.
-	Assign an audio type to the selection:	Seçime bir ses türü atayın:
 	Clear Audio Type	Ses Türünü Temizle
 	Preset:	Önayar:
 	(Custom)	(Özel)
@@ -2748,7 +2747,7 @@
 	no GPU adapter: the CPU compositor is used	GPU bağdaştırıcısı yok: CPU kompozitörü kullanılıyor
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma Projesi
-	{name} Selection.toma	{name} Seçim.toma
+	{name} Selection.tom	{name} Seçim.tom
 	{name} (Simplified)	{name} (Basitleştirilmiş)
 	Find in:	Şurada bul:
 	Find:	Bul:
@@ -3872,3 +3871,16 @@
 	Assistant	Asistan
 	Assistant…	Asistan…
 	The assistant is not available here.	Asistan burada kullanılamıyor.
+	Deliver	Teslim
+	What are we cutting?	Ne kurguluyoruz?
+	Start from scratch	Sıfırdan başla
+	A project from disk	Diskteki bir proje
+	To try Toma	Toma’yı denemek için
+	Drop files or folders anywhere in the window.	Dosya veya klasörleri pencerenin herhangi bir yerine bırakın.
+	High Quality	Yüksek Kalite
+	For Sharing	Paylaşım İçin
+	All settings	Tüm ayarlar
+	Looks	Görünümler
+	Color Wheels	Renk Çarkları
+	Original	Orijinal
+	What is this clip?	Bu klip ne?

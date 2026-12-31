@@ -894,7 +894,6 @@
 	Select audio clips to edit them here	Wähle Audioclips aus, um sie hier zu bearbeiten
 	Multiple Clips Selected	Mehrere Clips ausgewählt
 	The selected clips have different audio types. Assign one type to edit them together.	Die ausgewählten Clips haben unterschiedliche Audiotypen. Weise einen Typ zu, um sie gemeinsam zu bearbeiten.
-	Assign an audio type to the selection:	Weise der Auswahl einen Audiotyp zu:
 	Clear Audio Type	Audiotyp entfernen
 	Preset:	Vorgabe:
 	(Custom)	(Benutzerdefiniert)
@@ -2764,7 +2763,7 @@
 	no GPU adapter: the CPU compositor is used	kein GPU-Adapter: der CPU-Compositor wird verwendet
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma-Projekt
-	{name} Selection.toma	{name} Auswahl.toma
+	{name} Selection.tom	{name} Auswahl.tom
 	{name} (Simplified)	{name} (vereinfacht)
 	Find in:	Suchen in:
 	Find:	Suchen:
@@ -3882,3 +3881,16 @@
 	Assistant	Assistent
 	Assistant…	Assistent…
 	The assistant is not available here.	Der Assistent ist hier nicht verfügbar.
+	Deliver	Ausgabe
+	What are we cutting?	Was schneiden wir?
+	Start from scratch	Leer beginnen
+	A project from disk	Ein Projekt von der Festplatte
+	To try Toma	Zum Ausprobieren von Toma
+	Drop files or folders anywhere in the window.	Dateien oder Ordner irgendwo im Fenster ablegen.
+	High Quality	Hohe Qualität
+	For Sharing	Zum Teilen
+	All settings	Alle Einstellungen
+	Looks	Looks
+	Color Wheels	Farbräder
+	Original	Original
+	What is this clip?	Was ist dieser Clip?

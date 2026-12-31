@@ -298,6 +298,7 @@ fn the_header_workspace_menu_saves_resets_and_opens_the_dialogs() {
     let ws = d.workspace();
     d.ok("ui.panel.close", json!({"panel": "Metadata"}));
 
+    d.click("header.mainMenu");
     d.click("header.workspaces");
     d.snapshot("header-menu");
     d.click("header.workspaces.saveChanges");
@@ -307,17 +308,20 @@ fn the_header_workspace_menu_saves_resets_and_opens_the_dialogs() {
     d.ok("ui.panel.show", json!({"panel": "Metadata"}));
     d.frames(2);
     assert!(d.shows(PanelKind::Metadata));
+    d.click("header.mainMenu");
     d.click("header.workspaces");
     d.click("header.workspaces.reset");
     assert!(!d.shows(PanelKind::Metadata), "Reset to Saved Layout brings back the saved layout");
     assert_eq!(d.workspace(), ws);
 
+    d.click("header.mainMenu");
     d.click("header.workspaces");
     d.click("header.workspaces.saveAs");
     assert!(matches!(d.app().ui.workspace_dialog, Some(WorkspaceDialog::SaveAs { .. })), "Save as New Workspace… asks for a name");
     d.click("workspaces.save.cancel");
     assert!(d.app().ui.workspace_dialog.is_none());
 
+    d.click("header.mainMenu");
     d.click("header.workspaces");
     d.click("header.workspaces.edit");
     assert!(matches!(d.app().ui.workspace_dialog, Some(WorkspaceDialog::Edit { .. })), "Edit Workspaces… opens its dialog");

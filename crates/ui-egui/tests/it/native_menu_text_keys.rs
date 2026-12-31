@@ -81,6 +81,9 @@ impl Driver {
 #[test]
 fn edit_menu_keys_edit_the_focused_text_field_and_otherwise_the_project() {
     let mut d = Driver::new();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     d.ok("engine.execute", json!({"command": "markers.markIn", "params": {"seconds": 1.0}}));
     let steps = d.undo_steps();
     assert!(steps > 0);

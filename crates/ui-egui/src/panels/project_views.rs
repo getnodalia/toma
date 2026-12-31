@@ -241,12 +241,12 @@ fn menu_targets(selection: &[ItemId], id: ItemId) -> Vec<ItemId> {
 
 /// Click / double-click / drag / context menu of an item (row, card).
 pub(super) struct ItemInteraction<'a> {
-    view: &'a View,
-    response: &'a egui::Response,
-    item: ItemId,
-    kind: &'a ItemKind,
-    allow_drag: bool,
-    allow_menu: bool,
+    pub(super) view: &'a View,
+    pub(super) response: &'a egui::Response,
+    pub(super) item: ItemId,
+    pub(super) kind: &'a ItemKind,
+    pub(super) allow_drag: bool,
+    pub(super) allow_menu: bool,
 }
 
 pub(super) fn item_interactions(app: &mut TomaApp, ui: &egui::Ui, actions: &mut Actions, interaction: ItemInteraction<'_>) {
@@ -916,12 +916,17 @@ fn list_bin(app: &mut TomaApp, ui: &mut egui::Ui, bin: &Bin, depth: usize, filte
 
 /// An item's thumbnail at `t` (None: the poster frame or a third in) fitted into `r`.
 fn thumb(app: &mut TomaApp, ui: &egui::Ui, r: Rect, it: &toma_project::ProjectItem, at: Option<Tick>) {
-    ui.painter().rect_filled(r, 2.0, Color32::from_rgb(12, 12, 12));
+    let radius = 10.0_f32.min(r.height() / 5.0);
+    ui.painter().rect_filled(r, radius, Color32::from_rgb(12, 12, 12));
     let tt = at.or_else(|| toma_engine::keyboard::poster_frame(it)).unwrap_or(Tick(it.duration().0 * 3 / 10));
     let ctx = ui.ctx().clone();
     let w = (r.width() as u32).clamp(96, 320);
     if let Some((tex, sz)) = app.thumbnail(&ctx, it.id, quantize(tt), w) {
-        ui.painter().image(tex, crate::panels::monitor::fit(r, sz.x, sz.y), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        let picture = crate::panels::monitor::fit(r, sz.x, sz.y);
+        // a picture with bars at its sides keeps its own corners
+        let round = if (picture.width() - r.width()).abs() < 2.0 && (picture.height() - r.height()).abs() < 2.0 { radius } else { 0.0 };
+        let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+        ui.painter().add(egui::epaint::RectShape::filled(picture, round, Color32::WHITE).with_texture(tex, uv));
     } else {
         icons::paint(
             ui.painter(),
@@ -949,7 +954,16 @@ fn hover_time(app: &mut TomaApp, ui: &egui::Ui, resp: &egui::Response, r: Rect, 
 
 /// A clip card: thumbnail (hover scrub, poster frame), In/Out bar, badges, name and duration.
 #[allow(clippy::too_many_arguments)]
-fn card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, id: ItemId, pre: &str, show_name: bool, show_dur: bool, sense: Sense) -> Option<egui::Response> {
+pub(super) fn card(
+    app: &mut TomaApp,
+    ui: &mut egui::Ui,
+    r: Rect,
+    id: ItemId,
+    pre: &str,
+    show_name: bool,
+    show_dur: bool,
+    sense: Sense,
+) -> Option<egui::Response> {
     let t = app.tokens;
     let it = app.session.project.item(id).cloned()?;
     let mut resp = ui.interact(r.expand(2.0), egui::Id::unique((pre, "card", id.0)), sense);
@@ -985,14 +999,15 @@ fn card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, id: ItemId, pre: &str, sh
         let x = th.min.x + th.width() * (ht.0 as f32 / dur.0 as f32);
         ui.painter().line_segment([pos2(x, th.min.y), pos2(x, th.max.y)], Stroke::new(1.0, Color32::from_rgb(0x5a, 0x9b, 0xf0)));
     }
-    // video / audio badges
+    // video / audio badges; the Media panel keeps its thumbnails clean
+    let plain = pre == "media";
     let mut bx = th.max.x - 4.0;
     for (has, icon) in [
         (it.has_audio(), Icon::Audio),
         (it.has_video() && !matches!(it.kind, ItemKind::Sequence(_)), Icon::Film),
         (matches!(it.kind, ItemKind::Sequence(_)), Icon::Sequence),
     ] {
-        if has {
+        if has && !plain {
             let br = Rect::from_min_max(pos2(bx - 15.0, th.max.y - 17.0), pos2(bx, th.max.y - 5.0));
             ui.painter().rect_filled(br, 2.0, Color32::from_black_alpha(160));
             icons::paint(ui.painter(), br.shrink(1.5), icon, Color32::from_rgb(0x8f, 0xb8, 0xf5));
@@ -1025,10 +1040,13 @@ fn card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, id: ItemId, pre: &str, sh
     }
     let nr = Rect::from_min_max(pos2(th.min.x, th.max.y + 2.0), pos2(th.max.x - dw - 6.0, th.max.y + 20.0));
     if show_name && !rename_field(app, ui, nr, Some(id.0), None, pre) {
-        ui.painter().rect_filled(Rect::from_min_size(pos2(th.min.x, ty - 5.0), vec2(8.0, 10.0)), 1.5, label_color(app, it.label, it.custom_label_color));
-        let g = elided_name(ui, &it.name, Tokens::ui(f - 0.5), if badge.offline { OFFLINE } else { t.text }, nr.max.x - th.min.x - 12.0);
+        let indent = if plain { 0.0 } else { 12.0 };
+        if !plain {
+            ui.painter().rect_filled(Rect::from_min_size(pos2(th.min.x, ty - 5.0), vec2(8.0, 10.0)), 1.5, label_color(app, it.label, it.custom_label_color));
+        }
+        let g = elided_name(ui, &it.name, Tokens::ui(f - 0.5), if badge.offline { OFFLINE } else { t.text }, nr.max.x - th.min.x - indent);
         let elided = g.elided;
-        ui.painter().galley(pos2(th.min.x + 12.0, ty - g.size().y / 2.0), g, t.text);
+        ui.painter().galley(pos2(th.min.x + indent, ty - g.size().y / 2.0), g, t.text);
         if elided {
             resp = resp.on_hover_text(&it.name);
         }
@@ -1067,9 +1085,23 @@ fn bin_card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, b: &Bin, v: &View, ac
     );
     // a quiet well: the media beside it carries the colour
     ui.painter().rect_filled(th, t.radius_sm, t.field_bg);
-    icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);
     let mut n = Vec::new();
     b.all_items(&mut n);
+    // A bin shows what is in it: the pictures of its first clips.
+    let project = app.session.project.clone();
+    let pictures: Vec<_> =
+        n.iter().filter_map(|id| project.item(*id)).filter(|i| matches!(&i.kind, toma_project::ItemKind::Media(m) if m.info.video.is_some())).take(4).collect();
+    if pictures.is_empty() {
+        icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);
+    } else {
+        let inner = th.shrink(3.0);
+        let (cols, rows) = if pictures.len() == 1 { (1, 1) } else { (2, pictures.len().div_ceil(2)) };
+        let size = vec2((inner.width() - 2.0 * (cols - 1) as f32) / cols as f32, (inner.height() - 2.0 * (rows - 1) as f32) / rows as f32);
+        for (i, item) in pictures.iter().enumerate() {
+            let at = inner.min + vec2((i % cols) as f32 * (size.x + 2.0), (i / cols) as f32 * (size.y + 2.0));
+            thumb(app, ui, Rect::from_min_size(at, size), item, None);
+        }
+    }
     let f = font(app);
     let nr = Rect::from_min_max(pos2(th.min.x, th.max.y + 2.0), pos2(th.max.x, th.max.y + 20.0));
     if !rename_field(app, ui, nr, None, Some(b.id.0), &v.prefix) {

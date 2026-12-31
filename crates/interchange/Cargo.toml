@@ -10,6 +10,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+nodalia-inflate = { workspace = true }
 nodalia-timeline = { workspace = true, features = ["xml", "otio"] }
 toma-time = { workspace = true }
 toma-geom = { workspace = true }
@@ -23,6 +24,6 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 roxmltree = { workspace = true }
-flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 [dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 proptest = { workspace = true }

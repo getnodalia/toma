@@ -656,7 +656,6 @@
 	Apply to Selected Clips	Застосувати до вибраних кліпів
 	Are you sure you want to discard your changes to '{file}'?	Відкинути зміни у «{file}»?
 	Aspect	Пропорції
-	Assign an audio type to the selection:	Призначити виділенню тип аудіо:
 	Assign {key} to {command}	Призначити {key} команді {command}
 	Asymmetry	Асиметрія
 	At Startup	Під час запуску
@@ -3686,7 +3685,7 @@
 	{name} (copy)	{name} (копія)
 	{name} (user)	{name} (користувача)
 	{name} - Edited	{name} — відредаговано
-	{name} Selection.toma	Вибране {name}.toma
+	{name} Selection.tom	Вибране {name}.tom
 	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} уже існує, тому нічого не експортовано. Щоб замінити його, виберіть його в діалозі збереження.
 	{n} Color	{n} Колір
 	{n} Font	{n} Шрифт
@@ -3863,3 +3862,16 @@
 	Assistant	Асистент
 	Assistant…	Асистент…
 	The assistant is not available here.	Асистент тут недоступний.
+	Deliver	Видача
+	What are we cutting?	Що монтуємо?
+	Start from scratch	Почати з нуля
+	A project from disk	Проєкт із диска
+	To try Toma	Щоб спробувати Toma
+	Drop files or folders anywhere in the window.	Перетягніть файли або теки будь-куди у вікно.
+	High Quality	Висока якість
+	For Sharing	Для надсилання
+	All settings	Усі налаштування
+	Looks	Образи
+	Color Wheels	Колірні кола
+	Original	Оригінал
+	What is this clip?	Що це за кліп?

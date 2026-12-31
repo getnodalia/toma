@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Valitse äänileikkeitä muokataksesi niitä tässä
 	Multiple Clips Selected	Useita leikkeitä valittuna
 	The selected clips have different audio types. Assign one type to edit them together.	Valituilla leikkeillä on eri äänityyppejä. Määritä yksi tyyppi, jotta voit muokata niitä yhdessä.
-	Assign an audio type to the selection:	Määritä valinnalle äänityyppi:
 	Clear Audio Type	Tyhjennä äänityyppi
 	Preset:	Esiasetus:
 	(Custom)	(Mukautettu)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	ei GPU-sovitinta: käytössä on suorittimella toimiva yhdistäminen
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma-projekti
-	{name} Selection.toma	{name} Selection.toma
+	{name} Selection.tom	{name} Selection.tom
 	{name} (Simplified)	{name} (yksinkertaistettu)
 	Find in:	Etsi kohteesta:
 	Find:	Etsi:
@@ -3852,3 +3851,16 @@
 	Assistant	Avustaja
 	Assistant…	Avustaja…
 	The assistant is not available here.	Avustaja ei ole käytettävissä täällä.
+	Deliver	Toimitus
+	What are we cutting?	Mitä leikataan?
+	Start from scratch	Aloita tyhjästä
+	A project from disk	Projekti levyltä
+	To try Toma	Kokeile Tomaa
+	Drop files or folders anywhere in the window.	Pudota tiedostot tai kansiot mihin tahansa ikkunaan.
+	High Quality	Korkea laatu
+	For Sharing	Jakamiseen
+	All settings	Kaikki asetukset
+	Looks	Tyylit
+	Color Wheels	Väripyörät
+	Original	Alkuperäinen
+	What is this clip?	Mikä tämä leike on?

@@ -428,7 +428,7 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
         let parent = parent_bin(&app.session.project.root, v.bin);
         navigate(app, v.inst, parent.map(|b| b.0));
     }
-    let mut crumb = format!("{}.toma", app.session.project.name);
+    let mut crumb = format!("{}.tom", app.session.project.name);
     for b in bin_path(&app.session.project.root, v.bin) {
         crumb.push_str(" / ");
         crumb.push_str(&b);
@@ -473,7 +473,12 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     if v.inst == Inst::Main {
         app.ui.project_panel.reveal = None;
     }
+    // The view buttons stay out of the way until the pointer is over the panel.
+    let near = ui.rect_contains_pointer(rect) || egui::Popup::is_any_open(ui.ctx());
+    let opacity = ui.opacity();
+    ui.set_opacity(if near { opacity } else { 0.0 });
     footer(app, ui, Rect::from_min_max(pos2(rect.min.x, rect.max.y - FOOTER_H), rect.max), v, actions);
+    ui.set_opacity(opacity);
 }
 
 fn bin_path(root: &toma_project::Bin, target: BinId) -> Vec<String> {

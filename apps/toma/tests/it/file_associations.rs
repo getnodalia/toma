@@ -12,7 +12,7 @@ fn packaging(path: &str) -> String {
 /// Media Toma offers itself for. Never made the default: macOS ranks it Alternate, Windows lists it
 /// under Open with, and Linux only adds it to the handlers.
 const MEDIA: &[&str] = &["mp4", "m4v", "mov", "mkv", "webm", "avi", "mxf", "ts", "mpg", "mpeg", "3gp"];
-const PROJECTS: &[&str] = &["toma", "fcproj"];
+const PROJECTS: &[&str] = &["tom", "toma", "fcproj"];
 
 #[test]
 fn every_installer_names_projects_and_media() {

@@ -32,7 +32,13 @@ fn harness_at_scale(width: f32, kind: ThemeKind, which: Which, scale: f32) -> Ha
             let source = toma_ui_egui::panels::dragged_source(ui);
             ui.ctx().data_mut(|data| data.insert_temp(egui::Id::unique("observed-source-drag"), source));
         },
-        TomaApp::new(session),
+        {
+            // Every transport button, as the Button Editor can show them: these tests are about the row's layout.
+            let mut app = TomaApp::new(session);
+            app.ui.source.transport_hidden.clear();
+            app.ui.program.transport_hidden.clear();
+            app
+        },
     );
     theme::install(&h.ctx, &h.state().tokens);
     h.run_steps(4);
@@ -221,6 +227,8 @@ fn compact_source_overflow_keeps_source_navigation_routing() {
 #[test]
 fn program_transport_edit_point_buttons_come_from_the_button_editor() {
     let mut h = harness(720.0, ThemeKind::Dark, Which::Program);
+    h.state_mut().ui.program.transport_hidden = toma_ui_egui::state::MonitorView::default().transport_hidden;
+    h.run_steps(3);
     let has = |h: &Harness<'_, TomaApp>, id: &str| h.state().auto.elements.iter().any(|e| e.id == id);
     for command in ["playhead.prevEdit", "playhead.nextEdit"] {
         assert!(!has(&h, &format!("program.transport.{command}")), "{command} is off the default bar");

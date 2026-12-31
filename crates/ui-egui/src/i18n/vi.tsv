@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Chọn clip âm thanh để chỉnh sửa tại đây
 	Multiple Clips Selected	Đã chọn nhiều clip
 	The selected clips have different audio types. Assign one type to edit them together.	Các clip đã chọn có loại âm thanh khác nhau. Hãy gán một loại để chỉnh sửa chúng cùng nhau.
-	Assign an audio type to the selection:	Gán loại âm thanh cho vùng chọn:
 	Clear Audio Type	Xóa loại âm thanh
 	Preset:	Thiết lập sẵn:
 	(Custom)	(Tùy chỉnh)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	không có bộ điều hợp GPU: dùng bộ tổng hợp CPU
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Dự án Toma
-	{name} Selection.toma	Vùng chọn {name}.toma
+	{name} Selection.tom	Vùng chọn {name}.tom
 	{name} (Simplified)	{name} (Đã đơn giản hóa)
 	Find in:	Tìm trong:
 	Find:	Tìm:
@@ -3852,3 +3851,16 @@
 	Assistant	Trợ lý
 	Assistant…	Trợ lý…
 	The assistant is not available here.	Trợ lý không khả dụng ở đây.
+	Deliver	Bàn giao
+	What are we cutting?	Ta dựng gì đây?
+	Start from scratch	Bắt đầu từ đầu
+	A project from disk	Dự án trên đĩa
+	To try Toma	Để thử Toma
+	Drop files or folders anywhere in the window.	Thả tệp hoặc thư mục vào bất kỳ đâu trong cửa sổ.
+	High Quality	Chất lượng cao
+	For Sharing	Để chia sẻ
+	All settings	Mọi cài đặt
+	Looks	Phong cách
+	Color Wheels	Bánh xe màu
+	Original	Gốc
+	What is this clip?	Clip này là gì?

@@ -856,7 +856,6 @@
 	Select audio clips to edit them here	Vyberte zvukové klipy, které zde chcete upravit
 	Multiple Clips Selected	Vybráno více klipů
 	The selected clips have different audio types. Assign one type to edit them together.	Vybrané klipy mají různé typy zvuku. Chcete-li je upravit společně, přiřaďte jim stejný typ.
-	Assign an audio type to the selection:	Přiřadit výběru typ zvuku:
 	Clear Audio Type	Zrušit typ zvuku
 	Preset:	Přednastavení:
 	(Custom)	(Vlastní)
@@ -2746,7 +2745,7 @@
 	no GPU adapter: the CPU compositor is used	není k dispozici adaptér GPU: používá se kompozice na CPU
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Projekt Toma
-	{name} Selection.toma	{name} Výběr.toma
+	{name} Selection.tom	{name} Výběr.tom
 	{name} (Simplified)	{name} (zjednodušeno)
 	Find in:	Hledat v:
 	Find:	Najít:
@@ -3877,3 +3876,16 @@
 	Assistant	Asistent
 	Assistant…	Asistent…
 	The assistant is not available here.	Asistent tu není k dispozici.
+	Deliver	Odevzdání
+	What are we cutting?	Co budeme stříhat?
+	Start from scratch	Začít od nuly
+	A project from disk	Projekt z disku
+	To try Toma	Na vyzkoušení Toma
+	Drop files or folders anywhere in the window.	Přetáhněte soubory nebo složky kamkoli do okna.
+	High Quality	Vysoká kvalita
+	For Sharing	Ke sdílení
+	All settings	Všechna nastavení
+	Looks	Vzhledy
+	Color Wheels	Barevná kola
+	Original	Originál
+	What is this clip?	Co je tento klip?

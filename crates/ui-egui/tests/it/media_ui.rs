@@ -62,7 +62,7 @@ fn make_movie(path: &Path, scene: DemoScene, w: u32, h: u32, frames: i64) {
     toma_engine::export::export(&Arc::new(p), seq, &settings, &provider, &Default::default()).unwrap();
 }
 
-/// `<root>/p.toma` with a sequence of `<root>/Media/{Harbour,Night}.mov`; the media folder is
+/// `<root>/p.tom` with a sequence of `<root>/Media/{Harbour,Night}.mov`; the media folder is
 /// then moved to `<root>/Moved/Media`.
 fn moved_project(root: &Path) -> String {
     let media = root.join("Media");
@@ -88,7 +88,7 @@ fn moved_project(root: &Path) -> String {
         at += d;
     }
     s.project = Arc::new(p);
-    let path = root.join("p.toma").to_string_lossy().into_owned();
+    let path = root.join("p.tom").to_string_lossy().into_owned();
     s.execute("file.save", json!({"path": path})).unwrap();
     drop(s); // Close decoder files before moving their directory on Windows.
     std::fs::create_dir_all(root.join("Moved")).unwrap();
@@ -426,6 +426,8 @@ fn offline_badges_proxy_toggle_and_dialogs() {
     s.execute("file.open", json!({"path": path})).unwrap();
     let mut d = Driver::new(s);
     d.frames(4);
+    // Toggle Proxies is one of the buttons the Button Editor adds to a monitor.
+    d.app().ui.program.transport_hidden.retain(|id| id != "media.toggleProxies");
     d.click("linkMedia.cancel");
     assert!(d.app().ui.link_media.is_none());
     // the Program monitor shows the offline slate; the project panel marks offline items

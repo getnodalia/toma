@@ -270,6 +270,18 @@ fn effect_controls_double_clicking_a_property_name_resets_it() {
 fn properties_diamond_applies_crop_first() {
     let (mut d, clip) = Driver::demo();
     d.seek(1.0);
+    // Crop is below the fold of the Properties cards: scroll it into the panel first.
+    let panel = d.rect("panel.Properties");
+    let over = egui::pos2((panel[0] + panel[2] / 2.0) as f32, (panel[1] + panel[3] / 2.0) as f32);
+    d.harness.input_mut().events.push(egui::Event::PointerMoved(over));
+    d.harness.input_mut().events.push(egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta: egui::vec2(0.0, -2000.0),
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Wheel,
+        modifiers: egui::Modifiers::NONE,
+    });
+    d.frames(30);
     d.click("properties.crop.left.addKeyframe");
     let s = &d.harness.state().session;
     let it = s.active_sequence().unwrap().find_item(ClipId(clip.id)).unwrap().1;

@@ -874,7 +874,6 @@
 	Select audio clips to edit them here	オーディオクリップを選択すると、ここで編集できます
 	Multiple Clips Selected	複数のクリップを選択中
 	The selected clips have different audio types. Assign one type to edit them together.	選択したクリップはオーディオの種類が異なります。1 つの種類を割り当てると、まとめて編集できます。
-	Assign an audio type to the selection:	選択したクリップにオーディオの種類を割り当て:
 	Clear Audio Type	オーディオの種類をクリア
 	Preset:	プリセット:
 	(Custom)	(カスタム)
@@ -2758,7 +2757,7 @@
 	no GPU adapter: the CPU compositor is used	GPU アダプターがありません: CPU コンポジターを使用します
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma プロジェクト
-	{name} Selection.toma	{name} 選択項目.toma
+	{name} Selection.tom	{name} 選択項目.tom
 	{name} (Simplified)	{name} (単純化済み)
 	Find in:	検索場所:
 	Find:	検索文字列:
@@ -3889,3 +3888,16 @@
 	Assistant	アシスタント
 	Assistant…	アシスタント…
 	The assistant is not available here.	ここではアシスタントを使用できません。
+	Deliver	書き出し
+	What are we cutting?	何を編集しますか？
+	Start from scratch	空の状態から始める
+	A project from disk	ディスクのプロジェクト
+	To try Toma	Toma を試す
+	Drop files or folders anywhere in the window.	ファイルやフォルダーはウィンドウのどこにでもドロップできます。
+	High Quality	高画質
+	For Sharing	共有用
+	All settings	すべての設定
+	Looks	ルック
+	Color Wheels	カラーホイール
+	Original	オリジナル
+	What is this clip?	このクリップは何ですか？

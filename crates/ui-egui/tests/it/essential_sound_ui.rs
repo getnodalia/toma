@@ -25,7 +25,7 @@ impl Driver {
         let (tx, rx) = channel();
         let app = TomaApp::new(session).with_control(rx);
         let snapshots = std::env::var_os("TOMA_UI_SNAPSHOT_DIR").map(std::path::PathBuf::from);
-        let mut b = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000);
+        let mut b = Harness::builder().with_size(egui::vec2(1600.0, 1160.0)).with_max_steps(10_000);
         if snapshots.is_some() {
             b = b.wgpu();
         }
@@ -239,10 +239,15 @@ fn essential_sound_panel_by_id_and_by_drag() {
         assert!(ids.iter().any(|i| i == id), "{id} missing from {ids:?}");
     }
     d.click("essentialSound.section.Ducking.toggle");
+    // The button sits under the panel's fold: scroll it into view first.
+    d.ok("ui.scroll", json!({"id": "panel.EssentialSound", "dy": -600.0}));
+    d.frames(10);
     d.click("essentialSound.generateDucking");
     assert_eq!(es(&mut d, music)["settings"]["ducking"]["enabled"], true);
     d.snapshot("essential-sound-music", Some("essentialSound."));
     // Browse: presets per type; a click applies
+    d.ok("ui.scroll", json!({"id": "panel.EssentialSound", "dy": 600.0}));
+    d.frames(10);
     d.click("essentialSound.tab.Browse");
     d.frames(2);
     let ids = d.ids("essentialSound.browse.");

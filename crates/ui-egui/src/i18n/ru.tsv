@@ -848,7 +848,6 @@
 	Select audio clips to edit them here	Выберите аудиоклипы, чтобы редактировать их здесь
 	Multiple Clips Selected	Выбрано несколько клипов
 	The selected clips have different audio types. Assign one type to edit them together.	У выбранных клипов разные типы аудио. Назначьте один тип, чтобы редактировать их вместе.
-	Assign an audio type to the selection:	Назначить тип аудио для выделения:
 	Clear Audio Type	Очистить тип аудио
 	Preset:	Пресет:
 	(Custom)	(Пользовательский)
@@ -2742,7 +2741,7 @@
 	no GPU adapter: the CPU compositor is used	Нет адаптера GPU: используется композитор на CPU
 	Avid Log Exchange	Avid Log Exchange (ALE)
 	Toma Project	Проект Toma
-	{name} Selection.toma	{name} Выделение.toma
+	{name} Selection.tom	{name} Выделение.tom
 	{name} (Simplified)	{name} (упрощённая)
 	Find in:	Найти в:
 	Find:	Найти:
@@ -3868,3 +3867,16 @@
 	Assistant	Ассистент
 	Assistant…	Ассистент…
 	The assistant is not available here.	Ассистент здесь недоступен.
+	Deliver	Выдача
+	What are we cutting?	Что монтируем?
+	Start from scratch	Начать с нуля
+	A project from disk	Проект с диска
+	To try Toma	Чтобы попробовать Toma
+	Drop files or folders anywhere in the window.	Перетащите файлы или папки в любое место окна.
+	High Quality	Высокое качество
+	For Sharing	Для отправки
+	All settings	Все настройки
+	Looks	Образы
+	Color Wheels	Цветовые круги
+	Original	Оригинал
+	What is this clip?	Что это за клип?

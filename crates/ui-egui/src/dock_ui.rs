@@ -6,7 +6,7 @@
 
 use std::collections::HashMap;
 
-use egui::{Rect, Sense, Stroke, StrokeKind, vec2};
+use egui::{Rect, Sense, Stroke, vec2};
 use nodalia_ui::docking::{
     Action, Divider, DockArea, DockCommand, DockContent, DockEvent, DockStyle, FloatSpace, Hit, Layout, Node, ResizeEdge, WindowKind, Workspace,
 };
@@ -281,16 +281,11 @@ impl TomaApp {
         self.paint_tab_pills(&ctx, &child, body, &t);
         // Nodalia's islands: each docked group, its tab strip included, with rounded corners
         // cut into the window colour around it. Floating windows keep their own frames.
-        for (panel, r, layer) in &bodies {
+        for (_, r, layer) in &bodies {
             let group = Rect::from_min_max(egui::pos2(r.min.x, r.min.y - t.tab_h), r.max);
             if body.expand(1.0).contains_rect(group) && layer.order == child.layer_id().order {
                 let painter = ctx.layer_painter(*layer).with_clip_rect(body);
                 crate::theme::round_island_corners(&painter, &t, group);
-                // The focused panel's island takes a quiet accent edge that follows its corners,
-                // painted after the bodies so nothing in them hides it (#1075).
-                if self.ui.focused == *panel {
-                    painter.rect_stroke(group, t.radius, Stroke::new(1.0, t.focus), StrokeKind::Inside);
-                }
             }
         }
         ctx.data_mut(|data| data.insert_temp(bodies_id(), bodies));
@@ -370,9 +365,9 @@ impl TomaApp {
         panels::panel_menu_popup(self, ui);
     }
 
-    /// The shown tab of each docked group as a filled pill, and a fainter one under the pointer:
-    /// nodalia-ui fills whole tabs with square corners, and on an island that is one colour with
-    /// its tab strip that leaves nothing to tell the shown tab by.
+    /// The shown tab of each docked group as the island's title, the others quiet beside it with a
+    /// capsule under the pointer: nodalia-ui fills whole tabs with square corners, and on an island
+    /// that is one colour with its tab strip that leaves nothing to tell the shown tab by.
     fn paint_tab_pills(&self, ctx: &egui::Context, ui: &egui::Ui, body: Rect, t: &Tokens) {
         let hits = DockArea::<PanelKind>::hit_rects(ctx, area_id());
         let pointer = ui.input(|i| i.pointer.hover_pos()).filter(|pos| ctx.layer_id_at(*pos).is_none_or(|layer| layer == ui.layer_id()));
@@ -394,8 +389,9 @@ impl TomaApp {
             let hovered = pointer.is_some_and(|pos| rect.contains(pos));
             // moved in from the strip's start, so the first pill keeps clear of the island's edge
             let at = rect.translate(vec2(TAB_INSET, 0.0));
-            if shown || hovered {
-                painter.rect_filled(at.shrink2(vec2(2.0, 4.0)), 7.0, if shown { t.pressed } else { t.hover });
+            if hovered && !shown {
+                let pill = at.shrink2(vec2(2.0, 5.0));
+                painter.rect_filled(pill, pill.height() / 2.0, t.hover);
             }
             let name = match panel {
                 PanelKind::Timeline if self.session.state.open_sequences.is_empty() => SeqTabs::default().label(),
@@ -403,8 +399,9 @@ impl TomaApp {
                 _ => crate::i18n::t(panel.title()).to_string(),
             };
             let color = if shown { t.tab_text_active } else { t.tab_text };
-            let mut job = egui::text::LayoutJob::simple_singleline(name, Tokens::ui(12.0), color);
-            job.wrap = egui::text::TextWrapping::truncate_at_width((rect.width() - 24.0).max(0.0));
+            let font = if shown { Tokens::semibold(14.0) } else { Tokens::ui(12.5) };
+            let mut job = egui::text::LayoutJob::simple_singleline(name, font, color);
+            job.wrap = egui::text::TextWrapping::truncate_at_width((rect.width() - 16.0).max(0.0));
             let galley = painter.layout_job(job);
             painter.galley(egui::pos2(at.left() + 12.0, rect.center().y - galley.size().y / 2.0), galley, color);
         }
@@ -495,7 +492,7 @@ fn path_id(path: &[bool]) -> String {
 }
 
 /// How far the tab names and pills sit from where the dock area lays them out.
-const TAB_INSET: f32 = 6.0;
+const TAB_INSET: f32 = 4.0;
 
 /// Toma's window is all groups: drops on all four window edges, Ctrl/Cmd-drag undocks, a
 /// release over no target cancels, and a floating window's title bar only moves it.
@@ -517,6 +514,8 @@ fn dock_style(ui: &egui::Ui, t: &Tokens) -> DockStyle {
     style.tab_height = t.tab_h;
     style.gap = t.gap;
     style.background = t.panel_bg;
+    // Islands stand apart by their fill alone.
+    style.border = Stroke::NONE;
     style.tab_background = t.tab_bg;
     style.active_background = t.panel_bg;
     // names read whole; the tabs with no room go to the "…" list instead of being cut short
@@ -527,7 +526,8 @@ fn dock_style(ui: &egui::Ui, t: &Tokens) -> DockStyle {
     style.text = t.tab_text_active;
     style.inactive_text = t.tab_text;
     style.accent = t.focus;
-    style.font = Tokens::ui(12.0);
+    // the width of a tab is that of its name as the island's title
+    style.font = Tokens::semibold(14.0);
     style
 }
 
@@ -659,7 +659,10 @@ impl DockContent<PanelKind> for FilmContent<'_> {
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, response.enabled(), "panel menu"));
         self.app.auto.add_response(&format!("panel.menu.{}", active.id()), &response, "panel menu");
         let color = if response.hovered() { t.tab_text_active } else { t.tab_text };
-        icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(16.0, 16.0)), Icon::Hamburger, color);
+        // The panel menu shows while the pointer is on the strip.
+        if ui.rect_contains_pointer(header.expand(2.0)) || response.has_focus() {
+            icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(16.0, 16.0)), Icon::Hamburger, color);
+        }
         dock::paint_widget_focus(ui.painter(), &response, &t);
         if response.clicked() {
             self.app.ui.focused = *active;

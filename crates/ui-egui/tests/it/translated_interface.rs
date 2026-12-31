@@ -22,6 +22,7 @@ const DATA: &[&str] = &[
     "Sequences",
     "Titles",
     "Untitled",
+    "Voice", // the demo film's audio track
     // The label colours' names: Settings ▸ Labels lets the person rewrite them.
     "Blue",
     "Brown",

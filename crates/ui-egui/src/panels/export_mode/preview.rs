@@ -15,36 +15,9 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
     let mut reg = Reg::default();
     let Some(q) = app.session.active_sequence().cloned() else { return };
     let rate = q.settings.frame_rate;
-    // preview (aspect of the output frame)
-    let r = app.ui.export.settings.resolve(q.settings.width, q.settings.height, rate, q.settings.sample_rate);
     let pv_area = Rect::from_min_size(rect.min + vec2(14.0, 14.0), vec2(rect.width() - 28.0, (rect.height() * 0.42).max(160.0)));
-    let pic = crate::panels::monitor::fit(pv_area, r.width as f32, r.height as f32);
-    ui.painter().rect_filled(pic, 0.0, Color32::BLACK);
-    if app.ui.export.settings.has_video() {
-        let frame = rate.frame_at(app.session.playhead());
-        let key = FrameKey { target: Target::Sequence(seq_id), frame, size: 500, revision: app.session.revision, draft: false };
-        let project = app.session.project.clone();
-        app.frames.request(key, rate.tick_of(frame), 0.5, &project, 0);
-        if let Some(img) = app.frames.get(&key) {
-            let ctx = ui.ctx().clone();
-            let tex = app.texture_for(&ctx, "export-preview", key, &img);
-            let inner = match app.ui.export.settings.scaling {
-                Scaling::StretchToFill => pic,
-                Scaling::ScaleToFit => crate::panels::monitor::fit(pic, q.settings.width as f32, q.settings.height as f32),
-                Scaling::ScaleToFill => {
-                    let s = (pic.width() / q.settings.width as f32).max(pic.height() / q.settings.height as f32);
-                    Rect::from_center_size(pic.center(), vec2(q.settings.width as f32 * s, q.settings.height as f32 * s))
-                }
-            };
-            ui.painter().with_clip_rect(pic).image(tex, inner, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-        }
-    } else {
-        ui.painter().text(pic.center(), Align2::CENTER_CENTER, tl!("Audio only"), Tokens::ui(13.0), t.text_dim);
-    }
-    reg.add("export.preview", pic, "Preview");
+    output_picture(app, ui, pv_area, seq_id);
     let busy = is_export_busy(app);
-    let active_job = active_export_job(app);
-    let queue_active = app.session.export_queue.is_active();
     // range + scaling
     let mut child = ui.new_child(
         egui::UiBuilder::new()
@@ -52,38 +25,8 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
             .id_salt("export-right"),
     );
     let ex = &mut app.ui.export;
-    let has_work_area = q.work_area.is_some();
     child.add_enabled_ui(!busy, |child| {
-        child.horizontal_wrapped(|ui| {
-            ui.label(egui::RichText::new(tl!("Range")).color(t.text_dim));
-            let cur = RANGES.iter().find(|(k, _)| *k == ex.range).map(|x| x.1).unwrap_or("Entire Source");
-            let labels: Vec<(String, bool)> = RANGES.iter().map(|(k, l)| (l.to_string(), *k != "workArea" || has_work_area)).collect();
-            if let Some(i) = combo(ui, &mut reg, "export.range", cur, &labels, 140.0) {
-                ex.range = RANGES[i].0.into();
-            }
-            if ex.range == "custom" {
-                drag(ui, &mut reg, "export.range.start", &mut ex.custom_start, DragOptions { range: 0.0..=86_400.0, speed: 0.04, suffix: " s", decimals: 2 });
-                drag(ui, &mut reg, "export.range.end", &mut ex.custom_end, DragOptions { range: 0.0..=86_400.0, speed: 0.04, suffix: " s", decimals: 2 });
-            }
-            let (start, end) = range_ticks(ex, &q);
-            let span = toma_time::TimeRange::from_bounds(start, end);
-            let frames = rate.frame_at(end - Tick(1)).saturating_add(1).saturating_sub(rate.frame_at(start)).max(0);
-            let seconds = format!("{:.3}", span.duration.seconds());
-            let label = if frames == 1 {
-                tlf!("1 frame ({seconds} s)", seconds = seconds)
-            } else {
-                tlf!("{frames} frames ({seconds} s)", frames = frames, seconds = seconds)
-            };
-            // Extended, so in a narrow column it takes the next row whole.
-            let resp = ui.add(egui::Label::new(egui::RichText::new(&label).color(t.text_dim)).extend());
-            reg.add("export.range.duration", resp.rect, label);
-        });
-        let (start, end) = range_ticks(ex, &q);
-        if ex.range == "inOut" && toma_engine::export_tools::single_frame_in_out(&q, toma_time::TimeRange::from_bounds(start, end)) {
-            let warning = tl!("Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.");
-            let resp = child.add(egui::Label::new(egui::RichText::new(warning).color(t.danger)).wrap());
-            reg.add("export.range.warning", resp.rect, warning);
-        }
+        range_controls(child, &mut reg, &t, ex, &q);
         if ex.settings.has_video() {
             child.horizontal(|ui| {
                 ui.label(egui::RichText::new(tl!("Scaling")).color(t.text_dim));
@@ -151,53 +94,106 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
     // buttons
     let go = Rect::from_min_size(pos2(rect.max.x - 120.0, rect.max.y - 44.0), vec2(104.0, 30.0));
     let queue = Rect::from_min_size(pos2(go.min.x - 132.0, go.min.y), vec2(122.0, 30.0));
-    let qresp = ui.interact(queue, egui::Id::unique("export-queue-send"), if busy { Sense::hover() } else { Sense::click() });
-    let text_color = if busy { t.text_faint } else { t.text };
-    ui.painter().rect_filled(queue, 15.0, if qresp.hovered() && !busy { t.pressed } else { t.hover });
-    ui.painter().text(queue.center(), Align2::CENTER_CENTER, tl!("Send to Queue"), Tokens::semibold(12.5), text_color);
-    reg.add("export.sendToQueue", queue, "Send to Queue");
-
-    let button_label = if queue_active {
-        tl!("Exporting")
-    } else if active_job.is_some() {
-        tl!("Cancel")
-    } else {
-        tl!("Export")
-    };
-    let go_enabled = !queue_active;
-    let resp = ui.interact(go, egui::Id::unique("export-go"), if go_enabled { Sense::click() } else { Sense::hover() });
-    let fill_color = if !go_enabled {
-        t.field_bg
-    } else if active_job.is_some() {
-        t.danger
-    } else if resp.hovered() {
-        t.accent_hover
-    } else {
-        t.accent
-    };
-    ui.painter().rect_filled(go, 15.0, fill_color);
-    ui.painter().text(
-        go.center(),
-        Align2::CENTER_CENTER,
-        button_label,
-        Tokens::semibold(13.0),
-        if go_enabled { Tokens::ink_on(fill_color) } else { t.text_faint },
-    );
-    reg.add("export.button", go, button_label);
+    let send = action_button(app, ui, &mut reg, Action::Queue, queue);
+    let export = action_button(app, ui, &mut reg, Action::Export, go);
     reg.flush(app);
+    press(app, export, send);
+}
 
-    if resp.clicked() && go_enabled {
-        if let Some(job) = active_job {
+/// The Range combo (with its Custom bounds), what it comes to in frames, and its warning.
+pub(super) fn range_controls(ui: &mut egui::Ui, reg: &mut Reg, t: &Tokens, ex: &mut ExportUi, q: &toma_engine::project::Sequence) {
+    let rate = q.settings.frame_rate;
+    let has_work_area = q.work_area.is_some();
+    let row = vec2(ui.available_width(), 28.0);
+    ui.allocate_ui_with_layout(row, egui::Layout::left_to_right(egui::Align::Center), |ui| {
+        ui.label(egui::RichText::new(tl!("Range")).font(Tokens::ui(12.5)).color(t.text_dim));
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let cur = RANGES.iter().find(|(k, _)| *k == ex.range).map(|x| x.1).unwrap_or("Entire Source");
+            let labels: Vec<(String, bool)> = RANGES.iter().map(|(k, l)| (l.to_string(), *k != "workArea" || has_work_area)).collect();
+            if let Some(i) = combo(ui, reg, "export.range", cur, &labels, 140.0) {
+                ex.range = RANGES[i].0.into();
+            }
+        });
+    });
+    ui.horizontal_wrapped(|ui| {
+        if ex.range == "custom" {
+            drag(ui, reg, "export.range.start", &mut ex.custom_start, DragOptions { range: 0.0..=86_400.0, speed: 0.04, suffix: " s", decimals: 2 });
+            drag(ui, reg, "export.range.end", &mut ex.custom_end, DragOptions { range: 0.0..=86_400.0, speed: 0.04, suffix: " s", decimals: 2 });
+        }
+    });
+    {
+        let (start, end) = range_ticks(ex, q);
+        let span = toma_time::TimeRange::from_bounds(start, end);
+        let frames = rate.frame_at(end - Tick(1)).saturating_add(1).saturating_sub(rate.frame_at(start)).max(0);
+        let seconds = format!("{:.3}", span.duration.seconds());
+        let label = if frames == 1 {
+            tlf!("1 frame ({seconds} s)", seconds = seconds)
+        } else {
+            tlf!("{frames} frames ({seconds} s)", frames = frames, seconds = seconds)
+        };
+        let r = super::simple::summary_row(ui, t, tl!("Duration"), &label);
+        reg.add("export.range.duration", r, label);
+    }
+    let (start, end) = range_ticks(ex, q);
+    if ex.range == "inOut" && toma_engine::export_tools::single_frame_in_out(q, toma_time::TimeRange::from_bounds(start, end)) {
+        let warning = tl!("Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.");
+        let resp = ui.add(egui::Label::new(egui::RichText::new(warning).color(t.danger)).wrap());
+        reg.add("export.range.warning", resp.rect, warning);
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Action {
+    Export,
+    Queue,
+}
+
+/// One of the two action buttons: Export (which turns into Cancel while exporting) or Send to
+/// Queue. Returns whether it was pressed while it could be.
+pub(super) fn action_button(app: &mut TomaApp, ui: &mut egui::Ui, reg: &mut Reg, action: Action, rect: Rect) -> bool {
+    let t = app.tokens;
+    let busy = is_export_busy(app);
+    let queue_active = app.session.export_queue.is_active();
+    let exporting = active_export_job(app).is_some();
+    let (salt, id, label, enabled) = match action {
+        Action::Queue => ("export-queue-send", "export.sendToQueue", tl!("Send to Queue"), !busy),
+        Action::Export if queue_active => ("export-go", "export.button", tl!("Exporting"), false),
+        Action::Export if exporting => ("export-go", "export.button", tl!("Cancel"), true),
+        Action::Export => ("export-go", "export.button", tl!("Export"), true),
+    };
+    let resp = ui.interact(rect, egui::Id::unique(salt), if enabled { Sense::click() } else { Sense::hover() });
+    let fill = match action {
+        Action::Queue if resp.hovered() && enabled => t.pressed,
+        Action::Queue => t.hover,
+        Action::Export if !enabled => t.field_bg,
+        Action::Export if exporting => t.danger,
+        Action::Export if resp.hovered() => t.accent_hover,
+        Action::Export => t.accent,
+    };
+    let ink = match action {
+        _ if !enabled => t.text_faint,
+        Action::Queue => t.text,
+        Action::Export => Tokens::ink_on(fill),
+    };
+    ui.painter().rect_filled(rect, rect.height() / 2.0, fill);
+    ui.painter().text(rect.center(), Align2::CENTER_CENTER, label, Tokens::semibold(13.0), ink);
+    reg.add(id, rect, label);
+    resp.clicked() && enabled
+}
+
+/// Run whichever of the two buttons was pressed.
+pub(super) fn press(app: &mut TomaApp, export: bool, send: bool) {
+    if export {
+        if let Some(job) = active_export_job(app) {
             job.progress.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
         } else {
-            let r = app.session.execute("file.exportMedia", export_params(app));
-            match r {
+            match app.session.execute("file.exportMedia", export_params(app)) {
                 Ok(v) => app.ui.status = tlf!("Exporting {path}", path = v["path"].as_str().unwrap_or("")),
                 Err(e) => app.ui.status = e.to_string(),
             }
         }
     }
-    if qresp.clicked() && !busy {
+    if send {
         let mut p = export_params(app);
         if app.ui.export.preset != CUSTOM {
             // the queue shows which preset an item came from
@@ -210,8 +206,41 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
     }
 }
 
+/// The picture as it will come out: the output's shape, scaled into it as the settings say.
+pub(super) fn output_picture(app: &mut TomaApp, ui: &mut egui::Ui, area: Rect, seq_id: toma_engine::project::ItemId) {
+    let t = app.tokens;
+    let Some(q) = app.session.active_sequence().cloned() else { return };
+    let rate = q.settings.frame_rate;
+    // preview (aspect of the output frame)
+    let r = app.ui.export.settings.resolve(q.settings.width, q.settings.height, rate, q.settings.sample_rate);
+    let pic = crate::panels::monitor::fit(area, r.width as f32, r.height as f32);
+    ui.painter().rect_filled(pic, 0.0, Color32::BLACK);
+    if app.ui.export.settings.has_video() {
+        let frame = rate.frame_at(app.session.playhead());
+        let key = FrameKey { target: Target::Sequence(seq_id), frame, size: 500, revision: app.session.revision, draft: false };
+        let project = app.session.project.clone();
+        app.frames.request(key, rate.tick_of(frame), 0.5, &project, 0);
+        if let Some(img) = app.frames.get(&key) {
+            let ctx = ui.ctx().clone();
+            let tex = app.texture_for(&ctx, "export-preview", key, &img);
+            let inner = match app.ui.export.settings.scaling {
+                Scaling::StretchToFill => pic,
+                Scaling::ScaleToFit => crate::panels::monitor::fit(pic, q.settings.width as f32, q.settings.height as f32),
+                Scaling::ScaleToFill => {
+                    let s = (pic.width() / q.settings.width as f32).max(pic.height() / q.settings.height as f32);
+                    Rect::from_center_size(pic.center(), vec2(q.settings.width as f32 * s, q.settings.height as f32 * s))
+                }
+            };
+            ui.painter().with_clip_rect(pic).image(tex, inner, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        }
+    } else {
+        ui.painter().text(pic.center(), Align2::CENTER_CENTER, tl!("Audio only"), Tokens::ui(13.0), t.text_dim);
+    }
+    app.auto.add("export.preview", pic, "Preview");
+}
+
 /// The export range in sequence ticks (for the summary).
-fn range_ticks(ex: &ExportUi, q: &toma_engine::project::Sequence) -> (Tick, Tick) {
+pub(super) fn range_ticks(ex: &ExportUi, q: &toma_engine::project::Sequence) -> (Tick, Tick) {
     let fd = q.settings.frame_rate.frame_duration();
     let end = q.duration().max(fd);
     match ex.range.as_str() {

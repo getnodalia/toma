@@ -1,148 +1,159 @@
-//! Import mode, which is Toma's Home (the app bar's Home and "Import"): the creator suite's Home
-//! screen (`nodalia_theme::creator::home`, the same as Lienzo's and Pluma's). The rail holds New
-//! project, Open project…, Home and the links; the page the recent projects and the sources to
-//! import media from.
+//! Home (the app bar's Home): three ways to start, the recent projects as a grid and, below, the
+//! other sources media can come from.
 
 use egui::{Align2, Rect, Sense, pos2, vec2};
-use nodalia_theme::creator::home;
 use serde_json::json;
 
 use crate::TomaApp;
+use crate::icons::Icon;
+use crate::theme::Tokens;
+
+/// The widest the page's column gets.
+const COLUMN: f32 = 1000.0;
+const GAP: f32 = 12.0;
 
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
-    let t = app.tokens;
-    let look = t.creator();
-    let ctx = ui.ctx().clone();
-    let links: Vec<home::Link> = crate::links::ALL
-        .iter()
-        .filter(|(id, _, _)| matches!(*id, "help.website" | "help.appPage" | "help.github"))
-        .map(|(id, label, url)| home::Link { icon: if *id == "help.github" { "code" } else { "globe" }, label: crate::i18n::t(label), url })
-        .collect();
-    let rail = home::Rail { new_file: tl!("New project"), open: tl!("Open project…"), home: tl!("Home"), learn: None, links: &links };
-    let mark = |p: &egui::Painter, r: Rect| crate::brand::paint_mark(p, r);
-    let picked = home::view(ui, &look, rect, "Toma", &mark, &rail, |ui| {
-        recent(app, ui, &look);
-        sources(app, ui, &look);
+    let width = COLUMN.min(rect.width() - 48.0).max(320.0);
+    let mut page = ui.new_child(egui::UiBuilder::new().max_rect(rect).id_salt("home"));
+    page.set_clip_rect(rect);
+    egui::ScrollArea::vertical().id_salt("home-scroll").auto_shrink([false, false]).show(&mut page, |ui| {
+        ui.add_space(rect.height() * 0.06);
+        let side = ((ui.available_width() - width) / 2.0).max(0.0);
+        ui.horizontal(|ui| {
+            ui.add_space(side);
+            ui.vertical(|ui| {
+                ui.set_width(width);
+                ui.label(egui::RichText::new(tl!("What are we cutting?")).font(Tokens::semibold(32.0)).color(app.tokens.text));
+                ui.add_space(22.0);
+                starts(app, ui, width);
+                recent(app, ui, width);
+                sources(app, ui);
+                ui.add_space(24.0);
+            });
+        });
     });
-    match picked {
-        Some(home::Pick::NewFile) => {
-            let _ = crate::menus::invoke(app, &ctx, "file.newProject", json!({}));
-        }
-        Some(home::Pick::Open) => {
-            let _ = crate::menus::invoke(app, &ctx, "file.open", json!({}));
-        }
-        Some(home::Pick::Home) => app.ui.mode = crate::state::Mode::Edit,
-        Some(home::Pick::Link(i)) => {
-            if let Some(link) = links.get(i) {
-                let url = link.url.to_string();
-                crate::links::open(app, &ctx, &url);
-            }
-        }
-        _ => {}
+}
+
+fn run(app: &mut TomaApp, ctx: &egui::Context, cmd: &str) {
+    if let Err(e) = crate::menus::invoke(app, ctx, cmd, json!({})) {
+        app.ui.status = e;
     }
 }
 
-/// The sources Home imports from, as cards: (title, command, what it brings, icon).
-fn source_cards() -> [(&'static str, &'static str, &'static str, crate::icons::Icon); 4] {
-    use crate::icons::Icon;
-    [
-        (tl!("Browse files…"), "file.import", tl!("Movies, audio and stills from disk"), Icon::Folder),
-        (tl!("Demo footage"), "file.importDemoFootage", tl!("Six procedural 1080p clips with sound"), Icon::Film),
-        (tl!("Sample film"), "file.openFilmProject", tl!("A Trip to the Moon (1902), edited with cuts, grades, titles and music"), Icon::Sequence),
-        (tl!("Bars and Tone"), "file.newBarsAndTone", tl!("SMPTE HD bars with 1 kHz reference tone"), Icon::Grid),
-    ]
+/// New project, Open and the sample film.
+fn starts(app: &mut TomaApp, ui: &mut egui::Ui, width: f32) {
+    let t = app.tokens;
+    let ctx = ui.ctx().clone();
+    let cards = [
+        ("import.file.newProject", "file.newProject", Icon::Plus, tl!("New project"), tl!("Start from scratch")),
+        ("import.file.open", "file.open", Icon::Folder, tl!("Open project…"), tl!("A project from disk")),
+        ("import.file.openFilmProject", "file.openFilmProject", Icon::Play, tl!("Sample film"), tl!("To try Toma")),
+    ];
+    let each = (width - GAP * 2.0) / 3.0;
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = GAP;
+        for (id, cmd, icon, title, sub) in cards {
+            let (r, resp) = ui.allocate_exact_size(vec2(each, 78.0), Sense::click());
+            let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, title));
+            app.auto.add(id, r, title);
+            let p = ui.painter().with_clip_rect(r);
+            p.rect_filled(r, 18.0, if resp.hovered() { t.hover } else { t.panel_bg });
+            if resp.has_focus() {
+                p.rect_stroke(r, 18.0, egui::Stroke::new(1.5, t.focus), egui::StrokeKind::Inside);
+            }
+            let disc = Rect::from_min_size(pos2(r.min.x + 18.0, r.center().y - 21.0), vec2(42.0, 42.0));
+            p.circle_filled(disc.center(), 21.0, t.text);
+            crate::icons::paint(&p, disc.shrink(11.0), icon, t.panel_bg);
+            p.text(pos2(disc.max.x + 14.0, r.center().y - 9.0), Align2::LEFT_CENTER, title, Tokens::semibold(14.0), t.text);
+            p.text(pos2(disc.max.x + 14.0, r.center().y + 10.0), Align2::LEFT_CENTER, sub, Tokens::ui(11.5), t.text_dim);
+            if resp.clicked() {
+                run(app, &ctx, cmd);
+                if cmd == "file.openFilmProject" {
+                    app.ui.mode = crate::state::Mode::Edit;
+                }
+            }
+        }
+    });
 }
 
-/// Import media: a card per source; a click runs it and goes to Edit. Drops anywhere in the
-/// window import too.
-fn sources(app: &mut TomaApp, ui: &mut egui::Ui, look: &nodalia_theme::creator::Look) {
+/// The other sources, as quiet capsules; drops anywhere in the window import too.
+fn sources(app: &mut TomaApp, ui: &mut egui::Ui) {
     let t = app.tokens;
-    home::section_heading(ui, look, tl!("Import media"));
-    ui.add_space(4.0);
-    ui.label(
-        egui::RichText::new(tl!("Add media to your project. Drop files or folders anywhere in the window, or choose a source below."))
-            .color(t.text_dim)
-            .size(12.5),
-    );
-    ui.add_space(12.0);
     let ctx = ui.ctx().clone();
+    ui.add_space(32.0);
+    ui.label(egui::RichText::new(tl!("Import media")).font(Tokens::semibold(15.0)).color(t.text));
+    ui.add_space(4.0);
+    ui.label(egui::RichText::new(tl!("Drop files or folders anywhere in the window.")).size(12.5).color(t.text_dim));
+    ui.add_space(10.0);
     ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing = vec2(14.0, 14.0);
-        for (title, cmd, sub, icon) in source_cards() {
-            let (r, resp) = ui.allocate_exact_size(vec2(220.0, 132.0), Sense::click());
-            let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
-            app.auto.add(&format!("import.{cmd}"), r, title);
-            let p = ui.painter();
-            p.rect(r, 12.0, if resp.hovered() { t.hover } else { t.field_bg }, egui::Stroke::new(1.0, t.separator), egui::StrokeKind::Inside);
-            let disc = Rect::from_min_size(r.min + vec2(16.0, 16.0), vec2(40.0, 40.0));
-            p.rect_filled(disc, 10.0, t.accent.gamma_multiply(0.16));
-            crate::icons::paint(p, disc.shrink(9.0), icon, t.hot_text);
-            p.text(r.min + vec2(16.0, 84.0), Align2::LEFT_CENTER, title, crate::theme::Tokens::semibold(14.0), t.text);
-            let sub_rect = Rect::from_min_max(r.min + vec2(16.0, 96.0), r.max - vec2(12.0, 8.0));
-            let mut job = egui::text::LayoutJob::simple(sub.to_string(), crate::theme::Tokens::ui(11.5), t.text_dim, sub_rect.width());
-            job.wrap.max_rows = 2;
-            let g = p.layout_job(job);
-            p.galley(sub_rect.min, g, t.text_dim);
+        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+        for (cmd, label) in
+            [("file.import", tl!("Browse files…")), ("file.importDemoFootage", tl!("Demo footage")), ("file.newBarsAndTone", tl!("Bars and Tone"))]
+        {
+            let resp = ui.add(egui::Button::new(egui::RichText::new(label).size(12.5)).fill(t.panel_bg).corner_radius(16).min_size(vec2(0.0, 32.0)));
+            app.auto.add(&format!("import.{cmd}"), resp.rect, label);
             if resp.clicked() {
-                let _ = crate::menus::invoke(app, &ctx, cmd, json!({}));
+                run(app, &ctx, cmd);
                 app.ui.mode = crate::state::Mode::Edit;
             }
         }
     });
 }
 
-/// Recent projects listed on Home, as in File ▸ Open Recent.
-const RECENT_ROWS: usize = 6;
-const RECENT_ROW_H: f32 = 34.0;
-/// A row's height and picture when Preferences shows a frame of each project.
-const RECENT_THUMB_ROW_H: f32 = 56.0;
-const RECENT_THUMB: egui::Vec2 = vec2(78.0, 44.0);
+/// Recent projects shown on Home, as in File ▸ Open Recent.
+const RECENT_CARDS: usize = 8;
 
-/// A frame fitted in `slot`, at its own aspect ratio.
+/// A frame filling `slot`, cut to its rounded corners.
 fn paint_frame(ui: &egui::Ui, slot: Rect, texture: egui::TextureId, size: egui::Vec2) {
-    let scale = (slot.width() / size.x.max(1.0)).min(slot.height() / size.y.max(1.0));
-    let r = Rect::from_center_size(slot.center(), size * scale);
-    egui::Image::new((texture, r.size())).corner_radius(5).paint_at(ui, r);
+    let scale = (slot.width() / size.x.max(1.0)).max(slot.height() / size.y.max(1.0));
+    let shown = slot.size() / (size.max(vec2(1.0, 1.0)) * scale);
+    let uv = Rect::from_center_size(pos2(0.5, 0.5), shown);
+    egui::Image::new((texture, slot.size())).uv(uv).corner_radius(14).paint_at(ui, slot);
 }
 
-/// Recent Projects (newest first, file name with its folder beside it); a click opens one. Nothing
-/// when there are none.
-fn recent(app: &mut TomaApp, ui: &mut egui::Ui, look: &nodalia_theme::creator::Look) {
-    let paths: Vec<String> = app.session.prefs.general.recent_projects.iter().take(RECENT_ROWS).cloned().collect();
+/// Recent projects, newest first, four to a row; a click opens one. Nothing when there are none.
+fn recent(app: &mut TomaApp, ui: &mut egui::Ui, width: f32) {
+    let paths: Vec<String> = app.session.prefs.general.recent_projects.iter().take(RECENT_CARDS).cloned().collect();
     if paths.is_empty() {
         return;
     }
     let t = app.tokens;
-    home::section_heading(ui, look, tl!("Recent projects"));
-    ui.add_space(10.0);
+    ui.add_space(36.0);
+    ui.label(egui::RichText::new(tl!("Recent projects")).font(Tokens::semibold(15.0)).color(t.text));
+    ui.add_space(12.0);
     let mut open = None;
-    let width = ui.available_width().min(640.0);
     let thumbnails = app.session.prefs.general.show_recent_thumbnails && cfg!(not(target_arch = "wasm32"));
     app.recent_thumbs.set_enabled(thumbnails);
-    let (row_h, icon_x, text_x) = if thumbnails { (RECENT_THUMB_ROW_H, 47.0, 98.0) } else { (RECENT_ROW_H, 18.0, 38.0) };
-    for (i, path) in paths.iter().enumerate() {
-        let (row, resp) = ui.allocate_exact_size(vec2(width, row_h), Sense::click());
-        let name = crate::menus::recent_name(path);
-        let resp = resp.on_hover_text(path.as_str()).on_hover_cursor(egui::CursorIcon::PointingHand);
-        app.auto.add(&format!("import.recent.{i}"), row, &name);
-        if resp.hovered() {
-            ui.painter().rect_filled(row, 10.0, t.hover);
+    let each = (width - GAP * 3.0) / 4.0;
+    let picture = vec2(each, each * 9.0 / 16.0);
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = vec2(GAP, GAP);
+        for (i, path) in paths.iter().enumerate() {
+            let (card, resp) = ui.allocate_exact_size(vec2(each, picture.y + 46.0), Sense::click());
+            let name = crate::menus::recent_name(path);
+            let resp = resp.on_hover_text(path.as_str()).on_hover_cursor(egui::CursorIcon::PointingHand);
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name.as_str()));
+            app.auto.add(&format!("import.recent.{i}"), card, &name);
+            let p = ui.painter().with_clip_rect(card);
+            let slot = Rect::from_min_size(card.min, picture);
+            p.rect_filled(slot, 14.0, t.panel_bg);
+            match if thumbnails && ui.is_rect_visible(card) { app.recent_thumbs.get(ui.ctx(), path) } else { None } {
+                Some((texture, size)) => paint_frame(ui, slot, texture, size),
+                None => crate::icons::paint(&p, Rect::from_center_size(slot.center(), vec2(22.0, 22.0)), Icon::Sequence, t.text_dim),
+            }
+            if resp.hovered() || resp.has_focus() {
+                p.rect_stroke(slot, 14.0, egui::Stroke::new(1.5, t.focus), egui::StrokeKind::Inside);
+            }
+            p.text(pos2(card.min.x + 2.0, slot.max.y + 14.0), Align2::LEFT_CENTER, &name, Tokens::ui(13.0), t.text);
+            if let Some(folder) = std::path::Path::new(path).parent() {
+                p.text(pos2(card.min.x + 2.0, slot.max.y + 32.0), Align2::LEFT_CENTER, folder.to_string_lossy(), Tokens::ui(11.0), t.text_dim);
+            }
+            if resp.clicked() {
+                open = Some(path.clone());
+            }
         }
-        let p = ui.painter().with_clip_rect(row);
-        let slot = Rect::from_center_size(pos2(row.min.x + icon_x, row.center().y), RECENT_THUMB);
-        match if thumbnails && ui.is_rect_visible(row) { app.recent_thumbs.get(ui.ctx(), path) } else { None } {
-            Some((texture, size)) => paint_frame(ui, slot, texture, size),
-            None => crate::icons::paint(&p, Rect::from_center_size(slot.center(), vec2(16.0, 16.0)), crate::icons::Icon::Sequence, t.text_dim),
-        }
-        let name_r = p.text(pos2(row.min.x + text_x, row.center().y), Align2::LEFT_CENTER, &name, crate::theme::Tokens::ui(13.0), t.text);
-        if let Some(folder) = std::path::Path::new(path).parent() {
-            p.text(pos2(name_r.max.x + 12.0, row.center().y), Align2::LEFT_CENTER, folder.to_string_lossy(), crate::theme::Tokens::ui(11.5), t.text_dim);
-        }
-        if resp.clicked() {
-            open = Some(path.clone());
-        }
-    }
-    ui.add_space(30.0);
+    });
     if let Some(path) = open {
         let ctx = ui.ctx().clone();
         // unsaved changes: Save / Don't Save / Cancel first, asked over the project they were made in;

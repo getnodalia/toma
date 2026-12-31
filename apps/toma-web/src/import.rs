@@ -132,13 +132,13 @@ pub async fn import_files(files: Vec<web_sys::File>) -> Value {
     json!({"items": items, "errors": errors, "paths": paths})
 }
 
-/// Open a `.toma` file picked or dropped by the user.
+/// Open a `.tom` file picked or dropped by the user.
 pub async fn open_project_file(file: web_sys::File) -> Result<Value, String> {
     let buf = JsFuture::from(file.array_buffer()).await.map_err(|e| format!("{e:?}"))?;
     open_project_bytes(format!("/projects/{}", file.name()), js_sys::Uint8Array::new(&buf).to_vec()).await
 }
 
-/// Open a `.toma` handed over as bytes (a host's `toma:open`) at a virtual `/projects/`
+/// Open a `.tom` handed over as bytes (a host's `toma:open`) at a virtual `/projects/`
 /// path, like a picked or dropped project: into the file table, then `file.open`.
 pub async fn open_project_bytes(path: String, bytes: Vec<u8>) -> Result<Value, String> {
     fs::put(&path, bytes);
@@ -283,7 +283,7 @@ pub fn install_hooks(app: &mut TomaApp) {
         Vec::new()
     }));
     app.hooks.pick_open_project = Some(Box::new(|| {
-        pick(&["toma", "fcproj"], false);
+        pick(&["tom", "toma", "fcproj"], false);
         None
     }));
     // Saving writes the file in memory and offers it as a download (`fs::WebServices`).

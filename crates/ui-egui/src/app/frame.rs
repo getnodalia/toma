@@ -102,12 +102,30 @@ impl TomaApp {
         panels::dialogs::show(self, &ctx);
         panels::file_dialogs::show_overwrite(self, &ctx);
         updates_ui::show(self, &ctx);
-        if !self.ui.show_status_bar {
+        // Without its bar, a message or a running job still shows: a pill over the bottom edge.
+        let toast = !self.ui.show_status_bar && (!self.ui.status.is_empty() || self.control_notice.is_some() || self.running_job().is_some());
+        if !self.ui.show_status_bar && !toast {
             return;
         }
         // Status / hint bar
-        let sb = egui::Rect::from_min_max(egui::pos2(full.min.x, full.max.y - status_h), full.max);
-        ui.painter().rect_filled(sb, 0.0, t.app_bg);
+        let sb = if toast {
+            let w = 640.0_f32.min(full.width() - 32.0);
+            egui::Rect::from_center_size(egui::pos2(full.center().x, full.max.y - 30.0), egui::vec2(w, 32.0))
+        } else {
+            egui::Rect::from_min_max(egui::pos2(full.min.x, full.max.y - status_h), full.max)
+        };
+        let toast_painter;
+        let mut floating;
+        let ui = if toast {
+            let layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("status-toast"));
+            floating = ui.new_child(egui::UiBuilder::new().max_rect(sb).layer_id(layer));
+            toast_painter = floating.painter();
+            toast_painter.rect_filled(sb, 16.0, t.pill_active_bg);
+            &mut floating
+        } else {
+            ui.painter().rect_filled(sb, 0.0, t.app_bg);
+            ui
+        };
         let now = ui.input(|i| i.time);
         if self.ui.status != self.status_seen.0 {
             self.status_seen = (self.ui.status.clone(), now);

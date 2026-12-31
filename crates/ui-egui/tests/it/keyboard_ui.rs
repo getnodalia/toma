@@ -264,6 +264,8 @@ fn maximize_under_cursor_ignores_native_window_rects() {
 fn panel_cycling_skips_tools_and_audio_meters() {
     use toma_ui_egui::dock::{LayoutExt as _, PanelKind};
     let mut d = Driver::new();
+    crate::classic_editing(d.harness.state_mut());
+    d.frames(2);
     let shown = d.app().ui.dock.visible_panels();
     assert!(shown.contains(&PanelKind::Tools) && shown.contains(&PanelKind::AudioMeters), "{shown:?}");
     for key in ["Ctrl+Shift+.", "Ctrl+Shift+,"] {

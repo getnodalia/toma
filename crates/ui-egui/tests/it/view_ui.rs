@@ -473,6 +473,8 @@ fn time_zoom_bar_zooms_and_scrolls_the_monitor_ruler() {
     let track = d.rect("program.zoomBar.track");
     assert!((d.rect("program.zoomBar")[2] - track[2]).abs() < 0.5, "the whole sequence at first");
     let bar = d.rect("program.scrubBar");
+    d.ok("ui.move", json!({"x": bar[0] + bar[2] / 2.0, "y": bar[1] + bar[3] / 2.0}));
+    d.frames(2);
     let full = tick_frames(&ruler_ticks(&d, bar), bar, (0.0, 1.0), frames);
     // the right handle dragged to the middle: the ruler shows the first half
     let y = track[1] + track[3] / 2.0;

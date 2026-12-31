@@ -100,6 +100,7 @@ impl Driver {
     /// The demo sequence with enough tracks to scroll both halves, at a known zoom.
     fn tall() -> Driver {
         let mut d = Driver::demo();
+        crate::classic_editing(d.harness.state_mut());
         d.exec("sequence.addTracks", json!({"video": 12, "audio": 12}));
         d.ok("ui.set", json!({"timeline": {"pps": 50.0, "scroll": 4.0}}));
         d.frames(4);

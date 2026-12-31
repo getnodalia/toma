@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	選取音訊剪輯即可在此編輯
 	Multiple Clips Selected	已選取多個剪輯
 	The selected clips have different audio types. Assign one type to edit them together.	所選剪輯的音訊類型不同。請指定同一種類型以便一併編輯。
-	Assign an audio type to the selection:	為所選項目指定音訊類型：
 	Clear Audio Type	清除音訊類型
 	Preset:	預設集：
 	(Custom)	（自訂）
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	沒有 GPU 介面卡：改用 CPU 合成器
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma 專案
-	{name} Selection.toma	{name} 選取範圍.toma
+	{name} Selection.tom	{name} 選取範圍.tom
 	{name} (Simplified)	{name}（已簡化）
 	Find in:	尋找範圍：
 	Find:	尋找：
@@ -3852,3 +3851,16 @@
 	Assistant	助理
 	Assistant…	助理…
 	The assistant is not available here.	助理在此處無法使用。
+	Deliver	交付
+	What are we cutting?	我們要剪什麼？
+	Start from scratch	從零開始
+	A project from disk	磁碟上的專案
+	To try Toma	試用 Toma
+	Drop files or folders anywhere in the window.	將檔案或資料夾拖到視窗任意位置。
+	High Quality	高品質
+	For Sharing	用於分享
+	All settings	所有設定
+	Looks	風格
+	Color Wheels	色輪
+	Original	原始
+	What is this clip?	這個剪輯是什麼？

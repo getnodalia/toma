@@ -147,6 +147,9 @@ fn reveal_in_project_scrolls_to_and_selects_a_clip_in_an_open_folder() {
     use toma_engine::project_panel::ViewMode;
     for mode in [ViewMode::List, ViewMode::Icon] {
         let mut d = Driver::new();
+        // The Edit workspace opens on Media; these follow the Project panel behind it.
+        d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+        d.frames(3);
         d.app().session.prefs.project_panel.view.mode = mode;
         let (clip, item) = {
             let it = d.app().session.active_sequence().unwrap().video_tracks[0].items.last().unwrap();

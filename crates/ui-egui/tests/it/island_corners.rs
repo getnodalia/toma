@@ -50,7 +50,7 @@ fn the_first_tab_fill_is_painted_before_its_island_corner_is_cut() {
 }
 
 #[test]
-fn the_first_tab_pill_keeps_clear_of_its_islands_edge() {
+fn a_shown_tabs_title_keeps_clear_of_its_islands_edge() {
     let mut session = Session::default();
     session.execute("file.openDemoProject", json!({})).unwrap();
     let mut app = TomaApp::new(session);
@@ -67,17 +67,23 @@ fn the_first_tab_pill_keeps_clear_of_its_islands_edge() {
             _ => None,
         })
         .collect();
-    let mut pills = 0;
+    let title = toma_ui_egui::theme::Tokens::semibold(14.0);
+    let mut titles = 0;
     for island in islands {
-        for s in &shapes {
-            let Shape::Rect(r) = s else { continue };
-            // a selected tab's pill at the top of this island
-            if r.fill != Color32::TRANSPARENT && r.corner_radius == CornerRadius::same(7) && island.contains_rect(r.rect) && r.rect.top() < island.top() + 10.0
-            {
-                assert!(r.rect.left() >= island.left() + 7.0, "pill {:?} hugs the edge of {island:?}", r.rect);
-                pills += 1;
+        for (i, s) in shapes.iter().enumerate() {
+            let Shape::Text(text) = s else { continue };
+            // what the dock area draws under Toma's own tab strip is not seen
+            let covered = shapes.iter().skip(i + 1).any(|s| matches!(s, Shape::Rect(r) if r.fill.is_opaque() && r.rect.contains(text.pos)));
+            if covered {
+                continue;
+            }
+            // the shown tab's name, the title at the top of this island
+            let named = text.galley.job.sections.first().is_some_and(|section| section.format.font_id == title);
+            if named && island.contains(text.pos) && text.pos.y < island.top() + 20.0 {
+                assert!(text.pos.x >= island.left() + 14.0, "title {:?} at {:?} hugs the edge of {island:?}", text.galley.text(), text.pos);
+                titles += 1;
             }
         }
     }
-    assert!(pills >= 3, "only {pills} tab pills found");
+    assert!(titles >= 3, "only {titles} titles found");
 }

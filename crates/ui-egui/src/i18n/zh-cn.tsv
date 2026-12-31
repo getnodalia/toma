@@ -863,7 +863,6 @@
 	Select audio clips to edit them here	选择音频剪辑以在此处编辑
 	Multiple Clips Selected	已选择多个剪辑
 	The selected clips have different audio types. Assign one type to edit them together.	所选剪辑的音频类型不同。请指定一种类型以便一起编辑。
-	Assign an audio type to the selection:	为所选对象指定音频类型：
 	Clear Audio Type	清除音频类型
 	Preset:	预设：
 	(Custom)	（自定义）
@@ -2747,7 +2746,7 @@
 	no GPU adapter: the CPU compositor is used	无 GPU 适配器：使用 CPU 合成器
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma 项目
-	{name} Selection.toma	{name} Selection.toma
+	{name} Selection.tom	{name} Selection.tom
 	{name} (Simplified)	{name}（简化）
 	Find in:	查找位置：
 	Find:	查找：
@@ -3886,3 +3885,16 @@
 	Assistant	助手
 	Assistant…	助手…
 	The assistant is not available here.	助手在此处不可用。
+	Deliver	交付
+	What are we cutting?	我们剪点什么？
+	Start from scratch	从零开始
+	A project from disk	磁盘上的项目
+	To try Toma	试用 Toma
+	Drop files or folders anywhere in the window.	将文件或文件夹拖到窗口任意位置。
+	High Quality	高质量
+	For Sharing	用于分享
+	All settings	全部设置
+	Looks	风格
+	Color Wheels	色轮
+	Original	原始
+	What is this clip?	这个剪辑是什么？

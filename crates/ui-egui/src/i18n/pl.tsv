@@ -855,7 +855,6 @@
 	Select audio clips to edit them here	Zaznacz klipy audio, aby je tu edytować
 	Multiple Clips Selected	Zaznaczono wiele klipów
 	The selected clips have different audio types. Assign one type to edit them together.	Zaznaczone klipy mają różne typy audio. Przypisz jeden typ, aby edytować je razem.
-	Assign an audio type to the selection:	Przypisz typ audio do zaznaczenia:
 	Clear Audio Type	Wyczyść typ audio
 	Preset:	Ustawienie:
 	(Custom)	(Niestandardowe)
@@ -2745,7 +2744,7 @@
 	no GPU adapter: the CPU compositor is used	brak adaptera GPU: używany jest kompozytor CPU
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Projekt Toma
-	{name} Selection.toma	{name} — zaznaczenie.toma
+	{name} Selection.tom	{name} — zaznaczenie.tom
 	{name} (Simplified)	{name} (uproszczona)
 	Find in:	Znajdź w:
 	Find:	Znajdź:
@@ -3869,3 +3868,16 @@
 	Assistant	Asystent
 	Assistant…	Asystent…
 	The assistant is not available here.	Asystent nie jest tu dostępny.
+	Deliver	Dostarczanie
+	What are we cutting?	Co montujemy?
+	Start from scratch	Zacznij od zera
+	A project from disk	Projekt z dysku
+	To try Toma	Aby wypróbować Toma
+	Drop files or folders anywhere in the window.	Upuść pliki lub foldery w dowolnym miejscu okna.
+	High Quality	Wysoka jakość
+	For Sharing	Do udostępniania
+	All settings	Wszystkie ustawienia
+	Looks	Style
+	Color Wheels	Koła kolorów
+	Original	Oryginał
+	What is this clip?	Czym jest ten klip?

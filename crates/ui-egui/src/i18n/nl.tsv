@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Selecteer audioclips om ze hier te bewerken
 	Multiple Clips Selected	Meerdere clips geselecteerd
 	The selected clips have different audio types. Assign one type to edit them together.	De geselecteerde clips hebben verschillende audiotypen. Wijs één type toe om ze samen te bewerken.
-	Assign an audio type to the selection:	Wijs een audiotype toe aan de selectie:
 	Clear Audio Type	Audiotype wissen
 	Preset:	Voorinstelling:
 	(Custom)	(Aangepast)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	geen GPU-adapter: de CPU-compositor wordt gebruikt
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma-project
-	{name} Selection.toma	Selectie {name}.toma
+	{name} Selection.tom	Selectie {name}.tom
 	{name} (Simplified)	{name} (vereenvoudigd)
 	Find in:	Zoeken in:
 	Find:	Zoeken naar:
@@ -3852,3 +3851,16 @@
 	Assistant	Assistent
 	Assistant…	Assistent…
 	The assistant is not available here.	De assistent is hier niet beschikbaar.
+	Deliver	Opleveren
+	What are we cutting?	Wat gaan we monteren?
+	Start from scratch	Begin leeg
+	A project from disk	Een project van schijf
+	To try Toma	Om Toma te proberen
+	Drop files or folders anywhere in the window.	Sleep bestanden of mappen ergens in het venster.
+	High Quality	Hoge kwaliteit
+	For Sharing	Om te delen
+	All settings	Alle instellingen
+	Looks	Looks
+	Color Wheels	Kleurwielen
+	Original	Origineel
+	What is this clip?	Wat voor clip is dit?

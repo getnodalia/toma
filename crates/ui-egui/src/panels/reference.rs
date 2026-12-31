@@ -129,7 +129,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let (x, row) = slots.get(i).copied().unwrap_or((0.0, 0));
         pos2(bar.min.x + 10.0 + x, bar.min.y + 4.0 + row as f32 * 26.0 + 13.0)
     };
-    let tr = ui.painter().text(slot(0), Align2::LEFT_CENTER, &tc, Tokens::timecode(), t.timecode);
+    let tr = ui.painter().text(slot(0), Align2::LEFT_CENTER, &tc, Tokens::timecode(), t.text);
     elems.push(("reference.timecode".into(), tr, tc.clone()));
     let mut step = 0i64;
     let mut next = 1;

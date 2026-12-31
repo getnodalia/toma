@@ -21,17 +21,65 @@ pub fn ruler_steps(frame_px: f64, base: i64) -> (i64, i64) {
     (minor, label_step)
 }
 
+/// A ruler label without what every label repeats: the frames when the labels stand on whole seconds,
+/// and the hours of the first hour (`00:00:05:00` reads `00:05`). Other displays are left as they are.
+fn ruler_label(full: &str, whole_seconds: bool) -> &str {
+    let parts = full.split([':', ';']).count();
+    if parts != 4 || !full.is_ascii() {
+        return full;
+    }
+    let short = if whole_seconds { full.rsplit_once([':', ';']).map_or(full, |(head, _)| head) } else { full };
+    short.strip_prefix("00:").unwrap_or(short)
+}
+
 /// Draw editable timecode, the timeline toolbar and ruler. Rejected timecode edits report a status message; toolbar command errors are ignored.
 pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &Sequence, layout: &Layout, t: &Tokens, seq_id: ItemId) {
     let p = ui.painter().clone();
     let rate = seq.settings.frame_rate;
-    let hw = app.ui.timeline.header_w;
     let ruler = layout.ruler;
     // background of the whole top block
     p.rect_filled(Rect::from_min_max(rect.min, pos2(rect.max.x, ruler.max.y)), 0.0, t.panel_bg);
-    // current timecode: Premiere's big blue timecode
+    // toolbar: the everyday tools, then snapping and markers; the rest show under the pointer
+    let y = rect.min.y + 5.0;
+    let row = Rect::from_min_max(pos2(rect.min.x, rect.min.y), pos2(rect.max.x, ruler.min.y));
+    let near = ui.rect_contains_pointer(row) || egui::Popup::is_any_open(ui.ctx());
+    // A layout without a Tools panel keeps the tools in this row.
+    let inline_tools = !app.ui.dock.contains(&crate::dock::PanelKind::Tools);
+    let (main, others): (Vec<_>, Vec<_>) = if inline_tools {
+        use crate::state::Tool;
+        crate::state::Tool::groups().into_iter().partition(|g| matches!(g.first(), Some(Tool::Selection | Tool::Razor | Tool::Type)))
+    } else {
+        Default::default()
+    };
+    let mut x = rect.min.x + 10.0;
+    let places: Vec<_> = main
+        .into_iter()
+        .map(|group| {
+            let at = pos2(x, y);
+            x += 36.0;
+            (group, at, true)
+        })
+        .collect();
+    crate::panels::tools::buttons(app, ui, places);
+    x = toggle_buttons(app, ui, pos2(x, y), near);
+    let places: Vec<_> = others
+        .into_iter()
+        .map(|group| {
+            let shown = near || group.contains(&app.ui.tool);
+            let at = pos2(x, y);
+            x += 36.0;
+            (group, at, shown)
+        })
+        .collect();
+    crate::panels::tools::buttons(app, ui, places);
+    // zoom: − slider +, at the right end of the row
+    let zoom = zoom_rect(rect, y);
+    if zoom.min.x > x + 8.0 {
+        zoom_control(app, ui, zoom, t);
+    }
+    // the time, quiet, left of the zoom
     let tc = format_time(app.session.playhead(), rate, seq.settings.drop_frame, seq.settings.display, seq.settings.sample_rate as i64);
-    let tc_rect = Rect::from_min_size(pos2(rect.min.x + 14.0, rect.min.y + 4.0), vec2(hw - 20.0, 20.0));
+    let tc_rect = Rect::from_min_size(pos2((zoom.min.x - 112.0).max(x), y + 6.0), vec2(100.0, 20.0));
     let tc_id = egui::Id::unique(("timeline-tc", seq_id));
     match crate::widgets::timecode_field(
         ui,
@@ -43,7 +91,7 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         rate,
         seq.settings.drop_frame,
         seq.settings.display,
-        t.timecode,
+        t.text,
     ) {
         Some(Ok(time)) => {
             if let Err(e) = app.session.execute("playhead.set", json!({"time": time.0})) {
@@ -54,45 +102,9 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         None => {}
     }
     app.auto.add("timeline.timecode", tc_rect, &tc);
-    // toolbar: 28 pt buttons 30 apart, filled when on
-    let mut x = rect.min.x + 12.0;
-    let y = rect.min.y + 26.0;
-    let toggles: [(Icon, &str, bool, bool, &str); 6] = [
-        (Icon::Nest, "nest", !app.session.state.sequences_as_clips, true, tl!("Insert and overwrite sequences as nests or individual clips")),
-        (Icon::Magnet, "snap", app.session.state.snapping, true, tl!("Snap in Timeline (S)")),
-        (Icon::Link, "linked", app.session.state.linked_selection, true, tl!("Linked Selection")),
-        (Icon::Captions, "captions", false, false, tl!("Caption track options")),
-        (Icon::Marker, "marker", false, false, tl!("Add Marker (M)")),
-        (Icon::Wrench, "settings", false, false, tl!("Timeline Display Settings")),
-    ];
-    for (icon, key, on, toggle, tip) in toggles {
-        let r = Rect::from_min_size(pos2(x, y), vec2(28.0, 28.0));
-        let resp = ui.interact(r, egui::Id::unique(("tl-toggle", key)), Sense::click()).on_hover_text(tip);
-        app.auto.add(&format!("timeline.toggle.{key}"), r, tip);
-        if toggle && on {
-            p.rect_filled(r, t.radius_sm, t.pressed);
-        } else if resp.hovered() {
-            p.rect_filled(r, t.radius_sm, t.hover);
-        }
-        icons::paint(&p, r.shrink(7.0), icon, if toggle && on { t.text } else { t.text_dim });
-        if resp.clicked() {
-            let _ = match key {
-                "nest" => app.session.execute("sequence.nestSequences", json!({})),
-                "snap" => app.session.execute("sequence.snap", json!({})),
-                "linked" => app.session.execute("sequence.linkedSelection", json!({})),
-                "marker" => app.session.execute("markers.add", json!({})),
-                _ => Ok(Value::Null),
-            };
-        }
-        if key == "settings" {
-            // stays open while options are toggled: only a click outside it (or an action) closes it
-            egui::Popup::menu(&resp).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| timeline_settings(app, ui));
-        }
-        x += 30.0;
-    }
     // ----- ruler: markers row · labels · ticks · 2 pt render bar
     let clip = p.with_clip_rect(ruler);
-    let label_y = ruler.min.y + 24.0;
+    let label_y = ruler.min.y + 20.0;
     let tick_base = ruler.max.y - 3.0;
     let (minor, label_step) = ruler_steps(layout.pps / rate.as_f64(), rate.timecode_base());
     // In/Out band
@@ -121,18 +133,23 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
     }
     let f0 = rate.frame_at(layout.tick_at(ruler.min.x)).max(0);
     let f1 = rate.frame_at(layout.tick_at(ruler.max.x)) + 1;
+    let precise = ui.rect_contains_pointer(ruler) || app.tl.drag.is_some();
     let mut f = (f0 / minor) * minor;
     while f <= f1 {
         let x = layout.x_of(rate.tick_of(f));
         let major = f % label_step == 0;
-        let h = if major { 10.0 } else { 4.0 };
-        clip.line_segment(
-            [pos2(x, tick_base - h), pos2(x, tick_base)],
-            Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }),
-        );
+        // the fine ticks come with the pointer; at rest the labelled ones are enough
+        if major || precise {
+            let h = if major { 6.0 } else { 3.0 };
+            clip.line_segment(
+                [pos2(x, tick_base - h), pos2(x, tick_base)],
+                Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }),
+            );
+        }
         if major {
             let label = format_time(rate.tick_of(f), rate, seq.settings.drop_frame, seq.settings.display, 48000);
-            clip.text(pos2(x + 1.0, label_y), Align2::CENTER_CENTER, label, Tokens::ui(11.0), t.tl_ruler_text);
+            let whole_seconds = label_step % rate.timecode_base().max(1) == 0;
+            clip.text(pos2(x + 2.0, label_y), Align2::LEFT_CENTER, ruler_label(&label, whole_seconds), Tokens::ui(11.0), t.tl_ruler_text);
         }
         f += minor;
     }
@@ -153,7 +170,10 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         if r.width() <= 0.0 {
             continue;
         }
-        clip.rect_filled(r, 0.0, c);
+        // Playback warnings show while the pointer is on the ruler; finished previews always.
+        if matches!(span.state, BarState::Green) || ui.rect_contains_pointer(ruler) {
+            clip.rect_filled(r, 0.0, c);
+        }
         let hit = r.expand2(vec2(0.0, 2.0));
         app.auto.add(&format!("timeline.renderBar.{i}"), hit, what);
         if ui.rect_contains_pointer(hit) {
@@ -246,6 +266,8 @@ fn timeline_settings(app: &mut TomaApp, ui: &mut egui::Ui) {
     app.auto.add("timeline.settings.showVideoNames", c.rect, "Show Video Names");
     let c = ui.checkbox(&mut app.ui.timeline.show_audio_names, tl!("Show Audio Names"));
     app.auto.add("timeline.settings.showAudioNames", c.rect, "Show Audio Names");
+    let c = ui.checkbox(&mut app.ui.timeline.show_master, tl!("Mix"));
+    app.auto.add("timeline.settings.showMix", c.rect, "Mix");
     ui.separator();
     let mut te = app.session.state.show_through_edits;
     let c = ui.checkbox(&mut te, tl!("Show Through Edits"));
@@ -269,5 +291,101 @@ fn timeline_settings(app: &mut TomaApp, ui: &mut egui::Ui) {
         app.ui.timeline.video_track_h = 26.0;
         app.ui.timeline.audio_track_h = 26.0;
         ui.close();
+    }
+}
+
+/// The toolbar's snap and marker buttons, and the ones that show only under the pointer. Returns the
+/// x after the last.
+fn toggle_buttons(app: &mut TomaApp, ui: &mut egui::Ui, at: egui::Pos2, near: bool) -> f32 {
+    let t = app.tokens;
+    let p = ui.painter().clone();
+    let mut x = at.x;
+    let toggles: [(Icon, &str, bool, bool, &str, bool); 6] = [
+        (Icon::Magnet, "snap", app.session.state.snapping, true, tl!("Snap in Timeline (S)"), true),
+        (Icon::Marker, "marker", false, false, tl!("Add Marker (M)"), true),
+        (Icon::Nest, "nest", !app.session.state.sequences_as_clips, true, tl!("Insert and overwrite sequences as nests or individual clips"), false),
+        (Icon::Link, "linked", app.session.state.linked_selection, true, tl!("Linked Selection"), false),
+        (Icon::Captions, "captions", false, false, tl!("Caption track options"), false),
+        (Icon::Wrench, "settings", false, false, tl!("Timeline Display Settings"), false),
+    ];
+    for (icon, key, on, toggle, tip, always) in toggles {
+        let r = Rect::from_min_size(pos2(x, at.y), vec2(32.0, 32.0));
+        let resp = ui.interact(r, egui::Id::unique(("tl-toggle", key)), Sense::click()).on_hover_text(tip);
+        app.auto.add(&format!("timeline.toggle.{key}"), r, tip);
+        if always || near {
+            if toggle && on {
+                p.circle_filled(r.center(), 16.0, t.pressed);
+            } else if resp.hovered() {
+                p.circle_filled(r.center(), 16.0, t.hover);
+            }
+            let ink = if toggle && on { t.accent } else { t.text_dim };
+            icons::paint(&p, r.shrink(8.0), icon, ink);
+        }
+        if resp.clicked() {
+            let _ = match key {
+                "nest" => app.session.execute("sequence.nestSequences", json!({})),
+                "snap" => app.session.execute("sequence.snap", json!({})),
+                "linked" => app.session.execute("sequence.linkedSelection", json!({})),
+                "marker" => app.session.execute("markers.add", json!({})),
+                _ => Ok(Value::Null),
+            };
+        }
+        if key == "settings" {
+            // stays open while options are toggled: only a click outside it (or an action) closes it
+            egui::Popup::menu(&resp).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| timeline_settings(app, ui));
+        }
+        x += 36.0;
+    }
+    x
+}
+
+fn zoom_rect(rect: Rect, y: f32) -> Rect {
+    Rect::from_min_size(pos2(rect.max.x - 190.0, y + 6.0), vec2(176.0, 20.0))
+}
+
+/// The timeline's zoom: a minus, a capsule slider and a plus.
+fn zoom_control(app: &mut TomaApp, ui: &mut egui::Ui, zoom: Rect, t: &Tokens) {
+    let p = ui.painter().clone();
+    let track = Rect::from_min_max(pos2(zoom.min.x + 24.0, zoom.center().y - 5.0), pos2(zoom.max.x - 24.0, zoom.center().y + 5.0));
+    let (lo, hi) = (1.0_f64.ln(), 2400.0_f64.ln());
+    let mut frac = ((app.ui.timeline.target_pps.max(1.0).ln() - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
+    let resp = ui.interact(track.expand(5.0), egui::Id::unique("tl-zoom-slider"), Sense::click_and_drag());
+    app.auto.add("timeline.zoomSlider", track, tl!("Zoom"));
+    if (resp.dragged() || resp.clicked())
+        && let Some(at) = resp.interact_pointer_pos()
+    {
+        frac = ((at.x - track.min.x) / track.width().max(1.0)).clamp(0.0, 1.0);
+        app.ui.timeline.target_pps = (lo + (hi - lo) * frac as f64).exp();
+    }
+    p.rect_filled(track, 5.0, t.hover);
+    let knob = track.min.x + 6.0 + (track.width() - 12.0) * frac;
+    p.rect_filled(Rect::from_min_max(track.min, pos2(knob + 6.0, track.max.y)), 5.0, t.accent);
+    p.circle(pos2(knob, track.center().y), 6.0, Color32::WHITE, Stroke::new(1.0, crate::widgets::KNOB_EDGE));
+    for (sign, cx) in [(-1.0_f64, zoom.min.x + 8.0), (1.0, zoom.max.x - 8.0)] {
+        let r = Rect::from_center_size(pos2(cx, zoom.center().y), vec2(18.0, 18.0));
+        let resp = ui.interact(r, egui::Id::unique(("tl-zoom", sign > 0.0)), Sense::click());
+        app.auto.add(if sign > 0.0 { "timeline.zoomIn" } else { "timeline.zoomOut" }, r, tl!("Zoom"));
+        let ink = if resp.hovered() { t.text } else { t.text_dim };
+        p.line_segment([r.center() - vec2(5.0, 0.0), r.center() + vec2(5.0, 0.0)], Stroke::new(1.5, ink));
+        if sign > 0.0 {
+            p.line_segment([r.center() - vec2(0.0, 5.0), r.center() + vec2(0.0, 5.0)], Stroke::new(1.5, ink));
+        }
+        if resp.clicked() {
+            app.ui.timeline.target_pps = (app.ui.timeline.target_pps * if sign > 0.0 { 1.5 } else { 1.0 / 1.5 }).clamp(1.0, 24_000.0);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ruler_label;
+
+    #[test]
+    fn ruler_labels_drop_the_hours_and_frames_every_label_repeats() {
+        assert_eq!(ruler_label("00:00:05:00", true), "00:05");
+        assert_eq!(ruler_label("01:02:05:00", true), "01:02:05");
+        assert_eq!(ruler_label("00:00:05;12", false), "00:05;12");
+        assert_eq!(ruler_label("128+04", true), "128+04");
+        assert_eq!(ruler_label("", true), "");
     }
 }

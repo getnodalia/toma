@@ -5332,7 +5332,7 @@ pub fn secs(s: f64) -> Tick {
 /// Save / Save As (the file becomes the project's path and the project is clean); otherwise Save a
 /// Copy. The first save over a file upgraded from an older schema keeps the original as
 /// `<name> (schema vN backup).<ext>`, with the extension of the file being replaced.
-/// A project is named after its file (as in Premiere): `/a/b/Trailer v2.toma` → `Trailer v2`.
+/// A project is named after its file (as in Premiere): `/a/b/Trailer v2.tom` → `Trailer v2`.
 fn project_name_for(path: &str) -> Option<String> {
     let stem = std::path::Path::new(path).file_stem()?.to_string_lossy().to_string();
     (!stem.is_empty()).then_some(stem)

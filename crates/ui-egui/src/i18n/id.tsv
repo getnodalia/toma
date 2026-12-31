@@ -870,7 +870,6 @@
 	Select audio clips to edit them here	Pilih klip audio untuk mengeditnya di sini
 	Multiple Clips Selected	Beberapa Klip Dipilih
 	The selected clips have different audio types. Assign one type to edit them together.	Klip terpilih memiliki jenis audio yang berbeda. Tetapkan satu jenis untuk mengeditnya bersama.
-	Assign an audio type to the selection:	Tetapkan jenis audio untuk pilihan:
 	Clear Audio Type	Hapus Jenis Audio
 	Preset:	Preset:
 	(Custom)	(Kustom)
@@ -2761,7 +2760,7 @@
 	no GPU adapter: the CPU compositor is used	tidak ada adaptor GPU: kompositor CPU digunakan
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Proyek Toma
-	{name} Selection.toma	{name} Pilihan.toma
+	{name} Selection.tom	{name} Pilihan.tom
 	{name} (Simplified)	{name} (Disederhanakan)
 	Find in:	Cari di:
 	Find:	Cari:
@@ -3883,3 +3882,16 @@
 	Assistant	Asisten
 	Assistant…	Asisten…
 	The assistant is not available here.	Asisten tidak tersedia di sini.
+	Deliver	Kirim
+	What are we cutting?	Kita sunting apa?
+	Start from scratch	Mulai dari nol
+	A project from disk	Proyek dari disk
+	To try Toma	Untuk mencoba Toma
+	Drop files or folders anywhere in the window.	Seret berkas atau folder ke mana saja di jendela.
+	High Quality	Kualitas Tinggi
+	For Sharing	Untuk Dibagikan
+	All settings	Semua pengaturan
+	Looks	Tampilan
+	Color Wheels	Roda Warna
+	Original	Asli
+	What is this clip?	Klip apa ini?

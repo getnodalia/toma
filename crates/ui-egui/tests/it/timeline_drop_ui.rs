@@ -244,6 +244,7 @@ fn hover_at(h: &mut Harness<'static, TomaApp>, pos: egui::Pos2) -> bool {
 fn floating_panel_blocks_os_drop_and_hover_but_uncovered_timeline_still_accepts() {
     for scale in [1.0, 2.0] {
         let mut h = harness();
+        crate::classic_editing(h.state_mut());
         h.ctx.set_pixels_per_point(scale);
         for _ in 0..4 {
             step(&mut h);

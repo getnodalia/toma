@@ -730,6 +730,8 @@ fn locked_edges_do_not_preview_a_trim() {
 
 fn move_existing_clip_to_a_new_track(audio: bool, linked: bool) {
     let mut d = Driver::demo();
+    crate::classic_editing(d.harness.state_mut());
+    d.frames(2);
     d.exec("sequence.linkedSelection", json!({"on": linked}));
     d.exec("sequence.snap", json!({"on": false}));
     d.ok("ui.set", json!({"timeline":{"videoTrackHeight":32,"audioTrackHeight":32}}));

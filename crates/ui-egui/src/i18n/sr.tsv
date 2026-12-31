@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	Изаберите звучне клипове да бисте их уређивали овде
 	Multiple Clips Selected	Изабрано је више клипова
 	The selected clips have different audio types. Assign one type to edit them together.	Изабрани клипови имају различите врсте звука. Доделите једну врсту да бисте их уређивали заједно.
-	Assign an audio type to the selection:	Доделите врсту звука избору:
 	Clear Audio Type	Обриши врсту звука
 	Preset:	Предефинисано подешавање:
 	(Custom)	(Прилагођено)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	нема GPU адаптера: користи се CPU композитор
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma пројекат
-	{name} Selection.toma	Избор {name}.toma
+	{name} Selection.tom	Избор {name}.tom
 	{name} (Simplified)	{name} (поједностављено)
 	Find in:	Тражи у:
 	Find:	Тражи:
@@ -3852,3 +3851,16 @@
 	Assistant	Асистент
 	Assistant…	Асистент…
 	The assistant is not available here.	Асистент овде није доступан.
+	Deliver	Испорука
+	What are we cutting?	Шта монтирамо?
+	Start from scratch	Почни од нуле
+	A project from disk	Пројекат са диска
+	To try Toma	Да испробате Toma
+	Drop files or folders anywhere in the window.	Превуците датотеке или фасцикле било где у прозор.
+	High Quality	Висок квалитет
+	For Sharing	За дељење
+	All settings	Сва подешавања
+	Looks	Изгледи
+	Color Wheels	Точкови боја
+	Original	Оригинал
+	What is this clip?	Шта је овај клип?

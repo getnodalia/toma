@@ -21,7 +21,7 @@ use crate::TomaApp;
 use crate::icons::{self, Icon};
 use crate::theme::Tokens;
 
-const PAD: f32 = 14.0;
+const PAD: f32 = 16.0;
 const FOOTER_H: f32 = 86.0;
 
 /// A command to run after layout.
@@ -48,7 +48,16 @@ impl Ctx<'_> {
 
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
-    let clip_ids = toma_engine::essential_sound::targets(&app.session, &Value::Null);
+    let mut clip_ids = toma_engine::essential_sound::targets(&app.session, &Value::Null);
+    // with nothing selected, the sound under the playhead
+    if clip_ids.is_empty() && app.session.state.selection.is_empty() {
+        let ph = app.session.playhead();
+        let under = app
+            .session
+            .active_sequence()
+            .and_then(|q| q.audio_tracks.iter().find_map(|t| t.items.iter().find(|i| i.enabled && i.range().contains(ph)).map(|i| i.id)));
+        clip_ids.extend(under);
+    }
     let items: Vec<TrackItem> =
         app.session.active_sequence().map(|seq| clip_ids.iter().filter_map(|c| seq.find_item(*c).map(|(_, i)| i.clone())).collect()).unwrap_or_default();
     let presets = toma_engine::essential_sound::presets(&app.session);
@@ -63,7 +72,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     for name in ["Browse", "Edit"] {
         let shown = if name == "Browse" { tl!("Browse") } else { tl!("Edit") };
         let g = painter.layout_no_wrap(shown.to_string(), Tokens::ui(12.5), t.text);
-        let r = Rect::from_min_size(pos2(x - 4.0, ty - 11.0), vec2(g.size().x + 20.0, 22.0));
+        let r = Rect::from_min_size(pos2(x, ty - 11.0), vec2(g.size().x + 20.0, 22.0));
         let resp = ui.interact(r, egui::Id::unique(("es-tab", name)), Sense::click());
         crate::widgets::pill_tab(&painter, r, shown, name == tab, resp.hovered(), &t);
         cx.auto.add(&format!("essentialSound.tab.{name}"), r, name);
@@ -148,10 +157,12 @@ fn edit(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, items: &[TrackItem], preset
     let mut kinds: Vec<Option<AudioType>> = items.iter().map(|i| i.essential.as_ref().map(|e| e.kind)).collect();
     kinds.dedup();
     let title = if items.len() > 1 { tl!("Multiple Clips Selected").to_string() } else { items[0].name.clone() };
-    let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.max.y - FOOTER_H));
+    let typed = items.iter().find_map(|i| i.essential.clone());
+    // the volume footer only means something once the clip has a type
+    let footer_h = if typed.is_some() { FOOTER_H } else { 0.0 };
+    let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.max.y - footer_h));
     let mut child =
         ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(body.min + vec2(PAD, 2.0), body.max - vec2(PAD - 2.0, 2.0))).id_salt("es-edit"));
-    let typed = items.iter().find_map(|i| i.essential.clone());
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 10.0);
         ui.label(egui::RichText::new(&title).font(Tokens::semibold(14.0)).color(t.text));
@@ -166,28 +177,63 @@ fn edit(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, items: &[TrackItem], preset
                             .size(11.5),
                     );
                 } else {
-                    ui.label(egui::RichText::new(tl!("Assign an audio type to the selection:")).color(t.text_dim).size(12.0));
+                    ui.label(egui::RichText::new(tl!("What is this clip?")).color(t.text_dim).size(12.5));
                 }
                 ui.add_space(6.0);
                 for kind in AudioType::ALL {
                     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::click());
                     let p = ui.painter();
-                    p.rect_filled(r.shrink(2.0), t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
-                    type_icon(p, Rect::from_center_size(pos2(r.min.x + 26.0, r.center().y), vec2(22.0, 22.0)), kind, t.text);
-                    p.text(pos2(r.min.x + 50.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(kind.label()), Tokens::semibold(13.0), t.text);
+                    p.rect_filled(r.shrink2(vec2(0.0, 1.0)), 14.0, if resp.hovered() { t.hover } else { t.field_bg });
+                    p.text(pos2(r.min.x + 16.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(kind.label()), Tokens::ui(13.0), t.text);
                     cx.auto.add(&format!("essentialSound.type.{}", kind.label()), r, kind.label());
                     if resp.clicked() {
                         cx.run("essentialSound.setType", json!({"type": kind.id()}));
                     }
                 }
+                quick(ui, cx, None);
             }
         }
         ui.add_space(24.0);
     });
-    footer(ui, cx, Rect::from_min_max(pos2(rect.min.x, rect.max.y - FOOTER_H), rect.max), typed.as_ref());
+    if typed.is_some() {
+        footer(ui, cx, Rect::from_min_max(pos2(rect.min.x, rect.max.y - FOOTER_H), rect.max), typed.as_ref());
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
+/// The two everyday voice controls: noise reduction and clarity. On a clip without an audio type
+/// the first change makes it Dialogue.
+fn quick(ui: &mut egui::Ui, cx: &mut Ctx, st: Option<&EssentialSound>) {
+    let t = cx.t;
+    let rows = [(tl!("Reduce Noise"), "repair.noise", st.map(|s| s.repair.noise)), (tl!("Clarity"), "clarity.enhance", st.map(|s| s.clarity.enhance))];
+    for (label, key, slot) in rows {
+        let v = slot.filter(|s| s.on).map_or(0.0, |s| s.amount);
+        ui.add_space(8.0);
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 48.0), Sense::hover());
+        ui.painter().text(pos2(r.min.x, r.min.y + 10.0), Align2::LEFT_CENTER, label, Tokens::ui(12.5), t.text_dim);
+        ui.painter().text(pos2(r.max.x, r.min.y + 10.0), Align2::RIGHT_CENTER, format!("{:.0} %", v * 10.0), Tokens::ui(12.5), t.text);
+        let track = Rect::from_min_max(pos2(r.min.x, r.min.y + 24.0), pos2(r.max.x, r.min.y + 44.0));
+        let resp = ui.interact(track, egui::Id::unique(("es-quick", key)), Sense::click_and_drag());
+        let travel = track.shrink2(vec2(10.0, 0.0));
+        nodalia_theme::slider::Capsule::new(travel, (v / 10.0).clamp(0.0, 1.0) as f32).height(20.0).paint(ui, &resp);
+        cx.auto.add(&format!("essentialSound.quick.{key}"), track, key);
+        if (resp.dragged() || resp.clicked())
+            && let Some(p) = resp.interact_pointer_pos()
+        {
+            let nv = (f64::from(((p.x - travel.min.x) / travel.width()).clamp(0.0, 1.0)) * 100.0).round() / 10.0;
+            if (nv - v).abs() > 1e-9 {
+                if st.is_none() {
+                    cx.run("essentialSound.setType", json!({"type": AudioType::Dialogue.id()}));
+                }
+                cx.run(
+                    "essentialSound.set",
+                    json!({"values": {format!("{key}.on"): nv > 0.0, format!("{key}.amount"): nv}, "begin": resp.drag_started() || resp.clicked()}),
+                );
+            }
+        }
+    }
+}
+
 fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[TrackItem], presets: &[es::Preset], collapsed: &[String], expanded: &[String]) {
     let t = cx.t;
     let kind = st.kind;
@@ -200,6 +246,9 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
         cx.run("essentialSound.clearType", json!({}));
     }
     ui.add_space(6.0);
+    if kind == AudioType::Dialogue {
+        quick(ui, cx, Some(st));
+    }
     // Preset: [▾] save delete
     ui.label(egui::RichText::new(tl!("Preset:")).color(t.text_dim).size(12.0));
     let mine: Vec<&es::Preset> = presets.iter().filter(|p| p.kind == kind).collect();
@@ -515,8 +564,9 @@ fn slider(ui: &mut egui::Ui, cx: &mut Ctx, label: &str, key: &str, v: f64, range
 /// The bare slider: NDL's capsule. Sends `essentialSound.set` while dragged.
 fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64, (lo, hi): (f64, f64), active: bool) {
     let f = ((v - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
-    let resp = ui.interact(track.expand2(vec2(6.0, 4.0)), egui::Id::unique(("es-slider", key)), Sense::click_and_drag());
-    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(16.0).enabled(active);
+    let resp = ui.interact(track.expand2(vec2(0.0, 4.0)), egui::Id::unique(("es-slider", key)), Sense::click_and_drag());
+    let travel = track.shrink2(vec2(10.0, 0.0));
+    let mut capsule = nodalia_theme::slider::Capsule::new(travel, f).height(20.0).enabled(active);
     if lo < 0.0 && hi > 0.0 {
         capsule = capsule.from((-lo / (hi - lo)) as f32);
     }
@@ -528,7 +578,7 @@ fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64,
     if (resp.dragged() || resp.clicked())
         && let Some(p) = resp.interact_pointer_pos()
     {
-        let nf = ((p.x - track.min.x) / track.width()).clamp(0.0, 1.0) as f64;
+        let nf = ((p.x - travel.min.x) / travel.width()).clamp(0.0, 1.0) as f64;
         let mut nv = lo + nf * (hi - lo);
         nv = (nv * 10.0).round() / 10.0;
         if (nv - v).abs() > 1e-9 {

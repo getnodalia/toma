@@ -30,6 +30,7 @@ impl Driver {
         let (tx, rx) = channel();
         let mut app = TomaApp::new(session).with_control(rx);
         crate::two_monitors(&mut app);
+        app.ui.timeline.show_master = true;
         let snapshots = std::env::var_os("TOMA_UI_SNAPSHOT_DIR").map(std::path::PathBuf::from);
         let mut b = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000);
         if let Some(dt) = step_dt {
@@ -172,6 +173,8 @@ impl Driver {
 fn audio_chrome_switches_between_themes() {
     let mut d = Driver::demo();
     d.ok("ui.set", json!({"workspace": "Audio"}));
+    // the full mixer is the second tab of the workspace
+    d.ok("ui.panel.show", json!({"panel": "AudioTrackMixer"}));
     for theme in ["light", "dark", "medium"] {
         d.ok("ui.set", json!({"theme": theme}));
         d.frames(3);
@@ -185,6 +188,8 @@ fn audio_chrome_switches_between_themes() {
 fn track_mixer_controls_by_id_and_by_drag() {
     let mut d = Driver::demo();
     d.ok("ui.set", json!({"workspace": "Audio"}));
+    // the full mixer is the second tab of the workspace
+    d.ok("ui.panel.show", json!({"panel": "AudioTrackMixer"}));
     d.frames(3);
     let ids = d.ids("mixer.");
     for id in [
@@ -235,6 +240,8 @@ fn track_mixer_controls_by_id_and_by_drag() {
 fn recording_a_touch_pass_from_the_fader() {
     let mut d = Driver::demo();
     d.ok("ui.set", json!({"workspace": "Audio"}));
+    // the full mixer is the second tab of the workspace
+    d.ok("ui.panel.show", json!({"panel": "AudioTrackMixer"}));
     d.frames(3);
     d.exec("mixer.setStrip", json!({"strip": "A1", "mode": "Touch"}));
     d.exec("playhead.set", json!({"seconds": 1.0}));
@@ -478,6 +485,10 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {
     for workspace in ["Editing", "Audio"] {
         let mut d = Driver::demo_with_step_dt(Some(0.1));
         d.ok("ui.set", json!({"workspace": workspace}));
+        if workspace == "Editing" {
+            crate::classic_editing(d.harness.state_mut());
+            d.frames(2);
+        }
         d.ok("ui.playback", json!({"action": "play"}));
         d.frames(10);
         let prefix = if workspace == "Audio" { "mixer.Mix.meter" } else { "audioMeters.channel." };

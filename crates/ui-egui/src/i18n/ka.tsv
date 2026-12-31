@@ -861,7 +861,6 @@
 	Select audio clips to edit them here	აირჩიეთ აუდიოკლიპები აქ სარედაქტიროდ
 	Multiple Clips Selected	არჩეულია რამდენიმე კლიპი
 	The selected clips have different audio types. Assign one type to edit them together.	არჩეულ კლიპებს განსხვავებული აუდიოტიპები აქვთ. მათი ერთად სარედაქტიროდ მიანიჭეთ ერთი ტიპი.
-	Assign an audio type to the selection:	არჩეულს მიანიჭეთ აუდიოტიპი:
 	Clear Audio Type	აუდიოტიპის გასუფთავება
 	Preset:	პრესეტი:
 	(Custom)	(საკუთარი)
@@ -2755,7 +2754,7 @@
 	no GPU adapter: the CPU compositor is used	GPU ადაპტერი არ არის: გამოიყენება CPU კომპოზიტორი
 	Avid Log Exchange	Avid Log Exchange
 	Toma Project	Toma-ს პროექტი
-	{name} Selection.toma	{name} არჩეული.toma
+	{name} Selection.tom	{name} არჩეული.tom
 	{name} (Simplified)	{name} (გამარტივებული)
 	Find in:	ძიება სად:
 	Find:	მოძებნე:
@@ -3852,3 +3851,16 @@
 	Assistant	ასისტენტი
 	Assistant…	ასისტენტი…
 	The assistant is not available here.	ასისტენტი აქ მიუწვდომელია.
+	Deliver	ჩაბარება
+	What are we cutting?	რას ვამონტაჟებთ?
+	Start from scratch	ცარიელიდან დაწყება
+	A project from disk	პროექტი დისკიდან
+	To try Toma	Toma-ს გამოსაცდელად
+	Drop files or folders anywhere in the window.	ჩააგდეთ ფაილები ან საქაღალდეები ფანჯრის ნებისმიერ ადგილას.
+	High Quality	მაღალი ხარისხი
+	For Sharing	გასაზიარებლად
+	All settings	ყველა პარამეტრი
+	Looks	სტილები
+	Color Wheels	ფერის ბორბლები
+	Original	ორიგინალი
+	What is this clip?	რა არის ეს კლიპი?

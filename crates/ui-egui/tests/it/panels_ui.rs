@@ -636,17 +636,9 @@ fn scopes_of_colour_bars() {
     }
 }
 
-/// #1075: child backgrounds must not cover the focus outline shared with Program. Check the
-/// rendered primitives, including Media Browser's parent group, in both requested themes.
+/// The islands mark focus by their tab (and its menu), not by an outline around the frame.
 #[test]
-fn focused_panel_outline_is_not_covered_by_child_backgrounds() {
-    fn rectangles<'a>(shape: &'a egui::Shape, clip: egui::Rect, out: &mut Vec<(&'a egui::epaint::RectShape, egui::Rect)>) {
-        match shape {
-            egui::Shape::Rect(rect) => out.push((rect, clip)),
-            egui::Shape::Vec(shapes) => shapes.iter().for_each(|shape| rectangles(shape, clip, out)),
-            _ => {}
-        }
-    }
+fn no_focus_outline_is_drawn_around_a_panel() {
     let mut d = Driver::demo();
     for theme in ["dark", "light"] {
         d.ok("ui.set", json!({"theme": theme}));
@@ -655,34 +647,11 @@ fn focused_panel_outline_is_not_covered_by_child_backgrounds() {
             d.ok("ui.set", json!({"focused": panel}));
             d.frames(3);
             d.snapshot(&format!("focus-{theme}-{panel}"), None);
-            let mut rects = Vec::new();
-            for shape in &d.harness.output().shapes {
-                rectangles(&shape.shape, shape.clip_rect, &mut rects);
-            }
             let focus = d.harness.state().tokens.focus;
-            let outlines: Vec<_> = rects
-                .iter()
-                .enumerate()
-                .filter(|(_, (r, _))| r.stroke.color == focus && r.stroke.width == 1.0 && r.rect.width() > 100.0 && r.rect.height() > 80.0)
-                .collect();
-            assert_eq!(outlines.len(), 1, "{theme} {panel}: one focus outline for the whole parent group");
-            let (at, (outline, _)) = outlines[0];
-            let bounds = outline.rect;
-            let strips = [
-                egui::Rect::from_min_max(bounds.min, egui::pos2(bounds.max.x, bounds.min.y + 1.0)),
-                egui::Rect::from_min_max(egui::pos2(bounds.min.x, bounds.max.y - 1.0), bounds.max),
-                egui::Rect::from_min_max(bounds.min, egui::pos2(bounds.min.x + 1.0, bounds.max.y)),
-                egui::Rect::from_min_max(egui::pos2(bounds.max.x - 1.0, bounds.min.y), bounds.max),
-            ];
-            for (child, clip) in &rects[at + 1..] {
-                if child.fill.a() != 0 {
-                    let painted = child.rect.intersect(*clip);
-                    assert!(
-                        strips.iter().all(|edge| !edge.intersect(painted).is_positive()),
-                        "{theme} {panel}: a later child background {painted:?} covers the focus outline {bounds:?}"
-                    );
-                }
-            }
+            let outlined = d.harness.output().shapes.iter().any(|s| {
+                matches!(&s.shape, egui::Shape::Rect(r) if r.stroke.color == focus && r.stroke.width == 1.0 && r.rect.width() > 100.0 && r.rect.height() > 80.0)
+            });
+            assert!(!outlined, "{theme} {panel}");
         }
     }
 }
@@ -958,12 +927,12 @@ fn painted_text(d: &Driver) -> Vec<(String, egui::Pos2, egui::FontId, egui::Colo
 // Regression test for #130: the big blue timecodes over the timeline and under the monitors were
 // drawn in 15 pt semibold; Premiere's are regular weight, 16 pt, in the timecode colour.
 #[test]
-fn big_timecodes_are_regular_weight_16pt_in_the_timecode_colour() {
+fn big_timecodes_are_regular_weight_16pt_in_the_text_colour() {
     let mut d = Driver::demo();
     d.ok("ui.panel.show", json!({"panel": "Program"}));
     d.ok("ui.panel.show", json!({"panel": "ReferenceMonitor"}));
     d.frames(3);
-    let timecode = d.app().tokens.timecode;
+    let text_color = d.app().tokens.text;
     for id in ["timeline.timecode", "program.timecode", "reference.timecode"] {
         let rect = {
             let v = d.ok("ui.elements", json!({"prefix": id}));
@@ -980,7 +949,7 @@ fn big_timecodes_are_regular_weight_16pt_in_the_timecode_colour() {
             .find(|(text, pos, ..)| *text == shown && rect.expand(2.0).contains(*pos))
             .unwrap_or_else(|| panic!("{id}: `{shown}` is not drawn in {rect:?}"));
         assert_eq!(font, egui::FontId::new(16.0, egui::FontFamily::Proportional), "{id}: font");
-        assert_eq!(color, timecode, "{id}: colour");
+        assert_eq!(color, text_color, "{id}: colour");
     }
 }
 
@@ -989,6 +958,8 @@ fn big_timecodes_are_regular_weight_16pt_in_the_timecode_colour() {
 #[test]
 fn menu_bar_menus_use_the_13pt_menu_text() {
     let mut d = Driver::demo();
+    d.app().ui.show_menu_bar = true;
+    d.frames(2);
     d.click("menu.File");
     d.frames(3);
     for id in ["menu.File", "menu.file.open", "menu.file.save", "menu.file.saveAs"] {

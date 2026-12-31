@@ -57,6 +57,7 @@ impl Driver {
         let fill = Arc::new(Mutex::new(None));
         let starts = Arc::new(AtomicUsize::new(0));
         let mut app = TomaApp::new(session).with_control(rx);
+        crate::classic_editing(&mut app);
         app.audio = Some(Box::new(Out { fill: fill.clone(), starts: starts.clone() }));
         let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000).build_eframe(move |_cc| app);
         let mut d = Driver { harness, tx, fill, starts };

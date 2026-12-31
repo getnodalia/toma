@@ -160,6 +160,9 @@ impl Driver {
 #[test]
 fn a_first_clip_that_does_not_match_asks_and_the_sequence_can_take_its_settings() {
     let mut d = Driver::new();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let movie = d.movie();
     d.drag_to_timeline(movie);
     let status = d.app().ui.status.clone();
@@ -178,6 +181,9 @@ fn a_first_clip_that_does_not_match_asks_and_the_sequence_can_take_its_settings(
 #[test]
 fn keep_existing_settings_puts_the_clip_in_as_it_is() {
     let mut d = Driver::new();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let movie = d.movie();
     d.drag_to_timeline(movie);
     assert_eq!(d.dialog(), json!("ClipMismatch"));
@@ -192,6 +198,9 @@ fn keep_existing_settings_puts_the_clip_in_as_it_is() {
 #[test]
 fn escape_puts_nothing_in() {
     let mut d = Driver::new();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let movie = d.movie();
     d.drag_to_timeline(movie);
     assert_eq!(d.dialog(), json!("ClipMismatch"));
@@ -204,6 +213,9 @@ fn escape_puts_nothing_in() {
 #[test]
 fn with_the_warning_turned_off_the_clip_goes_in_as_it_is() {
     let mut d = Driver::new();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     d.exec("prefs.set", json!({"key": "timeline.clipMismatchWarning", "value": false}));
     let movie = d.movie();
     d.drag_to_timeline(movie);
@@ -214,6 +226,9 @@ fn with_the_warning_turned_off_the_clip_goes_in_as_it_is() {
 #[test]
 fn overwrite_from_the_source_monitor_asks_too() {
     let mut d = Driver::new();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let movie = d.movie();
     d.exec("source.open", json!({"item": movie}));
     // the menu path, as the Overwrite button and the . key take

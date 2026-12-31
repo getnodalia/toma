@@ -238,7 +238,6 @@
 	ASC CDL	ASC CDL
 	Aspect	종횡비
 	Assembly	어셈블리
-	Assign an audio type to the selection:	선택 항목에 오디오 유형 지정:
 	Assign {key} to {command}	{key}을(를) {command}에 할당
 	Asymmetry	비대칭
 	At playback end, return to beginning when restarting playback	재생 끝에서 다시 재생 시 처음으로 돌아가기
@@ -3538,7 +3537,7 @@
 	{name} (Simplified)	{name}(단순화)
 	{name} (user)	{name}(사용자)
 	{name} - Edited	{name} - 편집됨
-	{name} Selection.toma	{name} 선택.toma
+	{name} Selection.tom	{name} 선택.tom
 	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	클립 {n}개의 미디어를 찾을 수 없습니다. 찾기, 폴더 검색 또는 오프라인 유지를 선택하세요.
 	{n} clip(s) selected.	클립 {n}개 선택됨.
 	{n} clip(s) selected; the clip on the reference track stays put.	클립 {n}개 선택됨. 기준 트랙의 클립은 고정됩니다.
@@ -3869,3 +3868,16 @@
 	Assistant	어시스턴트
 	Assistant…	어시스턴트…
 	The assistant is not available here.	여기서는 어시스턴트를 사용할 수 없습니다.
+	Deliver	납품
+	What are we cutting?	무엇을 편집할까요?
+	Start from scratch	빈 상태에서 시작
+	A project from disk	디스크의 프로젝트
+	To try Toma	Toma 체험하기
+	Drop files or folders anywhere in the window.	파일이나 폴더를 창 아무 곳에나 끌어 놓으세요.
+	High Quality	고품질
+	For Sharing	공유용
+	All settings	모든 설정
+	Looks	룩
+	Color Wheels	색상 휠
+	Original	원본
+	What is this clip?	이 클립은 무엇인가요?
