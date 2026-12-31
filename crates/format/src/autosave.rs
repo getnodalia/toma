@@ -1,12 +1,12 @@
 //! Auto-save file naming and rotation (Premiere behaviour).
 //!
 //! Auto-saves go to an `Auto-Save` folder next to the project, named
-//! `<project name>-YYYY-MM-DD_HH-MM-SS-<unix seconds>.toma` (local wall-clock time, then the real
+//! `<project name>-YYYY-MM-DD_HH-MM-SS-<unix seconds>.tom` (local wall-clock time, then the real
 //! time that orders the files). If multiple saves have the same timestamp, `-collision-N` is appended.
 //! After each write the oldest files of that project beyond the "Maximum Project Versions" limit are
-//! deleted. Only files whose name is exactly `<name>-<timestamp>.toma`,
-//! `<name>-<timestamp>-<unix seconds>.toma` or `<name>-<timestamp>-<unix seconds>-collision-N.toma`
-//! are ever touched. Auto-saves written before the project files were renamed end in `.fcproj`;
+//! deleted. Only files whose name is exactly `<name>-<timestamp>.tom`,
+//! `<name>-<timestamp>-<unix seconds>.tom` or `<name>-<timestamp>-<unix seconds>-collision-N.tom`
+//! are ever touched. Auto-saves written before the project files were renamed end in `.toma` or `.fcproj`;
 //! they are still listed and rotated with the new ones.
 
 use std::fs;
@@ -73,7 +73,7 @@ pub fn display_time(unix: i64, offset_secs: i32) -> String {
     format!("{y:04}-{mo:02}-{d:02} {h:02}:{mi:02}:{s:02}")
 }
 
-/// `<stem>-YYYY-MM-DD_HH-MM-SS-<unix seconds>.toma`. The local stamp is for people; the unix time
+/// `<stem>-YYYY-MM-DD_HH-MM-SS-<unix seconds>.tom`. The local stamp is for people; the unix time
 /// orders the files (the local clock can go back, or repeat an hour, when daylight saving time ends).
 pub fn auto_save_name(name: &str, unix: i64, offset_secs: i32) -> String {
     format!("{}-{}-{unix}.{}", file_stem(name), timestamp(unix, offset_secs), crate::EXTENSION)
@@ -228,10 +228,10 @@ mod tests {
 
     #[test]
     fn names_and_stems() {
-        assert_eq!(auto_save_name("My Film", 0, 0), "My Film-1970-01-01_00-00-00-0.toma");
+        assert_eq!(auto_save_name("My Film", 0, 0), "My Film-1970-01-01_00-00-00-0.tom");
         assert_eq!(file_stem("a/b:c"), "a_b_c");
         assert_eq!(file_stem("  "), "Untitled");
-        assert_eq!(auto_save_dir(Path::new("/x/y/p.toma")), Path::new("/x/y/Auto-Save"));
+        assert_eq!(auto_save_dir(Path::new("/x/y/p.tom")), Path::new("/x/y/Auto-Save"));
     }
 
     #[test]
@@ -285,7 +285,7 @@ mod tests {
         assert!(!base.exists());
         assert!(first_collision.exists());
         let second_collision = write_auto_save(&d, "Cut", unix, 0, b"second collision", 1).unwrap();
-        assert!(second_collision.ends_with(format!("Cut-{}-{unix}-collision-2.toma", timestamp(unix, 0))));
+        assert!(second_collision.ends_with(format!("Cut-{}-{unix}-collision-2.tom", timestamp(unix, 0))));
         assert!(second_collision.exists());
         assert_eq!(fs::read(&second_collision).unwrap(), b"second collision");
         fs::remove_dir_all(&d).unwrap();
@@ -302,7 +302,7 @@ mod tests {
         // Rotation has removed the base and collision 1; the next save must not reuse number 1,
         // which would sort before collision 2 and be deleted as the oldest.
         let fourth = write_auto_save(&d, "Cut", unix, 0, b"third collision", 1).unwrap();
-        assert!(fourth.ends_with(format!("Cut-{}-{unix}-collision-3.toma", timestamp(unix, 0))));
+        assert!(fourth.ends_with(format!("Cut-{}-{unix}-collision-3.tom", timestamp(unix, 0))));
         assert_eq!(fs::read(&fourth).unwrap(), b"third collision");
         assert_eq!(list_auto_saves(&d, "Cut"), vec![fourth]);
         fs::remove_dir_all(&d).unwrap();
@@ -313,7 +313,7 @@ mod tests {
         let d = std::env::temp_dir().join(format!("toma-rotate-invalid-collision-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
-        let invalid = d.join("Cut-2026-09-18_22-13-20-1790000000-collision-01.toma");
+        let invalid = d.join("Cut-2026-09-18_22-13-20-1790000000-collision-01.tom");
         fs::write(&invalid, b"keep").unwrap();
         assert!(list_auto_saves(&d, "Cut").is_empty());
         rotate(&d, "Cut", 1).unwrap();
@@ -333,8 +333,8 @@ mod tests {
         fs::write(d.join("notes.txt"), b"keep").unwrap();
         let left = list_auto_saves(&d, "Cut");
         assert_eq!(left.len(), 5);
-        assert!(left[0].to_string_lossy().ends_with(&format!("Cut-{}-1790000120.toma", timestamp(1_790_000_120, 0))));
-        assert!(left[4].to_string_lossy().ends_with(&format!("Cut-{}-1790000360.toma", timestamp(1_790_000_360, 0))));
+        assert!(left[0].to_string_lossy().ends_with(&format!("Cut-{}-1790000120.tom", timestamp(1_790_000_120, 0))));
+        assert!(left[4].to_string_lossy().ends_with(&format!("Cut-{}-1790000360.tom", timestamp(1_790_000_360, 0))));
         assert_eq!(list_auto_saves(&d, "Cut-Two").len(), 1);
         assert!(d.join("notes.txt").exists());
         rotate(&d, "Cut", 2).unwrap();
@@ -350,13 +350,16 @@ mod tests {
         fs::create_dir_all(&d).unwrap();
         let old = d.join(format!("Cut-{}-1790000000.fcproj", timestamp(1_790_000_000, 0)));
         fs::write(&old, b"{}").unwrap();
+        let toma = d.join(format!("Cut-{}-1790000001.toma", timestamp(1_790_000_001, 0)));
+        fs::write(&toma, b"{}").unwrap();
         for i in 1..3 {
             write_auto_save(&d, "Cut", 1_790_000_000 + i * 60, 0, b"{}", 2).unwrap();
         }
         let left = list_auto_saves(&d, "Cut");
         assert_eq!(left.len(), 2);
         assert!(!old.exists(), "the oldest, an .fcproj, was rotated away");
-        assert!(left.iter().all(|p| p.extension().is_some_and(|e| e == "toma")));
+        assert!(!toma.exists(), "the next oldest, a .toma, was rotated away");
+        assert!(left.iter().all(|p| p.extension().is_some_and(|e| e == "tom")));
         fs::remove_dir_all(&d).unwrap();
     }
 }

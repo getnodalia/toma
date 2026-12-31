@@ -15,7 +15,7 @@ only). "Tested" names the evidence.
 | Format | Premiere | Read | Write | Tested | % |
 |---|---|---|---|---|---|
 | **Premiere project `.prproj`** | native | yes, in part (no graphics, captions, multicam or time remapping) | **no** | Compressed parts share one byte budget and require valid checksums. Tests on projects written by hand; one real project, clip list compared, not rendered | ~45% (estimated; [G2](gaps.md#g2-premieres-prproj-is-read-only-in-part)) |
-| Our project `.toma` | — | yes, schema migrations | yes, atomic, auto-save, recovery journal | migration tests | — |
+| Our project `.tom` | — | yes, schema migrations | yes, atomic, auto-save, recovery journal | migration tests | — |
 | FCP7 XML (`xmeml`) | read + write | yes | yes | round-trip tests; Premiere-exported XML slow (#461) | 75% |
 | FCPXML | read (via XtoCC) | yes | yes | round-trip tests | 80% |
 | AAF (Edit Protocol) | read + write | yes | yes (embedded / linked / consolidated) | own CFB; **never opened in Media Composer / Pro Tools** | 55% |
@@ -24,7 +24,7 @@ only). "Tested" names the evidence.
 | OpenTimelineIO | read + write (26.0) | yes | yes | tests | 80% |
 | Avid Log Exchange (ALE) | write | no | yes | — | 70% |
 | Marker CSV / text | write | — | yes (#454) | — | 80% |
-| Selection as project | Premiere project | — | `.toma` only | — | 50% |
+| Selection as project | Premiere project | — | `.tom` only | — | 50% |
 | Templates (`.prproj` templates) | yes | — | our templates | — | 70% |
 | Motion Graphics templates `.mogrt` | read + write | **refused by design** (clean-room, AGENTS.md §1); our `.fcgt` instead | `.fcgt` | — | n/a |
 | Effect presets `.prfpset` | read + write | yes (plain XML and gzip `.prfpset`, bin folders, keyframes, Bezier easing, Motion / Opacity / Transform / Crop / Blur / Color / Keying / Distort / Stylize / Time / Transition / Audio effects, `<data dir>/Effect Presets` drop folder) | our JSON presets | unit tests | 80% |

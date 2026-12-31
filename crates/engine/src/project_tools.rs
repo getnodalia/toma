@@ -664,7 +664,7 @@ fn list_templates(s: &mut Session, _: &Value) -> Result<Value> {
     Ok(Value::Array(v))
 }
 
-/// The template named `name` in `dir`: `<name>.toma`, or an older `<name>.fcproj` when only that
+/// The template named `name` in `dir`: `<name>.tom`, or an older `<name>.fcproj` when only that
 /// exists.
 fn template_file(dir: &Path, name: &str) -> std::path::PathBuf {
     let current = dir.join(format!("{name}.{}", toma_format::EXTENSION));

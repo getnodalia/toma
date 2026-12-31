@@ -57,7 +57,7 @@ mod tests {
         let movie = dir.join("clip.mp4");
         make_movie(&movie, DemoScene::Dunes, 320, 180, 12);
         let (mut s, _, _) = session_with(&[&movie]);
-        let project = dir.join("film.toma").to_string_lossy().into_owned();
+        let project = dir.join("film.tom").to_string_lossy().into_owned();
         s.execute("file.saveAs", json!({"path": project})).unwrap();
 
         let (w, h, rgba) = render(&project, 160, Arc::new(FsServices)).expect("a frame");
@@ -68,10 +68,10 @@ mod tests {
 
         std::fs::remove_file(&movie).unwrap();
         assert!(render(&project, 160, Arc::new(FsServices)).is_none(), "missing media keep the icon");
-        let junk = dir.join("junk.toma");
+        let junk = dir.join("junk.tom");
         std::fs::write(&junk, b"not a project").unwrap();
         assert!(render(&junk.to_string_lossy(), 160, Arc::new(FsServices)).is_none());
-        assert!(render(&dir.join("gone.toma").to_string_lossy(), 160, Arc::new(FsServices)).is_none());
+        assert!(render(&dir.join("gone.tom").to_string_lossy(), 160, Arc::new(FsServices)).is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

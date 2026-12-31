@@ -62,8 +62,9 @@
         <RegistryValue Root="HKMU" Key="Software\Classes\Toma.Media\shell\open\command" Value="&quot;[#TomaExe]&quot; &quot;%1&quot;" Type="string" />
 
         <!-- "Open with": Windows reads only the value names under OpenWithProgids; the data is
-             ignored (WiX rejects an empty Value, so it repeats the ProgId). `.fcproj` is the
-             extension projects had before Toma had its own; they still open. -->
+             ignored (WiX rejects an empty Value, so it repeats the ProgId). `.toma` and
+             `.fcproj` are older project extensions; they still open. -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\.tom\OpenWithProgids" Name="Toma.Project" Value="Toma.Project" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.toma\OpenWithProgids" Name="Toma.Project" Value="Toma.Project" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.fcproj\OpenWithProgids" Name="Toma.Project" Value="Toma.Project" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.mp4\OpenWithProgids" Name="Toma.Media" Value="Toma.Media" Type="string" />
@@ -80,7 +81,8 @@
 
         <!-- Settings > Default apps: lets the user pick Toma for these types. -->
         <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities" Name="ApplicationName" Value="Toma" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities" Name="ApplicationDescription" Value="Open-source video editor for .toma projects and video files" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities" Name="ApplicationDescription" Value="Open-source video editor for .tom projects and video files" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities\FileAssociations" Name=".tom" Value="Toma.Project" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities\FileAssociations" Name=".toma" Value="Toma.Project" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities\FileAssociations" Name=".fcproj" Value="Toma.Project" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Toma\Capabilities\FileAssociations" Name=".mp4" Value="Toma.Media" Type="string" />

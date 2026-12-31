@@ -8,8 +8,8 @@ use rules::{DEFAULT_OPEN_NAME, MAX_OPEN_BYTES, PROJECT_OPEN_MAX, is_project, is_
 
 #[test]
 fn open_names_fall_back_to_the_default_and_lose_path_separators() {
-    assert_eq!(open_name("Trailer v2.toma"), "Trailer v2.toma");
-    assert_eq!(open_name("Sheet2/../etc.toma"), "Sheet2_.._etc.toma");
+    assert_eq!(open_name("Trailer v2.tom"), "Trailer v2.tom");
+    assert_eq!(open_name("Sheet2/../etc.tom"), "Sheet2_.._etc.tom");
     assert_eq!(open_name("document"), DEFAULT_OPEN_NAME, "what the crate says for a missing or blank name");
     assert_eq!(open_name(""), DEFAULT_OPEN_NAME);
     assert_eq!(open_name("   "), DEFAULT_OPEN_NAME);
@@ -17,7 +17,7 @@ fn open_names_fall_back_to_the_default_and_lose_path_separators() {
 
 #[test]
 fn only_project_files_open_as_projects() {
-    assert!(is_project("Trailer.toma"));
+    assert!(is_project("Trailer.tom"));
     assert!(is_project("TRAILER.TOMA"));
     // projects saved before the rename still open
     assert!(is_project("Trailer.fcproj"));
@@ -33,14 +33,14 @@ fn only_project_files_open_as_projects() {
 fn save_as_only_when_the_host_gains_a_new_document_file() {
     // Save of the document the host opened, under its own name — and a Save As back to the
     // file the host already has as the document: it stays the document, so `false`.
-    assert!(!is_save_as("/projects/Movie.toma", Some("/projects/Movie.toma"), Some("/projects/Movie.toma")));
+    assert!(!is_save_as("/projects/Movie.tom", Some("/projects/Movie.tom"), Some("/projects/Movie.tom")));
     // Save As (the session adopts the written path), and the first Save of an untitled
     // project: the file becomes the document's file, new to the host.
-    assert!(is_save_as("/projects/Trailer.toma", Some("/projects/Movie.toma"), Some("/projects/Trailer.toma")));
-    assert!(is_save_as("/projects/Untitled.toma", None, Some("/projects/Untitled.toma")));
+    assert!(is_save_as("/projects/Trailer.tom", Some("/projects/Movie.tom"), Some("/projects/Trailer.tom")));
+    assert!(is_save_as("/projects/Untitled.tom", None, Some("/projects/Untitled.tom")));
     // Save a Copy, exports, captions, the schema backup: copies; the document's file stays.
-    assert!(!is_save_as("/projects/Movie copy.toma", Some("/projects/Movie.toma"), Some("/projects/Movie.toma")));
-    assert!(!is_save_as("/exports/trailer.mp4", Some("/projects/Movie.toma"), Some("/projects/Movie.toma")));
+    assert!(!is_save_as("/projects/Movie copy.tom", Some("/projects/Movie.tom"), Some("/projects/Movie.tom")));
+    assert!(!is_save_as("/exports/trailer.mp4", Some("/projects/Movie.tom"), Some("/projects/Movie.tom")));
     assert!(!is_save_as("/exports/captions.srt", None, None));
 }
 
