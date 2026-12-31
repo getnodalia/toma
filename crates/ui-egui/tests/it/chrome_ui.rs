@@ -36,9 +36,9 @@ fn body_extent(h: &Harness<'static, TomaApp>) -> (f32, f32) {
 }
 
 #[test]
-fn header_and_status_bar_are_shown_by_default() {
+fn the_header_shows_by_default_and_the_status_bar_is_opt_in() {
     assert!(UiState::default().show_header);
-    assert!(UiState::default().show_status_bar);
+    assert!(!UiState::default().show_status_bar);
     let h = harness(true, true);
     assert!(!h.state().auto.query("header.").is_empty());
     assert!(!h.state().auto.query("status.").is_empty());

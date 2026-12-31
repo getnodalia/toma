@@ -221,10 +221,10 @@ pub(super) fn draw_clip(
     let radius = clip_radius(body);
     p.rect_filled(body, radius, fill);
     let w = body.width();
-    // video thumbnails, aspect-correct, inside a thin frame of the label colour: the head frame, head and tail, or
+    // video thumbnails, aspect-correct, filling the clip: the head frame, head and tail, or
     // frames side by side across the clip (Show Video Thumbnails in the wrench menu)
     if kind == TrackKind::Video && app.ui.timeline.show_thumbnails && body.height() > 28.0 && w > 20.0 && it.enabled {
-        let th = body.shrink(2.0);
+        let th = body;
         let aspect = app.session.project.item(it.item).and_then(|pi| match &pi.kind {
             toma_project::ItemKind::Media(m) => m.info.video.as_ref().map(|v| v.width as f32 / v.height as f32),
             toma_project::ItemKind::Sequence(s) => Some(s.settings.width as f32 / s.settings.height as f32),
@@ -251,7 +251,7 @@ pub(super) fn draw_clip(
                     .unwrap_or((it.item, mt));
                 if let Some((tex, _)) = app.thumbnail(ctx, thumb_item, mt, 160) {
                     let r = Rect::from_min_size(pos2(x, th.min.y), vec2(w, th.height()));
-                    paint_thumbnail(&cp, tex, r, th, (radius - 2.0).max(0.0));
+                    paint_thumbnail(&cp, tex, r, th, radius);
                 }
             }
         }
@@ -291,7 +291,7 @@ pub(super) fn draw_clip(
         cp.galley(pos2(chip.min.x + 6.0, chip.center().y - galley.size().y / 2.0), galley, ink);
     }
     // fx badge right-aligned at the top
-    if badge && chip_h >= 8.0 {
+    if badge && chip_h >= 8.0 && clip_p.ctx().pointer_hover_pos().is_some_and(|at| body.contains(at)) {
         let col = if it.has_standard_effects() { Color32::from_rgb(0xe8, 0xc5, 0x4a) } else { Color32::from_gray(0xc8) };
         let chip = Rect::from_min_size(pos2(body.max.x - 27.0, chip_top), vec2(22.0, chip_h));
         clip_p.rect_filled(chip, chip_h / 2.0, chip_fill);
@@ -377,7 +377,6 @@ pub(super) fn draw_transition(p: &egui::Painter, r: Rect, trn: &toma_project::Tr
             Stroke::new(1.0, Color32::from_white_alpha(150)),
         ));
     }
-    cp.rect_stroke(r, radius, Stroke::new(1.0, Color32::from_white_alpha(90)), StrokeKind::Inside);
     if selected {
         cp.rect_stroke(r, radius, Stroke::new(2.0, t.accent), StrokeKind::Inside);
     }

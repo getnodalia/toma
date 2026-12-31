@@ -498,7 +498,7 @@ pub fn dialog_buttons<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::I
 
 /// A set of related controls in a dialog: a faint rounded fill, never an outline.
 pub fn group<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::InnerResponse<R> {
-    egui::Frame::new().fill(ui.visuals().text_color().gamma_multiply(0.03)).corner_radius(10.0).inner_margin(egui::Margin::symmetric(12, 10)).show(ui, add)
+    egui::Frame::new().inner_margin(egui::Margin::symmetric(4, 6)).show(ui, add)
 }
 
 /// Search field with a magnifier icon.

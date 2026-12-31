@@ -61,9 +61,8 @@ pub(crate) use waveforms::request_peaks;
 #[cfg(test)]
 use waveforms::{source_peaks, waveform_display_gain, waveform_zone_height};
 
-const TOP_H: f32 = 58.0; // timecode + toolbar (left) / ruler (right)
-const RULER_H: f32 = 44.0;
-const TOOL_STRIP_H: f32 = 38.0;
+const TOP_H: f32 = 66.0; // toolbar row, then the ruler
+const RULER_H: f32 = 36.0;
 const SCROLLBAR_H: f32 = 17.0;
 const DIVIDER_H: f32 = 5.0;
 const MASTER_H: f32 = 34.0;
@@ -288,15 +287,6 @@ fn label_color(app: &TomaApp, l: toma_project::Label) -> Color32 {
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
-    // A layout without a Tools panel keeps the tools in the Timeline's own first row.
-    let rect = if app.ui.dock.contains(&crate::dock::PanelKind::Tools) {
-        rect
-    } else {
-        let strip = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + TOOL_STRIP_H));
-        ui.painter().rect_filled(strip, 0.0, t.panel_bg);
-        super::tools::show(app, ui, strip);
-        Rect::from_min_max(pos2(rect.min.x, strip.max.y), rect.max)
-    };
     let Some(seq_id) = app.session.state.active_sequence else {
         empty_state(app, ui, rect);
         return;
@@ -310,6 +300,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         return;
     };
     let rate = seq.settings.frame_rate;
+    let master_h = if app.ui.timeline.show_master { MASTER_H } else { 0.0 };
     let header_w = app.ui.timeline.header_w;
     let content = Rect::from_min_max(pos2(rect.min.x + header_w, rect.min.y + TOP_H), pos2(rect.max.x - SCROLLBAR_H, rect.max.y - SCROLLBAR_H));
     let ruler = Rect::from_min_max(pos2(content.min.x, rect.min.y + TOP_H - RULER_H), pos2(content.max.x, rect.min.y + TOP_H));
@@ -331,7 +322,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let tracks_area = Rect::from_min_max(pos2(content.min.x, content.min.y + cap_h), content.max);
     let split_y = tracks_area.min.y + (tracks_area.height() - DIVIDER_H) * app.ui.timeline.split;
     let video_area = Rect::from_min_max(pos2(rect.min.x, tracks_area.min.y), pos2(content.max.x, split_y));
-    let audio_area = Rect::from_min_max(pos2(rect.min.x, split_y + DIVIDER_H), pos2(content.max.x, tracks_area.max.y - MASTER_H));
+    let audio_area = Rect::from_min_max(pos2(rect.min.x, split_y + DIVIDER_H), pos2(content.max.x, tracks_area.max.y - master_h));
     let vh = app.ui.timeline.video_track_h;
     let ah = app.ui.timeline.audio_track_h;
     let mut rows = Vec::new();
@@ -350,7 +341,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         rows.push(Row { track: tr.id, kind: TrackKind::Audio, index: i, rect, lane: app.ui.timeline.track_lanes.contains_key(&tr.id.0) });
     }
     let (v_scroll, a_scroll) = (app.ui.timeline.v_scroll, app.ui.timeline.a_scroll);
-    let layout = Layout { content, ruler, rows: rows.clone(), pps, scroll, split_y, v_scroll, a_scroll };
+    let layout = Layout { content, ruler, rows: rows.clone(), pps, scroll, split_y, v_scroll, a_scroll, master_h };
     app.tl.layout = Some(layout.clone());
 
     // ---- backgrounds
@@ -420,10 +411,17 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         app.ui.timeline.split = f.clamp(0.1, 0.9);
     }
     // master track
-    let master = Rect::from_min_max(pos2(rect.min.x, tracks_area.max.y - MASTER_H), pos2(content.max.x, tracks_area.max.y));
-    painter.rect_filled(master, 0.0, t.tl_header_bg);
-    painter.text(pos2(rect.min.x + 44.0, master.center().y), Align2::LEFT_CENTER, tl!("Mix"), Tokens::ui(11.5), t.text);
-    mix_volume(app, ui, seq, Rect::from_min_max(pos2(rect.min.x + header_w - 72.0, master.min.y + 6.0), pos2(rect.min.x + header_w - 8.0, master.max.y - 6.0)));
+    if app.ui.timeline.show_master {
+        let master = Rect::from_min_max(pos2(rect.min.x, tracks_area.max.y - master_h), pos2(content.max.x, tracks_area.max.y));
+        painter.rect_filled(master, 0.0, t.tl_header_bg);
+        painter.text(pos2(rect.min.x + 44.0, master.center().y), Align2::LEFT_CENTER, tl!("Mix"), Tokens::ui(11.5), t.text);
+        mix_volume(
+            app,
+            ui,
+            seq,
+            Rect::from_min_max(pos2(rect.min.x + header_w - 72.0, master.min.y + 6.0), pos2(rect.min.x + header_w - 8.0, master.max.y - 6.0)),
+        );
+    }
 
     // ---- caption tracks
     if cap_n > 0 {
@@ -1027,6 +1025,7 @@ mod waveform_drag_anchor_tests {
             split_y: 0.0,
             v_scroll: 0.0,
             a_scroll: 0.0,
+            master_h: 0.0,
         }
     }
 
@@ -1204,6 +1203,7 @@ mod new_track_tests {
             lane: false,
         };
         let layout = Layout {
+            master_h: MASTER_H,
             content: Rect::from_min_max(pos2(0.0, 0.0), pos2(800.0, 500.0)),
             ruler: Rect::from_min_max(pos2(0.0, -20.0), pos2(800.0, 0.0)),
             rows: vec![row(TrackKind::Video, &seq.video_tracks[0], 150.0), row(TrackKind::Audio, &seq.audio_tracks[0], 205.0)],
@@ -1234,6 +1234,7 @@ mod new_track_tests {
             lane: false,
         };
         let layout = Layout {
+            master_h: MASTER_H,
             content,
             ruler: Rect::from_min_max(pos2(0.0, 60.0), pos2(1000.0, 100.0)),
             rows: vec![
@@ -1284,6 +1285,7 @@ mod new_track_tests {
             })
             .collect();
         let layout = Layout {
+            master_h: 0.0,
             content: Rect::from_min_max(pos2(0.0, 0.0), pos2(800.0, 500.0)),
             ruler: Rect::from_min_max(pos2(0.0, -20.0), pos2(800.0, 0.0)),
             rows,

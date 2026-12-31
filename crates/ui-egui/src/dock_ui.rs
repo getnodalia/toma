@@ -6,7 +6,7 @@
 
 use std::collections::HashMap;
 
-use egui::{Rect, Sense, Stroke, StrokeKind, vec2};
+use egui::{Rect, Sense, Stroke, vec2};
 use nodalia_ui::docking::{
     Action, Divider, DockArea, DockCommand, DockContent, DockEvent, DockStyle, FloatSpace, Hit, Layout, Node, ResizeEdge, WindowKind, Workspace,
 };
@@ -281,16 +281,11 @@ impl TomaApp {
         self.paint_tab_pills(&ctx, &child, body, &t);
         // Nodalia's islands: each docked group, its tab strip included, with rounded corners
         // cut into the window colour around it. Floating windows keep their own frames.
-        for (panel, r, layer) in &bodies {
+        for (_, r, layer) in &bodies {
             let group = Rect::from_min_max(egui::pos2(r.min.x, r.min.y - t.tab_h), r.max);
             if body.expand(1.0).contains_rect(group) && layer.order == child.layer_id().order {
                 let painter = ctx.layer_painter(*layer).with_clip_rect(body);
                 crate::theme::round_island_corners(&painter, &t, group);
-                // The focused panel's island takes a quiet accent edge that follows its corners,
-                // painted after the bodies so nothing in them hides it (#1075).
-                if self.ui.focused == *panel {
-                    painter.rect_stroke(group, t.radius, Stroke::new(1.0, t.focus), StrokeKind::Inside);
-                }
             }
         }
         ctx.data_mut(|data| data.insert_temp(bodies_id(), bodies));
@@ -517,6 +512,8 @@ fn dock_style(ui: &egui::Ui, t: &Tokens) -> DockStyle {
     style.tab_height = t.tab_h;
     style.gap = t.gap;
     style.background = t.panel_bg;
+    // Islands stand apart by their fill alone.
+    style.border = Stroke::NONE;
     style.tab_background = t.tab_bg;
     style.active_background = t.panel_bg;
     // names read whole; the tabs with no room go to the "…" list instead of being cut short
@@ -659,7 +656,10 @@ impl DockContent<PanelKind> for FilmContent<'_> {
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, response.enabled(), "panel menu"));
         self.app.auto.add_response(&format!("panel.menu.{}", active.id()), &response, "panel menu");
         let color = if response.hovered() { t.tab_text_active } else { t.tab_text };
-        icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(16.0, 16.0)), Icon::Hamburger, color);
+        // The panel menu shows while the pointer is on the strip.
+        if ui.rect_contains_pointer(header.expand(2.0)) || response.has_focus() {
+            icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(16.0, 16.0)), Icon::Hamburger, color);
+        }
         dock::paint_widget_focus(ui.painter(), &response, &t);
         if response.clicked() {
             self.app.ui.focused = *active;

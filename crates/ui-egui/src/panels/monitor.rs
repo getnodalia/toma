@@ -420,7 +420,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
 
     // ---- mini timeline / scrub bar
     follow_playhead(app, which, origin, duration, time);
+    // The zoom bar appears once the ruler is zoomed or the pointer is over it, not as standing chrome.
+    // (It stays in place and draggable either way.)
+    let opacity = ui.opacity();
+    if monitor_view::view(app, which).time_zoom.is_none() && !ui.rect_contains_pointer(zoom_bar.expand2(vec2(0.0, 4.0))) {
+        ui.set_opacity(0.0);
+    }
     time_zoom_bar(app, ui, zoom_bar, which, origin, duration, rate);
+    ui.set_opacity(opacity);
     mini_timeline(app, ui, bar, which, origin, time, duration, rate, mark_in, mark_out);
 
     // ---- transport buttons
@@ -514,7 +521,7 @@ fn controls_row(
     }
     app.auto.add(&format!("{prefix}.timecode"), tc_rect, &tc);
     let left_end = if one_row {
-        ui.painter().text(pos2(tc_rect.max.x + 12.0, row1.center().y), Align2::LEFT_CENTER, dur_tc, Tokens::ui(12.5), t.text_faint).max.x
+        ui.painter().text(pos2(tc_rect.max.x + 12.0, row1.center().y), Align2::LEFT_CENTER, format!("/  {dur_tc}"), Tokens::ui(12.5), t.text_faint).max.x
     } else {
         ui.painter().text(pos2(row1.max.x, row1.center().y), Align2::RIGHT_CENTER, dur_tc, Tokens::ui(14.0), t.text_dim);
         tc_rect.max.x
@@ -530,6 +537,9 @@ fn controls_row(
     } else {
         row1.min.x + 116.0
     };
+    // The program monitor in one row ends with Fit and full screen.
+    let cinema_button = one_row && which == Which::Program;
+    let zoom_x = if cinema_button { row1.max.x - 22.0 - 6.0 - 70.0 } else { zoom_x };
     let zr = Rect::from_min_size(pos2(zoom_x, settings_y), vec2(70.0, 24.0));
     let zoom_label = match mv.zoom {
         None => tl!("Fit").to_string(),
@@ -539,7 +549,9 @@ fn controls_row(
     app.auto.add(&format!("{prefix}.zoom"), zr, "Select Zoom Level");
     monitor_view::zoom_menu(app, &zresp, which);
     let res = mv.res;
-    let resolution_x = if one_row {
+    let resolution_x = if cinema_button {
+        zr.min.x - 6.0 - 22.0 - 6.0 - 62.0
+    } else if one_row {
         zr.max.x + 6.0
     } else if stacked_controls && which == Which::Source && !separate_source_drag {
         row1.max.x - 90.0
@@ -559,6 +571,10 @@ fn controls_row(
     if separate_source_drag {
         crate::panels::source_drag::controls(app, ui, Rect::from_min_size(pos2(row1.center().x - 52.0, settings_y + 26.0), vec2(104.0, 24.0)));
     }
+    // Resolution and settings stay out of the way until the pointer is over the controls.
+    let near = ui.rect_contains_pointer(rect) || egui::Popup::is_any_open(&ctx);
+    let opacity = ui.opacity();
+    ui.set_opacity(if near { opacity } else { 0.0 });
     let rresp = crate::widgets::dropdown_text(ui, rr, crate::i18n::t(res.label()), &t, egui::Id::unique((prefix, "res")));
     app.auto.add(&format!("{prefix}.resolution"), rr, "Select Playback Resolution");
     egui::Popup::menu(&rresp).show(|ui| {
@@ -572,6 +588,10 @@ fn controls_row(
     let wresp = ui.interact(wr, egui::Id::unique((prefix, "wrench")), Sense::click());
     icons::paint(ui.painter(), wr.shrink(4.0), Icon::Wrench, if wresp.hovered() { t.tab_text_active } else { t.icon });
     app.auto.add(&format!("{prefix}.settings"), wr, "Settings");
+    ui.set_opacity(opacity);
+    if cinema_button {
+        full_screen_button(app, ui, Rect::from_min_size(pos2(zr.max.x + 6.0, settings_y + 1.0), vec2(22.0, 22.0)));
+    }
     // stays open while options are toggled; a choice (a display mode, a resolution, an action) or a
     // click outside closes it
     egui::Popup::menu(&wresp).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
@@ -994,9 +1014,17 @@ fn mini_timeline(
     let major = steps.iter().copied().find(|s| *s > 0 && *s as f64 * frame_px >= 110.0).unwrap_or(base.saturating_mul(3600)).max(1);
     // a step that divides the major one, so every major tick is on a minor one
     let minor = steps.iter().copied().find(|s| *s > 0 && major % s == 0 && *s as f64 * frame_px >= 12.0).unwrap_or(major);
-    let mut f = rate.frame_at(shown.0) / minor * minor;
+    // Ticks while the ruler is zoomed or the pointer is over it; a plain bar otherwise.
+    let zoomed = monitor_view::view(app, which).time_zoom.is_some() || p.ctx().rect_contains_pointer(p.layer_id(), bar);
+    let mut f = if zoomed { rate.frame_at(shown.0) / minor * minor } else { i64::MAX };
+    if !zoomed {
+        let track = Rect::from_min_max(pos2(bar.min.x, bar.max.y - 6.0), pos2(bar.max.x, bar.max.y - 2.0));
+        p.rect_filled(track, 2.0, t.hover);
+        let done = ((time - shown.0).0 as f64 / dur).clamp(0.0, 1.0) as f32;
+        p.rect_filled(Rect::from_min_size(track.min, vec2(track.width() * done, track.height())), 2.0, t.accent);
+    }
     // (bounded: a ruler too short for its ticks shows the first few hundred)
-    for _ in 0..512 {
+    for _ in 0..if zoomed { 512 } else { 0 } {
         let x = bar.min.x + ((rate.tick_of(f).0 as f64 - shown.0.0 as f64) / dur) as f32 * bar.width();
         if x > bar.max.x + 0.5 {
             break;
@@ -1210,8 +1238,11 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
         // Customize this monitor's transport separately from the other monitor.
         let r = Rect::from_center_size(pos2(row.max.x - 19.0, row.center().y), vec2(22.0, 22.0));
         let resp = ui.interact(r, egui::Id::unique((prefix, "btn-editor")), Sense::click()).on_hover_text(tl!("Button Editor"));
+        let near = ui.rect_contains_pointer(row.expand(8.0)) || resp.has_focus();
         app.auto.add(&format!("{prefix}.transport.editor"), r, "Button Editor");
-        icons::paint(ui.painter(), r.shrink(5.0), Icon::Plus, if resp.hovered() { t.tab_text_active } else { t.text_dim });
+        if near {
+            icons::paint(ui.painter(), r.shrink(5.0), Icon::Plus, if resp.hovered() { t.tab_text_active } else { t.text_dim });
+        }
         let mut edited_hidden = hidden.clone();
         let editor_width = (ui.ctx().content_rect().width() - 10.0).clamp(1.0, 225.0);
         let editor_height = (ui.ctx().content_rect().height() - 16.0).max(1.0);
@@ -1460,6 +1491,26 @@ fn paint_ruler_markers(
         } else if shows(m.start) {
             crate::widgets::marker_glyph(p, glyph(m.start), 3.0, crate::widgets::MarkerPart::Whole, c);
         }
+    }
+}
+
+/// The program monitor's full screen button: two diagonal corners.
+fn full_screen_button(app: &mut TomaApp, ui: &mut egui::Ui, fr: Rect) {
+    let t = app.tokens;
+    let resp = ui.interact(fr, egui::Id::unique(("program", "cinema")), Sense::click()).on_hover_text(tl!("Full screen"));
+    app.auto.add("program.fullScreen", fr, "Full Screen");
+    let ink = if resp.hovered() { t.tab_text_active } else { t.icon };
+    // two diagonal corners
+    let (c, p) = (fr.center(), ui.painter());
+    for d in [vec2(1.0, -1.0), vec2(-1.0, 1.0)] {
+        let at = c + d * 6.0;
+        p.line_segment([at, at - vec2(d.x * 5.0, 0.0)], Stroke::new(1.6, ink));
+        p.line_segment([at, at - vec2(0.0, d.y * 5.0)], Stroke::new(1.6, ink));
+    }
+    if resp.clicked()
+        && let Err(e) = crate::menus::invoke(app, &ui.ctx().clone(), "view.fullScreenProgram", json!({}))
+    {
+        app.ui.status = e;
     }
 }
 

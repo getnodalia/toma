@@ -239,10 +239,15 @@ fn essential_sound_panel_by_id_and_by_drag() {
         assert!(ids.iter().any(|i| i == id), "{id} missing from {ids:?}");
     }
     d.click("essentialSound.section.Ducking.toggle");
+    // The button sits under the panel's fold: scroll it into view first.
+    d.ok("ui.scroll", json!({"id": "panel.EssentialSound", "dy": -600.0}));
+    d.frames(10);
     d.click("essentialSound.generateDucking");
     assert_eq!(es(&mut d, music)["settings"]["ducking"]["enabled"], true);
     d.snapshot("essential-sound-music", Some("essentialSound."));
     // Browse: presets per type; a click applies
+    d.ok("ui.scroll", json!({"id": "panel.EssentialSound", "dy": 600.0}));
+    d.frames(10);
     d.click("essentialSound.tab.Browse");
     d.frames(2);
     let ids = d.ids("essentialSound.browse.");

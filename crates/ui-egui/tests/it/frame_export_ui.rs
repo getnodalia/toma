@@ -33,6 +33,10 @@ fn harness() -> Harness<'static, TomaApp> {
     s.execute("source.open", json!({"item":item.0})).unwrap();
     let mut app = TomaApp::new(s);
     crate::two_monitors(&mut app);
+    // Export Frame is one of the buttons the Button Editor adds to a monitor.
+    for monitor in [&mut app.ui.source, &mut app.ui.program] {
+        monitor.transport_hidden.retain(|id| id != "exportFrame");
+    }
     let mut h = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).build_eframe(move |_cc| app);
     for _ in 0..3 {
         step(&mut h);

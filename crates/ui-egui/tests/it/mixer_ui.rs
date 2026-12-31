@@ -30,6 +30,7 @@ impl Driver {
         let (tx, rx) = channel();
         let mut app = TomaApp::new(session).with_control(rx);
         crate::two_monitors(&mut app);
+        app.ui.timeline.show_master = true;
         let snapshots = std::env::var_os("TOMA_UI_SNAPSHOT_DIR").map(std::path::PathBuf::from);
         let mut b = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000);
         if let Some(dt) = step_dt {

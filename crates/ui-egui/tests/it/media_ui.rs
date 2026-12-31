@@ -426,6 +426,8 @@ fn offline_badges_proxy_toggle_and_dialogs() {
     s.execute("file.open", json!({"path": path})).unwrap();
     let mut d = Driver::new(s);
     d.frames(4);
+    // Toggle Proxies is one of the buttons the Button Editor adds to a monitor.
+    d.app().ui.program.transport_hidden.retain(|id| id != "media.toggleProxies");
     d.click("linkMedia.cancel");
     assert!(d.app().ui.link_media.is_none());
     // the Program monitor shows the offline slate; the project panel marks offline items

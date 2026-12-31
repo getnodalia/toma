@@ -1135,14 +1135,22 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut actions: Vec<(String, Value)> = Vec::new();
     let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 8.0))).id_salt("props"));
     // header: clip name + menu
-    let (hr, _) = bui.allocate_exact_size(vec2(bui.available_width(), 30.0), Sense::hover());
-    let sw = Rect::from_center_size(pos2(hr.min.x + 8.0, hr.center().y), vec2(12.0, 12.0));
-    let lc = app.session.prefs.labels.rgb(it.label);
-    bui.painter().rect_filled(sw, 2.0, Color32::from_rgb(lc[0], lc[1], lc[2]));
-    bui.painter().text(pos2(hr.min.x + 22.0, hr.center().y), Align2::LEFT_CENTER, &it.name, Tokens::semibold(12.5), t.text);
+    let (hr, _) = bui.allocate_exact_size(vec2(bui.available_width(), 46.0), Sense::hover());
+    let clip_p = bui.painter().with_clip_rect(hr.intersect(bui.clip_rect()));
+    clip_p.text(pos2(hr.min.x, hr.min.y + 12.0), Align2::LEFT_CENTER, &it.name, Tokens::semibold(15.0), t.text);
+    let both = clips.iter().any(|c| c.2 == TrackKind::Video) && clips.iter().any(|c| c.2 == TrackKind::Audio);
+    let sort =
+        if both { format!("{} + {}", tl!("Video"), tl!("Audio")) } else { (if kind == TrackKind::Video { tl!("Video") } else { tl!("Audio") }).to_string() };
+    let detail = match app.session.active_sequence() {
+        Some(q) => {
+            format!("{sort} · {}", toma_time::format_time(it.duration, q.settings.frame_rate, q.settings.drop_frame, toma_time::TimeDisplay::Timecode, 48000))
+        }
+        None => sort,
+    };
+    clip_p.text(pos2(hr.min.x, hr.min.y + 32.0), Align2::LEFT_CENTER, detail, Tokens::ui(11.5), t.text_dim);
     let row = |ui: &mut egui::Ui, label: &str| -> Rect {
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 32.0), Sense::hover());
-        ui.painter().text(pos2(r.min.x + 18.0, r.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
+        ui.painter().text(pos2(r.min.x, r.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
         r
     };
     let section = |ui: &mut egui::Ui, app: &mut TomaApp, name: &str, reset: Option<(usize, u64)>, actions: &mut Vec<(String, Value)>| -> bool {
@@ -1382,8 +1390,8 @@ fn card_end(ui: &mut egui::Ui, (slot, top): (egui::layers::ShapeIdx, f32), t: &T
         return;
     }
     let card = Rect::from_min_max(pos2(ui.max_rect().min.x, top), pos2(ui.max_rect().max.x, bottom + 4.0));
-    let fill = t.panel_bg.lerp_to_gamma(t.text, 0.05);
-    ui.painter().set(slot, egui::epaint::RectShape::filled(card, 12.0, fill));
+    // Sections sit straight on the island, apart by space alone.
+    ui.painter().set(slot, egui::epaint::RectShape::filled(card, 0.0, t.panel_bg));
     ui.add_space(10.0);
 }
 
@@ -1391,7 +1399,7 @@ fn card_end(ui: &mut egui::Ui, (slot, top): (egui::layers::ShapeIdx, f32), t: &T
 /// Returns the new value.
 fn capsule_row(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: f64, (lo, hi): (f64, f64), reset: f64) -> Option<f64> {
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 22.0), Sense::hover());
-    let track = Rect::from_min_max(pos2(row.min.x + 24.0, row.center().y - 1.0), pos2(row.max.x - 14.0, row.center().y + 1.0));
+    let track = Rect::from_min_max(pos2(row.min.x + 8.0, row.center().y - 1.0), pos2(row.max.x - 8.0, row.center().y + 1.0));
     if track.width() < 24.0 {
         return None;
     }

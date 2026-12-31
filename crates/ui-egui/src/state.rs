@@ -190,6 +190,9 @@ pub struct TimelineView {
     pub video_track_h: f32,
     pub audio_track_h: f32,
     pub header_w: f32,
+    /// The Mix row under the audio tracks (the sequence's master level).
+    #[serde(default)]
+    pub show_master: bool,
     pub show_thumbnails: bool,
     /// Which frames a video clip shows while `show_thumbnails` is on (the wrench menu).
     #[serde(default)]
@@ -237,6 +240,7 @@ impl Default for TimelineView {
             video_track_h: 60.0,
             audio_track_h: 56.0,
             header_w: 204.0,
+            show_master: false,
             show_thumbnails: true,
             thumbnail_mode: ThumbnailMode::default(),
             show_waveforms: true,
@@ -357,7 +361,30 @@ impl Default for MonitorView {
             show_transport: true,
             // Optional buttons (Loop, Go to Previous/Next Edit Point) are available from the editor
             // without altering default layouts, as in Premiere.
-            transport_hidden: vec!["playback.loop".into(), "playhead.prevEdit".into(), "playhead.nextEdit".into()],
+            transport_hidden: [
+                // Loop, edit-point, mark, edit and export buttons: in the button editor and on their
+                // shortcuts, so the row under the picture keeps to play and step.
+                "playback.loop",
+                "playhead.prevEdit",
+                "playhead.nextEdit",
+                "markers.add",
+                "markers.markIn",
+                "markers.markOut",
+                "markers.goToIn",
+                "markers.goToOut",
+                "src.markIn",
+                "src.markOut",
+                "src.goIn",
+                "src.goOut",
+                "source.insert",
+                "source.overwrite",
+                "sequence.lift",
+                "sequence.extract",
+                "exportFrame",
+                "media.toggleProxies",
+            ]
+            .map(String::from)
+            .to_vec(),
             multicam: false,
             display: DisplayMode::Composite,
             compare_ref: None,
@@ -1033,7 +1060,7 @@ impl Default for UiState {
             effect_controls_split: 0.0,
             show_menu_bar: false,
             show_header: true,
-            show_status_bar: true,
+            show_status_bar: false,
             dark: true,
             show_scopes: false,
             status: String::new(),

@@ -1067,9 +1067,23 @@ fn bin_card(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, b: &Bin, v: &View, ac
     );
     // a quiet well: the media beside it carries the colour
     ui.painter().rect_filled(th, t.radius_sm, t.field_bg);
-    icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);
     let mut n = Vec::new();
     b.all_items(&mut n);
+    // A bin shows what is in it: the pictures of its first clips.
+    let project = app.session.project.clone();
+    let pictures: Vec<_> =
+        n.iter().filter_map(|id| project.item(*id)).filter(|i| matches!(&i.kind, toma_project::ItemKind::Media(m) if m.info.video.is_some())).take(4).collect();
+    if pictures.is_empty() {
+        icons::paint(ui.painter(), Rect::from_center_size(th.center(), vec2(th.height() * 0.42, th.height() * 0.42)), Icon::Folder, t.text_dim);
+    } else {
+        let inner = th.shrink(3.0);
+        let (cols, rows) = if pictures.len() == 1 { (1, 1) } else { (2, pictures.len().div_ceil(2)) };
+        let size = vec2((inner.width() - 2.0 * (cols - 1) as f32) / cols as f32, (inner.height() - 2.0 * (rows - 1) as f32) / rows as f32);
+        for (i, item) in pictures.iter().enumerate() {
+            let at = inner.min + vec2((i % cols) as f32 * (size.x + 2.0), (i / cols) as f32 * (size.y + 2.0));
+            thumb(app, ui, Rect::from_min_size(at, size), item, None);
+        }
+    }
     let f = font(app);
     let nr = Rect::from_min_max(pos2(th.min.x, th.max.y + 2.0), pos2(th.max.x, th.max.y + 20.0));
     if !rename_field(app, ui, nr, None, Some(b.id.0), &v.prefix) {

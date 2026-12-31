@@ -27,7 +27,8 @@ impl Driver {
         let (tx, rx) = channel();
         let mut s = Session::default();
         s.execute("file.openDemoProject", json!({})).unwrap();
-        let app = TomaApp::new(s).with_control(rx);
+        let mut app = TomaApp::new(s).with_control(rx);
+        app.ui.show_status_bar = true;
         let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_step_dt(1.0 / 60.0).with_max_steps(10_000).build_eframe(move |_cc| app);
         let mut d = Driver { harness, tx, copied: Vec::new() };
         d.frames(4);
