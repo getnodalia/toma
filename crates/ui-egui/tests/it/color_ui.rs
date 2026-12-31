@@ -510,6 +510,43 @@ fn interpret_footage_from_the_item_menu_takes_the_whole_selection() {
     assert_eq!(over(&mut d, c), json!("slog3-sgamut3cine"));
     assert_eq!(over(&mut d, a), before[0]);
 }
+/// The sliders of Color are Nodui's own: a drag is one undo step, a double click goes back to the
+/// starting value, and neither takes the keyboard from the timeline.
+#[test]
+fn a_color_slider_drags_resets_and_leaves_the_keyboard_alone() {
+    let mut d = Driver::demo();
+    d.grading();
+    d.frames(3);
+    let clip = select_first_clip(&mut d);
+    d.exec("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
+    d.frames(3);
+    let value = |d: &mut Driver, param: &str| {
+        let q = d.app().session.active_sequence().unwrap().clone();
+        let (_, it) = q.find_item(toma_project::ClipId(clip)).unwrap();
+        let e = it.effects.iter().find(|e| e.effect == "lumetri").unwrap();
+        e.param(param).and_then(|p| p.value.as_f64()).unwrap()
+    };
+    let steps = |d: &mut Driver| d.exec("history.list", json!({}))["undo"].as_array().unwrap().len();
+    for param in ["temperature", "contrast"] {
+        let (start, before) = (value(&mut d, param), steps(&mut d));
+        let r = d.element(&format!("lumetri.param.{param}")).expect("the slider has an automation element");
+        let (x, y) = (r[0] + r[2] * 0.5, r[1] + r[3] - 16.0);
+        d.ok("ui.drag", json!({"from": {"x": x, "y": y}, "to": {"x": x + r[2] * 0.25, "y": y}, "steps": 6}));
+        d.frames(3);
+        assert!(value(&mut d, param) > start + 10.0, "{param} follows the pointer: {}", value(&mut d, param));
+        assert_eq!(steps(&mut d), before + 1, "a drag of {param} is one undo step");
+        let playhead = d.app().session.playhead();
+        d.ok("ui.key", json!({"key": "Right"}));
+        d.frames(3);
+        assert!(d.app().session.playhead() > playhead, "the arrow still moves the playhead");
+        assert!(value(&mut d, param) > start + 10.0);
+        d.harness.input_mut().time = Some(d.harness.ctx.input(|i| i.time) + 2.0);
+        d.ok("ui.click", json!({"x": x + r[2] * 0.25, "y": y, "count": 2}));
+        d.frames(3);
+        assert_eq!(value(&mut d, param), start, "a double click resets {param}");
+    }
+}
+
 /// #2682: a curve point dragged in Color Grading is one undo step: Cmd+Z puts the curve back, and
 /// Cmd+Shift+Z brings the edit back.
 #[test]
@@ -671,4 +708,41 @@ fn lumetri_index(d: &mut Driver, clip: u64) -> usize {
     let items = seq["video"][0]["items"].as_array().unwrap().clone();
     let it = items.into_iter().find(|i| i["clip"] == clip).unwrap();
     it["effects"].as_array().unwrap().iter().position(|e| e["effect"] == "lumetri").unwrap()
+}
+
+/// The Looks panel: a press applies a look as one undo step and leaves the keys to the timeline, a
+/// press on the look that is on does nothing, and Original takes it off.
+#[test]
+fn a_look_is_applied_from_its_thumbnail_and_taken_off() {
+    let mut d = Driver::demo();
+    d.ok("ui.set", json!({"workspace": "Color"}));
+    d.frames(3);
+    let clip = select_first_clip(&mut d);
+    d.exec("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
+    d.frames(6);
+    let look = |d: &mut Driver| {
+        let q = d.app().session.active_sequence().unwrap().clone();
+        let (_, it) = q.find_item(toma_project::ClipId(clip)).unwrap();
+        let grade = it.effects.iter().find(|e| e.effect == "lumetri").cloned();
+        grade.and_then(|e| e.param("look_lut").map(|p| format!("{:?}", p.value))).unwrap_or_default()
+    };
+    let steps = |d: &mut Driver| d.exec("history.list", json!({}))["undo"].as_array().unwrap().len();
+    let list = d.ok("ui.elements", json!({"prefix": "looks.builtin"}));
+    let ids: Vec<String> = list.as_array().unwrap().iter().filter_map(|e| e["id"].as_str().map(str::to_string)).collect();
+    assert!(ids.len() >= 3, "{ids:?}");
+    let before = steps(&mut d);
+    d.click(&ids[1]);
+    d.frames(3);
+    assert!(look(&mut d).contains(ids[1].trim_start_matches("looks.")), "{} after {}", look(&mut d), ids[1]);
+    assert_eq!(steps(&mut d), before + 1);
+    d.click(&ids[1]);
+    d.frames(3);
+    assert_eq!(steps(&mut d), before + 1, "it is on already");
+    let playhead = d.app().session.playhead();
+    d.ok("ui.key", json!({"key": "Right"}));
+    d.frames(3);
+    assert!(d.app().session.playhead() > playhead, "the arrow still moves the playhead");
+    d.click("looks.none");
+    d.frames(3);
+    assert!(!look(&mut d).contains("builtin"), "{}", look(&mut d));
 }

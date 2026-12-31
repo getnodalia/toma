@@ -32,6 +32,8 @@ nodalia-caption = { workspace = true }
 nodalia-app-icon = { workspace = true }
 nodalia-arco = { workspace = true }
 nodalia-theme = { workspace = true, features = ["creator"] }
+nodui-kit-core = { workspace = true }
+nodui-kit-egui = { workspace = true }
 egui_extras = { workspace = true }
 eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }
 serde = { workspace = true }

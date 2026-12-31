@@ -292,3 +292,43 @@ fn any_mixer_insert_can_be_edited() {
     d.click("fxEditor.highpass.close");
     assert!(d.ids("fxEditor.highpass.").is_empty(), "window closed");
 }
+
+/// A parameter's slider in an effect's window: a drag is one undo step, Escape takes it back and a
+/// double click goes back to the default.
+#[test]
+fn an_effect_window_slider_takes_back_a_drag_and_resets() {
+    let mut d = Driver::demo();
+    let clip = d.audio_clip_with("dynamics_rack");
+    d.click("effectControls.effect.dynamics_rack.edit");
+    d.frames(3);
+    let id = d.ids("fxEditor.dynamics_rack.param.").into_iter().next().expect("a slider");
+    let param = id.rsplit('.').next().unwrap().to_string();
+    let value = |d: &mut Driver| num(&d.clip_param(clip, "dynamics_rack", &param));
+    let (default, undo) = (value(&mut d), d.undo_len());
+
+    let r = d.element(&id).unwrap();
+    let at = |x: f32| egui::pos2(r[0] + r[2] * x, r[1] + r[3] / 2.0);
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    let escape = egui::Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() };
+    for e in [egui::Event::PointerMoved(at(0.2)), button(at(0.2), true), egui::Event::PointerMoved(at(0.9)), escape, button(at(0.9), false)] {
+        d.harness.input_mut().events.push(e);
+        d.frames(1);
+    }
+    d.frames(3);
+    assert_eq!((value(&mut d), d.undo_len()), (default, undo), "Escape leaves {param} as it was");
+
+    if d.element(&id).is_none() {
+        d.click("effectControls.effect.dynamics_rack.edit");
+        d.frames(3);
+    }
+    d.harness.input_mut().time = Some(d.harness.ctx.input(|i| i.time) + 2.0);
+    let r = d.element(&id).unwrap();
+    d.drag(&id, r[2] * 0.4, 0.0, 5);
+    assert!(value(&mut d) != default, "{param} follows the pointer");
+    assert_eq!(d.undo_len(), undo + 1, "one step");
+
+    d.harness.input_mut().time = Some(d.harness.ctx.input(|i| i.time) + 2.0);
+    d.ok("ui.click", json!({"x": r[0] + r[2] * 0.7, "y": r[1] + r[3] / 2.0, "count": 2}));
+    d.frames(3);
+    assert_eq!(value(&mut d), default, "a double click resets {param}");
+}

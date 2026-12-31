@@ -9,6 +9,7 @@
 use serde_json::{Value, json};
 
 use crate::TomaApp;
+use crate::own::Slider;
 
 #[derive(Clone, Debug, PartialEq)]
 struct Draft {
@@ -67,11 +68,13 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 elems.push(("remixProperties.duration".into(), r.rect, format!("{:.2} s", d.seconds)));
                 ui.end_row();
                 ui.label(tl!("Segments:"));
-                let r = ui.add(nodalia_theme::slider::Slider::new(&mut d.segments, 0.0..=100.0).step_by(1.0).text(tl!("Fewer · More")));
+                let slider = Slider::new(tl!("Segments:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
+                let r = slider.show(ui, egui::Id::unique("remix-segments"), &mut d.segments, &app.tokens).response;
                 elems.push(("remixProperties.segments".into(), r.rect, format!("{:.0}", d.segments)));
                 ui.end_row();
                 ui.label(tl!("Variations:"));
-                let r = ui.add(nodalia_theme::slider::Slider::new(&mut d.variations, 0.0..=100.0).step_by(1.0).text(tl!("Fewer · More")));
+                let slider = Slider::new(tl!("Variations:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
+                let r = slider.show(ui, egui::Id::unique("remix-variations"), &mut d.variations, &app.tokens).response;
                 elems.push(("remixProperties.variations".into(), r.rect, format!("{:.0}", d.variations)));
                 ui.end_row();
             });

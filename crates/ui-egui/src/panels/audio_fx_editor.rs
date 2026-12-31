@@ -22,6 +22,7 @@ use toma_project::{ClipId, EffectInstance, ParamKind, ParamValue, TrackId};
 use toma_time::Tick;
 
 use crate::TomaApp;
+use crate::own::Slider;
 use crate::theme::Tokens;
 
 /// What an editor window edits.
@@ -173,20 +174,25 @@ impl Ed<'_> {
     /// A labelled slider; drags preview, release commits.
     fn slider(&mut self, ui: &mut egui::Ui, pid: &str, label: &str, log: bool) {
         let (min, max, unit) = self.range(pid);
+        let slider = Slider::new(label, (min, max), 2).logarithmic(log);
+        self.capsule(ui, pid, label, unit, slider);
+    }
+    /// Shows `slider` for a parameter; a drag previews and its release commits.
+    fn capsule(&mut self, ui: &mut egui::Ui, pid: &str, label: &str, unit: &str, slider: Slider) {
         let mut v = self.v(pid);
-        let r = ui.add(
-            nodalia_theme::slider::Slider::new(&mut v, min..=max)
-                .text(format!("{label} {unit}").trim().to_string())
-                .logarithmic(log && min > 0.0)
-                .max_decimals(2),
-        );
-        self.auto(format!("fxEditor.{}.param.{pid}", self.fx), r.rect, label);
-        if r.dragged() {
+        let reset = self.inst.def().and_then(|d| d.param(pid)).and_then(|p| p.default.as_f64());
+        let id = ui.scope_id().with(("fx-slider", pid));
+        let text = format!("{label} {unit}");
+        let shown = slider.reset(reset).text(text.trim()).show(ui, id, &mut v, &self.t);
+        self.auto(format!("fxEditor.{}.param.{pid}", self.fx), shown.response.rect, label);
+        if shown.held || shown.released {
             self.drafts.insert(pid.to_string(), v);
         }
-        if r.drag_stopped() {
+        if shown.released {
             self.release(ui, &[pid]);
-        } else if r.changed() && !r.dragged() {
+        } else if shown.held {
+            // previewed until it is let go
+        } else if shown.change.is_some() {
             self.commit(pid, v);
         }
     }
@@ -197,23 +203,8 @@ impl Ed<'_> {
             Some(ParamKind::Float { soft_min, soft_max, .. }) => (*soft_min, *soft_max),
             _ => (0.0, 1.0),
         };
-        let unit = self.range(pid).2;
-        let mut v = self.v(pid);
-        let r = ui.add(
-            nodalia_theme::slider::Slider::new(&mut v, lo..=hi)
-                .clamping(egui::SliderClamping::Never)
-                .text(format!("{label} {unit}").trim().to_string())
-                .max_decimals(2),
-        );
-        self.auto(format!("fxEditor.{}.param.{pid}", self.fx), r.rect, label);
-        if r.dragged() {
-            self.drafts.insert(pid.to_string(), v);
-        }
-        if r.drag_stopped() {
-            self.release(ui, &[pid]);
-        } else if r.changed() && !r.dragged() {
-            self.commit(pid, v);
-        }
+        let (min, max, unit) = self.range(pid);
+        self.capsule(ui, pid, label, unit, Slider::new(label, (lo, hi), 2).numbers((min, max)));
     }
     /// A toggle button for a Bool parameter.
     fn toggle(&mut self, ui: &mut egui::Ui, pid: &str, label: &str) {

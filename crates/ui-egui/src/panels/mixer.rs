@@ -33,6 +33,7 @@ use toma_time::{TimeDisplay, format_time};
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::Slider;
 use crate::theme::Tokens;
 use crate::widgets::HotNumberOptions;
 
@@ -663,9 +664,10 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                 match snd {
                     Some(s) => {
                         let mut lvl = s.level_db;
-                        let sl = ui.add(nodalia_theme::slider::Slider::new(&mut lvl, FADER_MIN_DB..=FADER_MAX_DB).text("dB"));
-                        app.auto.add(&format!("{ap}.send.{k}.level"), sl.rect, "Send level");
-                        if sl.changed() {
+                        let slider = Slider::new(tl!("Level"), (FADER_MIN_DB, FADER_MAX_DB), 1).reset(Some(0.0)).text("dB");
+                        let sl = slider.show(ui, egui::Id::unique((&ap, "send-level", k)), &mut lvl, &t);
+                        app.auto.add(&format!("{ap}.send.{k}.level"), sl.response.rect, "Send level");
+                        if sl.change.is_some() {
                             cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "levelDb": lvl}));
                         }
                         let r1 = ui.selectable_label(s.pre_fader, tl!("Pre-Fader"));

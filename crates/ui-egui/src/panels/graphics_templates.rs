@@ -17,6 +17,7 @@
 //! dialogs: `exportTemplate.name|category|control.<n>|ok|cancel`, `replaceFonts.from|to|ok|cancel`.
 //! The UI state (`UiState::gfx_templates`) is serde, so agents can read and set it.
 
+use crate::own::Slider;
 use crate::widgets::CenteredDialog as _;
 use std::sync::Arc;
 
@@ -422,9 +423,10 @@ pub fn template_controls(
             ControlKind::Slider => {
                 let mut v = pv.and_then(|v| v.as_f64()).unwrap_or(0.0);
                 let (lo, hi) = (c.min.unwrap_or(0.0), c.max.unwrap_or(100.0));
-                let r = vui.add(nodalia_theme::slider::Slider::new(&mut v, lo..=hi));
-                autos.push((id, r.rect, c.name.clone()));
-                if r.changed() {
+                let decimals = if hi - lo > 10.0 { 1 } else { 2 };
+                let r = Slider::new(&c.name, (lo, hi), decimals).show(&mut vui, egui::Id::unique(("template-slider", clip.0, &c.id)), &mut v, &t);
+                autos.push((id, r.response.rect, c.name.clone()));
+                if r.change.is_some() {
                     set(json!(v), actions);
                 }
             }

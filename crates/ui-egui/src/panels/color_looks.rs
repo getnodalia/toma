@@ -1,29 +1,106 @@
 //! Color workspace ▸ Looks: the built-in looks as thumbnails of the clip being graded; a click
 //! applies one (`lumetri.setLook`). Automation ids: `looks.none`, `looks.<reference>`.
 
-use egui::{Color32, Rect, Sense, pos2, vec2};
+use std::rc::Rc;
+
+use egui::{Color32, Rect, vec2};
+use nodui_kit_core::access::Role;
+use nodui_kit_core::geometry::Point;
+use nodui_kit_core::reactive::{Memo, Signal};
+use nodui_kit_core::scene::{Bitmap, Stroke, TextStyle};
+use nodui_kit_core::view::{self, Align, FrameStyle, PressState, Scroll, Tiles, View};
+use nodui_kit_egui::Host;
 use serde_json::json;
-use toma_project::ParamValue;
+use toma_project::{ClipId, ParamValue};
 
 use super::lumetri::{grade_of, selected};
 use crate::TomaApp;
 use crate::frames::{FrameKey, Rgba, Target};
+use crate::own::{color, scroll_bar};
 use crate::theme::Tokens;
 
-const GAP: f32 = 10.0;
-const LABEL_H: f32 = 22.0;
+const TILES: Tiles = Tiles { narrowest: 120.0, gap: 10.0, most: 4 };
+const ROUND: f32 = 10.0;
+
+type Picture = Signal<Option<Rc<Bitmap>>>;
+
+/// The panel, kept between passes.
+#[derive(Default)]
+pub(crate) struct Looks(Option<Panel>);
+
+struct Panel {
+    host: Host,
+    /// What it is made from; another theme or language makes another one.
+    made_of: (Vec<String>, Tokens),
+    chosen: Signal<usize>,
+    cards: Vec<Card>,
+    clip: ClipId,
+}
+
+struct Card {
+    picture: Picture,
+    /// The frame its picture is made from.
+    frame: Option<FrameKey>,
+}
+
+impl Panel {
+    fn new(names: Vec<String>, t: Tokens, clip: ClipId) -> Self {
+        let chosen = Signal::new(usize::MAX);
+        let cards: Vec<Card> = names.iter().map(|_| Card { picture: Signal::new(None), frame: None }).collect();
+        let faces = names
+            .iter()
+            .zip(&cards)
+            .enumerate()
+            .map(|(i, (name, card))| view::radio(name.as_str(), i, chosen.clone(), |state, on| face(name, card.picture.clone(), state, on, t)));
+        let scroll = Scroll::default();
+        let content = view::scroll(scroll.clone(), view::tiles(TILES, faces));
+        let host = Host::new(view::leave_keyboard(view::row([content.flex(1.0), scroll_bar(scroll, &t)])));
+        Self { host, made_of: (names, t), chosen, cards, clip }
+    }
+}
+
+/// A look: its picture over its name.
+fn face(name: &str, picture: Picture, state: PressState, on: Memo<bool>, t: Tokens) -> View {
+    let shown = name.to_string();
+    let ink = {
+        let on = on.clone();
+        move || color(if on.get() { t.text } else { t.text_dim })
+    };
+    let ring = move || {
+        let line = if on.get() {
+            t.accent
+        } else if state.focused.get() {
+            t.text
+        } else if state.hovered.get() {
+            Color32::from_white_alpha(70)
+        } else {
+            Color32::TRANSPARENT
+        };
+        FrameStyle { stroke: Stroke { width: 2.0, color: color(line) }, radius: ROUND, ..FrameStyle::default() }
+    };
+    let picture = view::dynamic(move || picture.get().map_or_else(view::empty, |bitmap| view::image(&shown, bitmap, ROUND)));
+    let field = FrameStyle { fill: color(t.field_bg), radius: ROUND, ..FrameStyle::default() };
+    let picture = view::stack(Align::Stretch, [view::frame(Point::ZERO, field, view::empty()), picture, view::frame(Point::ZERO, ring, view::empty())]);
+    let name = view::styled_text(name, TextStyle::new(11.5).one_line(), ink).flex(1.0);
+    let name = view::sized(None, Some(20.0), view::row_with(0.0, Align::Center, [name]));
+    view::column_with(
+        0.0,
+        Align::Stretch,
+        [view::proportion(16.0 / 9.0, picture), view::sized(None, Some(2.0), view::empty()), view::frame(Point::new(2.0, 0.0), FrameStyle::default(), name)],
+    )
+}
 
 /// `img` graded with `lut`.
-fn graded(img: &Rgba, lut: &toma_color::lut::Lut) -> Rgba {
-    let mut px = img.px.clone();
-    for p in px.chunks_exact_mut(4) {
-        if let [r, g, b, _] = p {
+fn graded(img: &Rgba, lut: Option<&toma_color::lut::Lut>) -> Bitmap {
+    let mut pixels = img.px.clone();
+    for p in pixels.chunks_exact_mut(4) {
+        if let (Some(lut), [r, g, b, _]) = (lut, p) {
             let out = lut.apply([f32::from(*r) / 255.0, f32::from(*g) / 255.0, f32::from(*b) / 255.0]);
             let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             [*r, *g, *b] = [byte(out[0]), byte(out[1]), byte(out[2])];
         }
     }
-    Rgba { w: img.w, h: img.h, px }
+    Bitmap { width: img.w as u32, height: img.h as u32, pixels }
 }
 
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
@@ -48,59 +125,49 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut looks: Vec<(String, String)> = vec![(String::new(), tl!("Original").into())];
     looks.extend(toma_render::luts::builtins().iter().filter(|b| b.id.starts_with("look-")).map(|b| (format!("builtin:{}", b.id), b.label.clone())));
 
-    let mut chosen = None;
-    let mut ids: Vec<(String, Rect, String)> = Vec::new();
-    let mut body = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(16.0, 8.0))).id_salt("color-looks"));
-    egui::ScrollArea::vertical().id_salt("color-looks-scroll").auto_shrink([false, false]).show(&mut body, |ui| {
-        let width = ui.available_width() - 8.0;
-        let columns = ((width + GAP) / 130.0).floor().clamp(1.0, 4.0) as usize;
-        let cell_w = (width - GAP * (columns - 1) as f32) / columns as f32;
-        let cell = vec2(cell_w, cell_w * 9.0 / 16.0 + LABEL_H);
-        let rows = looks.len().div_ceil(columns);
-        let (area, _) = ui.allocate_exact_size(vec2(width, rows as f32 * (cell.y + GAP)), Sense::hover());
-        for (i, (spec, label)) in looks.iter().enumerate() {
-            let min = area.min + vec2((i % columns) as f32 * (cell.x + GAP), (i / columns) as f32 * (cell.y + GAP));
-            let r = Rect::from_min_size(min, cell);
-            if !ui.is_rect_visible(r) {
-                continue;
-            }
-            let picture = Rect::from_min_size(min, vec2(cell.x, cell.y - LABEL_H));
-            let id = if spec.is_empty() { "looks.none".to_string() } else { format!("looks.{spec}") };
-            let resp = ui.interact(r, egui::Id::unique(("look", spec.as_str())), Sense::click());
-            resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, true, *spec == current, label.as_str()));
-            ui.painter().rect_filled(picture, 10.0, t.field_bg);
-            if let Some(img) = &img {
-                let lut = toma_render::luts::resolve(Some(&project), spec);
-                let ctx = ui.ctx().clone();
-                let tex = app.texture_for_mapped(&ctx, &id, key, img, |i| match &lut {
-                    Some(lut) => graded(i, lut),
-                    None => Rgba { w: i.w, h: i.h, px: i.px.clone() },
-                });
-                let pic = crate::panels::monitor::fit(picture, img.w as f32, img.h as f32);
-                egui::Image::new((tex, pic.size())).corner_radius(10.0).paint_at(ui, pic);
-            }
-            let on = *spec == current;
-            if on || resp.hovered() {
-                let color = if on { t.accent } else { Color32::from_white_alpha(70) };
-                ui.painter().rect_stroke(picture, 10.0, egui::Stroke::new(2.0, color), egui::StrokeKind::Inside);
-            }
-            let ink = if on { t.text } else { t.text_dim };
-            let mut job = egui::text::LayoutJob::simple_singleline(crate::i18n::t(label).to_string(), Tokens::ui(11.5), ink);
-            job.wrap = egui::text::TextWrapping::truncate_at_width(cell.x - 4.0);
-            let galley = ui.painter().layout_job(job);
-            ui.painter().galley(pos2(min.x + 2.0, r.max.y - 10.0 - galley.size().y / 2.0), galley, ink);
-            ids.push((id, r.intersect(ui.clip_rect()), label.clone()));
-            if resp.clicked() && !on {
-                chosen = Some(spec.clone());
-            }
-        }
-    });
-    for (id, r, label) in ids {
-        if r.is_positive() {
-            app.auto.add(&id, r, &label);
+    let names: Vec<String> = looks.iter().map(|(_, label)| crate::i18n::t(label).to_string()).collect();
+    let now = looks.iter().position(|(spec, _)| *spec == current).unwrap_or(usize::MAX);
+
+    let mut kept = std::mem::take(&mut app.looks);
+    let panel = match &mut kept.0 {
+        Some(panel) if panel.made_of.0 == names && panel.made_of.1 == t => panel,
+        slot => slot.insert(Panel::new(names, t, clip)),
+    };
+    if panel.clip != clip {
+        // never the picture of another clip
+        panel.clip = clip;
+        for card in &mut panel.cards {
+            card.frame = None;
+            card.picture.set(None);
         }
     }
-    if let Some(spec) = chosen
+    panel.chosen.set(now);
+    let body = Rect::from_min_max(rect.min + vec2(16.0, 8.0), rect.max - vec2(16.0, 0.0));
+    let mut inside = ui.new_child(egui::UiBuilder::new().max_rect(body).id_salt("color-looks"));
+    inside.set_clip_rect(body.intersect(ui.clip_rect()));
+    panel.host.show_as(&mut inside, egui::Id::unique("color-looks"), body.size());
+
+    let nodes = panel.host.core().semantics();
+    let places = nodes.iter().filter(|n| n.semantics.role == Role::RadioButton).map(|n| n.bounds);
+    for (((spec, label), card), b) in looks.iter().zip(&mut panel.cards).zip(places) {
+        let r = Rect::from_min_max(egui::pos2(b.min.x, b.min.y), egui::pos2(b.max.x, b.max.y)).translate(body.min.to_vec2()).intersect(body);
+        if !r.is_positive() {
+            continue;
+        }
+        let id = if spec.is_empty() { "looks.none".to_string() } else { format!("looks.{spec}") };
+        app.auto.add(&id, r, label);
+        if let Some(img) = &img
+            && card.frame != Some(key)
+        {
+            let lut = toma_render::luts::resolve(Some(&project), spec);
+            card.picture.set(Some(Rc::new(graded(img, lut.as_deref()))));
+            card.frame = Some(key);
+        }
+    }
+    let chosen = panel.chosen.get();
+    app.looks = kept;
+    if chosen != now
+        && let Some((spec, _)) = looks.get(chosen)
         && let Err(e) = app.session.execute("lumetri.setLook", json!({"clip": clip.0, "lut": spec}))
     {
         app.ui.status = e.to_string();

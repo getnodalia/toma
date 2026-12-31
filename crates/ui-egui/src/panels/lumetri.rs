@@ -16,6 +16,7 @@ use toma_time::Tick;
 use crate::TomaApp;
 use crate::icons::{self, Icon};
 use crate::native_dialogs::FileDialog;
+use crate::own::{CAPSULE, Capsule};
 use crate::theme::Tokens;
 use crate::widgets::HotNumberOptions;
 
@@ -99,9 +100,12 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         if open_section(ui, app, &e, "Basic Correction", "basic_on", "basic", &mut sections) {
             lut_combo(ui, app, &e, "input_lut", tl!("Input LUT"), true, &mut lut_actions);
             sub(ui, &t, tl!("Color"));
-            slider(ui, &e, mt, "temperature", tl!("Temperature"), Some(Gradient::Temp), &t, &mut actions, clip, idx);
-            slider(ui, &e, mt, "tint", tl!("Tint"), Some(Gradient::Tint), &t, &mut actions, clip, idx);
-            slider(ui, &e, mt, "saturation", tl!("Saturation"), None, &t, &mut actions, clip, idx);
+            let r = slider(ui, &e, mt, "temperature", tl!("Temperature"), Some(Gradient::Temp), &t, &mut actions, clip, idx);
+            auto_rows.push(("lumetri.param.temperature".into(), r, tl!("Temperature")));
+            let r = slider(ui, &e, mt, "tint", tl!("Tint"), Some(Gradient::Tint), &t, &mut actions, clip, idx);
+            auto_rows.push(("lumetri.param.tint".into(), r, tl!("Tint")));
+            let r = slider(ui, &e, mt, "saturation", tl!("Saturation"), None, &t, &mut actions, clip, idx);
+            auto_rows.push(("lumetri.param.saturation".into(), r, tl!("Saturation")));
             sub(ui, &t, tl!("Light"));
             for (id, label) in [
                 ("exposure", tl!("Exposure")),
@@ -111,7 +115,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ("whites", tl!("Whites")),
                 ("blacks", tl!("Blacks")),
             ] {
-                slider(ui, &e, mt, id, label, None, &t, &mut actions, clip, idx);
+                let r = slider(ui, &e, mt, id, label, None, &t, &mut actions, clip, idx);
+                auto_rows.push((format!("lumetri.param.{id}"), r, label));
             }
             if hdr {
                 sub(ui, &t, tl!("HDR"));
@@ -451,7 +456,7 @@ enum Gradient {
     Hue,
 }
 
-/// Spectrum slider: 1 pt track (or gradient), hollow ring knob, scrubby value at the right.
+/// A capsule slider (its bar, or a gradient) under its label, with the scrubby value at the right.
 #[allow(clippy::too_many_arguments)]
 fn slider(
     ui: &mut egui::Ui,
@@ -470,7 +475,6 @@ fn slider(
     let v = e.param(id).map(|p| p.f64_at(mt)).unwrap_or(pd.default.as_f64().unwrap_or(0.0));
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::hover());
     ui.painter().text(pos2(row.min.x, row.min.y + 10.0), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
-    let track = Rect::from_min_max(pos2(row.min.x + 10.0, row.max.y - 17.0), pos2(row.max.x - 10.0, row.max.y - 15.0));
     let stops: Vec<Color32> = match grad {
         Some(Gradient::Temp) => vec![Color32::from_rgb(70, 120, 230), Color32::from_rgb(240, 150, 50)],
         Some(Gradient::Tint) => vec![Color32::from_rgb(60, 190, 80), Color32::from_rgb(220, 70, 200)],
@@ -482,24 +486,13 @@ fn slider(
             .collect(),
         None => Vec::new(),
     };
-    let f = ((v - soft_min) / (soft_max - soft_min)).clamp(0.0, 1.0) as f32;
-    let hit = Rect::from_min_max(pos2(track.min.x - 6.0, row.min.y + 20.0), pos2(track.max.x + 6.0, row.max.y));
-    let resp = ui.interact(hit, egui::Id::unique(("lslider", clip.0, id)), Sense::click_and_drag());
-    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(20.0).gradient(&stops);
-    if soft_min < 0.0 && soft_max > 0.0 {
-        capsule = capsule.from((-soft_min / (soft_max - soft_min)) as f32);
-    }
-    capsule.paint(ui, &resp);
-    let mut out = None;
-    if (resp.dragged() || resp.clicked())
-        && let Some(p) = resp.interact_pointer_pos()
-    {
-        let nf = ((p.x - track.min.x) / track.width()).clamp(0.0, 1.0) as f64;
-        out = Some(soft_min + nf * (soft_max - soft_min));
-    }
-    if resp.double_clicked() {
-        out = pd.default.as_f64();
-    }
+    let track = Rect::from_center_size(pos2(row.center().x, row.max.y - 16.0), vec2(row.width(), CAPSULE));
+    let out = Capsule::new(label, v, (soft_min, soft_max))
+        .reset(pd.default.as_f64())
+        .ramp(&stops)
+        .show(ui, egui::Id::unique(("lslider", clip.0, id)), track, t)
+        .change
+        .map(|c| c.value);
     let mut vui = ui.new_child(
         egui::UiBuilder::new()
             .max_rect(Rect::from_min_max(pos2(row.max.x - 64.0, row.min.y + 1.0), pos2(row.max.x + 2.0, row.min.y + 20.0)))

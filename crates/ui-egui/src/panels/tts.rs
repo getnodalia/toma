@@ -19,6 +19,7 @@ use toma_project::{ClipId, VocalPitch};
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::Slider;
 use crate::theme::Tokens;
 
 const PAD: f32 = 14.0;
@@ -372,8 +373,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             auto.add("tts.pitch", visible(ui, cb.response.rect), "Vocal pitch");
             ui.add_space(10.0);
             label(ui, &t, tl!("Pace"));
-            ui.spacing_mut().slider_width = w - 56.0;
-            let s = ui.add(nodalia_theme::slider::Slider::new(&mut d.pace, toma_tts::MIN_PACE..=toma_tts::MAX_PACE).step_by(0.05).fixed_decimals(2).suffix("×"));
+            let slider = Slider::new(tl!("Pace"), (toma_tts::MIN_PACE, toma_tts::MAX_PACE), 2).step(0.05).reset(Some(1.0)).width(w - 56.0).suffix("×");
+            let s = slider.show(ui, egui::Id::unique("tts-pace"), &mut d.pace, &t).response;
             auto.add("tts.pace", visible(ui, s.rect), "Pace");
             let (r, _) = ui.allocate_exact_size(vec2(w - 56.0, 14.0), Sense::hover());
             for (x, l) in [(0.0, "0.5×"), (1.0 / 3.0, "1×"), (1.0, "2×")] {

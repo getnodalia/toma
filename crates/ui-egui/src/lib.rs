@@ -58,6 +58,7 @@ mod ime_reset;
 pub mod links;
 pub mod menus;
 pub mod native_dialogs;
+mod own;
 pub mod panels;
 pub mod perf;
 #[cfg(not(target_arch = "wasm32"))]
@@ -198,6 +199,7 @@ pub struct TomaApp {
     pub session: Session,
     /// Frames of the recent projects shown on Home.
     pub(crate) recent_thumbs: recent_thumbs::RecentThumbs,
+    pub(crate) looks: panels::color_looks::Looks,
     pub ui: UiState,
     pub tokens: Tokens,
     pub frames: Arc<FrameServer>,

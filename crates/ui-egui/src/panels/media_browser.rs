@@ -19,6 +19,7 @@ use toma_project::{ItemId, ItemKind, Label, MediaClip, MediaRef, Project, Projec
 use crate::TomaApp;
 use crate::frames::{FrameKey, Target};
 use crate::icons::{self, Icon};
+use crate::own::Capsule;
 use crate::theme::Tokens;
 
 /// Frontend state of the Media Browser (`UiState::media_browser`).
@@ -249,28 +250,19 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let sr = Rect::from_min_size(pos2(rect.max.x - 130.0, rect.max.y - 20.0), vec2(120.0, 16.0));
         let shown = app.ui.media_browser.thumbnail_drag.unwrap_or(prefs.thumbnail_size);
         let mut sz = shown;
-        let resp = ui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 60.0..=320.0).show_value(false));
+        let slider = Capsule::new(tl!("Zoom"), f64::from(shown), (60.0, 320.0)).show(ui, egui::Id::unique("media-browser-thumbnail-size"), sr, &t);
         app.auto.add("mediaBrowser.thumbnailSize", sr, "Thumbnail size");
-        // a drag ended by Escape goes back to the size it started from (#580)
-        let orig_id = egui::Id::unique("media-browser-thumbnail-size-before-drag");
-        if resp.drag_started() {
-            ui.data_mut(|d| d.insert_temp(orig_id, prefs.thumbnail_size));
-        }
-        let escaped = resp.drag_stopped() && ui.input(|i| i.key_pressed(egui::Key::Escape));
-        if resp.drag_stopped()
-            && let Some(before) = ui.data_mut(|d| d.remove_temp(orig_id))
-            && escaped
-        {
-            sz = before;
+        if let Some(change) = slider.change {
+            sz = change.value as f32;
         }
         // in UI state while dragging: had the drag changed the preferences already, the command
         // would see nothing new and not write preferences.json
         if sz != shown {
             app.ui.media_browser.thumbnail_drag = Some(sz);
         }
-        if resp.drag_stopped() || (resp.changed() && !resp.dragged()) {
+        if slider.released || (slider.change.is_some() && !slider.held) {
             app.ui.media_browser.thumbnail_drag = None;
-            if !escaped {
+            if sz != prefs.thumbnail_size {
                 exec(app, &ctx, "mediaBrowser.settings", json!({"thumbnailSize": sz}));
             }
         }

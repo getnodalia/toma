@@ -16,6 +16,7 @@
 //! `find.row.<n>.column|operator|text`; Project Settings tabs `projectSettings.tab.<general|scratchDisks|ingest>`,
 //! scratch rows `projectSettings.scratch.<key>` / `.browse` / `.same`.
 
+use crate::own::Slider;
 use crate::widgets::CenteredDialog as _;
 use egui::{Align2, RichText};
 use serde::{Deserialize, Serialize};
@@ -769,7 +770,8 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.horizontal(|ui| {
                     ui.label(tl!("Sensitivity:"));
                     let mut v = p["sensitivity"].as_f64().unwrap_or(50.0);
-                    let r = ui.add(nodalia_theme::slider::Slider::new(&mut v, 0.0..=100.0));
+                    let slider = Slider::new(tl!("Sensitivity"), (0.0, 100.0), 0).reset(Some(50.0));
+                    let r = slider.show(ui, egui::Id::unique("scene-detect-sensitivity"), &mut v, &app.tokens).response;
                     push(&mut elems, "sceneDetect.sensitivity", &r, "Sensitivity");
                     p["sensitivity"] = json!(v);
                 });

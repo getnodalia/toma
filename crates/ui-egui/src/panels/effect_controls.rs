@@ -9,6 +9,7 @@ use toma_time::Tick;
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::{CAPSULE, Capsule};
 use crate::state::KeyframeRef;
 use crate::theme::Tokens;
 use crate::widgets::HotNumberOptions;
@@ -1272,7 +1273,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     };
                     if let Some((range, reset)) = slider
                         && let Some(ParamValue::Float(v)) = val("motion", p)
-                        && let Some(nv) = capsule_row(bui, ("pc", p, clip.0), v, range, reset)
+                        && let Some(nv) = capsule_row(bui, &t, label, ("pc", p, clip.0), v, range, reset)
                     {
                         actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "motion", "param": p, "value": nv.round()})));
                     }
@@ -1297,7 +1298,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
                 properties_nav(app, bui, r, tl!("Opacity"), clip, &it, mt, "opacity", "opacity", &mut actions);
                 if let Some(ParamValue::Float(v)) = val("opacity", "opacity")
-                    && let Some(nv) = capsule_row(bui, ("pc-op", clip.0), v, (0.0, 100.0), 100.0)
+                    && let Some(nv) = capsule_row(bui, &t, tl!("Opacity"), ("pc-op", clip.0), v, (0.0, 100.0), 100.0)
                 {
                     actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "opacity", "param": "opacity", "value": nv.round()})));
                 }
@@ -1329,7 +1330,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": nv})));
             }
             properties_nav(app, bui, r, tl!("Level"), clip, it, mt, "volume", "level", &mut actions);
-            if let Some(nv) = capsule_row(bui, ("pc-vol", clip.0), v, (-48.0, 15.0), 0.0) {
+            if let Some(nv) = capsule_row(bui, &t, tl!("Level"), ("pc-vol", clip.0), v, (-48.0, 15.0), 0.0) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": (nv * 10.0).round() / 10.0})));
             }
             let r = row(bui, tl!("Pan"));
@@ -1349,7 +1350,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             if let Some(nv) = nv {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv})));
             }
-            if let Some(nv) = capsule_row(bui, ("pc-pan", clip.0), v, (-100.0, 100.0), 0.0) {
+            if let Some(nv) = capsule_row(bui, &t, tl!("Pan"), ("pc-pan", clip.0), v, (-100.0, 100.0), 0.0) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv.round()})));
             }
         }
@@ -1421,26 +1422,21 @@ fn card_end(ui: &mut egui::Ui, (slot, top): (egui::layers::ShapeIdx, f32), t: &T
 
 /// The wide capsule slider under a property's row: drag or click to set, double-click to reset.
 /// Returns the new value.
-fn capsule_row(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: f64, (lo, hi): (f64, f64), reset: f64) -> Option<f64> {
+fn capsule_row(
+    ui: &mut egui::Ui,
+    t: &Tokens,
+    label: &str,
+    id: impl std::hash::Hash + std::fmt::Debug,
+    value: f64,
+    range: (f64, f64),
+    reset: f64,
+) -> Option<f64> {
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::hover());
-    let track = Rect::from_min_max(pos2(row.min.x + 10.0, row.center().y - 1.0), pos2(row.max.x - 10.0, row.center().y + 1.0));
-    if track.width() < 24.0 {
+    if row.width() < 44.0 {
         return None;
     }
-    let f = ((value - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
-    let hit = Rect::from_min_max(pos2(track.min.x - 6.0, row.min.y), pos2(track.max.x + 6.0, row.max.y));
-    let resp = ui.interact(hit, egui::Id::unique(id), Sense::click_and_drag());
-    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(20.0);
-    if lo < 0.0 && reset == 0.0 {
-        capsule = capsule.from((-lo / (hi - lo)) as f32);
-    }
-    capsule.paint(ui, &resp);
-    if resp.double_clicked() {
-        return Some(reset);
-    }
-    let p = resp.interact_pointer_pos().filter(|_| resp.dragged() || resp.clicked())?;
-    let f = f64::from(((p.x - track.min.x) / track.width()).clamp(0.0, 1.0));
-    Some(lo + f * (hi - lo))
+    let rect = Rect::from_center_size(row.center(), vec2(row.width(), CAPSULE));
+    Capsule::new(label, value, range).reset(Some(reset)).show(ui, egui::Id::unique(id), rect, t).change.map(|c| c.value)
 }
 
 /// Where a row's highlight (hover, selection) is painted: the row less its first point, which is

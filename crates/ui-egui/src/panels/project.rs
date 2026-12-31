@@ -19,6 +19,7 @@ use toma_project::{BinId, ItemId, ItemKind};
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::Capsule;
 use crate::theme::Tokens;
 
 pub use crate::panels::project_views::{item_icon, media_badge};
@@ -600,26 +601,11 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
     let mut sz = v.icon_size;
     // it sizes Icon view's cards, the Freeform canvas and List view's thumbnails (#3774): a List
     // without thumbnails has nothing for it to size
-    let mut sui = ui.new_child(egui::UiBuilder::new().max_rect(sr).id_salt((pre, "zoom")));
-    if v.mode == ViewMode::List && !app.session.prefs.project_panel.thumbnails {
-        sui.disable();
-    }
-    let resp = crate::widgets::accessible_name(
-        sui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 48.0..=400.0).height(16.0).width(sw).show_value(false)),
-        tl!("Zoom"),
-    );
+    let sizes = v.mode != ViewMode::List || app.session.prefs.project_panel.thumbnails;
+    let slider = Capsule::new(tl!("Zoom"), f64::from(sz), (48.0, 400.0)).enabled(sizes).show(ui, egui::Id::unique((pre, "zoom")), sr, &t);
     app.auto.add(&format!("{pre}.iconSize"), sr, "Zoom");
-    // a drag ended by Escape goes back to the size it started from (#580)
-    let orig_id = egui::Id::unique((pre, "icon-size-before-drag"));
-    if resp.drag_started() {
-        ui.data_mut(|d| d.insert_temp(orig_id, v.icon_size));
-    }
-    let escaped = resp.drag_stopped() && ui.input(|i| i.key_pressed(egui::Key::Escape));
-    if resp.drag_stopped()
-        && let Some(before) = ui.data_mut(|d| d.remove_temp(orig_id))
-        && escaped
-    {
-        sz = before;
+    if let Some(change) = slider.change {
+        sz = change.value as f32;
     }
     if sz != v.icon_size {
         match v.inst {
@@ -627,9 +613,9 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
             Inst::Tab(k) => app.ui.project_panel.tabs[k].icon_size = sz,
         }
     }
-    if v.inst == Inst::Main && (resp.drag_stopped() || (resp.changed() && !resp.dragged())) {
+    if v.inst == Inst::Main && (slider.released || (slider.change.is_some() && !slider.held)) {
         app.ui.project_panel.icon_size_drag = None;
-        if !escaped {
+        if sz != app.session.prefs.project_panel.view.icon_size {
             actions.push(("project.view.set".into(), json!({"iconSize": sz})));
         }
     }
