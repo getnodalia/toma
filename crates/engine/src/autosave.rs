@@ -2,11 +2,11 @@
 //!
 //! **Auto Save** (Premiere behaviour, Preferences ▸ Auto Save): every *interval* minutes, if the
 //! project changed since the last auto-save, a copy is written to the `Auto-Save` folder next to the
-//! project as `<name>-YYYY-MM-DD_HH-MM-SS.toma`, keeping at most *Maximum Project Versions* files.
+//! project as `<name>-YYYY-MM-DD_HH-MM-SS.tom`, keeping at most *Maximum Project Versions* files.
 //! Optionally the project file itself is saved too.
 //!
 //! **Recovery journal** (Toma addition): while the project has unsaved changes, a snapshot is
-//! written to `<data dir>/Recovery/<session>/snapshot.toma` shortly after each change (debounced,
+//! written to `<data dir>/Recovery/<session>/snapshot.tom` shortly after each change (debounced,
 //! and at least every *N* seconds while edits keep coming). Each running app holds an OS lock on
 //! `<session>/lock`; when the process dies (crash, `kill -9`, power cut) the lock is released, so on
 //! the next launch any session directory whose lock can be taken and that holds a snapshot is a
@@ -527,7 +527,7 @@ pub fn unix_now() -> i64 {
 
 // ------------------------------------------------------------------ recovery candidates
 
-/// Snapshot meta written next to `snapshot.toma`.
+/// Snapshot meta written next to `snapshot.tom`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct JournalMeta {
@@ -555,7 +555,7 @@ pub struct RecoveryCandidate {
     pub meta: JournalMeta,
 }
 
-const SNAPSHOT: &str = "snapshot.toma";
+const SNAPSHOT: &str = "snapshot.tom";
 /// The snapshot name before project files were renamed: a session that crashed under an older
 /// build still has one, and it is recovered like any other.
 const OLDER_SNAPSHOT: &str = "snapshot.fcproj";
@@ -1194,7 +1194,7 @@ mod worker_failure_tests {
         s.poll_persistence();
         s.poll_persistence();
         assert_eq!(failure_toasts(s), 0, "later handoffs must not repeat the failure");
-        let path = dir.join("manual.toma");
+        let path = dir.join("manual.tom");
         s.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
         assert!(!s.is_dirty());
         let loaded = toma_format::decode(&fs::read(&path).unwrap()).unwrap();
@@ -1231,7 +1231,7 @@ mod worker_failure_tests {
                 s.execute("sequence.addEdit", json!({"seconds": 2.0})).unwrap();
             }
             "clean" => {
-                s.execute("file.saveAs", json!({"path": dir.join("initial.toma").to_string_lossy()})).unwrap();
+                s.execute("file.saveAs", json!({"path": dir.join("initial.tom").to_string_lossy()})).unwrap();
             }
             "prefs" => {
                 s.execute("prefs.set", json!({"key": "autoSave.maxVersions", "value": 3})).unwrap();

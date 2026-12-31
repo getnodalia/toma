@@ -6,7 +6,7 @@ use serde_json::json;
 use toma_engine::{Session, is_project_path};
 
 /// The projects the installers register.
-const PROJECTS: &[&str] = &["toma", "fcproj"];
+const PROJECTS: &[&str] = &["tom", "toma", "fcproj"];
 /// The media the installers offer Toma for (as Open with, never the default).
 const MEDIA: &[&str] = &["mp4", "m4v", "mov", "mkv", "webm", "avi", "mxf", "ts", "mpg", "mpeg", "3gp"];
 
@@ -38,7 +38,7 @@ fn a_saved_project_opens_again_under_each_registered_extension_and_case() {
     let dir = temp_dir("open");
     let mut s = Session::default();
     s.execute("file.openDemoProject", json!({})).unwrap();
-    let source = dir.join("source.toma");
+    let source = dir.join("source.tom");
     s.execute("file.saveAs", json!({"path": source.to_string_lossy()})).unwrap();
     for ext in PROJECTS {
         for name in [format!("cut.{ext}"), format!("CUT.{}", ext.to_uppercase())] {
