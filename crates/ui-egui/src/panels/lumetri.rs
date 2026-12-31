@@ -67,7 +67,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         crate::dock::placeholder(ui, rect, &t, tl!("(no clip selected)"));
         return;
     };
-    let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(12.0, 6.0))).id_salt("lumetri2"));
+    let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(16.0, 6.0))).id_salt("lumetri2"));
     let Some((e, found)) = grade_of(&it) else { return };
     let idx = found.unwrap_or(0);
     // HDR mode: the sequence's working space is Rec. 2100 PQ or HLG
@@ -339,8 +339,10 @@ fn lut_combo(ui: &mut egui::Ui, app: &mut TomaApp, e: &EffectInstance, param: &s
     let cmd: &'static str = if input { "lumetri.setInputLut" } else { "lumetri.setLook" };
     let mut rect = Rect::NOTHING;
     ui.horizontal(|ui| {
-        ui.add_sized(vec2(110.0, 20.0), egui::Label::new(egui::RichText::new(label).color(t.text_dim)));
-        let width = (ui.available_width() - 40.0).max(60.0);
+        let (cell, _) = ui.allocate_exact_size(vec2((ui.available_width() * 0.42).min(120.0), 24.0), Sense::hover());
+        let named = ui.painter().with_clip_rect(cell.intersect(ui.clip_rect()));
+        named.text(cell.left_center(), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
+        let width = ui.available_width().max(60.0);
         let (r, pick) = lut_menu(ui, app, ("lumetri-lut", param), &cur, input, width, &format!("lumetri.{param}"));
         match pick {
             Some(LutPick::Lut(r)) => out.push((cmd, json!({"lut": r}))),
@@ -407,19 +409,18 @@ fn section(ui: &mut egui::Ui, app: &mut TomaApp, name: &str, on: bool) -> (bool,
     let open = !app.ui.collapsed_fx.contains(&key) && (name == "Basic Correction" || app.ui.expanded_fx.contains(&key));
     ui.add_space(2.0);
     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), Sense::click());
-    ui.painter().line_segment([r.left_top(), r.right_top()], Stroke::new(1.0, t.separator));
+    let title = ui.painter().text(pos2(r.min.x, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.5), t.text);
     icons::paint(
         ui.painter(),
-        Rect::from_center_size(pos2(r.min.x + 6.0, r.center().y), vec2(10.0, 10.0)),
+        Rect::from_center_size(pos2(title.max.x + 12.0, r.center().y), vec2(10.0, 10.0)),
         if open { Icon::ChevronDown } else { Icon::ChevronRight },
         t.text_dim,
     );
-    ui.painter().text(pos2(r.min.x + 20.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
     // enable switch (section bypass)
-    let sw = Rect::from_center_size(pos2(r.max.x - 18.0, r.center().y), vec2(26.0, 14.0));
+    let sw = Rect::from_center_size(pos2(r.max.x - 15.0, r.center().y), vec2(30.0, 18.0));
     let sw_resp = ui.interact(sw.expand(3.0), egui::Id::unique(("lumetri-switch", name)), Sense::click());
-    ui.painter().rect_filled(sw, 7.0, if on { t.accent } else { Color32::from_rgb(0x55, 0x55, 0x55) });
-    ui.painter().circle_filled(pos2(if on { sw.max.x - 7.0 } else { sw.min.x + 7.0 }, sw.center().y), 5.0, Color32::WHITE);
+    ui.painter().rect_filled(sw, 9.0, if on { t.accent } else { t.pressed });
+    ui.painter().circle_filled(pos2(if on { sw.max.x - 9.0 } else { sw.min.x + 9.0 }, sw.center().y), 6.5, Color32::WHITE);
     app.auto.add(&format!("lumetri.switch.{name}"), sw.expand(3.0), &format!("{name} on/off"));
     app.auto.add(&format!("lumetri.section.{name}"), r, name);
     if sw_resp.clicked() {
@@ -438,8 +439,9 @@ fn section(ui: &mut egui::Ui, app: &mut TomaApp, name: &str, on: bool) -> (bool,
 }
 
 fn sub(ui: &mut egui::Ui, t: &Tokens, name: &str) {
-    ui.add_space(4.0);
-    ui.label(egui::RichText::new(name).color(t.text).strong().size(12.0));
+    ui.add_space(10.0);
+    ui.label(egui::RichText::new(name).color(t.text).font(Tokens::semibold(12.5)));
+    ui.add_space(2.0);
 }
 
 #[derive(Clone, Copy)]
@@ -467,8 +469,8 @@ fn slider(
     let toma_project::ParamKind::Float { min, max, soft_min, soft_max, decimals, .. } = pd.kind else { return Rect::NOTHING };
     let v = e.param(id).map(|p| p.f64_at(mt)).unwrap_or(pd.default.as_f64().unwrap_or(0.0));
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::hover());
-    ui.painter().text(pos2(row.min.x + 4.0, row.min.y + 10.0), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
-    let track = Rect::from_min_max(pos2(row.min.x + 4.0, row.max.y - 17.0), pos2(row.max.x - 4.0, row.max.y - 15.0));
+    ui.painter().text(pos2(row.min.x, row.min.y + 10.0), Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text_dim);
+    let track = Rect::from_min_max(pos2(row.min.x + 10.0, row.max.y - 17.0), pos2(row.max.x - 10.0, row.max.y - 15.0));
     let stops: Vec<Color32> = match grad {
         Some(Gradient::Temp) => vec![Color32::from_rgb(70, 120, 230), Color32::from_rgb(240, 150, 50)],
         Some(Gradient::Tint) => vec![Color32::from_rgb(60, 190, 80), Color32::from_rgb(220, 70, 200)],
@@ -500,7 +502,7 @@ fn slider(
     }
     let mut vui = ui.new_child(
         egui::UiBuilder::new()
-            .max_rect(Rect::from_min_max(pos2(row.max.x - 64.0, row.min.y + 1.0), pos2(row.max.x - 4.0, row.min.y + 20.0)))
+            .max_rect(Rect::from_min_max(pos2(row.max.x - 64.0, row.min.y + 1.0), pos2(row.max.x + 2.0, row.min.y + 20.0)))
             .layout(egui::Layout::right_to_left(egui::Align::Center)),
     );
     let (_, nv) = crate::widgets::hot_number(
@@ -657,6 +659,9 @@ fn without_point(pts: &[[f32; 2]], i: usize, hue: bool) -> Option<Vec<[f32; 2]>>
     Some(rest)
 }
 
+/// How far left of a colour wheel's square its lightness capsule starts.
+pub(super) const WHEEL_LIGHT: f32 = 32.0;
+
 /// Colour wheel: hue ring, draggable puck (offset), lightness slider on the left.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn color_wheel(
@@ -673,7 +678,8 @@ pub(super) fn color_wheel(
 ) {
     let v = e.param(id).map(|p| p.vec2_at(mt)).unwrap_or_default();
     let (area, resp) = ui.allocate_exact_size(vec2(size, size), Sense::click_and_drag());
-    let c = area.center() + vec2(6.0, 0.0);
+    // the ring in the middle, the lightness capsule clear of it at the left
+    let c = area.center();
     let r_out = size / 2.0 - 4.0;
     let r_in = r_out - 10.0;
     let p = ui.painter();
@@ -711,12 +717,20 @@ pub(super) fn color_wheel(
     }
     // lightness slider (vertical) at the wheel's left edge
     let l = e.param(lid).map(|p| p.f64_at(mt)).unwrap_or(0.0) as f32;
-    let track = Rect::from_min_max(pos2(area.min.x, area.min.y + 8.0), pos2(area.min.x + 4.0, area.max.y - 8.0));
-    p.rect_filled(track, 2.0, Color32::from_rgb(0x4b, 0x4b, 0x4b));
+    let well = Rect::from_min_max(pos2(area.min.x - WHEEL_LIGHT, area.min.y + 6.0), pos2(area.min.x - WHEEL_LIGHT + 20.0, area.max.y - 6.0));
+    p.rect_filled(well, 10.0, t.field_bg);
+    let track = well.shrink2(vec2(0.0, 10.0));
     let ky = track.center().y - l / 100.0 * track.height() / 2.0;
-    p.circle_stroke(pos2(track.center().x, ky), 4.0, Stroke::new(1.5, Color32::from_rgb(0xb0, 0xb0, 0xb0)));
-    let lr = ui.interact(track.expand2(vec2(6.0, 0.0)), egui::Id::unique(("wl", clip.0, lid)), Sense::click_and_drag());
-    if (lr.dragged() || lr.clicked())
+    // filled from the middle, where the value is zero
+    let bar = Rect::from_two_pos(pos2(well.min.x + 3.0, track.center().y), pos2(well.max.x - 3.0, ky)).expand2(vec2(0.0, 7.0));
+    if l.abs() > 0.5 {
+        p.rect_filled(bar, 7.0, t.accent);
+    }
+    p.circle(pos2(track.center().x, ky), 7.0, Color32::WHITE, Stroke::new(1.0, crate::widgets::KNOB_EDGE));
+    let lr = ui.interact(well.expand2(vec2(4.0, 0.0)), egui::Id::unique(("wl", clip.0, lid)), Sense::click_and_drag());
+    if lr.double_clicked() {
+        actions.push(json!({"clip": clip.0, "effect": idx, "param": lid, "value": 0.0}));
+    } else if (lr.dragged() || lr.clicked())
         && let Some(pos) = lr.interact_pointer_pos()
     {
         let nv = ((track.center().y - pos.y) / (track.height() / 2.0) * 100.0).clamp(-100.0, 100.0);

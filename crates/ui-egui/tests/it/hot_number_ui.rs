@@ -219,6 +219,8 @@ mod arrow_step {
                 let id = egui::Id::unique("hot");
                 let t = Tokens::for_kind(ThemeKind::Dark);
                 if ui.data(|d| d.get_temp::<bool>(id.with("seeded"))).is_none() {
+                    // the number at rest is in the theme's medium weight
+                    toma_ui_egui::theme::install(ui.ctx(), &t);
                     ui.data_mut(|d| {
                         d.insert_temp(id.with("seeded"), true);
                         d.insert_temp(id.with("editing"), typed.clone());

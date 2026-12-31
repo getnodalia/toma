@@ -218,7 +218,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
     let ctx = ui.ctx().clone();
     let cinema = app.ui.fullscreen_program && which == Which::Program;
     let (controls_h, pad) = if cinema { (0.0, 0.0) } else { (ControlsLayout::of(rect.width(), which, transport_count(app, which)).height(), 4.0) };
-    let video_area = Rect::from_min_max(rect.min + vec2(pad, pad), pos2(rect.max.x - pad, rect.max.y - controls_h));
+    // the picture lines up with the scrubber under it
+    let side = if cinema { 0.0 } else { 16.0_f32.min(rect.width() / 20.0) };
+    let video_area = Rect::from_min_max(rect.min + vec2(side, pad), pos2(rect.max.x - side, rect.max.y - controls_h));
     // the Source monitor's time ruler starts at `origin` (a subclip restricted to its range)
     let mut origin = Tick::ZERO;
     let (target, frame_size, rate, time, duration, drop_frame, mark_in, mark_out, name) = match which {
@@ -505,11 +507,11 @@ fn controls_row(
     let controls_h = layout.height();
     // ---- controls row: timecode | zoom | res | wrench | duration
     let row1_y = if one_row { rect.max.y - 44.0 } else { rect.max.y - controls_h + 2.0 };
-    let row1 = Rect::from_min_size(pos2(rect.min.x + 14.0, row1_y), vec2(rect.width() - 28.0, 26.0));
+    let row1 = Rect::from_min_size(pos2(rect.min.x + 16.0, row1_y), vec2(rect.width() - 32.0, 26.0));
     let tc = format_time(time, rate, drop_frame, time_display, 48000);
     let tc_rect = Rect::from_min_size(row1.min, vec2(if one_row { 92.0 } else { 110.0 }, row1.height()));
     let min = if which == Which::Program { Tick::ZERO } else { origin };
-    match crate::widgets::timecode_field(ui, egui::Id::unique((prefix, "timecode")), tc_rect, &tc, time, min, rate, drop_frame, time_display, t.timecode) {
+    match crate::widgets::timecode_field(ui, egui::Id::unique((prefix, "timecode")), tc_rect, &tc, time, min, rate, drop_frame, time_display, t.text) {
         Some(Ok(to)) => {
             let cmd = if which == Which::Program { "playhead.set" } else { "source.setPlayhead" };
             if let Err(e) = app.session.execute(cmd, json!({"time": to.0})) {
@@ -647,7 +649,7 @@ fn controls_row(
         }
     });
     let bar_y = if one_row { rect.max.y - controls_h + 2.0 } else { settings_y + 28.0 + source_drag_h };
-    let bar = Rect::from_min_size(pos2(rect.min.x + 14.0, bar_y), vec2(rect.width() - 28.0, 22.0));
+    let bar = Rect::from_min_size(pos2(rect.min.x + 16.0, bar_y), vec2(rect.width() - 32.0, 22.0));
     let zoom_bar = Rect::from_min_size(pos2(bar.min.x, bar.max.y + 3.0), vec2(bar.width(), 12.0));
     let transport_row = if one_row {
         Rect::from_min_max(pos2(left_end + 12.0, row1.center().y - CLUSTER_H / 2.0), pos2(right_start - 4.0, row1.center().y + CLUSTER_H / 2.0))
@@ -1081,15 +1083,7 @@ fn mini_timeline(
         paint_ruler_markers(app, p, bar, markers, &xof, &within, &shows);
     }
     if shows(time) {
-        let x = xof(time);
-        // playhead: blue triangle over a line
-        let hy = bar.max.y - 11.0;
-        p.add(egui::Shape::convex_polygon(
-            vec![pos2(x - 5.5, hy), pos2(x + 5.5, hy), pos2(x + 5.5, hy + 5.0), pos2(x, hy + 9.0), pos2(x - 5.5, hy + 5.0)],
-            t.playhead,
-            Stroke::NONE,
-        ));
-        p.line_segment([pos2(x, hy + 8.0), pos2(x, bar.max.y)], Stroke::new(1.0, t.playhead));
+        paint_scrub_head(p, &t, xof(time), bar, zoomed);
     }
     if interaction.in_hot {
         crate::panels::source_range::trim_cue(p, a, bar, 4.0);
@@ -1463,6 +1457,16 @@ fn source_nav(app: &mut TomaApp, cmd: &str) {
     let _ = app.session.execute("source.setPlayhead", json!({"time": t.0}));
 }
 
+/// The scrubber's round head: on the bar, or over a line that reaches the ticks when zoomed in.
+fn paint_scrub_head(p: &egui::Painter, t: &Tokens, x: f32, bar: Rect, zoomed: bool) {
+    if zoomed {
+        p.line_segment([pos2(x, bar.max.y - 9.0), pos2(x, bar.max.y)], Stroke::new(1.5, t.playhead));
+        p.circle_filled(pos2(x, bar.max.y - 9.0), 5.0, t.playhead);
+    } else {
+        p.circle_filled(pos2(x, bar.max.y - 4.0), 6.0, t.playhead);
+    }
+}
+
 fn paint_ruler_markers(
     app: &TomaApp,
     p: &egui::Painter,
@@ -1472,6 +1476,7 @@ fn paint_ruler_markers(
     within: &impl Fn(Tick) -> bool,
     shows: &impl Fn(Tick) -> bool,
 ) {
+    let over = p.ctx().rect_contains_pointer(p.layer_id(), bar);
     for m in markers {
         let c = m.custom_color.map_or_else(|| app.session.prefs.labels.rgb(m.color), |c| c.0);
         let c = Color32::from_rgb(c[0], c[1], c[2]);
@@ -1489,7 +1494,12 @@ fn paint_ruler_markers(
                 crate::widgets::marker_glyph(p, glyph(end), 3.0, crate::widgets::MarkerPart::Right, c);
             }
         } else if shows(m.start) {
-            crate::widgets::marker_glyph(p, glyph(m.start), 3.0, crate::widgets::MarkerPart::Whole, c);
+            // a dot over the bar, the pin when the pointer is there to grab it
+            if over {
+                crate::widgets::marker_glyph(p, glyph(m.start), 3.0, crate::widgets::MarkerPart::Whole, c);
+            } else {
+                p.circle_filled(pos2(xof(m.start), bar.max.y - 13.0), 2.5, c);
+            }
         }
     }
 }

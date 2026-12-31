@@ -65,18 +65,18 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         // takes only the click. Automation ids `timeline.track.<V1|A1…>.menu.<item>`.
         track_header_popup(app, ui, visible, &label, r.track, r.kind == TrackKind::Video, &mut header_menu);
         color_strip(app, ui, r, tr, hrect, visible, &p, t, &mut actions);
-        let btn_rect = |x0: f32| Rect::from_min_max(pos2(hrect.min.x + x0, hrect.min.y + 1.0), pos2(hrect.min.x + x0 + 24.0, hrect.max.y - 2.0));
+        let btn_rect = |x0: f32| Rect::from_min_max(pos2(hrect.min.x + x0, hrect.min.y + 1.0), pos2(hrect.min.x + x0 + 22.0, hrect.max.y - 2.0));
         // Patching, targeting, sync lock and recording show under the pointer, to keep a track's
         // header to its name, eye or mute, and lock.
         let near = ui.rect_contains_pointer(visible);
         let opacity = ui.opacity();
         ui.set_opacity(if near { opacity } else { 0.0 });
         if !near {
-            p.text(pos2(hrect.min.x + 26.0, hrect.center().y), Align2::CENTER_CENTER, &label, Tokens::medium(12.0), t.text_dim);
+            p.text(pos2(hrect.min.x + 16.0, hrect.center().y), Align2::LEFT_CENTER, &label, Tokens::semibold(12.5), t.text);
         }
         // 1. source patch (absent when unpatched)
         let patched = if r.kind == TrackKind::Video { tg.video_dest == Some(r.track) } else { tg.audio_dest == Some(r.track) };
-        let pr = btn_rect(13.0);
+        let pr = btn_rect(8.0);
         app.auto.add(&format!("timeline.track.{label}.sourcePatch"), pr.intersect(visible), "Source patch");
         if patch_button(
             ui,
@@ -88,21 +88,11 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         }
         ui.set_opacity(opacity);
         // 2. track lock
-        let small = |x: f32, y: f32| Rect::from_center_size(pos2(hrect.min.x + x, y), vec2(18.0, 18.0));
-        let lock_r = small(49.0, hrect.center().y);
         // a header scrolled partly out of view cuts its icons, instead of squeezing them into what is
         // left of the row
         let mut row_ui = ui.new_child(egui::UiBuilder::new().max_rect(hrect).id_salt(("header", r.track.0)));
         row_ui.set_clip_rect(visible);
-        let lresp = crate::widgets::icon_toggle(
-            &mut row_ui,
-            lock_r,
-            if tr.locked { Icon::Lock } else { Icon::Unlock },
-            true,
-            t,
-            egui::Id::unique(("locked", r.track.0)),
-            Some(if tr.locked { t.icon_active } else { t.text_dim }),
-        );
+        let (lock_r, lresp) = lock_button(&mut row_ui, r, tr, hrect, near, t);
         app.auto.add(&format!("timeline.track.{label}.locked"), lock_r.intersect(visible), "Toggle Track Lock");
         if lresp.clicked() {
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "locked": !tr.locked})));
@@ -114,7 +104,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         // 3. target
         ui.set_opacity(if near { opacity } else { 0.0 });
         let targeted = tg.targeted.contains(&r.track);
-        let trr = btn_rect(61.0);
+        let trr = btn_rect(31.0);
         app.auto.add(&format!("timeline.track.{label}.target"), trr.intersect(visible), "Toggle track targeting");
         if patch_button(
             ui,
@@ -132,7 +122,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
         // (The name a track starts with only repeats its V1 / A1 label.)
         let plain = format!("{} {}", if r.kind == TrackKind::Video { "Video" } else { "Audio" }, r.index + 1);
         if hrect.height() >= 40.0 && tr.name != plain {
-            p.text(pos2(hrect.min.x + 94.0, hrect.min.y + 34.0), Align2::LEFT_CENTER, &tr.name, Tokens::ui(11.0), t.text_dim);
+            p.text(pos2(hrect.min.x + 12.0, hrect.center().y + 17.0), Align2::LEFT_CENTER, &tr.name, Tokens::ui(11.0), t.text_dim);
         }
         // resize track height by dragging the header's bottom edge, or the outer edge of the top video
         // track or the last audio track, which also reaches into the empty space past it
@@ -157,7 +147,7 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
             }
         }
         let resp = ui.interact(
-            Rect::from_min_max(pos2(hrect.min.x + 90.0, hrect.min.y + 26.0), hrect.max).intersect(visible),
+            Rect::from_min_max(pos2(hrect.min.x, hrect.center().y + 10.0), hrect.max).intersect(visible),
             egui::Id::unique(("hdr", r.track.0)),
             Sense::click(),
         );
@@ -178,7 +168,19 @@ pub(super) fn draw_headers(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence,
     }
 }
 
-/// A track header's upper line: sync-lock, then output enable for a video track, or mute,
+/// A track's lock. An open lock says nothing: it shows under the pointer only.
+fn lock_button(ui: &mut egui::Ui, r: &Row, tr: &toma_project::Track, hrect: Rect, near: bool, t: &Tokens) -> (Rect, egui::Response) {
+    let x = if r.kind == TrackKind::Video { 116.0 } else { 101.0 };
+    let rect = Rect::from_center_size(pos2(hrect.min.x + x, hrect.center().y), vec2(18.0, 18.0));
+    ui.set_opacity(if near || tr.locked { 1.0 } else { 0.0 });
+    let icon = if tr.locked { Icon::Lock } else { Icon::Unlock };
+    let ink = if tr.locked { t.icon_active } else { t.text_dim };
+    let resp = crate::widgets::icon_toggle(ui, rect, icon, true, t, egui::Id::unique(("locked", r.track.0)), Some(ink));
+    ui.set_opacity(1.0);
+    (rect, resp)
+}
+
+/// The rest of a track header's line: sync-lock, then output enable for a video track, or mute,
 /// solo, voiceover and automation for an audio track.
 #[allow(clippy::too_many_arguments)]
 fn header_line_buttons(
@@ -194,12 +196,12 @@ fn header_line_buttons(
     actions: &mut Vec<(String, Value)>,
     vo_action: &mut Option<crate::panels::voiceover::Action>,
 ) {
-    let upper_y = hrect.min.y + (16.0f32).min(hrect.height() / 2.0);
+    // one line, centred on the row at every height
+    let upper_y = hrect.center().y;
     let small = |x: f32, y: f32| Rect::from_center_size(pos2(hrect.min.x + x, y), vec2(18.0, 18.0));
     let near = ui.rect_contains_pointer(visible);
     let opacity = ui.opacity();
-    let mut x = 102.0;
-    let sr = small(x, upper_y);
+    let sr = small(62.0, upper_y);
     ui.set_opacity(if near || !tr.sync_lock { opacity } else { 0.0 });
     let sresp = crate::widgets::icon_toggle(ui, sr, Icon::SyncLock, tr.sync_lock, t, egui::Id::unique(("syncLock", r.track.0)), Some(t.text_dim));
     app.auto.add(&format!("timeline.track.{label}.syncLock"), sr, "Toggle Sync Lock");
@@ -207,9 +209,8 @@ fn header_line_buttons(
         actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "syncLock": !tr.sync_lock})));
     }
     ui.set_opacity(opacity);
-    x += 24.0;
     if r.kind == TrackKind::Video {
-        let er = small(x, upper_y);
+        let er = small(135.0, upper_y);
         let eresp = crate::widgets::icon_toggle(
             ui,
             er,
@@ -224,7 +225,7 @@ fn header_line_buttons(
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "enabled": !tr.enabled})));
         }
     } else {
-        let mr = Rect::from_center_size(pos2(hrect.min.x + x, upper_y), vec2(14.0, 14.0));
+        let mr = Rect::from_center_size(pos2(hrect.min.x + 118.0, upper_y), vec2(14.0, 14.0));
         let mresp = crate::widgets::letter_toggle_clipped(
             ui,
             mr,
@@ -239,7 +240,7 @@ fn header_line_buttons(
         if mresp.clicked() {
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "muted": !tr.muted})));
         }
-        let s2 = Rect::from_center_size(pos2(hrect.min.x + x + 20.0, upper_y), vec2(14.0, 14.0));
+        let s2 = Rect::from_center_size(pos2(hrect.min.x + 135.0, upper_y), vec2(14.0, 14.0));
         let so =
             crate::widgets::letter_toggle_clipped(ui, s2, visible, "S", tr.solo, Color32::from_rgb(0xf0, 0xf0, 0x4f), t, egui::Id::unique(("solo", r.track.0)));
         app.auto.add(&format!("timeline.track.{label}.solo"), s2, "Solo Track");
@@ -247,11 +248,11 @@ fn header_line_buttons(
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "solo": !tr.solo})));
         }
         ui.set_opacity(if near { opacity } else { 0.0 });
-        let vr = small(x + 42.0, upper_y);
+        let vr = small(75.0, upper_y);
         if let Some(a) = crate::panels::voiceover::header_button(app, ui, r.track, vr, visible, label, t) {
             *vo_action = Some(a);
         }
-        let kr = small(x + 64.0, upper_y);
+        let kr = small(88.0, upper_y);
         crate::panels::timeline_automation::header_button(app, ui, seq, r, kr, visible, label, t);
         ui.set_opacity(opacity);
     }
@@ -271,7 +272,7 @@ fn color_strip(
 ) {
     // 0. colour label (#1186): a tint over the header, and the strip at its left edge, which
     // opens the colour menu
-    let strip = Rect::from_min_max(hrect.min, pos2(hrect.min.x + 9.0, hrect.max.y));
+    let strip = Rect::from_min_max(hrect.min, pos2(hrect.min.x + 8.0, hrect.max.y));
     if let Some(l) = tr.label {
         let c = label_color(app, l);
         p.rect_filled(hrect, 0.0, c.gamma_multiply(TRACK_HEADER_TINT));

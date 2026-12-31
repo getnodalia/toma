@@ -239,7 +239,7 @@ impl Default for TimelineView {
             split: 0.5,
             video_track_h: 60.0,
             audio_track_h: 56.0,
-            header_w: 204.0,
+            header_w: 148.0,
             show_master: false,
             show_thumbnails: true,
             thumbnail_mode: ThumbnailMode::default(),

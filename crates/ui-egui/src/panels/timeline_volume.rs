@@ -84,16 +84,16 @@ fn keys(it: &TrackItem, body: Rect) -> Vec<(Tick, Pos2)> {
     p.keyframes.iter().map(|k| (k.time, pos2(x_of(it, body, timeline_time(it, k.time)), y_of(body, k.value.as_f64().unwrap_or(0.0))))).collect()
 }
 
-/// Draw the line over an audio clip drawn at `body`: white with a dark shadow.
+/// Draw the line over an audio clip drawn at `body`: a thin translucent white, quiet over the waveform.
 pub fn paint(p: &egui::Painter, body: Rect, it: &TrackItem) {
-    let vis = p.clip_rect().intersect(body);
+    // short of the gap before the next clip
+    let vis = p.clip_rect().intersect(body.with_max_x(body.max.x - 2.0));
     if band(body).height() < 6.0 || vis.width() <= 0.0 {
         return;
     }
     let p = p.with_clip_rect(vis);
     let pts = line(it, body, vis.min.x, vis.max.x);
-    p.add(egui::Shape::line(pts.iter().map(|q| *q + vec2(0.0, 1.0)).collect(), Stroke::new(1.0, Color32::BLACK)));
-    p.add(egui::Shape::line(pts, Stroke::new(1.0, Color32::WHITE)));
+    p.add(egui::Shape::line(pts, Stroke::new(1.0, Color32::from_white_alpha(130))));
     for (_, c) in keys(it, body).into_iter().filter(|(_, c)| vis.expand(6.0).contains(*c)) {
         icons::paint(&p, Rect::from_center_size(c, vec2(9.0, 9.0)), Icon::Keyframe, KEY_COL);
     }

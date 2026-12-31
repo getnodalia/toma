@@ -500,20 +500,22 @@ pub(crate) fn ndl_palette(kind: ThemeKind) -> nodalia_theme::Palette {
         ThemeKind::Dark => 0.0,
         ThemeKind::Medium => 0.06,
     };
-    let lift = |c: &mut nodalia_theme::Rgba, k: f32| {
-        let m = |v: u8| (f32::from(v) + (255.0 - f32::from(v)) * (k + step)).round() as u8;
-        *c = nodalia_theme::Rgba::new(m(c.r), m(c.g), m(c.b), c.a);
+    // One ladder of cool greys: the window, the islands, the controls resting on them, and those
+    // under the pointer or chosen. Every control is a shade lighter than its island, never a well.
+    let tone = |c: [u8; 3]| {
+        let m = |v: u8| (f32::from(v) + (255.0 - f32::from(v)) * step).round() as u8;
+        nodalia_theme::Rgba::new(m(c[0]), m(c[1]), m(c[2]), 255)
     };
-    lift(&mut p.surface_window, 0.06);
-    lift(&mut p.surface_panel, 0.09);
-    lift(&mut p.surface_raised, 0.10);
-    lift(&mut p.surface_overlay, 0.10);
-    lift(&mut p.control_bg, 0.10);
-    lift(&mut p.control_bg_hover, 0.10);
-    lift(&mut p.control_bg_pressed, 0.10);
-    lift(&mut p.control_field_bg, 0.05);
-    lift(&mut p.border_subtle, 0.10);
-    lift(&mut p.text_tertiary, 0.10);
+    p.surface_window = tone([0x17, 0x18, 0x1c]);
+    p.surface_panel = tone([0x23, 0x25, 0x2b]);
+    p.surface_raised = tone([0x2a, 0x2c, 0x33]);
+    p.surface_overlay = tone([0x2a, 0x2c, 0x33]);
+    p.control_bg = tone([0x2e, 0x31, 0x38]);
+    p.control_field_bg = tone([0x2e, 0x31, 0x38]);
+    p.control_bg_hover = tone([0x38, 0x3b, 0x44]);
+    p.control_bg_pressed = tone([0x43, 0x47, 0x52]);
+    p.border_subtle = tone([0x31, 0x34, 0x3c]);
+    p.text_tertiary = tone([0x7c, 0x80, 0x8c]);
     p
 }
 

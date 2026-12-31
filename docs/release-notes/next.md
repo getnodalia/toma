@@ -12,7 +12,8 @@
 - **Entregar en un vistazo.** Eliges destino en tarjetas (alta calidad, para compartir, vertical o solo audio); todos los ajustes siguen en «Todos los ajustes».
 - **Color con estilos a la vista.** Los estilos se ven como miniaturas del propio clip, los ajustes son sliders anchos y las ruedas están abajo.
 - **Audio más claro.** Un mezclador de faders grandes, la pregunta «¿Qué es este clip?» y dos sliders para reducir ruido y ganar claridad. El mezclador completo sigue en su pestaña.
-- **Propiedades en tarjetas,** con sliders para escala, rotación, opacidad, nivel y balance. Doble clic para volver al valor inicial.
+- **Propiedades más claras,** con el valor a la derecha de cada nombre y sliders para escala, rotación, opacidad, nivel y balance. Doble clic para volver al valor inicial.
+- **Paneles con título y los mismos márgenes.** El panel que ves lleva su nombre en grande, sin cajas, y todo lo de dentro se alinea con él.
 
 ## English
 
@@ -26,4 +27,5 @@
 - **Deliver at a glance.** Pick a destination from cards (high quality, for sharing, vertical or audio only); every setting is still under “All settings”.
 - **Color with the looks in sight.** Looks show as thumbnails of the clip itself, adjustments are wide sliders and the wheels sit below.
 - **A clearer Audio screen.** A mixer of large faders, “What is this clip?” and two sliders for noise reduction and clarity. The full mixer is still in its tab.
-- **Properties in cards,** with sliders for scale, rotation, opacity, level and pan. Double-click to reset.
+- **Clearer Properties,** with each value at the right of its name and sliders for scale, rotation, opacity, level and pan. Double-click to reset.
+- **Panels with a title and one margin.** The panel you see carries its name in bold, with no boxes, and everything inside lines up with it.

@@ -21,6 +21,17 @@ pub fn ruler_steps(frame_px: f64, base: i64) -> (i64, i64) {
     (minor, label_step)
 }
 
+/// A ruler label without what every label repeats: the frames when the labels stand on whole seconds,
+/// and the hours of the first hour (`00:00:05:00` reads `00:05`). Other displays are left as they are.
+fn ruler_label(full: &str, whole_seconds: bool) -> &str {
+    let parts = full.split([':', ';']).count();
+    if parts != 4 || !full.is_ascii() {
+        return full;
+    }
+    let short = if whole_seconds { full.rsplit_once([':', ';']).map_or(full, |(head, _)| head) } else { full };
+    short.strip_prefix("00:").unwrap_or(short)
+}
+
 /// Draw editable timecode, the timeline toolbar and ruler. Rejected timecode edits report a status message; toolbar command errors are ignored.
 pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &Sequence, layout: &Layout, t: &Tokens, seq_id: ItemId) {
     let p = ui.painter().clone();
@@ -80,7 +91,7 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         rate,
         seq.settings.drop_frame,
         seq.settings.display,
-        t.timecode,
+        t.text,
     ) {
         Some(Ok(time)) => {
             if let Err(e) = app.session.execute("playhead.set", json!({"time": time.0})) {
@@ -122,18 +133,23 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
     }
     let f0 = rate.frame_at(layout.tick_at(ruler.min.x)).max(0);
     let f1 = rate.frame_at(layout.tick_at(ruler.max.x)) + 1;
+    let precise = ui.rect_contains_pointer(ruler) || app.tl.drag.is_some();
     let mut f = (f0 / minor) * minor;
     while f <= f1 {
         let x = layout.x_of(rate.tick_of(f));
         let major = f % label_step == 0;
-        let h = if major { 10.0 } else { 4.0 };
-        clip.line_segment(
-            [pos2(x, tick_base - h), pos2(x, tick_base)],
-            Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }),
-        );
+        // the fine ticks come with the pointer; at rest the labelled ones are enough
+        if major || precise {
+            let h = if major { 6.0 } else { 3.0 };
+            clip.line_segment(
+                [pos2(x, tick_base - h), pos2(x, tick_base)],
+                Stroke::new(1.0, if major { t.tl_ruler_tick } else { t.tl_ruler_tick.gamma_multiply(0.45) }),
+            );
+        }
         if major {
             let label = format_time(rate.tick_of(f), rate, seq.settings.drop_frame, seq.settings.display, 48000);
-            clip.text(pos2(x + 1.0, label_y), Align2::CENTER_CENTER, label, Tokens::ui(11.0), t.tl_ruler_text);
+            let whole_seconds = label_step % rate.timecode_base().max(1) == 0;
+            clip.text(pos2(x + 2.0, label_y), Align2::LEFT_CENTER, ruler_label(&label, whole_seconds), Tokens::ui(11.0), t.tl_ruler_text);
         }
         f += minor;
     }
@@ -344,7 +360,7 @@ fn zoom_control(app: &mut TomaApp, ui: &mut egui::Ui, zoom: Rect, t: &Tokens) {
     p.rect_filled(track, 5.0, t.hover);
     let knob = track.min.x + 6.0 + (track.width() - 12.0) * frac;
     p.rect_filled(Rect::from_min_max(track.min, pos2(knob + 6.0, track.max.y)), 5.0, t.accent);
-    p.circle_filled(pos2(knob, track.center().y), 6.0, Color32::WHITE);
+    p.circle(pos2(knob, track.center().y), 6.0, Color32::WHITE, Stroke::new(1.0, crate::widgets::KNOB_EDGE));
     for (sign, cx) in [(-1.0_f64, zoom.min.x + 8.0), (1.0, zoom.max.x - 8.0)] {
         let r = Rect::from_center_size(pos2(cx, zoom.center().y), vec2(18.0, 18.0));
         let resp = ui.interact(r, egui::Id::unique(("tl-zoom", sign > 0.0)), Sense::click());
@@ -357,5 +373,19 @@ fn zoom_control(app: &mut TomaApp, ui: &mut egui::Ui, zoom: Rect, t: &Tokens) {
         if resp.clicked() {
             app.ui.timeline.target_pps = (app.ui.timeline.target_pps * if sign > 0.0 { 1.5 } else { 1.0 / 1.5 }).clamp(1.0, 24_000.0);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ruler_label;
+
+    #[test]
+    fn ruler_labels_drop_the_hours_and_frames_every_label_repeats() {
+        assert_eq!(ruler_label("00:00:05:00", true), "00:05");
+        assert_eq!(ruler_label("01:02:05:00", true), "01:02:05");
+        assert_eq!(ruler_label("00:00:05;12", false), "00:05;12");
+        assert_eq!(ruler_label("128+04", true), "128+04");
+        assert_eq!(ruler_label("", true), "");
     }
 }

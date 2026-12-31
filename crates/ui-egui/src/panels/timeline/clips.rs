@@ -1,8 +1,8 @@
 use super::layout::Layout;
 use super::waveforms::draw_waveform;
 use super::{
-    Align2, Arc, ClipId, Color32, DuplicateFrames, FrameRate, HashMap, ItemId, Pos2, Rect, Sequence, Stroke, StrokeKind, ThumbnailMode, Tick, TimeRange,
-    Tokens, TomaApp, TrackItem, TrackKind, duplicate_frames, label_color, pos2, vec2,
+    Align2, Arc, ClipId, Color32, DuplicateFrames, FrameRate, HashMap, ItemId, Rect, Sequence, Stroke, StrokeKind, ThumbnailMode, Tick, TimeRange, Tokens,
+    TomaApp, TrackItem, TrackKind, duplicate_frames, label_color, pos2, vec2,
 };
 
 /// (session revision, sequence, project address)
@@ -217,7 +217,7 @@ pub(super) fn draw_clip(
         base
     };
     // a hair of the lane shows between neighbours, so cuts read without a black edge
-    let body = Rect::from_min_max(body.min, pos2((body.max.x - 1.0).max(body.min.x + 1.0), body.max.y));
+    let body = Rect::from_min_max(body.min, pos2((body.max.x - 2.0).max(body.min.x + 1.0), body.max.y));
     let radius = clip_radius(body);
     p.rect_filled(body, radius, fill);
     let w = body.width();
@@ -352,30 +352,17 @@ pub(super) fn paint_hatch(p: &egui::Painter, r: Rect) {
 pub(super) fn draw_transition(p: &egui::Painter, r: Rect, trn: &toma_project::Transition, selected: bool, t: &Tokens) {
     let cp = p.with_clip_rect(r.intersect(p.clip_rect()));
     let radius = clip_radius(r);
-    cp.rect_filled(r, radius, Color32::from_black_alpha(130));
+    cp.rect_filled(r, radius, Color32::from_black_alpha(110));
     let audio = matches!(trn.effect.def().map(|d| d.kind), Some(toma_project::EffectKind::AudioTransition));
-    if audio {
-        // crossing fade curves
-        let n = 16;
-        let a: Vec<Pos2> = (0..=n)
-            .map(|i| {
-                pos2(r.min.x + r.width() * i as f32 / n as f32, r.min.y + r.height() * (1.0 - ((i as f32 / n as f32) * std::f32::consts::FRAC_PI_2).sin()))
-            })
-            .collect();
-        let b: Vec<Pos2> = (0..=n)
-            .map(|i| {
-                pos2(r.min.x + r.width() * i as f32 / n as f32, r.min.y + r.height() * (1.0 - ((i as f32 / n as f32) * std::f32::consts::FRAC_PI_2).cos()))
-            })
-            .collect();
-        cp.add(egui::Shape::line(a, Stroke::new(1.0, Color32::WHITE)));
-        cp.add(egui::Shape::line(b, Stroke::new(1.0, Color32::WHITE)));
-    }
-    if !audio {
-        // the outgoing picture gives way to the incoming one: a diagonal from corner to corner
-        cp.add(egui::Shape::line(
-            vec![r.left_bottom() + vec2(radius, -1.0), r.right_top() + vec2(-radius, 1.0)],
-            Stroke::new(1.0, Color32::from_white_alpha(150)),
-        ));
+    // One clip gives way to the other: two wedges meeting in the middle, the same mark for picture
+    // and sound.
+    let half = vec2(8.0, 5.0);
+    if r.width() >= 2.0 * half.x + 6.0 && r.height() >= 2.0 * half.y + 4.0 {
+        let c = r.center();
+        for d in [-1.0, 1.0] {
+            let wedge = vec![c + vec2(d * half.x, -half.y), c + vec2(d * half.x, half.y), c + vec2(d, 0.0)];
+            cp.add(egui::Shape::convex_polygon(wedge, Color32::from_white_alpha(if d < 0.0 { 220 } else { 130 }), Stroke::NONE));
+        }
     }
     if selected {
         cp.rect_stroke(r, radius, Stroke::new(2.0, t.accent), StrokeKind::Inside);
@@ -384,8 +371,8 @@ pub(super) fn draw_transition(p: &egui::Painter, r: Rect, trn: &toma_project::Tr
         let name = trn.effect.def().map(|d| d.name).unwrap_or(&trn.effect.effect);
         let ink = Color32::from_white_alpha(230);
         let galley = cp.layout_no_wrap(crate::i18n::t(name).to_string(), Tokens::ui(10.5), ink);
-        // a name cut mid-word says less than the diagonal alone
-        if galley.size().x <= r.width() - 10.0 {
+        // a name cut mid-word says less than the mark alone
+        if galley.size().x <= r.width() - 10.0 && r.height() >= 40.0 {
             cp.galley(r.min + vec2(5.0, 3.0), galley, ink);
         }
     }

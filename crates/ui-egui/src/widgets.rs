@@ -235,9 +235,9 @@ pub fn select_all_on_focus(ui: &Ui, r: &Response, text: &str) {
 fn hot_number_display(ui: &mut Ui, id: egui::Id, value: f64, options: HotNumberOptions<'_>) -> (Response, Option<f64>) {
     let HotNumberOptions { speed, range, decimals, suffix, tokens: t } = options;
     let text = format!("{value:.decimals$}{suffix}");
-    let galley = ui.painter().layout_no_wrap(text, Tokens::ui(12.0), t.hot_text);
+    let galley = ui.painter().layout_no_wrap(text, Tokens::medium(12.5), t.text);
     let (rect, resp) = ui.allocate_exact_size(galley.size() + vec2(4.0, 4.0), Sense::click_and_drag());
-    let col = if resp.hovered() || resp.dragged() { t.accent_hover } else { t.hot_text };
+    let col = if resp.hovered() || resp.dragged() { t.hot_text } else { t.text };
     ui.painter().galley_with_override_text_color(rect.min + vec2(2.0, 2.0), galley, col);
     if resp.hovered() || resp.dragged() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeHorizontal);
@@ -534,12 +534,24 @@ pub fn combo_chevron(ui: &Ui, rect: Rect, visuals: &egui::style::WidgetVisuals, 
     icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(11.0, 11.0)), Icon::ChevronDown, visuals.fg_stroke.color);
 }
 
-/// One choice of a panel's own tabs (Browse | Edit): a filled pill when shown, as the dock's tabs.
+/// The faint edge that keeps a white knob visible on a light groove.
+pub const KNOB_EDGE: Color32 = Color32::from_black_alpha(48);
+
+/// One choice of a panel's own tabs (Browse | Edit): a capsule, brighter while its page is shown.
 pub fn pill_tab(p: &egui::Painter, r: Rect, label: &str, on: bool, hovered: bool, t: &Tokens) {
-    if on || hovered {
-        p.rect_filled(r, 7.0, if on { t.pressed } else { t.hover });
-    }
-    p.text(r.center(), egui::Align2::CENTER_CENTER, label, Tokens::ui(12.0), if on || hovered { t.tab_text_active } else { t.tab_text });
+    p.rect_filled(
+        r,
+        r.height() / 2.0,
+        if on {
+            t.pressed
+        } else if hovered {
+            t.hover
+        } else {
+            t.field_bg
+        },
+    );
+    let font = if on { Tokens::semibold(12.0) } else { Tokens::ui(12.0) };
+    p.text(r.center(), egui::Align2::CENTER_CENTER, label, font, if on || hovered { t.tab_text_active } else { t.tab_text });
 }
 
 /// A zoom scroll bar: Nodalia's thick capsule, with a short grip at each end of the thumb where a

@@ -29,11 +29,6 @@ const CLIP_BAR_H: f32 = 18.0;
 const NAV_STEP: f32 = 16.0;
 /// The Y curve of a point parameter's value graph (X uses the accent colour).
 const Y_CURVE: Color32 = Color32::from_rgb(0x60, 0xc0, 0x80);
-/// Properties panel: the keyframe diamonds' column, from a row's right edge (the arrows sit one
-/// [`NAV_STEP`] to either side of it, and a section's reset button above it).
-const PROPS_NAV_X: f32 = 26.0;
-/// Properties panel: where a row's value fields end, left of the navigator.
-const PROPS_VALUE_R: f32 = PROPS_NAV_X + NAV_STEP + 12.0;
 
 /// Timeline time at which the clip shows media time `m` (where a keyframe sits in the sequence).
 fn timeline_time_of(it: &TrackItem, m: Tick) -> Tick {
@@ -416,7 +411,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     // footer timecode
     let tc = toma_time::format_time(ph, seq.settings.frame_rate, seq.settings.drop_frame, toma_time::TimeDisplay::Timecode, 48000);
-    ui.painter().text(pos2(rect.min.x + 10.0, rect.max.y - 13.0), Align2::LEFT_CENTER, tc, Tokens::mono(13.0), t.timecode);
+    ui.painter().text(pos2(rect.min.x + 10.0, rect.max.y - 13.0), Align2::LEFT_CENTER, tc, Tokens::mono(13.0), t.text);
     keys.finish(app, ui);
     run(app, ui.ctx(), actions);
 }
@@ -576,6 +571,7 @@ fn properties_nav(
     app: &mut TomaApp,
     ui: &mut egui::Ui,
     row: Rect,
+    label: &str,
     clip: ClipId,
     it: &TrackItem,
     mt: Tick,
@@ -589,9 +585,17 @@ fn properties_nav(
         Some(p) if p.is_animated() => "Add keyframe",
         _ => "Turn on animation and add keyframe",
     };
-    let at = pos2(row.max.x - PROPS_NAV_X, row.center().y);
+    // Beside the row's name, so the values end flush at the right; quiet until the pointer comes or
+    // the property is animated.
+    let animated = prm.is_some_and(toma_project::Param::is_animated);
+    let name_w = ui.painter().layout_no_wrap(label.to_owned(), Tokens::ui(12.0), app.tokens.text_dim).size().x;
+    let at = pos2(row.min.x + name_w + if animated { 14.0 + NAV_STEP } else { 16.0 }, row.center().y);
     let id = egui::Id::unique(("props-nav", effect, param, clip.0));
-    if keyframe_nav(app, ui, at, prm, mt, it, id, &format!("properties.{effect}.{param}"), tip, actions) {
+    let opacity = ui.opacity();
+    ui.set_opacity(if animated || ui.rect_contains_pointer(row) { opacity } else { 0.0 });
+    let clicked = keyframe_nav(app, ui, at, prm, mt, it, id, &format!("properties.{effect}.{param}"), tip, actions);
+    ui.set_opacity(opacity);
+    if clicked {
         if it.effect(effect).is_none() {
             actions.push(("effects.apply".into(), json!({"clips": [clip.0], "effect": effect})));
         }
@@ -1150,7 +1154,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let ph = app.session.playhead();
     let mt = it.effect_time_at(ph.clamp(it.start, it.end() - Tick(1)));
     let mut actions: Vec<(String, Value)> = Vec::new();
-    let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 8.0))).id_salt("props"));
+    let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(16.0, 8.0))).id_salt("props"));
     // header: clip name + menu
     let (hr, _) = bui.allocate_exact_size(vec2(bui.available_width(), 46.0), Sense::hover());
     let clip_p = bui.painter().with_clip_rect(hr.intersect(bui.clip_rect()));
@@ -1174,16 +1178,19 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let key = format!("props:{name}");
         let open = !app.ui.collapsed_fx.contains(&key);
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
+        let near = ui.rect_contains_pointer(r);
+        let title = ui.painter().text(pos2(r.min.x, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
         icons::paint(
             ui.painter(),
-            Rect::from_center_size(pos2(r.min.x + 9.0, r.center().y), vec2(10.0, 10.0)),
+            Rect::from_center_size(pos2(title.max.x + 12.0, r.center().y), vec2(10.0, 10.0)),
             if open { Icon::ChevronDown } else { Icon::ChevronRight },
-            t.text_dim,
+            if near { t.text_dim } else { t.text_faint.gamma_multiply(0.6) },
         );
-        ui.painter().text(pos2(r.min.x + 20.0, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
         if let Some((idx, c)) = reset {
-            let rr = Rect::from_center_size(pos2(r.max.x - PROPS_NAV_X, r.center().y), vec2(14.0, 14.0));
-            icons::paint(ui.painter(), rr, Icon::Reset, t.text_dim);
+            let rr = Rect::from_center_size(pos2(r.max.x - 8.0, r.center().y), vec2(14.0, 14.0));
+            if near {
+                icons::paint(ui.painter(), rr, Icon::Reset, t.text_dim);
+            }
             if ui.interact(rr, egui::Id::unique(("props-reset", name, c)), Sense::click()).clicked() {
                 actions.push(("effects.reset".into(), json!({"clip": c, "index": idx})));
             }
@@ -1216,25 +1223,25 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     let r = row(bui, label);
                     let mut vui = bui.new_child(
                         egui::UiBuilder::new()
-                            .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                            .layout(egui::Layout::left_to_right(egui::Align::Center)),
+                            .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x + 2.0, r.max.y - 4.0)))
+                            .layout(egui::Layout::right_to_left(egui::Align::Center)),
                     );
                     match val("motion", p) {
                         Some(ParamValue::Vec2(v)) => {
-                            let (_, nx) = crate::widgets::hot_number(
-                                &mut vui,
-                                &format!("{label} X"),
-                                egui::Id::unique(("pp", p, "x", clip.0)),
-                                v.x,
-                                HotNumberOptions::new(speed, range, 0, " X", &t),
-                            );
-                            vui.add_space(10.0);
                             let (_, ny) = crate::widgets::hot_number(
                                 &mut vui,
                                 &format!("{label} Y"),
                                 egui::Id::unique(("pp", p, "y", clip.0)),
                                 v.y,
                                 HotNumberOptions::new(speed, range, 0, " Y", &t),
+                            );
+                            vui.add_space(10.0);
+                            let (_, nx) = crate::widgets::hot_number(
+                                &mut vui,
+                                &format!("{label} X"),
+                                egui::Id::unique(("pp", p, "x", clip.0)),
+                                v.x,
+                                HotNumberOptions::new(speed, range, 0, " X", &t),
                             );
                             if nx.is_some() || ny.is_some() {
                                 actions.push((
@@ -1257,7 +1264,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         }
                         _ => {}
                     }
-                    properties_nav(app, bui, r, clip, &it, mt, "motion", p, &mut actions);
+                    properties_nav(app, bui, r, label, clip, &it, mt, "motion", p, &mut actions);
                     let slider = match p {
                         "scale" => Some(((0.0, 200.0), 100.0)),
                         "rotation" => Some(((-180.0, 180.0), 0.0)),
@@ -1273,8 +1280,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let r = row(bui, tl!("Opacity"));
                 let mut vui = bui.new_child(
                     egui::UiBuilder::new()
-                        .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                        .layout(egui::Layout::left_to_right(egui::Align::Center)),
+                        .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x + 2.0, r.max.y - 4.0)))
+                        .layout(egui::Layout::right_to_left(egui::Align::Center)),
                 );
                 if let Some(ParamValue::Float(v)) = val("opacity", "opacity") {
                     let (_, nv) = crate::widgets::hot_number(
@@ -1288,7 +1295,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "opacity", "param": "opacity", "value": nv})));
                     }
                 }
-                properties_nav(app, bui, r, clip, &it, mt, "opacity", "opacity", &mut actions);
+                properties_nav(app, bui, r, tl!("Opacity"), clip, &it, mt, "opacity", "opacity", &mut actions);
                 if let Some(ParamValue::Float(v)) = val("opacity", "opacity")
                     && let Some(nv) = capsule_row(bui, ("pc-op", clip.0), v, (0.0, 100.0), 100.0)
                 {
@@ -1307,8 +1314,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let r = row(bui, tl!("Level"));
             let mut vui = bui.new_child(
                 egui::UiBuilder::new()
-                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                    .layout(egui::Layout::left_to_right(egui::Align::Center)),
+                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x + 2.0, r.max.y - 4.0)))
+                    .layout(egui::Layout::right_to_left(egui::Align::Center)),
             );
             let v = val("volume", "level").and_then(|v| v.as_f64()).unwrap_or(0.0);
             let (_, nv) = crate::widgets::hot_number(
@@ -1321,15 +1328,15 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             if let Some(nv) = nv {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": nv})));
             }
-            properties_nav(app, bui, r, clip, it, mt, "volume", "level", &mut actions);
+            properties_nav(app, bui, r, tl!("Level"), clip, it, mt, "volume", "level", &mut actions);
             if let Some(nv) = capsule_row(bui, ("pc-vol", clip.0), v, (-48.0, 15.0), 0.0) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": (nv * 10.0).round() / 10.0})));
             }
             let r = row(bui, tl!("Pan"));
             let mut vui = bui.new_child(
                 egui::UiBuilder::new()
-                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                    .layout(egui::Layout::left_to_right(egui::Align::Center)),
+                    .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x + 2.0, r.max.y - 4.0)))
+                    .layout(egui::Layout::right_to_left(egui::Align::Center)),
             );
             let v = val("panner", "balance").and_then(|v| v.as_f64()).unwrap_or(0.0);
             let (_, nv) = crate::widgets::hot_number(
@@ -1357,8 +1364,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     let r = row(bui, label);
                     let mut vui = bui.new_child(
                         egui::UiBuilder::new()
-                            .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x - PROPS_VALUE_R, r.max.y - 4.0)))
-                            .layout(egui::Layout::left_to_right(egui::Align::Center)),
+                            .max_rect(Rect::from_min_max(pos2(r.min.x + 150.0, r.min.y + 4.0), pos2(r.max.x + 2.0, r.max.y - 4.0)))
+                            .layout(egui::Layout::right_to_left(egui::Align::Center)),
                     );
                     let v = val("crop", p).and_then(|v| v.as_f64()).unwrap_or(0.0);
                     let (_, nv) = crate::widgets::hot_number(
@@ -1374,7 +1381,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         }
                         actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "crop", "param": p, "value": nv})));
                     }
-                    properties_nav(app, bui, r, clip, &it, mt, "crop", p, &mut actions);
+                    properties_nav(app, bui, r, label, clip, &it, mt, "crop", p, &mut actions);
                 }
             }
             card_end(bui, card, &t);
@@ -1415,15 +1422,15 @@ fn card_end(ui: &mut egui::Ui, (slot, top): (egui::layers::ShapeIdx, f32), t: &T
 /// The wide capsule slider under a property's row: drag or click to set, double-click to reset.
 /// Returns the new value.
 fn capsule_row(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: f64, (lo, hi): (f64, f64), reset: f64) -> Option<f64> {
-    let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 22.0), Sense::hover());
-    let track = Rect::from_min_max(pos2(row.min.x + 8.0, row.center().y - 1.0), pos2(row.max.x - 8.0, row.center().y + 1.0));
+    let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::hover());
+    let track = Rect::from_min_max(pos2(row.min.x + 10.0, row.center().y - 1.0), pos2(row.max.x - 10.0, row.center().y + 1.0));
     if track.width() < 24.0 {
         return None;
     }
     let f = ((value - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
     let hit = Rect::from_min_max(pos2(track.min.x - 6.0, row.min.y), pos2(track.max.x + 6.0, row.max.y));
     let resp = ui.interact(hit, egui::Id::unique(id), Sense::click_and_drag());
-    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(16.0);
+    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(20.0);
     if lo < 0.0 && reset == 0.0 {
         capsule = capsule.from((-lo / (hi - lo)) as f32);
     }

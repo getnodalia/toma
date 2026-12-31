@@ -120,7 +120,9 @@ pub(super) fn vertical_scrollbar(ui: &mut egui::Ui, bar: Rect, value: &mut f32, 
     let y = bar.min.y + (bar.height() - h) * pos;
     let track = bar.shrink2(vec2(3.0, 3.0));
     let thumb = Rect::from_min_size(pos2(track.min.x, y), vec2(track.width(), h));
-    p.rect_filled(track, track.width() / 2.0, t.separator);
+    if ui.rect_contains_pointer(bar) {
+        p.rect_filled(track, track.width() / 2.0, t.separator);
+    }
     let hover = ui.rect_contains_pointer(thumb);
     p.rect_filled(thumb, thumb.width() / 2.0, if hover { t.scroll_thumb_hover } else { t.scroll_thumb });
     let resp = ui.interact(bar, egui::Id::unique(("tl-vs", id)), Sense::drag());

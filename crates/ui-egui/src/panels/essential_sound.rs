@@ -21,7 +21,7 @@ use crate::TomaApp;
 use crate::icons::{self, Icon};
 use crate::theme::Tokens;
 
-const PAD: f32 = 14.0;
+const PAD: f32 = 16.0;
 const FOOTER_H: f32 = 86.0;
 
 /// A command to run after layout.
@@ -72,7 +72,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     for name in ["Browse", "Edit"] {
         let shown = if name == "Browse" { tl!("Browse") } else { tl!("Edit") };
         let g = painter.layout_no_wrap(shown.to_string(), Tokens::ui(12.5), t.text);
-        let r = Rect::from_min_size(pos2(x - 4.0, ty - 11.0), vec2(g.size().x + 20.0, 22.0));
+        let r = Rect::from_min_size(pos2(x, ty - 11.0), vec2(g.size().x + 20.0, 22.0));
         let resp = ui.interact(r, egui::Id::unique(("es-tab", name)), Sense::click());
         crate::widgets::pill_tab(&painter, r, shown, name == tab, resp.hovered(), &t);
         cx.auto.add(&format!("essentialSound.tab.{name}"), r, name);
@@ -214,12 +214,13 @@ fn quick(ui: &mut egui::Ui, cx: &mut Ctx, st: Option<&EssentialSound>) {
         ui.painter().text(pos2(r.max.x, r.min.y + 10.0), Align2::RIGHT_CENTER, format!("{:.0} %", v * 10.0), Tokens::ui(12.5), t.text);
         let track = Rect::from_min_max(pos2(r.min.x, r.min.y + 24.0), pos2(r.max.x, r.min.y + 44.0));
         let resp = ui.interact(track, egui::Id::unique(("es-quick", key)), Sense::click_and_drag());
-        nodalia_theme::slider::Capsule::new(track, (v / 10.0).clamp(0.0, 1.0) as f32).height(20.0).paint(ui, &resp);
+        let travel = track.shrink2(vec2(10.0, 0.0));
+        nodalia_theme::slider::Capsule::new(travel, (v / 10.0).clamp(0.0, 1.0) as f32).height(20.0).paint(ui, &resp);
         cx.auto.add(&format!("essentialSound.quick.{key}"), track, key);
         if (resp.dragged() || resp.clicked())
             && let Some(p) = resp.interact_pointer_pos()
         {
-            let nv = (f64::from(((p.x - track.min.x) / track.width()).clamp(0.0, 1.0)) * 100.0).round() / 10.0;
+            let nv = (f64::from(((p.x - travel.min.x) / travel.width()).clamp(0.0, 1.0)) * 100.0).round() / 10.0;
             if (nv - v).abs() > 1e-9 {
                 if st.is_none() {
                     cx.run("essentialSound.setType", json!({"type": AudioType::Dialogue.id()}));
@@ -563,8 +564,9 @@ fn slider(ui: &mut egui::Ui, cx: &mut Ctx, label: &str, key: &str, v: f64, range
 /// The bare slider: NDL's capsule. Sends `essentialSound.set` while dragged.
 fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64, (lo, hi): (f64, f64), active: bool) {
     let f = ((v - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
-    let resp = ui.interact(track.expand2(vec2(6.0, 4.0)), egui::Id::unique(("es-slider", key)), Sense::click_and_drag());
-    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(16.0).enabled(active);
+    let resp = ui.interact(track.expand2(vec2(0.0, 4.0)), egui::Id::unique(("es-slider", key)), Sense::click_and_drag());
+    let travel = track.shrink2(vec2(10.0, 0.0));
+    let mut capsule = nodalia_theme::slider::Capsule::new(travel, f).height(20.0).enabled(active);
     if lo < 0.0 && hi > 0.0 {
         capsule = capsule.from((-lo / (hi - lo)) as f32);
     }
@@ -576,7 +578,7 @@ fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64,
     if (resp.dragged() || resp.clicked())
         && let Some(p) = resp.interact_pointer_pos()
     {
-        let nf = ((p.x - track.min.x) / track.width()).clamp(0.0, 1.0) as f64;
+        let nf = ((p.x - travel.min.x) / travel.width()).clamp(0.0, 1.0) as f64;
         let mut nv = lo + nf * (hi - lo);
         nv = (nv * 10.0).round() / 10.0;
         if (nv - v).abs() > 1e-9 {

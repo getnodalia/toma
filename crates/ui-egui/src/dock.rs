@@ -480,11 +480,10 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[EssentialGraphics], 0)),
         ),
-        // Audio: the mixer, the picture and the sound controls, over a taller Timeline.
         // Audio: the mixer on the left, the picture, the sound of the clip on the right, and the
         // Timeline across the whole window.
         "Audio" => vsplit(
-            Ratio(0.6),
+            Ratio(0.57),
             hsplit(
                 Ratio(0.28),
                 tabs(&[SimpleMixer, AudioTrackMixer, AudioClipMixer, Project, Effects, MediaBrowser, Markers, History], 0),
@@ -741,8 +740,12 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
             node.set_role(egui::accesskit::Role::Tab);
             node.set_selected(is_active);
         });
-        if is_active || resp.hovered() {
-            painter.rect_filled(tab_rect.shrink2(vec2(0.0, 4.0)), 7.0, if is_active { t.pressed } else { t.hover });
+        // One open sequence needs no tab to be told from others: its name alone, and the capsule and
+        // the × come with the pointer.
+        let lone = seqs.open.len() == 1 && !ui.rect_contains_pointer(tab_rect);
+        if (is_active && !lone) || resp.hovered() {
+            let pill = tab_rect.shrink2(vec2(0.0, 5.0));
+            painter.rect_filled(pill, pill.height() / 2.0, if is_active { t.pressed } else { t.hover });
         }
         paint_widget_focus(&painter, &resp, t);
         seq_rects.push((*id, tab_rect));
@@ -762,7 +765,7 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
         }
         reg.add_response(&format!("timeline.tab.{id}"), &resp, name);
         let label_x = tab_rect.min.x + 8.0 + close_w;
-        let col = if is_active || resp.hovered() { t.tab_text_active } else { t.tab_text };
+        let col = if (is_active && !lone) || resp.hovered() { t.tab_text_active } else { t.tab_text };
         painter.galley_with_override_text_color(pos2(label_x, text_y - galley.size().y / 2.0), galley, col);
         let mut closed = false;
         if is_active {
@@ -772,8 +775,10 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
             cresp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, cresp.enabled(), "close sequence"));
             reg.add_response(&format!("timeline.tab.{id}.close"), &cresp, "close sequence");
             let cc = if cresp.hovered() { t.tab_text_active } else { t.tab_text };
-            painter.line_segment([cr.left_top(), cr.right_bottom()], Stroke::new(1.2, cc));
-            painter.line_segment([cr.right_top(), cr.left_bottom()], Stroke::new(1.2, cc));
+            if !lone {
+                painter.line_segment([cr.left_top(), cr.right_bottom()], Stroke::new(1.2, cc));
+                painter.line_segment([cr.right_top(), cr.left_bottom()], Stroke::new(1.2, cc));
+            }
             paint_widget_focus(&painter, &cresp, t);
             if cresp.clicked() {
                 actions.push(SeqAction::Close(*id));

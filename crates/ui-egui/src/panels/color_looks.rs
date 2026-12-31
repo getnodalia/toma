@@ -50,7 +50,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 
     let mut chosen = None;
     let mut ids: Vec<(String, Rect, String)> = Vec::new();
-    let mut body = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 8.0))).id_salt("color-looks"));
+    let mut body = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(16.0, 8.0))).id_salt("color-looks"));
     egui::ScrollArea::vertical().id_salt("color-looks-scroll").auto_shrink([false, false]).show(&mut body, |ui| {
         let width = ui.available_width() - 8.0;
         let columns = ((width + GAP) / 130.0).floor().clamp(1.0, 4.0) as usize;

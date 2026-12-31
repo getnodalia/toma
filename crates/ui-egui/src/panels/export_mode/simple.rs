@@ -4,6 +4,7 @@
 use super::preview::{Action, action_button, press, range_controls, range_ticks};
 use super::settings::draft_text;
 use super::{Align2, Rect, Reg, Sense, Tokens, TomaApp, apply_preset, format_bytes, pos2, vec2};
+use crate::icons::{self, Icon};
 use toma_engine::export::ExportSettings;
 
 /// The cards: automation key, title, and the preset it applies (`None`: every setting).
@@ -47,12 +48,12 @@ const CARD_H: f32 = 60.0;
 pub(super) fn destination_cards(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) -> Rect {
     let t = app.tokens;
     let mut reg = Reg::default();
-    ui.painter().text(rect.min + vec2(16.0, 22.0), Align2::LEFT_CENTER, tl!("Destination"), Tokens::semibold(14.0), t.text);
+    ui.painter().text(rect.min + vec2(16.0, 16.0), Align2::LEFT_CENTER, tl!("Destination"), Tokens::semibold(14.0), t.text);
     let current = selected(app);
-    let mut top = rect.min.y + 42.0;
+    let mut top = rect.min.y + 36.0;
     let mut clicked = None;
     for (key, title, preset) in destinations() {
-        let card = Rect::from_min_size(pos2(rect.min.x + 14.0, top), vec2(rect.width() - 28.0, CARD_H));
+        let card = Rect::from_min_size(pos2(rect.min.x + 16.0, top), vec2(rect.width() - 32.0, CARD_H));
         let resp = ui.interact(card, egui::Id::unique(("export-destination", key)), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, true, current == key, title));
         let on = current == key;
@@ -86,6 +87,17 @@ pub(super) fn destination_cards(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect
     Rect::from_min_max(pos2(rect.min.x, (top + 4.0).min(rect.max.y)), rect.max)
 }
 
+/// A fact about the file: its name at the left, the value at the right.
+pub(super) fn summary_row(ui: &mut egui::Ui, t: &Tokens, name: &str, value: &str) -> Rect {
+    let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::hover());
+    let named = ui.painter().text(r.left_center(), Align2::LEFT_CENTER, name, Tokens::ui(12.5), t.text_dim);
+    let mut job = egui::text::LayoutJob::simple_singleline(value.to_owned(), Tokens::medium(12.5), t.text);
+    job.wrap = egui::text::TextWrapping::truncate_at_width((r.max.x - named.max.x - 12.0).max(0.0));
+    let galley = ui.painter().layout_job(job);
+    ui.painter().galley(pos2(r.max.x - galley.size().x, r.center().y - galley.size().y / 2.0), galley, t.text);
+    r
+}
+
 const BUTTON_H: f32 = 40.0;
 
 /// Right: name, folder, range, what comes out, and the two buttons.
@@ -93,7 +105,7 @@ pub(super) fn file_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let mut reg = Reg::default();
     let Some(q) = app.session.active_sequence().cloned() else { return };
-    let inner = Rect::from_min_max(rect.min + vec2(16.0, 12.0), pos2(rect.max.x - 16.0, rect.max.y - 2.0 * BUTTON_H - 26.0));
+    let inner = Rect::from_min_max(rect.min + vec2(16.0, 8.0), pos2(rect.max.x - 12.0, rect.max.y - 2.0 * BUTTON_H - 26.0));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner).id_salt("export-file"));
     let busy = super::is_export_busy(app);
     let mut pick_folder = false;
@@ -109,28 +121,31 @@ pub(super) fn file_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             }
             ui.add_space(8.0);
             ui.label(egui::RichText::new(tl!("Folder")).color(t.text_dim));
-            ui.horizontal(|ui| {
-                let r = ui.button("…");
-                reg.add("export.location.browse", r.rect, "Choose folder");
-                pick_folder = r.clicked();
+            ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let (r, pick) = ui.allocate_exact_size(vec2(28.0, 28.0), Sense::click());
+                pick.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("Browse…")));
+                ui.painter().circle_filled(r.center(), 14.0, if pick.hovered() { t.pressed } else { t.field_bg });
+                icons::paint(ui.painter(), r.shrink(7.0), Icon::Folder, t.text_dim);
+                reg.add("export.location.browse", r, "Choose folder");
+                pick_folder = pick.on_hover_text(tl!("Browse…")).clicked();
                 if let Some(v) = draft_text(ui, &mut reg, "export.location", &ex.location, tl!("Folder")) {
                     ex.location = v;
                 }
             });
-            ui.add_space(12.0);
+            ui.add_space(10.0);
             range_controls(ui, &mut reg, &t, ex, &q);
         });
-        ui.add_space(12.0);
         let ex = &app.ui.export;
         let (start, end) = range_ticks(ex, &q);
         let rate = q.settings.frame_rate;
         let sum = ex.settings.summary(q.settings.width, q.settings.height, rate, q.settings.sample_rate, end - start);
         let out = ex.settings.resolve(q.settings.width, q.settings.height, rate, q.settings.sample_rate);
         let picture = if ex.settings.has_video() { format!("{} × {} · {}", out.width, out.height, rate.label()) } else { sum.audio.clone() };
-        let resp = ui.add(egui::Label::new(egui::RichText::new(picture).color(t.text_dim)).wrap());
-        reg.add("export.summary", resp.rect, sum.video.clone());
-        let est = ui.label(egui::RichText::new(tlf!("Estimated file size: {size}", size = format_bytes(sum.estimated_bytes))).color(t.text_dim));
-        reg.add("export.estimate", est.rect, sum.estimated_size.clone());
+        let kind = if ex.settings.has_video() { tl!("Image") } else { tl!("Audio") };
+        let r = summary_row(ui, &t, kind, &picture);
+        reg.add("export.summary", r, sum.video.clone());
+        let r = summary_row(ui, &t, tl!("File Size"), &format!("≈ {}", format_bytes(sum.estimated_bytes)));
+        reg.add("export.estimate", r, sum.estimated_size.clone());
     });
     let queue = Rect::from_min_size(pos2(rect.min.x + 16.0, rect.max.y - BUTTON_H - 14.0), vec2(rect.width() - 32.0, BUTTON_H));
     let go = queue.translate(vec2(0.0, -BUTTON_H - 8.0));

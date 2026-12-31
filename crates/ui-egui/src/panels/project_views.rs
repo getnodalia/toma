@@ -916,12 +916,17 @@ fn list_bin(app: &mut TomaApp, ui: &mut egui::Ui, bin: &Bin, depth: usize, filte
 
 /// An item's thumbnail at `t` (None: the poster frame or a third in) fitted into `r`.
 fn thumb(app: &mut TomaApp, ui: &egui::Ui, r: Rect, it: &toma_project::ProjectItem, at: Option<Tick>) {
-    ui.painter().rect_filled(r, 2.0, Color32::from_rgb(12, 12, 12));
+    let radius = 10.0_f32.min(r.height() / 5.0);
+    ui.painter().rect_filled(r, radius, Color32::from_rgb(12, 12, 12));
     let tt = at.or_else(|| toma_engine::keyboard::poster_frame(it)).unwrap_or(Tick(it.duration().0 * 3 / 10));
     let ctx = ui.ctx().clone();
     let w = (r.width() as u32).clamp(96, 320);
     if let Some((tex, sz)) = app.thumbnail(&ctx, it.id, quantize(tt), w) {
-        ui.painter().image(tex, crate::panels::monitor::fit(r, sz.x, sz.y), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        let picture = crate::panels::monitor::fit(r, sz.x, sz.y);
+        // a picture with bars at its sides keeps its own corners
+        let round = if (picture.width() - r.width()).abs() < 2.0 && (picture.height() - r.height()).abs() < 2.0 { radius } else { 0.0 };
+        let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+        ui.painter().add(egui::epaint::RectShape::filled(picture, round, Color32::WHITE).with_texture(tex, uv));
     } else {
         icons::paint(
             ui.painter(),

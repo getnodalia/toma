@@ -927,12 +927,12 @@ fn painted_text(d: &Driver) -> Vec<(String, egui::Pos2, egui::FontId, egui::Colo
 // Regression test for #130: the big blue timecodes over the timeline and under the monitors were
 // drawn in 15 pt semibold; Premiere's are regular weight, 16 pt, in the timecode colour.
 #[test]
-fn big_timecodes_are_regular_weight_16pt_in_the_timecode_colour() {
+fn big_timecodes_are_regular_weight_16pt_in_the_text_colour() {
     let mut d = Driver::demo();
     d.ok("ui.panel.show", json!({"panel": "Program"}));
     d.ok("ui.panel.show", json!({"panel": "ReferenceMonitor"}));
     d.frames(3);
-    let timecode = d.app().tokens.timecode;
+    let text_color = d.app().tokens.text;
     for id in ["timeline.timecode", "program.timecode", "reference.timecode"] {
         let rect = {
             let v = d.ok("ui.elements", json!({"prefix": id}));
@@ -949,7 +949,7 @@ fn big_timecodes_are_regular_weight_16pt_in_the_timecode_colour() {
             .find(|(text, pos, ..)| *text == shown && rect.expand(2.0).contains(*pos))
             .unwrap_or_else(|| panic!("{id}: `{shown}` is not drawn in {rect:?}"));
         assert_eq!(font, egui::FontId::new(16.0, egui::FontFamily::Proportional), "{id}: font");
-        assert_eq!(color, timecode, "{id}: colour");
+        assert_eq!(color, text_color, "{id}: colour");
     }
 }
 

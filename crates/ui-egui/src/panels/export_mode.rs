@@ -211,7 +211,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let left = Rect::from_min_size(rect.min, vec2(300.0, rect.height()));
     let right_w = if all { (rect.width() * 0.4).clamp(360.0, 640.0) } else { 320.0 };
     let right = Rect::from_min_max(pos2(rect.max.x - right_w, rect.min.y), rect.max);
-    let mid = Rect::from_min_max(pos2(left.max.x + 4.0, rect.min.y), pos2(right.min.x - 4.0, rect.max.y));
+    let mid = Rect::from_min_max(pos2(left.max.x + 8.0, rect.min.y), pos2(right.min.x - 8.0, rect.max.y));
     for r in [left, mid, right] {
         ui.painter().rect_filled(r, t.radius, t.panel_bg);
     }
@@ -231,7 +231,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         preview_column(app, ui, right, seq_id);
     } else {
         if simple::same_shape(app) {
-            crate::panels::monitor::show(app, ui, mid.shrink(4.0), crate::panels::monitor::Which::Program);
+            crate::panels::monitor::show(app, ui, mid.shrink2(vec2(8.0, 4.0)), crate::panels::monitor::Which::Program);
         } else {
             preview::output_picture(app, ui, mid.shrink(16.0), seq_id);
         }

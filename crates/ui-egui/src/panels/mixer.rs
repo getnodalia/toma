@@ -253,7 +253,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
     let sid = json!(id.0);
     let center = sr.center().x;
     let fader_bottom = sr.max.y - 74.0;
-    let height = (fader_bottom - sr.min.y).min(320.0);
+    let height = (fader_bottom - sr.min.y).min(420.0);
     if height > 50.0 {
         let well = Rect::from_min_max(pos2(center - 23.0, fader_bottom - height), pos2(center + 9.0, fader_bottom));
         let travel = well.height() - well.width();
@@ -1054,7 +1054,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, cx: &mut Ctx) {
     let seq = cx.seq;
     ui.painter().line_segment([pos2(row.min.x, row.min.y + 0.5), pos2(row.max.x, row.min.y + 0.5)], Stroke::new(1.0, t.separator));
     let tc = format_time(cx.now, seq.settings.frame_rate, seq.settings.drop_frame, TimeDisplay::Timecode, seq.settings.sample_rate as i64);
-    ui.painter().text(pos2(row.min.x + 12.0, row.center().y), Align2::LEFT_CENTER, tc, Tokens::mono(13.0), t.timecode);
+    ui.painter().text(pos2(row.min.x + 12.0, row.center().y), Align2::LEFT_CENTER, tc, Tokens::mono(13.0), t.text);
     let dur = format_time(seq.duration(), seq.settings.frame_rate, seq.settings.drop_frame, TimeDisplay::Timecode, seq.settings.sample_rate as i64);
     ui.painter().text(pos2(row.max.x - 12.0, row.center().y), Align2::RIGHT_CENTER, dur, Tokens::mono(12.0), t.text_dim);
     let playing = app.playback.playing;

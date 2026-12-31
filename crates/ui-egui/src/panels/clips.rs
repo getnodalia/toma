@@ -16,9 +16,11 @@ use toma_engine::project_panel::ViewMode;
 const HEAD_H: f32 = 34.0;
 const GAP: f32 = 14.0;
 const NAME_H: f32 = 30.0;
+/// From the island's edge to what it holds, under its title.
+const MARGIN: f32 = 16.0;
 
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
-    let head = Rect::from_min_size(rect.min + vec2(12.0, 6.0), vec2(rect.width() - 24.0, HEAD_H - 8.0));
+    let head = Rect::from_min_size(rect.min + vec2(MARGIN, 6.0), vec2(rect.width() - 2.0 * MARGIN, HEAD_H - 8.0));
     header(app, ui, head);
     let body = Rect::from_min_max(pos2(rect.min.x, rect.min.y + HEAD_H), rect.max);
     match app.ui.media_tab {
@@ -70,10 +72,10 @@ fn grid(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     let view = View { inst: Inst::Main, prefix: "media".into(), bin: root, mode: ViewMode::Icon, icon_size: 0.0 };
     let mut actions: Actions = Vec::new();
-    let mut body = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(12.0, 6.0))).id_salt("media-grid"));
+    let mut body = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(MARGIN, 6.0))).id_salt("media-grid"));
     egui::ScrollArea::vertical().id_salt("media-grid-scroll").auto_shrink([false, false]).show(&mut body, |ui| {
         let width = ui.available_width() - 6.0;
-        let columns = ((width + GAP) / 150.0).floor().clamp(1.0, 4.0) as usize;
+        let columns = ((width + GAP) / 140.0).floor().clamp(1.0, 4.0) as usize;
         let cell_w = ((width - GAP * (columns - 1) as f32) / columns as f32).max(40.0);
         let cell = vec2(cell_w, cell_w * 9.0 / 16.0 + NAME_H);
         let rows = ids.len().div_ceil(columns);

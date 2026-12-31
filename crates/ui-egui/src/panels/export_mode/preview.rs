@@ -104,17 +104,24 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
 pub(super) fn range_controls(ui: &mut egui::Ui, reg: &mut Reg, t: &Tokens, ex: &mut ExportUi, q: &toma_engine::project::Sequence) {
     let rate = q.settings.frame_rate;
     let has_work_area = q.work_area.is_some();
+    let row = vec2(ui.available_width(), 28.0);
+    ui.allocate_ui_with_layout(row, egui::Layout::left_to_right(egui::Align::Center), |ui| {
+        ui.label(egui::RichText::new(tl!("Range")).font(Tokens::ui(12.5)).color(t.text_dim));
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let cur = RANGES.iter().find(|(k, _)| *k == ex.range).map(|x| x.1).unwrap_or("Entire Source");
+            let labels: Vec<(String, bool)> = RANGES.iter().map(|(k, l)| (l.to_string(), *k != "workArea" || has_work_area)).collect();
+            if let Some(i) = combo(ui, reg, "export.range", cur, &labels, 140.0) {
+                ex.range = RANGES[i].0.into();
+            }
+        });
+    });
     ui.horizontal_wrapped(|ui| {
-        ui.label(egui::RichText::new(tl!("Range")).color(t.text_dim));
-        let cur = RANGES.iter().find(|(k, _)| *k == ex.range).map(|x| x.1).unwrap_or("Entire Source");
-        let labels: Vec<(String, bool)> = RANGES.iter().map(|(k, l)| (l.to_string(), *k != "workArea" || has_work_area)).collect();
-        if let Some(i) = combo(ui, reg, "export.range", cur, &labels, 140.0) {
-            ex.range = RANGES[i].0.into();
-        }
         if ex.range == "custom" {
             drag(ui, reg, "export.range.start", &mut ex.custom_start, DragOptions { range: 0.0..=86_400.0, speed: 0.04, suffix: " s", decimals: 2 });
             drag(ui, reg, "export.range.end", &mut ex.custom_end, DragOptions { range: 0.0..=86_400.0, speed: 0.04, suffix: " s", decimals: 2 });
         }
+    });
+    {
         let (start, end) = range_ticks(ex, q);
         let span = toma_time::TimeRange::from_bounds(start, end);
         let frames = rate.frame_at(end - Tick(1)).saturating_add(1).saturating_sub(rate.frame_at(start)).max(0);
@@ -124,10 +131,9 @@ pub(super) fn range_controls(ui: &mut egui::Ui, reg: &mut Reg, t: &Tokens, ex: &
         } else {
             tlf!("{frames} frames ({seconds} s)", frames = frames, seconds = seconds)
         };
-        // Extended, so in a narrow column it takes the next row whole.
-        let resp = ui.add(egui::Label::new(egui::RichText::new(&label).color(t.text_dim)).extend());
-        reg.add("export.range.duration", resp.rect, label);
-    });
+        let r = super::simple::summary_row(ui, t, tl!("Duration"), &label);
+        reg.add("export.range.duration", r, label);
+    }
     let (start, end) = range_ticks(ex, q);
     if ex.range == "inOut" && toma_engine::export_tools::single_frame_in_out(q, toma_time::TimeRange::from_bounds(start, end)) {
         let warning = tl!("Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.");
