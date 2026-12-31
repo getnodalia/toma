@@ -5,6 +5,7 @@ pub mod audio_fx_editor;
 pub mod caption_export;
 pub mod clip_dialogs;
 pub mod clip_mismatch;
+pub mod clips;
 pub mod color_dialogs;
 pub mod color_looks;
 pub mod color_wheels;
@@ -152,6 +153,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, p: PanelKind, rect: Rect) {
         PanelKind::ColorLooks => color_looks::show(app, ui, rect),
         PanelKind::ColorWheels => color_wheels::show(app, ui, rect),
         PanelKind::SimpleMixer => mixer::simple_mixer(app, ui, rect),
+        PanelKind::Media => clips::show(app, ui, rect),
         PanelKind::Properties if graphics::graphic_selected(app) => graphics::properties(app, ui, rect),
         PanelKind::Properties if text::caption_selected(app) => text::caption_properties(app, ui, rect),
         PanelKind::Properties => effect_controls::properties_panel(app, ui, rect),

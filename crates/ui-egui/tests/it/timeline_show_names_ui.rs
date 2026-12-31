@@ -65,6 +65,11 @@ fn texts(d: &Driver) -> Vec<String> {
 #[test]
 fn the_name_toggles_hide_the_clip_names_of_video_or_audio_tracks() {
     let mut d = Driver::demo();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    // The inspector names the clip under the playhead too: Effect Controls names none unselected.
+    d.ok("engine.execute", json!({"command": "window.panel.EffectControls"}));
+    d.frames(3);
     // the demo's linked clips share a name: give the audio one its own, so each toggle is seen alone
     let (video, audio_clip) = {
         let q = d.harness.state().session.active_sequence().unwrap();

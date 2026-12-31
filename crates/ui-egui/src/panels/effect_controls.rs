@@ -1122,10 +1122,27 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     run(app, ui.ctx(), actions.into_iter().map(|a| ("effects.setParam".to_string(), a)).collect());
 }
 
+/// The top clip under the playhead with the sound linked to it, else the top sound there.
+fn clips_at_playhead(app: &TomaApp) -> Vec<(ClipId, TrackItem, TrackKind)> {
+    let Some(seq) = app.session.active_sequence() else { return Vec::new() };
+    let ph = app.session.playhead();
+    let under = |i: &&TrackItem| i.enabled && i.range().contains(ph);
+    let video = seq.video_tracks.iter().rev().find_map(|t| t.items.iter().find(under));
+    let audio = match video {
+        Some(v) => v.link.and_then(|l| seq.audio_tracks.iter().find_map(|t| t.items.iter().find(|i| i.link == Some(l) && under(i)))),
+        None => seq.audio_tracks.iter().find_map(|t| t.items.iter().find(under)),
+    };
+    [(video, TrackKind::Video), (audio, TrackKind::Audio)].into_iter().filter_map(|(i, k)| i.map(|i| (i.id, i.clone(), k))).collect()
+}
+
 /// Properties panel (Premiere 26): a compact inspector for the selected clip.
 pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
-    let clips = selected_clips(app);
+    let mut clips = selected_clips(app);
+    // With nothing selected the inspector follows the playhead, as the Color screen does.
+    if clips.is_empty() && app.session.state.selection.is_empty() {
+        clips = clips_at_playhead(app);
+    }
     let Some((clip, it, kind)) = clips.first().cloned() else {
         crate::dock::placeholder(ui, rect, &t, tl!("Select a clip to see its properties"));
         return;

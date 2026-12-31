@@ -1125,6 +1125,9 @@ fn media_browser_drag_places_every_selected_file() {
 #[test]
 fn dragging_a_selection_to_the_timeline_places_every_item() {
     let mut d = Driver::demo();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let (bin, items) = d.footage();
     assert!(items.len() >= 3);
     d.exec("file.newSequence", json!({"name": "Drop", "video": 2, "audio": 2}));
@@ -1178,6 +1181,9 @@ fn double_click_empty_area_imports_with_a_project_loaded() {
         }));
         let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_step_dt(1.0 / 60.0).with_max_steps(10_000).build_eframe(move |_cc| app);
         let mut d = Driver { harness, tx, snapshots: None };
+        // The Edit workspace opens on Media; these follow the Project panel behind it.
+        d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+        d.frames(3);
         d.frames(10);
         (d, picks)
     }
@@ -1247,6 +1253,9 @@ fn double_click_imports_with_audio_in_the_timeline() {
     }));
     let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_step_dt(1.0 / 60.0).with_max_steps(10_000).build_eframe(move |_cc| app);
     let mut d = Driver { harness, tx, snapshots: None };
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     d.frames(10);
     let double_click = |d: &mut Driver, at: egui::Pos2| {
         let push = |d: &mut Driver, e: egui::Event| d.harness.input_mut().events.push(e);
@@ -1405,6 +1414,9 @@ fn marquee_selects_cards_in_freeform_view() {
 #[test]
 fn a_bin_in_the_selection_does_not_stop_the_items_being_placed() {
     let mut d = Driver::demo();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let (bin, items) = d.footage();
     d.exec("file.newSequence", json!({"name": "Drop", "video": 2, "audio": 2}));
     d.ok("ui.menu.invoke", json!({"id": "projectPanel.openBin", "params": {"bin": bin, "how": "inPlace"}}));
@@ -1459,6 +1471,9 @@ fn escape_takes_back_a_media_browser_drag() {
 #[test]
 fn dragging_clips_onto_new_item_makes_a_matching_sequence() {
     let mut d = Driver::demo();
+    // The Edit workspace opens on Media; these follow the Project panel behind it.
+    d.ok("engine.execute", json!({"command": "window.panel.Project"}));
+    d.frames(3);
     let (bin, items) = d.footage();
     assert!(items.len() >= 3);
     d.ok("ui.menu.invoke", json!({"id": "projectPanel.openBin", "params": {"bin": bin, "how": "inPlace"}}));

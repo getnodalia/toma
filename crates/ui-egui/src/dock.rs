@@ -44,10 +44,11 @@ pub enum PanelKind {
     ColorLooks,
     ColorWheels,
     SimpleMixer,
+    Media,
 }
 
 impl PanelKind {
-    pub const ALL: [PanelKind; 31] = [
+    pub const ALL: [PanelKind; 32] = [
         PanelKind::Project,
         PanelKind::MediaBrowser,
         PanelKind::Libraries,
@@ -79,6 +80,7 @@ impl PanelKind {
         PanelKind::ColorLooks,
         PanelKind::ColorWheels,
         PanelKind::SimpleMixer,
+        PanelKind::Media,
     ];
     pub fn title(self) -> &'static str {
         match self {
@@ -113,6 +115,7 @@ impl PanelKind {
             PanelKind::ColorLooks => "Looks",
             PanelKind::ColorWheels => "Color Wheels",
             PanelKind::SimpleMixer => "Mixer",
+            PanelKind::Media => "Media",
         }
     }
     pub fn id(self) -> String {
@@ -529,7 +532,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.57),
             hsplit(
                 Ratio(0.22),
-                tabs(&[Project, Effects, MediaBrowser, Libraries, Info, Markers, History], 0),
+                tabs(&[Media, Project, Effects, MediaBrowser, Libraries, Info, Markers, History], 0),
                 hsplit(Ratio(0.71), tabs(&[Source, Program], 1), tabs(&[Properties, EffectControls, EssentialGraphics, Text, AudioClipMixer, Metadata], 0)),
             ),
             tabs(&[Timeline], 0),

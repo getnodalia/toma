@@ -572,6 +572,9 @@ pub struct UiState {
     #[serde(default)]
     pub settings: Option<crate::panels::settings::SettingsDraft>,
     /// Audio Track Mixer: effects and sends section expanded.
+    /// Media panel: the shown pill (0 clips, 1 effects, 2 titles).
+    #[serde(default)]
+    pub media_tab: u8,
     #[serde(default)]
     pub mixer_fx_open: bool,
     /// Audio Track Mixer ▸ Show/Hide Tracks: strip ids (audio tracks, submixes) not shown.
@@ -1075,6 +1078,7 @@ impl Default for UiState {
             transcript_sel: None,
             transcript_search: String::new(),
             play_after_render: true,
+            media_tab: 0,
             mixer_fx_open: false,
             mixer_hidden: Vec::new(),
             mixer_meter_input_only: false,
