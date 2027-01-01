@@ -16,11 +16,8 @@ use crate::theme::Tokens;
 /// The buttons beside Open on the tray: the sample film and the other sources media comes from.
 const EXTRAS: [&str; 4] = ["file.openFilmProject", "file.import", "file.importDemoFootage", "file.newBarsAndTone"];
 
-/// Recent projects shown on Home, as in File ▸ Open Recent.
-const RECENT_CARDS: usize = 8;
-
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
-    let paths: Vec<String> = app.session.prefs.general.recent_projects.iter().take(RECENT_CARDS).cloned().collect();
+    let paths: Vec<String> = app.session.prefs.general.recent_projects.clone();
     let names: Vec<String> = paths.iter().map(|p| crate::menus::recent_name(p)).collect();
     let thumbnails = app.session.prefs.general.show_recent_thumbnails && cfg!(not(target_arch = "wasm32"));
     app.recent_thumbs.set_enabled(thumbnails);
