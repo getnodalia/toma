@@ -683,7 +683,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             }
             "file.mediaProperties" => {
                 let list = d.info.as_array().cloned().unwrap_or_default();
-                egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
+                crate::own::Area::vertical().max_height(420.0).show(ui, |ui| {
                     for v in list {
                         ui.label(RichText::new(v["name"].as_str().unwrap_or_default()).strong());
                         let line = |ui: &mut egui::Ui, k: &str, val: String| {

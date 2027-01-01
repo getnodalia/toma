@@ -195,7 +195,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
 
 fn field_area(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, width: f32, height: f32, rate: toma_time::FrameRate) {
     ui.allocate_ui_with_layout(vec2(width, height), egui::Layout::top_down(egui::Align::Min), |ui| {
-        egui::ScrollArea::vertical().id_salt("marker-fields").max_height(height).show(ui, |ui| {
+        crate::own::Area::vertical().id_salt("marker-fields").max_height(height).show(ui, |ui| {
             ui.set_width(width - 12.0);
             fields(app, ui, draft, rate);
         });
@@ -359,7 +359,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
     });
     ui.add_space(10.0);
     field_row(ui, tl!("Notes"), |ui| {
-        egui::ScrollArea::vertical().id_salt("marker-notes").max_height(120.0).auto_shrink([false, false]).show(ui, |ui| {
+        crate::own::Area::vertical().id_salt("marker-notes").max_height(120.0).auto_shrink([false, false]).show(ui, |ui| {
             let mut response =
                 crate::widgets::accessible_name(ui.add(crate::own::Field::lines(&mut draft.comment, 8).desired_width(f32::INFINITY)), tl!("Notes"));
             // Register the visible editor area so automation can still focus a long scrolled note.
@@ -393,7 +393,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
             {
                 colors.push(color);
             }
-            egui::ScrollArea::vertical().id_salt("marker-custom-colors").max_height(100.0).show(ui, |ui| {
+            crate::own::Area::vertical().id_salt("marker-custom-colors").max_height(100.0).show(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing.x = 3.0;
                     for color in colors {

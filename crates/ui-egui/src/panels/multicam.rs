@@ -479,7 +479,7 @@ pub fn show_edit_cameras(app: &mut TomaApp, ctx: &egui::Context) {
                 action = Some("cancel");
             }
             ui.label(RichText::new(tl!("Cameras shown in the Multi-Camera view (uncheck to hide).")).weak().small());
-            egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
+            crate::own::Area::vertical().max_height(420.0).show(ui, |ui| {
                 for a in 0..d.names.len() {
                     ui.horizontal(|ui| {
                         let r = ui.check(&mut d.enabled[a], "");

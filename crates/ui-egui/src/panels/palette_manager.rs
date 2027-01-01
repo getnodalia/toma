@@ -70,7 +70,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
         } else {
             let colors = app.session.project.custom_colors.clone();
-            egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+            crate::own::Area::vertical().max_height(300.0).show(ui, |ui| {
                 if colors.is_empty() {
                     ui.label(tl!("No saved colors"));
                 }

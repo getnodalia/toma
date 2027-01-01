@@ -810,7 +810,7 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
                 egui::Frame::popup(ui.style()).show(ui, |ui| {
                     ui.set_min_width(160.0);
                     // many open sequences: the list scrolls instead of leaving the window
-                    egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+                    crate::own::Area::vertical().max_height(360.0).show(ui, |ui| {
                         for (id, name) in &seqs.open {
                             let label = if seqs.active == Some(*id) { format!("✓ {name}") } else { name.clone() };
                             let resp = ui.press(label);

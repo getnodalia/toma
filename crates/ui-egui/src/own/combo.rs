@@ -3,7 +3,7 @@
 use super::button::{Look, Setup, room, show, words};
 use super::{color, family};
 use crate::icons::{self, Icon};
-use egui::{Color32, Id, InnerResponse, Popup, ScrollArea, TextWrapMode, Ui, WidgetText, vec2};
+use egui::{Color32, Id, InnerResponse, Popup, TextWrapMode, Ui, WidgetText, vec2};
 
 pub(crate) struct Combo {
     salt: Id,
@@ -87,7 +87,7 @@ impl Combo {
             let frame = egui::Frame::popup(ui.style()).total_margin().sum().x;
             ui.set_min_width((response.rect.width() - frame).max(0.0));
             ui.spacing_mut().button_padding.x = (pad.x - frame / 2.0).max(0.0);
-            let list = ScrollArea::vertical().max_height(height);
+            let list = super::Area::vertical().max_height(height);
             let list = list.show(ui, |ui| {
                 // as wide as what is in it, which may be more than the button
                 ui.style_mut().wrap_mode = Some(TextWrapMode::Extend);

@@ -256,7 +256,9 @@ impl Widget for Field<'_> {
         let margin = if self.bare { Margin::ZERO } else { self.margin.unwrap_or(ui.spacing().button_padding.into()) };
         let width = self.width.unwrap_or(ui.spacing().text_edit_width).max(self.least.x);
         let width = width.min(ui.available_width().max(NARROW)).max(self.least.x);
-        let least = self.least.y.max(ui.spacing().interact_size.y);
+        // one in something the panel draws is no higher than that
+        // one drawn inside something has the height of its place, not that of a button
+        let least = self.least.y.max(if self.bare && self.rows.is_none() { 0.0 } else { ui.spacing().interact_size.y });
         let (sides, above) = (f32::from(margin.left), f32::from(margin.top));
         let setup = |above: f32| Setup { size: font.size, family: family(&font.family), rows: self.rows, limit: self.limit, pad: Point::new(sides, above) };
         FIELDS.with_borrow_mut(|all| {

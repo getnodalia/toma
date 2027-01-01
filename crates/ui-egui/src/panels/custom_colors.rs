@@ -52,7 +52,7 @@ pub fn available(app: &TomaApp) -> Vec<HexColor> {
 
 pub fn menu(app: &mut TomaApp, ui: &mut egui::Ui, params: Value, prefix: &str) {
     ui.separator();
-    egui::ScrollArea::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
+    crate::own::Area::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
         for color in available(app) {
             let hex = color.hex();
             let response = ui

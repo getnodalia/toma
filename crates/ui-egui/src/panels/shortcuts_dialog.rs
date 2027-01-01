@@ -809,7 +809,7 @@ fn command_list(app: &mut TomaApp, ui: &mut egui::Ui, height: f32, t: &Tokens) {
     let (hr, _) = ui.allocate_exact_size(vec2(w, 22.0), Sense::hover());
     ui.painter().text(hr.left_center() + vec2(8.0, 0.0), Align2::LEFT_CENTER, tl!("Command"), Tokens::semibold(12.5), t.text_dim);
     ui.painter().text(pos2(hr.min.x + w * 0.58, hr.center().y), Align2::LEFT_CENTER, tl!("Shortcut"), Tokens::semibold(12.5), t.text_dim);
-    egui::ScrollArea::vertical().id_salt("shortcuts-list").max_height(height - 50.0).auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().id_salt("shortcuts-list").max_height(height - 50.0).auto_shrink([false, false]).show(ui, |ui| {
         let mut last_cat = String::new();
         for (i, row) in rows.iter().enumerate() {
             let id = row["id"].as_str().unwrap_or("").to_string();
@@ -916,7 +916,7 @@ fn key_detail(app: &mut TomaApp, ui: &mut egui::Ui, height: f32, t: &Tokens) {
     ui.painter().text(hr.left_center() + vec2(8.0, 0.0), Align2::LEFT_CENTER, tl!("Modifiers"), Tokens::semibold(12.5), t.text_dim);
     ui.painter().text(hr.left_center() + vec2(110.0, 0.0), Align2::LEFT_CENTER, tl!("Command"), Tokens::semibold(12.5), t.text_dim);
     let list = key.as_ref().and_then(|k| app.session.execute("shortcuts.forKey", json!({"key": k})).ok()).unwrap_or_default();
-    egui::ScrollArea::vertical().id_salt("shortcuts-key").max_height(height - 90.0).auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().id_salt("shortcuts-key").max_height(height - 90.0).auto_shrink([false, false]).show(ui, |ui| {
         let w = ui.available_width();
         for (i, b) in list.as_array().into_iter().flatten().enumerate() {
             let (r, _) = ui.allocate_exact_size(vec2(w, 24.0), Sense::hover());

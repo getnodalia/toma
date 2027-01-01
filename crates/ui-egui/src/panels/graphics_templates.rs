@@ -215,7 +215,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let card = vec2(card_w, thumb_h + 5.0 + 38.0);
     let mut new_sel: Option<String> = None;
     let mut apply: Option<String> = None;
-    egui::ScrollArea::vertical().id_salt("gfx-browse-scroll").max_height((rect.max.y - b.cursor().min.y - 40.0).max(60.0)).auto_shrink([false, false]).show(
+    crate::own::Area::vertical().id_salt("gfx-browse-scroll").max_height((rect.max.y - b.cursor().min.y - 40.0).max(60.0)).auto_shrink([false, false]).show(
         &mut b,
         |ui| {
             if shown.is_empty() {
@@ -687,7 +687,7 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             });
             ui.separator();
             ui.label(tl!("Editable properties:"));
-            egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+            crate::own::Area::vertical().max_height(220.0).show(ui, |ui| {
                 for (n, c) in d.controls.iter_mut().enumerate() {
                     ui.horizontal(|ui| {
                         let r = ui.check(&mut c.on, "");

@@ -92,7 +92,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     if radio(app, ui, "colorDialog.space.auto", color_space == "auto", tl!("Use file metadata")) {
                         *color_space = "auto".into();
                     }
-                    egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+                    crate::own::Area::vertical().max_height(300.0).show(ui, |ui| {
                         for cs in ColorSpace::ALL {
                             if radio(app, ui, &format!("colorDialog.space.{}", cs.id()), color_space == cs.id(), cs.label()) {
                                 *color_space = cs.id().into();

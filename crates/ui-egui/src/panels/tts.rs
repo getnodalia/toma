@@ -246,7 +246,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let footer_h = if stacked { FOOTER_H + 34.0 } else { FOOTER_H };
     let body = Rect::from_min_max(pos2(rect.min.x + PAD, rect.min.y + 8.0), pos2(rect.max.x - PAD, rect.max.y - footer_h));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(body).id_salt("tts-body"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 6.0);
         let w = ui.available_width();
         // mode line: editing a clip, or writing a new narration

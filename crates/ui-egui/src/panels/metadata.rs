@@ -65,7 +65,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     ui.painter().line_segment([egui::pos2(hr.min.x + gw + 10.0, hr.center().y), egui::pos2(hr.max.x, hr.center().y)], egui::Stroke::new(2.0, t.separator));
     elems.push(("metadata.header".into(), hr, format!("Clip: {name}")));
     let label_w = 120.0;
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().beside().auto_shrink([false, false]).show(ui, |ui| {
         let mut section = "";
         for f in &fields {
             if f.section != section {

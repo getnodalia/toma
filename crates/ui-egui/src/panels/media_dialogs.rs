@@ -177,10 +177,10 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
             if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Link Media")) {
                 keep = false;
             }
-            egui::ScrollArea::vertical().id_salt("link-media-body-scroll").max_height((ctx.content_rect().height() - 140.0).max(1.0)).show(ui, |ui| {
+            crate::own::Area::vertical().id_salt("link-media-body-scroll").max_height((ctx.content_rect().height() - 140.0).max(1.0)).show(ui, |ui| {
                 ui.label(tlf!("{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.", n = rows.len()));
                 ui.add_space(6.0);
-                egui::ScrollArea::both().id_salt("link-media-rows-scroll").max_height(rows_max_h).auto_shrink([false, true]).show(ui, |ui| {
+                crate::own::Area::both().id_salt("link-media-rows-scroll").max_height(rows_max_h).auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("link-media-rows").num_columns(4).striped(true).spacing([14.0, 4.0]).show(ui, |ui| {
                         for h in [tl!("Clip Name"), tl!("File Name"), tl!("File Path"), tl!("Status")] {
                             ui.label(RichText::new(h).strong());
@@ -250,7 +250,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                         if d.candidates.is_empty() {
                             ui.label(RichText::new(tl!("No candidates yet — Search a folder or Locate the file.")).weak());
                         }
-                        egui::ScrollArea::vertical().id_salt("link-media-candidates-scroll").max_height(108.0).auto_shrink([false, true]).show(ui, |ui| {
+                        crate::own::Area::vertical().id_salt("link-media-candidates-scroll").max_height(108.0).auto_shrink([false, true]).show(ui, |ui| {
                             for (k, (path, ok, idm, problems)) in d.candidates.iter().enumerate() {
                                 let mark = match (ok, idm) {
                                     (true, Some(true)) => tl!("✔ same file"),

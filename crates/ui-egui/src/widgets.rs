@@ -478,6 +478,7 @@ mod tests {
     fn search_text_centres(text: &str) -> Vec<f32> {
         let ctx = egui::Context::default();
         let t = Tokens::for_kind(ThemeKind::Dark);
+        crate::theme::install(&ctx, &t); // what a button is high in the app, more than what the field leaves
         let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(400.0, 200.0))), ..Default::default() }, |ui| {
             let mut value = text.to_string();
             search_field(ui, &mut value, "Search", 200.0, &t);

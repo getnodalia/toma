@@ -527,7 +527,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 }
             });
             ui.separator();
-            egui::ScrollArea::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| match d.tab.as_str() {
+            crate::own::Area::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| match d.tab.as_str() {
                 "color" if !new_sequence => color(ui, &mut d, &mut elems),
                 "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
                 "vr" if !new_sequence => vr(ui, &mut elems),

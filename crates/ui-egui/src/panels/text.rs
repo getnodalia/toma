@@ -181,7 +181,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let style_rect = Rect::from_min_max(pos2(rect.min.x + 10.0, rect.max.y - style_h), pos2(rect.max.x - 10.0, rect.max.y - 2.0));
     // when the wrapped controls are taller than the cap, the strip scrolls so every row stays reachable
     let mut strip_ui = ui.new_child(egui::UiBuilder::new().max_rect(style_rect).id_salt("caption-style-strip"));
-    let scroll = egui::ScrollArea::vertical().id_salt(("caption-style-scroll", track.id.0)).auto_shrink([false, false]).show(&mut strip_ui, |ui| {
+    let scroll = crate::own::Area::vertical().beside().id_salt(("caption-style-scroll", track.id.0)).auto_shrink([false, false]).show(&mut strip_ui, |ui| {
         let r = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), style_h));
         let used = style_strip(app, ui, r, track_idx, &mut actions);
         // the strip's child doesn't advance this ui's cursor: claim its height so the scroll area knows it
@@ -205,7 +205,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if current.is_none() {
         ui.data_mut(|d| d.remove::<u64>(egui::Id::unique("caption-follow")));
     }
-    egui::ScrollArea::vertical().auto_shrink([false, false]).id_salt("caption-scroll").show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).id_salt("caption-scroll").show(&mut child, |ui| {
         ui.set_width(list.width() - 12.0);
         let mut shown = 0;
         for (n, c) in track.captions.iter().enumerate() {
@@ -395,7 +395,7 @@ fn graphics(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let sel_clips = app.session.state.selection.clone();
     let sel_layers = app.session.state.graphic_layers.clone();
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(list.shrink(4.0)).id_salt("graphics-text-list"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).id_salt("graphics-text-scroll").show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).id_salt("graphics-text-scroll").show(&mut child, |ui| {
         ui.set_width(list.width() - 12.0);
         let mut shown = 0;
         for (n, g) in entries.iter().enumerate() {
@@ -638,7 +638,7 @@ fn transcript(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let rate = app.session.sequence_rate();
     let df = app.session.active_sequence().is_some_and(|q| q.settings.drop_frame);
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(list.shrink(6.0)).id_salt("transcript-list"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).id_salt("transcript-scroll").show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).id_salt("transcript-scroll").show(&mut child, |ui| {
         ui.set_width(list.width() - 16.0);
         for (pi, pr) in paras.iter().enumerate() {
             let w0 = &words[pr.start];

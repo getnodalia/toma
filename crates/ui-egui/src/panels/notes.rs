@@ -20,7 +20,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let ui = &mut child;
     let mut text = app.session.project.notes.clone();
     let height = ui.available_height();
-    let r = egui::ScrollArea::vertical()
+    let r = crate::own::Area::vertical()
+        .beside()
         .id_salt("project-notes-scroll")
         .auto_shrink([false, false])
         .show(ui, |ui| {

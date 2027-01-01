@@ -506,7 +506,7 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut autos: Vec<(String, Rect, String)> = Vec::new();
     let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(12.0, 6.0))).id_salt("gfx-props"));
     bui.set_clip_rect(rect);
-    egui::ScrollArea::vertical().id_salt("gfx-props-scroll").auto_shrink([false, false]).show(&mut bui, |ui| {
+    crate::own::Area::vertical().beside().id_salt("gfx-props-scroll").auto_shrink([false, false]).show(&mut bui, |ui| {
         // header
         let (hr, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
         let lc = app.session.prefs.labels.rgb(it.label);

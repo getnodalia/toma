@@ -147,7 +147,7 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
         // every field, checked when shown
         ui.vertical(|ui| {
             ui.label(egui::RichText::new(tl!("Project Metadata")).strong());
-            egui::ScrollArea::vertical().id_salt("md-all").max_height(340.0).min_scrolled_height(340.0).show(ui, |ui| {
+            crate::own::Area::vertical().id_salt("md-all").max_height(340.0).min_scrolled_height(340.0).show(ui, |ui| {
                 ui.set_min_width(220.0);
                 for c in all.iter().filter(|c| f.is_empty() || c.to_ascii_lowercase().contains(&f)) {
                     let mut on = columns.contains(c);
@@ -176,7 +176,7 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
         // the shown columns, in order
         ui.vertical(|ui| {
             ui.label(egui::RichText::new(tl!("Column order")).strong());
-            egui::ScrollArea::vertical().id_salt("md-order").max_height(340.0).min_scrolled_height(340.0).show(ui, |ui| {
+            crate::own::Area::vertical().id_salt("md-order").max_height(340.0).min_scrolled_height(340.0).show(ui, |ui| {
                 ui.set_min_width(200.0);
                 let mut mv: Option<(usize, isize)> = None;
                 for (i, c) in columns.iter().enumerate() {
@@ -212,7 +212,7 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
 
 fn manage_presets(app: &mut TomaApp, ui: &mut egui::Ui, selected: &mut usize, name: &mut String, run: &mut Option<(String, Value)>, close: &mut bool) {
     let presets = app.session.prefs.project_panel.presets.clone();
-    egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+    crate::own::Area::vertical().max_height(220.0).show(ui, |ui| {
         ui.set_min_width(300.0);
         for i in 0..toma_engine::project_panel::PRESET_SLOTS {
             let p = presets.get(i).cloned().flatten();

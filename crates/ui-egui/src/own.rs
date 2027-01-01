@@ -3,6 +3,7 @@
 //! The panels are drawn anew each pass and those components live on between passes, so the ones on
 //! screen are kept here under the id of their control and dropped once they are no longer shown.
 
+mod area;
 mod button;
 mod combo;
 mod field;
@@ -12,6 +13,7 @@ mod menu;
 mod number;
 mod spot;
 
+pub(crate) use area::Area;
 pub(crate) use button::{Button, Controls};
 pub(crate) use combo::Combo;
 pub(crate) use field::Field;
@@ -101,9 +103,16 @@ pub(crate) fn bitmap(img: &crate::frames::Rgba) -> Bitmap {
 
 /// The scroll bar of a panel of Nodui's, like those of the others: thin until the pointer is on it.
 pub(crate) fn scroll_bar(scroll: Scroll, t: &Tokens) -> View {
-    let ink = |much| color(t.text.gamma_multiply(much));
-    let style = ScrollBarStyle {
-        width: 8.0,
+    view::scroll_bar(scroll, bar_style(t.text))
+}
+
+/// How wide a scroll bar is with the pointer on it.
+const BAR: f32 = 8.0;
+
+fn bar_style(text: Color32) -> ScrollBarStyle {
+    let ink = |much| color(text.gamma_multiply(much));
+    ScrollBarStyle {
+        width: BAR,
         resting: 3.0,
         margin: 0.0,
         track: color(Color32::TRANSPARENT),
@@ -113,8 +122,7 @@ pub(crate) fn scroll_bar(scroll: Scroll, t: &Tokens) -> View {
         radius: 4.0,
         shortest: 36.0,
         time: 0.12,
-    };
-    view::scroll_bar(scroll, style)
+    }
 }
 
 /// What the person did to a control.

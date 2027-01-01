@@ -120,7 +120,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
         let y = ui.cursor().top() - 4.0;
         ui.painter().line_segment([pos2(list.min.x, y), pos2(list.max.x, y)], Stroke::new(1.0, t.separator));
     };
-    egui::ScrollArea::vertical().id_salt(("tr-ec-scroll", id.0)).auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().beside().id_salt(("tr-ec-scroll", id.0)).auto_shrink([false, false]).show(&mut child, |ui| {
         egui::Grid::new(("tr-ec-grid", id.0)).num_columns(2).spacing([14.0, 8.0]).show(ui, |ui| {
             ui.label(tl!("Duration"));
             let mut frames = rate.frame_at(x.duration).max(1);

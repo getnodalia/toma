@@ -91,7 +91,7 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     ui.add_space(4.0);
     let details_h = if st.selected.is_some() { 70.0 } else { 0.0 };
     let list_h = (ui.available_height() - details_h).max(20.0);
-    egui::ScrollArea::vertical().max_height(list_h).auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().beside().max_height(list_h).auto_shrink([false, false]).show(ui, |ui| {
         if entries.is_empty() {
             ui.label(RichText::new(tl!("No events.")).color(t.text_faint));
         }
@@ -157,7 +157,7 @@ pub fn progress(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     ui.add_space(4.0);
     let active = jobs.iter().filter(|j| j["finished"] != json!(true)).count();
     let (now, texts) = (app.now(), &mut app.steady_texts);
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().beside().auto_shrink([false, false]).show(ui, |ui| {
         let mut shown = 0;
         for j in &jobs {
             let done = j["finished"] == json!(true);

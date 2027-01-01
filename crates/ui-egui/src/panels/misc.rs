@@ -241,7 +241,7 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
         }
         ui.separator();
         let customs = super::custom_colors::available(app);
-        egui::ScrollArea::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
+        crate::own::Area::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
             for color in &customs {
                 let hex = color.hex();
                 let [r, g, b] = color.0;

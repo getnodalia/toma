@@ -109,7 +109,7 @@ pub(super) fn file_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner).id_salt("export-file"));
     let busy = super::is_export_busy(app);
     let mut pick_folder = false;
-    egui::ScrollArea::vertical().id_salt("export-file-scroll").auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().id_salt("export-file-scroll").auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 4.0);
         ui.label(egui::RichText::new(tl!("File")).font(Tokens::semibold(14.0)).color(t.text));
         ui.add_space(8.0);

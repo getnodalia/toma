@@ -181,8 +181,8 @@ impl Rows {
         let wide = (self.look.lead + widths.iter().sum::<f32>() + 8.0).max(r.width());
         let mut inside = ui.new_child(egui::UiBuilder::new().max_rect(r).id_salt((id, "across")));
         inside.set_clip_rect(r.intersect(ui.clip_rect()));
-        let area = egui::ScrollArea::horizontal().id_salt((id, "scroll")).auto_shrink([false, false]);
-        let area = if std::mem::take(&mut self.home) { area.horizontal_scroll_offset(0.0) } else { area };
+        let area = crate::own::Area::horizontal().id_salt((id, "scroll")).auto_shrink([false, false]);
+        let area = if std::mem::take(&mut self.home) { area.across_at(0.0) } else { area };
         let response = area.show(&mut inside, |ui| self.host.show_as(ui, id, vec2(wide, r.height()))).inner;
         let mut edge = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(pos2(r.max.x - 8.0, r.min.y), r.max)).id_salt((id, "edge")));
         edge.set_clip_rect(r.intersect(ui.clip_rect()));
