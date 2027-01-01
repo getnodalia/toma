@@ -17,6 +17,19 @@ pub(crate) enum MarkerPart {
     Right,
 }
 
+/// `value` with `decimals` decimals, written the way the person's region writes numbers.
+pub(crate) fn number(ctx: &egui::Context, value: f64, decimals: usize) -> String {
+    regional(ctx, &format!("{value:.decimals$}"))
+}
+
+/// `figure`, written with a point, with the region's decimal separator.
+pub(crate) fn regional(ctx: &egui::Context, figure: &str) -> String {
+    match ctx.options(|o| o.decimal_separator) {
+        '.' => figure.to_owned(),
+        other => figure.replace('.', &other.to_string()),
+    }
+}
+
 /// Point markers use the whole flag; a range places its two halves at its endpoints.
 pub(crate) fn marker_glyph(painter: &egui::Painter, rect: Rect, tip_height: f32, part: MarkerPart, color: Color32) {
     let x = rect.center().x;
@@ -323,10 +336,20 @@ pub fn zoom_capsule(p: &egui::Painter, bar: Rect, thumb: Rect, hover: bool, t: &
     }
 }
 
+/// A dropdown narrower than this leaves its arrow out before it cuts its words.
+const NARROW_DROPDOWN: f32 = 64.0;
+
 /// Premiere-style dropdown text ("Fit ▾").
 pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::Id) -> Response {
     // No outline: the fill, a shade off the panel, shows the control; hovering changes the shade.
     let resp = Spot::new(rect, id, text).quiet().ground([t.field_bg, t.hover, t.hover], t.radius_sm).show(ui);
+    let words = ui.painter().layout_no_wrap(text.to_owned(), Tokens::ui(12.0), t.text);
+    // in a narrow strip a whole word without its arrow says more than a letter with it
+    if rect.width() - 29.0 < words.size().x && rect.width() < NARROW_DROPDOWN {
+        let words = crate::panels::project_views::elided_name(ui, text, Tokens::ui(12.0), t.text, (rect.width() - 6.0).max(0.0));
+        ui.painter().galley(rect.center() - words.size() / 2.0, words, t.text);
+        return resp;
+    }
     let words = crate::panels::project_views::elided_name(ui, text, Tokens::ui(12.0), t.text, (rect.width() - 29.0).max(0.0));
     ui.painter().galley(pos2(rect.min.x + 9.0, rect.center().y - words.size().y / 2.0), words, t.text);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.max.x - 11.0, rect.center().y), vec2(9.0, 9.0)), Icon::ChevronDown, t.text_dim);
@@ -358,36 +381,17 @@ pub(crate) fn dialog_title(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &
 
 /// Level meter bar (dBFS), vertical.
 pub fn meter_bar(painter: &egui::Painter, rect: Rect, db: f32, peak_db: f32, t: &Tokens) {
-    // Premiere: green gradient (#579f51 → #70dc5d), yellow above −12 dB, red above −3 dB.
-    let norm = |d: f32| ((d + 60.0) / 60.0).clamp(0.0, 1.0);
-    let h = rect.height() * norm(db);
-    if h > 0.0 {
-        let n = 40;
-        for i in 0..n {
-            let f0 = i as f32 / n as f32;
-            let f1 = (i + 1) as f32 / n as f32;
-            if f0 * rect.height() > h {
-                break;
-            }
-            let y1 = rect.max.y - f0 * rect.height();
-            let y0 = rect.max.y - (f1 * rect.height()).min(h);
-            let db_here = -60.0 + f1 * 60.0;
-            let c = if db_here > -3.0 {
-                Color32::from_rgb(0xe3, 0x48, 0x50)
-            } else if db_here > -12.0 {
-                Color32::from_rgb(0xf0, 0xf0, 0x4f)
-            } else {
-                let k = f1 / 0.8;
-                let lerp = |a: u8, b: u8| (a as f32 + (b as f32 - a as f32) * k) as u8;
-                Color32::from_rgb(lerp(0x57, 0x70), lerp(0x9f, 0xdc), lerp(0x51, 0x5d))
-            };
-            painter.rect_filled(Rect::from_min_max(pos2(rect.min.x, y0), pos2(rect.max.x, y1)), 0.0, c);
-        }
+    let up = |share: f32| rect.max.y - rect.height() * share;
+    let zones: Vec<_> = crate::panels::mixer::zones(db, t).collect();
+    for (i, (from, to, color)) in zones.iter().enumerate() {
+        let part = Rect::from_min_max(pos2(rect.min.x, up(*to)), pos2(rect.max.x, up(*from)));
+        painter.rect_filled(part, crate::panels::mixer::corners(i, zones.len(), rect.width()), *color);
     }
-    if norm(peak_db) <= 0.0 {
+    let peak = ((peak_db + 60.0) / 60.0).clamp(0.0, 1.0);
+    if peak <= 0.0 {
         return;
     }
-    let py = (rect.max.y - rect.height() * norm(peak_db)).min(rect.max.y - 1.0);
+    let py = (rect.max.y - rect.height() * peak).min(rect.max.y - 1.0);
     painter.line_segment(
         [pos2(rect.min.x, py), pos2(rect.max.x, py)],
         Stroke::new(1.0, if peak_db > -0.5 { t.danger } else { Color32::from_rgb(0xf0, 0xf0, 0x4f) }),

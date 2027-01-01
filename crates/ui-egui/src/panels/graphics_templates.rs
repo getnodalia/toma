@@ -86,6 +86,9 @@ type Elems = Vec<(String, Rect, String)>;
 #[derive(Clone)]
 struct Lib(Arc<(f64, Vec<LibraryEntry>)>);
 
+/// The corners of a template's card.
+const CARD_RADIUS: f32 = 10.0;
+
 fn lib_id() -> egui::Id {
     egui::Id::unique("gfx-template-library")
 }
@@ -227,7 +230,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let on = selected.as_deref() == Some(e.template.id.as_str());
                         ui.painter().rect_filled(
                             r,
-                            4.0,
+                            CARD_RADIUS,
                             if on {
                                 t.row_selected
                             } else if resp.hovered() {
@@ -238,7 +241,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         );
                         let ir = Rect::from_min_size(r.min + vec2(5.0, 5.0), vec2(card.x - 10.0, thumb_h));
                         // dark checker-free backdrop so white titles read
-                        ui.painter().rect_filled(ir, 2.0, Color32::from_rgb(0x2a, 0x30, 0x3a));
+                        ui.painter().rect_filled(ir, CARD_RADIUS - 4.0, Color32::from_rgb(0x2a, 0x30, 0x3a));
                         let tex = thumb_texture(ui.ctx(), e);
                         let sz = tex.size_vec2();
                         let k = (ir.width() / sz.x).min(ir.height() / sz.y);
@@ -254,7 +257,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let sub = if e.path.is_some() { tlf!("{category} · My Template", category) } else { category.to_string() };
                         line(sub, Tokens::ui(10.0), t.text_faint, ir.max.y + 21.0);
                         if on {
-                            ui.painter().rect_stroke(r, 4.0, Stroke::new(1.5, t.accent), StrokeKind::Inside);
+                            ui.painter().rect_stroke(r, CARD_RADIUS, Stroke::new(1.5, t.accent), StrokeKind::Inside);
                         }
                         elems.push((format!("gfxTemplates.item.{}", e.template.id), r, e.template.name.clone()));
                         let (name, about) = (crate::i18n::t(&e.template.name), crate::i18n::t(&e.template.description));
@@ -745,7 +748,7 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     let closed =
         crate::own::Dialog::new(egui::Id::unique("Replace Fonts in Projects"), tl!("Replace Fonts in Projects")).width(440.0).show(ctx, app.tokens, |ui| {
             ui.label(tl!("Fonts used in the project:"));
-            egui::Grid::new("gfx-fonts-used").striped(true).num_columns(3).show(ui, |ui| {
+            egui::Grid::new("gfx-fonts-used").num_columns(3).show(ui, |ui| {
                 for (f, st, n) in &used {
                     let missing = toma_text::resolve(f, st).missing;
                     ui.label(if missing {

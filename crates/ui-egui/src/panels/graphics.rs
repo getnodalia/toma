@@ -55,6 +55,7 @@ pub(crate) use ime::{DrawnImeEditor, current_reset_destination, finish_graphics_
 pub(crate) use layer_identity::current_layer_identity;
 pub use overlay::monitor_overlay;
 pub(crate) use overlay::{TEXT_EDIT_ID, deselect_on_monitor, select_all_edited_text};
+pub(crate) use properties::icon_button;
 pub use properties::{dialogs, properties};
 #[cfg(test)]
 use text_edit::{

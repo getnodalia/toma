@@ -33,7 +33,7 @@ pub fn open(app: &mut TomaApp, ctx: &egui::Context) -> Result<Value, String> {
         seconds: v["targetSeconds"].as_f64().unwrap_or_else(|| v["seconds"].as_f64().unwrap_or(0.0)),
         segments: v["segments"].as_f64().unwrap_or(50.0),
         variations: v["variations"].as_f64().unwrap_or(50.0),
-        info: tlf!("Current duration {seconds} s", seconds = format!("{:.2}", v["seconds"].as_f64().unwrap_or(0.0))),
+        info: tlf!("Current duration {seconds} s", seconds = crate::widgets::number(ctx, v["seconds"].as_f64().unwrap_or(0.0), 2)),
     };
     ctx.data_mut(|m| m.insert_temp(draft_id(), Some(d)));
     Ok(json!({"dialog": "remixProperties"}))

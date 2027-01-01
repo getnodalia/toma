@@ -334,7 +334,7 @@ fn tool<'a>(ui: &mut egui::Ui, width: f32, tip: &'a str, on: Option<bool>, t: &T
     spot.lit(t)
 }
 
-fn icon_button(ui: &mut egui::Ui, icon: &str, tip: &str, on: Option<bool>, t: &Tokens) -> egui::Response {
+pub(crate) fn icon_button(ui: &mut egui::Ui, icon: &str, tip: &str, on: Option<bool>, t: &Tokens) -> egui::Response {
     let ink = if on == Some(true) { t.text } else { t.text_dim };
     tool(ui, 24.0, tip, on, t).named_icon(ui, icon, 16.0, [ink, t.text])
 }

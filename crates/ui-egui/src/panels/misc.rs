@@ -298,7 +298,7 @@ enum Fact {
     Space,
 }
 
-fn facts(app: &TomaApp) -> Vec<Fact> {
+fn facts(app: &TomaApp, ctx: &egui::Context) -> Vec<Fact> {
     let session = &app.session;
     let mut all = Vec::new();
     let mut says = |name: &str, value: String| all.push(Fact::Says(name.to_owned(), value));
@@ -306,7 +306,16 @@ fn facts(app: &TomaApp) -> Vec<Fact> {
         says(tl!("Type:"), crate::i18n::t(item.type_label()).to_string());
         if let Some(m) = item.as_media() {
             if let Some(v) = &m.info.video {
-                says(tl!("Video:"), format!("{} fps, {} x {} ({:.4})", v.frame_rate.label(), v.width, v.height, v.par.0 as f32 / v.par.1 as f32));
+                says(
+                    tl!("Video:"),
+                    format!(
+                        "{} fps, {} × {} ({})",
+                        crate::widgets::regional(ctx, &v.frame_rate.label()),
+                        v.width,
+                        v.height,
+                        crate::widgets::number(ctx, f64::from(v.par.0) / f64::from(v.par.1), 4)
+                    ),
+                );
                 says(tl!("Codec:"), v.codec.clone());
             }
             if let Some(a) = m.info.audio() {
@@ -322,7 +331,10 @@ fn facts(app: &TomaApp) -> Vec<Fact> {
         all.push(Fact::About("info.sequence", name));
         let mut says = |name: &str, value: String| all.push(Fact::Says(name.to_owned(), value));
         let set = &seq.settings;
-        says(tl!("Settings:"), format!("{}x{} · {} fps · {} Hz", set.width, set.height, set.frame_rate.label(), set.sample_rate));
+        says(
+            tl!("Settings:"),
+            format!("{} × {} · {} fps · {} Hz", set.width, set.height, crate::widgets::regional(ctx, &set.frame_rate.label()), set.sample_rate),
+        );
         says(tl!("Playhead:"), format_time(session.playhead(), set.frame_rate, set.drop_frame, TimeDisplay::Timecode, 48000));
         let at = |track: &toma_project::Track| track.item_at(session.playhead()).map(|x| x.name.clone()).unwrap_or_default();
         for (i, track) in seq.video_tracks.iter().enumerate().rev() {
@@ -341,7 +353,7 @@ fn facts(app: &TomaApp) -> Vec<Fact> {
 pub fn info(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let r = rect.with_min_y(rect.min.y + 4.0);
-    let all = facts(app);
+    let all = facts(app, ui.ctx());
     let mut rows = app.lists.take("info", Look { tokens: t, font: 12.0, height: ROW, lead: 0.0 });
     // the names take what the longest needs, up to half
     let wide = |name: &str| ui.painter().layout_no_wrap(name.to_owned(), Tokens::ui(12.0), t.text).size().x;

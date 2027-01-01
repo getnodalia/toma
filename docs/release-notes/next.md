@@ -12,6 +12,8 @@
 - **Desplazamiento.** Los paneles se mueven con inercia y un rebote corto, también con el dedo en pantallas táctiles, y la barra ya no tapa los sliders de Color ni las filas de un título.
 - **Diálogos.** Todos comparten marco, título y botones, abajo a la derecha y con el de aceptar al final; se abren centrados y con su tamaño, y Escape cierra siempre el de delante.
 - **Avisos en tu idioma.** Los mensajes más comunes de la barra de estado, como «No hay clips seleccionados», la cola de exportación y el informe de compatibilidad están traducidos a los 29 idiomas.
+- **Mezclador.** Cada pista es una tarjeta con su fader, un dial de panorama y medidores de color plano; ajusta con precisión manteniendo Ctrl, Escape deja el fader como estaba y los nombres de los efectos están traducidos.
+- **Subtítulos, textos, cola y atajos.** Cada subtítulo, texto de gráfico y exportación en cola es una tarjeta con sus tiempos y su texto a lo ancho; el teclado de atajos usa tonos tranquilos y un punto en los que solo valen en un panel. Los avisos salen arriba y ya no tapan los controles de reproducción ni los botones de un diálogo.
 
 ## English
 
@@ -25,3 +27,5 @@
 - **Scrolling.** Panels move with inertia and a short bounce, with a finger on touch screens too, and the bar no longer covers the sliders in Color or the rows of a title.
 - **Dialogs.** They all share one frame, title and buttons, at the bottom right with the accepting one last; they open centred and at their size, and Escape always closes the one in front.
 - **Messages in your language.** The commonest messages in the status bar, such as “No clips selected”, the export queue and the compatibility report are translated into the 29 languages.
+- **Mixer.** Each track is a card with its fader, a pan dial and flat coloured meters; hold Ctrl to adjust finely, Escape puts a fader back as it was, and the effects' names are translated.
+- **Captions, text, queue and shortcuts.** Every caption, graphic text and queued export is a card with its times and its text across the whole width; the shortcut keyboard has calm tones, with a dot on the ones that only one panel has. Messages show at the top and no longer cover the playback controls or a dialog's buttons.

@@ -18,13 +18,14 @@ mod spot;
 pub(crate) use area::Area;
 pub(crate) use button::{Button, Controls};
 pub(crate) use combo::Combo;
-pub(crate) use dialog::Dialog;
+pub(crate) use dialog::{Dialog, dialog_open};
 pub(crate) use field::Field;
 pub(crate) use mark::{Check, Radio};
 pub(crate) use number::{Hot, Number};
-pub(crate) use progress::progress;
+pub(crate) use progress::{paint_progress, progress};
 pub(crate) use spot::Spot;
 
+use crate::panels::mixer::{db_to_pos, pos_to_db};
 use crate::theme::Tokens;
 use egui::{Color32, Id, Rect};
 use nodui_kit_core::access::Role;
@@ -34,6 +35,7 @@ use nodui_kit_core::view::{self, Scroll, ScrollBarStyle, SliderStyle, View};
 use nodui_kit_egui::Host;
 use std::cell::RefCell;
 use std::collections::HashMap;
+use toma_project::mixer::{FADER_MAX_DB, FADER_MIN_DB};
 
 /// The height of a capsule slider in the inspector panels.
 pub(crate) const CAPSULE: f32 = 20.0;
@@ -148,9 +150,19 @@ pub(crate) struct Shown {
     pub released: bool,
 }
 
+/// How a [`Capsule`] is laid.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Form {
+    Across,
+    /// Upright, for a level in dB along the taper of a mixer's fader.
+    Fader,
+    Dial,
+}
+
 /// What a capsule is made from; another one makes another component.
 #[derive(Clone, PartialEq)]
 struct Setup {
+    form: Form,
     label: String,
     range: (f32, f32),
     from: Option<f32>,
@@ -168,9 +180,30 @@ pub(crate) struct Capsule {
 impl Capsule {
     /// `label` is what a screen reader calls it. A range on both sides of zero fills from zero.
     pub fn new(label: &str, value: f64, (lo, hi): (f64, f64)) -> Self {
-        let setup =
-            Setup { label: label.to_owned(), range: (lo as f32, hi as f32), from: (lo < 0.0 && hi > 0.0).then_some(0.0), reset: None, ramp: Vec::new() };
+        let setup = Setup {
+            form: Form::Across,
+            label: label.to_owned(),
+            range: (lo as f32, hi as f32),
+            from: (lo < 0.0 && hi > 0.0).then_some(0.0),
+            reset: None,
+            ramp: Vec::new(),
+        };
         Self { setup, value, enabled: true }
+    }
+
+    /// A mixer's fader at `db`, as high as its place. Only a drag moves it, so that no press makes a track
+    /// jump; a double click brings it to 0 dB.
+    pub fn fader(label: &str, db: f64) -> Self {
+        let mut fader = Self::new(label, db, (FADER_MIN_DB, FADER_MAX_DB)).filled_from_start().reset(Some(0.0));
+        fader.setup.form = Form::Fader;
+        fader
+    }
+
+    /// A round one, as wide as its place, that a drag to the right or up turns on.
+    pub fn dial(label: &str, value: f64, range: (f64, f64)) -> Self {
+        let mut dial = Self::new(label, value, range);
+        dial.setup.form = Form::Dial;
+        dial
     }
 
     /// Fills from the start whatever its range.
@@ -211,7 +244,11 @@ impl Capsule {
     /// Shows it in `rect`. `id` is its own.
     pub fn show(self, ui: &mut egui::Ui, id: Id, rect: Rect, t: &Tokens) -> Shown {
         let on = self.enabled && ui.is_enabled();
-        let look = look(t, rect.height(), on);
+        let look = match self.setup.form {
+            Form::Across => look(t, rect.height(), on),
+            Form::Fader => look(t, rect.width(), on),
+            Form::Dial => dial_look(t, rect.width(), on),
+        };
         CAPSULES.with_borrow_mut(|kept| {
             let capsule = kept.get(ui.ctx(), id, |k| k.setup == self.setup, || Kept::new(self.setup.clone(), look, on));
             capsule.look.set(look);
@@ -347,6 +384,11 @@ impl Kept {
 fn build(setup: &Setup, value: &Signal<f32>, held: &Signal<bool>, on: &Signal<bool>, look: &Signal<SliderStyle>) -> View {
     // A drag must not take the arrow keys and the space bar from the timeline.
     let mut slider = view::Slider::new(&setup.label, value.clone(), setup.range).held(held.clone()).keyboard_on_press(false).ramp(setup.ramp.clone());
+    slider = match setup.form {
+        Form::Across => slider,
+        Form::Fader => slider.upright().relative().scale(|db| db_to_pos(f64::from(db)), |along| pos_to_db(along) as f32),
+        Form::Dial => slider.dial(),
+    };
     if let Some(from) = setup.from {
         slider = slider.from(from);
     }
@@ -370,4 +412,9 @@ fn look(t: &Tokens, height: f32, on: bool) -> SliderStyle {
         shade: color(Color32::from_black_alpha(46)),
         focus: color(accent),
     }
+}
+
+/// A dial of the same colours.
+fn dial_look(t: &Tokens, width: f32, on: bool) -> SliderStyle {
+    SliderStyle { inset: (width * 0.1).clamp(3.0, 4.5), ..look(t, width, on) }
 }

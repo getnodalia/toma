@@ -1,3 +1,5 @@
+use crate::own::Spot;
+
 use super::{Align2, CUSTOM, Color32, Rect, Reg, Tokens, TomaApp, Value, json, pos2};
 
 // ---------------------------------------------------------------------------------------------
@@ -10,8 +12,8 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let p = ui.painter();
     let qtop = rect.min.y + 16.0;
     let n = app.session.export_queue.items.len();
-    p.text(pos2(rect.min.x + 14.0, qtop), Align2::LEFT_CENTER, tlf!("Queue ({n})", n), Tokens::semibold(13.0), t.text);
-    let body = Rect::from_min_max(pos2(rect.min.x + 8.0, qtop + 14.0), pos2(rect.max.x - 8.0, rect.max.y - 40.0));
+    p.text(pos2(rect.min.x + 16.0, qtop), Align2::LEFT_CENTER, tlf!("Queue ({n})", n), Tokens::semibold(14.0), t.text);
+    let body = Rect::from_min_max(pos2(rect.min.x + 16.0, qtop + 16.0), pos2(rect.max.x - 16.0, rect.max.y - 40.0));
     let items: Vec<Value> = app.session.execute("export.queue.list", json!({})).ok().and_then(|v| v["items"].as_array().cloned()).unwrap_or_default();
     let now = app.now();
     let encoding: std::collections::HashMap<u64, String> = items
@@ -34,12 +36,13 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         for (i, it) in items.iter().enumerate() {
             let id = it["id"].as_u64().unwrap_or(0);
             let status = it["status"].as_str().unwrap_or("");
-            let frame = egui::Frame::NONE.fill(if i % 2 == 0 { t.row_alt } else { Color32::TRANSPARENT }).inner_margin(egui::Margin::same(6));
+            let frame = egui::Frame::NONE.fill(t.field_bg).corner_radius(10.0).inner_margin(egui::Margin::same(10));
             let r = frame
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     let file = std::path::Path::new(it["path"].as_str().unwrap_or("")).file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
-                    ui.label(egui::RichText::new(format!("{} → {file}", it["sequenceName"].as_str().unwrap_or(""))).size(12.0).color(t.text));
+                    let name = format!("{} → {file}", it["sequenceName"].as_str().unwrap_or(""));
+                    ui.add(egui::Label::new(egui::RichText::new(name).font(Tokens::semibold(12.5)).color(t.text)).truncate());
                     let preset = it["preset"].as_str().filter(|s| !s.is_empty()).unwrap_or(CUSTOM);
                     let (label, col) = match status {
                         "ready" => (tl!("Ready").to_string(), t.text_dim),
@@ -59,32 +62,41 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     if status == "encoding" {
                         crate::own::progress(ui, &t, it["progress"].as_f64().unwrap_or(0.0) as f32);
                     }
+                    ui.add_space(2.0);
                     ui.horizontal(|ui| {
-                        let mut b = |ui: &mut egui::Ui, key: &'static str, text: &str, enabled: bool, cmd: &'static str, params: Value| {
-                            let r = ui.add_enabled(enabled, crate::own::Button::new(egui::RichText::new(text).size(11.0)).small());
-                            reg.add(format!("export.queue.item.{id}.{key}"), r.rect, text);
-                            if r.clicked() {
+                        ui.spacing_mut().item_spacing.x = 2.0;
+                        let mut b = |ui: &mut egui::Ui, key: &'static str, icon: &str, name: &str, enabled: bool, cmd: &'static str, params: Value| {
+                            let (place, _) = ui.allocate_exact_size(egui::vec2(26.0, 24.0), egui::Sense::hover());
+                            reg.add(format!("export.queue.item.{id}.{key}"), place, name);
+                            if !enabled {
+                                let middle = Rect::from_center_size(place.center(), egui::Vec2::splat(13.0));
+                                crate::icons::paint_named(ui.painter(), middle, icon, t.text_faint);
+                                return;
+                            }
+                            let spot = Spot::new(place, egui::Id::unique(("export-queue", id, key)), name);
+                            if spot.ground([Color32::TRANSPARENT, t.hover, t.pressed], t.radius_sm).named_icon(ui, icon, 13.0, [t.icon, t.text]).clicked() {
                                 action = Some((cmd, params));
                             }
                         };
-                        b(ui, "up", tl!("Move Up"), i > 0 && status != "encoding", "export.queue.move", json!({"id": id, "by": -1}));
-                        b(ui, "down", tl!("Move Down"), i + 1 < items.len(), "export.queue.move", json!({"id": id, "by": 1}));
+                        b(ui, "up", "chevron-up", tl!("Move Up"), i > 0 && status != "encoding", "export.queue.move", json!({"id": id, "by": -1}));
+                        b(ui, "down", "chevron-down", tl!("Move Down"), i + 1 < items.len(), "export.queue.move", json!({"id": id, "by": 1}));
                         if matches!(status, "ready" | "encoding") {
-                            b(ui, "cancel", tl!("Cancel"), true, "export.queue.cancel", json!({"id": id}));
+                            b(ui, "cancel", "close", tl!("Cancel"), true, "export.queue.cancel", json!({"id": id}));
                         } else {
-                            b(ui, "retry", tl!("Retry"), true, "export.queue.retry", json!({"id": id, "start": true}));
+                            b(ui, "retry", "rotate-ccw", tl!("Retry"), true, "export.queue.retry", json!({"id": id, "start": true}));
                         }
-                        b(ui, "remove", tl!("Remove"), status != "encoding", "export.queue.remove", json!({"id": id}));
+                        b(ui, "remove", "delete", tl!("Remove"), status != "encoding", "export.queue.remove", json!({"id": id}));
                     });
                 })
                 .response;
             reg.add(format!("export.queue.item.{id}"), r.rect, status);
+            ui.add_space(4.0);
         }
     });
     // footer
     let running = app.session.export_queue.running;
     let has_ready = items.iter().any(|i| i["status"] == "ready");
-    let foot = Rect::from_min_max(pos2(rect.min.x + 8.0, rect.max.y - 34.0), pos2(rect.max.x - 8.0, rect.max.y - 6.0));
+    let foot = Rect::from_min_max(pos2(rect.min.x + 16.0, rect.max.y - 34.0), pos2(rect.max.x - 16.0, rect.max.y - 6.0));
     let mut f = ui.new_child(egui::UiBuilder::new().max_rect(foot).layout(egui::Layout::left_to_right(egui::Align::Center)));
     let r = f.add_enabled(!running && has_ready, crate::own::Button::new(tl!("Start Queue")));
     reg.add("export.queue.start", r.rect, "Start Queue");

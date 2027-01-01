@@ -411,7 +411,11 @@ fn loudness(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Track
         cx.run("essentialSound.autoMatch", json!({}));
     }
     let text = match (st.loudness.measured_lufs, st.loudness.target_lufs) {
-        (Some(m), Some(tg)) => format!("{m:.1} → {tg:.1} LUFS ({:+.1} dB)", st.loudness.gain_db),
+        (Some(m), Some(tg)) => {
+            let n = |v: f64| crate::widgets::number(ui.ctx(), v, 1);
+            let plus = if st.loudness.gain_db < 0.0 { "" } else { "+" };
+            format!("{} → {} LUFS ({plus}{} dB)", n(m), n(tg), n(st.loudness.gain_db))
+        }
         _ => tl!("Not matched yet").to_string(),
     };
     ui.painter().text(pos2(br.max.x + 10.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), t.text_dim);
@@ -495,7 +499,13 @@ fn footer(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, st: Option<&EssentialSoun
     }
     ui.painter().text(pos2(row.min.x + 38.0, row.center().y), Align2::LEFT_CENTER, tl!("Clip Volume"), Tokens::ui(12.5), t.text);
     let vr = Rect::from_min_max(pos2(row.max.x - 70.0, row.min.y), row.max);
-    ui.painter().text(pos2(vr.max.x - 18.0, vr.center().y), Align2::RIGHT_CENTER, format!("{:.1}", st.volume.level_db), Tokens::ui(12.0), t.hot_text);
+    ui.painter().text(
+        pos2(vr.max.x - 18.0, vr.center().y),
+        Align2::RIGHT_CENTER,
+        crate::widgets::number(ui.ctx(), st.volume.level_db, 1),
+        Tokens::ui(12.0),
+        t.hot_text,
+    );
     ui.painter().text(pos2(vr.max.x, vr.center().y), Align2::RIGHT_CENTER, "dB", Tokens::ui(12.0), t.text_dim);
     let track = Rect::from_min_max(pos2(row.min.x + 38.0, row.max.y + 6.0), pos2(row.max.x, row.max.y + 18.0));
     slider_track(ui, cx, track, "volume.levelDb", Capsule::new(tl!("Clip Volume"), st.volume.level_db, (-24.0, 15.0)).enabled(st.volume.on));

@@ -168,7 +168,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
             ui.label(tlf!("{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.", n = rows.len()));
             ui.add_space(6.0);
             crate::own::Area::both().id_salt("link-media-rows-scroll").max_height(rows_max_h).auto_shrink([false, true]).show(ui, |ui| {
-                egui::Grid::new("link-media-rows").num_columns(4).striped(true).spacing([14.0, 4.0]).show(ui, |ui| {
+                egui::Grid::new("link-media-rows").num_columns(4).spacing([14.0, 4.0]).show(ui, |ui| {
                     for h in [tl!("Clip Name"), tl!("File Name"), tl!("File Path"), tl!("Status")] {
                         ui.label(RichText::new(h).strong());
                     }

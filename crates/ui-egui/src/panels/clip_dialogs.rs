@@ -542,7 +542,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                         }
                     });
                     ui.label(RichText::new(tl!("Media Source Channels")).strong());
-                    egui::Grid::new("audio-channel-matrix").striped(true).show(ui, |ui| {
+                    egui::Grid::new("audio-channel-matrix").show(ui, |ui| {
                         ui.label("");
                         for c in 0..n {
                             ui.label(tlf!("Ch. {n}", n = c + 1));

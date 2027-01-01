@@ -140,7 +140,11 @@ pub(super) fn file_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let rate = q.settings.frame_rate;
         let sum = ex.settings.summary(q.settings.width, q.settings.height, rate, q.settings.sample_rate, end - start);
         let out = ex.settings.resolve(q.settings.width, q.settings.height, rate, q.settings.sample_rate);
-        let picture = if ex.settings.has_video() { format!("{} × {} · {}", out.width, out.height, rate.label()) } else { sum.audio.clone() };
+        let picture = if ex.settings.has_video() {
+            format!("{} × {} · {}", out.width, out.height, crate::widgets::regional(ui.ctx(), &rate.label()))
+        } else {
+            sum.audio.clone()
+        };
         let kind = if ex.settings.has_video() { tl!("Image") } else { tl!("Audio") };
         let r = summary_row(ui, &t, kind, &picture);
         reg.add("export.summary", r, sum.video.clone());

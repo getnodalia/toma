@@ -172,3 +172,45 @@ fn a_long_message_ends_before_the_job_progress() {
     let cancelled = d.app().session.jobs.iter().find(|j| j.id == 901).map(|j| j.progress.cancel.load(Ordering::Relaxed));
     assert_eq!(cancelled, Some(true));
 }
+
+/// Without its bar a message is a pill at the top: in Deliver it covered the playback controls.
+#[test]
+fn without_the_bar_a_message_keeps_off_the_controls() {
+    let mut d = Driver::new();
+    d.app().ui.show_status_bar = false;
+    d.app().ui.status = MESSAGE.into();
+    d.frames(2);
+    let (under, label) = d.element("status.text");
+    assert_eq!(label, MESSAGE);
+    let (play, _) = d.element("program.transport.playback.toggle");
+    assert!(under.min.y > 40.0 && under.max.y < 80.0, "not in the row of the panels' titles: {under:?}");
+    assert!(!under.intersects(play));
+    // over the title row of a dialog, where nothing is pressed
+    d.app().ui.status.clear();
+    d.call("engine.execute", json!({"command": "app.keyboardShortcuts", "params": {}}));
+    d.app().ui.status = MESSAGE.into();
+    d.frames(3);
+    let (over, _) = d.element("status.text");
+    assert!(over.max.y < under.min.y, "{over:?} is no higher than {under:?}");
+    let (accept, _) = d.element("shortcuts.ok");
+    assert!(!over.intersects(accept));
+}
+
+#[test]
+fn a_pill_with_a_long_message_leaves_room_for_the_job() {
+    let mut d = Driver::new();
+    d.app().ui.show_status_bar = false;
+    let job = Job { id: 902, label: "Exporting".into(), progress: Default::default(), result: Default::default() };
+    job.progress.total.store(1000, Ordering::Relaxed);
+    job.progress.done.store(250, Ordering::Relaxed);
+    d.app().session.jobs.push(job);
+    d.frames(3);
+    let (alone, _) = d.element("status.job.cancel");
+    d.app().ui.status = format!("Could not write {}", "/very/long/folder/name".repeat(40));
+    d.frames(3);
+    let (text, _) = d.element("status.text");
+    let progress = d.painted("Exporting…").expect("the job's progress text");
+    assert!(text.width() > 100.0 && text.max.x <= progress.min.x, "the message {text:?} runs under the progress {progress:?}");
+    let (cancel, _) = d.element("status.job.cancel");
+    assert!(cancel.min.x > alone.min.x, "the pill did not widen for the message");
+}

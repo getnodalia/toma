@@ -85,9 +85,9 @@ pub(crate) fn effect_rows(
         let selected = app.session.state.selected_mask == Some(toma_engine::masks::MaskSel { clip, effect: idx, mask: k });
         let (r, resp) = ui.allocate_exact_size(vec2(body.width(), ROW_H), Sense::click());
         if selected {
-            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.row_selected);
+            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.row_selected);
         } else if resp.hovered() {
-            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.hover);
+            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.hover);
         }
         crate::panels::effect_controls::row_line(ui, r, lane, &t);
         let tw = Rect::from_center_size(pos2(r.min.x + 26.0, r.center().y), vec2(10.0, 10.0));

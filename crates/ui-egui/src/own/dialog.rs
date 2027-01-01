@@ -86,6 +86,7 @@ impl Dialog {
     fn inside(&self, ui: &mut Ui, t: Tokens, body: impl FnOnce(&mut Ui)) -> Opened {
         let ctx = ui.ctx().clone();
         let pass = ctx.cumulative_pass_nr();
+        ctx.data_mut(|d| d.insert_temp(Id::unique("dialog-open"), pass));
         let key = self.id.with("dialog-width");
         // as wide as it came to be while it is open, and no longer once it has been closed
         let held = ctx.data(|d| d.get_temp::<(f32, u64)>(key)).filter(|(_, seen)| seen.abs_diff(pass) <= 2).map_or(0.0, |(w, _)| w);
@@ -124,6 +125,12 @@ fn foremost(ctx: &Context, layer: LayerId) -> bool {
         open.clone()
     });
     ctx.memory(|m| m.layer_ids().filter(|l| open.iter().any(|(o, _)| o == l)).last()) == Some(layer)
+}
+
+/// Whether a dialog is open: one was shown in this pass or the one before.
+pub(crate) fn dialog_open(ctx: &Context) -> bool {
+    let pass = ctx.cumulative_pass_nr();
+    ctx.data(|d| d.get_temp::<u64>(Id::unique("dialog-open"))).is_some_and(|shown| pass.abs_diff(shown) <= 1)
 }
 
 #[cfg(test)]

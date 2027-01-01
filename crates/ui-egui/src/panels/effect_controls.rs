@@ -282,9 +282,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let selected = app.session.state.selected_effect.as_ref().is_some_and(|s| s.clip == clip && s.index(&it.effects) == Some(idx));
                 let (r, resp) = bui.allocate_exact_size(vec2(body.width(), ROW_H), Sense::click());
                 if selected {
-                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.row_selected);
+                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.row_selected);
                 } else if resp.hovered() {
-                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.hover);
+                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.hover);
                 }
                 row_line(bui, r, &lane, &t);
                 if first_added {
@@ -1437,10 +1437,10 @@ fn capsule_row(
     Capsule::new(label, value, range).reset(Some(reset)).show(ui, egui::Id::unique(id), rect, t).change.map(|c| c.value)
 }
 
-/// Where a row's highlight (hover, selection) is painted: the row less its first point, which is
-/// where the focused panel's outline runs, so the highlight doesn't cut through the outline.
+/// Where a row's highlight (hover, selection) is painted: inside the row, clear of the focused
+/// panel's outline and of the highlight of the next row.
 pub(crate) fn row_fill(r: Rect) -> Rect {
-    Rect::from_min_max(pos2(r.min.x + 1.0, r.min.y), r.max)
+    r.shrink2(vec2(3.0, 1.0))
 }
 
 /// Run the panel's actions (also the Color Grading panel's). Parameter changes made

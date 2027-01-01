@@ -35,26 +35,17 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut x = rect.min.x + 12.0;
     for tab in TABS {
         let shown = crate::i18n::t(tab);
-        let text_w = tab_text_width(ui.painter(), shown);
-        let w = text_w + 16.0;
+        let w = tab_text_width(ui.painter(), shown) + 22.0;
         let r = Rect::from_min_size(pos2(x, rect.min.y + 4.0), vec2(w, 24.0));
         let resp = ui.interact(r, egui::Id::unique(("text-tab", tab)), Sense::click());
         let active = app.ui.text_tab == tab;
-        ui.painter().text(
-            pos2(r.min.x, r.center().y),
-            Align2::LEFT_CENTER,
-            shown,
-            if active { Tokens::semibold(12.5) } else { Tokens::ui(12.5) },
-            if active { t.text } else { t.text_dim },
-        );
-        if active {
-            ui.painter().line_segment([pos2(r.min.x, r.max.y), pos2(r.min.x + text_w, r.max.y)], Stroke::new(2.0, t.text));
-        }
+        resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, active, shown));
+        crate::widgets::pill_tab(ui.painter(), r, shown, active, resp.hovered(), &t);
         app.auto.add(&format!("text.tab.{tab}"), r, tab);
         if resp.clicked() {
             app.ui.text_tab = tab.to_string();
         }
-        x += w + 6.0;
+        x += w + 4.0;
     }
     let body = Rect::from_min_max(pos2(rect.min.x, rect.min.y + 34.0), rect.max);
     match app.ui.text_tab.as_str() {
@@ -74,6 +65,20 @@ fn tool_button(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, icon: Icon, id: &s
     app.auto.add(id, r, label);
     resp.on_hover_text(label).clicked() && enabled
 }
+
+/// The name of a caption track: the one it was made with, its format, in the person's language.
+pub(crate) fn shown_name(track: &toma_project::CaptionTrack) -> &str {
+    if track.name == track.format.label() { crate::i18n::t(&track.name) } else { &track.name }
+}
+
+/// The ground of an entry of a list: a card, a shade brighter while it is selected.
+fn card(t: &Tokens, selected: bool) -> egui::Frame {
+    egui::Frame::NONE.fill(if selected { t.pressed } else { t.field_bg }).inner_margin(egui::Margin::symmetric(12, 8)).corner_radius(CARD_RADIUS)
+}
+
+/// The corner of a card, and the space between two.
+const CARD_RADIUS: f32 = 10.0;
+const CARD_GAP: f32 = 6.0;
 
 fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
@@ -128,12 +133,12 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     app.auto.add("text.captions.search", sresp.rect, "Search captions");
     let mut x = bar.min.x + 180.0f32.min(bar.width() * 0.4 + 10.0);
     let picker = Rect::from_min_size(pos2(x, bar.min.y + 1.0), vec2(130.0, 22.0));
-    let label = format!("C{} · {}", track_idx + 1, track.name);
+    let label = format!("C{} · {}", track_idx + 1, shown_name(track));
     let presp = crate::widgets::dropdown_text(ui, picker, &label, &t, egui::Id::unique("text-cap-track-picker"));
     app.auto.add("text.captions.track", picker, "Caption track");
     egui::Popup::menu(&presp).show(|ui| {
         for (i, tr) in seq.caption_tracks.iter().enumerate() {
-            if ui.choice(i == track_idx, format!("C{} · {} ({})", i + 1, tr.name, crate::i18n::t(tr.format.label()))).clicked() {
+            if ui.choice(i == track_idx, format!("C{} · {} ({})", i + 1, shown_name(tr), crate::i18n::t(tr.format.label()))).clicked() {
                 ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("text-cap-track"), i));
             }
         }
@@ -198,7 +203,6 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 
     // ---- segment list
     let list = Rect::from_min_max(pos2(rect.min.x + 6.0, bar.max.y + 8.0), pos2(rect.max.x - 6.0, style_rect.min.y - 6.0));
-    ui.painter().rect_filled(list, 3.0, t.app_bg);
     let q = app.ui.caption_search.to_lowercase();
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(list.shrink(4.0)).id_salt("caption-list"));
     let current = track.caption_at(ph).map(|c| c.id);
@@ -214,86 +218,77 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             }
             shown += 1;
             let selected = sel.contains(&c.id);
-            let fill = if selected {
-                t.row_selected
-            } else if n % 2 == 1 {
-                t.row_alt
-            } else {
-                Color32::TRANSPARENT
-            };
-            let frame = egui::Frame::NONE.fill(fill).inner_margin(egui::Margin::symmetric(6, 4)).corner_radius(3.0);
-            let fr = frame.show(ui, |ui| {
-                ui.horizontal_top(|ui| {
-                    ui.vertical(|ui| {
-                        ui.set_width(92.0);
-                        let num = ui.add(crate::own::Button::new(egui::RichText::new(format!("{}", n + 1)).size(11.0).color(t.text_dim)).frame(false));
-                        app.auto.add(&format!("text.captions.{}.goto", c.id.0), num.rect, "Go to caption");
-                        if num.clicked() {
-                            if ui.input(|i| i.modifiers.command || i.modifiers.shift) {
-                                actions.push(("captions.select".into(), json!({"captions": [c.id.0], "add": true})));
-                            } else {
-                                actions.push(("captions.goTo".into(), json!({"caption": c.id.0})));
-                            }
-                        }
-                        for (edge, val) in [("in", c.start), ("out", c.end())] {
-                            let key = egui::Id::unique(("cap-tc", c.id.0, edge));
-                            let mut buf = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| tc(val));
-                            let resp = crate::widgets::accessible_name(
-                                ui.add(
-                                    crate::widgets::text_line(&mut buf)
-                                        .id(key.with("te"))
-                                        .desired_width(88.0)
-                                        .font(Tokens::mono(11.0))
-                                        .text_color(if edge == "in" { t.hot_text } else { t.text_dim }),
-                                ),
-                                if edge == "in" { "Caption in" } else { "Caption out" },
-                            );
-                            app.auto.add(&format!("text.captions.{}.{edge}", c.id.0), resp.rect, if edge == "in" { "Caption in" } else { "Caption out" });
-                            if resp.has_focus() {
-                                ui.data_mut(|d| d.insert_temp(key, buf.clone()));
-                            } else {
-                                ui.data_mut(|d| d.remove::<String>(key));
-                            }
-                            if resp.lost_focus() && buf.trim() != tc(val) {
-                                let k = if edge == "in" { "startTimecode" } else { "endTimecode" };
-                                actions.push(("captions.setTimes".into(), json!({"caption": c.id.0, k: buf.trim()})));
-                            }
-                        }
-                    });
-                    ui.vertical(|ui| {
-                        if let Some(sp) = &c.speaker {
-                            ui.label(egui::RichText::new(sp).size(11.0).color(t.text_dim).strong());
-                        }
-                        let key = egui::Id::unique(("cap-text", c.id.0));
-                        let mut buf = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| c.text.clone());
-                        let resp = if crate::rtl::has_rtl(&buf) && !ui.memory(|m| m.has_focus(key.with("te"))) {
-                            reading_order(ui, &buf, key.with("te"))
+            let fr = card(&t, selected).show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    let num = ui.add(
+                        crate::own::Button::new(egui::RichText::new(format!("{}", n + 1)).font(Tokens::semibold(12.0)).color(if selected {
+                            t.accent
                         } else {
-                            crate::widgets::accessible_name(
-                                ui.add(
-                                    crate::own::Field::lines(&mut buf, 1).id(key.with("te")).desired_width(ui.available_width()).font(Tokens::ui(12.5)).bare(),
-                                ),
-                                "Caption text",
-                            )
-                        };
-                        app.auto.add(&format!("text.captions.{}.text", c.id.0), resp.rect, "Caption text");
+                            t.text_dim
+                        }))
+                        .frame(false),
+                    );
+                    app.auto.add(&format!("text.captions.{}.goto", c.id.0), num.rect, "Go to caption");
+                    if num.clicked() {
+                        if ui.input(|i| i.modifiers.command || i.modifiers.shift) {
+                            actions.push(("captions.select".into(), json!({"captions": [c.id.0], "add": true})));
+                        } else {
+                            actions.push(("captions.goTo".into(), json!({"caption": c.id.0})));
+                        }
+                    }
+                    for (edge, val) in [("in", c.start), ("out", c.end())] {
+                        if edge == "out" {
+                            ui.label(egui::RichText::new("–").color(t.text_faint));
+                        }
+                        let key = egui::Id::unique(("cap-tc", c.id.0, edge));
+                        let mut buf = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| tc(val));
+                        let resp = crate::widgets::accessible_name(
+                            ui.add(
+                                crate::own::Field::line(&mut buf).bare().id(key.with("te")).desired_width(82.0).font(Tokens::mono(11.5)).text_color(t.text_dim),
+                            ),
+                            if edge == "in" { "Caption in" } else { "Caption out" },
+                        );
+                        app.auto.add(&format!("text.captions.{}.{edge}", c.id.0), resp.rect, if edge == "in" { "Caption in" } else { "Caption out" });
                         if resp.has_focus() {
                             ui.data_mut(|d| d.insert_temp(key, buf.clone()));
-                            if !selected {
-                                actions.push(("captions.select".into(), json!({"captions": [c.id.0]})));
-                            }
                         } else {
                             ui.data_mut(|d| d.remove::<String>(key));
                         }
-                        if resp.lost_focus() && buf != c.text {
-                            actions.push(("captions.setText".into(), json!({"caption": c.id.0, "text": buf})));
+                        if resp.lost_focus() && buf.trim() != tc(val) {
+                            let k = if edge == "in" { "startTimecode" } else { "endTimecode" };
+                            actions.push(("captions.setTimes".into(), json!({"caption": c.id.0, k: buf.trim()})));
                         }
-                    });
+                    }
                 });
+                if let Some(sp) = &c.speaker {
+                    ui.label(egui::RichText::new(sp).size(11.0).color(t.text_dim).strong());
+                }
+                let key = egui::Id::unique(("cap-text", c.id.0));
+                let mut buf = ui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| c.text.clone());
+                let resp = if crate::rtl::has_rtl(&buf) && !ui.memory(|m| m.has_focus(key.with("te"))) {
+                    reading_order(ui, &buf, key.with("te"))
+                } else {
+                    crate::widgets::accessible_name(
+                        ui.add(crate::own::Field::lines(&mut buf, 1).id(key.with("te")).desired_width(ui.available_width()).font(Tokens::ui(13.0)).bare()),
+                        "Caption text",
+                    )
+                };
+                app.auto.add(&format!("text.captions.{}.text", c.id.0), resp.rect, "Caption text");
+                if resp.has_focus() {
+                    ui.data_mut(|d| d.insert_temp(key, buf.clone()));
+                    if !selected {
+                        actions.push(("captions.select".into(), json!({"captions": [c.id.0]})));
+                    }
+                } else {
+                    ui.data_mut(|d| d.remove::<String>(key));
+                }
+                if resp.lost_focus() && buf != c.text {
+                    actions.push(("captions.setText".into(), json!({"caption": c.id.0, "text": buf})));
+                }
             });
             let row = fr.response.rect;
             if current == Some(c.id) {
-                ui.painter().rect_stroke(row, 3.0, Stroke::new(1.0, t.accent), StrokeKind::Inside);
+                ui.painter().rect_stroke(row, CARD_RADIUS, Stroke::new(1.5, t.accent), StrokeKind::Inside);
                 // the list follows the playhead: each caption it reaches is brought to the middle
                 // once, but never while a field is being edited
                 let follow = egui::Id::unique("caption-follow");
@@ -303,7 +298,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
             }
             app.auto.add(&format!("text.captions.{}.row", c.id.0), row, &c.text);
-            ui.add_space(2.0);
+            ui.add_space(CARD_GAP);
         }
         if shown == 0 {
             ui.label(
@@ -391,72 +386,58 @@ fn graphics(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let q = search.to_lowercase();
     // list
     let list = Rect::from_min_max(pos2(rect.min.x + 6.0, bar.max.y + 8.0), pos2(rect.max.x - 6.0, rect.max.y - 4.0));
-    ui.painter().rect_filled(list, 3.0, t.app_bg);
     let sel_clips = app.session.state.selection.clone();
     let sel_layers = app.session.state.graphic_layers.clone();
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(list.shrink(4.0)).id_salt("graphics-text-list"));
     crate::own::Area::vertical().auto_shrink([false, false]).id_salt("graphics-text-scroll").show(&mut child, |ui| {
         ui.set_width(list.width() - 12.0);
         let mut shown = 0;
-        for (n, g) in entries.iter().enumerate() {
+        for g in &entries {
             if !q.is_empty() && !g.text.to_lowercase().contains(&q) && !g.name.as_deref().unwrap_or("").to_lowercase().contains(&q) {
                 continue;
             }
             shown += 1;
             let key = format!("{}.{}", g.clip.0, g.layer);
             let selected = sel_clips.contains(&g.clip) && sel_layers.contains(&g.layer);
-            let fill = if selected {
-                t.row_selected
-            } else if n % 2 == 1 {
-                t.row_alt
-            } else {
-                Color32::TRANSPARENT
-            };
             let select = |actions: &mut Vec<(String, Value)>| {
                 actions.push(("timeline.select".into(), json!({"clips": [g.clip.0]})));
                 actions.push(("graphics.selectLayer".into(), json!({"clip": g.clip.0, "layers": [g.layer]})));
             };
-            let frame = egui::Frame::NONE.fill(fill).inner_margin(egui::Margin::symmetric(6, 4)).corner_radius(3.0);
-            let fr = frame.show(ui, |ui| {
-                ui.horizontal_top(|ui| {
-                    ui.vertical(|ui| {
-                        ui.set_width(92.0);
-                        let goto = ui.add(crate::own::Button::new(egui::RichText::new(tc(g.start)).font(Tokens::mono(11.0)).color(t.hot_text)).frame(false));
-                        app.auto.add(&format!("text.graphics.{key}.goto"), goto.rect, "Go to graphic");
-                        if goto.clicked() {
-                            actions.push(("playhead.set".into(), json!({"time": g.start.0})));
-                            select(&mut actions);
-                        }
-                        let label = match &g.name {
-                            Some(name) => format!("{} · {name}", g.track),
-                            None => g.track.clone(),
-                        };
-                        ui.label(egui::RichText::new(label).size(11.0).color(t.text_dim));
-                    });
-                    ui.vertical(|ui| {
-                        let tkey = egui::Id::unique(("gfx-text", g.clip.0, g.layer));
-                        let mut buf = ui.data(|d| d.get_temp::<String>(tkey)).unwrap_or_else(|| g.text.clone());
-                        let resp = crate::widgets::accessible_name(
-                            ui.add(crate::own::Field::lines(&mut buf, 1).id(tkey.with("te")).desired_width(ui.available_width()).font(Tokens::ui(12.5)).bare()),
-                            "Graphic text",
-                        );
-                        app.auto.add(&format!("text.graphics.{key}.text"), resp.rect, "Graphic text");
-                        if resp.has_focus() {
-                            ui.data_mut(|d| d.insert_temp(tkey, buf.clone()));
-                            if !selected {
-                                select(&mut actions);
-                            }
-                        } else {
-                            ui.data_mut(|d| d.remove::<String>(tkey));
-                        }
-                        if resp.lost_focus() && buf != g.text {
-                            actions.push(("graphics.set".into(), json!({"clip": g.clip.0, "layer": g.layer, "props": {"text": buf}, "time": g.at.0})));
-                        }
-                    });
+            let fr = card(&t, selected).show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    let goto = ui.add(crate::own::Button::new(egui::RichText::new(tc(g.start)).font(Tokens::mono(11.5)).color(t.text_dim)).frame(false));
+                    app.auto.add(&format!("text.graphics.{key}.goto"), goto.rect, "Go to graphic");
+                    if goto.clicked() {
+                        actions.push(("playhead.set".into(), json!({"time": g.start.0})));
+                        select(&mut actions);
+                    }
+                    let label = match &g.name {
+                        Some(name) => format!("{} · {name}", g.track),
+                        None => g.track.clone(),
+                    };
+                    ui.label(egui::RichText::new(label).size(11.0).color(t.text_dim));
                 });
+                let tkey = egui::Id::unique(("gfx-text", g.clip.0, g.layer));
+                let mut buf = ui.data(|d| d.get_temp::<String>(tkey)).unwrap_or_else(|| g.text.clone());
+                let resp = crate::widgets::accessible_name(
+                    ui.add(crate::own::Field::lines(&mut buf, 1).id(tkey.with("te")).desired_width(ui.available_width()).font(Tokens::ui(12.5)).bare()),
+                    "Graphic text",
+                );
+                app.auto.add(&format!("text.graphics.{key}.text"), resp.rect, "Graphic text");
+                if resp.has_focus() {
+                    ui.data_mut(|d| d.insert_temp(tkey, buf.clone()));
+                    if !selected {
+                        select(&mut actions);
+                    }
+                } else {
+                    ui.data_mut(|d| d.remove::<String>(tkey));
+                }
+                if resp.lost_focus() && buf != g.text {
+                    actions.push(("graphics.set".into(), json!({"clip": g.clip.0, "layer": g.layer, "props": {"text": buf}, "time": g.at.0})));
+                }
             });
             app.auto.add(&format!("text.graphics.{key}.row"), fr.response.rect, &g.text);
-            ui.add_space(2.0);
+            ui.add_space(CARD_GAP);
         }
         if shown == 0 {
             ui.label(
@@ -631,7 +612,6 @@ fn transcript(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 
     // ---- paragraphs of words
     let list = Rect::from_min_max(pos2(rect.min.x + 6.0, bar.max.y + 8.0), pos2(rect.max.x - 6.0, rect.max.y - 4.0));
-    ui.painter().rect_filled(list, 3.0, t.app_bg);
     let ph = app.session.playhead();
     let current = toma_edit::transcript::word_at(words, ph);
     let paras = &content.paragraphs;
@@ -743,24 +723,24 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
             actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "background": bg})));
         }
         ui.label(egui::RichText::new(tl!("Align")).size(11.0).color(app.tokens.text_dim));
-        for (a, icon_txt, name, tip) in [
-            (CaptionAlign::Left, "L", "left", tl!("Align left")),
-            (CaptionAlign::Center, "C", "center", tl!("Align center")),
-            (CaptionAlign::Right, "R", "right", tl!("Align right")),
+        for (a, icon, name, tip) in [
+            (CaptionAlign::Left, "align-left", "left", tl!("Align left")),
+            (CaptionAlign::Center, "align-center", "center", tl!("Align center")),
+            (CaptionAlign::Right, "align-right", "right", tl!("Align right")),
         ] {
-            let resp = ui.choice(st.align == a, icon_txt).on_hover_text(tip);
+            let resp = crate::panels::graphics::icon_button(ui, icon, tip, Some(st.align == a), &app.tokens);
             app.auto.add(&format!("text.captions.style.align.{name}"), resp.rect, name);
             if resp.clicked() {
                 actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "align": name})));
             }
         }
         ui.label(egui::RichText::new(tl!("Position")).size(11.0).color(app.tokens.text_dim));
-        for (a, name, tip) in [
-            (CaptionAnchor::Top, "top", tl!("Position: top")),
-            (CaptionAnchor::Middle, "middle", tl!("Position: middle")),
-            (CaptionAnchor::Bottom, "bottom", tl!("Position: bottom")),
+        for (a, icon, name, tip) in [
+            (CaptionAnchor::Top, "align-objects-top", "top", tl!("Position: top")),
+            (CaptionAnchor::Middle, "align-objects-middle", "middle", tl!("Position: middle")),
+            (CaptionAnchor::Bottom, "align-objects-bottom", "bottom", tl!("Position: bottom")),
         ] {
-            let resp = ui.choice(st.anchor == a, name[..1].to_uppercase()).on_hover_text(tip);
+            let resp = crate::panels::graphics::icon_button(ui, icon, tip, Some(st.anchor == a), &app.tokens);
             app.auto.add(&format!("text.captions.style.anchor.{name}"), resp.rect, name);
             if resp.clicked() {
                 actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "anchor": name})));

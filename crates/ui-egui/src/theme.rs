@@ -71,7 +71,6 @@ pub struct Tokens {
     pub field_bg: Color32,
     pub field_border: Color32,
     pub separator: Color32,
-    pub row_alt: Color32,
     pub row_selected: Color32,
     /// Scrubby (hot-text) numeric value colour.
     pub hot_text: Color32,
@@ -81,11 +80,7 @@ pub struct Tokens {
     pub clip_bar_bg: Color32,
     /// Raised audio control surfaces, such as mixer channel strips.
     pub control_surface: Color32,
-    /// Recessed audio control tracks and panner wells.
-    pub control_well: Color32,
     pub control_border: Color32,
-    pub control_handle_bg: Color32,
-    pub control_handle: Color32,
     pub control_handle_dim: Color32,
     /// Data-plot surfaces (keyframe, EQ and dynamics graphs), distinct from media canvases.
     pub plot_bg: Color32,
@@ -93,13 +88,8 @@ pub struct Tokens {
     pub plot_axis: Color32,
     pub plot_handle: Color32,
     pub plot_handle_dim: Color32,
-    /// Meter wells and the separate loudness readout surface.
-    pub meter_bg: Color32,
+    /// The ground of the loudness readout.
     pub meter_readout_bg: Color32,
-    pub meter_clip_off: Color32,
-    pub panner_bg: Color32,
-    pub panner_border: Color32,
-    pub panner_speaker: Color32,
     pub fader_knob: Color32,
     pub eq_track: Color32,
     pub eq_tick: Color32,
@@ -173,28 +163,19 @@ impl Tokens {
             field_bg: Color32::from_rgb(0x0e, 0x0e, 0x0e),
             field_border: Color32::from_rgb(0x30, 0x30, 0x30),
             separator: Color32::from_rgb(0x30, 0x30, 0x30),
-            row_alt: Color32::from_rgb(0x21, 0x21, 0x21),
             row_selected: Color32::from_rgb(0x33, 0x33, 0x33),
             hot_text: Color32::from_rgb(0x40, 0x96, 0xf3),
             pill_active_bg: Color32::from_rgb(0x3a, 0x3a, 0x3a),
             clip_bar_bg: Color32::from_rgb(58, 58, 70),
             control_surface: Color32::from_rgb(0x24, 0x24, 0x24),
-            control_well: Color32::from_rgb(0x10, 0x10, 0x10),
             control_border: Color32::from_rgb(0x50, 0x50, 0x50),
-            control_handle_bg: Color32::from_rgb(0x2a, 0x2a, 0x2a),
-            control_handle: Color32::from_rgb(0xe0, 0xe0, 0xe0),
             control_handle_dim: Color32::from_rgb(0xb0, 0xb0, 0xb0),
             plot_bg: Color32::from_rgb(0x18, 0x18, 0x18),
             plot_grid: Color32::from_rgb(0x2c, 0x2c, 0x2c),
             plot_axis: Color32::from_rgb(0x44, 0x44, 0x44),
             plot_handle: Color32::from_rgb(0xe0, 0xe0, 0xe0),
             plot_handle_dim: Color32::from_rgb(0x90, 0x90, 0x90),
-            meter_bg: Color32::BLACK,
             meter_readout_bg: Color32::from_rgb(0x14, 0x14, 0x14),
-            meter_clip_off: Color32::from_rgb(0x30, 0x30, 0x30),
-            panner_bg: Color32::from_gray(22),
-            panner_border: Color32::from_gray(96),
-            panner_speaker: Color32::from_gray(144),
             fader_knob: Color32::from_gray(90),
             eq_track: Color32::from_gray(48),
             eq_tick: Color32::from_gray(96),
@@ -255,7 +236,6 @@ impl Tokens {
                 tl_header_bg: Color32::from_rgb(0x32, 0x32, 0x32),
                 tl_ruler_bg: Color32::from_rgb(0x32, 0x32, 0x32),
                 monitor_bg: Color32::from_rgb(0x32, 0x32, 0x32),
-                row_alt: Color32::from_rgb(50, 50, 50),
                 hover: Color32::from_rgb(64, 64, 64),
                 ..dark
             },
@@ -275,27 +255,18 @@ impl Tokens {
                 field_bg: Color32::from_rgb(250, 250, 250),
                 field_border: Color32::from_rgb(170, 170, 170),
                 separator: Color32::from_rgb(200, 200, 200),
-                row_alt: Color32::from_rgb(224, 224, 224),
                 row_selected: Color32::from_rgb(170, 200, 240),
                 pill_active_bg: Color32::from_rgb(196, 196, 196),
                 clip_bar_bg: Color32::from_rgb(190, 203, 224),
                 control_surface: Color32::from_rgb(218, 218, 218),
-                control_well: Color32::from_rgb(196, 196, 196),
                 control_border: Color32::from_rgb(150, 150, 150),
-                control_handle_bg: Color32::from_rgb(205, 205, 205),
-                control_handle: Color32::from_rgb(50, 50, 50),
                 control_handle_dim: Color32::from_rgb(85, 85, 85),
                 plot_bg: Color32::from_rgb(245, 245, 245),
                 plot_grid: Color32::from_rgb(210, 210, 210),
                 plot_axis: Color32::from_rgb(170, 170, 170),
                 plot_handle: Color32::from_rgb(50, 50, 50),
                 plot_handle_dim: Color32::from_rgb(100, 100, 100),
-                meter_bg: Color32::from_rgb(205, 205, 205),
                 meter_readout_bg: Color32::from_rgb(218, 218, 218),
-                meter_clip_off: Color32::from_rgb(155, 155, 155),
-                panner_bg: Color32::from_gray(196),
-                panner_border: Color32::from_gray(150),
-                panner_speaker: Color32::from_gray(100),
                 fader_knob: Color32::from_gray(140),
                 eq_track: Color32::from_gray(196),
                 eq_tick: Color32::from_gray(150),
@@ -378,7 +349,6 @@ impl Tokens {
             tl_ruler_bg: island,
             monitor_bg: island,
             // a light island takes a light well for the meters, not a grey slab
-            meter_bg: if self.kind == ThemeKind::Light { c(p.control_bg) } else { self.meter_bg },
             playhead: c(p.accent_default),
             timecode: c(p.accent_text),
             track_target: c(p.accent_pressed),
@@ -603,7 +573,7 @@ pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
     v.panel_fill = t.panel_bg;
     v.window_fill = t.panel_bg;
     v.extreme_bg_color = t.field_bg;
-    v.faint_bg_color = t.row_alt;
+    v.faint_bg_color = t.field_bg;
     v.override_text_color = Some(t.text);
     v.selection.bg_fill = t.row_selected;
     v.selection.stroke = Stroke::new(1.0, t.text);
@@ -687,18 +657,14 @@ mod tests {
             ("active pill", dark.pill_active_bg, light.pill_active_bg),
             ("clip bar", dark.clip_bar_bg, light.clip_bar_bg),
             ("control surface", dark.control_surface, light.control_surface),
-            ("control well", dark.control_well, light.control_well),
             ("plot", dark.plot_bg, light.plot_bg),
             ("keyframe plot", dark.keyframe_plot_bg, light.keyframe_plot_bg),
-            ("panner", dark.panner_bg, light.panner_bg),
             ("caption lane", dark.caption_track_bg, light.caption_track_bg),
             ("active toggle", dark.pressed, light.pressed),
-            ("meter", dark.meter_bg, light.meter_bg),
             ("meter readout", dark.meter_readout_bg, light.meter_readout_bg),
         ] {
             assert!(luminance(light_surface) > luminance(dark_surface), "{name} did not adapt to Light");
         }
-        assert!(luminance(light.control_handle) < luminance(light.control_handle_bg));
         assert!(luminance(light.plot_handle) < luminance(light.plot_bg));
         assert!(luminance(light.icon_active) < luminance(light.pressed));
         assert_eq!(Tokens::for_kind(ThemeKind::Medium).plot_bg, dark.plot_bg, "Medium keeps the established dark plot treatment");
@@ -713,9 +679,6 @@ mod tests {
             assert_eq!(t.pill_active_bg, t.pressed);
             assert_eq!(t.clip_bar_bg, Color32::from_rgb(58, 58, 70));
             assert_eq!(t.control_surface, Color32::from_gray(0x24));
-            assert_eq!(t.control_well, Color32::from_gray(0x10));
-            assert_eq!(t.control_handle, Color32::from_gray(0xe0));
-            assert_eq!(t.meter_bg, Color32::BLACK);
             assert_eq!(t.plot_bg, Color32::from_gray(0x18));
             assert_eq!(t.plot_grid, Color32::from_gray(0x2c));
             assert_eq!(t.keyframe_plot_bg, Color32::from_gray(0x19));
