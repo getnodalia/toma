@@ -186,7 +186,7 @@ fn depth_dropdown_is_format_aware_and_existing_files_require_confirmation() {
 }
 
 #[test]
-fn white_header_moves_both_dialogs_and_controls_still_work() {
+fn the_title_moves_both_dialogs_and_controls_still_work() {
     for monitor in ["source", "program"] {
         let mut h = harness();
         click(&mut h, &format!("{monitor}.transport.exportFrame"));

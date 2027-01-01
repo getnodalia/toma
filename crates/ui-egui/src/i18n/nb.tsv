@@ -3876,3 +3876,56 @@
 	Still Images	Stillbilder
 	Projects and Interchange	Prosjekter og utvekslingsfiler
 	Caption	Undertekst
+	Move Up	Opp
+	Move Down	Ned
+	Retry	Prøv igjen
+	Undock Panel Group	Løsne panelgruppe
+	Close Panel Group	Lukk panelgruppe
+	Refreshed {n} media item(s) changed on disk	Oppdaterte medieelementer som er endret på disken: {n}
+	Source audio stopped responding: playing without sound	Kildelyden svarer ikke: spiller av uten lyd
+	Source audio failed: {e}	Kildelyden mislyktes: {e}
+	no clips selected	Ingen klipp valgt
+	select a clip	Velg et klipp
+	select a clip with audio	Velg et klipp med lyd
+	select clips in the Project panel	Velg klipp i prosjektpanelet
+	select a clip in the Project panel	Velg et klipp i prosjektpanelet
+	no clip in the Source monitor	Ingen klipp i kildemonitoren
+	no multi-camera clip at the playhead	Ingen flerkameraklipp ved avspillingshodet
+	nothing selected	Ingenting valgt
+	nothing to undo	Ingenting å angre
+	nothing to redo	Ingenting å gjøre om
+	clipboard is empty	Utklippstavlen er tom
+	mark an In and an Out point first	Marker et innpunkt og et utpunkt først
+	mark an In or Out point first	Marker et innpunkt eller utpunkt først
+	no edit points selected	Ingen redigeringspunkter valgt
+	there are no guides to save	Ingen hjelpelinjer å lagre
+	the sequence is empty	Sekvensen er tom
+	no active sequence	Ingen aktiv sekvens
+	no clip at the playhead	Ingen klipp ved avspillingshodet
+	no matches	Ingen treff
+	there are no captions	Det finnes ingen undertekster
+	the sequence has no caption track	Sekvensen har ikke noe undertekstspor
+	select a graphic clip	Velg et grafikklipp
+	no targeted tracks	Ingen målspor
+	copy a clip first	Kopier et klipp først
+	select an offline clip	Velg et frakoblet klipp
+	there are no through edits to join	Ingen gjennomgående redigeringer å slå sammen
+	select clips in the Project panel or the Timeline	Velg klipp i prosjektpanelet eller på tidslinjen
+	no clip under the playhead	Ingen klipp under avspillingshodet
+	a preset needs a name	Forhåndsinnstillingen må ha et navn
+	the project has not been saved yet	Prosjektet er ikke lagret ennå
+	the clip's media is offline	Mediet til klippet er frakoblet
+	no tracks to delete	Ingen spor å slette
+	there are no render files	Det finnes ingen gjengivelsesfiler
+	select clips or edit points	Velg klipp eller redigeringspunkter
+	no transition could be applied to the selection	Ingen overgang kunne brukes på utvalget
+	the history is empty	Historikken er tom
+	the frame is still loading; export it again in a moment	Bildet lastes fortsatt; eksporter det på nytt om et øyeblikk
+	save the project first: extracted audio is written next to it	Lagre prosjektet først: uthentet lyd skrives ved siden av det
+	cancelled	Avbrutt
+	select a clip with a media file	Velg et klipp med en mediefil
+	select a nested sequence clip	Velg et klipp med nestet sekvens
+	use Find… first	Bruk Finn … først
+	Operating system	Operativsystem
+	GPU acceleration	GPU-akselerasjon
+	{n} hardware threads	{n} maskinvaretråder

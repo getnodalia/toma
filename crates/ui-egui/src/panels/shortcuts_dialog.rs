@@ -149,24 +149,8 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let screen = ctx.content_rect();
     let size = dialog_size(screen.size());
     let mut close: Option<bool> = None; // Some(true) = OK, Some(false) = Cancel
-    let mut open = true;
-    egui::Window::new(tl!("Keyboard Shortcuts"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .open(&mut { open })
-        .id(egui::Id::unique("Keyboard Shortcuts"))
-        .id(egui::Id::unique("keyboard-shortcuts"))
-        .collapsible(false)
-        .resizable(false)
-        .fixed_size(size)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .frame(egui::Frame::window(&ctx.global_style()).fill(t.panel_bg).inner_margin(14.0))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Keyboard Shortcuts")) {
-                open = false;
-            }
-            ui.set_width(size.x);
+    let closed =
+        crate::own::Dialog::new(egui::Id::unique("keyboard-shortcuts"), tl!("Keyboard Shortcuts")).width(size.x).height(size.y - 36.0).show(ctx, t, |ui| {
             header(app, ui, &t);
             ui.add_space(8.0);
             let kb_h = keyboard_height(size);
@@ -189,7 +173,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             ui.add_space(6.0);
             close = footer(app, ui, &t);
         });
-    if !open {
+    if closed {
         close = Some(false);
     }
     match close {

@@ -410,43 +410,40 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if show_hide {
         let mut open = true;
         let mut close = false;
-        egui::Window::new(tl!("Show/Hide Tracks"))
-            .title_bar(false)
-            .open(&mut { open })
-            .id(egui::Id::unique("mixer-show-hide"))
-            .collapsible(false)
-            .resizable(false)
-            .show(ui.ctx(), |ui| {
-                if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Show/Hide Tracks")) {
-                    open = false;
-                }
-                for id in seq.audio_tracks.iter().chain(&seq.submix_tracks).map(|t| t.id) {
-                    let label = strip_label(seq, id);
-                    let name = seq.mix_track(id).map(|t| t.name.clone()).unwrap_or_default();
-                    let mut shown = !app.ui.mixer_hidden.contains(&id.0);
-                    let r = ui.check(&mut shown, format!("{label}  {name}"));
-                    app.auto.add(&format!("mixer.showHide.{label}"), r.rect, &format!("Show {label}"));
-                    if r.changed() {
-                        if shown {
-                            app.ui.mixer_hidden.retain(|h| *h != id.0);
-                        } else if !app.ui.mixer_hidden.contains(&id.0) {
-                            app.ui.mixer_hidden.push(id.0);
-                        }
+        let closed = crate::own::Dialog::new(egui::Id::unique("mixer-show-hide"), tl!("Show/Hide Tracks")).show(ui.ctx(), app.tokens, |ui| {
+            for id in seq.audio_tracks.iter().chain(&seq.submix_tracks).map(|t| t.id) {
+                let label = strip_label(seq, id);
+                let name = seq.mix_track(id).map(|t| t.name.clone()).unwrap_or_default();
+                let mut shown = !app.ui.mixer_hidden.contains(&id.0);
+                let r = ui.check(&mut shown, format!("{label}  {name}"));
+                app.auto.add(&format!("mixer.showHide.{label}"), r.rect, &format!("Show {label}"));
+                if r.changed() {
+                    if shown {
+                        app.ui.mixer_hidden.retain(|h| *h != id.0);
+                    } else if !app.ui.mixer_hidden.contains(&id.0) {
+                        app.ui.mixer_hidden.push(id.0);
                     }
                 }
-                ui.horizontal(|ui| {
-                    let r = ui.press(tl!("Show All"));
-                    app.auto.add("mixer.showHide.all", r.rect, "Show All");
-                    if r.clicked() {
-                        app.ui.mixer_hidden.clear();
-                    }
-                    let r = ui.press(tl!("OK"));
-                    app.auto.add("mixer.showHide.ok", r.rect, "OK");
-                    if r.clicked() {
-                        close = true;
-                    }
-                });
-            });
+            }
+            ui.add_space(6.0);
+            let mut all = None;
+            let ok = crate::widgets::dialog_buttons_beside(
+                ui,
+                |ui| all = Some(ui.press(tl!("Show All"))),
+                |ui| ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens)),
+            );
+            if let Some(r) = all {
+                app.auto.add("mixer.showHide.all", r.rect, "Show All");
+                if r.clicked() {
+                    app.ui.mixer_hidden.clear();
+                }
+            }
+            app.auto.add("mixer.showHide.ok", ok.rect, "OK");
+            close = ok.clicked();
+        });
+        if closed {
+            open = false;
+        }
         show_hide = open && !close;
     }
     ui.data_mut(|d| d.insert_temp(show_hide_id, show_hide));

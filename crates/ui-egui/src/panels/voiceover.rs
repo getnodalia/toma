@@ -13,7 +13,6 @@
 
 use crate::own::Controls as _;
 use crate::own::Spot;
-use crate::widgets::CenteredDialog as _;
 use egui::{Align2, Color32, Rect, RichText, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_engine::voiceover::VoiceOverPrefs;
@@ -248,10 +247,7 @@ fn settings_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     let mut discard = false;
     // the title is translated; the window keeps one id whatever the interface language
     let id = egui::Id::unique("voiceover-settings");
-    egui::Window::new(tl!("Voice-Over Record Settings")).title_bar(false).id(id).collapsible(false).resizable(false).centered(ctx).show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Voice-Over Record Settings")) {
-            close = true;
-        }
+    let closed = crate::own::Dialog::new(id, tl!("Voice-Over Record Settings")).show(ctx, app.tokens, |ui| {
         egui::Grid::new("voiceover-grid").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
             ui.label(tl!("Name:"));
             let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.prefs.name).desired_width(220.0)), "Name");
@@ -315,7 +311,7 @@ fn settings_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 .small(),
         );
         ui.add_space(8.0);
-        ui.horizontal(|ui| {
+        crate::widgets::dialog_buttons(ui, |ui| {
             if app.session.voiceover.recording() {
                 let r = ui.press(tl!("Discard take"));
                 elems.push(("voiceover.discard".into(), r.rect, "Discard the active take".into()));
@@ -335,6 +331,9 @@ fn settings_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             }
         });
     });
+    if closed {
+        close = true;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }
@@ -349,9 +348,6 @@ fn settings_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             }
             Err(error) => app.ui.status = error.to_string(),
         }
-    }
-    if crate::widgets::escape_closes(ctx) {
-        close = true;
     }
     if apply {
         let v = &d.prefs;

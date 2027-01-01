@@ -6,10 +6,9 @@
 //! `revert.yes`, `revert.no`; `overwrite.replace`, `overwrite.cancel`.
 
 use crate::own::Controls as _;
-use egui::{Color32, CornerRadius, Frame, Margin, RichText, Stroke, Ui, vec2};
+use egui::{RichText, Ui};
 use serde_json::json;
 
-use crate::theme::Tokens;
 use crate::{Dialog, TomaApp};
 
 /// Dialog-local state.
@@ -18,15 +17,8 @@ pub struct FileDialogState {
     pub recovery_choice: usize,
 }
 
-pub(crate) fn modal_frame(t: &Tokens) -> Frame {
-    Frame::new().fill(t.panel_bg).stroke(Stroke::new(1.0, t.separator)).corner_radius(CornerRadius::same(10)).inner_margin(Margin::same(0))
-}
-
 pub(crate) fn button(app: &mut TomaApp, ui: &mut Ui, id: &str, label: &str, primary: bool) -> bool {
-    let t = app.tokens;
-    let text = RichText::new(label).size(13.0).color(if primary { Color32::WHITE } else { t.text });
-    let b = crate::own::Button::new(text).min_size(vec2(88.0, 30.0)).corner_radius(15.0);
-    let b = if primary { b.fill(t.accent) } else { b };
+    let b = if primary { crate::widgets::primary_button(label, &app.tokens) } else { crate::own::Button::new(label) };
     let r = ui.add(b).on_hover_cursor(egui::CursorIcon::PointingHand);
     app.auto.add(id, r.rect, label);
     r.clicked()
@@ -41,96 +33,82 @@ pub fn show_recovery(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     }
     let mut choice = app.file_dialogs.recovery_choice.min(items.len() - 1);
     let mut open = true;
-    egui::Modal::new(egui::Id::unique("recovery-modal")).frame(modal_frame(&t)).show(ctx, |ui| {
-        ui.set_width(520.0);
-        Frame::new().inner_margin(Margin { left: 28, right: 28, top: 24, bottom: 20 }).show(ui, |ui| {
-            ui.label(RichText::new(tl!("Recover Unsaved Changes")).size(18.0).strong().color(t.text));
-            ui.add_space(6.0);
-            ui.separator();
-            ui.add_space(6.0);
-            let c = &items[choice];
-            let name = c["projectName"].as_str().unwrap_or(tl!("Untitled"));
-            let when = c["savedAt"].as_str().unwrap_or("");
-            let why = if c["cleanExit"].as_bool() == Some(true) {
-                tlf!("Toma was closed while “{name}” had unsaved changes.", name)
-            } else {
-                tlf!("Toma quit unexpectedly while “{name}” had unsaved changes.", name)
-            };
-            ui.label(RichText::new(why).size(13.5).color(t.text));
-            ui.add_space(4.0);
-            ui.label(RichText::new(tlf!("Recover unsaved changes from {when}?", when)).size(13.5).color(t.text));
-            if let Some(p) = c["projectPath"].as_str() {
-                ui.label(RichText::new(p).size(11.5).color(t.text_dim));
-            } else {
-                ui.label(RichText::new(tl!("The project had not been saved yet.")).size(11.5).color(t.text_dim));
-            }
-            if items.len() > 1 {
-                ui.add_space(8.0);
-                ui.label(RichText::new(tlf!("{n} sessions have unsaved changes:", n = items.len())).size(12.0).color(t.text_dim));
-                for (i, it) in items.iter().enumerate() {
-                    let label = format!("{} — {}", it["projectName"].as_str().unwrap_or(tl!("Untitled")), it["savedAt"].as_str().unwrap_or(""));
-                    let r = ui.mark(choice == i, RichText::new(&label).size(12.5));
-                    app.auto.add(&format!("recovery.item.{i}"), r.rect, &label);
-                    if r.clicked() {
-                        choice = i;
-                    }
+    let later = crate::own::Dialog::new(egui::Id::unique("recovery-modal"), tl!("Recover Unsaved Changes")).width(464.0).over().show(ctx, t, |ui| {
+        let c = &items[choice];
+        let name = c["projectName"].as_str().unwrap_or(tl!("Untitled"));
+        let when = c["savedAt"].as_str().unwrap_or("");
+        let why = if c["cleanExit"].as_bool() == Some(true) {
+            tlf!("Toma was closed while “{name}” had unsaved changes.", name)
+        } else {
+            tlf!("Toma quit unexpectedly while “{name}” had unsaved changes.", name)
+        };
+        ui.label(RichText::new(why).size(13.5).color(t.text));
+        ui.add_space(4.0);
+        ui.label(RichText::new(tlf!("Recover unsaved changes from {when}?", when)).size(13.5).color(t.text));
+        if let Some(p) = c["projectPath"].as_str() {
+            ui.label(RichText::new(p).size(11.5).color(t.text_dim));
+        } else {
+            ui.label(RichText::new(tl!("The project had not been saved yet.")).size(11.5).color(t.text_dim));
+        }
+        if items.len() > 1 {
+            ui.add_space(8.0);
+            ui.label(RichText::new(tlf!("{n} sessions have unsaved changes:", n = items.len())).size(12.0).color(t.text_dim));
+            for (i, it) in items.iter().enumerate() {
+                let label = format!("{} — {}", it["projectName"].as_str().unwrap_or(tl!("Untitled")), it["savedAt"].as_str().unwrap_or(""));
+                let r = ui.mark(choice == i, RichText::new(&label).size(12.5));
+                app.auto.add(&format!("recovery.item.{i}"), r.rect, &label);
+                if r.clicked() {
+                    choice = i;
                 }
             }
-            ui.add_space(18.0);
-            let id = items[choice]["id"].as_str().unwrap_or("").to_string();
-            ui.horizontal(|ui| {
-                if button(app, ui, "recovery.discard", tl!("Discard"), false) {
-                    if let Err(e) = app.session.execute("file.discardRecovery", json!({ "id": id })) {
-                        app.ui.status = e.to_string();
-                    }
-                    choice = 0;
+        }
+        ui.add_space(18.0);
+        let id = items[choice]["id"].as_str().unwrap_or("").to_string();
+        ui.horizontal(|ui| {
+            crate::widgets::dialog_button_spacing(ui);
+            if button(app, ui, "recovery.discard", tl!("Discard"), false) {
+                if let Err(e) = app.session.execute("file.discardRecovery", json!({ "id": id })) {
+                    app.ui.status = e.to_string();
                 }
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if button(app, ui, "recovery.recover", tl!("Recover"), true) {
-                        match app.session.execute("file.recover", json!({ "id": id })) {
-                            Ok(_) => open = false,
-                            Err(e) => app.ui.status = e.to_string(),
-                        }
+                choice = 0;
+            }
+            crate::widgets::dialog_buttons(ui, |ui| {
+                if button(app, ui, "recovery.later", tl!("Not Now"), false) {
+                    open = false;
+                }
+                if button(app, ui, "recovery.recover", tl!("Recover"), true) {
+                    match app.session.execute("file.recover", json!({ "id": id })) {
+                        Ok(_) => open = false,
+                        Err(e) => app.ui.status = e.to_string(),
                     }
-                    if button(app, ui, "recovery.later", tl!("Not Now"), false) {
-                        open = false;
-                    }
-                });
+                }
             });
         });
     });
     app.file_dialogs.recovery_choice = choice;
-    open && !app.session.recovery_candidates().is_empty()
+    open && !later && !app.session.recovery_candidates().is_empty()
 }
 
 pub fn show_revert(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let t = app.tokens;
     let file = app.session.path.as_deref().and_then(|p| std::path::Path::new(p).file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let mut open = true;
-    let r = egui::Modal::new(egui::Id::unique("revert-modal")).frame(modal_frame(&t)).show(ctx, |ui| {
-        ui.set_width(460.0);
-        Frame::new().inner_margin(Margin { left: 28, right: 28, top: 24, bottom: 20 }).show(ui, |ui| {
-            ui.label(RichText::new(tl!("Revert")).size(18.0).strong().color(t.text));
-            ui.add_space(6.0);
-            ui.separator();
-            ui.add_space(6.0);
-            ui.label(RichText::new(tlf!("Are you sure you want to discard your changes to '{file}'?", file)).size(13.5).color(t.text));
-            ui.add_space(18.0);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if button(app, ui, "revert.yes", tl!("Yes"), true) {
-                    if let Err(e) = app.session.execute("file.revert", json!({})) {
-                        app.ui.status = e.to_string();
-                    }
-                    open = false;
+    let left = crate::own::Dialog::new(egui::Id::unique("revert-modal"), tl!("Revert")).width(404.0).over().show(ctx, t, |ui| {
+        ui.label(RichText::new(tlf!("Are you sure you want to discard your changes to '{file}'?", file)).size(13.5).color(t.text));
+        ui.add_space(18.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            if button(app, ui, "revert.no", tl!("No"), false) {
+                open = false;
+            }
+            if button(app, ui, "revert.yes", tl!("Yes"), true) {
+                if let Err(e) = app.session.execute("file.revert", json!({})) {
+                    app.ui.status = e.to_string();
                 }
-                if button(app, ui, "revert.no", tl!("No"), false) {
-                    open = false;
-                }
-            });
+                open = false;
+            }
         });
     });
-    // (the modal's own close also fires on Escape: not while a drag is being cancelled, #580)
-    open && (!r.should_close() || ctx.input(|i| i.pointer.any_down()))
+    open && !left
 }
 
 /// "“cut.tom” already exists in “edits”. Do you want to replace it?" for a save dialog's answer
@@ -142,27 +120,19 @@ pub fn show_overwrite(app: &mut TomaApp, ctx: &egui::Context) {
     let file = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let folder = path.parent().and_then(|d| d.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let mut answer = None;
-    let r = egui::Modal::new(egui::Id::unique("overwrite-modal")).frame(modal_frame(&t)).show(ctx, |ui| {
-        ui.set_width(460.0);
-        Frame::new().inner_margin(Margin { left: 28, right: 28, top: 24, bottom: 20 }).show(ui, |ui| {
-            ui.label(RichText::new(tl!("Replace File")).size(18.0).strong().color(t.text));
-            ui.add_space(6.0);
-            ui.separator();
-            ui.add_space(6.0);
-            ui.label(RichText::new(tlf!("“{file}” already exists in “{folder}”. Do you want to replace it?", file, folder)).size(13.5).color(t.text));
-            ui.add_space(18.0);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if button(app, ui, "overwrite.replace", tl!("Replace"), true) {
-                    answer = Some(true);
-                }
-                if button(app, ui, "overwrite.cancel", tl!("Cancel"), false) {
-                    answer = Some(false);
-                }
-            });
+    let left = crate::own::Dialog::new(egui::Id::unique("overwrite-modal"), tl!("Replace File")).width(404.0).over().show(ctx, t, |ui| {
+        ui.label(RichText::new(tlf!("“{file}” already exists in “{folder}”. Do you want to replace it?", file, folder)).size(13.5).color(t.text));
+        ui.add_space(18.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            if button(app, ui, "overwrite.cancel", tl!("Cancel"), false) {
+                answer = Some(false);
+            }
+            if button(app, ui, "overwrite.replace", tl!("Replace"), true) {
+                answer = Some(true);
+            }
         });
     });
-    // (the modal's own close also fires on Escape: not while a drag is being cancelled, #580)
-    if answer.is_none() && r.should_close() && !ctx.input(|i| i.pointer.any_down()) {
+    if answer.is_none() && left {
         answer = Some(false);
     }
     if let Some(replace) = answer {

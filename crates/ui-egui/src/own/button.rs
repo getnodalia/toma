@@ -45,6 +45,13 @@ impl Button {
         Self { ground: (chosen, true), ..Self::new(name).selected(chosen) }
     }
 
+    /// One of the pages of a dialog, the shown one inverted like the screens of the header.
+    pub fn tab(t: &crate::theme::Tokens, shown: bool, name: impl Into<String>) -> Self {
+        let name = egui::RichText::new(name);
+        let tab = if shown { Self::choice(true, name.color(t.panel_bg)).fill(t.text) } else { Self::choice(false, name) };
+        tab.corner_radius(14.0).min_size(vec2(0.0, 28.0))
+    }
+
     pub fn selected(mut self, chosen: bool) -> Self {
         self.chosen = Some(chosen);
         self

@@ -997,3 +997,21 @@ fn display_guard_catches_retired_marks_without_banning_descriptive_terms() {
         assert_eq!(retired_feature_label(label), None, "{label}");
     }
 }
+
+#[test]
+fn what_the_engine_says_is_told_to_a_person() {
+    let before = current();
+    for (lang, message, told) in [
+        (Language::Es, "no clips selected", "No hay clips seleccionados"),
+        (Language::Es, "command `clip.nest` is not available right now: nothing selected", "No hay nada seleccionado"),
+        (Language::Es, "invalid parameters for `view.guides.save`: there are no guides to save", "No hay guías que guardar"),
+        (Language::En, "command `clip.nest` is not available right now: no clips selected", "No clips selected"),
+        (Language::En, "no such thing", "No such thing"),
+        (Language::En, "clip.mov: not found", "clip.mov: not found"),
+        (Language::En, "", ""),
+    ] {
+        set_current(lang);
+        assert_eq!(said(message), told, "{lang:?}");
+    }
+    set_current(before);
+}

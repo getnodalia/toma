@@ -579,40 +579,28 @@ pub fn duration_dialog(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let (rate, drop_frame) = (seq.settings.frame_rate.sane(), seq.settings.drop_frame);
     let (mut keep, mut apply) = (true, false);
     let mut elems: Elems = Vec::new();
-    egui::Window::new(tl!("Set Transition Duration"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .collapsible(false)
-        .resizable(false)
-        .default_width(260.0)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Set Transition Duration")) {
-                keep = false;
-            }
+    let closed =
+        crate::own::Dialog::new(egui::Id::unique(tl!("Set Transition Duration")), tl!("Set Transition Duration")).width(260.0).show(ctx, app.tokens, |ui| {
             ui.horizontal(|ui| {
                 ui.label(tl!("Duration:"));
                 let r = duration_field(ui, &mut d.frames, max_frames, rate, drop_frame);
                 elems.push(("transitionDuration.value".into(), r.rect, timecode(d.frames as f64, rate, drop_frame)));
             });
             ui.add_space(8.0);
-            // one row high: a right-to-left layout would otherwise take the window's whole height
-            let row = egui::vec2(ui.available_width().max(220.0), ui.spacing().interact_size.y);
-            ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
-                apply |= o.clicked();
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let c = ui.press(tl!("Cancel"));
                 elems.push(("transitionDuration.cancel".into(), c.rect, "Cancel".into()));
                 keep &= !c.clicked();
+                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+                elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
+                apply |= o.clicked();
             });
         });
+    if closed {
+        keep = false;
+    }
     for (eid, r, l) in elems {
         app.auto.add(&eid, r, &l);
-    }
-    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-        keep = false;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::Enter)) && !ctx.egui_wants_keyboard_input() {
         apply = true;

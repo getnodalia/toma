@@ -3901,3 +3901,56 @@
 	Still Images	Statické obrázky
 	Projects and Interchange	Projekty a výměnné soubory
 	Caption	Titulek
+	Move Up	Nahoru
+	Move Down	Dolů
+	Retry	Zkusit znovu
+	Undock Panel Group	Uvolnit skupinu panelů
+	Close Panel Group	Zavřít skupinu panelů
+	Refreshed {n} media item(s) changed on disk	Obnovené mediální položky změněné na disku: {n}
+	Source audio stopped responding: playing without sound	Zvuk zdroje přestal odpovídat: přehrává se bez zvuku
+	Source audio failed: {e}	Zvuk zdroje selhal: {e}
+	no clips selected	Nejsou vybrány žádné klipy
+	select a clip	Vyberte klip
+	select a clip with audio	Vyberte klip se zvukem
+	select clips in the Project panel	Vyberte klipy v panelu Projekt
+	select a clip in the Project panel	Vyberte klip v panelu Projekt
+	no clip in the Source monitor	Ve zdrojovém monitoru není žádný klip
+	no multi-camera clip at the playhead	Na pozici přehrávací hlavy není klip z více kamer
+	nothing selected	Nic není vybráno
+	nothing to undo	Není co vrátit zpět
+	nothing to redo	Není co opakovat
+	clipboard is empty	Schránka je prázdná
+	mark an In and an Out point first	Nejprve označte vstupní a výstupní bod
+	mark an In or Out point first	Nejprve označte vstupní nebo výstupní bod
+	no edit points selected	Nejsou vybrány žádné body střihu
+	there are no guides to save	Žádná vodítka k uložení
+	the sequence is empty	Sekvence je prázdná
+	no active sequence	Žádná aktivní sekvence
+	no clip at the playhead	Na pozici přehrávací hlavy není žádný klip
+	no matches	Žádné výsledky
+	there are no captions	Nejsou zde žádné titulky
+	the sequence has no caption track	Sekvence nemá stopu titulků
+	select a graphic clip	Vyberte grafický klip
+	no targeted tracks	Žádné cílové stopy
+	copy a clip first	Nejprve zkopírujte klip
+	select an offline clip	Vyberte klip offline
+	there are no through edits to join	Žádné střihy bez změny záběru ke spojení
+	select clips in the Project panel or the Timeline	Vyberte klipy v panelu Projekt nebo na časové ose
+	no clip under the playhead	Pod přehrávací hlavou není žádný klip
+	a preset needs a name	Předvolba musí mít název
+	the project has not been saved yet	Projekt ještě nebyl uložen
+	the clip's media is offline	Médium klipu je offline
+	no tracks to delete	Žádné stopy k odstranění
+	there are no render files	Nejsou zde žádné soubory renderu
+	select clips or edit points	Vyberte klipy nebo body střihu
+	no transition could be applied to the selection	Na výběr nešlo použít žádný přechod
+	the history is empty	Historie je prázdná
+	the frame is still loading; export it again in a moment	Snímek se ještě načítá; za chvíli ho exportujte znovu
+	save the project first: extracted audio is written next to it	Nejprve uložte projekt: extrahovaný zvuk se zapisuje vedle něj
+	cancelled	Zrušeno
+	select a clip with a media file	Vyberte klip s mediálním souborem
+	select a nested sequence clip	Vyberte klip vnořené sekvence
+	use Find… first	Nejprve použijte „Najít…“
+	Operating system	Operační systém
+	GPU acceleration	Akcelerace GPU
+	{n} hardware threads	Hardwarová vlákna: {n}

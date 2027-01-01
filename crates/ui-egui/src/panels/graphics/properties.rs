@@ -796,14 +796,11 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
     let Some(mut d) = app.ui.text_props_dialog.clone() else { return };
     let mut elems: Vec<(String, Rect, &str)> = Vec::new();
-    let mut close = crate::widgets::escape_closes(ctx);
+    let mut close = false;
     let mut ok = false;
     let name = |paragraph: bool| if paragraph { tl!("Paragraph Text") } else { tl!("Point Text") };
     let id = egui::Id::unique("gfx-text-properties");
-    egui::Window::new(tl!("Text Properties")).title_bar(false).id(id).collapsible(false).resizable(false).centered(ctx).show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Text Properties")) {
-            close = true;
-        }
+    let closed = crate::own::Dialog::new(id, tl!("Text Properties")).show(ctx, app.tokens, |ui| {
         ui.label(tl!("Text Layer Type"));
         let r = crate::own::Combo::new("gfx-text-type").selected_text(name(d.paragraph)).width(190.0).show_ui(ui, |ui| {
             for paragraph in [false, true] {
@@ -830,6 +827,9 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             ok |= r.clicked();
         });
     });
+    if closed {
+        close = true;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, l);
     }

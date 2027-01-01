@@ -18,7 +18,6 @@
 
 use crate::own::Controls as _;
 use crate::own::Slider;
-use crate::widgets::CenteredDialog as _;
 use egui::RichText;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -513,15 +512,12 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let info_only = matches!(d.command.as_str(), "file.mediaProperties" | "clip.sourceSettings" | "help.systemCompatibilityReport");
     // the title is translated; the window keeps one id whatever the interface language
     let id = egui::Id::unique(("menu-dialog", pre));
-    egui::Window::new(title).title_bar(false).id(id).collapsible(false).resizable(false).default_width(420.0).centered(ctx).show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, &*title) {
-            action = Some("cancel");
-        }
+    let closed = crate::own::Dialog::new(id, title).width(420.0).show(ctx, app.tokens, |ui| {
         let p = &mut d.params;
         match d.command.as_str() {
             "edit.find" => {
                 radios(ui, &mut elems, pre, p, "scope", tl!("Find in:"), &[("project", tl!("Project")), ("timeline", tl!("Timeline"))]);
-                ui.separator();
+                ui.add_space(6.0);
                 if p["scope"] == "timeline" {
                     let mut t = p["rows"][0]["text"].as_str().unwrap_or_default().to_string();
                     ui.horizontal(|ui| {
@@ -581,14 +577,14 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.label(tlf!("Project: {name}", name = d.info["project"].as_str().unwrap_or_default()));
                 ui.horizontal(|ui| {
                     for (k, l) in [("general", tl!("General")), ("scratchDisks", tl!("Scratch Disks")), ("ingest", tl!("Ingest Settings"))] {
-                        let r = ui.choice(p["tab"].as_str() == Some(k), l);
+                        let r = ui.add(crate::own::Button::tab(&app.tokens, p["tab"].as_str() == Some(k), l));
                         push(&mut elems, format!("projectSettings.tab.{k}"), &r, l);
                         if r.clicked() {
                             p["tab"] = json!(k);
                         }
                     }
                 });
-                ui.separator();
+                ui.add_space(6.0);
                 match p["tab"].as_str().unwrap_or("general") {
                     "scratchDisks" => {
                         for (k, l) in [
@@ -835,14 +831,14 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.label(RichText::new(r["app"].as_str().unwrap_or_default()).strong());
                 for c in r["checks"].as_array().cloned().unwrap_or_default() {
                     let ok = c["ok"].as_bool().unwrap_or(false);
-                    ui.label(format!(
-                        "{} {}: {}",
-                        if ok { "✔" } else { "⚠" },
-                        c["name"].as_str().unwrap_or_default(),
-                        c["detail"].as_str().unwrap_or_default()
-                    ));
+                    let detail = c["detail"].as_str().unwrap_or_default();
+                    let detail = match detail.strip_suffix(" hardware threads") {
+                        Some(n) => tlf!("{n} hardware threads", n),
+                        None => detail.to_string(),
+                    };
+                    ui.label(format!("{} {}: {}", if ok { "✔" } else { "⚠" }, crate::i18n::t(c["name"].as_str().unwrap_or_default()), detail));
                 }
-                ui.separator();
+                ui.add_space(6.0);
                 let list = |ui: &mut egui::Ui, k: &str, v: &Value| {
                     let items: Vec<String> = v
                         .as_array()
@@ -864,10 +860,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             _ => {}
         }
         if !d.error.is_empty() {
-            ui.colored_label(egui::Color32::from_rgb(0xe0, 0x60, 0x60), &d.error);
+            crate::widgets::dialog_error(ui, &d.error);
         }
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        crate::widgets::dialog_buttons(ui, |ui| {
             if !info_only {
                 let r = ui.press(if d.command == "edit.find" { tl!("Done") } else { tl!("Cancel") });
                 push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
@@ -875,13 +871,16 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     action = Some("cancel");
                 }
             }
-            let r = ui.press(ok_text);
+            let r = ui.add(crate::widgets::primary_button(ok_text, &app.tokens));
             push(&mut elems, format!("{pre}.ok"), &r, ok_text);
             if r.clicked() {
                 action = Some(if info_only { "cancel" } else { "ok" });
             }
         });
     });
+    if closed {
+        action = Some("cancel");
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }
@@ -895,9 +894,6 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 d.params[k.as_str()] = json!(dir);
             }
         });
-    }
-    if crate::widgets::escape_closes(ctx) {
-        action = Some("cancel");
     }
     match action {
         Some("cancel") => {

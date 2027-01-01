@@ -14,7 +14,7 @@ impl TomaApp {
             match r {
                 Ok(r) => {
                     if let Some(n) = r["refreshed"].as_array().map(Vec::len).filter(|n| *n > 0) {
-                        self.status(format!("Refreshed {n} media item(s) changed on disk"));
+                        self.status(tlf!("Refreshed {n} media item(s) changed on disk", n));
                     }
                 }
                 Err(e) => self.status(e.to_string()),
@@ -151,7 +151,7 @@ impl TomaApp {
                 }
             }
         }
-        let hint = if !self.ui.status.is_empty() { self.ui.status.clone() } else { self.hint_text() };
+        let hint = if !self.ui.status.is_empty() { crate::i18n::said(&self.ui.status) } else { self.hint_text() };
         // the bar goes under the text and the job's controls, so they get their own clicks
         let resp = ui.interact(sb, egui::Id::unique("status-bar"), egui::Sense::click());
         if resp.clicked() {
@@ -287,38 +287,26 @@ impl TomaApp {
     pub(super) fn error_window(&mut self, ctx: &egui::Context) {
         let Some(msg) = self.ui_error.clone() else { return };
         let mut close = false;
-        egui::Window::new(tl!("Toma hit an error"))
-            // NDL: its own header (the title and the round close button) instead of egui's title bar.
-            .title_bar(false)
-            .id(egui::Id::unique("Toma hit an error"))
-            .collapsible(false)
-            .resizable(false)
-            .pivot(egui::Align2::CENTER_CENTER)
-            .default_pos(crate::widgets::dialog_center(ctx))
-            .show(ctx, |ui| {
-                if crate::widgets::dialog_header(ui, &self.tokens, &*tl!("Toma hit an error")) {
-                    close = true;
+        let closed = crate::own::Dialog::new(egui::Id::unique("Toma hit an error"), tl!("Toma hit an error")).width(460.0).show(ctx, self.tokens, |ui| {
+            ui.label(tl!("Something went wrong while drawing the window. Your project is still open; save it to be safe."));
+            ui.add_space(6.0);
+            ui.label(egui::RichText::new(&msg).monospace().small());
+            if let Some(p) = crash::log_path() {
+                ui.label(egui::RichText::new(tlf!("Details: {path}", path = p.display())).small());
+            }
+            ui.add_space(8.0);
+            crate::widgets::dialog_buttons(ui, |ui| {
+                let d = ui.press(tl!("Continue"));
+                self.auto.add("error.dismiss", d.rect, "Continue");
+                close |= d.clicked();
+                let s = ui.add(crate::widgets::primary_button(tl!("Save Project"), &self.tokens));
+                self.auto.add("error.save", s.rect, "Save Project");
+                if s.clicked() {
+                    let _ = crate::menus::invoke(self, ctx, "file.save", serde_json::json!({}));
                 }
-                ui.set_max_width(460.0);
-                ui.label(tl!("Something went wrong while drawing the window. Your project is still open; save it to be safe."));
-                ui.add_space(6.0);
-                ui.label(egui::RichText::new(&msg).monospace().small());
-                if let Some(p) = crash::log_path() {
-                    ui.label(egui::RichText::new(tlf!("Details: {path}", path = p.display())).small());
-                }
-                ui.add_space(8.0);
-                ui.horizontal(|ui| {
-                    let s = ui.press(tl!("Save Project"));
-                    self.auto.add("error.save", s.rect, "Save Project");
-                    if s.clicked() {
-                        let _ = crate::menus::invoke(self, ctx, "file.save", serde_json::json!({}));
-                    }
-                    let d = ui.press(tl!("Continue"));
-                    self.auto.add("error.dismiss", d.rect, "Continue");
-                    close |= d.clicked();
-                });
             });
-        if close {
+        });
+        if close || closed {
             self.ui_error = None;
         }
     }

@@ -35,7 +35,6 @@
 //!   `quit.save`, `quit.dontSave`, `quit.cancel`.
 
 use crate::own::Controls as _;
-use crate::widgets::CenteredDialog as _;
 use egui::RichText;
 use serde_json::{Value, json};
 use toma_project::{AudioChannelMap, AudioChannels, ItemKind, TrackKind};
@@ -392,10 +391,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let can_save = app.session.path.is_some() || crate::native_dialogs::FileDialog::SaveProject { name: String::new() }.available(&app.hooks);
     // the title is translated; the window keeps one id whatever the interface language
     let id = egui::Id::unique(("clip-dialog", pre));
-    egui::Window::new(title).title_bar(false).id(id).collapsible(false).resizable(false).default_width(360.0).centered(ctx).show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, &*title) {
-            action = Some("cancel");
-        }
+    let closed = crate::own::Dialog::new(id, title).width(360.0).show(ctx, app.tokens, |ui| {
         let p = &mut d.params;
         let mut valid = true;
         match d.command.as_str() {
@@ -437,7 +433,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     }
                 }
                 if d.command == "edit.pasteAttributes" {
-                    ui.separator();
+                    ui.add_space(6.0);
                     check(ui, &mut elems, pre, p, "scaleTimes", tl!("Scale Attribute Times"), true);
                 }
             }
@@ -690,7 +686,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             _ => {}
         }
         if !d.error.is_empty() {
-            ui.colored_label(egui::Color32::from_rgb(0xe0, 0x60, 0x60), &d.error);
+            crate::widgets::dialog_error(ui, &d.error);
         }
         ui.add_space(6.0);
         crate::widgets::dialog_buttons(ui, |ui| {
@@ -706,11 +702,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             }
         });
     });
+    if closed {
+        action = Some("cancel");
+    }
     for (id, r, l) in elems {
         app.auto.add_response(&id, &r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        action = Some("cancel");
     }
     if action.is_none()
         && ctx.input(|i| i.key_pressed(egui::Key::Enter) && !i.pointer.any_down())

@@ -3906,3 +3906,56 @@
 	Still Images	Standbilder
 	Projects and Interchange	Projekte und Austauschdateien
 	Caption	Untertitel
+	Move Up	Nach oben
+	Move Down	Nach unten
+	Retry	Wiederholen
+	Undock Panel Group	Bedienfeldgruppe abdocken
+	Close Panel Group	Bedienfeldgruppe schließen
+	Refreshed {n} media item(s) changed on disk	Aktualisierte, auf dem Datenträger geänderte Medienelemente: {n}
+	Source audio stopped responding: playing without sound	Quellton reagiert nicht mehr: Wiedergabe ohne Ton
+	Source audio failed: {e}	Quellton fehlgeschlagen: {e}
+	no clips selected	Keine Clips ausgewählt
+	select a clip	Wählen Sie einen Clip aus
+	select a clip with audio	Wählen Sie einen Clip mit Audio aus
+	select clips in the Project panel	Wählen Sie Clips im Projektfenster aus
+	select a clip in the Project panel	Wählen Sie einen Clip im Projektfenster aus
+	no clip in the Source monitor	Kein Clip im Quellmonitor
+	no multi-camera clip at the playhead	Kein Mehrkamera-Clip an der Abspielposition
+	nothing selected	Nichts ausgewählt
+	nothing to undo	Nichts rückgängig zu machen
+	nothing to redo	Nichts zu wiederholen
+	clipboard is empty	Die Zwischenablage ist leer
+	mark an In and an Out point first	Setzen Sie zuerst einen In- und einen Out-Punkt
+	mark an In or Out point first	Setzen Sie zuerst einen In- oder Out-Punkt
+	no edit points selected	Keine Schnittpunkte ausgewählt
+	there are no guides to save	Keine Hilfslinien zum Speichern
+	the sequence is empty	Die Sequenz ist leer
+	no active sequence	Keine aktive Sequenz
+	no clip at the playhead	Kein Clip an der Abspielposition
+	no matches	Keine Treffer
+	there are no captions	Keine Untertitel vorhanden
+	the sequence has no caption track	Die Sequenz hat keine Untertitelspur
+	select a graphic clip	Wählen Sie einen Grafikclip aus
+	no targeted tracks	Keine Zielspuren
+	copy a clip first	Kopieren Sie zuerst einen Clip
+	select an offline clip	Wählen Sie einen Offline-Clip aus
+	there are no through edits to join	Keine durchgehenden Schnitte zum Zusammenfügen
+	select clips in the Project panel or the Timeline	Wählen Sie Clips im Projektfenster oder in der Timeline aus
+	no clip under the playhead	Kein Clip unter der Abspielposition
+	a preset needs a name	Die Vorgabe braucht einen Namen
+	the project has not been saved yet	Das Projekt wurde noch nicht gespeichert
+	the clip's media is offline	Die Medien des Clips sind offline
+	no tracks to delete	Keine Spuren zum Löschen
+	there are no render files	Keine Renderdateien vorhanden
+	select clips or edit points	Wählen Sie Clips oder Schnittpunkte aus
+	no transition could be applied to the selection	Auf die Auswahl konnte kein Übergang angewendet werden
+	the history is empty	Das Protokoll ist leer
+	the frame is still loading; export it again in a moment	Das Bild wird noch geladen; exportieren Sie es gleich noch einmal
+	save the project first: extracted audio is written next to it	Speichern Sie zuerst das Projekt: extrahiertes Audio wird daneben abgelegt
+	cancelled	Abgebrochen
+	select a clip with a media file	Wählen Sie einen Clip mit Mediendatei aus
+	select a nested sequence clip	Wählen Sie einen verschachtelten Sequenzclip aus
+	use Find… first	Verwenden Sie zuerst „Suchen…“
+	Operating system	Betriebssystem
+	GPU acceleration	GPU-Beschleunigung
+	{n} hardware threads	{n} Hardware-Threads

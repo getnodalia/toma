@@ -232,8 +232,7 @@ pub fn dialog_buttons<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::I
     let id = ui.scope_id().with("dialog-buttons");
     let width = ui.data(|d| d.get_temp::<f32>(id));
     ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 8.0;
-        ui.spacing_mut().button_padding = vec2(14.0, 5.0);
+        dialog_button_spacing(ui);
         if let Some(w) = width {
             ui.add_space((ui.available_width() - w).max(0.0));
         }
@@ -242,10 +241,32 @@ pub fn dialog_buttons<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::I
         let w = ui.min_rect().max.x - start;
         if width != Some(w) {
             ui.data_mut(|d| d.insert_temp(id, w));
-            ui.ctx().request_repaint();
+            ui.ctx().request_discard("the buttons of a dialog go to its right");
         }
         inner
     })
+}
+
+/// [`dialog_buttons`] with others at the left: those that do something without closing it.
+pub fn dialog_buttons_beside<R>(ui: &mut Ui, left: impl FnOnce(&mut Ui), right: impl FnOnce(&mut Ui) -> R) -> R {
+    ui.horizontal(|ui| {
+        dialog_button_spacing(ui);
+        left(ui);
+        dialog_buttons(ui, right).inner
+    })
+    .inner
+}
+
+/// One size for every button under a dialog.
+pub(crate) fn dialog_button_spacing(ui: &mut Ui) {
+    ui.spacing_mut().item_spacing.x = 8.0;
+    ui.spacing_mut().button_padding = vec2(16.0, 6.0);
+    ui.spacing_mut().interact_size.y = 28.0;
+}
+
+/// Why a dialog could not do what it was asked.
+pub(crate) fn dialog_error(ui: &mut Ui, message: &str) -> Response {
+    ui.colored_label(ui.visuals().error_fg_color, crate::i18n::said(message))
 }
 
 /// A set of related controls in a dialog: a faint rounded fill, never an outline.
@@ -316,6 +337,11 @@ pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::
 /// Nodalia's round close button at the right end, as every creator dialog. Returns true when the
 /// close button was clicked.
 pub fn dialog_header(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &str) -> bool {
+    dialog_title(ui, t, title).2
+}
+
+/// The [`dialog_header`], with where its title and its close button are.
+pub(crate) fn dialog_title(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &str) -> (Rect, Rect, bool) {
     let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 28.0), egui::Sense::hover());
     let mut job = egui::text::LayoutJob::simple_singleline(title.to_owned(), crate::theme::Tokens::semibold(15.0), t.text);
     job.wrap = egui::text::TextWrapping::truncate_at_width((row.width() - 40.0).max(0.0));
@@ -327,25 +353,7 @@ pub fn dialog_header(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &str) -
     // NDL names the button in English; screen readers get it in the interface's language.
     ui.ctx().accesskit_node_builder(id, |n| n.set_label(tl!("Close")));
     ui.add_space(8.0);
-    clicked
-}
-
-/// Where dialogs open: the centre of the app window. Dialogs use it as `default_pos` with a
-/// centre pivot instead of `Window::anchor`, which would pin them: egui makes anchored windows
-/// immovable, so they could not be dragged by the title bar.
-pub fn dialog_center(ctx: &egui::Context) -> egui::Pos2 {
-    ctx.content_rect().center()
-}
-
-/// `.pivot(CENTER_CENTER).default_pos(dialog_center(ctx))` in one call, for short window chains.
-pub trait CenteredDialog {
-    fn centered(self, ctx: &egui::Context) -> Self;
-}
-
-impl CenteredDialog for egui::Window<'_> {
-    fn centered(self, ctx: &egui::Context) -> Self {
-        self.pivot(Align2::CENTER_CENTER).default_pos(dialog_center(ctx))
-    }
+    (Rect::from_min_max(row.min, egui::pos2(close.left(), row.bottom())), close, clicked)
 }
 
 /// Level meter bar (dBFS), vertical.
@@ -666,37 +674,5 @@ mod tests {
         let Some([from, to]) = range else { panic!("the drag leaves a selection") };
         assert_ne!(from, egui::text::CCursor::new(0), "the selection starts where the drag began");
         assert_eq!(to, egui::text::CCursor::new(5));
-    }
-
-    /// Dialogs open centred and can be dragged by their title bar (anchored ones could not).
-    #[test]
-    fn dialogs_open_centered_and_drag() {
-        let ctx = egui::Context::default();
-        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0));
-        let frame = |events: Vec<egui::Event>| {
-            let input = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
-            let mut rect = egui::Rect::NOTHING;
-            let mut out = ctx.run_ui(input, |ui| {
-                let ctx = ui.ctx().clone();
-                let win = egui::Window::new("Dialog").collapsible(false).resizable(false);
-                if let Some(r) = win.pivot(egui::Align2::CENTER_CENTER).default_pos(super::dialog_center(&ctx)).show(&ctx, |ui| ui.label("body")) {
-                    rect = r.response.rect;
-                }
-            });
-            out.textures_delta.clear();
-            rect
-        };
-        frame(Vec::new());
-        let start = frame(Vec::new());
-        assert!((start.center() - screen.center()).length() < 1.0, "opens centred: {start:?}");
-        let grab = egui::pos2(start.center().x, start.min.y + 8.0);
-        let to = grab + egui::vec2(-200.0, -150.0);
-        let press = |p, pressed| egui::Event::PointerButton { pos: p, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
-        frame(vec![egui::Event::PointerMoved(grab), press(grab, true)]);
-        frame(vec![egui::Event::PointerMoved(grab + egui::vec2(-100.0, -75.0))]);
-        frame(vec![egui::Event::PointerMoved(to)]);
-        frame(vec![press(to, false)]);
-        let end = frame(Vec::new());
-        assert!((end.center() - (start.center() + egui::vec2(-200.0, -150.0))).length() < 2.0, "moved with the drag: {start:?} -> {end:?}");
     }
 }

@@ -187,50 +187,40 @@ pub fn save_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     let mut open = true;
     let mut close = false;
     let mut apply = false;
-    egui::Window::new(tl!("Save Preset"))
-        .title_bar(false)
-        .open(&mut { open })
-        .id(egui::Id::unique("Save Preset"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(340.0)
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Save Preset")) {
-                open = false;
-            }
-            ui.horizontal(|ui| {
-                ui.label(tl!("Name:"));
-                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name)), tl!("Name"));
-                app.auto.add("savePreset.name", r.rect, "Name");
-            });
-            ui.add_space(4.0);
-            ui.label(egui::RichText::new(tl!("Type")).strong());
-            for (key, label) in [
-                ("scale", tl!("Scale")),
-                ("anchorIn", tl!("Anchor to In Point")),
-                ("anchorOut", tl!("Anchor to Out Point")),
-                ("none", tl!("Without keyframes")),
-            ] {
-                let r = ui.mark(d.keyframes == key, label);
-                app.auto.add(&format!("savePreset.keyframes.{key}"), r.rect, label);
-                if r.clicked() {
-                    d.keyframes = key.into();
-                }
-            }
-            ui.add_space(4.0);
-            ui.label(tl!("Description:"));
-            let r = crate::widgets::accessible_name(ui.add(crate::own::Field::lines(&mut d.description, 4)), tl!("Description"));
-            app.auto.add("savePreset.description", r.rect, "Description");
-            ui.add_space(6.0);
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.press(tl!("Cancel"));
-                app.auto.add("savePreset.cancel", c.rect, "Cancel");
-                let o = ui.add_enabled(!d.name.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                app.auto.add("savePreset.ok", o.rect, "OK");
-                apply = o.clicked();
-                close = apply || c.clicked();
-            });
+    let closed = crate::own::Dialog::new(egui::Id::unique("Save Preset"), tl!("Save Preset")).width(340.0).show(ctx, app.tokens, |ui| {
+        ui.horizontal(|ui| {
+            ui.label(tl!("Name:"));
+            let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name)), tl!("Name"));
+            app.auto.add("savePreset.name", r.rect, "Name");
         });
+        ui.add_space(4.0);
+        ui.label(egui::RichText::new(tl!("Type")).strong());
+        for (key, label) in
+            [("scale", tl!("Scale")), ("anchorIn", tl!("Anchor to In Point")), ("anchorOut", tl!("Anchor to Out Point")), ("none", tl!("Without keyframes"))]
+        {
+            let r = ui.mark(d.keyframes == key, label);
+            app.auto.add(&format!("savePreset.keyframes.{key}"), r.rect, label);
+            if r.clicked() {
+                d.keyframes = key.into();
+            }
+        }
+        ui.add_space(4.0);
+        ui.label(tl!("Description:"));
+        let r = crate::widgets::accessible_name(ui.add(crate::own::Field::lines(&mut d.description, 4)), tl!("Description"));
+        app.auto.add("savePreset.description", r.rect, "Description");
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let c = ui.press(tl!("Cancel"));
+            app.auto.add("savePreset.cancel", c.rect, "Cancel");
+            let o = ui.add_enabled(!d.name.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            app.auto.add("savePreset.ok", o.rect, "OK");
+            apply = o.clicked();
+            close = apply || c.clicked();
+        });
+    });
+    if closed {
+        open = false;
+    }
     app.ui.save_preset = if close || !open { None } else { Some(d.clone()) };
     if apply {
         let r = app.session.execute(

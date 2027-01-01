@@ -10,6 +10,8 @@
 - **Menús y controles.** Los menús tienen los mismos márgenes en todas sus filas, se recorren con las flechas del teclado y ya no quedan «Preferences…» ni «Quit» en inglés. Las casillas sin marcar se distinguen mejor.
 - **Propiedades y Controles de efectos.** Los botones de alinear, distribuir y ordenar capas usan los iconos de Creator y dicen lo que hacen a los lectores de pantalla, igual que los de las pistas. En cualquier cifra, arrastra para cambiarla, haz clic para escribirla y pulsa Escape para dejarla como estaba.
 - **Desplazamiento.** Los paneles se mueven con inercia y un rebote corto, también con el dedo en pantallas táctiles, y la barra ya no tapa los sliders de Color ni las filas de un título.
+- **Diálogos.** Todos comparten marco, título y botones, abajo a la derecha y con el de aceptar al final; se abren centrados y con su tamaño, y Escape cierra siempre el de delante.
+- **Avisos en tu idioma.** Los mensajes más comunes de la barra de estado, como «No hay clips seleccionados», la cola de exportación y el informe de compatibilidad están traducidos a los 29 idiomas.
 
 ## English
 
@@ -21,3 +23,5 @@
 - **Menus and controls.** Every row of a menu has the same margins, the arrow keys walk through them, and “Preferences…” and “Quit” are translated. Empty check boxes are easier to see.
 - **Properties and Effect Controls.** The buttons that align, distribute and order layers use Creator's icons and tell screen readers what they do, and so do the tracks' buttons. Drag any figure to change it, click to type it, and press Escape to leave it as it was.
 - **Scrolling.** Panels move with inertia and a short bounce, with a finger on touch screens too, and the bar no longer covers the sliders in Color or the rows of a title.
+- **Dialogs.** They all share one frame, title and buttons, at the bottom right with the accepting one last; they open centred and at their size, and Escape always closes the one in front.
+- **Messages in your language.** The commonest messages in the status bar, such as “No clips selected”, the export queue and the compatibility report are translated into the 29 languages.

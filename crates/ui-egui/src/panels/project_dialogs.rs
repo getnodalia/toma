@@ -4,7 +4,6 @@
 //! them with `ui.set`); OK runs one engine command.
 
 use crate::own::Controls as _;
-use crate::widgets::CenteredDialog as _;
 use serde_json::{Value, json};
 
 use crate::TomaApp;
@@ -27,16 +26,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         ProjectDialog::FreeformOptions { .. } => tl!("Freeform View Options"),
         ProjectDialog::SaveArrangement { .. } => tl!("Save Arrangement"),
     };
-    // NDL: its own header (the title and the round close button) instead of egui's title bar.
-    let mut win = egui::Window::new(title).id(egui::Id::unique("project-dialog")).title_bar(false).collapsible(false).resizable(false).centered(ctx);
-    // a fixed size keeps the two-list dialog from shifting while its lists settle
+    let mut win = crate::own::Dialog::new(egui::Id::unique("project-dialog"), title);
     if matches!(d, ProjectDialog::MetadataDisplay { .. }) {
-        win = win.fixed_size(egui::vec2(480.0, 470.0));
+        win = win.width(480.0);
     }
-    win.show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, title) {
-            close = true;
-        }
+    let closed = win.show(ctx, app.tokens, |ui| {
         match &mut d {
             ProjectDialog::MetadataDisplay { columns, filter } => metadata_display(app, ui, columns, filter, &mut run),
             ProjectDialog::SavePresetAs { name } => {
@@ -96,9 +90,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             }
         }
     });
-    if crate::widgets::escape_closes(ctx) {
-        close = true;
-    }
+    close |= closed;
     if let Some((cmd, p)) = run {
         match app.session.execute(&cmd, p) {
             Ok(_) => close = !matches!(d, ProjectDialog::ManagePresets { .. }),
@@ -118,7 +110,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
 
 /// OK / Cancel row; true when OK was clicked.
 fn ok_cancel(app: &mut TomaApp, ui: &mut egui::Ui, close: &mut bool) -> bool {
-    ui.separator();
+    ui.add_space(6.0);
     let mut ok = false;
     crate::widgets::dialog_buttons(ui, |ui| {
         let r = ui.press(tl!("Cancel"));
@@ -147,7 +139,8 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
         // every field, checked when shown
         ui.vertical(|ui| {
             ui.label(egui::RichText::new(tl!("Project Metadata")).strong());
-            crate::own::Area::vertical().id_salt("md-all").max_height(340.0).min_scrolled_height(340.0).show(ui, |ui| {
+            // as high with few fields as with many, or the dialog would move while one is looked for
+            crate::own::Area::vertical().id_salt("md-all").max_height(340.0).auto_shrink([true, false]).show(ui, |ui| {
                 ui.set_min_width(220.0);
                 for c in all.iter().filter(|c| f.is_empty() || c.to_ascii_lowercase().contains(&f)) {
                     let mut on = columns.contains(c);
@@ -172,11 +165,12 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
                 }
             });
         });
-        ui.separator();
+        // the lists stand apart by space: a line between them would be as high as the window
+        ui.add_space(12.0);
         // the shown columns, in order
         ui.vertical(|ui| {
             ui.label(egui::RichText::new(tl!("Column order")).strong());
-            crate::own::Area::vertical().id_salt("md-order").max_height(340.0).min_scrolled_height(340.0).show(ui, |ui| {
+            crate::own::Area::vertical().id_salt("md-order").max_height(340.0).auto_shrink([true, false]).show(ui, |ui| {
                 ui.set_min_width(200.0);
                 let mut mv: Option<(usize, isize)> = None;
                 for (i, c) in columns.iter().enumerate() {
@@ -259,8 +253,8 @@ fn manage_presets(app: &mut TomaApp, ui: &mut egui::Ui, selected: &mut usize, na
             ));
         }
     });
-    ui.separator();
-    let r = ui.press(tl!("Done"));
+    ui.add_space(6.0);
+    let r = crate::widgets::dialog_buttons(ui, |ui| ui.add(crate::widgets::primary_button(tl!("Done"), &app.tokens))).inner;
     push(app, "projectDialog.ok", &r, "Done");
     if r.clicked() {
         *close = true;

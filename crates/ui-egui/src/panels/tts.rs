@@ -300,12 +300,15 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let natural = toma_tts::catalog::find(&d.voice).is_some();
         if natural && offer_natural_download(available, installed) {
             ui.add_space(6.0);
-            egui::Frame::new().fill(t.field_bg).stroke(egui::Stroke::new(1.0, t.field_border)).corner_radius(4.0).inner_margin(8.0).show(ui, |ui| {
+            egui::Frame::new().fill(t.field_bg).corner_radius(10.0).inner_margin(10.0).show(ui, |ui| {
                 ui.set_width(w - 18.0);
                 match &download {
                     Some((frac, status)) => {
-                        ui.label(egui::RichText::new(status).color(t.text).size(11.5));
-                        ui.add(egui::ProgressBar::new(*frac).show_percentage());
+                        // the file it is at, and how far it has come
+                        let file = status.strip_prefix("Downloading ").unwrap_or(status);
+                        let at = format!("{file} · {:.0} %", frac * 100.0);
+                        ui.label(egui::RichText::new(at.trim_start_matches(" · ")).color(t.text).size(11.5));
+                        crate::own::progress(ui, &t, *frac);
                         let b = ui.small_press(tl!("Cancel"));
                         auto.add("tts.download.cancel", visible(ui, b.rect), "Cancel download");
                         if b.clicked() {

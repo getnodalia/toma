@@ -6,19 +6,23 @@
 mod area;
 mod button;
 mod combo;
+mod dialog;
 mod field;
 mod hot;
 mod mark;
 mod menu;
 mod number;
+mod progress;
 mod spot;
 
 pub(crate) use area::Area;
 pub(crate) use button::{Button, Controls};
 pub(crate) use combo::Combo;
+pub(crate) use dialog::Dialog;
 pub(crate) use field::Field;
 pub(crate) use mark::{Check, Radio};
 pub(crate) use number::{Hot, Number};
+pub(crate) use progress::progress;
 pub(crate) use spot::Spot;
 
 use crate::theme::Tokens;

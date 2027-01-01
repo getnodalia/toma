@@ -57,7 +57,7 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         ui.label(egui::RichText::new(format!("{} · {label}", crate::i18n::t(preset))).size(11.0).color(col));
                     }
                     if status == "encoding" {
-                        ui.add(egui::ProgressBar::new(it["progress"].as_f64().unwrap_or(0.0) as f32).desired_height(6.0));
+                        crate::own::progress(ui, &t, it["progress"].as_f64().unwrap_or(0.0) as f32);
                     }
                     ui.horizontal(|ui| {
                         let mut b = |ui: &mut egui::Ui, key: &'static str, text: &str, enabled: bool, cmd: &'static str, params: Value| {
@@ -67,14 +67,14 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                                 action = Some((cmd, params));
                             }
                         };
-                        b(ui, "up", "Up", i > 0 && status != "encoding", "export.queue.move", json!({"id": id, "by": -1}));
-                        b(ui, "down", "Down", i + 1 < items.len(), "export.queue.move", json!({"id": id, "by": 1}));
+                        b(ui, "up", tl!("Move Up"), i > 0 && status != "encoding", "export.queue.move", json!({"id": id, "by": -1}));
+                        b(ui, "down", tl!("Move Down"), i + 1 < items.len(), "export.queue.move", json!({"id": id, "by": 1}));
                         if matches!(status, "ready" | "encoding") {
-                            b(ui, "cancel", "Cancel", true, "export.queue.cancel", json!({"id": id}));
+                            b(ui, "cancel", tl!("Cancel"), true, "export.queue.cancel", json!({"id": id}));
                         } else {
-                            b(ui, "retry", "Retry", true, "export.queue.retry", json!({"id": id, "start": true}));
+                            b(ui, "retry", tl!("Retry"), true, "export.queue.retry", json!({"id": id, "start": true}));
                         }
-                        b(ui, "remove", "Remove", status != "encoding", "export.queue.remove", json!({"id": id}));
+                        b(ui, "remove", tl!("Remove"), status != "encoding", "export.queue.remove", json!({"id": id}));
                     });
                 })
                 .response;

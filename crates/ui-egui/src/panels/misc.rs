@@ -3,7 +3,7 @@
 use crate::own::Controls as _;
 use std::rc::Rc;
 
-use egui::{Align2, Color32, Rect, Sense, pos2, vec2};
+use egui::{Color32, Rect, Sense, pos2, vec2};
 use nodui_kit_core::view::ItemAction;
 use toma_time::{TimeDisplay, format_time};
 
@@ -177,34 +177,26 @@ pub fn history_dialogs(app: &mut TomaApp, ctx: &egui::Context) {
         return;
     }
     let mut close = !app.session.history.can_redo();
-    egui::Window::new(tl!("Delete Redoable Actions"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(key.with("window"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Delete Redoable Actions")) {
+    let closed = crate::own::Dialog::new(key.with("window"), tl!("Delete Redoable Actions")).show(ctx, app.tokens, |ui| {
+        ui.label(tl!("Delete the dimmed actions after the current state? They cannot be redone."));
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            app.auto.add("history.deleteRedoable.cancel", r.rect, "Cancel");
+            close |= r.clicked();
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            app.auto.add("history.deleteRedoable.ok", r.rect, "OK");
+            if r.clicked() {
+                if let Err(e) = app.session.execute("history.deleteRedoable", serde_json::json!({})) {
+                    app.ui.status = e.to_string();
+                }
                 close = true;
             }
-            ui.label(tl!("Delete the dimmed actions after the current state? They cannot be redone."));
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.press(tl!("Cancel"));
-                app.auto.add("history.deleteRedoable.cancel", r.rect, "Cancel");
-                close |= r.clicked();
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                app.auto.add("history.deleteRedoable.ok", r.rect, "OK");
-                if r.clicked() {
-                    if let Err(e) = app.session.execute("history.deleteRedoable", serde_json::json!({})) {
-                        app.ui.status = e.to_string();
-                    }
-                    close = true;
-                }
-            });
         });
-    if close || crate::widgets::escape_closes(ctx) {
+    });
+    if closed {
+        close = true;
+    }
+    if close {
         ctx.data_mut(|d| d.remove::<bool>(key));
     }
 }

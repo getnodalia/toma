@@ -13,7 +13,7 @@
 //! `settings.ok`.
 
 use crate::own::Controls as _;
-use egui::{Align, Align2, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, vec2};
+use egui::{Align, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use toma_engine::settings::{self, DeviceList, Field, Kind, Row};
@@ -388,14 +388,6 @@ fn diff(prefix: &str, old: &Value, new: &Value, out: &mut Map<String, Value>) {
         }
         _ => {}
     }
-}
-
-fn modal_frame(t: &Tokens) -> Frame {
-    Frame::new()
-        .fill(t.panel_bg)
-        .stroke(Stroke::new(1.0, t.separator))
-        .corner_radius(CornerRadius::same(crate::theme::ISLAND_RADIUS as u8))
-        .inner_margin(Margin::same(0))
 }
 
 /// A dialog button in the creator suite's look (`nodalia_theme::creator`): the accent pill for the
@@ -903,21 +895,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let t = app.tokens;
     let mut close = false;
     let mut apply = false;
-    let resp = egui::Modal::new(egui::Id::unique("settings-modal")).frame(modal_frame(&t)).show(ctx, |ui| {
-        ui.set_width(W);
-        // The heading with Nodalia's close disc at its end (closes like Cancel).
-        let look = t.creator();
-        let (bar, _) = ui.allocate_exact_size(vec2(W, 52.0), Sense::hover());
-        ui.painter().text(bar.left_center() + vec2(20.0, 0.0), Align2::LEFT_CENTER, tl!("Preferences"), Tokens::semibold(15.0), t.text);
-        app.auto.add("settings.window", bar, "Preferences");
-        let disc = Rect::from_center_size(egui::pos2(bar.right() - 30.0, bar.center().y), vec2(24.0, 24.0));
-        app.auto.add("settings.close", disc, "Close");
-        if nodalia_theme::creator::close_button(ui, &look, disc, egui::Id::unique("settings-close")) {
-            close = true;
-        }
-        ui.add_space(4.0);
+    let look = t.creator();
+    // (its close disc closes it like Cancel)
+    let shown = crate::own::Dialog::new(egui::Id::unique("settings-modal"), tl!("Preferences")).width(W).over().open(ctx, t, |ui| {
         ui.horizontal_top(|ui| {
-            ui.add_space(16.0);
             // category list, as the suite's navigation rows
             let (list, _) = ui.allocate_exact_size(vec2(LIST_W, BODY_H), Sense::hover());
             let mut nav = ui.new_child(egui::UiBuilder::new().max_rect(list).layout(Layout::top_down(Align::Min)));
@@ -935,7 +916,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             // the page
             let Some((id, title)) = pages().find(|(id, _)| *id == d.page) else { return };
             ui.vertical(|ui| {
-                ui.set_width(W - LIST_W - 60.0);
+                ui.set_width(ui.available_width());
                 ui.set_height(BODY_H);
                 let page = crate::own::Area::vertical().id_salt(("settings-page", id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
                     // room for the scroll bar, which floats over the page
@@ -958,7 +939,6 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
         });
         ui.add_space(14.0);
         ui.horizontal(|ui| {
-            ui.add_space(20.0);
             if button(app, ui, "settings.help", tl!("Help"), false) {
                 crate::links::open(app, ctx, &format!("{}/blob/main/docs/project-files.md#settings", crate::links::GITHUB));
             }
@@ -969,18 +949,18 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 d.values[d.page.as_str()] = defaults[d.page.as_str()].clone();
                 put(&mut d.values, "general.recentProjects", keep);
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                ui.add_space(20.0);
-                if button(app, ui, "settings.ok", tl!("OK"), true) {
-                    apply = true;
-                }
+            crate::widgets::dialog_buttons(ui, |ui| {
                 if button(app, ui, "settings.cancel", tl!("Cancel"), false) {
                     close = true;
                 }
+                if button(app, ui, "settings.ok", tl!("OK"), true) {
+                    apply = true;
+                }
             });
         });
-        ui.add_space(14.0);
     });
+    app.auto.add("settings.window", shown.title, "Preferences");
+    app.auto.add("settings.close", shown.disc, "Close");
     if apply {
         let mut changes = Map::new();
         diff("", &app.session.prefs.to_value(), &d.values, &mut changes);
@@ -992,8 +972,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             Err(e) => d.message = e.to_string(),
         }
     }
-    // (the modal's own close also fires on Escape: not while a drag is being cancelled)
-    if (resp.should_close() && !ctx.input(|i| i.pointer.any_down())) || crate::widgets::escape_closes(ctx) {
+    if shown.closed {
         close = true;
     }
     if !close {

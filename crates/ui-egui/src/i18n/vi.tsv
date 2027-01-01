@@ -3876,3 +3876,56 @@
 	Still Images	Ảnh tĩnh
 	Projects and Interchange	Dự án và tệp trao đổi
 	Caption	Phụ đề
+	Move Up	Lên
+	Move Down	Xuống
+	Retry	Thử lại
+	Undock Panel Group	Tháo nhóm bảng
+	Close Panel Group	Đóng nhóm bảng
+	Refreshed {n} media item(s) changed on disk	Các mục phương tiện đã làm mới do thay đổi trên đĩa: {n}
+	Source audio stopped responding: playing without sound	Âm thanh nguồn ngừng phản hồi: đang phát không có tiếng
+	Source audio failed: {e}	Âm thanh nguồn bị lỗi: {e}
+	no clips selected	Chưa chọn clip nào
+	select a clip	Hãy chọn một clip
+	select a clip with audio	Hãy chọn một clip có âm thanh
+	select clips in the Project panel	Hãy chọn các clip trong bảng Dự án
+	select a clip in the Project panel	Hãy chọn một clip trong bảng Dự án
+	no clip in the Source monitor	Không có clip trong màn hình nguồn
+	no multi-camera clip at the playhead	Không có clip đa camera tại đầu phát
+	nothing selected	Chưa chọn gì
+	nothing to undo	Không có gì để hoàn tác
+	nothing to redo	Không có gì để làm lại
+	clipboard is empty	Khay nhớ tạm trống
+	mark an In and an Out point first	Hãy đánh dấu điểm vào và điểm ra trước
+	mark an In or Out point first	Hãy đánh dấu điểm vào hoặc điểm ra trước
+	no edit points selected	Chưa chọn điểm chỉnh sửa nào
+	there are no guides to save	Không có đường căn để lưu
+	the sequence is empty	Chuỗi trống
+	no active sequence	Không có chuỗi nào đang hoạt động
+	no clip at the playhead	Không có clip tại đầu phát
+	no matches	Không có kết quả
+	there are no captions	Không có phụ đề
+	the sequence has no caption track	Chuỗi không có rãnh phụ đề
+	select a graphic clip	Hãy chọn một clip đồ họa
+	no targeted tracks	Không có rãnh đích
+	copy a clip first	Hãy sao chép một clip trước
+	select an offline clip	Hãy chọn một clip ngoại tuyến
+	there are no through edits to join	Không có chỉnh sửa xuyên qua nào để nối
+	select clips in the Project panel or the Timeline	Hãy chọn các clip trong bảng Dự án hoặc dòng thời gian
+	no clip under the playhead	Không có clip dưới đầu phát
+	a preset needs a name	Thiết lập sẵn cần có tên
+	the project has not been saved yet	Dự án chưa được lưu
+	the clip's media is offline	Phương tiện của clip đang ngoại tuyến
+	no tracks to delete	Không có rãnh để xóa
+	there are no render files	Không có tệp kết xuất
+	select clips or edit points	Hãy chọn clip hoặc điểm chỉnh sửa
+	no transition could be applied to the selection	Không thể áp dụng chuyển tiếp nào cho vùng chọn
+	the history is empty	Lịch sử trống
+	the frame is still loading; export it again in a moment	Khung hình vẫn đang tải; hãy xuất lại sau giây lát
+	save the project first: extracted audio is written next to it	Hãy lưu dự án trước: âm thanh trích xuất được ghi bên cạnh dự án
+	cancelled	Đã hủy
+	select a clip with a media file	Hãy chọn một clip có tệp phương tiện
+	select a nested sequence clip	Hãy chọn một clip chuỗi lồng nhau
+	use Find… first	Hãy dùng Tìm… trước
+	Operating system	Hệ điều hành
+	GPU acceleration	Tăng tốc GPU
+	{n} hardware threads	{n} luồng phần cứng

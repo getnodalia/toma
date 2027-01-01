@@ -509,9 +509,9 @@ fn dock_style(ui: &egui::Ui, t: &Tokens) -> DockStyle {
     style.float_hint = true;
     style.wheel_selects_tabs = true;
     style.middle_click_closes_tabs = true;
-    style.float_label = "Undock Panel".into();
-    style.float_group_label = "Undock Panel Group".into();
-    style.close_group_label = "Close Panel Group".into();
+    style.float_label = tl!("Undock Panel").into();
+    style.float_group_label = tl!("Undock Panel Group").into();
+    style.close_group_label = tl!("Close Panel Group").into();
     style.tab_height = t.tab_h;
     style.gap = t.gap;
     style.background = t.panel_bg;

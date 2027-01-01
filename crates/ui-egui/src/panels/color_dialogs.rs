@@ -71,54 +71,36 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 .and_then(|v| v["detectedLabel"].as_str().map(str::to_string))
                 .unwrap_or_else(|| "—".into());
             let n = items.len();
-            egui::Window::new(tl!("Interpret Footage"))
-                // NDL: its own header (the title and the round close button) instead of egui's title bar.
-                .title_bar(false)
-                .open(&mut { open })
-                .id(egui::Id::unique("Interpret Footage"))
-                .collapsible(false)
-                .resizable(false)
-                .default_width(380.0)
-                .show(ctx, |ui| {
-                    if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Interpret Footage")) {
-                        open = false;
-                    }
-                    ui.label(
-                        egui::RichText::new(if n == 1 { tlf!("Color Management · {n} item", n) } else { tlf!("Color Management · {n} items", n) }).strong(),
-                    );
-                    ui.label(tlf!("Media colour space (from file metadata): {detected}", detected));
-                    ui.add_space(4.0);
-                    ui.label(tl!("Override media colour space:"));
-                    if radio(app, ui, "colorDialog.space.auto", color_space == "auto", tl!("Use file metadata")) {
-                        *color_space = "auto".into();
-                    }
-                    crate::own::Area::vertical().max_height(300.0).show(ui, |ui| {
-                        for cs in ColorSpace::ALL {
-                            if radio(app, ui, &format!("colorDialog.space.{}", cs.id()), color_space == cs.id(), cs.label()) {
-                                *color_space = cs.id().into();
-                            }
+            let closed = crate::own::Dialog::new(egui::Id::unique("Interpret Footage"), tl!("Interpret Footage")).width(380.0).show(ctx, app.tokens, |ui| {
+                ui.label(egui::RichText::new(if n == 1 { tlf!("Color Management · {n} item", n) } else { tlf!("Color Management · {n} items", n) }).strong());
+                ui.label(tlf!("Media colour space (from file metadata): {detected}", detected));
+                ui.add_space(4.0);
+                ui.label(tl!("Override media colour space:"));
+                if radio(app, ui, "colorDialog.space.auto", color_space == "auto", tl!("Use file metadata")) {
+                    *color_space = "auto".into();
+                }
+                crate::own::Area::vertical().max_height(300.0).show(ui, |ui| {
+                    for cs in ColorSpace::ALL {
+                        if radio(app, ui, &format!("colorDialog.space.{}", cs.id()), color_space == cs.id(), cs.label()) {
+                            *color_space = cs.id().into();
                         }
-                    });
-                    let (ok, cancel) = buttons(app, ui);
-                    if ok {
-                        apply = Some(("clip.interpretFootage", json!({"items": items, "colorSpace": color_space})));
                     }
-                    close = ok || cancel;
                 });
+                let (ok, cancel) = buttons(app, ui);
+                if ok {
+                    apply = Some(("clip.interpretFootage", json!({"items": items, "colorSpace": color_space})));
+                }
+                close = ok || cancel;
+            });
+            if closed {
+                open = false;
+            }
         }
         ColorDialog::Sequence { working_space, wide_gamut, auto_tone_map } => {
-            egui::Window::new(tl!("Sequence Color Management"))
-                // NDL: its own header (the title and the round close button) instead of egui's title bar.
-                .title_bar(false)
-                .open(&mut { open })
-                .id(egui::Id::unique("Sequence Color Management"))
-                .collapsible(false)
-                .resizable(false)
-                .default_width(340.0)
-                .show(ctx, |ui| {
-                    if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Sequence Color Management")) {
-                        open = false;
-                    }
+            let closed = crate::own::Dialog::new(egui::Id::unique("Sequence Color Management"), tl!("Sequence Color Management")).width(340.0).show(
+                ctx,
+                app.tokens,
+                |ui| {
                     ui.label(egui::RichText::new(tl!("Working Color Space")).strong());
                     for w in WorkingSpace::ALL {
                         if radio(app, ui, &format!("colorDialog.working.{}", w.id()), working_space == w.id(), w.label()) {
@@ -136,7 +118,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                             Some(("sequence.colorSettings", json!({"workingSpace": working_space, "wideGamut": *wide_gamut, "autoToneMap": *auto_tone_map})));
                     }
                     close = ok || cancel;
-                });
+                },
+            );
+            if closed {
+                open = false;
+            }
         }
     }
     app.ui.color_dialog = if close || !open { None } else { Some(d) };
