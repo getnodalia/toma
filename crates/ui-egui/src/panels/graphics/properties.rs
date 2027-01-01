@@ -3,6 +3,7 @@ use super::{
     graphic, icons, is_graphic_clip, json, layer_display_name, layer_indices, pos2, selected_graphic, vec2,
 };
 use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use crate::own::{Spot, Swatch};
 use toma_project::graphic_design::{CharStyle, char_style_at, range_styles};
 

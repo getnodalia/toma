@@ -2,6 +2,7 @@ use super::layout::Row;
 use super::menus::{run_track_menu, track_column_menu, track_header_popup};
 use super::{Align2, Color32, CursorIcon, Icon, Rect, Sense, Sequence, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json, label_color, pos2, vec2};
 use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use crate::own::Spot;
 
 /// A track-header button: the source patch, in the accent colour, or the track target, a quiet chip.

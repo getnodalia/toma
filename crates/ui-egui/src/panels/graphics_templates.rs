@@ -424,7 +424,7 @@ pub fn template_controls(
                 let mut v = pv.and_then(|v| v.as_f64()).unwrap_or(0.0);
                 let (lo, hi) = (c.min.unwrap_or(0.0), c.max.unwrap_or(100.0));
                 let decimals = if hi - lo > 10.0 { 1 } else { 2 };
-                let r = Slider::new(&c.name, (lo, hi), decimals).show(&mut vui, egui::Id::unique(("template-slider", clip.0, &c.id)), &mut v, &t);
+                let r = Slider::new(&c.name, (lo, hi), decimals).show(&mut vui, egui::Id::unique(("template-slider", clip.0, &c.id)), &mut v, t);
                 autos.push((id, r.response.rect, c.name.clone()));
                 if r.change.is_some() {
                     set(json!(v), actions);

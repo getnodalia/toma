@@ -105,7 +105,7 @@ pub(super) fn level(ui: &mut egui::Ui, auto: &mut Registry, area: Rect, of: Leve
 #[allow(clippy::too_many_arguments)]
 fn fader(ui: &mut egui::Ui, auto: &mut Registry, r: Rect, of: Level<'_>, enabled: bool, what: &str, db: f64, t: &Tokens) -> Shown {
     let id = egui::Id::unique((of.ap, "fader"));
-    let mut shown = Capsule::fader(tl!("Volume"), db).enabled(enabled).show(ui, id, r, t);
+    let mut shown = crate::own::fader(tl!("Volume"), db).enabled(enabled).show(ui, id, r, t);
     shown.response = shown.response.on_hover_text(tl!("Volume (drag; double-click: 0 dB)"));
     auto.add(&format!("{}.fader", of.ap), r, &format!("{what} {}", db_text(db)));
     shown

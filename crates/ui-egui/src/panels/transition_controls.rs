@@ -81,7 +81,7 @@ fn duration_field(ui: &mut egui::Ui, frames: &mut i64, max: i64, rate: FrameRate
     let parse = move |s: &str, was: f64| match s.trim().parse::<i64>() {
         Ok(n) => Some(n as f64),
         // timecode first: `1.00` is a second there, not one
-        Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| crate::calc::eval(s, was)),
+        Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| nodui_controls::sum::read(s, was)),
     };
     ui.add(crate::own::Number::new(frames).range(1..=max.max(1)).speed(0.25).reads(move |v| timecode(v, rate, drop_frame), parse))
 }

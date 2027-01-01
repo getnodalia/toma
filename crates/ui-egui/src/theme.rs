@@ -571,6 +571,7 @@ pub(crate) fn shown(ctx: &egui::Context) -> Tokens {
 
 pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
     ctx.data_mut(|d| d.insert_temp(egui::Id::NULL, *t));
+    crate::own::dress(ctx, t);
     let light = t.kind == ThemeKind::Light;
     // Toma decides between light and dark itself (Settings ▸ Appearance ▸ Appearance Mode), so
     // egui must not switch to its other built-in style when the system appearance changes.

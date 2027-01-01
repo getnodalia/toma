@@ -59,12 +59,12 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.end_row();
             ui.label(tl!("Segments:"));
             let slider = Slider::new(tl!("Segments:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
-            let r = slider.show(ui, egui::Id::unique("remix-segments"), &mut d.segments, &app.tokens).response;
+            let r = slider.show(ui, egui::Id::unique("remix-segments"), &mut d.segments, app.tokens).response;
             elems.push(("remixProperties.segments".into(), r.rect, format!("{:.0}", d.segments)));
             ui.end_row();
             ui.label(tl!("Variations:"));
             let slider = Slider::new(tl!("Variations:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
-            let r = slider.show(ui, egui::Id::unique("remix-variations"), &mut d.variations, &app.tokens).response;
+            let r = slider.show(ui, egui::Id::unique("remix-variations"), &mut d.variations, app.tokens).response;
             elems.push(("remixProperties.variations".into(), r.rect, format!("{:.0}", d.variations)));
             ui.end_row();
         });

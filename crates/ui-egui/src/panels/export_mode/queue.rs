@@ -1,3 +1,4 @@
+use crate::own::Drawn as _;
 use crate::own::Spot;
 
 use super::{Align2, CUSTOM, Color32, Rect, Reg, Tokens, TomaApp, Value, json, pos2};
@@ -60,7 +61,7 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         ui.label(egui::RichText::new(format!("{} · {label}", crate::i18n::t(preset))).size(11.0).color(col));
                     }
                     if status == "encoding" {
-                        crate::own::progress(ui, &t, it["progress"].as_f64().unwrap_or(0.0) as f32);
+                        crate::own::progress(ui, t, it["progress"].as_f64().unwrap_or(0.0) as f32);
                     }
                     ui.add_space(2.0);
                     ui.horizontal(|ui| {

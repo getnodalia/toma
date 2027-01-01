@@ -57,6 +57,7 @@ impl TomaApp {
     /// Top-level UI pass: set the language, honor the injected panic test hook, lay out header, body and status bar, and dispatch the active mode.
     pub(super) fn frame(&mut self, ui: &mut egui::Ui) {
         i18n::set_current(self.ui.language);
+        crate::own::dress(ui.ctx(), &self.tokens);
         if std::mem::take(&mut self.panic_next_frame) {
             crash::injected_fault("injected UI fault");
         }

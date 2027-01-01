@@ -606,7 +606,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
     // it sizes Icon view's cards, the Freeform canvas and List view's thumbnails (#3774): a List
     // without thumbnails has nothing for it to size
     let sizes = v.mode != ViewMode::List || app.session.prefs.project_panel.thumbnails;
-    let slider = Capsule::new(tl!("Zoom"), f64::from(sz), (48.0, 400.0)).enabled(sizes).show(ui, egui::Id::unique((pre, "zoom")), sr, &t);
+    let slider = Capsule::new(tl!("Zoom"), f64::from(sz), (48.0, 400.0)).enabled(sizes).show(ui, egui::Id::unique((pre, "zoom")), sr, t);
     app.auto.add(&format!("{pre}.iconSize"), sr, "Zoom");
     if let Some(change) = slider.change {
         sz = change.value as f32;

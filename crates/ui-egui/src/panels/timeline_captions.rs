@@ -6,6 +6,7 @@
 //! one `captions.*` command; every element registers an automation id (`timeline.caption.*`,
 //! `timeline.captionTrack.C1.*`).
 
+use crate::own::Drawn as _;
 use crate::own::Spot;
 use egui::{Align2, Color32, CursorIcon, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};

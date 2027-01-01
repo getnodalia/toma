@@ -110,8 +110,9 @@ nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev =
 nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d" }
 # Nodalia's own typefaces: the interface is drawn in Nodalia Arco.
 nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b" }
-nodui-kit-core = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-nodui-kit-egui = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
+nodui-kit-core = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+nodui-kit-egui = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+nodui-controls = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
 # The AI assistant: the chat, the providers and the MCP door, shared by the suite.
 nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
@@ -159,18 +160,18 @@ codegen-units = 1
 
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 [patch.crates-io]
-ecolor = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-emath = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-epaint = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-epaint_default_fonts = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui-winit = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui-wgpu = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui_glow = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui_extras = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui_kittest = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui_system_font_provider = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-eframe = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui_demo_lib = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-egui_inspection = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
-winit = { git = "https://github.com/getnodalia/nodui", rev = "3398a47798cfcba724fd2c7fe545931cc237aa40" }
+ecolor = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+emath = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+epaint = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+epaint_default_fonts = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui-winit = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui-wgpu = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui_glow = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui_extras = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui_kittest = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui_system_font_provider = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+eframe = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui_demo_lib = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+egui_inspection = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
+winit = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }

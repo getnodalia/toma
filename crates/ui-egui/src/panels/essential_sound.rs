@@ -598,7 +598,7 @@ fn slider(ui: &mut egui::Ui, cx: &mut Ctx, headed: bool, key: &str, capsule: Cap
 fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, capsule: Capsule) {
     let rect = Rect::from_center_size(track.center(), vec2(track.width(), CAPSULE));
     let before = capsule.value();
-    let change = capsule.show(ui, egui::Id::unique(("es-slider", key)), rect, &cx.t).change;
+    let change = capsule.show(ui, egui::Id::unique(("es-slider", key)), rect, cx.t).change;
     cx.auto.add(&format!("essentialSound.{key}"), track, key);
     let Some(change) = change else { return };
     let value = (change.value * 10.0).round() / 10.0;

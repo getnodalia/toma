@@ -87,15 +87,17 @@ impl<'a> HotNumberOptions<'a> {
 }
 
 /// Premiere "hot text": a blue number you drag horizontally to scrub, click to type a number or a
-/// calculation ([`crate::calc`]). `label` is the property's accessible name (for example
+/// calculation ([`nodui_controls::sum`]). `label` is the property's accessible name (for example
 /// "Position X"), used when the field switches to a text editor so screen readers can tell the
 /// value fields apart.
 /// Returns (response, Some(new value) when changed).
 pub fn hot_number(ui: &mut Ui, label: &str, id: egui::Id, value: f64, options: HotNumberOptions<'_>) -> (Response, Option<f64>) {
     let HotNumberOptions { speed, range: (min, max), decimals, suffix, tokens: t } = options;
     let unit = suffix.trim().to_owned();
-    // the field's own unit can be typed anywhere; calc ignores the common ones
-    let parse = move |text: &str, was: f64| if unit.is_empty() { crate::calc::eval(text, was) } else { crate::calc::eval(&text.replace(&unit, ""), was) };
+    // the field's own unit can be typed anywhere; a sum ignores the common ones
+    let parse = move |text: &str, was: f64| {
+        if unit.is_empty() { nodui_controls::sum::read(text, was) } else { nodui_controls::sum::read(&text.replace(&unit, ""), was) }
+    };
     let hot = Hot { font: Tokens::medium(12.5), ink: t.text, lit: Some(t.hot_text), size: None };
     let mut now = value;
     let number = Number::new(&mut now).id(id).hot(hot).speed(speed).range(min..=max).fixed_decimals(decimals).suffix(suffix).parse(parse);
@@ -180,15 +182,9 @@ pub fn timecode_field(
     resp.changed().then(|| Ok(rate.tick_of(now as i64).max(min)))
 }
 
-/// Escape closes a dialog or popup only when no mouse button is held: with one held it cancels the
-/// drag in progress instead (#580).
-pub fn escape_closes(ctx: &egui::Context) -> bool {
-    ctx.input(|i| i.key_pressed(egui::Key::Escape) && !i.pointer.any_down())
-}
-
 /// Keep a dialog's `draft` as a mouse press begins; Escape while the button is held puts it back,
 /// so a dragged number, slider or color returns to its value (#580). Call before drawing the
-/// dialog's widgets, and close the dialog with [`escape_closes`] so the same Escape keeps it open.
+/// dialog's widgets, and close the dialog with [`crate::own::escape_closes`] so the same Escape keeps it open.
 /// The draft is put back on every frame until the button comes up: on the Escape frame itself a
 /// color picker's popup, drawn after this call, still sets its color from the pointer.
 pub fn revert_drag_on_escape<T: Clone + Send + Sync + 'static>(ctx: &egui::Context, id: egui::Id, draft: &mut T) {
@@ -360,11 +356,6 @@ pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::
 /// Nodalia's round close button at the right end, as every creator dialog. Returns true when the
 /// close button was clicked.
 pub fn dialog_header(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &str) -> bool {
-    dialog_title(ui, t, title).2
-}
-
-/// The [`dialog_header`], with where its title and its close button are.
-pub(crate) fn dialog_title(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &str) -> (Rect, Rect, bool) {
     let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 28.0), egui::Sense::hover());
     let mut job = egui::text::LayoutJob::simple_singleline(title.to_owned(), crate::theme::Tokens::semibold(15.0), t.text);
     job.wrap = egui::text::TextWrapping::truncate_at_width((row.width() - 40.0).max(0.0));
@@ -376,7 +367,7 @@ pub(crate) fn dialog_title(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &
     // NDL names the button in English; screen readers get it in the interface's language.
     ui.ctx().accesskit_node_builder(id, |n| n.set_label(tl!("Close")));
     ui.add_space(8.0);
-    (Rect::from_min_max(row.min, egui::pos2(close.left(), row.bottom())), close, clicked)
+    clicked
 }
 
 /// Level meter bar (dBFS), vertical.
@@ -596,6 +587,7 @@ mod tests {
     /// draws stays inside the clip, and nothing is drawn once it is out entirely.
     #[test]
     fn a_cut_button_draws_only_inside_its_clip() {
+        use crate::own::Drawn as _;
         let t = Tokens::for_kind(ThemeKind::Dark);
         let ctx = egui::Context::default();
         crate::theme::install(&ctx, &t); // the letters' semibold font

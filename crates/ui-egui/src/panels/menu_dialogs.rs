@@ -577,7 +577,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.label(tlf!("Project: {name}", name = d.info["project"].as_str().unwrap_or_default()));
                 ui.horizontal(|ui| {
                     for (k, l) in [("general", tl!("General")), ("scratchDisks", tl!("Scratch Disks")), ("ingest", tl!("Ingest Settings"))] {
-                        let r = ui.add(crate::own::Button::tab(&app.tokens, p["tab"].as_str() == Some(k), l));
+                        let r = ui.add(crate::own::Button::tab(app.tokens, p["tab"].as_str() == Some(k), l));
                         push(&mut elems, format!("projectSettings.tab.{k}"), &r, l);
                         if r.clicked() {
                             p["tab"] = json!(k);
@@ -768,7 +768,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.label(tl!("Sensitivity:"));
                     let mut v = p["sensitivity"].as_f64().unwrap_or(50.0);
                     let slider = Slider::new(tl!("Sensitivity"), (0.0, 100.0), 0).reset(Some(50.0));
-                    let r = slider.show(ui, egui::Id::unique("scene-detect-sensitivity"), &mut v, &app.tokens).response;
+                    let r = slider.show(ui, egui::Id::unique("scene-detect-sensitivity"), &mut v, app.tokens).response;
                     push(&mut elems, "sceneDetect.sensitivity", &r, "Sensitivity");
                     p["sensitivity"] = json!(v);
                 });

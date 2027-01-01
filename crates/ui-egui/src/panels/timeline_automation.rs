@@ -12,6 +12,7 @@
 //! `timeline.track.A1.lane.kf.<n>` (the diamonds).
 
 use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use crate::own::Spot;
 use egui::{Align2, Color32, CursorIcon, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::json;

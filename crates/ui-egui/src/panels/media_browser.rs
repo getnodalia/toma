@@ -148,7 +148,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if prefs.view == "thumbnails" {
         let shown = app.ui.media_browser.thumbnail_drag.unwrap_or(prefs.thumbnail_size);
         let mut sz = shown;
-        let slider = Capsule::new(tl!("Zoom"), f64::from(shown), (60.0, 320.0)).show(ui, egui::Id::unique("media-browser-thumbnail-size"), zoom, &t);
+        let slider = Capsule::new(tl!("Zoom"), f64::from(shown), (60.0, 320.0)).show(ui, egui::Id::unique("media-browser-thumbnail-size"), zoom, t);
         app.auto.add("mediaBrowser.thumbnailSize", zoom, "Thumbnail size");
         if let Some(change) = slider.change {
             sz = change.value as f32;

@@ -3,6 +3,7 @@
 //! keyframe lane on the right. Also hosts the Color Grading panel body (same editor, grouped).
 
 use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use crate::own::{Spot, Swatch};
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};

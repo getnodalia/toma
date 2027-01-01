@@ -507,7 +507,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
         ui.set_width(620.0);
         ui.horizontal(|ui| {
             for &(id, label) in tabs {
-                let r = ui.add(crate::own::Button::tab(&app.tokens, d.tab == id, t(label)));
+                let r = ui.add(crate::own::Button::tab(app.tokens, d.tab == id, t(label)));
                 if r.clicked() {
                     d.tab = id.to_string();
                 }

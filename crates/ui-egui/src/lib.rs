@@ -38,7 +38,6 @@ macro_rules! tlf {
 pub mod assistant;
 pub mod automation;
 pub mod brand;
-pub mod calc;
 pub mod capture;
 mod cjk;
 pub mod control;

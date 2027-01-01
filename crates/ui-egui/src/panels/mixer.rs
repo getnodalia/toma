@@ -24,6 +24,7 @@ mod parts;
 pub(crate) use parts::{corners, zones};
 
 use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use crate::own::Spot;
 use std::collections::HashMap;
 
@@ -289,7 +290,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
     if height > 50.0 {
         let well = Rect::from_min_max(pos2(center - 23.0, fader_bottom - height), pos2(center + 9.0, fader_bottom));
         let vol = shown(app, &tr, LANE_VOLUME, cx.now);
-        let mut held = crate::own::Capsule::fader(tl!("Volume"), vol).show(ui, egui::Id::unique(("simple", &ap, "fader")), well, &t);
+        let mut held = crate::own::fader(tl!("Volume"), vol).show(ui, egui::Id::unique(("simple", &ap, "fader")), well, t);
         held.response = held.response.on_hover_text(tl!("Volume (drag; double-click: 0 dB)"));
         app.auto.add(&format!("{ap}.fader"), well, &format!("Volume {}", db_text(vol)));
         hold(app, ui, cx, id, LANE_VOLUME, vol, &held);
@@ -389,14 +390,14 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     // the slots and the menu of the panel, at the left of its foot
     let at = |i: f32| Rect::from_center_size(pos2(footer.min.x + 26.0 + i * 32.0, footer.center().y), vec2(28.0, 28.0));
     let inks = [t.icon, t.tab_text_active];
-    let slots = Spot::new(at(0.0), egui::Id::unique("mixer-fx-toggle"), tl!("Show/Hide Effects and Sends")).on(app.ui.mixer_fx_open).lit(&t);
+    let slots = Spot::new(at(0.0), egui::Id::unique("mixer-fx-toggle"), tl!("Show/Hide Effects and Sends")).on(app.ui.mixer_fx_open).lit(t);
     let aresp = slots.icon(ui, Icon::Fx, 16.0, inks);
     app.auto.add("mixer.showEffects", at(0.0), "Show/Hide Effects and Sends");
     if aresp.clicked() {
         app.ui.mixer_fx_open = !app.ui.mixer_fx_open;
     }
     // panel menu: Show/Hide Tracks, Meter Input(s) Only
-    let mresp = Spot::new(at(1.0), egui::Id::unique("mixer-menu"), tl!("Audio Track Mixer menu")).lit(&t).icon(ui, Icon::Hamburger, 16.0, inks);
+    let mresp = Spot::new(at(1.0), egui::Id::unique("mixer-menu"), tl!("Audio Track Mixer menu")).lit(t).icon(ui, Icon::Hamburger, 16.0, inks);
     app.auto.add("mixer.menu", at(1.0), "Audio Track Mixer menu");
     let show_hide_id = egui::Id::unique(SHOW_HIDE_TRACKS_OPEN);
     let mut show_hide: bool = ui.data(|d| d.get_temp(show_hide_id)).unwrap_or(false);
@@ -657,7 +658,7 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                 Some(s) => {
                     let mut lvl = s.level_db;
                     let slider = Slider::new(tl!("Level"), (FADER_MIN_DB, FADER_MAX_DB), 1).reset(Some(0.0)).text("dB");
-                    let sl = slider.show(ui, egui::Id::unique((&ap, "send-level", k)), &mut lvl, &t);
+                    let sl = slider.show(ui, egui::Id::unique((&ap, "send-level", k)), &mut lvl, t);
                     app.auto.add(&format!("{ap}.send.{k}.level"), sl.response.rect, "Send level");
                     if sl.change.is_some() {
                         cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "levelDb": lvl}));
@@ -962,7 +963,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, cx: &mut Ctx) {
         let side = if cmd == "playback.toggle" { PLAY } else { SIDE };
         let r = Rect::from_center_size(pos2(x + side / 2.0, row.center().y), vec2(side, side));
         let clicked = if cmd == "voiceover.recordToggle" {
-            let resp = Spot::new(r, egui::Id::unique(("mixer-transport", cmd)), tip).on(app.session.voiceover.recording()).lit(&t).show(ui);
+            let resp = Spot::new(r, egui::Id::unique(("mixer-transport", cmd)), tip).on(app.session.voiceover.recording()).lit(t).show(ui);
             app.auto.add(&format!("mixer.transport.{cmd}"), r, tip);
             ui.painter().circle_filled(r.center(), 6.0, RED);
             resp.clicked()

@@ -308,7 +308,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let file = status.strip_prefix("Downloading ").unwrap_or(status);
                         let at = format!("{file} · {:.0} %", frac * 100.0);
                         ui.label(egui::RichText::new(at.trim_start_matches(" · ")).color(t.text).size(11.5));
-                        crate::own::progress(ui, &t, *frac);
+                        crate::own::progress(ui, t, *frac);
                         let b = ui.small_press(tl!("Cancel"));
                         auto.add("tts.download.cancel", visible(ui, b.rect), "Cancel download");
                         if b.clicked() {
@@ -378,7 +378,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             ui.add_space(10.0);
             label(ui, &t, tl!("Pace"));
             let slider = Slider::new(tl!("Pace"), (toma_tts::MIN_PACE, toma_tts::MAX_PACE), 2).step(0.05).reset(Some(1.0)).width(w - 56.0).suffix("×");
-            let s = slider.show(ui, egui::Id::unique("tts-pace"), &mut d.pace, &t).response;
+            let s = slider.show(ui, egui::Id::unique("tts-pace"), &mut d.pace, t).response;
             auto.add("tts.pace", visible(ui, s.rect), "Pace");
             let (r, _) = ui.allocate_exact_size(vec2(w - 56.0, 14.0), Sense::hover());
             for (x, l) in [(0.0, crate::widgets::regional(ui.ctx(), "0.5×")), (1.0 / 3.0, "1×".into()), (1.0, "2×".into())] {

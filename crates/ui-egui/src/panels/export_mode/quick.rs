@@ -146,7 +146,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
         }
         close = true;
     }
-    if close || crate::widgets::escape_closes(ctx) || (clicked_elsewhere && !toggled) {
+    if close || crate::own::escape_closes(ctx) || (clicked_elsewhere && !toggled) {
         app.ui.export.quick_open = false;
     }
 }

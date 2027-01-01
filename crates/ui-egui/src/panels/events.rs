@@ -6,6 +6,7 @@
 //! `progress.cancel.<id>`, `progress.showFinished`. State: `ui.panels.events` / `ui.panels.progress`.
 
 use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use egui::{Align2, Color32, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::json;
 use toma_engine::panels::{Level, LogEntry};

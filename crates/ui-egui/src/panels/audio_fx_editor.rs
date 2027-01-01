@@ -184,7 +184,7 @@ impl Ed<'_> {
         let reset = self.inst.def().and_then(|d| d.param(pid)).and_then(|p| p.default.as_f64());
         let id = ui.scope_id().with(("fx-slider", pid));
         let text = format!("{label} {unit}");
-        let shown = slider.reset(reset).text(text.trim()).show(ui, id, &mut v, &self.t);
+        let shown = slider.reset(reset).text(text.trim()).show(ui, id, &mut v, self.t);
         self.auto(format!("fxEditor.{}.param.{pid}", self.fx), shown.response.rect, label);
         if shown.held || shown.released {
             self.drafts.insert(pid.to_string(), v);
