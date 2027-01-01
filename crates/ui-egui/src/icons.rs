@@ -345,28 +345,23 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
     }
 }
 
+/// Paint the NDL icon called `name` centred in `rect`.
+pub(crate) fn paint_named(painter: &Painter, rect: Rect, name: &str, color: Color32) {
+    if let Some(glyph) = nodalia_theme::icons::get(name) {
+        nodalia_theme::icons::suite::paint_tool(painter, rect.expand(rect.width() / 12.0), glyph, color, accent_for(painter.ctx(), color));
+    }
+}
+
 /// An icon button: returns the response; `active` draws the selected state.
 pub fn button(ui: &mut egui::Ui, icon: Icon, size: f32, active: bool, t: &crate::theme::Tokens, tooltip: &str) -> egui::Response {
-    let (rect, resp) = ui.allocate_exact_size(vec2(size, size), egui::Sense::click());
-    let bg = if resp.is_pointer_button_down_on() {
-        Some(t.pressed)
-    } else if resp.hovered() {
-        Some(t.hover)
-    } else {
-        None
-    };
-    if let Some(bg) = bg {
-        ui.painter().rect_filled(rect, t.radius_sm, bg);
-    }
-    let col = if active {
-        t.icon_active
-    } else if resp.hovered() {
-        t.tab_text_active
-    } else {
-        t.icon
-    };
-    paint(ui.painter(), rect.shrink(size * 0.2), icon, col);
-    if tooltip.is_empty() { resp } else { resp.on_hover_text(tooltip) }
+    let (rect, place) = ui.allocate_exact_size(vec2(size, size), egui::Sense::hover());
+    let ink = if active { [t.icon_active; 2] } else { [t.icon, t.tab_text_active] };
+    crate::own::Spot::new(rect, place.id.with("button"), tooltip).ground([Color32::TRANSPARENT, t.hover, t.pressed], t.radius_sm).icon(
+        ui,
+        icon,
+        size * 0.6,
+        ink,
+    )
 }
 
 #[cfg(test)]

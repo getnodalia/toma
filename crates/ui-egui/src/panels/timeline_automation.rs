@@ -12,6 +12,7 @@
 //! `timeline.track.A1.lane.kf.<n>` (the diamonds).
 
 use crate::own::Controls as _;
+use crate::own::Spot;
 use egui::{Align2, Color32, CursorIcon, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::json;
 use toma_project::mixer::{LANE_MUTE, LANE_PAN, LANE_VOLUME, lane_info, parse_fx_lane, send_lane};
@@ -98,16 +99,12 @@ fn band(r: &Row) -> Rect {
 pub fn header_button(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence, r: &Row, rect: Rect, visible: Rect, label: &str, t: &Tokens) {
     let Some(tr) = seq.track(r.track) else { return };
     let showing = app.ui.timeline.track_lanes.get(&r.track.0).cloned();
-    let resp = crate::widgets::icon_toggle(
+    let resp = Spot::new(rect, egui::Id::unique(("lanebtn", r.track.0)), tl!("Show Keyframes")).within(visible).on(showing.is_some()).small_icon(
         ui,
-        rect.intersect(visible),
         Icon::Keyframe,
-        showing.is_some(),
+        if showing.is_some() { LANE_COL } else { t.text_faint },
         t,
-        egui::Id::unique(("lanebtn", r.track.0)),
-        Some(LANE_COL),
-    )
-    .on_hover_text(tl!("Show Keyframes"));
+    );
     app.auto.add(&format!("timeline.track.{label}.keyframes"), rect, "Show Keyframes");
     let opts = lane_options(tr);
     egui::Popup::menu(&resp).show(|ui| {

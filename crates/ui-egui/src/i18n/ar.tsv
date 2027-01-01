@@ -542,6 +542,10 @@
 	Mute	كتم
 	Send {n} Level	مستوى الإرسال {n}
 	Show Keyframes	إظهار الإطارات المفتاحية
+	Lock Track	قفل المسار
+	Sync Lock	قفل المزامنة
+	Show Track	إظهار المسار
+	Show Layer	إظهار الطبقة
 	Clip Keyframes	الإطارات المفتاحية للمقطع
 	Track Keyframes	الإطارات المفتاحية للمسار
 	Delete	حذف

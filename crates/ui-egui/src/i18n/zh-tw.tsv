@@ -542,6 +542,10 @@
 	Mute	靜音
 	Send {n} Level	傳送 {n} 位準
 	Show Keyframes	顯示關鍵影格
+	Lock Track	鎖定軌道
+	Sync Lock	同步鎖定
+	Show Track	顯示軌道
+	Show Layer	顯示圖層
 	Clip Keyframes	剪輯關鍵影格
 	Track Keyframes	軌道關鍵影格
 	Delete	刪除

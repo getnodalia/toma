@@ -542,6 +542,10 @@
 	Mute	Tắt tiếng
 	Send {n} Level	Mức gửi {n}
 	Show Keyframes	Hiện khung hình chính
+	Lock Track	Khóa track
+	Sync Lock	Khóa đồng bộ
+	Show Track	Hiện track
+	Show Layer	Hiện lớp
 	Clip Keyframes	Khung hình chính của clip
 	Track Keyframes	Khung hình chính của track
 	Delete	Xóa

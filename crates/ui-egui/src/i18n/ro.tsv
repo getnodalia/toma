@@ -542,6 +542,10 @@
 	Mute	Mut
 	Send {n} Level	Nivel send {n}
 	Show Keyframes	Afișează cadrele cheie
+	Lock Track	Blochează pista
+	Sync Lock	Blocare sincronizare
+	Show Track	Afișează pista
+	Show Layer	Afișează stratul
 	Clip Keyframes	Cadre cheie clip
 	Track Keyframes	Cadre cheie pistă
 	Delete	Șterge

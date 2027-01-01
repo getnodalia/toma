@@ -3,13 +3,14 @@
 
 use super::field::Writer;
 use super::mark::Pressed as _;
-use super::{Shelf, color, family};
-use egui::{Color32, FontId, Response, Ui, Widget};
+use super::{Shelf, color, family, hot};
+use egui::response::Flags;
+use egui::{Color32, FontId, Id, Response, Ui, Vec2, Widget, vec2};
 use nodui_kit_core::field::FieldColors;
 use nodui_kit_core::geometry::Point;
 use nodui_kit_core::reactive::Signal;
 use nodui_kit_core::scene::{Color, Family, Stroke, TextStyle as Face};
-use nodui_kit_core::view::{self, FrameStyle, PressState, Writing};
+use nodui_kit_core::view::{self, Align, FrameStyle, PressState, Writing};
 use nodui_kit_egui::Host;
 use std::cell::RefCell;
 use std::ops::RangeInclusive;
@@ -23,12 +24,32 @@ pub(crate) struct Number<'a> {
     /// Sets the number, if it is given another, and says which it is.
     value: Box<dyn FnMut(Option<f64>) -> f64 + 'a>,
     speed: f64,
-    range: (f64, f64),
+    pub(super) range: (f64, f64),
     /// The least and the most that are shown; without them it shows what its speed changes.
     decimals: (usize, Option<usize>),
     around: (String, String),
     format: Option<Format>,
     parse: Parse,
+    id: Option<Id>,
+    hot: Option<Hot>,
+}
+
+/// A figure in the text of a panel: it counts what is written at the end, and not as it is typed.
+#[derive(Clone)]
+pub(crate) struct Hot {
+    pub font: FontId,
+    pub ink: Color32,
+    /// Its colour under the pointer, with a line under it.
+    pub lit: Option<Color32>,
+    /// How large it is; without it, as its text.
+    pub size: Option<Vec2>,
+}
+
+/// What came of a number in a pass.
+pub(crate) struct Told {
+    pub response: Response,
+    /// What was written in it, if it is done and means nothing.
+    pub refused: Option<String>,
 }
 
 impl<'a> Number<'a> {
@@ -47,7 +68,24 @@ impl<'a> Number<'a> {
             around: Default::default(),
             format: None,
             parse: Rc::new(crate::calc::eval),
+            id: None,
+            hot: None,
         }
+    }
+
+    pub fn id(mut self, id: Id) -> Self {
+        self.id = Some(id);
+        self
+    }
+
+    pub fn hot(mut self, hot: Hot) -> Self {
+        self.hot = Some(hot);
+        self
+    }
+
+    /// What `text` means, where there was `was`.
+    pub(super) fn means(&self, text: &str, was: f64) -> Option<f64> {
+        (self.parse)(text, was).filter(|v| v.is_finite())
     }
 
     /// What a point of a drag or an arrow adds.
@@ -82,6 +120,12 @@ impl<'a> Number<'a> {
         self
     }
 
+    /// What a text means, given the number there was before it was written.
+    pub fn parse(mut self, parse: impl Fn(&str, f64) -> Option<f64> + 'static) -> Self {
+        self.parse = Rc::new(parse);
+        self
+    }
+
     /// How it is shown and what a text means, given the number there was before it was written.
     pub fn reads(mut self, format: impl Fn(f64) -> String + 'static, parse: impl Fn(&str, f64) -> Option<f64> + 'static) -> Self {
         self.format = Some(Rc::new(format));
@@ -101,6 +145,12 @@ struct Setup {
     around: (String, String),
     separator: char,
     colors: FieldColors,
+    hot: bool,
+    lit: Option<Color>,
+    /// The line under it, when it is lit.
+    line: Option<Color>,
+    /// It starts at the left of a place larger than it.
+    placed: bool,
 }
 
 /// The ground at rest, with the pointer on it and pressed.
@@ -119,13 +169,17 @@ struct Kept {
     value: Signal<f64>,
     writing: Writing,
     writer: Writer,
+    /// The last change of a drag came with its end, which is still to be told.
+    ending: bool,
+    /// What it says, which can change with what is around it and the number be the same.
+    said: Signal<String>,
     /// They change with what is around it.
     reads: Rc<RefCell<(Option<Format>, Parse)>>,
 }
 
 impl Kept {
     fn new(setup: Setup, look: Look, value: f64, reads: (Option<Format>, Parse)) -> Self {
-        let (look, value, writing) = (Signal::new(look), Signal::new(value), Writing::default());
+        let (look, value, writing, said) = (Signal::new(look), Signal::new(value), Writing::default(), Signal::new(String::new()));
         let formats = reads.0.is_some();
         let reads = Rc::new(RefCell::new(reads));
         let (parse, separator) = (Rc::clone(&reads), setup.separator);
@@ -144,15 +198,29 @@ impl Kept {
                 let parse = Rc::clone(&parse.borrow().1);
                 parse(&text, was)
             });
+        if setup.hot {
+            let align = if setup.placed { Align::Start } else { Align::Center };
+            field = field.at_the_end().sideways().paces(hot::PACES.0, hot::PACES.1).align(align).padding(if setup.placed {
+                2.0 * hot::PADDING
+            } else {
+                hot::PADDING
+            });
+        }
+        if let Some(lit) = setup.lit {
+            field = field.lit(lit);
+        }
         if formats {
-            let format = Rc::clone(&reads);
+            let (format, said) = (Rc::clone(&reads), said.clone());
             field = field.format(move |v| {
+                said.with(|_| ());
                 let format = format.borrow().0.clone();
                 format.map_or_else(|| v.to_string(), |f| f(v))
             });
         }
         let ground = look.clone();
+        let line = setup.line;
         let field = field.view_with(move |state: PressState| {
+            let over = line.map_or_else(view::empty, |color| hot::Underline { state: state.clone(), color }.view());
             let style = move || {
                 let lit = state.focused.get();
                 ground.with(|l| {
@@ -160,9 +228,26 @@ impl Kept {
                     FrameStyle { fill, stroke, radius: l.radius }
                 })
             };
-            view::frame(Point::ZERO, style, view::empty())
+            view::frame(Point::ZERO, style, over)
         });
-        Self { setup, host: Host::new(view::leave_keyboard(field)), look, value, writing, writer: Writer::default(), reads }
+        Self { setup, host: Host::new(view::leave_keyboard(field)), look, value, writing, writer: Writer::default(), ending: false, said, reads }
+    }
+
+    /// Its changes come between the start and the end of the drag of `response`, as whoever holds
+    /// something for as long as a drag lasts expects.
+    fn follow_drag(&mut self, response: &mut Response, was: f64) {
+        let flags = &mut response.flags;
+        if std::mem::take(&mut self.ending) {
+            flags.insert(Flags::DRAG_STOPPED);
+        } else if self.value.get() != was && flags.contains(Flags::DRAG_STOPPED) {
+            flags.remove(Flags::DRAG_STOPPED);
+            flags.insert(Flags::DRAGGED);
+            self.ending = true;
+            response.ctx.request_repaint();
+        } else if flags.contains(Flags::IS_POINTER_BUTTON_DOWN_ON) && !flags.contains(Flags::DRAGGED) {
+            // not a drag yet for egui; it comes with its first change
+            self.value.set(was);
+        }
     }
 
     /// What it says now.
@@ -189,7 +274,7 @@ impl Number<'_> {
         // a drag moves by whole points
         let changes = (1.0 / self.speed.abs().max(1e-9)).log10().ceil().clamp(0.0, 12.0) as usize;
         let most = self.decimals.1.unwrap_or(changes + 2).max(self.decimals.0);
-        let text = style.override_text_color.unwrap_or(style.widgets.inactive.text_color());
+        let text = self.hot.as_ref().map_or_else(|| style.override_text_color.unwrap_or(style.widgets.inactive.text_color()), |h| h.ink);
         Setup {
             size: font.size,
             family: family(&font.family),
@@ -205,24 +290,43 @@ impl Number<'_> {
                 selected_text: Some(color(style.selection.stroke.color)),
                 caret: color(style.text_cursor.stroke.color),
             },
+            hot: self.hot.is_some(),
+            lit: self.hot.as_ref().and_then(|h| h.lit).map(color),
+            line: self.hot.as_ref().and_then(|h| h.lit).map(|c| color(c.gamma_multiply(0.6))),
+            placed: self.hot.as_ref().is_some_and(|h| h.size.is_some()),
         }
     }
 }
 
-impl Widget for Number<'_> {
-    fn ui(mut self, ui: &mut Ui) -> Response {
-        let id = ui.next_auto_id();
-        let font = ui.style().drag_value_text_style.resolve(ui.style());
-        let setup = self.setup(ui, &font);
+impl Number<'_> {
+    fn look(&self, ui: &Ui) -> Look {
         let style = ui.visuals();
         let edge = style.selection.stroke;
-        let look = Look {
-            fill: [&style.widgets.inactive, &style.widgets.hovered, &style.widgets.active].map(|s| color(s.weak_bg_fill)),
+        let rest = [&style.widgets.inactive, &style.widgets.hovered, &style.widgets.active];
+        Look {
+            fill: rest.map(|s| color(if self.hot.is_some() { Color32::TRANSPARENT } else { s.weak_bg_fill })),
             written: (color(style.text_edit_bg_color()), Stroke { width: edge.width, color: color(edge.color) }),
             radius: f32::from(style.widgets.inactive.corner_radius.nw),
-        };
+        }
+    }
+
+    /// How large it is around `text`.
+    fn size(&self, ui: &Ui, text: Vec2, writes: bool) -> Vec2 {
+        match &self.hot {
+            Some(Hot { size: Some(size), .. }) => *size,
+            // as high written as not, or the rows under it would move
+            Some(_) => vec2(if writes { text.x + 12.0 } else { text.x }, text.y) + Vec2::splat(2.0 * hot::PADDING),
+            None => (text.ceil() + 2.0 * ui.spacing().button_padding).max(ui.spacing().interact_size),
+        }
+    }
+
+    pub fn show(mut self, ui: &mut Ui) -> Told {
+        let id = self.id.unwrap_or_else(|| ui.next_auto_id());
+        let font = self.hot.as_ref().map_or_else(|| ui.style().drag_value_text_style.resolve(ui.style()), |h| h.font.clone());
+        let (setup, look) = (self.setup(ui, &font), self.look(ui));
         let was = (self.value)(None);
-        let value = was.max(self.range.0).min(self.range.1);
+        // a figure may show what it could not be set to
+        let value = if self.hot.is_some() { was } else { was.max(self.range.0).min(self.range.1) };
         let reads = (self.format.clone(), Rc::clone(&self.parse));
         NUMBERS.with_borrow_mut(|all| {
             let kept = all.get(ui.ctx(), id, |k| k.setup == setup, || Kept::new(setup.clone(), look.clone(), value, reads.clone()));
@@ -231,23 +335,35 @@ impl Widget for Number<'_> {
             if kept.value.get() != value {
                 kept.value.set(value);
             }
-            let text = ui.painter().layout_no_wrap(kept.text(value), font.clone(), Color32::PLACEHOLDER).size();
-            let size = (text.ceil() + 2.0 * ui.spacing().button_padding).max(ui.spacing().interact_size);
             let writes = kept.writing.on.get();
             if writes {
                 kept.writer.take(ui.ctx(), id, &kept.writing.text, &kept.writing.selection);
+                if self.hot.is_some() && ui.memory(|m| m.has_focus(id)) {
+                    hot::arrows(ui, &kept.writing, &kept.value, &self);
+                }
             }
+            let said = kept.text(value);
+            if !writes && kept.said.with(|s| *s != said) {
+                kept.said.set(said.clone());
+            }
+            let text = ui.painter().layout_no_wrap(said, font.clone(), Color32::PLACEHOLDER).size();
+            let size = self.size(ui, text, writes);
             let mut response = kept.host.show_as(ui, id, size);
+            let mut refused = None;
             if kept.writing.on.get() {
                 kept.writer.tell(ui.ctx(), id, &kept.writing.text, &kept.writing.selection);
             } else {
                 Writer::forget(ui.ctx(), id);
                 if writes {
                     ui.memory_mut(|m| m.surrender_focus(id));
+                    refused = Some(kept.writing.text.get()).filter(|t| self.means(t, was).is_none());
                 }
             }
+            if self.hot.is_some() && !writes {
+                kept.follow_drag(&mut response, value);
+            }
             let now = kept.value.get();
-            if now != was {
+            if now != value || (self.hot.is_none() && now != was) {
                 (self.value)(Some(now));
                 response.mark_changed();
                 ui.ctx().request_repaint();
@@ -256,8 +372,14 @@ impl Widget for Number<'_> {
             if !name.is_empty() && ui.ctx().has_accesskit_node(id) {
                 ui.ctx().accesskit_node_builder(id, |node| node.set_label(name));
             }
-            response
+            Told { response, refused }
         })
+    }
+}
+
+impl Widget for Number<'_> {
+    fn ui(self, ui: &mut Ui) -> Response {
+        self.show(ui).response
     }
 }
 
@@ -296,6 +418,32 @@ mod tests {
         assert_eq!(*h.state(), 250.0);
         assert!(!h.ctx.text_edit_focused());
         assert_eq!(shown(&h).as_deref(), Some("250 px"));
+    }
+
+    /// What is drawn, which is not what it tells a screen reader.
+    fn drawn<T>(h: &Harness<'_, T>) -> Vec<String> {
+        let texts = h.output().shapes.iter().filter_map(|s| match &s.shape {
+            egui::Shape::Text(t) => Some(t.galley.text().to_owned()),
+            _ => None,
+        });
+        texts.collect()
+    }
+
+    /// The timecodes of the monitors stayed at the first time they had shown.
+    #[test]
+    fn another_number_or_another_way_to_say_it_is_drawn() {
+        let mut h = harness((792, ':'), |ui, (v, sign): &mut (i64, char)| {
+            let sign = *sign;
+            ui.add(Number::new(v).reads(move |v| format!("{v:04}{sign}"), |_, _| None))
+        });
+        h.run();
+        assert_eq!(drawn(&h), ["0792:"]);
+        h.state_mut().0 = 102;
+        h.run();
+        assert_eq!(drawn(&h), ["0102:"]);
+        h.state_mut().1 = ';';
+        h.run();
+        assert_eq!(drawn(&h), ["0102;"]);
     }
 
     #[test]

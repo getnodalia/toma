@@ -6,15 +6,18 @@
 mod button;
 mod combo;
 mod field;
+mod hot;
 mod mark;
 mod menu;
 mod number;
+mod spot;
 
 pub(crate) use button::{Button, Controls};
 pub(crate) use combo::Combo;
 pub(crate) use field::Field;
 pub(crate) use mark::{Check, Radio};
-pub(crate) use number::Number;
+pub(crate) use number::{Hot, Number};
+pub(crate) use spot::Spot;
 
 use crate::theme::Tokens;
 use egui::{Color32, Id, Rect};

@@ -542,6 +542,10 @@
 	Mute	Slå lyden fra
 	Send {n} Level	Send {n} niveau
 	Show Keyframes	Vis keyframes
+	Lock Track	Lås spor
+	Sync Lock	Synkroniseringslås
+	Show Track	Vis spor
+	Show Layer	Vis lag
 	Clip Keyframes	Klipkeyframes
 	Track Keyframes	Sporkeyframes
 	Delete	Slet

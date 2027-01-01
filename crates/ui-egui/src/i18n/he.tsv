@@ -542,6 +542,10 @@
 	Mute	השתק
 	Send {n} Level	רמת שליחה {n}
 	Show Keyframes	הצג פריימי מפתח
+	Lock Track	נעילת המסלול
+	Sync Lock	נעילת סנכרון
+	Show Track	הצגת המסלול
+	Show Layer	הצגת השכבה
 	Clip Keyframes	פריימי מפתח של קליפ
 	Track Keyframes	פריימי מפתח של רצועה
 	Delete	מחק

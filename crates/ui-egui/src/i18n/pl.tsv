@@ -536,6 +536,10 @@
 	Mute	Wycisz
 	Send {n} Level	Poziom wysyłki {n}
 	Show Keyframes	Pokaż klatki kluczowe
+	Lock Track	Zablokuj ścieżkę
+	Sync Lock	Blokada synchronizacji
+	Show Track	Pokaż ścieżkę
+	Show Layer	Pokaż warstwę
 	Clip Keyframes	Klatki kluczowe klipu
 	Track Keyframes	Klatki kluczowe ścieżki
 	Delete	Usuń

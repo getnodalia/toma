@@ -6,6 +6,7 @@
 //! one `captions.*` command; every element registers an automation id (`timeline.caption.*`,
 //! `timeline.captionTrack.C1.*`).
 
+use crate::own::Spot;
 use egui::{Align2, Color32, CursorIcon, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{CaptionTrack, ClipId, Sequence};
@@ -122,28 +123,22 @@ pub fn paint(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence, area: Rect, l
             }
         });
         let lock_r = Rect::from_center_size(pos2(hrect.min.x + 49.0, row.center().y), vec2(18.0, 18.0));
-        let lresp = crate::widgets::icon_toggle(
+        let lresp = Spot::new(lock_r, egui::Id::unique(("cap-lock", tr.id.0)), tl!("Lock Track")).quiet().on(tr.locked).small_icon(
             ui,
-            lock_r,
             if tr.locked { Icon::Lock } else { Icon::Unlock },
-            true,
+            if tr.locked { t.icon_active } else { t.text_dim },
             t,
-            egui::Id::unique(("cap-lock", tr.id.0)),
-            Some(if tr.locked { t.icon_active } else { t.text_dim }),
         );
         app.auto.add(&format!("timeline.captionTrack.{label}.locked"), lock_r, "Toggle Caption Track Lock");
         if lresp.clicked() {
             actions.push(("captions.setTrack".into(), json!({"track": tr.id.0, "locked": !tr.locked})));
         }
         let eye_r = Rect::from_center_size(pos2(hrect.min.x + 73.0, row.center().y), vec2(18.0, 18.0));
-        let eresp = crate::widgets::icon_toggle(
+        let eresp = Spot::new(eye_r, egui::Id::unique(("cap-eye", tr.id.0)), tl!("Show Track")).quiet().on(tr.enabled).small_icon(
             ui,
-            eye_r,
             if tr.enabled { Icon::Eye } else { Icon::EyeOff },
-            true,
+            t.text_dim,
             t,
-            egui::Id::unique(("cap-eye", tr.id.0)),
-            Some(t.text_dim),
         );
         app.auto.add(&format!("timeline.captionTrack.{label}.enabled"), eye_r, "Toggle Caption Track Output");
         if eresp.clicked() {

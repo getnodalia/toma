@@ -545,6 +545,10 @@
 	Mute	静音
 	Send {n} Level	发送 {n} 电平
 	Show Keyframes	显示关键帧
+	Lock Track	锁定轨道
+	Sync Lock	同步锁定
+	Show Track	显示轨道
+	Show Layer	显示图层
 	Clip Keyframes	剪辑关键帧
 	Track Keyframes	轨道关键帧
 	Delete	删除

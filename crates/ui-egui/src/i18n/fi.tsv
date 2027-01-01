@@ -542,6 +542,10 @@
 	Mute	Mykistä
 	Send {n} Level	Lähetyksen {n} taso
 	Show Keyframes	Näytä avainkehykset
+	Lock Track	Lukitse raita
+	Sync Lock	Synkronointilukitus
+	Show Track	Näytä raita
+	Show Layer	Näytä taso
 	Clip Keyframes	Leikkeen avainkehykset
 	Track Keyframes	Raidan avainkehykset
 	Delete	Poista

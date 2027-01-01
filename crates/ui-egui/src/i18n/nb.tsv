@@ -542,6 +542,10 @@
 	Mute	Demp
 	Send {n} Level	Sendenivå {n}
 	Show Keyframes	Vis nøkkelbilder
+	Lock Track	Lås spor
+	Sync Lock	Synkroniseringslås
+	Show Track	Vis spor
+	Show Layer	Vis lag
 	Clip Keyframes	Klippnøkkelbilder
 	Track Keyframes	Spornøkkelbilder
 	Delete	Slett
