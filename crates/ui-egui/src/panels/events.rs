@@ -5,6 +5,7 @@
 //! `events.clearAll`, `events.row.<id>`, `events.details`; Progress — `progress.job.<id>`,
 //! `progress.cancel.<id>`, `progress.showFinished`. State: `ui.panels.events` / `ui.panels.progress`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::json;
 use toma_engine::panels::{Level, LogEntry};
@@ -67,16 +68,15 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             Level::Warning => tl!("Warnings and Errors"),
             Level::Error => tl!("Errors Only"),
         };
-        let r =
-            nodalia_ui::ComboBox::from_id_salt("events-filter").icon(crate::widgets::combo_chevron).selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
-                for l in [Level::Info, Level::Warning, Level::Error] {
-                    let r = ui.selectable_label(min == l, label(l));
-                    elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
-                    if r.clicked() {
-                        level = Some(l);
-                    }
+        let r = crate::own::Combo::new("events-filter").selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
+            for l in [Level::Info, Level::Warning, Level::Error] {
+                let r = ui.choice(min == l, label(l));
+                elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
+                if r.clicked() {
+                    level = Some(l);
                 }
-            });
+            }
+        });
         elems.push(("events.filter".into(), r.response.rect, label(min).into()));
         let log = &app.session.log;
         for l in [Level::Error, Level::Warning, Level::Info] {
@@ -84,7 +84,7 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             glyph(ui.painter(), gr.center(), l);
             ui.add(egui::Label::new(RichText::new(log.count(l).to_string()).color(t.text_dim)).extend());
         }
-        let r = ui.button(tl!("Clear All"));
+        let r = ui.press(tl!("Clear All"));
         elems.push(("events.clearAll".into(), r.rect, "Clear All".into()));
         clear = r.clicked();
     });
@@ -152,7 +152,7 @@ pub fn progress(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut elems: Vec<(String, Rect, String)> = Vec::new();
     let mut cancel = None;
     let mut finished = show_finished;
-    let r = ui.checkbox(&mut finished, tl!("Show finished jobs"));
+    let r = ui.check(&mut finished, tl!("Show finished jobs"));
     elems.push(("progress.showFinished".into(), r.rect, "Show finished jobs".into()));
     ui.add_space(4.0);
     let active = jobs.iter().filter(|j| j["finished"] != json!(true)).count();

@@ -4,6 +4,7 @@
 //! preferences file. A built-in workspace can be changed and reset but not deleted or renamed;
 //! deleting its saved changes brings back the original.
 
+use crate::own::Controls as _;
 use egui::Align2;
 use serde_json::{Value, json};
 
@@ -191,11 +192,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                 WorkspaceDialog::SaveAs { name } => {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Name:"));
-                        let r = ui.text_edit_singleline(name);
+                        let r = ui.add(crate::widgets::text_line(name));
                         push("workspaces.save.name", &r, "Name");
                     });
                     crate::widgets::dialog_buttons(ui, |ui| {
-                        let r = ui.button(tl!("Cancel"));
+                        let r = ui.press(tl!("Cancel"));
                         push("workspaces.save.cancel", &r, "Cancel");
                         close |= r.clicked();
                         let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
@@ -207,7 +208,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 WorkspaceDialog::Edit { selected, name } => {
                     for (i, n) in names.iter().enumerate() {
-                        let r = ui.selectable_label(selected.as_ref() == Some(n), crate::i18n::t(n));
+                        let r = ui.choice(selected.as_ref() == Some(n), crate::i18n::t(n));
                         push(&format!("workspaces.edit.row.{i}"), &r, n);
                         if r.clicked() {
                             *selected = Some(n.clone());
@@ -221,7 +222,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         ui.label(tl!("Name:"));
                         let r = crate::widgets::accessible_name(ui.add_enabled(own, crate::widgets::text_line(name)), "Name");
                         push("workspaces.edit.name", &r, "Name");
-                        let r = ui.add_enabled(own && sel.as_deref() != Some(name.trim()), egui::Button::new(tl!("Rename")));
+                        let r = ui.add_enabled(own && sel.as_deref() != Some(name.trim()), crate::own::Button::new(tl!("Rename")));
                         push("workspaces.edit.rename", &r, "Rename");
                         if r.clicked()
                             && let Some(s) = &sel
@@ -234,7 +235,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         // a built-in workspace can't be deleted; its saved changes can
                         let restore = sel.as_deref().is_some_and(|s| is_builtin(s) && changed.iter().any(|c| c == s));
                         let label = if restore { "Restore Original" } else { "Delete" };
-                        let r = ui.add_enabled(own || restore, egui::Button::new(if restore { tl!("Restore Original") } else { tl!("Delete") }));
+                        let r = ui.add_enabled(own || restore, crate::own::Button::new(if restore { tl!("Restore Original") } else { tl!("Delete") }));
                         push("workspaces.edit.delete", &r, label);
                         if r.clicked()
                             && let Some(s) = &sel
@@ -245,7 +246,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                                 name.clear();
                             }
                         }
-                        let r = ui.button(tl!("Close"));
+                        let r = ui.press(tl!("Close"));
                         push("workspaces.edit.close", &r, "Close");
                         close |= r.clicked();
                     });

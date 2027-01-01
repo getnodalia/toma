@@ -3,7 +3,7 @@
 
 pub mod audio_fx_editor;
 pub(crate) mod browser_cards;
-pub(crate) mod browser_list;
+mod browser_list;
 pub mod caption_export;
 mod cards;
 pub mod clip_dialogs;
@@ -15,6 +15,7 @@ pub mod color_wheels;
 pub mod dialogs;
 pub mod effect_controls;
 pub mod effects;
+mod effects_tree;
 pub mod essential_sound;
 pub mod events;
 pub mod export_mode;
@@ -48,7 +49,7 @@ pub mod project_dialogs;
 pub mod project_views;
 pub mod reference;
 pub mod remix;
-mod rows;
+pub(crate) mod rows;
 pub mod scopes;
 pub mod sequence_settings;
 pub mod settings;
@@ -68,6 +69,7 @@ pub mod tts;
 pub mod voiceover;
 pub mod workspaces;
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect};
 use toma_project::ItemId;
 
@@ -401,36 +403,36 @@ pub fn panel_menu_area(app: &mut TomaApp, ui: &mut egui::Ui) {
                     // the Timeline's tabs are its open sequences: Close Panel closes the active one and
                     // keeps the panel (Premiere's wording and behaviour)
                     if p == PanelKind::Timeline && app.session.state.active_sequence.is_some() {
-                        let r = ui.button(tl!("Close Panel"));
+                        let r = ui.press(tl!("Close Panel"));
                         app.auto.add("panel.menu.Timeline.close", r.rect, "Close Panel");
                         if r.clicked() {
                             let _ = app.session.execute("sequence.close", serde_json::json!({}));
                             close = true;
                         }
-                        let r = ui.add_enabled(app.session.state.open_sequences.len() > 1, egui::Button::new(tl!("Close Other Timeline Panels")));
+                        let r = ui.add_enabled(app.session.state.open_sequences.len() > 1, crate::own::Button::new(tl!("Close Other Timeline Panels")));
                         app.auto.add("panel.menu.Timeline.closeOthers", r.rect, "Close Other Timeline Panels");
                         if r.clicked() {
                             let _ = app.session.execute("sequence.closeOthers", serde_json::json!({}));
                             close = true;
                         }
-                    } else if ui.button(tl!("Close Panel")).clicked() {
+                    } else if ui.press(tl!("Close Panel")).clicked() {
                         let _ = crate::menus::invoke(app, ui.ctx(), "window.closePanel", serde_json::json!({"panel": p.id()}));
                         close = true;
                     }
-                    let undock = ui.button(tl!("Undock Panel"));
+                    let undock = ui.press(tl!("Undock Panel"));
                     app.auto.add_response(&format!("panel.menu.{}.undock", p.id()), &undock, "Undock Panel");
                     if undock.clicked() {
                         let _ = crate::menus::invoke(app, ui.ctx(), "window.floatPanel", serde_json::json!({"panel": p.id()}));
                         close = true;
                     }
                     let maximized = app.ui.keys.maximized.is_some_and(|q| crate::dock::LayoutExt::is_docked(&app.ui.dock, q));
-                    let r = ui.button(if maximized { tl!("Restore Frame") } else { tl!("Maximize Frame") });
+                    let r = ui.press(if maximized { tl!("Restore Frame") } else { tl!("Maximize Frame") });
                     app.auto.add(&format!("panel.menu.{}.maximize", p.id()), r.rect, if maximized { "Restore Frame" } else { "Maximize Frame" });
                     if r.clicked() {
                         keyboard::toggle_maximize(app, p);
                         close = true;
                     }
-                    if ui.button(tl!("Restore Workspace")).clicked() {
+                    if ui.press(tl!("Restore Workspace")).clicked() {
                         let w = app.ui.workspace.clone();
                         app.set_workspace(&w);
                         close = true;
@@ -456,22 +458,22 @@ pub(crate) fn panel_items(app: &mut TomaApp, ui: &mut egui::Ui, p: PanelKind) ->
     let mut close = false;
     if p == PanelKind::Timeline {
         ui.separator();
-        let r = ui.add_enabled(app.session.state.active_sequence.is_some(), egui::Button::new(tl!("Reveal Sequence in Project")));
+        let r = ui.add_enabled(app.session.state.active_sequence.is_some(), crate::own::Button::new(tl!("Reveal Sequence in Project")));
         app.auto.add("panel.menu.Timeline.revealSequence", r.rect, "Reveal Sequence in Project");
         if r.clicked() {
             let _ = app.session.execute("sequence.revealInProject", serde_json::json!({}));
             close = true;
         }
-        let r = ui.checkbox(&mut app.ui.timeline.show_thumbnails, tl!("Video Thumbnails"));
+        let r = ui.check(&mut app.ui.timeline.show_thumbnails, tl!("Video Thumbnails"));
         app.auto.add("panel.menu.Timeline.videoThumbnails", r.rect, "Video Thumbnails");
-        let r = ui.checkbox(&mut app.ui.timeline.show_waveforms, tl!("Audio Waveforms"));
+        let r = ui.check(&mut app.ui.timeline.show_waveforms, tl!("Audio Waveforms"));
         app.auto.add("panel.menu.Timeline.audioWaveforms", r.rect, "Audio Waveforms");
-        let r = ui.checkbox(&mut app.ui.timeline.show_video_names, tl!("Video Names"));
+        let r = ui.check(&mut app.ui.timeline.show_video_names, tl!("Video Names"));
         app.auto.add("panel.menu.Timeline.videoNames", r.rect, "Video Names");
-        let r = ui.checkbox(&mut app.ui.timeline.show_audio_names, tl!("Audio Names"));
+        let r = ui.check(&mut app.ui.timeline.show_audio_names, tl!("Audio Names"));
         app.auto.add("panel.menu.Timeline.audioNames", r.rect, "Audio Names");
         let mut work_area = app.session.active_sequence().is_some_and(|q| q.work_area.is_some());
-        let r = ui.add_enabled(app.session.state.active_sequence.is_some(), egui::Checkbox::new(&mut work_area, tl!("Work Area Bar")));
+        let r = ui.add_enabled(app.session.state.active_sequence.is_some(), crate::own::Check::new(&mut work_area, tl!("Work Area Bar")));
         app.auto.add("panel.menu.Timeline.workAreaBar", r.rect, "Work Area Bar");
         if r.changed()
             && let Err(e) = app.session.execute("sequence.workAreaBar", serde_json::json!({"show": work_area}))

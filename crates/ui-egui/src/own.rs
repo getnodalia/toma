@@ -3,12 +3,24 @@
 //! The panels are drawn anew each pass and those components live on between passes, so the ones on
 //! screen are kept here under the id of their control and dropped once they are no longer shown.
 
+mod button;
+mod combo;
+mod field;
+mod mark;
+mod menu;
+mod number;
+
+pub(crate) use button::{Button, Controls};
+pub(crate) use combo::Combo;
+pub(crate) use field::Field;
+pub(crate) use mark::{Check, Radio};
+pub(crate) use number::Number;
+
 use crate::theme::Tokens;
-use crate::widgets::number_drag;
 use egui::{Color32, Id, Rect};
 use nodui_kit_core::access::Role;
 use nodui_kit_core::reactive::Signal;
-use nodui_kit_core::scene::{Bitmap, Color};
+use nodui_kit_core::scene::{Bitmap, Color, Family};
 use nodui_kit_core::view::{self, Scroll, ScrollBarStyle, SliderStyle, View};
 use nodui_kit_egui::Host;
 use std::cell::RefCell;
@@ -20,12 +32,51 @@ pub(crate) const CAPSULE: f32 = 20.0;
 /// Passes a control may be off screen before it is dropped.
 const KEPT: u64 = 120;
 
+/// The components of one kind that live on between passes, by the id of their control.
+struct Shelf<T> {
+    kept: HashMap<Id, (T, u64)>,
+    pass: u64,
+}
+
+impl<T> Default for Shelf<T> {
+    fn default() -> Self {
+        Self { kept: HashMap::new(), pass: 0 }
+    }
+}
+
+impl<T> Shelf<T> {
+    /// The one of `id`, or another if there is none or it is no longer `same`.
+    fn get(&mut self, ctx: &egui::Context, id: Id, same: impl Fn(&T) -> bool, make: impl FnOnce() -> T) -> &mut T {
+        let pass = ctx.cumulative_pass_nr();
+        if self.pass != pass {
+            self.pass = pass;
+            self.kept.retain(|_, (_, seen)| seen.abs_diff(pass) <= KEPT);
+        }
+        if self.kept.get(&id).is_some_and(|(kept, _)| !same(kept)) {
+            self.kept.remove(&id);
+        }
+        let (kept, seen) = self.kept.entry(id).or_insert_with(|| (make(), pass));
+        *seen = pass;
+        kept
+    }
+}
+
 /// How much of a disabled component Nodui shows; its colours are made stronger by as much.
 const FADED: f32 = 0.4;
 
 pub(crate) fn color(c: Color32) -> Color {
     let [r, g, b, a] = c.to_srgba_unmultiplied();
     Color::rgba(r, g, b, a)
+}
+
+/// The face of a font of egui's.
+fn family(of: &egui::FontFamily) -> Family {
+    match of {
+        egui::FontFamily::Monospace => Family::Monospace,
+        egui::FontFamily::Name(name) if &**name == "semibold" => Family::Named("semibold"),
+        egui::FontFamily::Name(name) if &**name == "medium" => Family::Named("medium"),
+        _ => Family::Body,
+    }
 }
 
 /// Where the things of a list are on screen, in order, also the parts that are scrolled out of view.
@@ -147,13 +198,7 @@ impl Capsule {
         let on = self.enabled && ui.is_enabled();
         let look = look(t, rect.height(), on);
         CAPSULES.with_borrow_mut(|kept| {
-            let pass = ui.ctx().cumulative_pass_nr();
-            kept.retain(|_, k| k.seen.abs_diff(pass) <= KEPT);
-            if kept.get(&id).is_some_and(|k| k.setup != self.setup) {
-                kept.remove(&id);
-            }
-            let capsule = kept.entry(id).or_insert_with(|| Kept::new(self.setup, look, on));
-            capsule.seen = pass;
+            let capsule = kept.get(ui.ctx(), id, |k| k.setup == self.setup, || Kept::new(self.setup.clone(), look, on));
             capsule.look.set(look);
             capsule.enabled.set(on);
             let before = self.value as f32;
@@ -246,7 +291,7 @@ impl<'a> Slider<'a> {
                 *value = change.value;
             }
             let (from, to) = self.numbers;
-            let number = ui.add(number_drag(value).speed((hi - lo).abs() / 300.0).range(from..=to).max_decimals(self.decimals).suffix(self.suffix));
+            let number = ui.add(Number::new(value).speed((hi - lo).abs() / 300.0).range(from..=to).max_decimals(self.decimals).suffix(self.suffix));
             if number.changed() {
                 shown.change = Some(Change { value: *value, begins: !number.dragged() || number.drag_started() });
             }
@@ -263,7 +308,7 @@ impl<'a> Slider<'a> {
 }
 
 thread_local! {
-    static CAPSULES: RefCell<HashMap<Id, Kept>> = RefCell::default();
+    static CAPSULES: RefCell<Shelf<Kept>> = RefCell::default();
 }
 
 /// A capsule that lives on between passes.
@@ -274,14 +319,13 @@ struct Kept {
     held: Signal<bool>,
     enabled: Signal<bool>,
     look: Signal<SliderStyle>,
-    seen: u64,
 }
 
 impl Kept {
     fn new(setup: Setup, look: SliderStyle, on: bool) -> Self {
         let (value, held, enabled, look) = (Signal::new(setup.range.0), Signal::new(false), Signal::new(on), Signal::new(look));
         let host = Host::new(build(&setup, &value, &held, &enabled, &look));
-        Self { setup, host, value, held, enabled, look, seen: 0 }
+        Self { setup, host, value, held, enabled, look }
     }
 }
 

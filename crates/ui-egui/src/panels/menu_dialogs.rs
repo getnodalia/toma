@@ -16,6 +16,7 @@
 //! `find.row.<n>.column|operator|text`; Project Settings tabs `projectSettings.tab.<general|scratchDisks|ingest>`,
 //! scratch rows `projectSettings.scratch.<key>` / `.browse` / `.same`.
 
+use crate::own::Controls as _;
 use crate::own::Slider;
 use crate::widgets::CenteredDialog as _;
 use egui::RichText;
@@ -412,7 +413,7 @@ fn defaults(app: &mut TomaApp, cmd: &str, id: &str, bin: Option<Option<u64>>) ->
 
 fn check(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &str, label: &str) {
     let mut v = p.get(key).and_then(Value::as_bool).unwrap_or(false);
-    let r = ui.checkbox(&mut v, label);
+    let r = ui.check(&mut v, label);
     push(elems, format!("{pre}.{key}"), &r, label);
     if r.changed() {
         p[key] = json!(v);
@@ -440,7 +441,7 @@ fn number(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_f64).unwrap_or(0.0);
-        let r = ui.add(crate::widgets::number_drag(&mut v).range(options.range).suffix(options.suffix));
+        let r = ui.add(crate::own::Number::new(&mut v).range(options.range).suffix(options.suffix));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -452,7 +453,7 @@ fn radios(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &
     ui.horizontal_wrapped(|ui| {
         ui.label(label);
         for (k, l) in options {
-            let r = ui.radio(p[key].as_str() == Some(*k), *l);
+            let r = ui.mark(p[key].as_str() == Some(*k), *l);
             push(elems, format!("{pre}.{key}.{k}"), &r, *l);
             if r.clicked() {
                 p[key] = json!(k);
@@ -468,9 +469,9 @@ fn combo(ui: &mut egui::Ui, elems: &mut Elems, id: &str, label: &str, value: &mu
         }
         let cur = value.as_str().unwrap_or_default().to_string();
         let shown = options.iter().find(|o| o.0 == cur).map(|o| o.1.clone()).unwrap_or(cur.clone());
-        let r = nodalia_ui::ComboBox::from_id_salt(id).icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(&shown)).show_ui(ui, |ui| {
+        let r = crate::own::Combo::new(id).selected_text(crate::i18n::t(&shown)).show_ui(ui, |ui| {
             for (k, l) in options {
-                if ui.selectable_label(cur == *k, crate::i18n::t(l)).clicked() {
+                if ui.choice(cur == *k, crate::i18n::t(l)).clicked() {
                     *value = json!(k);
                 }
             }
@@ -556,7 +557,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Match:"));
                         for (v, key, l) in [(true, "all", tl!("All")), (false, "any", tl!("Any"))] {
-                            let r = ui.radio(p["matchAll"].as_bool() == Some(v), l);
+                            let r = ui.mark(p["matchAll"].as_bool() == Some(v), l);
                             push(&mut elems, format!("find.match.{key}"), &r, l);
                             if r.clicked() {
                                 p["matchAll"] = json!(v);
@@ -580,7 +581,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.label(tlf!("Project: {name}", name = d.info["project"].as_str().unwrap_or_default()));
                 ui.horizontal(|ui| {
                     for (k, l) in [("general", tl!("General")), ("scratchDisks", tl!("Scratch Disks")), ("ingest", tl!("Ingest Settings"))] {
-                        let r = ui.selectable_label(p["tab"].as_str() == Some(k), l);
+                        let r = ui.choice(p["tab"].as_str() == Some(k), l);
                         push(&mut elems, format!("projectSettings.tab.{k}"), &r, l);
                         if r.clicked() {
                             p["tab"] = json!(k);
@@ -604,12 +605,12 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                                 if r.changed() {
                                     p[k] = if v.is_empty() { Value::Null } else { json!(v) };
                                 }
-                                let r = ui.button(tl!("Browse…"));
+                                let r = ui.press(tl!("Browse…"));
                                 push(&mut elems, format!("projectSettings.scratch.{k}.browse"), &r, "Browse");
                                 if r.clicked() {
                                     browse = Some(k.to_string());
                                 }
-                                let r = ui.button(tl!("Same as Project"));
+                                let r = ui.press(tl!("Same as Project"));
                                 push(&mut elems, format!("projectSettings.scratch.{k}.same"), &r, "Same as Project");
                                 if r.clicked() {
                                     p[k] = Value::Null;
@@ -622,7 +623,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     "ingest" => {
                         let mut ing = p["ingest"].clone();
                         let mut on = ing["enabled"].as_bool().unwrap_or(false);
-                        let r = ui.checkbox(&mut on, tl!("Ingest"));
+                        let r = ui.check(&mut on, tl!("Ingest"));
                         push(&mut elems, "projectSettings.ingest.enabled", &r, "Ingest");
                         ing["enabled"] = json!(on);
                         let actions = vec![
@@ -670,7 +671,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                                 ui.label(l);
                                 for (i, axis) in ["horizontal", "vertical"].iter().enumerate() {
                                     let mut v = p[k][i].as_f64().unwrap_or(0.0);
-                                    let r = ui.add(crate::widgets::number_drag(&mut v).range(0.0..=50.0).suffix(" %"));
+                                    let r = ui.add(crate::own::Number::new(&mut v).range(0.0..=50.0).suffix(" %"));
                                     push(&mut elems, format!("projectSettings.{k}.{axis}"), &r, format!("{l} {axis}"));
                                     p[k][i] = json!(v);
                                     ui.label(*axis);
@@ -868,13 +869,13 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             if !info_only {
-                let r = ui.button(if d.command == "edit.find" { tl!("Done") } else { tl!("Cancel") });
+                let r = ui.press(if d.command == "edit.find" { tl!("Done") } else { tl!("Cancel") });
                 push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
                 if r.clicked() {
                     action = Some("cancel");
                 }
             }
-            let r = ui.button(ok_text);
+            let r = ui.press(ok_text);
             push(&mut elems, format!("{pre}.ok"), &r, ok_text);
             if r.clicked() {
                 action = Some(if info_only { "cancel" } else { "ok" });

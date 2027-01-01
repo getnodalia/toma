@@ -1,6 +1,7 @@
 //! Modal dialogs (About; Keyboard Shortcuts in `shortcuts_dialog`; Settings in `settings`;
 //! Recovery/Revert in `file_dialogs`).
 
+use crate::own::Controls as _;
 use crate::{Dialog, TomaApp};
 
 pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
@@ -159,12 +160,12 @@ fn audio_gain(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                     ("normalizeAll", tl!("Normalize All Peaks to:"), &mut draft.all_peaks_db),
                 ];
                 for (id, label, v) in rows {
-                    let r = ui.radio(draft.mode == id, label);
+                    let r = ui.mark(draft.mode == id, label);
                     elems.push((format!("audioGain.{id}"), r.rect, label.to_string()));
                     if r.clicked() {
                         draft.mode = id.to_string();
                     }
-                    let f = ui.add_enabled(draft.mode == id, crate::widgets::number_drag(v).speed(0.1).range(-96.0..=96.0).suffix(" dB"));
+                    let f = ui.add_enabled(draft.mode == id, crate::own::Number::new(v).speed(0.1).range(-96.0..=96.0).suffix(" dB"));
                     elems.push((format!("audioGain.{id}.value"), f.rect, format!("{v:.1} dB")));
                     ui.end_row();
                 }
@@ -175,7 +176,7 @@ fn audio_gain(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             elems.push(("audioGain.peak".into(), pk.rect, pk_text));
             ui.add_space(8.0);
             crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 elems.push(("audioGain.cancel".into(), c.rect, "Cancel".into()));
                 if c.clicked() {
                     keep = false;
@@ -269,7 +270,7 @@ fn add_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                     ui.set_width(ui.available_width());
                     ui.horizontal(|ui| {
                         label(ui, tl!("Amount"));
-                        let r = ui.add(crate::widgets::number_drag(amount).range(0..=99).speed(0.1));
+                        let r = ui.add(crate::own::Number::new(amount).range(0..=99).speed(0.1));
                         elems.push((format!("addTracks.{kind}.amount"), r.rect, amount.to_string()));
                     });
                     ui.horizontal(|ui| {
@@ -283,17 +284,13 @@ fn add_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                         let list_w = ui.available_width();
                         // nowhere to choose from while the sequence has no track of the kind
                         ui.add_enabled_ui(!tracks.is_empty(), |ui| {
-                            let r = nodalia_ui::ComboBox::from_id_salt(("add-tracks-placement", kind))
-                                .icon(crate::widgets::combo_chevron)
-                                .selected_text(&shown)
-                                .width(list_w)
-                                .show_ui(ui, |ui| {
-                                    for n in 0..=tracks.len() {
-                                        let label = place(n);
-                                        let o = ui.selectable_value(after, n, &label);
-                                        elems.push((format!("addTracks.{kind}.placement.option.{n}"), o.rect, label));
-                                    }
-                                });
+                            let r = crate::own::Combo::new(("add-tracks-placement", kind)).selected_text(&shown).width(list_w).show_ui(ui, |ui| {
+                                for n in 0..=tracks.len() {
+                                    let label = place(n);
+                                    let o = ui.choose(after, n, &label);
+                                    elems.push((format!("addTracks.{kind}.placement.option.{n}"), o.rect, label));
+                                }
+                            });
                             elems.push((format!("addTracks.{kind}.placement"), r.response.rect, shown.clone()));
                         });
                     });
@@ -302,16 +299,12 @@ fn add_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                             label(ui, tl!("Track type"));
                             let shown = types.iter().find(|(id, _)| *id == chosen.as_str()).map_or(types[0].1, |(_, label)| label).to_string();
                             let list_w = ui.available_width();
-                            let r = nodalia_ui::ComboBox::from_id_salt(("add-tracks-type", kind))
-                                .icon(crate::widgets::combo_chevron)
-                                .selected_text(&shown)
-                                .width(list_w)
-                                .show_ui(ui, |ui| {
-                                    for (id, label) in types {
-                                        let o = ui.selectable_value(chosen, id.to_string(), *label);
-                                        elems.push((format!("addTracks.{kind}.type.option.{id}"), o.rect, label.to_string()));
-                                    }
-                                });
+                            let r = crate::own::Combo::new(("add-tracks-type", kind)).selected_text(&shown).width(list_w).show_ui(ui, |ui| {
+                                for (id, label) in types {
+                                    let o = ui.choose(chosen, id.to_string(), *label);
+                                    elems.push((format!("addTracks.{kind}.type.option.{id}"), o.rect, label.to_string()));
+                                }
+                            });
                             elems.push((format!("addTracks.{kind}.type"), r.response.rect, shown));
                         });
                     }
@@ -324,7 +317,7 @@ fn add_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 if o.clicked() {
                     apply = true;
                 }
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 elems.push(("addTracks.cancel".into(), c.rect, "Cancel".into()));
                 if c.clicked() {
                     keep = false;
@@ -399,31 +392,27 @@ fn delete_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 ui.add_space(4.0);
                 ui.label(egui::RichText::new(title).strong());
                 let label = delete.to_string();
-                let c = ui.checkbox(on, &label);
+                let c = ui.check(on, &label);
                 elems.push((format!("deleteTracks.{kind}"), c.rect, label));
                 ui.horizontal(|ui| {
                     ui.add_space(22.0);
                     let shown = if target == "empty" { tl!("All Empty Tracks").to_string() } else { target.clone() };
                     ui.add_enabled_ui(*on, |ui| {
-                        let r = nodalia_ui::ComboBox::from_id_salt(("delete-tracks", kind))
-                            .icon(crate::widgets::combo_chevron)
-                            .selected_text(&shown)
-                            .width(170.0)
-                            .show_ui(ui, |ui| {
-                                let e = ui.selectable_value(target, "empty".to_string(), tl!("All Empty Tracks"));
-                                elems.push((format!("deleteTracks.{kind}.option.empty"), e.rect, "All Empty Tracks".into()));
-                                for n in list {
-                                    let r = ui.selectable_value(target, n.clone(), n);
-                                    elems.push((format!("deleteTracks.{kind}.option.{n}"), r.rect, n.clone()));
-                                }
-                            });
+                        let r = crate::own::Combo::new(("delete-tracks", kind)).selected_text(&shown).width(170.0).show_ui(ui, |ui| {
+                            let e = ui.choose(target, "empty".to_string(), tl!("All Empty Tracks"));
+                            elems.push((format!("deleteTracks.{kind}.option.empty"), e.rect, "All Empty Tracks".into()));
+                            for n in list {
+                                let r = ui.choose(target, n.clone(), n);
+                                elems.push((format!("deleteTracks.{kind}.option.{n}"), r.rect, n.clone()));
+                            }
+                        });
                         elems.push((format!("deleteTracks.{kind}.target"), r.response.rect, shown));
                     });
                 });
             }
             ui.add_space(10.0);
             crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 elems.push(("deleteTracks.cancel".into(), c.rect, "Cancel".into()));
                 if c.clicked() {
                     keep = false;

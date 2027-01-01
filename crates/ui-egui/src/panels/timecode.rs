@@ -8,6 +8,7 @@
 //! `timecode.row.<i>.mode.<mode>`, `.source.<source>`, `.display.<n>`, `.remove`.
 //! State: `ui.panels.timecode`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Rect, Sense, pos2, vec2};
 use toma_project::ItemKind;
 use toma_time::{FrameRate, Tick, TimeDisplay, format_time};
@@ -128,7 +129,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let mut nr = *row;
             let mut picks: Vec<(String, Rect, String, bool)> = Vec::new();
             let mut pick = |ui: &mut egui::Ui, id: String, label: &str, on: bool| {
-                let r = ui.selectable_label(on, label);
+                let r = ui.choice(on, label);
                 picks.push((id, r.rect, label.to_string(), r.clicked()));
                 r.clicked()
             };

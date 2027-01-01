@@ -121,6 +121,7 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
 
     #[cfg(target_arch = "wasm32")]
     if app.updates_rt.manual_window_open {
+        use crate::own::Controls as _;
         let mut open = true;
         egui::Window::new(crate::i18n::t("Toma Updates"))
             // NDL: its own header (the title and the round close button) instead of egui's title bar.
@@ -136,7 +137,7 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 ui.label(crate::i18n::t("Update check is not supported in the web browser."));
                 ui.add_space(8.0);
-                if ui.button(crate::i18n::t("OK")).clicked() {
+                if ui.press(crate::i18n::t("OK")).clicked() {
                     app.updates_rt.manual_window_open = false;
                 }
             });

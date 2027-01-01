@@ -3,6 +3,7 @@
 //! Toma is part of the Nodalia family: every app has a page on the Nodalia website and a public
 //! GitHub repository, where issues are reported.
 
+use crate::own::Controls as _;
 /// The app's short name, used in the website and repository URLs.
 pub const APP: &str = "toma";
 
@@ -102,7 +103,7 @@ pub fn show_failed(app: &mut crate::TomaApp, ctx: &egui::Context) {
                 let mut text = link.url.as_str();
                 let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut text).desired_width(340.0)), "Link address");
                 elems.push(("failedLink.url", r.rect, link.url.clone()));
-                let c = ui.button(tl!("Copy"));
+                let c = ui.press(tl!("Copy"));
                 elems.push(("failedLink.copy", c.rect, "Copy".into()));
                 if c.clicked() {
                     ui.ctx().copy_text(link.url.clone());
@@ -110,7 +111,7 @@ pub fn show_failed(app: &mut crate::TomaApp, ctx: &egui::Context) {
             });
             ui.add_space(6.0);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let r = ui.button(tl!("Close"));
+                let r = ui.press(tl!("Close"));
                 elems.push(("failedLink.close", r.rect, "Close".into()));
                 close |= r.clicked();
             });

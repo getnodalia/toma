@@ -5,6 +5,7 @@
 //! Automation ids: `graphics.notice` (the notice), `graphics.notice.reset` (Use Default Graphics),
 //! `graphics.notice.close`.
 
+use crate::own::Controls as _;
 use crate::{TomaApp, i18n};
 
 /// Puts the default graphics mode back for the next start; the error says what could not be saved.
@@ -62,12 +63,12 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.horizontal(|ui| {
                 if !notice.reset_done {
                     let label = tl!("Use Default Graphics");
-                    let r = ui.button(label);
+                    let r = ui.press(label);
                     app.auto.add_response("graphics.notice.reset", &r, label);
                     reset = r.clicked();
                 }
                 let label = tl!("Close");
-                let c = ui.button(label);
+                let c = ui.press(label);
                 app.auto.add_response("graphics.notice.close", &c, label);
                 close = c.clicked();
             });

@@ -6,6 +6,7 @@
 //! Automation ids: `metadata.empty` (nothing selected), `metadata.header`, `metadata.field.<Name>` (spaces removed: `metadata.field.LogNote`),
 //! `metadata.label`, `metadata.section.<Clip|File>`.
 
+use crate::own::Controls as _;
 use egui::{Rect, RichText, Sense, vec2};
 use serde_json::json;
 use toma_engine::panels::{Field, metadata_fields};
@@ -78,8 +79,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 if f.name == "Label" {
                     let cur = Label::from_name(&f.value).unwrap_or(Label::Violet);
                     let mut sel = cur;
-                    let r = nodalia_ui::ComboBox::from_id_salt(("md-label", item.0))
-                        .icon(crate::widgets::combo_chevron)
+                    let r = crate::own::Combo::new(("md-label", item.0))
                         .selected_text(crate::i18n::t(cur.name()))
                         .width(ui.available_width().min(200.0))
                         .show_ui(ui, |ui| {
@@ -88,7 +88,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                                 let rr = ui.horizontal(|ui| {
                                     let (sw, _) = ui.allocate_exact_size(vec2(12.0, 12.0), Sense::hover());
                                     ui.painter().rect_filled(sw, 2.0, egui::Color32::from_rgb(c[0], c[1], c[2]));
-                                    ui.selectable_value(&mut sel, l, crate::i18n::t(l.name()))
+                                    ui.choose(&mut sel, l, crate::i18n::t(l.name()))
                                 });
                                 elems.push((format!("metadata.label.{}", l.name()), rr.inner.rect, l.name().to_string()));
                             }

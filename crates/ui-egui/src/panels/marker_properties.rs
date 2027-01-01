@@ -1,4 +1,5 @@
 //! Marker editing and project palette creation are separate, undoable operations.
+use crate::own::Controls as _;
 use crate::{
     TomaApp,
     widgets::color_picker::{self, ColorDraft},
@@ -204,7 +205,7 @@ fn field_area(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, width: f3
 fn action_button(ui: &mut egui::Ui, label: &str, width: f32, enabled: bool, primary: bool) -> egui::Response {
     ui.add_enabled(enabled, |ui: &mut egui::Ui| {
         let text = if primary { egui::RichText::new(label).color(ui.visuals().selection.stroke.color) } else { egui::RichText::new(label) };
-        let mut button = egui::Button::new(text).corner_radius(14.0);
+        let mut button = crate::own::Button::new(text).corner_radius(14.0);
         if primary {
             button = button.fill(ui.visuals().selection.bg_fill);
         }
@@ -347,7 +348,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
             let response = timecode_field(ui, &mut draft.time, rate, tl!("Time"));
             app.auto.add_response("markerProperties.time", &response, tl!("Time"));
             ui.add_space(16.0);
-            let response = ui.checkbox(&mut draft.range, tl!("Duration")).on_hover_text(tl!("Range marker"));
+            let response = ui.check(&mut draft.range, tl!("Duration")).on_hover_text(tl!("Range marker"));
             app.auto.add_response("markerProperties.range", &response, tl!("Range marker"));
             if response.changed() && draft.range && draft.original_duration == toma_time::Tick::ZERO && draft.duration == draft.initial_duration {
                 draft.duration = toma_time::format_timecode_frames(1, rate, false);
@@ -359,10 +360,8 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
     ui.add_space(10.0);
     field_row(ui, tl!("Notes"), |ui| {
         egui::ScrollArea::vertical().id_salt("marker-notes").max_height(120.0).auto_shrink([false, false]).show(ui, |ui| {
-            let mut response = crate::widgets::accessible_name(
-                ui.add(egui::TextEdit::multiline(&mut draft.comment).desired_width(f32::INFINITY).desired_rows(8)),
-                tl!("Notes"),
-            );
+            let mut response =
+                crate::widgets::accessible_name(ui.add(crate::own::Field::lines(&mut draft.comment, 8).desired_width(f32::INFINITY)), tl!("Notes"));
             // Register the visible editor area so automation can still focus a long scrolled note.
             response.rect = response.rect.intersect(ui.clip_rect());
             app.auto.add_response("markerProperties.comment", &response, tl!("Notes"));
@@ -421,7 +420,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
             for kind in [MarkerKind::Comment, MarkerKind::Chapter, MarkerKind::Segmentation, MarkerKind::WebLink] {
                 ui.horizontal_wrapped(|ui| {
                     let label = kind_label(kind);
-                    let response = ui.radio_value(&mut draft.kind, kind, label);
+                    let response = ui.mark_value(&mut draft.kind, kind, label);
                     app.auto.add_response(&format!("markerProperties.kind.{}", kind_id(kind)), &response, label);
                     if kind == MarkerKind::WebLink && draft.kind == MarkerKind::WebLink {
                         let response = ui.add(
@@ -433,7 +432,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
                         app.auto.add_response("markerProperties.url", &response, tl!("URL"));
                         let address = toma_project::marker_web_url(&draft.url);
                         let response = ui.add_enabled(address.is_some(), |ui: &mut egui::Ui| {
-                            let response = ui.add_sized(vec2(24.0, 24.0), egui::Button::new(""));
+                            let response = ui.add_sized(vec2(24.0, 24.0), crate::own::Button::new(""));
                             response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), tl!("Open Link")));
                             let color = ui.style().interact(&response).fg_stroke.color;
                             crate::icons::paint(ui.painter(), response.rect.shrink(4.0), crate::icons::Icon::ExternalLink, color);
@@ -554,10 +553,10 @@ fn color_dialog(app: &mut TomaApp, ctx: &egui::Context, draft: &mut Draft) {
         }
         ui.separator();
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let response = ui.add_enabled(editor.value().is_some(), egui::Button::new(tl!("Add color")));
+            let response = ui.add_enabled(editor.value().is_some(), crate::own::Button::new(tl!("Add color")));
             app.auto.add_response("markerColor.add", &response, tl!("Add color"));
             add = response.clicked();
-            let response = ui.button(tl!("Cancel"));
+            let response = ui.press(tl!("Cancel"));
             app.auto.add_response("markerColor.cancel", &response, tl!("Cancel"));
             cancel = response.clicked();
         });

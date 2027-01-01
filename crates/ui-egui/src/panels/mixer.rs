@@ -20,6 +20,7 @@
 //! then `mixer.showHide.<A1|S1>` per strip) and Meter Input(s) Only (`mixer.menu.meterInputOnly`),
 //! which are also the commands `mixer.showHideTracks` and `mixer.meterInputOnly`.
 
+use crate::own::Controls as _;
 use std::collections::HashMap;
 
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
@@ -393,13 +394,13 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut show_hide: bool = ui.data(|d| d.get_temp(show_hide_id)).unwrap_or(false);
     let (show_hide_key, meter_input_key) = (panel_key(app, "mixer.showHideTracks"), panel_key(app, "mixer.meterInputOnly"));
     egui::Popup::menu(&mresp).show(|ui| {
-        let r = ui.add(egui::Button::new(tl!("Show/Hide Tracks…")).shortcut_text(show_hide_key));
+        let r = ui.add(crate::own::Button::new(tl!("Show/Hide Tracks…")).shortcut_text(show_hide_key));
         app.auto.add("mixer.menu.showHide", r.rect, "Show/Hide Tracks…");
         if r.clicked() {
             show_hide = true;
         }
         let on = app.ui.mixer_meter_input_only;
-        let r = ui.add(egui::Button::selectable(on, tl!("Meter Input(s) Only")).shortcut_text(meter_input_key));
+        let r = ui.add(crate::own::Button::choice(on, tl!("Meter Input(s) Only")).shortcut_text(meter_input_key));
         app.auto.add("mixer.menu.meterInputOnly", r.rect, "Meter Input(s) Only");
         if r.clicked() {
             app.ui.mixer_meter_input_only = !on;
@@ -422,7 +423,7 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     let label = strip_label(seq, id);
                     let name = seq.mix_track(id).map(|t| t.name.clone()).unwrap_or_default();
                     let mut shown = !app.ui.mixer_hidden.contains(&id.0);
-                    let r = ui.checkbox(&mut shown, format!("{label}  {name}"));
+                    let r = ui.check(&mut shown, format!("{label}  {name}"));
                     app.auto.add(&format!("mixer.showHide.{label}"), r.rect, &format!("Show {label}"));
                     if r.changed() {
                         if shown {
@@ -433,12 +434,12 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     }
                 }
                 ui.horizontal(|ui| {
-                    let r = ui.button(tl!("Show All"));
+                    let r = ui.press(tl!("Show All"));
                     app.auto.add("mixer.showHide.all", r.rect, "Show All");
                     if r.clicked() {
                         app.ui.mixer_hidden.clear();
                     }
-                    let r = ui.button(tl!("OK"));
+                    let r = ui.press(tl!("OK"));
                     app.auto.add("mixer.showHide.ok", r.rect, "OK");
                     if r.clicked() {
                         close = true;
@@ -572,7 +573,7 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                 match fx {
                     Some(e) => {
                         if crate::panels::audio_fx_editor::can_edit_insert(&e.effect) {
-                            let r0 = ui.button(tl!("Edit…"));
+                            let r0 = ui.press(tl!("Edit…"));
                             app.auto.add(&format!("{ap}.fx.{k}.edit"), r0.rect, "Edit…");
                             if r0.clicked() {
                                 open_editor = Some(crate::panels::audio_fx_editor::FxTarget::Insert { strip: id.0, slot: k });
@@ -580,18 +581,18 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                             ui.separator();
                         }
                         let on = e.enabled;
-                        let r1 = ui.selectable_label(!on, tl!("Bypass"));
+                        let r1 = ui.choice(!on, tl!("Bypass"));
                         app.auto.add(&format!("{ap}.fx.{k}.bypass"), r1.rect, "Bypass");
                         if r1.clicked() {
                             cx.cmd("mixer.setInsert", json!({"strip": sid, "slot": k, "enabled": !on}));
                         }
-                        let r2 = ui.selectable_label(e.post_fader, tl!("Post-Fader"));
+                        let r2 = ui.choice(e.post_fader, tl!("Post-Fader"));
                         app.auto.add(&format!("{ap}.fx.{k}.postFader"), r2.rect, "Post-Fader");
                         if r2.clicked() {
                             cx.cmd("mixer.setInsert", json!({"strip": sid, "slot": k, "postFader": !e.post_fader}));
                         }
                         ui.separator();
-                        let r3 = ui.button(tl!("Remove Effect"));
+                        let r3 = ui.press(tl!("Remove Effect"));
                         app.auto.add(&format!("{ap}.fx.{k}.remove"), r3.rect, "Remove Effect");
                         if r3.clicked() {
                             cx.cmd("mixer.removeInsert", json!({"strip": sid, "slot": k}));
@@ -611,7 +612,7 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                             let items: Vec<_> = fx.iter().filter(|d| d.category.get(1).copied().unwrap_or("") == folder).collect();
                             let mut add = |ui: &mut egui::Ui| {
                                 for d in &items {
-                                    let r = ui.button(d.name);
+                                    let r = ui.press(d.name);
                                     app.auto.add(&format!("{ap}.fx.{k}.{}", d.id), r.rect, d.name);
                                     if r.clicked() {
                                         cx.cmd("mixer.addInsert", json!({"strip": sid, "effect": d.id}));
@@ -622,13 +623,13 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                             if folder.is_empty() {
                                 add(ui);
                             } else {
-                                let mr = ui.menu_button(folder, |ui| add(ui));
+                                let mr = ui.menu(folder, |ui| add(ui));
                                 app.auto.add(&format!("{ap}.fx.{k}.folder.{folder}"), mr.response.rect, folder);
                             }
                         }
                     }
                     None => {
-                        ui.label(tl!("Fill the slots above first"));
+                        ui.note(tl!("Fill the slots above first"));
                     }
                 }
             });
@@ -670,18 +671,18 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                         if sl.change.is_some() {
                             cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "levelDb": lvl}));
                         }
-                        let r1 = ui.selectable_label(s.pre_fader, tl!("Pre-Fader"));
+                        let r1 = ui.choice(s.pre_fader, tl!("Pre-Fader"));
                         app.auto.add(&format!("{ap}.send.{k}.preFader"), r1.rect, "Pre-Fader");
                         if r1.clicked() {
                             cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "preFader": !s.pre_fader}));
                         }
-                        let r2 = ui.selectable_label(s.muted, tl!("Mute Send"));
+                        let r2 = ui.choice(s.muted, tl!("Mute Send"));
                         app.auto.add(&format!("{ap}.send.{k}.mute"), r2.rect, "Mute Send");
                         if r2.clicked() {
                             cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "muted": !s.muted}));
                         }
                         ui.separator();
-                        let r3 = ui.button(tl!("Remove Send"));
+                        let r3 = ui.press(tl!("Remove Send"));
                         app.auto.add(&format!("{ap}.send.{k}.remove"), r3.rect, "Remove Send");
                         if r3.clicked() {
                             cx.cmd("mixer.removeSend", json!({"strip": sid, "send": k}));
@@ -690,14 +691,14 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                     None if can_add => {
                         for s in &tg {
                             let lbl = format!("{} ({})", strip_label(seq, s.id), s.name);
-                            let r = ui.button(&lbl);
+                            let r = ui.press(&lbl);
                             app.auto.add(&format!("{ap}.send.{k}.{}", strip_label(seq, s.id)), r.rect, &lbl);
                             if r.clicked() {
                                 cx.cmd("mixer.addSend", json!({"strip": sid, "target": s.id.0}));
                             }
                         }
                         if seq.submix_tracks.iter().all(|s| s.id != id) {
-                            let r = ui.button(tl!("New Submix"));
+                            let r = ui.press(tl!("New Submix"));
                             app.auto.add(&format!("{ap}.send.{k}.newSubmix"), r.rect, "New Submix");
                             if r.clicked() {
                                 let n = seq.submix_tracks.len();
@@ -707,7 +708,7 @@ fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, 
                         }
                     }
                     None => {
-                        ui.label(tl!("Fill the slots above first"));
+                        ui.note(tl!("Fill the slots above first"));
                     }
                 }
             });
@@ -742,7 +743,7 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
         app.auto.add(&format!("{ap}.input"), ir, "Input channel mapping");
         egui::Popup::menu(&iresp).show(|ui| {
             for m in InputMap::ALL {
-                let r = ui.selectable_label(m == tr.mixer.input_map, crate::i18n::t(m.label()));
+                let r = ui.choice(m == tr.mixer.input_map, crate::i18n::t(m.label()));
                 app.auto.add(&format!("{ap}.input.{}", m.label()), r.rect, m.label());
                 if r.clicked() {
                     cx.cmd("mixer.setStrip", json!({"strip": sid, "inputMap": m.label()}));
@@ -757,13 +758,13 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
         app.auto.add(&format!("{ap}.output"), or, "Track output assignment");
         let tg = targets(seq, id);
         egui::Popup::menu(&oresp).show(|ui| {
-            let r = ui.selectable_label(tr.mixer.output.is_none(), tl!("Mix"));
+            let r = ui.choice(tr.mixer.output.is_none(), tl!("Mix"));
             app.auto.add(&format!("{ap}.output.Mix"), r.rect, "Mix");
             if r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "output": "Mix"}));
             }
             for s in &tg {
-                let r = ui.selectable_label(tr.mixer.output == Some(s.id), &s.name);
+                let r = ui.choice(tr.mixer.output == Some(s.id), &s.name);
                 app.auto.add(&format!("{ap}.output.{}", strip_label(seq, s.id)), r.rect, &s.name);
                 if r.clicked() {
                     cx.cmd("mixer.setStrip", json!({"strip": sid, "output": s.id.0}));
@@ -792,7 +793,7 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
     app.auto.add(&format!("{ap}.mode"), mr, &format!("Automation mode: {}", mode.label()));
     egui::Popup::menu(&mresp).show(|ui| {
         for m in AutomationMode::ALL {
-            let r = ui.selectable_label(m == mode, crate::i18n::t(m.label()));
+            let r = ui.choice(m == mode, crate::i18n::t(m.label()));
             app.auto.add(&format!("{ap}.mode.{}", m.label()), r.rect, m.label());
             if r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "mode": m.label()}));
@@ -1196,7 +1197,7 @@ pub fn clip_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         app.auto.add(&format!("{ap}.mode"), mdr, &format!("Clip automation mode: {}", mode.label()));
         egui::Popup::menu(&mdresp).show(|ui| {
             for m in AutomationMode::ALL {
-                let r = ui.selectable_label(m == mode, crate::i18n::t(m.label()));
+                let r = ui.choice(m == mode, crate::i18n::t(m.label()));
                 app.auto.add(&format!("{ap}.mode.{}", m.label()), r.rect, m.label());
                 if r.clicked() {
                     acts.push(("clipMixer.setMode".into(), json!({"track": tr.id.0, "mode": m.label()})));

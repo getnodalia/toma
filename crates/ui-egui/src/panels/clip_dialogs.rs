@@ -36,6 +36,7 @@
 //! - Quit (asked when the window is closed with unsaved changes, see [`intercept_quit`])
 //!   `quit.save`, `quit.dontSave`, `quit.cancel`.
 
+use crate::own::Controls as _;
 use crate::widgets::CenteredDialog as _;
 use egui::RichText;
 use serde_json::{Value, json};
@@ -336,7 +337,7 @@ fn format_of(name: &str) -> AudioChannels {
 
 fn check(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &str, label: &str, enabled: bool) {
     let mut v = p.get(key).and_then(Value::as_bool).unwrap_or(false);
-    let r = ui.add_enabled(enabled, egui::Checkbox::new(&mut v, label));
+    let r = ui.add_enabled(enabled, crate::own::Check::new(&mut v, label));
     push(elems, format!("{pre}.{key}"), &r, label);
     if r.changed() {
         p[key] = json!(v);
@@ -364,7 +365,7 @@ fn number(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_f64).unwrap_or(0.0);
-        let r = ui.add(crate::widgets::number_drag(&mut v).range(options.range).suffix(options.suffix));
+        let r = ui.add(crate::own::Number::new(&mut v).range(options.range).suffix(options.suffix));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -376,7 +377,7 @@ fn frames(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_i64).unwrap_or(0);
-        let r = ui.add(crate::widgets::number_drag(&mut v).range(0..=i64::MAX / 4).suffix(" fr"));
+        let r = ui.add(crate::own::Number::new(&mut v).range(0..=i64::MAX / 4).suffix(" fr"));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -440,7 +441,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 for (id, name) in &effects {
                     let mut on = p["effects"].as_array().is_some_and(|x| x.iter().any(|e| e.as_str() == Some(id)));
-                    let r = ui.checkbox(&mut on, crate::i18n::t(name));
+                    let r = ui.check(&mut on, crate::i18n::t(name));
                     push(&mut elems, format!("{pre}.effect.{id}"), &r, name.as_str());
                     if r.changed() {
                         let mut list: Vec<Value> = p["effects"].as_array().cloned().unwrap_or_default();
@@ -537,7 +538,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Clip Channel Format:"));
                         for (k, l) in formats() {
-                            let r = ui.radio(p["format"].as_str() == Some(k), l);
+                            let r = ui.mark(p["format"].as_str() == Some(k), l);
                             push(&mut elems, format!("{pre}.format.{k}"), &r, l);
                             if r.clicked() {
                                 p["format"] = json!(k);
@@ -549,7 +550,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Number of Audio Clips:"));
                         let mut count = clips.len() as u32;
-                        let r = ui.add(crate::widgets::number_drag(&mut count).range(1..=n as u32));
+                        let r = ui.add(crate::own::Number::new(&mut count).range(1..=n as u32));
                         push(&mut elems, format!("{pre}.count"), &r, "Number of Audio Clips");
                         if r.changed() {
                             let count = count.max(1) as usize;
@@ -571,7 +572,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                             ui.label(tlf!("Clip {n}", n = ci + 1));
                             for c in 0..n {
                                 let mut on = chans.contains(&c);
-                                let r = ui.checkbox(&mut on, "");
+                                let r = ui.check(&mut on, "");
                                 push(&mut elems, format!("{pre}.clip.{ci}.ch.{c}"), &r, format!("Clip {} Ch. {}", ci + 1, c + 1));
                                 if r.changed() {
                                     if on {
@@ -592,7 +593,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         for c in 0..n.max(2) {
                             let mut on = chans.contains(&c);
-                            let r = ui.checkbox(&mut on, tlf!("Ch. {n}", n = c + 1));
+                            let r = ui.check(&mut on, tlf!("Ch. {n}", n = c + 1));
                             push(&mut elems, format!("{pre}.clip.0.ch.{c}"), &r, format!("Ch. {}", c + 1));
                             if r.changed() {
                                 if on {
@@ -617,7 +618,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 let on = p["enabled"].as_bool().unwrap_or(true);
                 ui.add_enabled_ui(on, |ui| {
                     for (k, l) in hold_on() {
-                        let r = ui.radio(p["holdOn"].as_str() == Some(k), l);
+                        let r = ui.mark(p["holdOn"].as_str() == Some(k), l);
                         push(&mut elems, format!("{pre}.holdOn.{k}"), &r, l);
                         if r.clicked() {
                             p["holdOn"] = json!(k);
@@ -633,7 +634,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 check(ui, &mut elems, pre, p, "reverseFieldDominance", tl!("Reverse Field Dominance"), true);
                 ui.label(RichText::new(tl!("Processing Options")).strong());
                 for (k, l) in [("none", tl!("None")), ("alwaysDeinterlace", tl!("Always Deinterlace")), ("flickerRemoval", tl!("Flicker Removal"))] {
-                    let r = ui.radio(p["processing"].as_str() == Some(k), l);
+                    let r = ui.mark(p["processing"].as_str() == Some(k), l);
                     push(&mut elems, format!("{pre}.processing.{k}"), &r, l);
                     if r.clicked() {
                         p["processing"] = json!(k);
@@ -673,7 +674,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 check(ui, &mut elems, pre, p, "ripple", tl!("Ripple Edit, Shifting Trailing Clips"), true);
                 ui.label(RichText::new(tl!("Time Interpolation")).strong());
                 for m in toma_project::TimeInterpolation::ALL {
-                    let r = ui.radio(p["interpolation"].as_str() == Some(m.name()), crate::i18n::t(m.label()));
+                    let r = ui.mark(p["interpolation"].as_str() == Some(m.name()), crate::i18n::t(m.label()));
                     push(&mut elems, format!("{pre}.interpolation.{}", m.name()), &r, m.label());
                     if r.clicked() {
                         p["interpolation"] = json!(m.name());
@@ -684,12 +685,12 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.label(tlf!("Save changes to “{project_name}” before closing?", project_name));
                 ui.add_space(8.0);
                 crate::widgets::dialog_buttons(ui, |ui| {
-                    let r = ui.button(tl!("Cancel"));
+                    let r = ui.press(tl!("Cancel"));
                     push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
                     if r.clicked() {
                         action = Some("cancel");
                     }
-                    let r = ui.button(tl!("Don't Save"));
+                    let r = ui.press(tl!("Don't Save"));
                     push(&mut elems, format!("{pre}.dontSave"), &r, "Don't Save");
                     if r.clicked() {
                         action = Some("dontSave");
@@ -709,7 +710,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         }
         ui.add_space(6.0);
         crate::widgets::dialog_buttons(ui, |ui| {
-            let r = ui.button(tl!("Cancel"));
+            let r = ui.press(tl!("Cancel"));
             push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
             if r.clicked() {
                 action = Some("cancel");

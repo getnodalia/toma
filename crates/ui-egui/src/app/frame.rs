@@ -1,4 +1,5 @@
 use super::{Tick, Tokens, TomaApp, crash, header, i18n, panels, state, updates_ui, widgets};
+use crate::own::Controls as _;
 
 impl TomaApp {
     // ---------------------------------------------------------------- frame
@@ -307,12 +308,12 @@ impl TomaApp {
                 }
                 ui.add_space(8.0);
                 ui.horizontal(|ui| {
-                    let s = ui.button(tl!("Save Project"));
+                    let s = ui.press(tl!("Save Project"));
                     self.auto.add("error.save", s.rect, "Save Project");
                     if s.clicked() {
                         let _ = crate::menus::invoke(self, ctx, "file.save", serde_json::json!({}));
                     }
-                    let d = ui.button(tl!("Continue"));
+                    let d = ui.press(tl!("Continue"));
                     self.auto.add("error.dismiss", d.rect, "Continue");
                     close |= d.clicked();
                 });

@@ -1,6 +1,7 @@
 use super::layout::Row;
 use super::menus::{run_track_menu, track_column_menu, track_header_popup};
 use super::{Align2, Color32, CursorIcon, Icon, Rect, Sense, Sequence, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json, label_color, pos2, vec2};
+use crate::own::Controls as _;
 
 /// A track-header button: the source patch, in the accent colour, or the track target, a quiet chip.
 struct PatchButton<'a> {
@@ -289,7 +290,7 @@ fn color_strip(
     }
     egui::Popup::menu(&cresp).show(|ui| {
         let prefix = format!("timeline.track.{}{}.color", if r.kind == TrackKind::Video { "V" } else { "A" }, r.index + 1);
-        let none = ui.selectable_label(tr.label.is_none(), tl!("None"));
+        let none = ui.choice(tr.label.is_none(), tl!("None"));
         app.auto.add(&format!("{prefix}.None"), none.rect, "None");
         if none.clicked() {
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "label": ""})));

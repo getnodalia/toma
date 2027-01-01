@@ -7,6 +7,7 @@
 //! sequence transcript as speaker paragraphs of clickable words (click, Shift+click to extend);
 //! the selection marks In/Out and can be extracted or lifted (`transcript.*` commands).
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{CaptionAlign, CaptionAnchor, CaptionFormat};
@@ -132,13 +133,13 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     app.auto.add("text.captions.track", picker, "Caption track");
     egui::Popup::menu(&presp).show(|ui| {
         for (i, tr) in seq.caption_tracks.iter().enumerate() {
-            if ui.selectable_label(i == track_idx, format!("C{} · {} ({})", i + 1, tr.name, crate::i18n::t(tr.format.label()))).clicked() {
+            if ui.choice(i == track_idx, format!("C{} · {} ({})", i + 1, tr.name, crate::i18n::t(tr.format.label()))).clicked() {
                 ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("text-cap-track"), i));
             }
         }
         ui.separator();
         for f in CaptionFormat::ALL {
-            if ui.button(tlf!("New {format} track", format = crate::i18n::t(f.label()))).clicked() {
+            if ui.press(tlf!("New {format} track", format = crate::i18n::t(f.label()))).clicked() {
                 actions.push(("captions.newTrack".into(), json!({"format": f.label()})));
             }
         }
@@ -225,7 +226,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ui.horizontal_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(92.0);
-                        let num = ui.add(egui::Button::new(egui::RichText::new(format!("{}", n + 1)).size(11.0).color(t.text_dim)).frame(false));
+                        let num = ui.add(crate::own::Button::new(egui::RichText::new(format!("{}", n + 1)).size(11.0).color(t.text_dim)).frame(false));
                         app.auto.add(&format!("text.captions.{}.goto", c.id.0), num.rect, "Go to caption");
                         if num.clicked() {
                             if ui.input(|i| i.modifiers.command || i.modifiers.shift) {
@@ -270,12 +271,7 @@ fn captions(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         } else {
                             crate::widgets::accessible_name(
                                 ui.add(
-                                    egui::TextEdit::multiline(&mut buf)
-                                        .id(key.with("te"))
-                                        .desired_rows(1)
-                                        .desired_width(ui.available_width())
-                                        .font(Tokens::ui(12.5))
-                                        .frame(egui::Frame::NONE),
+                                    crate::own::Field::lines(&mut buf, 1).id(key.with("te")).desired_width(ui.available_width()).font(Tokens::ui(12.5)).bare(),
                                 ),
                                 "Caption text",
                             )
@@ -425,7 +421,7 @@ fn graphics(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ui.horizontal_top(|ui| {
                     ui.vertical(|ui| {
                         ui.set_width(92.0);
-                        let goto = ui.add(egui::Button::new(egui::RichText::new(tc(g.start)).font(Tokens::mono(11.0)).color(t.hot_text)).frame(false));
+                        let goto = ui.add(crate::own::Button::new(egui::RichText::new(tc(g.start)).font(Tokens::mono(11.0)).color(t.hot_text)).frame(false));
                         app.auto.add(&format!("text.graphics.{key}.goto"), goto.rect, "Go to graphic");
                         if goto.clicked() {
                             actions.push(("playhead.set".into(), json!({"time": g.start.0})));
@@ -441,14 +437,7 @@ fn graphics(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let tkey = egui::Id::unique(("gfx-text", g.clip.0, g.layer));
                         let mut buf = ui.data(|d| d.get_temp::<String>(tkey)).unwrap_or_else(|| g.text.clone());
                         let resp = crate::widgets::accessible_name(
-                            ui.add(
-                                egui::TextEdit::multiline(&mut buf)
-                                    .id(tkey.with("te"))
-                                    .desired_rows(1)
-                                    .desired_width(ui.available_width())
-                                    .font(Tokens::ui(12.5))
-                                    .frame(egui::Frame::NONE),
-                            ),
+                            ui.add(crate::own::Field::lines(&mut buf, 1).id(tkey.with("te")).desired_width(ui.available_width()).font(Tokens::ui(12.5)).bare()),
                             "Graphic text",
                         );
                         app.auto.add(&format!("text.graphics.{key}.text"), resp.rect, "Graphic text");
@@ -508,7 +497,7 @@ pub fn caption_properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let key = egui::Id::unique(("props-cap-text", c.id.0));
     let mut buf = bui.data(|d| d.get_temp::<String>(key)).unwrap_or_else(|| c.text.clone());
     let resp = crate::widgets::accessible_name(
-        bui.add(egui::TextEdit::multiline(&mut buf).id(key.with("te")).desired_rows(3).desired_width(bui.available_width()).font(Tokens::ui(12.5))),
+        bui.add(crate::own::Field::lines(&mut buf, 3).id(key.with("te")).desired_width(bui.available_width()).font(Tokens::ui(12.5))),
         "Caption text",
     );
     app.auto.add("properties.caption.text", resp.rect, &c.text);
@@ -699,51 +688,41 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(r).id_salt("caption-style"));
     child.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = egui::vec2(6.0, 4.0);
-        let r = nodalia_ui::ComboBox::from_id_salt(("caption-font", tr.id.0))
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(&st.font)
-            .width(130.0)
-            .height(400.0)
-            .show_ui(ui, |ui| {
-                if !toma_text::fonts::system_scanned() {
-                    toma_text::fonts::scan_system();
+        let r = crate::own::Combo::new(("caption-font", tr.id.0)).selected_text(&st.font).width(130.0).height(400.0).show_ui(ui, |ui| {
+            if !toma_text::fonts::system_scanned() {
+                toma_text::fonts::scan_system();
+            }
+            // names starting with '.' are macOS-private system faces (UI/fallback fonts, some without a space glyph)
+            for (f, _) in toma_text::families().into_iter().filter(|(f, _)| !f.starts_with('.')) {
+                let resp = ui.choice(f.eq_ignore_ascii_case(&st.font), &f);
+                // An edge row may be only partly visible; automation must click its visible portion.
+                let visible = resp.rect.intersect(ui.clip_rect());
+                if visible.is_positive() {
+                    app.auto.add(&format!("text.captions.style.font.option.{f}"), visible, &f);
                 }
-                // names starting with '.' are macOS-private system faces (UI/fallback fonts, some without a space glyph)
-                for (f, _) in toma_text::families().into_iter().filter(|(f, _)| !f.starts_with('.')) {
-                    let resp = ui.selectable_label(f.eq_ignore_ascii_case(&st.font), &f);
-                    // An edge row may be only partly visible; automation must click its visible portion.
-                    let visible = resp.rect.intersect(ui.clip_rect());
-                    if visible.is_positive() {
-                        app.auto.add(&format!("text.captions.style.font.option.{f}"), visible, &f);
-                    }
-                    if resp.clicked() {
-                        actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "font": f})));
-                    }
+                if resp.clicked() {
+                    actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "font": f})));
                 }
-            });
+            }
+        });
         app.auto.add("text.captions.style.font", r.response.rect, "Caption font");
         // the styles of the track's family, next to the font
         let styles = toma_text::families().into_iter().find(|(f, _)| f.eq_ignore_ascii_case(&st.font)).map(|(_, v)| v).unwrap_or_default();
-        let r = nodalia_ui::ComboBox::from_id_salt(("caption-font-style", tr.id.0))
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(&st.font_style)
-            .width(100.0)
-            .height(300.0)
-            .show_ui(ui, |ui| {
-                for name in &styles {
-                    let resp = ui.selectable_label(name.eq_ignore_ascii_case(&st.font_style), name);
-                    let visible = resp.rect.intersect(ui.clip_rect());
-                    if visible.is_positive() {
-                        app.auto.add(&format!("text.captions.style.fontStyle.option.{name}"), visible, name);
-                    }
-                    if resp.clicked() {
-                        actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "fontStyle": name})));
-                    }
+        let r = crate::own::Combo::new(("caption-font-style", tr.id.0)).selected_text(&st.font_style).width(100.0).height(300.0).show_ui(ui, |ui| {
+            for name in &styles {
+                let resp = ui.choice(name.eq_ignore_ascii_case(&st.font_style), name);
+                let visible = resp.rect.intersect(ui.clip_rect());
+                if visible.is_positive() {
+                    app.auto.add(&format!("text.captions.style.fontStyle.option.{name}"), visible, name);
                 }
-            });
+                if resp.clicked() {
+                    actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "fontStyle": name})));
+                }
+            }
+        });
         app.auto.add("text.captions.style.fontStyle", r.response.rect, "Caption font style");
         let mut size = st.size;
-        let resp = ui.add(crate::widgets::number_drag(&mut size).range(8.0..=200.0).speed(0.5).suffix(" px"));
+        let resp = ui.add(crate::own::Number::new(&mut size).range(8.0..=200.0).speed(0.5).suffix(" px"));
         app.auto.add("text.captions.style.size", resp.rect, "Caption size");
         // a drag ended by Escape keeps the size it had (#580)
         let escaped = resp.drag_stopped() && ui.input(|i| i.key_pressed(egui::Key::Escape));
@@ -758,7 +737,7 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
             actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "color": c})));
         }
         let mut bg = st.background;
-        let resp = ui.checkbox(&mut bg, tl!("Box"));
+        let resp = ui.check(&mut bg, tl!("Box"));
         app.auto.add("text.captions.style.background", resp.rect, "Background box");
         if resp.changed() {
             actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "background": bg})));
@@ -769,7 +748,7 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
             (CaptionAlign::Center, "C", "center", tl!("Align center")),
             (CaptionAlign::Right, "R", "right", tl!("Align right")),
         ] {
-            let resp = ui.selectable_label(st.align == a, icon_txt).on_hover_text(tip);
+            let resp = ui.choice(st.align == a, icon_txt).on_hover_text(tip);
             app.auto.add(&format!("text.captions.style.align.{name}"), resp.rect, name);
             if resp.clicked() {
                 actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "align": name})));
@@ -781,7 +760,7 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
             (CaptionAnchor::Middle, "middle", tl!("Position: middle")),
             (CaptionAnchor::Bottom, "bottom", tl!("Position: bottom")),
         ] {
-            let resp = ui.selectable_label(st.anchor == a, name[..1].to_uppercase()).on_hover_text(tip);
+            let resp = ui.choice(st.anchor == a, name[..1].to_uppercase()).on_hover_text(tip);
             app.auto.add(&format!("text.captions.style.anchor.{name}"), resp.rect, name);
             if resp.clicked() {
                 actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "anchor": name})));

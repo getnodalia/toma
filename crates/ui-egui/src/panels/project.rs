@@ -11,6 +11,7 @@
 //! The views are drawn by `project_views`, the dialogs (Metadata Display…, view presets, Freeform
 //! View Options…, Save Arrangement…) by `project_dialogs`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, Sense, Stroke, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -716,7 +717,7 @@ pub fn bin_only(params: &Value) -> Option<Option<u64>> {
 /// names that bin, so a floating bin panel does not make its items in the main panel's bin.
 pub fn new_item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, bin: Option<u64>, actions: &mut Actions) {
     for (label, c) in NEW_ITEMS {
-        let b = ui.button(crate::i18n::t(label));
+        let b = ui.press(crate::i18n::t(label));
         app.auto.add(&format!("{pre}.newItem.{c}"), b.rect, label);
         if b.clicked() {
             // Demo Footage has no bin
@@ -735,7 +736,7 @@ fn sort_icons_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, actions: &mu
     }
     for (col, label) in entries {
         let on = cur.column == col;
-        let r = ui.selectable_label(on, &label);
+        let r = ui.choice(on, &label);
         app.auto.add(&format!("{pre}.sortIcons.{}", if col.is_empty() { "userOrder" } else { col.as_str() }), r.rect, &label);
         if r.clicked() {
             actions.push(("project.view.set".into(), json!({"iconSort": {"column": col, "descending": false}})));
@@ -743,7 +744,7 @@ fn sort_icons_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, actions: &mu
         }
     }
     ui.separator();
-    let r = ui.selectable_label(cur.descending, tl!("Descending"));
+    let r = ui.choice(cur.descending, tl!("Descending"));
     app.auto.add(&format!("{pre}.sortIcons.descending"), r.rect, "Descending");
     if r.clicked() {
         actions.push(("project.view.set".into(), json!({"iconSort": {"descending": !cur.descending}})));
@@ -767,7 +768,7 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     let (s_close, s_save, s_bin, s_find) = (sc("file.closeProject"), sc("file.save"), sc("file.newBin"), sc("edit.find"));
     {
         let mut item = |ui: &mut egui::Ui, id: &str, label: &str, enabled: bool, shortcut: Option<&str>| -> bool {
-            let mut b = egui::Button::new(label);
+            let mut b = crate::own::Button::new(label);
             if let Some(s) = shortcut {
                 b = b.shortcut_text(s);
             }
@@ -817,7 +818,7 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     for (mode, label, key) in
         [(ViewMode::List, tl!("List"), "Cmd+PageUp"), (ViewMode::Icon, tl!("Icon"), "Cmd+PageDown"), (ViewMode::Freeform, tl!("Freeform"), "")]
     {
-        let r = ui.add(egui::Button::selectable(v.mode == mode, label).shortcut_text(key));
+        let r = ui.add(crate::own::Button::choice(v.mode == mode, label).shortcut_text(key));
         app.auto.add(&format!("project.menu.view.{mode:?}"), r.rect, label);
         if r.clicked() {
             set_mode(app, inst, mode, &mut actions);
@@ -832,7 +833,7 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         ("hoverScrub", tl!("Hover Scrub"), pp.hover_scrub, "Shift+H"),
         ("thumbnailControlsAllDevices", tl!("Thumbnail controls for all pointing devices"), pp.thumbnail_controls_all_devices, ""),
     ] {
-        let r = ui.add(egui::Button::selectable(on, label).shortcut_text(shortcut));
+        let r = ui.add(crate::own::Button::choice(on, label).shortcut_text(shortcut));
         app.auto.add(&format!("project.menu.{key}"), r.rect, label);
         if r.clicked() {
             actions.push(("project.view.set".into(), json!({key: !on})));
@@ -840,9 +841,9 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         }
     }
     ui.separator();
-    let fr = ui.menu_button(tl!("Font Size"), |ui| {
+    let fr = ui.menu(tl!("Font Size"), |ui| {
         for f in FontSize::ALL {
-            let r = ui.selectable_label(pp.view.font_size == f, crate::i18n::t(f.label()));
+            let r = ui.choice(pp.view.font_size == f, crate::i18n::t(f.label()));
             app.auto.add(&format!("project.menu.fontSize.{f:?}"), r.rect, f.label());
             if r.clicked() {
                 actions.push(("project.view.set".into(), json!({"fontSize": f})));
@@ -852,27 +853,27 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     });
     app.auto.add("project.menu.fontSize", fr.response.rect, "Font Size");
     ui.separator();
-    let r = ui.button(tl!("Refresh Sort Order"));
+    let r = ui.press(tl!("Refresh Sort Order"));
     app.auto.add("project.menu.refreshSortOrder", r.rect, "Refresh Sort Order");
     if r.clicked() {
         actions.push(("project.sort".into(), json!({"column": pp.view.sort.column, "descending": pp.view.sort.descending})));
         close = true;
     }
     ui.separator();
-    let r = ui.button(tl!("Metadata Display…"));
+    let r = ui.press(tl!("Metadata Display…"));
     app.auto.add("project.menu.metadataDisplay", r.rect, "Metadata Display…");
     if r.clicked() {
         actions.push(("projectPanel.metadataDisplay".into(), json!({})));
         close = true;
     }
     let current = pp.current_preset.filter(|i| pp.presets.get(*i).is_some_and(Option::is_some));
-    let r = ui.add_enabled(current.is_some(), egui::Button::new(tl!("Save Current View Preset")));
+    let r = ui.add_enabled(current.is_some(), crate::own::Button::new(tl!("Save Current View Preset")));
     app.auto.add("project.menu.saveViewPreset", r.rect, "Save Current View Preset");
     if r.clicked() {
         actions.push(("project.viewPreset.save".into(), json!({})));
         close = true;
     }
-    let r = ui.button(tl!("Save As New View Preset"));
+    let r = ui.press(tl!("Save As New View Preset"));
     app.auto.add("project.menu.saveViewPresetAs", r.rect, "Save As New View Preset");
     if r.clicked() {
         actions.push(("projectPanel.saveViewPresetAs".into(), json!({})));
@@ -880,10 +881,10 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     }
     let any = pp.presets.iter().any(Option::is_some);
     let rr = ui.add_enabled_ui(any, |ui| {
-        ui.menu_button(tl!("Restore View Preset"), |ui| {
+        ui.menu(tl!("Restore View Preset"), |ui| {
             for (i, p) in pp.presets.iter().enumerate() {
                 let label = p.as_ref().map(|p| p.name.clone()).unwrap_or_else(|| tlf!("Project View Preset {n}", n = i + 1));
-                let r = ui.add_enabled(p.is_some(), egui::Button::selectable(pp.current_preset == Some(i), label.clone()));
+                let r = ui.add_enabled(p.is_some(), crate::own::Button::choice(pp.current_preset == Some(i), label.clone()));
                 app.auto.add(&format!("project.menu.restoreViewPreset.{}", i + 1), r.rect, &label);
                 if r.clicked() {
                     actions.push(("project.viewPreset.restore".into(), json!({"slot": i + 1})));
@@ -893,14 +894,14 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         })
     });
     app.auto.add("project.menu.restoreViewPreset", rr.response.rect, "Restore View Preset");
-    let r = ui.add_enabled(any, egui::Button::new(tl!("Manage Saved View Presets")));
+    let r = ui.add_enabled(any, crate::own::Button::new(tl!("Manage Saved View Presets")));
     app.auto.add("project.menu.manageViewPresets", r.rect, "Manage Saved View Presets");
     if r.clicked() {
         actions.push(("projectPanel.manageViewPresets".into(), json!({})));
         close = true;
     }
     ui.separator();
-    let r = ui.add_enabled(v.mode == ViewMode::Freeform, egui::Button::new(tl!("Freeform View Options…")));
+    let r = ui.add_enabled(v.mode == ViewMode::Freeform, crate::own::Button::new(tl!("Freeform View Options…")));
     app.auto.add("project.menu.freeformOptions", r.rect, "Freeform View Options…");
     if r.clicked() {
         actions.push(("projectPanel.freeformOptions".into(), json!({})));

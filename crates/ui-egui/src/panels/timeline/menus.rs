@@ -1,4 +1,5 @@
 use super::{ClipId, MarkerId, Rect, Sense, Sequence, TomaApp, TrackId, TrackItem, Value, json};
+use crate::own::Controls as _;
 
 /// The clip context menu: groups (separated by rules) of (label, command id). Entries marked `…`
 /// open their dialog through `menus::invoke`, like the same item in the Clip menu.
@@ -10,7 +11,7 @@ pub(super) fn marker_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut egui:
         return;
     };
     let label = crate::i18n::t("Edit Marker…");
-    let r = ui.button(label);
+    let r = ui.press(label);
     app.auto.add("timeline.markerMenu.markers.edit", r.rect, label);
     if r.clicked() {
         super::super::marker_properties::open(app, &marker);
@@ -20,7 +21,7 @@ pub(super) fn marker_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut egui:
     ui.separator();
     for (label, cmd) in [("Clear Selected Marker", "markers.clearCurrent"), ("Clear Markers", "markers.clearAll")] {
         let label = crate::i18n::t(label);
-        let r = ui.button(label);
+        let r = ui.press(label);
         app.auto.add(&format!("timeline.markerMenu.{cmd}"), r.rect, label);
         if r.clicked() {
             if let Err(e) = crate::menus::invoke(app, ctx, cmd, json!({"target":"program"})) {
@@ -112,7 +113,7 @@ pub(super) fn edit_point_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut e
         let current = selected.is_some_and(|ep| Some(ep.clip) == clip && ep.out == out && serde_json::to_value(ep.kind).ok() == Some(json!(kind)));
         let label = crate::i18n::t(label);
         let text = if current { format!("✓ {label}") } else { label.to_string() };
-        let r = ui.add_enabled(clip.is_some(), egui::Button::new(text));
+        let r = ui.add_enabled(clip.is_some(), crate::own::Button::new(text));
         app.auto.add(&format!("timeline.editPointMenu.{id}"), r.rect, label);
         if r.clicked()
             && let Some(c) = clip
@@ -126,7 +127,7 @@ pub(super) fn edit_point_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut e
     }
     ui.separator();
     let label = tl!("Apply Default Transitions");
-    let r = ui.add_enabled(app.session.is_enabled("trim.applyDefaultTransition"), egui::Button::new(label));
+    let r = ui.add_enabled(app.session.is_enabled("trim.applyDefaultTransition"), crate::own::Button::new(label));
     app.auto.add("timeline.editPointMenu.applyDefaultTransitions", r.rect, label);
     if r.clicked() {
         if let Err(e) = crate::menus::invoke(app, ctx, "trim.applyDefaultTransition", json!({})) {
@@ -137,7 +138,7 @@ pub(super) fn edit_point_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut e
     // only this cut (and its linked partners), and only when it is a through edit
     let through = toma_edit::through::through_edits(seq).iter().any(|e| Some(e.left) == target.left && Some(e.right) == target.right);
     let label = tl!("Join Through Edits");
-    let r = ui.add_enabled(through, egui::Button::new(label));
+    let r = ui.add_enabled(through, crate::own::Button::new(label));
     app.auto.add("timeline.editPointMenu.joinThroughEdits", r.rect, label);
     if r.clicked()
         && let (Some(left), Some(right)) = (target.left, target.right)
@@ -154,7 +155,7 @@ pub(super) fn edit_point_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut e
 pub(super) fn track_column_menu(app: &mut TomaApp, ui: &mut egui::Ui, picked: &mut Option<(String, Value)>) {
     for (key, text, command) in [("addTracks", tl!("Add Tracks…"), "sequence.addTracks"), ("deleteTracks", tl!("Delete Tracks…"), "sequence.deleteTracks")]
     {
-        let button = ui.add_enabled(app.session.is_enabled(command), egui::Button::new(text));
+        let button = ui.add_enabled(app.session.is_enabled(command), crate::own::Button::new(text));
         app.auto.add(&format!("timeline.tracks.menu.{key}"), button.rect, text);
         if button.clicked() {
             *picked = Some((command.to_string(), json!({})));
@@ -179,7 +180,7 @@ pub(super) fn ruler_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut egui::
         }
         for &(label, cmd) in *group {
             let label = crate::i18n::t(label);
-            let r = ui.add_enabled(app.session.is_enabled(cmd), egui::Button::new(label));
+            let r = ui.add_enabled(app.session.is_enabled(cmd), crate::own::Button::new(label));
             app.auto.add(&format!("timeline.rulerMenu.{cmd}"), r.rect, label);
             if r.clicked() {
                 if let Err(e) = crate::menus::invoke(app, ctx, cmd, json!({})) {
@@ -196,7 +197,7 @@ pub(super) fn ruler_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut egui::
 /// ids `timeline.track.<V1|A1…>.menu.<item>`.
 fn track_header_menu(app: &mut TomaApp, ui: &mut egui::Ui, label: &str, track: TrackId, video: bool, picked: &mut Option<(String, Value)>) {
     let mut item = |ui: &mut egui::Ui, key: &str, text: &str, command: &str, params: Value| {
-        let button = ui.add_enabled(app.session.is_enabled(command), egui::Button::new(text));
+        let button = ui.add_enabled(app.session.is_enabled(command), crate::own::Button::new(text));
         app.auto.add(&format!("timeline.track.{label}.menu.{key}"), button.rect, text);
         if button.clicked() {
             *picked = Some((command.to_string(), params));
@@ -245,7 +246,7 @@ pub(super) fn gap_menu(app: &mut TomaApp, ctx: &egui::Context, ui: &mut egui::Ui
     // greyed out, with the reason on hover, when the gap can't close (a sync-locked track has a
     // clip in the way, #2960), as in Premiere Pro, instead of doing nothing when clicked
     let why = toma_engine::find_command("edit.rippleDelete").map_or(Ok(()), |c| (c.enabled)(&app.session)).err();
-    let r = ui.add_enabled(app.session.state.gap_selection.is_some() && why.is_none(), egui::Button::new(label));
+    let r = ui.add_enabled(app.session.state.gap_selection.is_some() && why.is_none(), crate::own::Button::new(label));
     let r = match why {
         Some(why) => r.on_disabled_hover_text(why),
         None => r,
@@ -273,9 +274,9 @@ pub(super) fn multicam_menu(app: &mut TomaApp, ui: &mut egui::Ui, picked: &[&Tra
     let shown = nests.first().and_then(|it| it.multicam).filter(|m| m.enabled).map(|m| m.angle as usize);
     let mut run: Option<(&str, Value)> = None;
     ui.add_enabled_ui(!nests.is_empty(), |ui| {
-        let r = ui.menu_button(tl!("Multi-Camera"), |ui| {
+        let r = ui.menu(tl!("Multi-Camera"), |ui| {
             for (label, cmd) in [(if enabled { tl!("✓ Enable") } else { tl!("Enable") }, "clip.multicamEnable"), (tl!("Flatten"), "clip.multicamFlatten")] {
-                let r = ui.add_enabled(app.session.is_enabled(cmd), egui::Button::new(label));
+                let r = ui.add_enabled(app.session.is_enabled(cmd), crate::own::Button::new(label));
                 app.auto.add(&format!("timeline.clipMenu.{cmd}"), r.rect, label);
                 if r.clicked() {
                     run = Some((cmd, json!({})));
@@ -285,7 +286,7 @@ pub(super) fn multicam_menu(app: &mut TomaApp, ui: &mut egui::Ui, picked: &[&Tra
                 ui.separator();
                 for (angle, name) in &cameras {
                     let label = if shown == Some(*angle) { format!("✓ {name}") } else { name.clone() };
-                    let r = ui.button(&label);
+                    let r = ui.press(&label);
                     app.auto.add(&format!("timeline.clipMenu.multicam.camera.{angle}"), r.rect, &label);
                     if r.clicked() {
                         run = Some(("multicam.switchAngle", json!({"angle": angle, "clips": nests.iter().map(|it| it.id.0).collect::<Vec<_>>()})));

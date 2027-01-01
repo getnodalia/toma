@@ -1,4 +1,5 @@
 //! Project-local custom palette and clip label application using the shared sRGB editor.
+use crate::own::Controls as _;
 use crate::{
     TomaApp,
     widgets::color_picker::{self, ColorDraft},
@@ -60,7 +61,7 @@ pub fn menu(app: &mut TomaApp, ui: &mut egui::Ui, params: Value, prefix: &str) {
                     let [r, g, b] = color.0;
                     ui.painter().rect_filled(rect, 2.0, Color32::from_rgb(r, g, b));
                     ui.painter().rect_stroke(rect, 2.0, Stroke::new(1.0, ui.visuals().text_color()), egui::StrokeKind::Inside);
-                    swatch.union(ui.button(name(app, color)))
+                    swatch.union(ui.press(name(app, color)))
                 })
                 .inner;
             app.auto.add_response(&format!("{prefix}.custom.{hex}"), &response, &hex);
@@ -74,13 +75,13 @@ pub fn menu(app: &mut TomaApp, ui: &mut egui::Ui, params: Value, prefix: &str) {
             }
         }
     });
-    let response = ui.button(tl!("Manage Colors…"));
+    let response = ui.press(tl!("Manage Colors…"));
     app.auto.add_response(&format!("{prefix}.manageColors"), &response, tl!("Manage Colors"));
     if response.clicked() {
         super::palette_manager::open(app);
         ui.close();
     }
-    let response = ui.button(tl!("Add custom color…"));
+    let response = ui.press(tl!("Add custom color…"));
     app.auto.add_response(&format!("{prefix}.addColor"), &response, tl!("Add custom color"));
     if response.clicked() {
         app.ui.custom_label_color =
@@ -105,10 +106,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         }
         ui.separator();
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let response = ui.add_enabled(draft.color.value().is_some(), egui::Button::new(tl!("Add and apply")));
+            let response = ui.add_enabled(draft.color.value().is_some(), crate::own::Button::new(tl!("Add and apply")));
             app.auto.add_response("labelColor.apply", &response, tl!("Add and apply"));
             apply = response.clicked();
-            let response = ui.button(tl!("Cancel"));
+            let response = ui.press(tl!("Cancel"));
             app.auto.add_response("labelColor.cancel", &response, tl!("Cancel"));
             cancel = response.clicked();
         });

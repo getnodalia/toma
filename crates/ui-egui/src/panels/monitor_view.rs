@@ -17,6 +17,7 @@
 //! `program.compare.<prev|next|set>`, `source.waveform`, and in the dialogs `guides.add.*`,
 //! `guides.save.*`, `guides.manage.*`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::ItemId;
@@ -771,7 +772,7 @@ pub fn compare_bar(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, rate: toma_t
 type Picks = Vec<(String, Rect, String, bool)>;
 
 fn pick(ui: &mut egui::Ui, out: &mut Picks, key: &str, label: &str, on: bool) {
-    let r = ui.selectable_label(on, label);
+    let r = ui.choice(on, label);
     out.push((key.to_string(), r.rect, label.to_string(), r.clicked()));
 }
 
@@ -781,7 +782,7 @@ pub fn wrench_items(app: &mut TomaApp, ui: &mut egui::Ui, w: Which) {
     let mode = v.display_mode();
     let mut out: Picks = Vec::new();
     pick(ui, &mut out, "display.composite", tl!("Composite Video"), mode == Some(DisplayMode::Composite));
-    ui.menu_button(tl!("RGBA Channels"), |ui| {
+    ui.menu(tl!("RGBA Channels"), |ui| {
         for (k, l, m) in [
             ("alpha", tl!("Alpha"), DisplayMode::Alpha),
             ("red", tl!("Red"), DisplayMode::Red),
@@ -799,12 +800,12 @@ pub fn wrench_items(app: &mut TomaApp, ui: &mut egui::Ui, w: Which) {
         pick(ui, &mut out, "display.videoAndWaveform", tl!("Video and Audio Waveform Split"), mode == Some(DisplayMode::VideoAndWaveform));
     }
     ui.separator();
-    ui.menu_button(tl!("Playback Resolution"), |ui| {
+    ui.menu(tl!("Playback Resolution"), |ui| {
         for (k, r) in RES_NAMES {
             pick(ui, &mut out, &format!("playbackRes.{k}"), crate::i18n::t(r.label()), v.res == r);
         }
     });
-    ui.menu_button(tl!("Paused Resolution"), |ui| {
+    ui.menu(tl!("Paused Resolution"), |ui| {
         for (k, r) in RES_NAMES {
             pick(ui, &mut out, &format!("pausedRes.{k}"), crate::i18n::t(r.label()), v.paused_res == r);
         }
@@ -893,12 +894,12 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                     let m = if *source { "source" } else { "program" };
                     ui.horizontal(|ui| {
                         ui.label(tl!("Orientation:"));
-                        let r = ui.radio(*vertical, tl!("Vertical"));
+                        let r = ui.mark(*vertical, tl!("Vertical"));
                         push(&mut elems, "guides.add.vertical", &r, "Vertical");
                         if r.clicked() {
                             *vertical = true;
                         }
-                        let r = ui.radio(!*vertical, tl!("Horizontal"));
+                        let r = ui.mark(!*vertical, tl!("Horizontal"));
                         push(&mut elems, "guides.add.horizontal", &r, "Horizontal");
                         if r.clicked() {
                             *vertical = false;
@@ -906,11 +907,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                     });
                     ui.horizontal(|ui| {
                         ui.label(tl!("Position:"));
-                        let r = ui.add(crate::widgets::number_drag(position).speed(1.0).suffix(" px"));
+                        let r = ui.add(crate::own::Number::new(position).speed(1.0).suffix(" px"));
                         push(&mut elems, "guides.add.position", &r, "Position");
                     });
                     crate::widgets::dialog_buttons(ui, |ui| {
-                        let r = ui.button(tl!("Cancel"));
+                        let r = ui.press(tl!("Cancel"));
                         push(&mut elems, "guides.add.cancel", &r, "Cancel");
                         close |= r.clicked();
                         let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
@@ -927,11 +928,11 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                     let m = if *source { "source" } else { "program" };
                     ui.horizontal(|ui| {
                         ui.label(tl!("Name:"));
-                        let r = ui.text_edit_singleline(name);
+                        let r = ui.add(crate::widgets::text_line(name));
                         push(&mut elems, "guides.save.name", &r, "Name");
                     });
                     crate::widgets::dialog_buttons(ui, |ui| {
-                        let r = ui.button(tl!("Cancel"));
+                        let r = ui.press(tl!("Cancel"));
                         push(&mut elems, "guides.save.cancel", &r, "Cancel");
                         close |= r.clicked();
                         let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
@@ -947,7 +948,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         ui.label(tl!("No saved guide templates."));
                     }
                     for (i, n) in templates.iter().enumerate() {
-                        let r = ui.selectable_label(*selected == Some(i), n);
+                        let r = ui.choice(*selected == Some(i), n);
                         push(&mut elems, &format!("guides.manage.row.{i}"), &r, n);
                         if r.clicked() {
                             *selected = Some(i);
@@ -956,14 +957,14 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.separator();
                     ui.horizontal(|ui| {
                         let sel = selected.and_then(|i| templates.get(i)).cloned();
-                        let r = ui.add_enabled(sel.is_some(), egui::Button::new(tl!("Apply")));
+                        let r = ui.add_enabled(sel.is_some(), crate::own::Button::new(tl!("Apply")));
                         push(&mut elems, "guides.manage.apply", &r, "Apply");
                         if r.clicked()
                             && let Some(n) = &sel
                         {
                             act = Some(("view.guideTemplates.apply".into(), json!({"monitor": m, "name": n})));
                         }
-                        let r = ui.add_enabled(sel.is_some(), egui::Button::new(tl!("Delete")));
+                        let r = ui.add_enabled(sel.is_some(), crate::own::Button::new(tl!("Delete")));
                         push(&mut elems, "guides.manage.delete", &r, "Delete");
                         if r.clicked()
                             && let Some(n) = &sel
@@ -971,7 +972,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                             act = Some(("view.guideTemplates.delete".into(), json!({"name": n})));
                             *selected = None;
                         }
-                        let r = ui.button(tl!("Close"));
+                        let r = ui.press(tl!("Close"));
                         push(&mut elems, "guides.manage.close", &r, "Close");
                         close |= r.clicked();
                     });

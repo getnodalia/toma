@@ -463,14 +463,14 @@ pub fn icon_toggle(ui: &mut Ui, rect: Rect, icon: Icon, on: bool, t: &Tokens, id
 }
 
 /// A one-line text field with its text centred across the height, as every other control has it.
-pub fn text_line(text: &mut dyn egui::TextBuffer) -> egui::TextEdit<'_> {
-    egui::TextEdit::singleline(text).align(egui::Align2::LEFT_CENTER)
+pub(crate) fn text_line(text: &mut dyn egui::TextBuffer) -> crate::own::Field<'_> {
+    crate::own::Field::line(text)
 }
 
 /// The button that confirms a dialog, as the creator suite's dialogs have it: filled with the text's
 /// colour, so it reads in every theme and leaves the accent to selections.
-pub fn primary_button(label: &str, t: &Tokens) -> egui::Button<'static> {
-    egui::Button::new(egui::RichText::new(label.to_string()).color(t.panel_bg)).fill(t.text)
+pub(crate) fn primary_button(label: &str, t: &Tokens) -> crate::own::Button {
+    crate::own::Button::new(egui::RichText::new(label.to_string()).color(t.panel_bg)).fill(t.text)
 }
 
 /// The row of buttons that ends a dialog, against its right edge and in the order they are added:
@@ -508,30 +508,12 @@ pub fn search_field(ui: &mut Ui, text: &mut String, hint: &str, width: f32, t: &
     ui.painter().rect_filled(rect, h / 2.0, t.field_bg);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.min.x + 12.0, rect.center().y), vec2(12.0, 12.0)), Icon::Search, t.text_dim);
     let inner = Rect::from_min_max(pos2(rect.min.x + 22.0, rect.min.y + 2.0), pos2(rect.max.x - 8.0, rect.max.y - 2.0));
-    // centred across the field: a text edit aligns its text to the top unless told otherwise
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner));
-    // a text edit is as tall as a control unless told otherwise, which hangs it below the field
-    child.spacing_mut().interact_size.y = 0.0;
-    let resp = accessible_name(
-        child.put(
-            inner,
-            egui::TextEdit::singleline(text)
-                .hint_text(hint)
-                .frame(egui::Frame::NONE)
-                .desired_width(inner.width())
-                .font(Tokens::ui(12.0))
-                .align(egui::Align2::LEFT_CENTER),
-        ),
-        hint,
-    );
+    let field = text_line(text).hint_text(hint).bare().desired_width(inner.width()).font(Tokens::ui(12.0));
+    let resp = accessible_name(child.put(inner, field), hint);
     // Select Find Box (Shift+F) / Open Search (Cmd+Shift+F)
     crate::panels::keyboard::take_search_focus(ui, rect, &resp);
     resp
-}
-
-/// The mark of a drop-down list: the thin chevron every other list in the app has.
-pub fn combo_chevron(ui: &Ui, rect: Rect, visuals: &egui::style::WidgetVisuals, _open: bool) {
-    icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(11.0, 11.0)), Icon::ChevronDown, visuals.fg_stroke.color);
 }
 
 /// The faint edge that keeps a white knob visible on a light groove.
@@ -651,13 +633,6 @@ pub fn meter_bar(painter: &egui::Painter, rect: Rect, db: f32, peak_db: f32, t: 
         [pos2(rect.min.x, py), pos2(rect.max.x, py)],
         Stroke::new(1.0, if peak_db > -0.5 { t.danger } else { Color32::from_rgb(0xf0, 0xf0, 0x4f) }),
     );
-}
-
-/// An egui `DragValue` (the number fields of dialogs and Settings) that also takes a calculation
-/// ([`crate::calc`]) applied to the value it holds: `100*2`, or `*2` to double it.
-pub fn number_drag<Num: egui::emath::Numeric>(value: &mut Num) -> egui::DragValue<'_> {
-    let current = value.to_f64();
-    egui::DragValue::new(value).custom_parser(move |s| crate::calc::eval(s, current))
 }
 
 /// What a pointer is over on a zoom scroll bar (the Timeline's and the monitors'): the circular

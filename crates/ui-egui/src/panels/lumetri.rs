@@ -8,6 +8,7 @@
 //! `hsl_blur`); Color Match: `lumetri.match.comparisonView` (toggles the Program monitor's
 //! Comparison View, whose reference frame Apply Match then uses).
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{ClipId, EffectInstance, ParamValue};
@@ -83,7 +84,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let fx = ui.add_enabled(
                 found.is_some(),
-                egui::Button::new(egui::RichText::new("fx").italics().color(if e.enabled { t.text } else { t.text_faint })).frame(false),
+                crate::own::Button::new(egui::RichText::new("fx").italics().color(if e.enabled { t.text } else { t.text_faint })).frame(false),
             );
             if fx.clicked() {
                 let _ = app.session.execute("effects.toggleEnabled", json!({"clip": clip.0, "index": idx}));
@@ -138,13 +139,12 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             ui.horizontal(|ui| {
                 ui.add_sized(vec2(110.0, 20.0), egui::Label::new(egui::RichText::new(tl!("Look")).color(t.text_dim)));
                 let mut sel = look;
-                nodalia_ui::ComboBox::from_id_salt("lumetri-look")
-                    .icon(crate::widgets::combo_chevron)
+                crate::own::Combo::new("lumetri-look")
                     .selected_text(opts.get(look).map_or(tl!("None"), |o| crate::i18n::t(o)))
                     .width((ui.available_width() - 40.0).max(60.0))
                     .show_ui(ui, |ui| {
                         for (i, o) in opts.iter().enumerate() {
-                            if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
+                            if ui.choose(&mut sel, i, crate::i18n::t(o)).changed() {
                                 set(&mut actions, "look", json!(i));
                             }
                         }
@@ -239,9 +239,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ui.add_sized(vec2(110.0, 20.0), egui::Label::new(egui::RichText::new(tl!("Show Mask")).color(t.text_dim)));
                 let mut sel = mask;
                 let modes = [tl!("Off"), tl!("Color/Gray"), tl!("Color/Black"), tl!("White/Black")];
-                nodalia_ui::ComboBox::from_id_salt("hsl-mask").icon(crate::widgets::combo_chevron).selected_text(modes[mask.min(3)]).show_ui(ui, |ui| {
+                crate::own::Combo::new("hsl-mask").selected_text(modes[mask.min(3)]).show_ui(ui, |ui| {
                     for (i, o) in modes.iter().enumerate() {
-                        if ui.selectable_value(&mut sel, i, *o).changed() {
+                        if ui.choose(&mut sel, i, *o).changed() {
                             set(&mut actions, "hsl_show_mask", json!(i));
                         }
                     }
@@ -323,7 +323,7 @@ fn open_section(ui: &mut egui::Ui, app: &mut TomaApp, e: &EffectInstance, name: 
 /// True when the menu should close.
 pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     let shown = selected(app).filter(|(_, it)| it.effects.iter().any(|e| e.enabled && e.effect == "lumetri")).map(|(c, _)| c);
-    let r = ui.add_enabled(shown.is_some(), egui::Button::new(tl!("Export .cube…")));
+    let r = ui.add_enabled(shown.is_some(), crate::own::Button::new(tl!("Export .cube…")));
     app.auto.add_response("panel.menu.LumetriColor.exportCube", &r, "Export .cube…");
     if let (true, Some(clip)) = (r.clicked(), shown) {
         if let Err(e) = crate::menus::invoke(app, ui.ctx(), "lumetri.exportCube", json!({"clip": clip.0})) {
@@ -389,16 +389,16 @@ pub(crate) fn lut_menu(
     entries.extend(builtins.into_iter().map(|b| (format!("builtin:{}", b.id), b.label.clone())));
     entries.extend(app.session.project.luts.iter().map(|l| (format!("lib:{}", l.id), l.name.clone())));
     let mut pick = None;
-    let r = nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(shown).truncate().width(width).show_ui(ui, |ui| {
+    let r = crate::own::Combo::new(salt).selected_text(shown).truncate().width(width).show_ui(ui, |ui| {
         for (r, name) in &entries {
-            let b = ui.selectable_label(r == cur, name);
+            let b = ui.choice(r == cur, name);
             app.auto.add(&format!("{auto_id}.lut.{}", if r.is_empty() { "none" } else { r }), b.rect, name);
             if b.clicked() && r != cur {
                 pick = Some(LutPick::Lut(r.clone()));
             }
         }
         ui.separator();
-        let b = ui.selectable_label(false, tl!("Browse…"));
+        let b = ui.choice(false, tl!("Browse…"));
         app.auto.add(&format!("{auto_id}.browse"), b.rect, tl!("Browse…"));
         if b.clicked() {
             pick = Some(LutPick::Browse);
@@ -743,7 +743,7 @@ fn match_controls(ui: &mut egui::Ui, app: &mut TomaApp, out: &mut Vec<(&'static 
     // Comparison View: the Program monitor shows the reference frame next to the current one, and
     // Apply Match uses that reference
     let comparing = app.ui.program.display_mode() == Some(crate::state::DisplayMode::Comparison);
-    let b = ui.selectable_label(comparing, tl!("Comparison View"));
+    let b = ui.choice(comparing, tl!("Comparison View"));
     app.auto.add("lumetri.match.comparisonView", b.rect, "Comparison View");
     if b.clicked() {
         out.push(("view.display", json!({"display": if comparing { "composite" } else { "comparison" }})));
@@ -758,9 +758,9 @@ fn match_controls(ui: &mut egui::Ui, app: &mut TomaApp, out: &mut Vec<(&'static 
         app.auto.add("lumetri.match.reference", r.rect, "Reference timecode");
         crate::widgets::select_all_on_focus(ui, &r, &tc);
     });
-    let r = ui.checkbox(&mut face, tl!("Face Detection (protect skin tones)"));
+    let r = ui.check(&mut face, tl!("Face Detection (protect skin tones)"));
     app.auto.add("lumetri.match.faceDetection", r.rect, "Face Detection");
-    let b = ui.button(tl!("Apply Match"));
+    let b = ui.press(tl!("Apply Match"));
     app.auto.add("lumetri.match.apply", b.rect, "Apply Match");
     if b.clicked() {
         let p = match reference {

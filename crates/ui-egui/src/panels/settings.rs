@@ -12,6 +12,7 @@
 //! `settings.page` (the category's page), `settings.help`, `settings.reset`, `settings.cancel`,
 //! `settings.ok`.
 
+use crate::own::Controls as _;
 use egui::{Align, Align2, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -116,7 +117,7 @@ pub fn cycle_appearance(app: &mut TomaApp, ctx: &egui::Context) {
 
 /// Favorite shortcuts use a stable light-then-dark order, independently of insertion order.
 pub fn appearance_context_menu(app: &mut TomaApp, ui: &mut Ui) {
-    if ui.button(tl!("Appearance Settings…")).clicked() {
+    if ui.press(tl!("Appearance Settings…")).clicked() {
         if let Err(error) = open(app, "appearance") {
             app.ui.status = error;
         }
@@ -130,7 +131,7 @@ pub fn appearance_context_menu(app: &mut TomaApp, ui: &mut Ui) {
         }
         for (id, label) in group {
             let kind = crate::theme::ThemeKind::from_pref(id);
-            if ui.selectable_label(app.tokens.kind == kind, crate::i18n::t(label)).clicked() {
+            if ui.choice(app.tokens.kind == kind, crate::i18n::t(label)).clicked() {
                 set_theme(app, ui.ctx(), kind);
                 ui.close();
             }
@@ -285,7 +286,7 @@ fn theme_card(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, key: &str, 
                     let row = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), 24.0));
                     let hovered = ui.ctx().pointer_hover_pos().is_some_and(|pos| row.contains(pos));
                     ui.horizontal(|ui| {
-                        let r = ui.radio(current == *v, RichText::new(crate::i18n::t(l)).size(12.5));
+                        let r = ui.mark(current == *v, RichText::new(crate::i18n::t(l)).size(12.5));
                         app.auto.add(&format!("settings.{key}.{v}"), r.rect, l);
                         if r.clicked() {
                             put(&mut d.values, key, json!(v));
@@ -456,15 +457,14 @@ fn combo(app: &mut TomaApp, ui: &mut Ui, key: &str, label: &str, current: &str, 
     let mut chosen = None;
     let mut items: Vec<(String, Rect, String)> = Vec::new();
     // the current choice is cut to the box's width (the open list shows it whole)
-    let r = nodalia_ui::ComboBox::from_id_salt(("settings", key))
-        .icon(crate::widgets::combo_chevron)
+    let r = crate::own::Combo::new(("settings", key))
         .selected_text(RichText::new(crate::i18n::t(&shown)).size(12.5))
         .width(width.min(ui.available_width()))
         .truncate()
         .height(480.0)
         .show_ui(ui, |ui| {
             for (v, l) in opts {
-                let r = ui.selectable_label(v == current, crate::i18n::t(l));
+                let r = ui.choice(v == current, crate::i18n::t(l));
                 items.push((format!("settings.{key}.{v}"), r.rect, l.clone()));
                 if r.clicked() {
                     chosen = Some(v.clone());
@@ -503,7 +503,7 @@ fn device_opts(app: &mut TomaApp, d: &mut SettingsDraft, list: DeviceList) -> Ve
 fn number(app: &mut TomaApp, ui: &mut Ui, key: &str, value: f64, range: (f64, f64), decimals: usize, label: &str) -> Option<f64> {
     let mut x = value;
     let speed = ((range.1 - range.0) / 2000.0).clamp(0.05, 1.0);
-    let dv = crate::widgets::number_drag(&mut x).range(range.0..=range.1).speed(speed).fixed_decimals(decimals);
+    let dv = crate::own::Number::new(&mut x).range(range.0..=range.1).speed(speed).fixed_decimals(decimals);
     let r = ui.add_sized(vec2(84.0, 24.0), dv);
     app.auto.add(&format!("settings.{key}"), r.rect, label);
     (r.changed() && x != value).then_some(x)
@@ -529,7 +529,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
                     // a long label wraps at the page edge
                     ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
                     let mut b = cur.as_bool().unwrap_or(false);
-                    let r = ui.checkbox(&mut b, RichText::new(crate::i18n::t(f.label)).size(12.5));
+                    let r = ui.check(&mut b, RichText::new(crate::i18n::t(f.label)).size(12.5));
                     app.auto.add(&format!("settings.{}", f.key), r.rect, f.label);
                     if r.changed() {
                         put(&mut d.values, f.key, json!(b));
@@ -610,7 +610,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
                         put(&mut d.values, f.key, json!(s));
                     }
                     if matches!(f.kind, Kind::Path) {
-                        let b = ui.button(browse);
+                        let b = ui.press(browse);
                         app.auto.add(&format!("settings.{}.browse", f.key), b.rect, "Browse…");
                         if b.clicked() {
                             let key = f.key;
@@ -879,7 +879,7 @@ fn rows(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, list: &[Row]) {
             Row::Button { id, label, command } => {
                 ui.horizontal(|ui| {
                     field_label(ui, tl!("Remove Media Cache Files"));
-                    let b = ui.button(crate::i18n::t(label));
+                    let b = ui.press(crate::i18n::t(label));
                     app.auto.add(&format!("settings.{id}"), b.rect, label);
                     if b.clicked() {
                         d.message = match app.session.execute(command, json!({})) {
@@ -1024,7 +1024,7 @@ mod tests {
         app.session.execute("prefs.set", json!({"key": "appearance.favoriteThemes", "value": ["light", "dark"]})).unwrap();
         let mut h = Harness::builder().with_size(vec2(400.0, 240.0)).build_ui_state(
             |ui, app| {
-                ui.button("Appearance").context_menu(|ui| appearance_context_menu(app, ui));
+                ui.press("Appearance").context_menu(|ui| appearance_context_menu(app, ui));
             },
             app,
         );

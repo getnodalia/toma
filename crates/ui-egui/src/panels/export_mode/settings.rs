@@ -3,6 +3,7 @@ use super::{
     Multiplexer, MxfVideoCodec, Placement, PresetManager, Rect, Reg, SampleFormat, Sense, TextOverlay, Tokens, TomaApp, apply_preset, is_export_busy, pos2,
     vec2,
 };
+use crate::own::Controls as _;
 
 // ---------------------------------------------------------------------------------------------
 // middle: settings
@@ -51,29 +52,24 @@ fn combo_tips(
     let mut chosen = None;
     // no row limit of our own: the list grows to the popup limit, so Frame Rate's last rates
     // (119.88, 120) show without scrolling (the default 200 px cut them off)
-    let r = nodalia_ui::ComboBox::from_id_salt(id)
-        .icon(crate::widgets::combo_chevron)
-        .selected_text(crate::i18n::t(selected))
-        .width(width)
-        .height(f32::INFINITY)
-        .show_ui(ui, |ui| {
-            for (i, (label, why)) in options.iter().enumerate() {
-                let enabled = why.is_none();
-                let resp = ui.add_enabled(enabled, egui::Button::selectable(label == selected, crate::i18n::t(label)));
-                let resp = match why {
-                    Some(why) => resp.on_disabled_hover_text(*why),
-                    None => resp,
-                };
-                let resp = match tip(i) {
-                    Some(t) => resp.on_hover_text(t),
-                    None => resp,
-                };
-                reg.add(format!("{id}.option.{i}"), resp.rect, label.clone());
-                if resp.clicked() {
-                    chosen = Some(i);
-                }
+    let r = crate::own::Combo::new(id).selected_text(crate::i18n::t(selected)).width(width).height(f32::INFINITY).show_ui(ui, |ui| {
+        for (i, (label, why)) in options.iter().enumerate() {
+            let enabled = why.is_none();
+            let resp = ui.add_enabled(enabled, crate::own::Button::choice(label == selected, crate::i18n::t(label)));
+            let resp = match why {
+                Some(why) => resp.on_disabled_hover_text(*why),
+                None => resp,
+            };
+            let resp = match tip(i) {
+                Some(t) => resp.on_hover_text(t),
+                None => resp,
+            };
+            reg.add(format!("{id}.option.{i}"), resp.rect, label.clone());
+            if resp.clicked() {
+                chosen = Some(i);
             }
-        });
+        }
+    });
     let current = options.iter().position(|(l, _)| l == selected);
     if let Some(t) = current.and_then(&tip) {
         r.response.clone().on_hover_text(t);
@@ -125,7 +121,7 @@ pub(super) struct DragOptions {
 
 pub(super) fn drag(ui: &mut egui::Ui, reg: &mut Reg, id: &str, v: &mut f64, options: DragOptions) -> bool {
     let before = *v;
-    let r = ui.add(crate::widgets::number_drag(v).range(options.range).speed(options.speed).suffix(options.suffix).max_decimals(options.decimals));
+    let r = ui.add(crate::own::Number::new(v).range(options.range).speed(options.speed).suffix(options.suffix).max_decimals(options.decimals));
     reg.add(id, r.rect, format!("{v}"));
     // a drag ended by Escape goes back to the value it started from (egui ends the drag, #580)
     let home = r.id.with("before-drag");
@@ -143,7 +139,7 @@ pub(super) fn drag(ui: &mut egui::Ui, reg: &mut Reg, id: &str, v: &mut f64, opti
 }
 
 pub(super) fn check(ui: &mut egui::Ui, reg: &mut Reg, id: &str, v: &mut bool, label: &str) -> bool {
-    let r = ui.checkbox(v, label);
+    let r = ui.check(v, label);
     reg.add(id, r.rect, label);
     r.changed()
 }
@@ -282,7 +278,7 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
                 }
             });
             row(ui, &t, tl!("Location"), |ui| {
-                let r = ui.small_button("…");
+                let r = ui.small_press("…");
                 reg.add("export.location.browse", r.rect, "Choose folder");
                 pick_folder = r.clicked();
                 if let Some(v) = draft_text(ui, &mut reg, "export.location", &ex.location, tl!("Folder")) {
@@ -291,35 +287,31 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
             });
             // Preset: favourites, then every preset by category, then More presets…
             row(ui, &t, tl!("Preset"), |ui| {
-                let r = nodalia_ui::ComboBox::from_id_salt("export.preset")
-                    .icon(crate::widgets::combo_chevron)
-                    .selected_text(crate::i18n::t(&ex.preset))
-                    .width(ui.available_width() - 4.0)
-                    .show_ui(ui, |ui| {
-                        if !favs.is_empty() {
-                            ui.label(egui::RichText::new(tl!("Favorites")).color(t.text_dim).size(11.0));
-                            for f in &favs {
-                                if ui.selectable_label(*f == ex.preset, crate::i18n::t(f)).clicked() {
-                                    chosen_preset = Some(f.clone());
-                                }
-                            }
-                            ui.separator();
-                        }
-                        let mut cat = String::new();
-                        for p in &all_presets {
-                            if p.category != cat {
-                                cat = p.category.clone();
-                                ui.label(egui::RichText::new(crate::i18n::t(&cat)).color(t.text_dim).size(11.0));
-                            }
-                            if ui.selectable_label(p.name == ex.preset, crate::i18n::t(&p.name)).clicked() {
-                                chosen_preset = Some(p.name.clone());
+                let r = crate::own::Combo::new("export.preset").selected_text(crate::i18n::t(&ex.preset)).width(ui.available_width() - 4.0).show_ui(ui, |ui| {
+                    if !favs.is_empty() {
+                        ui.label(egui::RichText::new(tl!("Favorites")).color(t.text_dim).size(11.0));
+                        for f in &favs {
+                            if ui.choice(*f == ex.preset, crate::i18n::t(f)).clicked() {
+                                chosen_preset = Some(f.clone());
                             }
                         }
                         ui.separator();
-                        if ui.button(tl!("More presets…")).clicked() {
-                            open_manager = true;
+                    }
+                    let mut cat = String::new();
+                    for p in &all_presets {
+                        if p.category != cat {
+                            cat = p.category.clone();
+                            ui.label(egui::RichText::new(crate::i18n::t(&cat)).color(t.text_dim).size(11.0));
                         }
-                    });
+                        if ui.choice(p.name == ex.preset, crate::i18n::t(&p.name)).clicked() {
+                            chosen_preset = Some(p.name.clone());
+                        }
+                    }
+                    ui.separator();
+                    if ui.press(tl!("More presets…")).clicked() {
+                        open_manager = true;
+                    }
+                });
                 reg.add("export.preset", r.response.rect, ex.preset.clone());
             });
             ui.horizontal(|ui| {
@@ -580,7 +572,7 @@ fn video_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &T
             } else if let Some(bpp) = s.adaptive_bitrate {
                 row(ui, t, tl!("Target Bitrate"), |ui| {
                     ui.label(egui::RichText::new(tlf!("Adaptive ({bpp} bits per pixel)", bpp)).size(12.0));
-                    let r = ui.small_button(tl!("Set"));
+                    let r = ui.small_press(tl!("Set"));
                     reg.add("export.video.fixedBitrate", r.rect, "Set a fixed bitrate");
                     if r.clicked() {
                         s.adaptive_bitrate = None;
@@ -813,7 +805,7 @@ fn effects_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: 
         if fx.image_overlay.enabled {
             let o = &mut fx.image_overlay;
             row(ui, t, tl!("Image"), |ui| {
-                let r = ui.small_button(tl!("Browse…"));
+                let r = ui.small_press(tl!("Browse…"));
                 reg.add("export.effects.imageOverlay.browse", r.rect, "Browse…");
                 browse = r.clicked();
                 text(ui, reg, "export.effects.imageOverlay.path", &mut o.path, tl!("PNG or JPEG file"));

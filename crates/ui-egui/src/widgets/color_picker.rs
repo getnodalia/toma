@@ -2,6 +2,7 @@
 //! Callers own dialogs, palettes and project commands.
 //! The fallback reuses egui's established picker. Opaque label bytes stay in sRGB;
 //! floating-point effect colors and their alpha handling are outside this editor.
+use crate::own::Controls as _;
 use crate::{HostHooks, automation::Registry};
 use egui::{Color32, Sense, Stroke, vec2};
 use serde::{Deserialize, Serialize};
@@ -109,7 +110,7 @@ pub fn show(ui: &mut egui::Ui, auto: &mut Registry, hooks: &mut HostHooks, prefi
     if hooks.pick_color.is_some() && draft.native_error.is_none() {
         ui.horizontal(|ui| {
             preview_and_hex(ui, auto, prefix, draft);
-            let response = ui.button(tl!("Choose Color…"));
+            let response = ui.press(tl!("Choose Color…"));
             auto.add_response(&format!("{prefix}.native"), &response, tl!("Choose color with system picker"));
             if response.clicked() {
                 draft.open_native(hooks);

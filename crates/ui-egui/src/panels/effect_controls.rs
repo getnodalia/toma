@@ -2,6 +2,7 @@
 //! Premiere, then standard effects), generated from parameter schemas, with stopwatches and a
 //! keyframe lane on the right. Also hosts the Color Grading panel body (same editor, grouped).
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{ClipId, EffectInstance, ParamKind, ParamValue, TrackItem, TrackKind};
@@ -247,7 +248,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let hint = tl!("Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time");
                 let ir = Rect::from_center_size(pos2(hr.max.x - 14.0, hr.center().y), vec2(18.0, 18.0));
                 // a small button: keyboard-focusable, with an accessible name, tooltip on hover or focus
-                let resp = bui.put(ir, egui::Button::new("").frame(false));
+                let resp = bui.put(ir, crate::own::Button::new("").frame(false));
                 icons::paint(bui.painter(), ir.shrink(2.0), Icon::Info, t.text_dim);
                 if resp.ctx.has_accesskit_node(resp.id) {
                     resp.ctx.accesskit_node_builder(resp.id, |node| node.set_label(hint));
@@ -328,13 +329,13 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let mut save_preset = false;
                 let fx_id = e.effect.clone();
                 resp.context_menu(|ui| {
-                    let sp = ui.button(tl!("Save Preset…"));
+                    let sp = ui.press(tl!("Save Preset…"));
                     app.auto.add(&format!("effectControls.effect.{fx_id}.savePreset"), sp.rect, "Save Preset…");
                     if sp.clicked() {
                         save_preset = true;
                         ui.close();
                     }
-                    if !def.intrinsic && ui.button(tl!("Clear")).clicked() {
+                    if !def.intrinsic && ui.press(tl!("Clear")).clicked() {
                         actions.push(("effects.remove".into(), json!({"clip": clip.0, "index": idx})));
                         ui.close();
                     }
@@ -829,7 +830,7 @@ fn param_value_widget(
         (ParamKind::Bool, ParamValue::Bool(b)) => {
             let mut v = *b;
             fit_to_row(vui);
-            if crate::widgets::accessible_name(vui.checkbox(&mut v, ""), crate::i18n::t(pd.label)).changed() {
+            if vui.add(crate::own::Check::new(&mut v, "").named(crate::i18n::t(pd.label))).changed() {
                 set = Some(json!(v));
             }
         }
@@ -838,17 +839,13 @@ fn param_value_widget(
             fit_to_row(vui);
             // (narrower when the effect list is narrow, so it stays left of the divider)
             let w = vui.available_width().min(130.0);
-            let combo = nodalia_ui::ComboBox::from_id_salt(id)
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o)))
-                .width(w)
-                .show_ui(vui, |ui| {
-                    for (i, o) in opts.iter().enumerate() {
-                        if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
-                            set = Some(json!(i));
-                        }
+            let combo = crate::own::Combo::new(id).selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o))).width(w).show_ui(vui, |ui| {
+                for (i, o) in opts.iter().enumerate() {
+                    if ui.choose(&mut sel, i, crate::i18n::t(o)).changed() {
+                        set = Some(json!(i));
                     }
-                });
+                }
+            });
             crate::widgets::accessible_name(combo.response, crate::i18n::t(pd.label));
         }
         (ParamKind::Color, ParamValue::Color(c)) => {
@@ -912,9 +909,9 @@ fn param_value_widget(
             let w = 150.0_f32.min(vui.available_width()).max(40.0);
             let prefix = format!("effectControls.text.{}.{}.option", idx, pd.id);
             let combo = if pd.id == "font" {
-                nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(current).width(w).height(400.0).show_ui(vui, |ui| {
+                crate::own::Combo::new(salt).selected_text(current).width(w).height(400.0).show_ui(vui, |ui| {
                     for (f, _) in &fams {
-                        let r = ui.selectable_label(f == current, f);
+                        let r = ui.choice(f == current, f);
                         app.auto.add(&format!("{prefix}.{f}"), r.rect, f);
                         if r.clicked() {
                             set = Some(json!(f));
@@ -933,9 +930,9 @@ fn param_value_widget(
                         styles.push(extra);
                     }
                 }
-                nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(current).width(w).show_ui(vui, |ui| {
+                crate::own::Combo::new(salt).selected_text(current).width(w).show_ui(vui, |ui| {
                     for st in styles {
-                        let r = ui.selectable_label(st == current, st);
+                        let r = ui.choice(st == current, st);
                         app.auto.add(&format!("{prefix}.{st}"), r.rect, st);
                         if r.clicked() {
                             set = Some(json!(st));
@@ -1053,7 +1050,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink(6.0)).id_salt("lumetri"));
     bui.label(egui::RichText::new(tlf!("Master · {name}", name = it.name)).color(t.text_dim));
     let Some(idx) = idx else {
-        if bui.button(tl!("Add Color Grading to clip")).clicked() {
+        if bui.press(tl!("Add Color Grading to clip")).clicked() {
             let _ = app.session.execute("effects.apply", json!({"clips": [clip.0], "effect": "lumetri"}));
         }
         return;

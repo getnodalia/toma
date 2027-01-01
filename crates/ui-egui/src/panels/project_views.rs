@@ -3,6 +3,7 @@
 //! scrub, In/Out bar, poster frames, Sort Icons) and Freeform (clip cards placed freely, stacks,
 //! grid).
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::json;
 use toma_engine::project_panel::{self as pp, Card, SortSpec, ViewMode};
@@ -294,20 +295,20 @@ pub(super) fn item_interactions(app: &mut TomaApp, ui: &egui::Ui, actions: &mut 
 /// The menu of an item in the panel `pre` names, where it is renamed.
 pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: ItemId, kind: &ItemKind, actions: &mut Actions) {
     let sel = || json!({"items": [id.0]});
-    if ui.button(tl!("Rename")).clicked() {
+    if ui.press(tl!("Rename")).clicked() {
         actions.push(("projectPanel.rename".into(), json!({"item": id.0, "panel": pre})));
         ui.close();
     }
-    if ui.button(tl!("Open in Source Monitor")).clicked() {
+    if ui.press(tl!("Open in Source Monitor")).clicked() {
         actions.push(("source.open".into(), json!({"item": id.0})));
         ui.close();
     }
-    if matches!(kind, ItemKind::Sequence(_)) && ui.button(tl!("Open in Timeline")).clicked() {
+    if matches!(kind, ItemKind::Sequence(_)) && ui.press(tl!("Open in Timeline")).clicked() {
         actions.push(("sequence.open".into(), json!({"item": id.0})));
         ui.close();
     }
     if matches!(kind, ItemKind::Sequence(_)) {
-        let b = ui.button(tl!("Sequence Settings…"));
+        let b = ui.press(tl!("Sequence Settings…"));
         app.auto.add("project.itemMenu.sequenceSettings", b.rect, "Sequence Settings…");
         if b.clicked() {
             // the dialog edits the active sequence: open the clicked one first, as Premiere does
@@ -316,23 +317,23 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
             ui.close();
         }
     }
-    if ui.button(tl!("New Sequence From Clip")).clicked() {
+    if ui.press(tl!("New Sequence From Clip")).clicked() {
         actions.push(("file.newSequence".into(), json!({"fromItem": id.0})));
         ui.close();
     }
-    if ui.button(tl!("Duplicate")).clicked() {
+    if ui.press(tl!("Duplicate")).clicked() {
         actions.push(("project.select".into(), sel()));
         actions.push(("edit.duplicate".into(), json!({})));
         ui.close();
     }
-    if ui.button(tl!("Set Poster Frame")).clicked() {
+    if ui.press(tl!("Set Poster Frame")).clicked() {
         // the hover-scrubbed time when there is one
         let h = app.ui.project_panel.hover.filter(|h| h.item == id.0);
         actions.push(("project.select".into(), sel()));
         actions.push(("clip.setPosterFrame".into(), h.map(|h| json!({"item": id.0, "time": h.time})).unwrap_or(json!({}))));
         ui.close();
     }
-    let b = ui.button(tl!("Interpret Footage…"));
+    let b = ui.press(tl!("Interpret Footage…"));
     app.auto.add("project.itemMenu.interpretFootage", b.rect, tl!("Interpret Footage…"));
     if b.clicked() {
         let items = menu_targets(&app.session.state.project_selection, id);
@@ -348,7 +349,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
         _ => Vec::new(),
     };
     for (key, label, cmd) in &subclip_items {
-        let b = ui.button(*label);
+        let b = ui.press(*label);
         app.auto.add(&format!("project.itemMenu.{key}"), b.rect, label);
         if b.clicked() {
             actions.push(("project.select".into(), sel()));
@@ -357,7 +358,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
             ui.close();
         }
     }
-    let r = ui.menu_button(tl!("Label"), |ui| {
+    let r = ui.menu(tl!("Label"), |ui| {
         // the user's label names and colours, as in Edit ▸ Label (#786)
         let labels = app.session.prefs.labels.clone();
         for l in toma_project::Label::ALL {
@@ -371,7 +372,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
     });
     app.auto.add("project.itemMenu.label", r.response.rect, tl!("Label"));
     let can_reveal = app.session.project.resolve_media(id).is_some_and(|(_, m, _)| matches!(m.media, toma_project::MediaRef::File { .. }));
-    let b = ui.add_enabled(can_reveal, egui::Button::new(tl!("Reveal in Finder")));
+    let b = ui.add_enabled(can_reveal, crate::own::Button::new(tl!("Reveal in Finder")));
     app.auto.add("project.itemMenu.file.reveal", b.rect, "Reveal in Finder");
     if b.clicked() {
         actions.push(("file.reveal".into(), json!({"items": [id.0]})));
@@ -380,7 +381,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
     if matches!(kind, ItemKind::Media(m) if matches!(m.media, toma_project::MediaRef::File { .. })) {
         ui.separator();
         for (label, cmd) in [(tl!("Link Media…"), "media.linkMedia"), (tl!("Make Offline…"), "media.makeOffline")] {
-            if ui.button(label).clicked() {
+            if ui.press(label).clicked() {
                 actions.push(("project.select".into(), sel()));
                 actions.push((cmd.into(), json!({})));
                 ui.close();
@@ -389,14 +390,14 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
         // Create and Detach act on every selected clip when the one right-clicked is among them, as
         // in Premiere (#1885); Attach and Reconnect pick a file for one clip.
         let many: Vec<u64> = menu_targets(&app.session.state.project_selection, id).iter().map(|i| i.0).collect();
-        let r = ui.menu_button(tl!("Proxy"), |ui| {
+        let r = ui.menu(tl!("Proxy"), |ui| {
             for (key, label, cmd, items) in [
                 ("create", tl!("Create Proxies…"), "media.createProxies", many.clone()),
                 ("attach", tl!("Attach Proxies…"), "media.attachProxies", vec![id.0]),
                 ("reconnect", tl!("Reconnect Full Resolution Media…"), "media.reconnectFullRes", vec![id.0]),
                 ("detach", tl!("Detach Proxies"), "media.detachProxies", many.clone()),
             ] {
-                let b = ui.button(label);
+                let b = ui.press(label);
                 app.auto.add(&format!("project.itemMenu.proxy.{key}"), b.rect, label);
                 if b.clicked() {
                     actions.push(("project.select".into(), json!({"items": items})));
@@ -408,7 +409,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
         app.auto.add("project.itemMenu.proxy", r.response.rect, tl!("Proxy"));
     }
     ui.separator();
-    if ui.button(tl!("Clear")).clicked() {
+    if ui.press(tl!("Clear")).clicked() {
         actions.push(("project.delete".into(), json!({"items": [id.0]})));
         ui.close();
     }
@@ -416,7 +417,7 @@ pub(super) fn item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, id: Ite
 
 pub(super) fn bin_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: u64, actions: &mut Actions) {
     for (label, how) in [(tl!("Open in Place"), "inPlace"), (tl!("Open in New Tab"), "newTab"), (tl!("Open in New Window"), "newWindow")] {
-        let b = ui.button(label);
+        let b = ui.press(label);
         app.auto.add(&format!("{}.binMenu.{how}", v.prefix), b.rect, label);
         if b.clicked() {
             let r = open_bin(app, v.inst, bin, Some(&format!("open{}{}", how[..1].to_uppercase(), &how[1..])), egui::Modifiers::NONE);
@@ -427,16 +428,16 @@ pub(super) fn bin_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: u64,
         }
     }
     ui.separator();
-    if ui.button(tl!("Rename")).clicked() {
+    if ui.press(tl!("Rename")).clicked() {
         actions.push(("projectPanel.rename".into(), json!({"bin": bin})));
         ui.close();
     }
-    if ui.button(tl!("New Bin")).clicked() {
+    if ui.press(tl!("New Bin")).clicked() {
         actions.push(("file.newBin".into(), json!({"parent": bin, "panel": v.prefix})));
         ui.close();
     }
     ui.separator();
-    if ui.button(tl!("Clear")).clicked() {
+    if ui.press(tl!("Clear")).clicked() {
         actions.push(("project.delete".into(), json!({"items": [bin]})));
         ui.close();
     }
@@ -651,14 +652,14 @@ pub(super) fn background_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bi
         (tl!("Automate to Sequence…"), "clip.automateToSequence"),
         (tl!("Import…"), "file.import"),
     ] {
-        if ui.button(label).clicked() {
+        if ui.press(label).clicked() {
             let p = if cmd == "file.newBin" { json!({"parent": bin, "panel": v.prefix}) } else { json!({}) };
             actions.push((cmd.into(), p));
             ui.close();
         }
     }
     let new_bin = (v.bin != app.session.project.root.id).then_some(v.bin.0);
-    ui.menu_button(tl!("New Item"), |ui| crate::panels::project::new_item_menu(app, ui, &v.prefix, new_bin, actions));
+    ui.menu(tl!("New Item"), |ui| crate::panels::project::new_item_menu(app, ui, &v.prefix, new_bin, actions));
 }
 
 /// An item's thumbnail at `t` (None: the poster frame or a third in) fitted into `r`.
@@ -986,27 +987,27 @@ fn card_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, item: u64, width: f
     // the selection's cards in this bin: its width lays them out, not another bin's cards
     let here = |i: &u64| app.session.project.root.parent_of(ItemId(*i)) == Some(v.bin);
     let items: Vec<u64> = if sel.contains(&item) { sel.iter().copied().filter(here).collect() } else { vec![item] };
-    let b = ui.add_enabled(items.len() > 1, egui::Button::new(tl!("Stack")));
+    let b = ui.add_enabled(items.len() > 1, crate::own::Button::new(tl!("Stack")));
     app.auto.add(&format!("{}.cardMenu.stack", v.prefix), b.rect, "Stack");
     if b.clicked() {
         actions.push(("project.freeform.stack".into(), json!({"items": items, "width": width})));
         ui.close();
     }
     let stacked = app.session.project.item(ItemId(item)).is_some_and(|i| i.metadata.contains_key(pp::FREEFORM_STACK));
-    let b = ui.add_enabled(stacked, egui::Button::new(tl!("Unstack")));
+    let b = ui.add_enabled(stacked, crate::own::Button::new(tl!("Unstack")));
     app.auto.add(&format!("{}.cardMenu.unstack", v.prefix), b.rect, "Unstack");
     if b.clicked() {
         actions.push(("project.freeform.unstack".into(), json!({"items": items, "width": width})));
         ui.close();
     }
-    ui.menu_button(tl!("Clip Size"), |ui| {
+    ui.menu(tl!("Clip Size"), |ui| {
         for (label, step) in [(tl!("Larger"), 1), (tl!("Smaller"), -1)] {
-            if ui.button(label).clicked() {
+            if ui.press(label).clicked() {
                 actions.push(("project.freeform.resize".into(), json!({"items": items, "step": step, "width": width})));
                 ui.close();
             }
         }
-        if ui.button(tl!("Default")).clicked() {
+        if ui.press(tl!("Default")).clicked() {
             actions
                 .push(("project.freeform.resize".into(), json!({"items": items, "size": app.session.prefs.project_panel.freeform.card_size, "width": width})));
             ui.close();
@@ -1021,7 +1022,7 @@ fn card_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, item: u64, width: f
 
 fn canvas_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: Option<u64>, width: f32, actions: &mut Actions) {
     fn entry(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, actions: &mut Actions, id: &str, label: &str, (cmd, p): (&str, serde_json::Value)) {
-        let b = ui.button(label);
+        let b = ui.press(label);
         app.auto.add(&format!("{}.canvasMenu.{id}", v.prefix), b.rect, label);
         if b.clicked() {
             actions.push((cmd.into(), p));
@@ -1039,17 +1040,17 @@ fn canvas_menu(app: &mut TomaApp, ui: &mut egui::Ui, v: &View, bin: Option<u64>,
         .and_then(|v| serde_json::from_value(v["arrangements"].clone()).ok())
         .unwrap_or_default();
     ui.add_enabled_ui(!names.is_empty(), |ui| {
-        ui.menu_button(tl!("Restore Arrangement"), |ui| {
+        ui.menu(tl!("Restore Arrangement"), |ui| {
             for n in &names {
-                if ui.button(n).clicked() {
+                if ui.press(n).clicked() {
                     actions.push(("project.freeform.restoreArrangement".into(), json!({"name": n, "bin": bin})));
                     ui.close();
                 }
             }
         });
-        ui.menu_button(tl!("Delete Arrangement"), |ui| {
+        ui.menu(tl!("Delete Arrangement"), |ui| {
             for n in &names {
-                if ui.button(n).clicked() {
+                if ui.press(n).clicked() {
                     actions.push(("project.freeform.deleteArrangement".into(), json!({"name": n, "bin": bin})));
                     ui.close();
                 }
