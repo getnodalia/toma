@@ -6,6 +6,7 @@
 - **Panel Medios más cómodo.** «Renombrar» funciona desde el menú de un clip, Suprimir quita el clip elegido en el panel (no el de la línea de tiempo), I y O marcan entrada y salida en la miniatura bajo el puntero, y Mayús selecciona en el orden en que ves los clips.
 - **Panel Proyecto.** En un panel estrecho, el buscador deja sitio al número de elementos en vez de taparlo, y en la lista las filas son redondeadas y sin franjas.
 - **Navegador de medios.** Cabe entero en un panel estrecho, los tipos de archivo están traducidos y sus carpetas, lista y miniaturas se ven como las del panel Proyecto.
+- **Nuevo inicio.** Una pregunta, hojas en blanco con la proporción real de cada tamaño (HD, 4K, DCI 4K, vertical, cuadrado o a medida) y tus vídeos recientes con su fotograma. Si hay cambios sin guardar, elegir una hoja pregunta antes. Un proyecto sin nombre se llama «Sin título» en la barra.
 
 ## English
 
@@ -13,3 +14,4 @@
 - **A handier Media panel.** “Rename” works from a clip's menu, Delete removes the clip chosen in the panel (not the one in the timeline), I and O mark In and Out on the thumbnail under the pointer, and Shift selects in the order you see the clips.
 - **Project panel.** In a narrow panel the search field makes room for the item count instead of covering it, and the list has rounded rows with no stripes.
 - **Media Browser.** It fits whole in a narrow panel, the file types are translated, and its folders, list and thumbnails look like the Project panel's.
+- **A new Home.** One question, blank sheets at each size’s true proportion (HD, 4K, DCI 4K, vertical, square or your own) and your recent videos with a frame of each. With unsaved changes, picking a sheet asks first. An unnamed project reads as “Untitled” in your language.

@@ -292,7 +292,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     let well = screens(app, ui, rect.center(), x);
     // The document's name, between Home and the screens while there is room.
-    let title = if app.session.is_dirty() { tlf!("{name} - Edited", name = app.session.project.name) } else { app.session.project.name.clone() };
+    let title = title(&app.session.project.name, app.session.is_dirty());
     let right = well.min.x.min(rx) - 12.0;
     if right > x + 40.0 {
         let mut job = egui::text::LayoutJob::simple_singleline(title, egui::FontId::new(13.5, egui::FontFamily::Name("medium".into())), t.text);
@@ -303,8 +303,24 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
 }
 
+/// The document's name in the title bar. A project that was never named is called "Untitled" in the
+/// file; here it reads in the interface's language.
+fn title(name: &str, edited: bool) -> String {
+    let name = if name == "Untitled" { tl!("Untitled") } else { name };
+    if edited { tlf!("{name} - Edited", name = name) } else { name.to_string() }
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn an_unnamed_project_reads_in_the_interface_language() {
+        use crate::i18n::{Language, set_current};
+        set_current(Language::Es);
+        let shown = (super::title("Untitled", false), super::title("Dunas", false));
+        set_current(Language::En);
+        assert_eq!(shown, ("Sin título".to_string(), "Dunas".to_string()));
+    }
+
     #[test]
     fn workspace_name_uppercasing_is_turkish_aware() {
         crate::i18n::set_current(crate::i18n::Language::Tr);

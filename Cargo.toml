@@ -112,9 +112,9 @@ nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "
 nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b" }
 nodui-kit-core = { git = "https://github.com/getnodalia/nodui", rev = "b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e" }
 nodui-kit-egui = { git = "https://github.com/getnodalia/nodui", rev = "b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e" }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "452ceb1fdc443bff0f25b7a7b5a4c47dbd6bb4da" }
 # The AI assistant: the chat, the providers and the MCP door, shared by the suite.
-nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "452ceb1fdc443bff0f25b7a7b5a4c47dbd6bb4da" }
 rfd = "0.17"
 
 [workspace.lints.rust]

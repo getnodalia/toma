@@ -199,6 +199,8 @@ pub struct TomaApp {
     pub session: Session,
     /// Frames of the recent projects shown on Home.
     pub(crate) recent_thumbs: recent_thumbs::RecentThumbs,
+    /// What Home remembers between frames (its "see all" and the ages of the recent files).
+    pub(crate) home_start: nodalia_theme::creator_start::State,
     pub(crate) looks: panels::color_looks::Looks,
     pub(crate) clips: panels::clips::Clips,
     pub(crate) icon_views: panels::icon_view::IconViews,
