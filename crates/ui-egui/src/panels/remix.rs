@@ -6,6 +6,7 @@
 //! `remixProperties.variations` (sliders 0 … 100), `remixProperties.info` (tempo and the duration
 //! the remix will have), `remixProperties.ok`, `remixProperties.cancel`.
 
+use crate::own::Controls as _;
 use serde_json::{Value, json};
 
 use crate::TomaApp;
@@ -64,7 +65,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.set_min_width(320.0);
             egui::Grid::new("remix-props").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
                 ui.label(tl!("Target Duration:"));
-                let r = ui.add(crate::widgets::number_drag(&mut d.seconds).speed(0.1).range(1.0..=36_000.0).suffix(" s").max_decimals(2));
+                let r = ui.add(crate::own::Number::new(&mut d.seconds).speed(0.1).range(1.0..=36_000.0).suffix(" s").max_decimals(2));
                 elems.push(("remixProperties.duration".into(), r.rect, format!("{:.2} s", d.seconds)));
                 ui.end_row();
                 ui.label(tl!("Segments:"));
@@ -83,7 +84,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             elems.push(("remixProperties.info".into(), i.rect, d.info.clone()));
             ui.add_space(8.0);
             crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 elems.push(("remixProperties.cancel".into(), c.rect, "Cancel".into()));
                 if c.clicked() {
                     close = true;

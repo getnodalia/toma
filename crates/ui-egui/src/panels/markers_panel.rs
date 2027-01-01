@@ -1,4 +1,5 @@
 //! Search and selection are view state; mutations dispatch atomic owner-scoped commands.
+use crate::own::Controls as _;
 use std::rc::Rc;
 
 use super::marker_properties::Owner;
@@ -33,13 +34,13 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let ui = &mut child;
     ui.horizontal_wrapped(|ui| {
         for (source, label) in [(false, "Sequence"), (true, "Source")] {
-            let response = ui.selectable_label(state.source == source, crate::i18n::t(label));
+            let response = ui.choice(state.source == source, crate::i18n::t(label));
             app.auto.add_response(&format!("markers.scope.{label}"), &response, crate::i18n::t(label));
             if response.clicked() {
                 state.source = source;
             }
         }
-        let response = ui.button(tl!("Manage Colors…"));
+        let response = ui.press(tl!("Manage Colors…"));
         app.auto.add_response("markers.manageColors", &response, tl!("Manage Colors"));
         if response.clicked() {
             super::palette_manager::open(app);
@@ -104,20 +105,20 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let visible_ids: std::collections::BTreeSet<_> = shown.iter().map(|m| m.id.0).collect();
     state.selected.retain(|id| visible_ids.contains(id));
     ui.horizontal_wrapped(|ui| {
-        let r = ui.button(tl!("Select all"));
+        let r = ui.press(tl!("Select all"));
         app.auto.add_response("markers.selectAll", &r, tl!("Select all visible markers"));
         if r.clicked() {
             state.selected = shown.iter().map(|m| m.id.0).collect();
         }
-        let r = ui.add_enabled(!state.selected.is_empty(), egui::Button::new(tl!("Delete")));
+        let r = ui.add_enabled(!state.selected.is_empty(), crate::own::Button::new(tl!("Delete")));
         app.auto.add_response("markers.deleteSelected", &r, tl!("Delete selected markers"));
         if r.clicked() {
             bulk(app, owner, &state.selected, "markers.delete", None);
         }
         ui.add_enabled_ui(!state.selected.is_empty(), |ui| {
-            let menu = ui.menu_button(tl!("Color"), |ui| {
+            let menu = ui.menu(tl!("Color"), |ui| {
                 for preset in Label::ALL {
-                    let r = ui.button(crate::i18n::t(preset.name()));
+                    let r = ui.press(crate::i18n::t(preset.name()));
                     app.auto.add_response(&format!("markers.bulkColor.{}", preset.name()), &r, crate::i18n::t(preset.name()));
                     if r.clicked() {
                         bulk(app, owner, &state.selected, "markers.edit", Some(preset.name()));
@@ -126,7 +127,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
                 for color in super::custom_colors::available(app) {
                     let name = super::custom_colors::name(app, color);
-                    let r = ui.button(name);
+                    let r = ui.press(name);
                     app.auto.add_response(&format!("markers.bulkColor.{}", color.hex()), &r, &color.hex());
                     if r.clicked() {
                         bulk(app, owner, &state.selected, "markers.edit", Some(&color.hex()));

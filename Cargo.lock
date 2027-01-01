@@ -303,7 +303,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
  "wl-clipboard-rs",
  "x11rb",
 ]
@@ -1555,7 +1555,7 @@ dependencies = [
 [[package]]
 name = "ecolor"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "bytemuck",
  "emath",
@@ -1588,7 +1588,7 @@ dependencies = [
 [[package]]
 name = "eframe"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1623,7 +1623,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "accesskit",
  "ahash",
@@ -1642,7 +1642,7 @@ dependencies = [
 [[package]]
 name = "egui-wgpu"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1661,7 +1661,7 @@ dependencies = [
 [[package]]
 name = "egui-winit"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "accesskit_winit",
  "arboard",
@@ -1686,7 +1686,7 @@ dependencies = [
 [[package]]
 name = "egui_extras"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "ahash",
  "egui",
@@ -1699,7 +1699,7 @@ dependencies = [
 [[package]]
 name = "egui_glow"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "bytemuck",
  "egui",
@@ -1712,7 +1712,7 @@ dependencies = [
 [[package]]
 name = "egui_kittest"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "eframe",
  "egui",
@@ -1756,7 +1756,7 @@ dependencies = [
 [[package]]
 name = "emath"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "bytemuck",
 ]
@@ -1849,7 +1849,7 @@ dependencies = [
 [[package]]
 name = "epaint"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1875,7 +1875,7 @@ dependencies = [
 [[package]]
 name = "epaint_default_fonts"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 
 [[package]]
 name = "equator"
@@ -1910,7 +1910,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4201,12 +4201,12 @@ dependencies = [
 [[package]]
 name = "nodui-kit-core"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 
 [[package]]
 name = "nodui-kit-egui"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "egui",
  "nodui-kit-core",
@@ -5856,7 +5856,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5913,7 +5913,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6928,10 +6928,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.5",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8508,7 +8508,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8840,7 +8840,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "winit"
 version = "0.30.13"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 dependencies = [
  "ahash",
  "android-activity",
@@ -9406,14 +9406,14 @@ dependencies = [
 [[patch.unused]]
 name = "egui_demo_lib"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 
 [[patch.unused]]
 name = "egui_inspection"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"
 
 [[patch.unused]]
 name = "egui_system_font_provider"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/nodui?rev=b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e#b98d08d58e637d6e6dc2cf3b7f7f99d82dca401e"
+source = "git+https://github.com/getnodalia/nodui?rev=7cc58e9491289fa03e9cc13f233567afb4731b90#7cc58e9491289fa03e9cc13f233567afb4731b90"

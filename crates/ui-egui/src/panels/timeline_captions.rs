@@ -113,7 +113,7 @@ pub fn paint(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence, area: Rect, l
                 ("deleteEmpty", tl!("Delete Empty Caption Tracks"), "sequence.deleteTracks", json!({"captions": "empty"})),
             ] {
                 let enabled = key != "deleteEmpty" || seq.caption_tracks.iter().any(|t| t.captions.is_empty());
-                let r = ui.add_enabled(enabled, egui::Button::new(text));
+                let r = ui.add_enabled(enabled, crate::own::Button::new(text));
                 app.auto.add(&format!("timeline.captionTrack.{label}.menu.{key}"), r.rect, text);
                 if r.clicked() {
                     actions.push((cmd.into(), p));

@@ -8,6 +8,7 @@
 //! Automation ids: `timeline.clip.<id>.volume` (a point on the line),
 //! `timeline.clip.<id>.volume.kf.<n>` (the keyframes) and `….kf.<n>.delete` (their menu).
 
+use crate::own::Controls as _;
 use egui::{Color32, CursorIcon, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::mixer::{FADER_MAX_DB, FADER_MIN_DB};
@@ -298,7 +299,7 @@ pub fn interact(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence, layout: &L
                     tip(ui, db);
                 }
                 resp.context_menu(|ui| {
-                    let b = ui.button(tl!("Delete"));
+                    let b = ui.press(tl!("Delete"));
                     app.auto.add(&format!("timeline.clip.{}.volume.kf.{i}.delete", it.id.0), b.rect, "Delete");
                     if b.clicked() {
                         acts.push(("effects.deleteKeyframe", json!({"clip": it.id.0, "effect": "volume", "param": "level", "mediaTime": time.0})));

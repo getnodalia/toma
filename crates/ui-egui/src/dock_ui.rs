@@ -4,6 +4,7 @@
 //! sequence tabs, and maps its control commands onto
 //! nodalia-ui's `DockCommand`.
 
+use crate::own::Controls as _;
 use std::collections::HashMap;
 
 use egui::{Rect, Sense, Stroke, vec2};
@@ -612,7 +613,7 @@ impl DockContent<PanelKind> for FilmContent<'_> {
         let app = &mut *self.app;
         let mut close = false;
         if *panel == PanelKind::Timeline && app.session.state.active_sequence.is_some() {
-            let response = ui.add_enabled(app.session.state.open_sequences.len() > 1, egui::Button::new(tl!("Close Other Timeline Panels")));
+            let response = ui.add_enabled(app.session.state.open_sequences.len() > 1, crate::own::Button::new(tl!("Close Other Timeline Panels")));
             app.auto.add_response("panel.tabMenu.Timeline.closeOthers", &response, "Close Other Timeline Panels");
             if response.clicked() {
                 if let Err(error) = app.session.execute("sequence.closeOthers", json!({})) {
@@ -621,7 +622,7 @@ impl DockContent<PanelKind> for FilmContent<'_> {
                 close = true;
             }
         }
-        let response = ui.button(tl!("Restore Workspace"));
+        let response = ui.press(tl!("Restore Workspace"));
         app.auto.add_response(&format!("panel.tabMenu.{}.restoreWorkspace", panel.id()), &response, "Restore Workspace");
         if response.clicked() {
             self.restore_workspace = true;

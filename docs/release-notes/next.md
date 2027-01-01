@@ -7,6 +7,7 @@
 - **Panel Proyecto.** En un panel estrecho, el buscador deja sitio al número de elementos en vez de taparlo, y en la lista las filas son redondeadas y sin franjas.
 - **Navegador de medios.** Cabe entero en un panel estrecho, los tipos de archivo están traducidos y sus carpetas, lista y miniaturas se ven como las del panel Proyecto; el panel Efectos también.
 - **Historial, Información y Marcadores.** Tienen las mismas filas que el resto de los paneles, y en Información los datos quedan alineados en dos columnas.
+- **Menús y controles.** Los menús tienen los mismos márgenes en todas sus filas, se recorren con las flechas del teclado y ya no quedan «Preferences…» ni «Quit» en inglés. Las casillas sin marcar se distinguen mejor.
 
 ## English
 
@@ -15,3 +16,4 @@
 - **Project panel.** In a narrow panel the search field makes room for the item count instead of covering it, and the list has rounded rows with no stripes.
 - **Media Browser.** It fits whole in a narrow panel, the file types are translated, and its folders, list and thumbnails look like the Project panel's, and so does the Effects panel.
 - **History, Info and Markers.** They have the same rows as the other panels, and Info lines its facts up in two columns.
+- **Menus and controls.** Every row of a menu has the same margins, the arrow keys walk through them, and “Preferences…” and “Quit” are translated. Empty check boxes are easier to see.

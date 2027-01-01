@@ -1,6 +1,7 @@
 use super::quick::list_row;
 use super::settings::check;
 use super::{Align2, Color32, FileDialog, Rect, Reg, Sense, TomaApp, Value, apply_preset, json, pos2, preset_key, settings_json, vec2};
+use crate::own::Controls as _;
 
 // ---------------------------------------------------------------------------------------------
 // Preset Manager
@@ -88,7 +89,7 @@ pub(super) fn preset_manager(app: &mut TomaApp, ctx: &egui::Context) {
                     "Preset name",
                 );
                 reg.add("presetManager.saveName", r.rect, "Preset name");
-                let r = ui.add_enabled(!m.save_name.trim().is_empty(), egui::Button::new(tl!("Save")));
+                let r = ui.add_enabled(!m.save_name.trim().is_empty(), crate::own::Button::new(tl!("Save")));
                 reg.add("presetManager.save", r.rect, "Save");
                 if r.clicked() {
                     cmd = Some(("export.presets.save", json!({"name": m.save_name.trim(), "settings": settings_json(&app.ui.export.settings)})));
@@ -96,28 +97,28 @@ pub(super) fn preset_manager(app: &mut TomaApp, ctx: &egui::Context) {
                 }
             });
             ui.horizontal(|ui| {
-                let r = ui.button(tl!("Import…"));
+                let r = ui.press(tl!("Import…"));
                 reg.add("presetManager.import", r.rect, "Import…");
                 if r.clicked() {
                     pick = Some("import");
                 }
-                let r = ui.add_enabled(sel.is_some(), egui::Button::new(tl!("Export…")));
+                let r = ui.add_enabled(sel.is_some(), crate::own::Button::new(tl!("Export…")));
                 reg.add("presetManager.export", r.rect, "Export…");
                 if r.clicked() {
                     pick = Some("export");
                 }
-                let r = ui.add_enabled(sel.as_ref().is_some_and(|p| !p.builtin), egui::Button::new(tl!("Delete")));
+                let r = ui.add_enabled(sel.as_ref().is_some_and(|p| !p.builtin), crate::own::Button::new(tl!("Delete")));
                 reg.add("presetManager.delete", r.rect, "Delete");
                 if r.clicked() {
                     cmd = Some(("export.presets.delete", json!({"name": m.selected})));
                 }
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let r = ui.add_enabled(sel.is_some(), egui::Button::new(tl!("OK")));
+                    let r = ui.add_enabled(sel.is_some(), crate::own::Button::new(tl!("OK")));
                     reg.add("presetManager.ok", r.rect, "OK");
                     if r.clicked() {
                         apply = Some(m.selected.clone());
                     }
-                    let r = ui.button(tl!("Cancel"));
+                    let r = ui.press(tl!("Cancel"));
                     reg.add("presetManager.cancel", r.rect, "Cancel");
                     close |= r.clicked();
                 });

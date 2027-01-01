@@ -7,6 +7,7 @@
 //! (`toma_engine::media_browser`, `mediaBrowser.*`); this module draws them and keeps only view
 //! state ([`MediaBrowserUi`], `ui.set {"mediaBrowser": …}`).
 
+use crate::own::Controls as _;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -252,7 +253,7 @@ fn file_types(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect) {
     app.auto.add("mediaBrowser.fileTypes", fr, "File Types Displayed");
     egui::Popup::menu(&fresp).show(|ui| {
         for (k, l) in mb::FILE_TYPES {
-            let r = ui.selectable_label(prefs.file_types == k, crate::i18n::t(l));
+            let r = ui.choice(prefs.file_types == k, crate::i18n::t(l));
             app.auto.add(&format!("mediaBrowser.fileTypes.{k}"), r.rect, l);
             if r.clicked() {
                 exec(app, &ctx, "mediaBrowser.settings", json!({"fileTypes": k}));
@@ -260,9 +261,9 @@ fn file_types(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect) {
             }
         }
         ui.separator();
-        ui.menu_button(tl!("File Extension"), |ui| {
+        ui.menu(tl!("File Extension"), |ui| {
             for e in mb::extensions() {
-                if ui.selectable_label(prefs.file_types == e, format!(".{e}")).clicked() {
+                if ui.choice(prefs.file_types == e, format!(".{e}")).clicked() {
                     exec(app, &ctx, "mediaBrowser.settings", json!({"fileTypes": e}));
                     ui.close();
                 }
@@ -277,12 +278,12 @@ fn options(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect) {
     let row2 = Rect::from_min_size(pos2(bar.min.x, bar.max.y + 4.0), vec2(bar.width(), 20.0));
     let mut ingest = app.session.project.settings.ingest.enabled;
     let mut c = ui.new_child(egui::UiBuilder::new().max_rect(row2).id_salt("mb-row2").layout(egui::Layout::left_to_right(egui::Align::Center)));
-    let r = c.checkbox(&mut ingest, tl!("Ingest"));
+    let r = c.check(&mut ingest, tl!("Ingest"));
     app.auto.add("mediaBrowser.ingest", r.rect, "Ingest");
     if r.changed() {
         exec(app, &ctx, "project.ingestSettings", json!({"enabled": ingest}));
     }
-    let w = c.add(egui::Button::new(egui::RichText::new("⚙").size(12.0)).frame(false)).on_hover_text(tl!("Open Ingest Settings"));
+    let w = c.add(crate::own::Button::new(egui::RichText::new("⚙").size(12.0)).frame(false)).on_hover_text(tl!("Open Ingest Settings"));
     app.auto.add("mediaBrowser.ingestSettings", w.rect, "Open Ingest Settings");
     if w.clicked() {
         exec(app, &ctx, "project.ingestSettings", json!({}));
@@ -293,7 +294,7 @@ fn options(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect) {
     let r = c
         .scope(|ui| {
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
-            ui.checkbox(&mut seq, tl!("Import as Image Sequence")).on_hover_text(tl!("Import as Image Sequence"))
+            ui.check(&mut seq, tl!("Import as Image Sequence")).on_hover_text(tl!("Import as Image Sequence"))
         })
         .inner;
     app.auto.add("mediaBrowser.importAsImageSequence", r.rect, "Import as Image Sequence");
@@ -318,17 +319,17 @@ pub(super) fn folder_menu(app: &mut TomaApp, ui: &mut egui::Ui, path: &str, rece
     let ctx = ui.ctx().clone();
     let fav = app.session.prefs.media_browser.favorites.iter().any(|f| f == path);
     let label = if fav { tl!("Remove from Favorites") } else { tl!("Add to Favorites") };
-    let b = ui.button(label);
+    let b = ui.press(label);
     app.auto.add("mediaBrowser.treeMenu.favorite", b.rect, label);
     if b.clicked() {
         exec(app, &ctx, "mediaBrowser.favorite", json!({"path": path, "remove": fav}));
         ui.close();
     }
-    if ui.button(tl!("Import")).clicked() {
+    if ui.press(tl!("Import")).clicked() {
         exec(app, &ctx, "mediaBrowser.import", json!({"paths": [path]}));
         ui.close();
     }
-    if recent && ui.button(tl!("Clear Recent Directories")).clicked() {
+    if recent && ui.press(tl!("Clear Recent Directories")).clicked() {
         exec(app, &ctx, "mediaBrowser.clearRecent", json!({}));
         ui.close();
     }
@@ -372,14 +373,14 @@ pub(super) fn open_entry(app: &mut TomaApp, ctx: &egui::Context, e: &Entry) {
 pub(super) fn entry_menu(app: &mut TomaApp, ui: &mut egui::Ui, e: &Entry) {
     let ctx = ui.ctx().clone();
     let paths: Vec<String> = if app.session.browser.selection.contains(&e.path) { app.session.browser.selection.clone() } else { vec![e.path.clone()] };
-    let b = ui.button(tl!("Import"));
+    let b = ui.press(tl!("Import"));
     app.auto.add("mediaBrowser.entryMenu.import", b.rect, "Import");
     if b.clicked() {
         exec(app, &ctx, "mediaBrowser.import", json!({"paths": paths, "imageSequence": false}));
         ui.close();
     }
     if !e.is_dir {
-        let b = ui.button(tl!("Open In Source Monitor"));
+        let b = ui.press(tl!("Open In Source Monitor"));
         app.auto.add("mediaBrowser.entryMenu.openInSource", b.rect, "Open In Source Monitor");
         if b.clicked() {
             exec(app, &ctx, "mediaBrowser.openInSource", json!({"path": e.path}));
@@ -387,7 +388,7 @@ pub(super) fn entry_menu(app: &mut TomaApp, ui: &mut egui::Ui, e: &Entry) {
         }
     }
     if e.numbered {
-        let b = ui.button(tl!("Import as Image Sequence"));
+        let b = ui.press(tl!("Import as Image Sequence"));
         app.auto.add("mediaBrowser.entryMenu.importSequence", b.rect, "Import as Image Sequence");
         if b.clicked() {
             exec(app, &ctx, "mediaBrowser.import", json!({"paths": [e.path], "imageSequence": true}));
@@ -396,12 +397,12 @@ pub(super) fn entry_menu(app: &mut TomaApp, ui: &mut egui::Ui, e: &Entry) {
     }
     if e.is_dir {
         let fav = app.session.prefs.media_browser.favorites.contains(&e.path);
-        if ui.button(if fav { tl!("Remove from Favorites") } else { tl!("Add to Favorites") }).clicked() {
+        if ui.press(if fav { tl!("Remove from Favorites") } else { tl!("Add to Favorites") }).clicked() {
             exec(app, &ctx, "mediaBrowser.favorite", json!({"path": e.path, "remove": fav}));
             ui.close();
         }
     }
-    if ui.button(tl!("Reveal in Finder")).clicked() {
+    if ui.press(tl!("Reveal in Finder")).clicked() {
         let _ = crate::panels::menu_dialogs::open_path(app, &ctx, &e.path, true);
         ui.close();
     }
@@ -535,8 +536,8 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     let mut close = false;
     let item = |app: &mut TomaApp, ui: &mut egui::Ui, id: &str, label: &str, enabled: bool, checked: Option<bool>, shortcut: &str| -> bool {
         let b = match checked {
-            Some(c) => egui::Button::selectable(c, label),
-            None => egui::Button::new(label),
+            Some(c) => crate::own::Button::choice(c, label),
+            None => crate::own::Button::new(label),
         };
         let r = ui.add_enabled(enabled, b.shortcut_text(shortcut));
         app.auto.add(&format!("mediaBrowser.menu.{id}"), r.rect, label);
@@ -616,7 +617,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             for c in mb::ALL_COLUMNS {
                 ui.horizontal(|ui| {
                     let mut on = cols.iter().any(|x| x == c);
-                    let r = ui.add_enabled(c != "Name", egui::Checkbox::new(&mut on, crate::i18n::t(c)));
+                    let r = ui.add_enabled(c != "Name", crate::own::Check::new(&mut on, crate::i18n::t(c)));
                     app.auto.add(&format!("mediaBrowser.columns.{c}"), r.rect, c);
                     if r.changed() {
                         if on {
@@ -626,10 +627,10 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
                         }
                     }
                     if let Some(i) = cols.iter().position(|x| x == c).filter(|i| *i > 0) {
-                        if ui.add_enabled(i > 1, egui::Button::new("▲").small()).clicked() {
+                        if ui.add_enabled(i > 1, crate::own::Button::new("▲").small()).clicked() {
                             mv = Some((i, -1));
                         }
-                        if ui.add_enabled(i + 1 < cols.len(), egui::Button::new("▼").small()).clicked() {
+                        if ui.add_enabled(i + 1 < cols.len(), crate::own::Button::new("▼").small()).clicked() {
                             mv = Some((i, 1));
                         }
                     }
@@ -640,7 +641,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             }
             ui.separator();
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 app.auto.add("mediaBrowser.columns.cancel", r.rect, "Cancel");
                 close |= r.clicked();
                 let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));

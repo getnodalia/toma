@@ -1,6 +1,7 @@
 //! Lists with columns, drawn by Nodui: the Project panel's List view and the files and folders of the Media
 //! Browser. Only the rows in view exist. The icons of a row are painted over it by whoever shows it.
 
+use crate::own::Controls as _;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::ops::Range;
@@ -330,7 +331,7 @@ impl Headings<'_> {
                     done = Some(Heading::Sort(name.clone()));
                 }
                 resp.context_menu(|ui| {
-                    if ui.button(self.menu).clicked() {
+                    if ui.press(self.menu).clicked() {
                         done = Some(Heading::Menu);
                         ui.close();
                     }

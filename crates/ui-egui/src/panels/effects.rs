@@ -9,6 +9,7 @@
 //! thumbnail grid to the right of the tree. Automation ids: `effects.lumetriPreset.<name>`,
 //! `effects.presetGrid` (the grid area), `effects.presetGrid.<name>`.
 
+use crate::own::Controls as _;
 use std::rc::Rc;
 
 use egui::{Rect, pos2, vec2};
@@ -99,7 +100,7 @@ pub(super) fn folder_key_matches(saved: &str, key: &str) -> bool {
 pub(super) fn transition_menu(app: &mut TomaApp, resp: &egui::Response) -> bool {
     let mut chosen = false;
     resp.context_menu(|ui| {
-        let b = ui.button(tl!("Set as Default Transition"));
+        let b = ui.press(tl!("Set as Default Transition"));
         app.auto.add("effects.itemMenu.setDefaultTransition", b.rect, "Set as Default Transition");
         if b.clicked() {
             chosen = true;
@@ -114,7 +115,7 @@ pub(super) fn transition_menu(app: &mut TomaApp, resp: &egui::Response) -> bool 
 pub(super) fn apply_menu(app: &mut TomaApp, resp: &egui::Response) -> bool {
     let mut chosen = false;
     resp.context_menu(|ui| {
-        let b = ui.button(tl!("Apply to Selected Clips"));
+        let b = ui.press(tl!("Apply to Selected Clips"));
         app.auto.add("effects.presetMenu.apply", b.rect, "Apply to Selected Clips");
         if b.clicked() {
             chosen = true;

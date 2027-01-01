@@ -1,5 +1,6 @@
 //! Monitor Export Frame settings, with captured target/time and a destination folder.
 use crate::native_dialogs::FileDialog;
+use crate::own::Controls as _;
 use crate::{
     TomaApp,
     icons::{self, Icon},
@@ -123,17 +124,13 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 elems.push(("exportFrame.name".into(), r.rect, d.name.clone()));
                 ui.end_row();
                 ui.label(tl!("Format:"));
-                let combo = nodalia_ui::ComboBox::from_id_salt("frame-export-format")
-                    .icon(crate::widgets::combo_chevron)
-                    .width(292.0)
-                    .selected_text(d.format.label())
-                    .show_ui(ui, |ui| {
-                        for format in StillFormat::ALL {
-                            let r = ui.selectable_value(&mut d.format, format, format.label());
-                            elems.push((format!("exportFrame.format.{}", format.extension()), r.rect, format.label().into()));
-                        }
-                        ui.min_rect()
-                    });
+                let combo = crate::own::Combo::new("frame-export-format").width(292.0).selected_text(d.format.label()).show_ui(ui, |ui| {
+                    for format in StillFormat::ALL {
+                        let r = ui.choose(&mut d.format, format, format.label());
+                        elems.push((format!("exportFrame.format.{}", format.extension()), r.rect, format.label().into()));
+                    }
+                    ui.min_rect()
+                });
                 if let Some(rect) = combo.inner {
                     popup_rects.push(rect);
                 }
@@ -143,20 +140,16 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     d.depth = 8;
                 }
                 ui.label(tl!("Depth:"));
-                let combo = nodalia_ui::ComboBox::from_id_salt("frame-export-depth")
-                    .icon(crate::widgets::combo_chevron)
-                    .width(292.0)
-                    .selected_text(tlf!("{bits} Bit", bits = d.depth))
-                    .show_ui(ui, |ui| {
-                        for bits in [8, 16] {
-                            let r = ui.add_enabled(bits == 8 || d.format.supports_16(), egui::Button::selectable(d.depth == bits, tlf!("{bits} Bit", bits)));
-                            if r.clicked() {
-                                d.depth = bits;
-                            }
-                            elems.push((format!("exportFrame.depth.{bits}"), r.rect, format!("{bits} Bit")));
+                let combo = crate::own::Combo::new("frame-export-depth").width(292.0).selected_text(tlf!("{bits} Bit", bits = d.depth)).show_ui(ui, |ui| {
+                    for bits in [8, 16] {
+                        let r = ui.add_enabled(bits == 8 || d.format.supports_16(), crate::own::Button::choice(d.depth == bits, tlf!("{bits} Bit", bits)));
+                        if r.clicked() {
+                            d.depth = bits;
                         }
-                        ui.min_rect()
-                    });
+                        elems.push((format!("exportFrame.depth.{bits}"), r.rect, format!("{bits} Bit")));
+                    }
+                    ui.min_rect()
+                });
                 if let Some(rect) = combo.inner {
                     popup_rects.push(rect);
                 }
@@ -169,10 +162,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
             ui.add_space(12.0);
             ui.horizontal(|ui| {
-                let r = ui.checkbox(&mut d.import, tl!("Import into project"));
+                let r = ui.check(&mut d.import, tl!("Import into project"));
                 elems.push(("exportFrame.import".into(), r.rect, d.import.to_string()));
                 ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 26.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let r = ui.add_enabled(FileDialog::Folder { at: Some(String::new()) }.available(&app.hooks), egui::Button::new(tl!("Browse…")));
+                    let r = ui.add_enabled(FileDialog::Folder { at: Some(String::new()) }.available(&app.hooks), crate::own::Button::new(tl!("Browse…")));
                     browse = r.clicked();
                     elems.push(("exportFrame.browse".into(), r.rect, "Browse".into()));
                 });
@@ -185,10 +178,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             if let Some(path) = d.replace.clone() {
                 ui.label(tlf!("This file already exists: {path}", path));
                 ui.horizontal(|ui| {
-                    let r = ui.button(tl!("Replace"));
+                    let r = ui.press(tl!("Replace"));
                     replace = r.clicked();
                     elems.push(("exportFrame.replace".into(), r.rect, "Replace".into()));
-                    let r = ui.button(tl!("Keep existing file"));
+                    let r = ui.press(tl!("Keep existing file"));
                     if r.clicked() {
                         d.replace = None;
                     }
@@ -196,7 +189,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 });
             } else {
                 ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 26.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let r = ui.button(tl!("Cancel"));
+                    let r = ui.press(tl!("Cancel"));
                     close |= r.clicked();
                     elems.push(("exportFrame.cancel".into(), r.rect, "Cancel".into()));
                     let r = ui.add_enabled(!d.name.trim().is_empty() && !d.folder.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));

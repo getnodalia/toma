@@ -12,6 +12,7 @@
 //! `essentialSound.volume.on` / `.levelDb`, `essentialSound.mute`, and in Browse
 //! `essentialSound.browse.<Type>.<preset>`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Painter, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::TrackItem;
@@ -259,9 +260,9 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
     let mut draft: Option<String> = ui.data(|d| d.get_temp(draft_id));
     ui.horizontal(|ui| {
         let w = ui.available_width() - 56.0;
-        let cb = nodalia_ui::ComboBox::from_id_salt("es-preset").icon(crate::widgets::combo_chevron).selected_text(&current).width(w).show_ui(ui, |ui| {
+        let cb = crate::own::Combo::new("es-preset").selected_text(&current).width(w).show_ui(ui, |ui| {
             for p in &mine {
-                if ui.selectable_label(p.name == st.preset, &p.name).clicked() {
+                if ui.choice(p.name == st.preset, &p.name).clicked() {
                     picked = Some(p.name.clone());
                 }
             }
@@ -292,7 +293,7 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
                 "Preset name",
             );
             cx.auto.add("essentialSound.preset.name", r.rect, "Preset name");
-            let ok = ui.button(tl!("Save"));
+            let ok = ui.press(tl!("Save"));
             cx.auto.add("essentialSound.preset.ok", ok.rect, "Save");
             if (ok.clicked() || (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)))) && !d.trim().is_empty() {
                 cx.run("essentialSound.savePreset", json!({"name": d.trim()}));
@@ -601,17 +602,13 @@ fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, capsule
 fn combo(ui: &mut egui::Ui, cx: &mut Ctx, key: &str, names: &[&str], current: &str, active: bool) {
     let mut picked = None;
     ui.add_enabled_ui(active, |ui| {
-        let cb = nodalia_ui::ComboBox::from_id_salt(("es-combo", key))
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(crate::i18n::t(current))
-            .width(ui.available_width() - 4.0)
-            .show_ui(ui, |ui| {
-                for n in names {
-                    if ui.selectable_label(*n == current, crate::i18n::t(n)).clicked() {
-                        picked = Some(n.to_string());
-                    }
+        let cb = crate::own::Combo::new(("es-combo", key)).selected_text(crate::i18n::t(current)).width(ui.available_width() - 4.0).show_ui(ui, |ui| {
+            for n in names {
+                if ui.choice(*n == current, crate::i18n::t(n)).clicked() {
+                    picked = Some(n.to_string());
                 }
-            });
+            }
+        });
         cx.auto.add(&format!("essentialSound.{key}"), cb.response.rect, key);
     });
     if let Some(n) = picked {

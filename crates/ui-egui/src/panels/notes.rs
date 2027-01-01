@@ -25,7 +25,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         .auto_shrink([false, false])
         .show(ui, |ui| {
             ui.add(
-                egui::TextEdit::multiline(&mut text)
+                crate::own::Field::lines(&mut text, 4)
                     .id_salt("project-notes")
                     .hint_text(tl!("Notes for this project: to-dos, instructions, frame numbers… Saved with the project."))
                     .text_color(t.text)

@@ -2,6 +2,7 @@
 //! floating windows and gestures (`dock_ui.rs` draws it); this module names the
 //! panels, builds the built-in workspaces and draws the Timeline's sequence tabs.
 
+use crate::own::Controls as _;
 use egui::{Align2, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
@@ -812,7 +813,7 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
                     egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
                         for (id, name) in &seqs.open {
                             let label = if seqs.active == Some(*id) { format!("✓ {name}") } else { name.clone() };
-                            let resp = ui.button(label);
+                            let resp = ui.press(label);
                             reg.add_response(&format!("timeline.tabs.list.{id}"), &resp, name);
                             if resp.clicked() {
                                 picked = Some(*id);

@@ -3,6 +3,7 @@
 //! Automation ids: `<panel>.bin.<id>` and its `.toggle`, `<panel>.item.<id>` and its `.label`,
 //! `project.searchBin.<id>`, `<panel>.list.header.<column>`, `<panel>.list.resize.<column>` and `<panel>.empty`.
 
+use crate::own::Controls as _;
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -392,7 +393,7 @@ fn respond(app: &mut TomaApp, ui: &egui::Ui, v: &View, rows: &mut Rows, shown: &
         }
         Some(What::Bin { id, .. }) => bin_menu(app, ui, v, id.0, actions),
         Some(What::Search { id, .. }) => {
-            if ui.button(tl!("Delete Search Bin")).clicked() {
+            if ui.press(tl!("Delete Search Bin")).clicked() {
                 actions.push(("project.deleteSearchBin".into(), json!({"bin": id.0})));
                 ui.close();
             }

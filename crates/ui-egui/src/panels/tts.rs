@@ -12,6 +12,7 @@
 //! `tts.pitch`, `tts.pace`, `tts.text`, `tts.addPause`, `tts.preview`, `tts.save`, `tts.new`,
 //! `tts.download`, `tts.download.confirm`, `tts.download.cancel`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Rect, Sense, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -254,7 +255,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             ui.label(egui::RichText::new(mode).color(t.text_dim).size(11.5));
             if editing.is_some() {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let b = ui.small_button(tl!("New"));
+                    let b = ui.small_press(tl!("New"));
                     auto.add("tts.new", visible(ui, b.rect), "New narration");
                     if b.clicked() {
                         actions.push(Action::New);
@@ -265,9 +266,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         ui.add_space(6.0);
         label(ui, &t, tl!("Language"));
         let lang_name = toma_tts::LANGUAGES.iter().find(|(id, _)| *id == d.language).map_or(d.language.as_str(), |(_, n)| n);
-        let cb = nodalia_ui::ComboBox::from_id_salt("tts-language").icon(crate::widgets::combo_chevron).selected_text(lang_name).width(w).show_ui(ui, |ui| {
+        let cb = crate::own::Combo::new("tts-language").selected_text(lang_name).width(w).show_ui(ui, |ui| {
             for (id, name) in toma_tts::LANGUAGES {
-                if ui.selectable_label(d.language == *id, *name).clicked() {
+                if ui.choice(d.language == *id, *name).clicked() {
                     d.language = id.to_string();
                 }
             }
@@ -276,7 +277,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         ui.add_space(10.0);
         label(ui, &t, tl!("Voice"));
         let voice_name = voices.iter().find(|v| v.id == d.voice).map_or(d.voice.as_str(), |v| v.name);
-        let cb = nodalia_ui::ComboBox::from_id_salt("tts-voice").icon(crate::widgets::combo_chevron).selected_text(voice_name).width(w).show_ui(ui, |ui| {
+        let cb = crate::own::Combo::new("tts-voice").selected_text(voice_name).width(w).show_ui(ui, |ui| {
             for (engine, heading) in [("neural", tl!("Natural voices")), ("basic", tl!("Basic voices (built in)"))] {
                 if engine == "neural" && !available {
                     continue;
@@ -284,7 +285,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ui.label(egui::RichText::new(heading).color(t.text_faint).size(11.0));
                 for v in voices.iter().filter(|v| v.language == d.language && v.engine == engine) {
                     let label = if v.engine == "neural" && !v.installed { tlf!("{name} (download)", name = v.name) } else { v.name.to_string() };
-                    let r = ui.selectable_label(d.voice == v.id, label).on_hover_text(v.description);
+                    let r = ui.choice(d.voice == v.id, label).on_hover_text(v.description);
                     if r.clicked() {
                         d.voice = v.id.to_string();
                     }
@@ -305,7 +306,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     Some((frac, status)) => {
                         ui.label(egui::RichText::new(status).color(t.text).size(11.5));
                         ui.add(egui::ProgressBar::new(*frac).show_percentage());
-                        let b = ui.small_button(tl!("Cancel"));
+                        let b = ui.small_press(tl!("Cancel"));
                         auto.add("tts.download.cancel", visible(ui, b.rect), "Cancel download");
                         if b.clicked() {
                             actions.push(Action::CancelDownload);
@@ -324,9 +325,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                             .size(11.0),
                         );
                         ui.horizontal(|ui| {
-                            let ok = ui.button(tl!("Download"));
+                            let ok = ui.press(tl!("Download"));
                             auto.add("tts.download.confirm", visible(ui, ok.rect), "Download");
-                            let no = ui.button(tl!("Cancel"));
+                            let no = ui.press(tl!("Cancel"));
                             if ok.clicked() {
                                 actions.push(Action::Download);
                             }
@@ -337,7 +338,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     }
                     None => {
                         ui.label(egui::RichText::new(tl!("Natural voices need a one-time download.")).color(t.text).size(11.5));
-                        let b = ui.button(tlf!("Download natural voices ({mb} MB)…", mb = format!("{:.0}", toma_tts::catalog::size() as f64 / 1e6)));
+                        let b = ui.press(tlf!("Download natural voices ({mb} MB)…", mb = format!("{:.0}", toma_tts::catalog::size() as f64 / 1e6)));
                         auto.add("tts.download", visible(ui, b.rect), "Download natural voices");
                         if b.clicked() {
                             d.confirm_download = true;
@@ -363,9 +364,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         if open {
             ui.add_space(4.0);
             label(ui, &t, tl!("Vocal pitch"));
-            let cb = nodalia_ui::ComboBox::from_id_salt("tts-pitch").icon(crate::widgets::combo_chevron).selected_text(crate::i18n::t(d.pitch.label())).width(w).show_ui(ui, |ui| {
+            let cb = crate::own::Combo::new("tts-pitch").selected_text(crate::i18n::t(d.pitch.label())).width(w).show_ui(ui, |ui| {
                 for p in VocalPitch::ALL {
-                    if ui.selectable_label(d.pitch == p, crate::i18n::t(p.label())).clicked() {
+                    if ui.choice(d.pitch == p, crate::i18n::t(p.label())).clicked() {
                         d.pitch = p;
                     }
                 }
@@ -389,7 +390,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let (ir, i) = ui.allocate_exact_size(vec2(14.0, 14.0), Sense::hover());
                 icons::paint(ui.painter(), ir, Icon::Info, t.text_faint);
                 i.on_hover_text(tl!("Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s]."));
-                let b = ui.small_button(tl!("Add pause"));
+                let b = ui.small_press(tl!("Add pause"));
                 auto.add("tts.addPause", visible(ui, b.rect), "Add pause");
                 if b.clicked() {
                     if !d.text.is_empty() && !d.text.ends_with(' ') {
@@ -401,10 +402,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             });
         });
         ui.add_space(4.0);
-        let te = egui::TextEdit::multiline(&mut d.text)
+        let te = crate::own::Field::lines(&mut d.text, 8)
             .hint_text(tl!("Type what you want the voice to say"))
             .desired_width(w)
-            .desired_rows(8)
             .char_limit(toma_tts::MAX_TEXT_BYTES);
         let r = crate::widgets::accessible_name(ui.add(te), "Text");
         auto.add("tts.text", visible(ui, r.rect), "Text");

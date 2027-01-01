@@ -14,6 +14,7 @@
 //!   `pm.handles`, `pm.includeProxies`, `pm.includePreviews`, `pm.destination`, `pm.browse`,
 //!   `pm.calculate`, `pm.sizes`, `pm.ok`, `pm.cancel`.
 
+use crate::own::Controls as _;
 use egui::{Color32, RichText};
 use serde_json::{Value, json};
 
@@ -186,7 +187,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                         }
                         ui.end_row();
                         for (k, (_, name, fname, path, status)) in rows.iter().enumerate() {
-                            let r = ui.selectable_label(d.row == k, name);
+                            let r = ui.choice(d.row == k, name);
                             push(&mut elems, format!("linkMedia.row.{k}"), &r, name.clone());
                             if r.clicked() && d.row != k {
                                 d.row = k;
@@ -211,14 +212,14 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                         ("mediaStart", tl!("Media Start"), &mut d.media_start),
                         ("metadata", tl!("Frame Size / Rate"), &mut d.metadata),
                     ] {
-                        let r = ui.checkbox(v, label);
+                        let r = ui.check(v, label);
                         push(&mut elems, format!("linkMedia.match.{id}"), &r, label);
                     }
                 });
                 ui.horizontal_wrapped(|ui| {
-                    let r = ui.checkbox(&mut d.align_timecode, tl!("Align Timecode"));
+                    let r = ui.check(&mut d.align_timecode, tl!("Align Timecode"));
                     push(&mut elems, "linkMedia.alignTimecode", &r, "Align Timecode");
-                    let r = ui.checkbox(&mut d.relink_others, tl!("Relink others automatically"));
+                    let r = ui.check(&mut d.relink_others, tl!("Relink others automatically"));
                     push(&mut elems, "linkMedia.relinkOthers", &r, "Relink others automatically");
                 });
                 ui.separator();
@@ -229,14 +230,14 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                         "Folder",
                     );
                     push(&mut elems, "linkMedia.folder", &r, "folder");
-                    let r = ui.button(tl!("Browse…"));
+                    let r = ui.press(tl!("Browse…"));
                     push(&mut elems, "linkMedia.browse", &r, "Browse…");
                     if r.clicked() {
                         action = Some("browse");
                     }
-                    let r = ui.checkbox(&mut d.exact_name, tl!("Exact name matches only"));
+                    let r = ui.check(&mut d.exact_name, tl!("Exact name matches only"));
                     push(&mut elems, "linkMedia.exactName", &r, "Exact name matches only");
-                    let r = ui.button(tl!("Search"));
+                    let r = ui.press(tl!("Search"));
                     push(&mut elems, "linkMedia.search", &r, "Search");
                     if r.clicked() {
                         action = Some("search");
@@ -258,7 +259,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
                                     _ => "✖",
                                 };
                                 let text = format!("{mark}  {path}");
-                                let r = ui.selectable_label(
+                                let r = ui.choice(
                                     d.candidate == Some(k),
                                     RichText::new(&text).color(if *ok { Color32::LIGHT_GREEN } else { Color32::from_rgb(0xe0, 0x8a, 0x6a) }),
                                 );
@@ -290,7 +291,7 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
                 for (id, label) in [("offlineAll", tl!("Offline All")), ("offline", tl!("Offline")), ("cancel", tl!("Cancel")), ("locate", tl!("Locate…"))] {
-                    let r = ui.button(label);
+                    let r = ui.press(label);
                     push(&mut elems, format!("linkMedia.{id}"), &r, label);
                     if r.clicked() {
                         action = Some(id);
@@ -399,18 +400,18 @@ fn make_offline(app: &mut TomaApp, ctx: &egui::Context) {
                 keep = false;
             }
             ui.label(tlf!("Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.", n));
-            let r = ui.radio(!delete, tl!("Media files remain on disk"));
+            let r = ui.mark(!delete, tl!("Media files remain on disk"));
             push(&mut elems, "makeOffline.keep", &r, "Media files remain on disk");
             if r.clicked() {
                 delete = false;
             }
-            let r = ui.radio(delete, tl!("Media files are deleted"));
+            let r = ui.mark(delete, tl!("Media files are deleted"));
             push(&mut elems, "makeOffline.delete", &r, "Media files are deleted");
             if r.clicked() {
                 delete = true;
             }
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 push(&mut elems, "makeOffline.cancel", &r, "Cancel");
                 keep &= !r.clicked();
                 let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
@@ -452,7 +453,7 @@ fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
             ui.add_space(4.0);
             ui.label(RichText::new(tl!("Format and size")).strong());
             for p in toma_engine::proxies::PRESETS.iter().filter(|p| p.proxy) {
-                let r = ui.radio(d.preset == p.id, p.label);
+                let r = ui.mark(d.preset == p.id, p.label);
                 push(&mut elems, format!("proxies.preset.{}", p.id), &r, p.label);
                 if r.clicked() {
                     d.preset = p.id.into();
@@ -468,13 +469,13 @@ fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
                     "Destination",
                 );
                 push(&mut elems, "proxies.destination", &r, "destination");
-                let r = ui.button(tl!("Browse…"));
+                let r = ui.press(tl!("Browse…"));
                 push(&mut elems, "proxies.browse", &r, "Browse…");
                 browse = r.clicked();
             });
             ui.label(RichText::new(tl!("Proxies are made in the background and attached when done. Export always uses full-resolution media.")).weak());
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 push(&mut elems, "proxies.cancel", &r, "Cancel");
                 keep &= !r.clicked();
                 let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
@@ -540,7 +541,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             ui.label(RichText::new(tl!("Sequences")).strong());
             for (id, name) in &seqs {
                 let mut on = d.sequences.contains(id);
-                let r = ui.checkbox(&mut on, name);
+                let r = ui.check(&mut on, name);
                 push(&mut elems, format!("pm.seq.{id}"), &r, name.clone());
                 if r.changed() {
                     if on {
@@ -553,7 +554,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             ui.separator();
             ui.label(RichText::new(tl!("Resulting Project")).strong());
             for (id, label) in [("collect", tl!("Collect Files and Copy to New Location")), ("consolidate", tl!("Consolidate and Transcode"))] {
-                let r = ui.radio(d.mode == id, label);
+                let r = ui.mark(d.mode == id, label);
                 push(&mut elems, format!("pm.mode.{id}"), &r, label);
                 if r.clicked() {
                     d.mode = id.into();
@@ -562,7 +563,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             if d.mode == "consolidate" {
                 ui.indent("pm-presets", |ui| {
                     for p in toma_engine::proxies::PRESETS.iter().filter(|p| !p.proxy) {
-                        let r = ui.radio(d.preset == p.id, p.label);
+                        let r = ui.mark(d.preset == p.id, p.label);
                         push(&mut elems, format!("pm.preset.{}", p.id), &r, p.label);
                         if r.clicked() {
                             d.preset = p.id.into();
@@ -572,27 +573,27 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             }
             ui.separator();
             ui.label(RichText::new(tl!("Options")).strong());
-            let r = ui.checkbox(&mut d.exclude_unused, tl!("Exclude Unused Clips"));
+            let r = ui.check(&mut d.exclude_unused, tl!("Exclude Unused Clips"));
             push(&mut elems, "pm.excludeUnused", &r, "Exclude Unused Clips");
             ui.horizontal(|ui| {
                 ui.add_enabled_ui(d.mode == "consolidate", |ui| {
                     ui.label(tl!("Include Handles:"));
-                    let r = ui.add(crate::widgets::number_drag(&mut d.handles).range(0..=600).suffix(tl!(" frames")));
+                    let r = ui.add(crate::own::Number::new(&mut d.handles).range(0..=600).suffix(tl!(" frames")));
                     push(&mut elems, "pm.handles", &r, format!("{} frames", d.handles));
                 });
             });
             ui.add_enabled_ui(d.mode == "collect", |ui| {
-                let r = ui.checkbox(&mut d.include_proxies, tl!("Include Proxies"));
+                let r = ui.check(&mut d.include_proxies, tl!("Include Proxies"));
                 push(&mut elems, "pm.includeProxies", &r, "Include Proxies");
             });
-            let r = ui.checkbox(&mut d.include_previews, tl!("Include Preview Files"));
+            let r = ui.check(&mut d.include_previews, tl!("Include Preview Files"));
             push(&mut elems, "pm.includePreviews", &r, "Include Preview Files");
             ui.separator();
             ui.label(RichText::new(tl!("Destination Path")).strong());
             ui.horizontal(|ui| {
                 let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.destination).desired_width(360.0)), "Destination");
                 push(&mut elems, "pm.destination", &r, "destination");
-                let r = ui.button(tl!("Browse…"));
+                let r = ui.press(tl!("Browse…"));
                 push(&mut elems, "pm.browse", &r, "Browse…");
                 browse = r.clicked();
             });
@@ -603,7 +604,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
                 };
                 let r = ui.label(&text);
                 push(&mut elems, "pm.sizes", &r, text);
-                let r = ui.button(tl!("Calculate"));
+                let r = ui.press(tl!("Calculate"));
                 push(&mut elems, "pm.calculate", &r, "Calculate");
                 calc = r.clicked();
             });
@@ -611,7 +612,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
             }
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 push(&mut elems, "pm.cancel", &r, "Cancel");
                 keep &= !r.clicked();
                 let r = ui.add_enabled(!d.destination.is_empty() && !d.sequences.is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));

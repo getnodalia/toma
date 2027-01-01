@@ -61,7 +61,7 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     }
                     ui.horizontal(|ui| {
                         let mut b = |ui: &mut egui::Ui, key: &'static str, text: &str, enabled: bool, cmd: &'static str, params: Value| {
-                            let r = ui.add_enabled(enabled, egui::Button::new(egui::RichText::new(text).size(11.0)).small());
+                            let r = ui.add_enabled(enabled, crate::own::Button::new(egui::RichText::new(text).size(11.0)).small());
                             reg.add(format!("export.queue.item.{id}.{key}"), r.rect, text);
                             if r.clicked() {
                                 action = Some((cmd, params));
@@ -86,18 +86,20 @@ pub(super) fn queue_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let has_ready = items.iter().any(|i| i["status"] == "ready");
     let foot = Rect::from_min_max(pos2(rect.min.x + 8.0, rect.max.y - 34.0), pos2(rect.max.x - 8.0, rect.max.y - 6.0));
     let mut f = ui.new_child(egui::UiBuilder::new().max_rect(foot).layout(egui::Layout::left_to_right(egui::Align::Center)));
-    let r = f.add_enabled(!running && has_ready, egui::Button::new(tl!("Start Queue")));
+    let r = f.add_enabled(!running && has_ready, crate::own::Button::new(tl!("Start Queue")));
     reg.add("export.queue.start", r.rect, "Start Queue");
     if r.clicked() {
         action = Some(("export.queue.start", json!({})));
     }
-    let r = f.add_enabled(running, egui::Button::new(tl!("Stop")));
+    let r = f.add_enabled(running, crate::own::Button::new(tl!("Stop")));
     reg.add("export.queue.stop", r.rect, "Stop");
     if r.clicked() {
         action = Some(("export.queue.stop", json!({})));
     }
-    let r =
-        f.add_enabled(items.iter().any(|i| matches!(i["status"].as_str(), Some("done" | "failed" | "cancelled"))), egui::Button::new(tl!("Clear Finished")));
+    let r = f.add_enabled(
+        items.iter().any(|i| matches!(i["status"].as_str(), Some("done" | "failed" | "cancelled"))),
+        crate::own::Button::new(tl!("Clear Finished")),
+    );
     reg.add("export.queue.clear", r.rect, "Clear Finished");
     if r.clicked() {
         action = Some(("export.queue.clear", json!({})));

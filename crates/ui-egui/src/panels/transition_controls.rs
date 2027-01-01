@@ -29,6 +29,7 @@
 //! `.timeline.playhead`; `effectControls.divider`;
 //! the dialog's `transitionDuration.value`, `.ok`, `.cancel`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Pos2, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_edit::Edge;
@@ -77,14 +78,12 @@ fn timecode(frames: f64, rate: FrameRate, drop_frame: bool) -> String {
 /// A duration field in frames that reads and takes timecode (or a frame count, or, when the text is
 /// neither, a calculation in frames such as `48/2`).
 fn duration_field(ui: &mut egui::Ui, frames: &mut i64, max: i64, rate: FrameRate, drop_frame: bool) -> egui::Response {
-    let current = *frames as f64;
-    ui.add(egui::DragValue::new(frames).range(1..=max.max(1)).speed(0.25).custom_formatter(move |v, _| timecode(v, rate, drop_frame)).custom_parser(move |s| {
-        match s.trim().parse::<i64>() {
-            Ok(n) => Some(n as f64),
-            // timecode first: `1.00` is a second there, not one
-            Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| crate::calc::eval(s, current)),
-        }
-    }))
+    let parse = move |s: &str, was: f64| match s.trim().parse::<i64>() {
+        Ok(n) => Some(n as f64),
+        // timecode first: `1.00` is a second there, not one
+        Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| crate::calc::eval(s, was)),
+    };
+    ui.add(crate::own::Number::new(frames).range(1..=max.max(1)).speed(0.25).reads(move |v| timecode(v, rate, drop_frame), parse))
 }
 
 /// Effect Controls for a selected transition. `rect` is the panel.
@@ -137,14 +136,13 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
             let shown = crate::i18n::t(align.label());
             let r = ui
                 .add_enabled_ui(!one_sided, |ui| {
-                    nodalia_ui::ComboBox::from_id_salt(("tr-align", id.0))
-                        .icon(crate::widgets::combo_chevron)
+                    crate::own::Combo::new(("tr-align", id.0))
                         .selected_text(shown)
                         .width(170.0)
                         .show_ui(ui, |ui| {
                             for a in Alignment::MENU {
                                 let label = crate::i18n::t(a.label());
-                                let o = ui.selectable_label(a == align, label);
+                                let o = ui.choice(a == align, label);
                                 if o.clicked() && a != align {
                                     changes.push(json!({"align": a.id()}));
                                 }
@@ -160,7 +158,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
 
             ui.label(tl!("Reverse"));
             let mut rev = x.reverse;
-            let r = ui.checkbox(&mut rev, "");
+            let r = ui.check(&mut rev, "");
             elems.push(("effectControls.transition.reverse".into(), r.rect, rev.to_string()));
             if r.changed() {
                 changes.push(json!({"reverse": rev}));
@@ -180,7 +178,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
             }
         });
         ui.add_space(8.0);
-        let r = ui.button(tl!("Reset"));
+        let r = ui.press(tl!("Reset"));
         elems.push(("effectControls.transition.reset".into(), r.rect, "Reset".into()));
         if r.clicked() {
             changes.push(json!({"reset": true}));
@@ -480,7 +478,7 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
         (ParamKind::Float { min, max, soft_min, soft_max, unit, decimals }, ParamValue::Float(v)) => {
             let mut v = *v;
             let speed = ((soft_max - soft_min) / 200.0).max(0.001);
-            let r = ui.add(crate::widgets::number_drag(&mut v).range(*min..=*max).speed(speed).max_decimals(usize::from(*decimals)).suffix(*unit));
+            let r = ui.add(crate::own::Number::new(&mut v).range(*min..=*max).speed(speed).max_decimals(usize::from(*decimals)).suffix(*unit));
             elems.push((eid, r.rect, format!("{v}")));
             r.changed().then(|| {
                 let mut c = drag(&r);
@@ -490,7 +488,7 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
         }
         (ParamKind::Angle, ParamValue::Float(v)) => {
             let mut v = *v;
-            let r = ui.add(crate::widgets::number_drag(&mut v).speed(0.5).suffix("°"));
+            let r = ui.add(crate::own::Number::new(&mut v).speed(0.5).suffix("°"));
             elems.push((eid, r.rect, format!("{v}")));
             r.changed().then(|| {
                 let mut c = drag(&r);
@@ -500,7 +498,7 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
         }
         (ParamKind::Bool, ParamValue::Bool(b)) => {
             let mut b = *b;
-            let r = crate::widgets::accessible_name(ui.checkbox(&mut b, ""), label);
+            let r = ui.add(crate::own::Check::new(&mut b, "").named(label));
             elems.push((eid, r.rect, b.to_string()));
             r.changed().then(|| json!({"params": { pid: b }}))
         }
@@ -508,18 +506,15 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             let shown = opts.get(*c as usize).copied().unwrap_or("");
             let mut picked = None;
             let mut options = Vec::new();
-            let r = nodalia_ui::ComboBox::from_id_salt(("tr-param", pid.to_string()))
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(crate::i18n::t(shown))
-                .show_ui(ui, |ui| {
-                    for (i, o) in opts.iter().enumerate() {
-                        let r = ui.selectable_label(i == *c as usize, crate::i18n::t(o));
-                        if r.clicked() && i != *c as usize {
-                            picked = Some(i);
-                        }
-                        options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
+            let r = crate::own::Combo::new(("tr-param", pid.to_string())).selected_text(crate::i18n::t(shown)).show_ui(ui, |ui| {
+                for (i, o) in opts.iter().enumerate() {
+                    let r = ui.choice(i == *c as usize, crate::i18n::t(o));
+                    if r.clicked() && i != *c as usize {
+                        picked = Some(i);
                     }
-                });
+                    options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
+                }
+            });
             elems.extend(options);
             let response = crate::widgets::accessible_name(r.response, label);
             elems.push((eid, response.rect, shown.to_string()));
@@ -544,8 +539,8 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             let (mut px, mut py) = (if p.x.is_nan() { frame.0 / 2.0 } else { p.x }, if p.y.is_nan() { frame.1 / 2.0 } else { p.y });
             let mut out = None;
             ui.horizontal(|ui| {
-                let rx = ui.add(crate::widgets::number_drag(&mut px).speed(1.0).prefix("x "));
-                let ry = ui.add(crate::widgets::number_drag(&mut py).speed(1.0).prefix("y "));
+                let rx = ui.add(crate::own::Number::new(&mut px).speed(1.0).prefix("x "));
+                let ry = ui.add(crate::own::Number::new(&mut py).speed(1.0).prefix("y "));
                 elems.push((format!("{eid}.x"), rx.rect, format!("{px}")));
                 elems.push((format!("{eid}.y"), ry.rect, format!("{py}")));
                 for r in [&rx, &ry] {
@@ -608,7 +603,7 @@ pub fn duration_dialog(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
                 apply |= o.clicked();
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 elems.push(("transitionDuration.cancel".into(), c.rect, "Cancel".into()));
                 keep &= !c.clicked();
             });

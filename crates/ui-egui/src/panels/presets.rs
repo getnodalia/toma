@@ -5,6 +5,7 @@
 //! Automation ids: `effects.preset.<name>`, `savePreset.name`, `savePreset.description`,
 //! `savePreset.keyframes.<scale|anchorIn|anchorOut|none>`, `savePreset.ok`, `savePreset.cancel`.
 
+use crate::own::Controls as _;
 use std::collections::BTreeMap;
 
 use serde_json::json;
@@ -56,7 +57,7 @@ pub(super) fn folder_menu(over: &egui::Response) -> Option<Asked> {
 fn library(ui: &mut egui::Ui) -> Option<Asked> {
     let commands =
         [(tl!("Import Presets…"), "presets.import"), (tl!("Open Presets Folder"), "presets.revealFolder"), (tl!("Scan Presets Folder"), "presets.scan")];
-    let chosen = commands.into_iter().filter(|c| ui.button(c.0).clicked()).last()?;
+    let chosen = commands.into_iter().filter(|c| ui.press(c.0).clicked()).last()?;
     ui.close();
     Some(Asked::Presets(chosen.1.to_owned(), String::new()))
 }
@@ -67,7 +68,7 @@ pub(super) fn preset_menu(app: &TomaApp, over: &egui::Response, name: &str, own:
     let mut asked = None;
     over.context_menu(|ui| {
         let mut about = |ui: &mut egui::Ui, words: &str, command: &str| {
-            if ui.button(words).clicked() {
+            if ui.press(words).clicked() {
                 asked = Some(Asked::Presets(command.to_owned(), name.to_owned()));
                 ui.close();
             }
@@ -75,7 +76,7 @@ pub(super) fn preset_menu(app: &TomaApp, over: &egui::Response, name: &str, own:
         about(ui, tl!("Apply to Selected Clips"), "presets.apply");
         if let Some(path) = &source {
             ui.separator();
-            ui.label(format!("{} {path}", tl!("From preset file:")));
+            ui.note(format!("{} {path}", tl!("From preset file:")));
         }
         if own && source.is_none() {
             about(ui, tl!("Delete Preset"), "presets.delete");
@@ -199,7 +200,7 @@ pub fn save_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             }
             ui.horizontal(|ui| {
                 ui.label(tl!("Name:"));
-                let r = crate::widgets::accessible_name(ui.text_edit_singleline(&mut d.name), tl!("Name"));
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name)), tl!("Name"));
                 app.auto.add("savePreset.name", r.rect, "Name");
             });
             ui.add_space(4.0);
@@ -210,7 +211,7 @@ pub fn save_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 ("anchorOut", tl!("Anchor to Out Point")),
                 ("none", tl!("Without keyframes")),
             ] {
-                let r = ui.radio(d.keyframes == key, label);
+                let r = ui.mark(d.keyframes == key, label);
                 app.auto.add(&format!("savePreset.keyframes.{key}"), r.rect, label);
                 if r.clicked() {
                     d.keyframes = key.into();
@@ -218,11 +219,11 @@ pub fn save_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             }
             ui.add_space(4.0);
             ui.label(tl!("Description:"));
-            let r = crate::widgets::accessible_name(ui.text_edit_multiline(&mut d.description), tl!("Description"));
+            let r = crate::widgets::accessible_name(ui.add(crate::own::Field::lines(&mut d.description, 4)), tl!("Description"));
             app.auto.add("savePreset.description", r.rect, "Description");
             ui.add_space(6.0);
             crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 app.auto.add("savePreset.cancel", c.rect, "Cancel");
                 let o = ui.add_enabled(!d.name.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 app.auto.add("savePreset.ok", o.rect, "OK");

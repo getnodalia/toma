@@ -25,6 +25,7 @@
 //! `workingSpace` (+ `workingSpace.option.<id>`), `wideGamut`, `autoToneMap`; VR Properties:
 //! `vr.projection`, `vr.layout`, `vr.horizontal`, `vr.vertical`; `ok`, `cancel`.
 
+use crate::own::Controls as _;
 use serde_json::{Map, Value, json};
 use toma_color::WorkingSpace;
 use toma_project::{AudioChannels, SequenceSettings};
@@ -156,7 +157,7 @@ fn tracks(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, elems: &mut Elems) {
     for (id, label, n) in [("video", "Video:", &mut d.video_tracks), ("audio", "Audio:", &mut d.audio_tracks)] {
         ui.horizontal(|ui| {
             ui.label(t(label));
-            let r = ui.add(crate::widgets::number_drag(n).range(0..=256));
+            let r = ui.add(crate::own::Number::new(n).range(0..=256));
             elems.push((format!("sequenceSettings.tracks.{id}"), r.rect, n.to_string()));
             ui.label(tl!("tracks"));
         });
@@ -279,14 +280,7 @@ fn row<R>(ui: &mut egui::Ui, label_w: f32, label: &str, enabled: bool, add: impl
 /// A greyed-out list showing `value`, with the "not supported yet" hint (or `hint`).
 fn fixed_combo(ui: &mut egui::Ui, elems: &mut Elems, id: &str, value: &str, width: f32, hint: &str) {
     let r = ui
-        .add_enabled_ui(false, |ui| {
-            nodalia_ui::ComboBox::from_id_salt(("seq-settings-fixed", id))
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(t(value))
-                .width(width)
-                .show_ui(ui, |_| {})
-                .response
-        })
+        .add_enabled_ui(false, |ui| crate::own::Combo::new(("seq-settings-fixed", id)).selected_text(t(value)).width(width).show_ui(ui, |_| {}).response)
         .inner
         .on_disabled_hover_text(t(hint));
     elems.push((format!("sequenceSettings.{id}"), r.rect, value.to_string()));
@@ -294,7 +288,7 @@ fn fixed_combo(ui: &mut egui::Ui, elems: &mut Elems, id: &str, value: &str, widt
 
 /// A greyed-out read-only value (a number field in Premiere), with the hint.
 fn fixed_value(ui: &mut egui::Ui, elems: &mut Elems, id: &str, value: &str) {
-    let r = ui.add_enabled(false, egui::Button::new(value).min_size(egui::vec2(64.0, 0.0))).on_disabled_hover_text(t(NOT_YET));
+    let r = ui.add_enabled(false, crate::own::Button::new(value).min_size(egui::vec2(64.0, 0.0))).on_disabled_hover_text(t(NOT_YET));
     elems.push((format!("sequenceSettings.{id}"), r.rect, value.to_string()));
 }
 
@@ -329,33 +323,28 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
         // no row limit of our own: the list grows to egui's popup limit (`Spacing::default_area_size`,
         // 400 px), so every rate up to 119.88 shows without scrolling (the default 200 px stopped
         // before 29.97)
-        let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-timebase")
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(&shown)
-            .width(list_w)
-            .height(f32::INFINITY)
-            .show_ui(ui, |ui| {
-                for (num, den) in choices {
-                    let label = timebase_label(FrameRate { num, den });
-                    let o = ui.selectable_label((d.fps_num, d.fps_den) == (num, den), &label);
-                    // a new timebase starts on its usual timecode (drop-frame for the NTSC rates);
-                    // picking the current one again keeps the Display Format chosen for it
-                    if o.clicked() && (d.fps_num, d.fps_den) != (num, den) {
-                        d.fps_num = num;
-                        d.fps_den = den;
-                        d.drop_frame = FrameRate { num, den }.supports_drop_frame();
-                    }
-                    elems.push((format!("sequenceSettings.timebase.option.{num}/{den}"), o.rect, label));
+        let resp = crate::own::Combo::new("seq-settings-timebase").selected_text(&shown).width(list_w).height(f32::INFINITY).show_ui(ui, |ui| {
+            for (num, den) in choices {
+                let label = timebase_label(FrameRate { num, den });
+                let o = ui.choice((d.fps_num, d.fps_den) == (num, den), &label);
+                // a new timebase starts on its usual timecode (drop-frame for the NTSC rates);
+                // picking the current one again keeps the Display Format chosen for it
+                if o.clicked() && (d.fps_num, d.fps_den) != (num, den) {
+                    d.fps_num = num;
+                    d.fps_den = den;
+                    d.drop_frame = FrameRate { num, den }.supports_drop_frame();
                 }
-            });
+                elems.push((format!("sequenceSettings.timebase.option.{num}/{den}"), o.rect, label));
+            }
+        });
         elems.push(("sequenceSettings.timebase".into(), resp.response.rect, shown));
     });
     section(ui, "Video", |ui| {
         row(ui, label_w, "Frame Size:", true, |ui| {
-            let w = ui.add(crate::widgets::number_drag(&mut d.width).range(1..=toma_project::MAX_FRAME_SIDE).speed(1.0));
+            let w = ui.add(crate::own::Number::new(&mut d.width).range(1..=toma_project::MAX_FRAME_SIDE).speed(1.0));
             elems.push(("sequenceSettings.width".into(), w.rect, d.width.to_string()));
             ui.label(tl!("horizontal"));
-            let h = ui.add(crate::widgets::number_drag(&mut d.height).range(1..=toma_project::MAX_FRAME_SIDE).speed(1.0));
+            let h = ui.add(crate::own::Number::new(&mut d.height).range(1..=toma_project::MAX_FRAME_SIDE).speed(1.0));
             elems.push(("sequenceSettings.height".into(), h.rect, d.height.to_string()));
             ui.label(tl!("vertical"));
             // the display aspect: 1440 x 1080 with 4:3 pixels is 16:9
@@ -363,7 +352,7 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
             let ar = ui.label(&a);
             elems.push(("sequenceSettings.aspect".into(), ar.rect, a));
         });
-        let r = ui.checkbox(&mut d.scale_motion, tl!("Scale motion effects proportionally when changing frame size"));
+        let r = ui.check(&mut d.scale_motion, tl!("Scale motion effects proportionally when changing frame size"));
         elems.push(("sequenceSettings.scaleMotion".into(), r.rect, d.scale_motion.to_string()));
         row(ui, label_w, "Pixel Aspect Ratio:", false, |ui| fixed_combo(ui, elems, "par", &par_label(cur.par), list_w, NOT_YET));
         row(ui, label_w, "Fields:", false, |ui| fixed_combo(ui, elems, "fields", "No Fields (Progressive Scan)", list_w, NOT_YET));
@@ -374,44 +363,36 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
             let chosen = if r.supports_drop_frame() { if d.drop_frame { "df" } else { "ndf" } } else { "tc" };
             let shown =
                 if film { t(d.display.label()).to_string() } else { formats.iter().find(|(id, _)| *id == chosen).map(|(_, l)| l.clone()).unwrap_or_default() };
-            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-video-display")
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(&shown)
-                .width(list_w)
-                .show_ui(ui, |ui| {
-                    for (id, label) in &formats {
-                        let o = ui.selectable_label(!film && *id == chosen, label);
-                        if o.clicked() {
-                            d.drop_frame = *id == "df";
-                            d.display = TimeDisplay::Timecode;
-                        }
-                        elems.push((format!("sequenceSettings.videoDisplay.option.{id}"), o.rect, label.clone()));
+            let resp = crate::own::Combo::new("seq-settings-video-display").selected_text(&shown).width(list_w).show_ui(ui, |ui| {
+                for (id, label) in &formats {
+                    let o = ui.choice(!film && *id == chosen, label);
+                    if o.clicked() {
+                        d.drop_frame = *id == "df";
+                        d.display = TimeDisplay::Timecode;
                     }
-                    for display in [TimeDisplay::Feet16, TimeDisplay::Feet35, TimeDisplay::Frames] {
-                        let label = t(display.label()).to_string();
-                        let o = ui.selectable_label(d.display == display, &label);
-                        if o.clicked() {
-                            d.display = display;
-                        }
-                        elems.push((format!("sequenceSettings.videoDisplay.option.{}", display.id()), o.rect, label));
+                    elems.push((format!("sequenceSettings.videoDisplay.option.{id}"), o.rect, label.clone()));
+                }
+                for display in [TimeDisplay::Feet16, TimeDisplay::Feet35, TimeDisplay::Frames] {
+                    let label = t(display.label()).to_string();
+                    let o = ui.choice(d.display == display, &label);
+                    if o.clicked() {
+                        d.display = display;
                     }
-                });
+                    elems.push((format!("sequenceSettings.videoDisplay.option.{}", display.id()), o.rect, label));
+                }
+            });
             elems.push(("sequenceSettings.videoDisplay".into(), resp.response.rect, shown));
         });
     });
     section(ui, "Audio", |ui| {
         row(ui, label_w, "Channel Format:", true, |ui| {
             let shown = d.mix.clone();
-            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-mix")
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(t(&shown))
-                .width(120.0)
-                .show_ui(ui, |ui| {
-                    for m in MIXES {
-                        let o = ui.selectable_value(&mut d.mix, m.to_string(), t(m));
-                        elems.push((format!("sequenceSettings.channelFormat.option.{m}"), o.rect, m.to_string()));
-                    }
-                });
+            let resp = crate::own::Combo::new("seq-settings-mix").selected_text(t(&shown)).width(120.0).show_ui(ui, |ui| {
+                for m in MIXES {
+                    let o = ui.choose(&mut d.mix, m.to_string(), t(m));
+                    elems.push((format!("sequenceSettings.channelFormat.option.{m}"), o.rect, m.to_string()));
+                }
+            });
             elems.push(("sequenceSettings.channelFormat".into(), resp.response.rect, shown));
             ui.add_enabled(false, egui::Label::new(tl!("Number of Channels:")));
             let n = match d.mix.as_str() {
@@ -428,17 +409,13 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
                 rates.insert(0, d.sample_rate);
             }
             let shown = format!("{} Hz", d.sample_rate);
-            let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-sample-rate")
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(&shown)
-                .width(list_w)
-                .show_ui(ui, |ui| {
-                    for hz in rates {
-                        let label = format!("{hz} Hz");
-                        let o = ui.selectable_value(&mut d.sample_rate, hz, &label);
-                        elems.push((format!("sequenceSettings.sampleRate.option.{hz}"), o.rect, label));
-                    }
-                });
+            let resp = crate::own::Combo::new("seq-settings-sample-rate").selected_text(&shown).width(list_w).show_ui(ui, |ui| {
+                for hz in rates {
+                    let label = format!("{hz} Hz");
+                    let o = ui.choose(&mut d.sample_rate, hz, &label);
+                    elems.push((format!("sequenceSettings.sampleRate.option.{hz}"), o.rect, label));
+                }
+            });
             elems.push(("sequenceSettings.sampleRate".into(), resp.response.rect, shown));
         });
         let shown = if audio_samples { "Audio Samples" } else { "Milliseconds" };
@@ -447,23 +424,23 @@ fn general(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, cur: &SequenceSetti
     section(ui, "Video Previews", |ui| {
         row(ui, label_w, "Preview File Format:", false, |ui| {
             fixed_combo(ui, elems, "previewFormat", "QuickTime", list_w, NOT_YET);
-            ui.add_enabled(false, egui::Button::new(tl!("Configure…"))).on_disabled_hover_text(t(NOT_YET));
+            ui.add_enabled(false, crate::own::Button::new(tl!("Configure…"))).on_disabled_hover_text(t(NOT_YET));
         });
         row(ui, label_w, "Codec:", false, |ui| fixed_combo(ui, elems, "previewCodec", &cur.preview_codec, list_w, NOT_YET));
         row(ui, label_w, "Width:", false, |ui| fixed_value(ui, elems, "previewWidth", &d.width.to_string()));
         row(ui, label_w, "Height:", false, |ui| {
             fixed_value(ui, elems, "previewHeight", &d.height.to_string());
-            ui.add_enabled(false, egui::Button::new(tl!("Reset"))).on_disabled_hover_text(t(NOT_YET));
+            ui.add_enabled(false, crate::own::Button::new(tl!("Reset"))).on_disabled_hover_text(t(NOT_YET));
         });
         ui.horizontal(|ui| {
             let mut bit_depth = cur.max_bit_depth;
-            let r = ui.add_enabled(false, egui::Checkbox::new(&mut bit_depth, tl!("Maximum Bit Depth"))).on_disabled_hover_text(t(NOT_YET));
+            let r = ui.add_enabled(false, crate::own::Check::new(&mut bit_depth, tl!("Maximum Bit Depth"))).on_disabled_hover_text(t(NOT_YET));
             elems.push(("sequenceSettings.maxBitDepth".into(), r.rect, bit_depth.to_string()));
-            let r = ui.checkbox(&mut d.max_render_quality, tl!("Maximum Render Quality"));
+            let r = ui.check(&mut d.max_render_quality, tl!("Maximum Render Quality"));
             elems.push(("sequenceSettings.maxRenderQuality".into(), r.rect, d.max_render_quality.to_string()));
         });
         let mut linear = true;
-        let r = ui.add_enabled(false, egui::Checkbox::new(&mut linear, tl!("Composite in Linear Color"))).on_disabled_hover_text(t(LINEAR));
+        let r = ui.add_enabled(false, crate::own::Check::new(&mut linear, tl!("Composite in Linear Color"))).on_disabled_hover_text(t(LINEAR));
         elems.push(("sequenceSettings.linearColor".into(), r.rect, "true".into()));
     });
 }
@@ -473,22 +450,18 @@ fn color(ui: &mut egui::Ui, d: &mut SequenceSettingsDraft, elems: &mut Elems) {
     let label_w = ui.painter().layout_no_wrap(tl!("Working Color Space:").to_string(), font, egui::Color32::WHITE).size().x;
     row(ui, label_w, "Working Color Space:", true, |ui| {
         let shown = WorkingSpace::parse(&d.working_space).map_or(d.working_space.clone(), |w| t(w.label()).to_string());
-        let resp = nodalia_ui::ComboBox::from_id_salt("seq-settings-working-space")
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(&shown)
-            .width(220.0)
-            .show_ui(ui, |ui| {
-                for w in WorkingSpace::ALL {
-                    let o = ui.selectable_value(&mut d.working_space, w.id().to_string(), t(w.label()));
-                    elems.push((format!("sequenceSettings.workingSpace.option.{}", w.id()), o.rect, w.label().to_string()));
-                }
-            });
+        let resp = crate::own::Combo::new("seq-settings-working-space").selected_text(&shown).width(220.0).show_ui(ui, |ui| {
+            for w in WorkingSpace::ALL {
+                let o = ui.choose(&mut d.working_space, w.id().to_string(), t(w.label()));
+                elems.push((format!("sequenceSettings.workingSpace.option.{}", w.id()), o.rect, w.label().to_string()));
+            }
+        });
         elems.push(("sequenceSettings.workingSpace".into(), resp.response.rect, shown));
     });
     ui.add_space(4.0);
-    let r = ui.checkbox(&mut d.wide_gamut, tl!("Wide gamut color (composite in BT.2020)"));
+    let r = ui.check(&mut d.wide_gamut, tl!("Wide gamut color (composite in BT.2020)"));
     elems.push(("sequenceSettings.wideGamut".into(), r.rect, d.wide_gamut.to_string()));
-    let r = ui.checkbox(&mut d.auto_tone_map, tl!("Auto Tone Map Media (HDR and log into SDR)"));
+    let r = ui.check(&mut d.auto_tone_map, tl!("Auto Tone Map Media (HDR and log into SDR)"));
     elems.push(("sequenceSettings.autoToneMap".into(), r.rect, d.auto_tone_map.to_string()));
 }
 
@@ -546,7 +519,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             ui.set_width(620.0);
             ui.horizontal(|ui| {
                 for &(id, label) in tabs {
-                    let r = ui.selectable_label(d.tab == id, t(label));
+                    let r = ui.choice(d.tab == id, t(label));
                     if r.clicked() {
                         d.tab = id.to_string();
                     }
@@ -567,7 +540,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 if o.clicked() {
                     apply = true;
                 }
-                let c = ui.button(tl!("Cancel"));
+                let c = ui.press(tl!("Cancel"));
                 elems.push(("sequenceSettings.cancel".into(), c.rect, "Cancel".into()));
                 if c.clicked() {
                     keep = false;

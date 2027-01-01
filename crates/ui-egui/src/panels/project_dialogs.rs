@@ -3,6 +3,7 @@
 //! and Save Arrangement…. Drafts live in `UiState::project_panel.dialog` (serde, so agents fill
 //! them with `ui.set`); OK runs one engine command.
 
+use crate::own::Controls as _;
 use crate::widgets::CenteredDialog as _;
 use serde_json::{Value, json};
 
@@ -56,11 +57,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ProjectDialog::FreeformOptions { options } => {
                 egui::Grid::new("ff-options").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                     ui.label(tl!("Grid spacing:"));
-                    let r = ui.add(crate::widgets::number_drag(&mut options.grid).range(4.0..=200.0).suffix(" pt"));
+                    let r = ui.add(crate::own::Number::new(&mut options.grid).range(4.0..=200.0).suffix(" pt"));
                     push(app, "projectDialog.grid", &r, "Grid spacing");
                     ui.end_row();
                     ui.label(tl!("Default clip size:"));
-                    let r = ui.add(crate::widgets::number_drag(&mut options.card_size).range(48.0..=480.0).suffix(" pt"));
+                    let r = ui.add(crate::own::Number::new(&mut options.card_size).range(48.0..=480.0).suffix(" pt"));
                     push(app, "projectDialog.cardSize", &r, "Default clip size");
                     ui.end_row();
                 });
@@ -69,7 +70,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ("showNames", tl!("Show clip names"), &mut options.show_names),
                     ("showDurations", tl!("Show durations"), &mut options.show_durations),
                 ] {
-                    let r = ui.checkbox(v, label);
+                    let r = ui.check(v, label);
                     push(app, &format!("projectDialog.{id}"), &r, label);
                 }
                 if ok_cancel(app, ui, &mut close) {
@@ -120,7 +121,7 @@ fn ok_cancel(app: &mut TomaApp, ui: &mut egui::Ui, close: &mut bool) -> bool {
     ui.separator();
     let mut ok = false;
     crate::widgets::dialog_buttons(ui, |ui| {
-        let r = ui.button(tl!("Cancel"));
+        let r = ui.press(tl!("Cancel"));
         push(app, "projectDialog.cancel", &r, "Cancel");
         if r.clicked() {
             *close = true;
@@ -151,7 +152,7 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
                 for c in all.iter().filter(|c| f.is_empty() || c.to_ascii_lowercase().contains(&f)) {
                     let mut on = columns.contains(c);
                     let name_col = c == "Name";
-                    let r = ui.add_enabled(!name_col, egui::Checkbox::new(&mut on, crate::i18n::t(c)));
+                    let r = ui.add_enabled(!name_col, crate::own::Check::new(&mut on, crate::i18n::t(c)));
                     push(app, &format!("projectDialog.field.{c}"), &r, c);
                     if r.changed() {
                         if on {
@@ -163,7 +164,7 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
                 }
             });
             ui.horizontal(|ui| {
-                let r = ui.button(tl!("Add Property…"));
+                let r = ui.press(tl!("Add Property…"));
                 push(app, "projectDialog.addProperty", &r, "Add Property…");
                 if r.clicked() && !filter.trim().is_empty() && !columns.iter().any(|c| c.eq_ignore_ascii_case(filter.trim())) {
                     // a custom metadata field (typed in the search box)
@@ -180,9 +181,9 @@ fn metadata_display(app: &mut TomaApp, ui: &mut egui::Ui, columns: &mut Vec<Stri
                 let mut mv: Option<(usize, isize)> = None;
                 for (i, c) in columns.iter().enumerate() {
                     ui.horizontal(|ui| {
-                        let up = ui.add_enabled(i > 1, egui::Button::new("▲").small());
+                        let up = ui.add_enabled(i > 1, crate::own::Button::new("▲").small());
                         push(app, &format!("projectDialog.up.{c}"), &up, "Move up");
-                        let down = ui.add_enabled(i > 0 && i + 1 < columns.len(), egui::Button::new("▼").small());
+                        let down = ui.add_enabled(i > 0 && i + 1 < columns.len(), crate::own::Button::new("▼").small());
                         push(app, &format!("projectDialog.down.{c}"), &down, "Move down");
                         ui.label(crate::i18n::t(c));
                         if up.clicked() {
@@ -219,7 +220,7 @@ fn manage_presets(app: &mut TomaApp, ui: &mut egui::Ui, selected: &mut usize, na
                 Some(p) => format!("{}. {}", i + 1, p.name),
                 None => tlf!("{n}. (empty)", n = i + 1),
             };
-            let r = ui.selectable_label(*selected == i, label.clone());
+            let r = ui.choice(*selected == i, label.clone());
             push(app, &format!("projectDialog.preset.{}", i + 1), &r, &label);
             if r.clicked() {
                 *selected = i;
@@ -232,24 +233,24 @@ fn manage_presets(app: &mut TomaApp, ui: &mut egui::Ui, selected: &mut usize, na
         ui.label(tl!("Name:"));
         let r = crate::widgets::accessible_name(ui.add_enabled(filled, crate::widgets::text_line(name).desired_width(200.0)), "Name");
         push(app, "projectDialog.name", &r, "Name");
-        let b = ui.add_enabled(filled, egui::Button::new(tl!("Rename")));
+        let b = ui.add_enabled(filled, crate::own::Button::new(tl!("Rename")));
         push(app, "projectDialog.rename", &b, "Rename");
         if b.clicked() {
             *run = Some(("project.viewPreset.rename".into(), json!({"slot": *selected + 1, "name": name})));
         }
     });
     ui.horizontal(|ui| {
-        let b = ui.add_enabled(filled, egui::Button::new(tl!("Restore")));
+        let b = ui.add_enabled(filled, crate::own::Button::new(tl!("Restore")));
         push(app, "projectDialog.restore", &b, "Restore");
         if b.clicked() {
             *run = Some(("project.viewPreset.restore".into(), json!({"slot": *selected + 1})));
         }
-        let b = ui.add_enabled(filled, egui::Button::new(tl!("Delete")));
+        let b = ui.add_enabled(filled, crate::own::Button::new(tl!("Delete")));
         push(app, "projectDialog.delete", &b, "Delete");
         if b.clicked() {
             *run = Some(("project.viewPreset.delete".into(), json!({"slot": *selected + 1})));
         }
-        let b = ui.button(tl!("Overwrite with Current View"));
+        let b = ui.press(tl!("Overwrite with Current View"));
         push(app, "projectDialog.overwrite", &b, "Overwrite with Current View");
         if b.clicked() {
             *run = Some((
@@ -259,7 +260,7 @@ fn manage_presets(app: &mut TomaApp, ui: &mut egui::Ui, selected: &mut usize, na
         }
     });
     ui.separator();
-    let r = ui.button(tl!("Done"));
+    let r = ui.press(tl!("Done"));
     push(app, "projectDialog.ok", &r, "Done");
     if r.clicked() {
         *close = true;

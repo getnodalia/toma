@@ -7,6 +7,7 @@ use super::{
     Tick, Tokens, TomaApp, Tool, TrackId, TrackItem, TrackKind, Value, edge_geometry, grab_at, hit, hit_secondary, json, marker_at, marker_under_pointer, pos2,
     selection_trim_kind, vec2,
 };
+use crate::own::Controls as _;
 
 pub(super) fn preview_drag(app: &TomaApp, seq: &Sequence, out: &mut HashMap<ClipId, (Tick, Tick, Option<TrackId>)>, edited: &mut HashMap<ClipId, TrackItem>) {
     // the item as the edge move leaves it, and its place in the preview
@@ -1370,7 +1371,7 @@ pub(super) fn interact(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence, lay
                 for &(label, cmd) in *group {
                     if cmd == "edit.label" {
                         ui.add_enabled_ui(!picked.is_empty(), |ui| {
-                            let menu = ui.menu_button(crate::i18n::t(label), |ui| {
+                            let menu = ui.menu(crate::i18n::t(label), |ui| {
                                 // the user's label names and colours, as in Edit ▸ Label (#786)
                                 let labels = app.session.prefs.labels.clone();
                                 for l in toma_project::Label::ALL {
@@ -1398,7 +1399,7 @@ pub(super) fn interact(app: &mut TomaApp, ui: &mut egui::Ui, seq: &Sequence, lay
                         "clip.link" if linked => tl!("Unlink"),
                         _ => crate::i18n::t(label),
                     };
-                    let r = ui.add_enabled(!sel.is_empty() && app.session.is_enabled(cmd), egui::Button::new(label));
+                    let r = ui.add_enabled(!sel.is_empty() && app.session.is_enabled(cmd), crate::own::Button::new(label));
                     app.auto.add(&format!("timeline.clipMenu.{cmd}"), r.rect, label);
                     if r.clicked() {
                         match crate::menus::invoke(app, &ctx, cmd, json!({})) {

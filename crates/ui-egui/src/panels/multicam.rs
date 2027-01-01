@@ -20,6 +20,7 @@
 //!   `mcam.marker`, `mcam.offset`, `mcam.audio.<camera1|all|switch>`,
 //!   `mcam.cameraNames.<clip|track|metadata>`, `mcam.processedBin`, `mcam.ok`, `mcam.cancel`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, RichText, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::ItemId;
@@ -134,14 +135,14 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 ui.label(RichText::new(tl!("Synchronize Point")).strong());
                 for (m, label) in methods() {
                     ui.horizontal(|ui| {
-                        let r = ui.radio(d.method == m, label);
+                        let r = ui.mark(d.method == m, label);
                         push(&mut elems, format!("{pre}.method.{m}"), &r, label);
                         if r.clicked() {
                             d.method = m.into();
                         }
                         match m {
                             "timecode" => {
-                                let r = ui.add_enabled(d.method == "timecode", egui::Checkbox::new(&mut d.ignore_hours, tl!("Ignore Hours")));
+                                let r = ui.add_enabled(d.method == "timecode", crate::own::Check::new(&mut d.ignore_hours, tl!("Ignore Hours")));
                                 push(&mut elems, format!("{pre}.ignoreHours"), &r, "Ignore Hours");
                             }
                             "marker" => {
@@ -160,7 +161,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 ui.horizontal(|ui| {
                     ui.label(if pre == "merge" { tl!("Offset Audio by:") } else { tl!("Offset:") });
-                    let r = ui.add(crate::widgets::number_drag(&mut d.offset).range(-100_000..=100_000).suffix(tl!(" frames")));
+                    let r = ui.add(crate::own::Number::new(&mut d.offset).range(-100_000..=100_000).suffix(tl!(" frames")));
                     push(&mut elems, format!("{pre}.offset"), &r, "offset");
                 });
             });
@@ -176,7 +177,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                     });
                 }
                 "merge" => {
-                    let r = ui.checkbox(&mut d.remove_video_audio, tl!("Remove Audio from AV Clip"));
+                    let r = ui.check(&mut d.remove_video_audio, tl!("Remove Audio from AV Clip"));
                     push(&mut elems, "merge.removeVideoAudio", &r, "Remove Audio from AV Clip");
                 }
                 _ => {
@@ -185,7 +186,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                         ui.label(RichText::new(tl!("Audio")).strong());
                         ui.horizontal(|ui| {
                             for (a, label) in [("camera1", tl!("Camera 1")), ("all", tl!("All Cameras")), ("switch", tl!("Switch Audio"))] {
-                                let r = ui.radio(d.audio == a, label);
+                                let r = ui.mark(d.audio == a, label);
                                 push(&mut elems, format!("mcam.audio.{a}"), &r, label);
                                 if r.clicked() {
                                     d.audio = a.into();
@@ -195,7 +196,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                         ui.label(RichText::new(tl!("Camera Names")).strong());
                         ui.horizontal(|ui| {
                             for (a, label) in [("clip", tl!("Clip Names")), ("track", tl!("Enumerate Cameras")), ("metadata", tl!("Camera Angle Metadata"))] {
-                                let r = ui.radio(d.camera_names == a, label);
+                                let r = ui.mark(d.camera_names == a, label);
                                 push(&mut elems, format!("mcam.cameraNames.{a}"), &r, label);
                                 if r.clicked() {
                                     d.camera_names = a.into();
@@ -203,7 +204,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                             }
                         });
                     });
-                    let r = ui.checkbox(&mut d.processed_bin, tl!("Move source clips to Processed Clips bin"));
+                    let r = ui.check(&mut d.processed_bin, tl!("Move source clips to Processed Clips bin"));
                     push(&mut elems, "mcam.processedBin", &r, "Move source clips to Processed Clips bin");
                 }
             }
@@ -212,7 +213,7 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             }
             ui.add_space(6.0);
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
                 if r.clicked() {
                     action = Some("cancel");
@@ -481,7 +482,7 @@ pub fn show_edit_cameras(app: &mut TomaApp, ctx: &egui::Context) {
             egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
                 for a in 0..d.names.len() {
                     ui.horizontal(|ui| {
-                        let r = ui.checkbox(&mut d.enabled[a], "");
+                        let r = ui.check(&mut d.enabled[a], "");
                         push(&mut elems, format!("editCameras.enabled.{a}"), &r, "Enabled");
                         let (tr, _) = ui.allocate_exact_size(vec2(thumb_w, th), Sense::hover());
                         ui.painter().rect_filled(tr, 2.0, tokens.monitor_bg);
@@ -506,7 +507,7 @@ pub fn show_edit_cameras(app: &mut TomaApp, ctx: &egui::Context) {
             });
             ui.add_space(6.0);
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 push(&mut elems, "editCameras.cancel", &r, "Cancel");
                 if r.clicked() {
                     action = Some("cancel");

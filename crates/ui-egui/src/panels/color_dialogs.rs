@@ -4,6 +4,7 @@
 //! `colorDialog.working.<id>`, `colorDialog.wideGamut`, `colorDialog.autoToneMap`,
 //! `colorDialog.ok`, `colorDialog.cancel`.
 
+use crate::own::Controls as _;
 use serde_json::{Value, json};
 use toma_color::{ColorSpace, WorkingSpace};
 
@@ -39,7 +40,7 @@ pub fn open_sequence(app: &mut TomaApp) {
 }
 
 fn radio(app: &mut TomaApp, ui: &mut egui::Ui, id: &str, selected: bool, label: &str) -> bool {
-    let r = ui.radio(selected, label);
+    let r = ui.mark(selected, label);
     app.auto.add(id, r.rect, label);
     r.clicked()
 }
@@ -48,7 +49,7 @@ fn buttons(app: &mut TomaApp, ui: &mut egui::Ui) -> (bool, bool) {
     let mut out = (false, false);
     ui.add_space(6.0);
     crate::widgets::dialog_buttons(ui, |ui| {
-        let c = ui.button(tl!("Cancel"));
+        let c = ui.press(tl!("Cancel"));
         app.auto.add("colorDialog.cancel", c.rect, "Cancel");
         let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
         app.auto.add("colorDialog.ok", o.rect, "OK");
@@ -125,9 +126,9 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                         }
                     }
                     ui.add_space(4.0);
-                    let r = ui.checkbox(wide_gamut, tl!("Wide gamut color (composite in BT.2020)"));
+                    let r = ui.check(wide_gamut, tl!("Wide gamut color (composite in BT.2020)"));
                     app.auto.add("colorDialog.wideGamut", r.rect, "Wide gamut");
-                    let r = ui.checkbox(auto_tone_map, tl!("Auto tone map media (HDR and log into SDR)"));
+                    let r = ui.check(auto_tone_map, tl!("Auto tone map media (HDR and log into SDR)"));
                     app.auto.add("colorDialog.autoToneMap", r.rect, "Auto tone map");
                     let (ok, cancel) = buttons(app, ui);
                     if ok {

@@ -91,7 +91,7 @@ fn sources(app: &mut TomaApp, ui: &mut egui::Ui) {
         for (cmd, label) in
             [("file.import", tl!("Browse files…")), ("file.importDemoFootage", tl!("Demo footage")), ("file.newBarsAndTone", tl!("Bars and Tone"))]
         {
-            let resp = ui.add(egui::Button::new(egui::RichText::new(label).size(12.5)).fill(t.panel_bg).corner_radius(16).min_size(vec2(0.0, 32.0)));
+            let resp = ui.add(crate::own::Button::new(egui::RichText::new(label).size(12.5)).fill(t.panel_bg).corner_radius(16.0).min_size(vec2(0.0, 32.0)));
             app.auto.add(&format!("import.{cmd}"), resp.rect, label);
             if resp.clicked() {
                 run(app, &ctx, cmd);

@@ -5,6 +5,7 @@
 //! Automation ids: `recovery.item.<n>`, `recovery.recover`, `recovery.discard`, `recovery.later`;
 //! `revert.yes`, `revert.no`; `overwrite.replace`, `overwrite.cancel`.
 
+use crate::own::Controls as _;
 use egui::{Color32, CornerRadius, Frame, Margin, RichText, Stroke, Ui, vec2};
 use serde_json::json;
 
@@ -24,11 +25,8 @@ pub(crate) fn modal_frame(t: &Tokens) -> Frame {
 pub(crate) fn button(app: &mut TomaApp, ui: &mut Ui, id: &str, label: &str, primary: bool) -> bool {
     let t = app.tokens;
     let text = RichText::new(label).size(13.0).color(if primary { Color32::WHITE } else { t.text });
-    let b = egui::Button::new(text)
-        .min_size(vec2(88.0, 30.0))
-        .corner_radius(CornerRadius::same(15))
-        .fill(if primary { t.accent } else { Color32::TRANSPARENT })
-        .stroke(if primary { Stroke::NONE } else { Stroke::new(1.5, t.text_faint) });
+    let b = crate::own::Button::new(text).min_size(vec2(88.0, 30.0)).corner_radius(15.0);
+    let b = if primary { b.fill(t.accent) } else { b };
     let r = ui.add(b).on_hover_cursor(egui::CursorIcon::PointingHand);
     app.auto.add(id, r.rect, label);
     r.clicked()
@@ -71,7 +69,7 @@ pub fn show_recovery(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 ui.label(RichText::new(tlf!("{n} sessions have unsaved changes:", n = items.len())).size(12.0).color(t.text_dim));
                 for (i, it) in items.iter().enumerate() {
                     let label = format!("{} — {}", it["projectName"].as_str().unwrap_or(tl!("Untitled")), it["savedAt"].as_str().unwrap_or(""));
-                    let r = ui.radio(choice == i, RichText::new(&label).size(12.5));
+                    let r = ui.mark(choice == i, RichText::new(&label).size(12.5));
                     app.auto.add(&format!("recovery.item.{i}"), r.rect, &label);
                     if r.clicked() {
                         choice = i;

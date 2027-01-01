@@ -13,6 +13,7 @@
 //! solo, bypass…), `fxEditor.<fx>.param.<param>` (sliders), `fxEditor.<fx>.xo1…3` (crossover
 //! handles), `fxEditor.<fx>.reset`, `fxEditor.<fx>.close`.
 
+use crate::own::Controls as _;
 use std::collections::HashMap;
 
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
@@ -209,7 +210,7 @@ impl Ed<'_> {
     /// A toggle button for a Bool parameter.
     fn toggle(&mut self, ui: &mut egui::Ui, pid: &str, label: &str) {
         let on = self.on(pid);
-        let r = ui.selectable_label(on, label);
+        let r = ui.choice(on, label);
         self.auto(format!("fxEditor.{}.toggle.{pid}", self.fx), r.rect, label);
         if r.clicked() {
             self.commit(pid, if on { 0.0 } else { 1.0 });
@@ -259,7 +260,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 ui.separator();
                 ui.horizontal(|ui| {
-                    let r = ui.button(tl!("Close"));
+                    let r = ui.press(tl!("Close"));
                     ed.auto(format!("fxEditor.{}.close", ed.fx), r.rect, "Close");
                     if r.clicked() {
                         closed = true;
@@ -467,7 +468,7 @@ fn graphic(ui: &mut egui::Ui, ed: &mut Ed) {
     }
     ui.horizontal(|ui| {
         ed.slider(ui, "gain", tl!("Master Gain"), false);
-        let r = ui.button(tl!("Reset"));
+        let r = ui.press(tl!("Reset"));
         ed.auto(format!("fxEditor.{}.reset", ed.fx), r.rect, "Reset");
         if r.clicked() {
             for i in 0..n {
@@ -587,18 +588,15 @@ fn generic(ui: &mut egui::Ui, ed: &mut Ed) {
                 let shown = opts.get(cur).map_or("", |o| crate::i18n::t(o));
                 let mut pick = None;
                 ui.horizontal(|ui| {
-                    let r = nodalia_ui::ComboBox::from_id_salt(("fx-choice", ed.target.clone(), pd.id))
-                        .icon(crate::widgets::combo_chevron)
-                        .selected_text(shown)
-                        .show_ui(ui, |ui| {
-                            for (i, o) in opts.iter().enumerate() {
-                                let b = ui.selectable_label(i == cur, crate::i18n::t(o));
-                                ed.auto(format!("fxEditor.{}.choice.{}.{i}", ed.fx, pd.id), b.rect, o);
-                                if b.clicked() && i != cur {
-                                    pick = Some(i);
-                                }
+                    let r = crate::own::Combo::new(("fx-choice", ed.target.clone(), pd.id)).selected_text(shown).show_ui(ui, |ui| {
+                        for (i, o) in opts.iter().enumerate() {
+                            let b = ui.choice(i == cur, crate::i18n::t(o));
+                            ed.auto(format!("fxEditor.{}.choice.{}.{i}", ed.fx, pd.id), b.rect, o);
+                            if b.clicked() && i != cur {
+                                pick = Some(i);
                             }
-                        });
+                        }
+                    });
                     ui.label(label);
                     ed.auto(format!("fxEditor.{}.choice.{}", ed.fx, pd.id), r.response.rect, label);
                 });

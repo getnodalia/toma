@@ -1,5 +1,6 @@
 //! Smaller panels: History, Markers, Info (the Media Browser is `panels::media_browser`).
 
+use crate::own::Controls as _;
 use std::rc::Rc;
 
 use egui::{Align2, Color32, Rect, Sense, pos2, vec2};
@@ -143,7 +144,7 @@ pub fn history_panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     let mut close = false;
     for (id, label, command) in [("deleteRedoable", tl!("Delete Redoable Actions"), "history.deleteRedoable"), ("clear", tl!("Clear History"), "history.clear")]
     {
-        let r = ui.add_enabled(app.session.is_enabled(command), egui::Button::new(label));
+        let r = ui.add_enabled(app.session.is_enabled(command), crate::own::Button::new(label));
         app.auto.add_response(&format!("panel.menu.History.{id}"), &r, label);
         if r.clicked() {
             if let Err(e) = crate::menus::invoke(app, &ctx, command, serde_json::json!({})) {
@@ -190,7 +191,7 @@ pub fn history_dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             }
             ui.label(tl!("Delete the dimmed actions after the current state? They cannot be redone."));
             crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 app.auto.add("history.deleteRedoable.cancel", r.rect, "Cancel");
                 close |= r.clicked();
                 let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
@@ -226,10 +227,10 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
         p
     };
     let label = crate::i18n::t("Label");
-    let menu = ui.menu_button(label, |ui| {
+    let menu = ui.menu(label, |ui| {
         for color in toma_project::Label::ALL {
             let name = crate::i18n::t(color.name());
-            let r = ui.selectable_label(marker.custom_color.is_none() && color == marker.color, name);
+            let r = ui.choice(marker.custom_color.is_none() && color == marker.color, name);
             app.auto.add_response(&format!("{prefix}.color.{}", color.name()), &r, name);
             if r.clicked() {
                 if let Err(error) = app.session.execute("markers.edit", params(color.name())) {
@@ -249,7 +250,7 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
                         let (rect, swatch) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::click());
                         ui.painter().rect_filled(rect, 2.0, Color32::from_rgb(r, g, b));
                         ui.painter().rect_stroke(rect, 2.0, egui::Stroke::new(1.0, ui.visuals().text_color()), egui::StrokeKind::Inside);
-                        swatch.union(ui.selectable_label(marker.custom_color == Some(*color), super::custom_colors::name(app, *color)))
+                        swatch.union(ui.choice(marker.custom_color == Some(*color), super::custom_colors::name(app, *color)))
                     })
                     .inner;
                 app.auto.add_response(&format!("{prefix}.custom.{hex}"), &response, &hex);
@@ -261,7 +262,7 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
                 }
             }
         });
-        let response = ui.button(tl!("Custom Color…"));
+        let response = ui.press(tl!("Custom Color…"));
         app.auto.add_response(&format!("{prefix}.customColor"), &response, tl!("Custom Color"));
         if response.clicked() {
             super::marker_properties::open_owned(app, marker, owner);
@@ -274,13 +275,13 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
         }
     });
     app.auto.add_response(&format!("{prefix}.label"), &menu.response, label);
-    let response = ui.button(tl!("Edit Marker…"));
+    let response = ui.press(tl!("Edit Marker…"));
     app.auto.add_response(&format!("{prefix}.properties"), &response, tl!("Edit Marker"));
     if response.clicked() {
         super::marker_properties::open_owned(app, marker, owner);
         ui.close();
     }
-    let response = ui.button(tl!("Delete Marker"));
+    let response = ui.press(tl!("Delete Marker"));
     app.auto.add_response(&format!("{prefix}.delete"), &response, tl!("Delete Marker"));
     if response.clicked() {
         let mut p = owner.params();

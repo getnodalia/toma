@@ -12,6 +12,7 @@
 //! `shortcuts.cell.<command>` (click = record), `shortcuts.add.<command>`, `shortcuts.assignKey`,
 //! `shortcuts.undo`, `shortcuts.redo`, `shortcuts.clear`, `shortcuts.cancel`, `shortcuts.ok`.
 
+use crate::own::Controls as _;
 use egui::text::LayoutJob;
 use egui::{Align2, Color32, CornerRadius, FontId, Rect, RichText, Sense, Stroke, StrokeKind, TextFormat, pos2, vec2};
 use serde::Serialize;
@@ -216,7 +217,7 @@ fn keyboard_height(size: egui::Vec2) -> f32 {
 }
 
 fn small_button(app: &mut TomaApp, ui: &mut egui::Ui, id: &str, label: &str, enabled: bool) -> bool {
-    let r = ui.add_enabled(enabled, egui::Button::new(RichText::new(label).size(12.5)).min_size(vec2(0.0, 24.0)));
+    let r = ui.add_enabled(enabled, crate::own::Button::new(RichText::new(label).size(12.5)).min_size(vec2(0.0, 24.0)));
     app.auto.add(id, r.rect, label);
     r.clicked()
 }
@@ -230,17 +231,16 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Preset:")).size(13.0).color(t.text_dim));
         let shown = if modified { tlf!("{active} (modified)", active) } else { active.clone() };
-        let r =
-            nodalia_ui::ComboBox::from_id_salt("shortcuts-preset").icon(crate::widgets::combo_chevron).width(280.0).selected_text(shown).show_ui(ui, |ui| {
-                for name in builtin.iter().chain(custom.iter()) {
-                    let r = ui.selectable_label(*name == active && !modified, name);
-                    app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
-                    if r.clicked() {
-                        exec(app, "shortcuts.loadPreset", json!({"name": name}));
-                        app.shortcut_editor.message = tlf!("Loaded “{name}”", name);
-                    }
+        let r = crate::own::Combo::new("shortcuts-preset").width(280.0).selected_text(shown).show_ui(ui, |ui| {
+            for name in builtin.iter().chain(custom.iter()) {
+                let r = ui.choice(*name == active && !modified, name);
+                app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
+                if r.clicked() {
+                    exec(app, "shortcuts.loadPreset", json!({"name": name}));
+                    app.shortcut_editor.message = tlf!("Loaded “{name}”", name);
                 }
-            });
+            }
+        });
         app.auto.add("shortcuts.preset", r.response.rect, "Preset");
         ui.add_space(8.0);
         if small_button(app, ui, "shortcuts.saveAs", tl!("Save As…"), true) {
@@ -300,14 +300,13 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Commands:")).size(13.0).color(t.text_dim));
         let cur = app.shortcut_editor.context.clone();
-        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-context")
-            .icon(crate::widgets::combo_chevron)
+        let r = crate::own::Combo::new("shortcuts-context")
             .width(280.0)
             .selected_text(crate::i18n::t(if cur.is_empty() { APPLICATION } else { &cur }))
             .show_ui(ui, |ui| {
                 for c in std::iter::once(APPLICATION).chain(PANELS.iter().copied()) {
                     let label = if c == APPLICATION { crate::i18n::t(c).to_string() } else { tlf!("{panel} Panel", panel = crate::i18n::t(c)) };
-                    let r = ui.selectable_label(cur == c, label);
+                    let r = ui.choice(cur == c, label);
                     app.auto.add(&format!("shortcuts.context.{c}"), r.rect, c);
                     if r.clicked() {
                         app.shortcut_editor.context = c.to_string();
@@ -988,7 +987,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) -> Option<bool> {
             if ok.clicked() {
                 close = Some(true);
             }
-            let cancel = ui.add(egui::Button::new(RichText::new(tl!("Cancel")).size(13.0)).min_size(vec2(72.0, 28.0)).corner_radius(14.0));
+            let cancel = ui.add(crate::own::Button::new(RichText::new(tl!("Cancel")).size(13.0)).min_size(vec2(72.0, 28.0)).corner_radius(14.0));
             app.auto.add("shortcuts.cancel", cancel.rect, "Cancel");
             if cancel.clicked() {
                 close = Some(false);

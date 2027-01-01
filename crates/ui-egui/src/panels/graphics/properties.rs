@@ -1,4 +1,5 @@
 use super::*;
+use crate::own::Controls as _;
 use toma_project::graphic_design::{CharStyle, char_style_at, range_styles};
 
 // ---------------------------------------------------------------------------------------------
@@ -256,7 +257,7 @@ impl Ctx<'_> {
     }
     fn check(&mut self, vui: &mut egui::Ui, id: &str, label: &str) -> bool {
         let mut b = self.value(id).as_bool().unwrap_or(false);
-        let r = vui.checkbox(&mut b, label);
+        let r = vui.check(&mut b, label);
         self.auto(id, r.rect, label);
         if r.changed() {
             self.set(id, json!(b));
@@ -283,13 +284,12 @@ impl Ctx<'_> {
             _ => 0,
         };
         let mut sel = cur;
-        let r = nodalia_ui::ComboBox::from_id_salt(("gfxc", self.clip.0, self.layer, id))
-            .icon(crate::widgets::combo_chevron)
+        let r = crate::own::Combo::new(("gfxc", self.clip.0, self.layer, id))
             .selected_text(opts.get(cur).map_or("", |o| crate::i18n::t(o)))
             .width(width)
             .show_ui(vui, |ui| {
                 for (i, o) in opts.iter().enumerate() {
-                    ui.selectable_value(&mut sel, i, crate::i18n::t(o));
+                    ui.choose(&mut sel, i, crate::i18n::t(o));
                 }
             });
         let response = crate::widgets::accessible_name(r.response, label);
@@ -565,7 +565,7 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let Some((clip, it)) = selected_graphic(app) else {
         crate::dock::placeholder(ui, rect, &t, tl!("Select a graphic clip, or use the Type tool (T) on the Program monitor"));
         let br = Rect::from_center_size(rect.center() + vec2(0.0, 30.0), vec2(150.0, 26.0));
-        let resp = ui.put(br, egui::Button::new(tl!("Create new graphic")));
+        let resp = ui.put(br, crate::own::Button::new(tl!("Create new graphic")));
         app.auto.add("graphics.createNew", br, "Create new graphic");
         if resp.clicked()
             && let Err(e) = app.session.execute("graphics.newText", json!({"text": "New Text"}))
@@ -662,7 +662,7 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             ui.horizontal(|ui| {
                 ui.add_space(14.0);
                 let r = crate::widgets::accessible_name(
-                    ui.add(egui::TextEdit::multiline(&mut s).desired_rows(2).desired_width(ui.available_width() - 8.0).font(Tokens::ui(12.0))),
+                    ui.add(crate::own::Field::lines(&mut s, 2).desired_width(ui.available_width() - 8.0).font(Tokens::ui(12.0))),
                     "Source Text",
                 );
                 cx.autos.push(("graphics.sourceText".into(), r.rect, "Source Text".into()));
@@ -680,43 +680,34 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             };
             let fams = toma_text::picker_families();
             let (_, mut vui) = cx.row(ui, tl!("Font"));
-            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-font", clip.0, l))
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(&family)
-                .width(170.0)
-                .height(400.0)
-                .show_ui(&mut vui, |ui| {
-                    for (f, _) in &fams {
-                        if ui.selectable_label(*f == family, f).clicked() {
-                            cx.set("font", json!(f));
-                        }
+            let r = crate::own::Combo::new(("gfx-font", clip.0, l)).selected_text(&family).width(170.0).height(400.0).show_ui(&mut vui, |ui| {
+                for (f, _) in &fams {
+                    if ui.choice(*f == family, f).clicked() {
+                        cx.set("font", json!(f));
                     }
-                });
+                }
+            });
             let response = crate::widgets::accessible_name(r.response, "Font");
             cx.auto("font", response.rect, "Font");
             let styles: Vec<String> = fams.iter().find(|(f, _)| f.eq_ignore_ascii_case(&family)).map(|(_, s)| s.clone()).unwrap_or_default();
             let (_, mut vui) = cx.row(ui, tl!("Font Style"));
-            let r = nodalia_ui::ComboBox::from_id_salt(("gfx-style", clip.0, l))
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(&style)
-                .width(170.0)
-                .show_ui(&mut vui, |ui| {
-                    for st in styles.iter().map(String::as_str).chain(["Bold", "Italic", "Bold Italic"]).filter({
-                        let mut seen = Vec::new();
-                        move |x: &&str| {
-                            if seen.contains(x) {
-                                false
-                            } else {
-                                seen.push(*x);
-                                true
-                            }
-                        }
-                    }) {
-                        if ui.selectable_label(st == style, st).clicked() {
-                            cx.set("font_style", json!(st));
+            let r = crate::own::Combo::new(("gfx-style", clip.0, l)).selected_text(&style).width(170.0).show_ui(&mut vui, |ui| {
+                for st in styles.iter().map(String::as_str).chain(["Bold", "Italic", "Bold Italic"]).filter({
+                    let mut seen = Vec::new();
+                    move |x: &&str| {
+                        if seen.contains(x) {
+                            false
+                        } else {
+                            seen.push(*x);
+                            true
                         }
                     }
-                });
+                }) {
+                    if ui.choice(st == style, st).clicked() {
+                        cx.set("font_style", json!(st));
+                    }
+                }
+            });
             let response = crate::widgets::accessible_name(r.response, "Font Style");
             cx.auto("font_style", response.rect, "Font Style");
             cx.number(ui, tl!("Font Size"), NumberField { id: "size", speed: 0.5, range: (1.0, 2000.0), decimals: 0, unit: "" });
@@ -740,7 +731,7 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let vertical = pv(e, "vertical", mt).as_bool().unwrap_or(false);
             let (_, mut vui) = cx.row(ui, tl!("Orientation"));
             let mut value = vertical;
-            let response = vui.checkbox(&mut value, tl!("Vertical Text"));
+            let response = vui.check(&mut value, tl!("Vertical Text"));
             cx.auto("vertical", response.rect, "Vertical Text");
             if response.changed() {
                 cx.set("vertical", json!(value));
@@ -883,27 +874,24 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
             close = true;
         }
         ui.label(tl!("Text Layer Type"));
-        let r = nodalia_ui::ComboBox::from_id_salt("gfx-text-type").icon(crate::widgets::combo_chevron).selected_text(name(d.paragraph)).width(190.0).show_ui(
-            ui,
-            |ui| {
-                for paragraph in [false, true] {
-                    // vertical text has no box to wrap in
-                    let r = ui.add_enabled_ui(!(paragraph && d.vertical), |ui| ui.selectable_label(d.paragraph == paragraph, name(paragraph))).inner;
-                    elems.push((format!("graphics.textProperties.type.{}", if paragraph { "paragraph" } else { "point" }), r.rect, name(paragraph)));
-                    if r.clicked() {
-                        d.paragraph = paragraph;
-                    }
+        let r = crate::own::Combo::new("gfx-text-type").selected_text(name(d.paragraph)).width(190.0).show_ui(ui, |ui| {
+            for paragraph in [false, true] {
+                // vertical text has no box to wrap in
+                let r = ui.add_enabled_ui(!(paragraph && d.vertical), |ui| ui.choice(d.paragraph == paragraph, name(paragraph))).inner;
+                elems.push((format!("graphics.textProperties.type.{}", if paragraph { "paragraph" } else { "point" }), r.rect, name(paragraph)));
+                if r.clicked() {
+                    d.paragraph = paragraph;
                 }
-            },
-        );
+            }
+        });
         elems.push(("graphics.textProperties.type".into(), r.response.rect, "Text Layer Type"));
         ui.add_space(6.0);
         ui.label(tl!("Text Styling"));
-        let r = ui.checkbox(&mut d.ligatures, tl!("Ligatures"));
+        let r = ui.check(&mut d.ligatures, tl!("Ligatures"));
         elems.push(("graphics.textProperties.ligatures".into(), r.rect, "Ligatures"));
         ui.add_space(6.0);
         crate::widgets::dialog_buttons(ui, |ui| {
-            let r = ui.button(tl!("Cancel"));
+            let r = ui.press(tl!("Cancel"));
             elems.push(("graphics.textProperties.cancel".into(), r.rect, "Cancel"));
             close |= r.clicked();
             let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
