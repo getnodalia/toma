@@ -144,6 +144,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     // one bar per channel of the Mix (2, or 6 for a 5.1 Mix)
     let nch = app.session.active_sequence().map(|q| toma_render::mixer::width_of(q.settings.audio_master)).unwrap_or(2);
     let names = toma_audio_dsp::channels::Layout::from_channels(nch).names();
+    // Bars much wider than this say no more: in a wide panel they stand in its middle.
+    let rect = Rect::from_center_size(rect.center(), vec2(rect.width().min((names.len() as f32 * 40.0 + 60.0).max(150.0)), rect.height()));
     // Each bar in its own well, scale 0 … −57 dB in 3 dB steps on the right, "dB" at the foot.
     // Loudness readout (BS.1770 / EBU R128) under the bars.
     let parts = parts(rect, names, |text, font| ui.painter().layout_no_wrap(text.to_string(), font, t.text).size());

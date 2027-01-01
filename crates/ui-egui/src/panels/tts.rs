@@ -276,7 +276,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         auto.add("tts.language", visible(ui, cb.response.rect), "Language");
         ui.add_space(10.0);
         label(ui, &t, tl!("Voice"));
-        let voice_name = voices.iter().find(|v| v.id == d.voice).map_or(d.voice.as_str(), |v| v.name);
+        let voice_name = voices.iter().find(|v| v.id == d.voice).map(named).unwrap_or(&d.voice);
         let cb = crate::own::Combo::new("tts-voice").selected_text(voice_name).width(w).show_ui(ui, |ui| {
             for (engine, heading) in [("neural", tl!("Natural voices")), ("basic", tl!("Basic voices (built in)"))] {
                 if engine == "neural" && !available {
@@ -284,7 +284,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
                 ui.label(egui::RichText::new(heading).color(t.text_faint).size(11.0));
                 for v in voices.iter().filter(|v| v.language == d.language && v.engine == engine) {
-                    let label = if v.engine == "neural" && !v.installed { tlf!("{name} (download)", name = v.name) } else { v.name.to_string() };
+                    let label = if v.engine == "neural" && !v.installed { tlf!("{name} (download)", name = v.name) } else { named(v).to_string() };
                     let r = ui.choice(d.voice == v.id, label).on_hover_text(v.description);
                     if r.clicked() {
                         d.voice = v.id.to_string();
@@ -381,7 +381,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let s = slider.show(ui, egui::Id::unique("tts-pace"), &mut d.pace, &t).response;
             auto.add("tts.pace", visible(ui, s.rect), "Pace");
             let (r, _) = ui.allocate_exact_size(vec2(w - 56.0, 14.0), Sense::hover());
-            for (x, l) in [(0.0, "0.5×"), (1.0 / 3.0, "1×"), (1.0, "2×")] {
+            for (x, l) in [(0.0, crate::widgets::regional(ui.ctx(), "0.5×")), (1.0 / 3.0, "1×".into()), (1.0, "2×".into())] {
                 let px = r.min.x + 6.0 + (r.width() - 12.0) * x;
                 ui.painter().text(pos2(px, r.center().y), Align2::CENTER_CENTER, l, Tokens::ui(10.5), t.text_faint);
             }
@@ -466,6 +466,15 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
 }
 
+/// What a voice is called in the list: the built-in ones, which are no one, by what they sound like.
+fn named(voice: &toma_tts::VoiceInfo) -> &'static str {
+    match (voice.engine, voice.gender) {
+        ("basic", toma_tts::Gender::Female) => tl!("Female"),
+        ("basic", toma_tts::Gender::Male) => tl!("Male"),
+        _ => voice.name,
+    }
+}
+
 /// The part of `r` the scroll area shows (what a click can reach).
 fn visible(ui: &egui::Ui, r: Rect) -> Rect {
     r.intersect(ui.clip_rect())
@@ -485,7 +494,7 @@ fn button(ui: &mut egui::Ui, t: &Tokens, r: Rect, icon: Icon, text: &str, primar
         (_, false) => (t.field_bg, t.text_faint),
         (false, true) => (if resp.hovered() { t.hover } else { t.field_bg }, t.text),
     };
-    p.rect_filled(r, 4.0, bg);
+    p.rect_filled(r, r.height() / 2.0, bg);
     let g = p.layout_no_wrap(text.to_string(), Tokens::semibold(12.5), fg);
     let total = 18.0 + g.size().x;
     let x0 = r.center().x - total / 2.0;

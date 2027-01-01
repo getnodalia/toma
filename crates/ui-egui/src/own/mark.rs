@@ -52,6 +52,8 @@ struct Setup {
     family: Family,
     /// The width of the mark, of what is in it and of the room after it.
     widths: [f32; 3],
+    /// Words with no room end in an ellipsis, as the place they go in asks.
+    cut: bool,
 }
 
 /// The colours are those at rest, with the pointer on it and pressed.
@@ -129,6 +131,7 @@ fn build(setup: Setup, look: &Signal<Look>, on: &Signal<bool>, chosen: &Signal<u
             let (words, ink, pressed) = (look.clone(), look.clone(), press.clone());
             let sign = View::new(Sign { setup, look, press, on }, Vec::new());
             let face = Face::new(setup.font).family(setup.family);
+            let face = if setup.cut { face.one_line() } else { face };
             let words = view::styled_text(move || words.with(|l| Rc::clone(&l.words)), face, move || pressed.of(ink.with(|l| l.ink)));
             view::row_with(setup.widths[2], Align::Center, [sign, words.flex(1.0)])
         }
@@ -154,7 +157,10 @@ fn show(ui: &mut Ui, on: bool, text: WidgetText, name: Option<&str>, round: bool
     let before = widths[0] + if words.is_empty() { 0.0 } else { widths[2] };
     // the words go on in another line where the place is narrow
     let room = room(ui);
-    let size = ui.painter().layout(words.to_string(), font.clone(), Color32::PLACEHOLDER, (room - before).max(1.0)).size();
+    let cut = ui.wrap_mode() == egui::TextWrapMode::Truncate;
+    let across = (room - before).max(1.0);
+    let size = ui.painter().layout(words.to_string(), font.clone(), Color32::PLACEHOLDER, if cut { f32::INFINITY } else { across }).size();
+    let size = vec2(size.x.min(across), size.y);
     let size = vec2((before + size.x).ceil(), size.y.max(spacing.interact_size.y));
     let states = [&style.widgets.inactive, &style.widgets.hovered, &style.widgets.active];
     // a step above the fields, for it is small
@@ -167,7 +173,7 @@ fn show(ui: &mut Ui, on: bool, text: WidgetText, name: Option<&str>, round: bool
         tick: states.map(|s| s.fg_stroke.width),
         radius: f32::from(style.widgets.inactive.corner_radius.nw).min((0.3 * widths[0]).round()),
     };
-    let setup = Setup { round, font: font.size, family: family(&font.family), widths };
+    let setup = Setup { round, font: font.size, family: family(&font.family), widths, cut };
     let id = ui.next_auto_id();
     MARKS.with_borrow_mut(|all| {
         let kept = all.get(
@@ -248,5 +254,18 @@ mod tests {
         h.run();
         let r = h.get_by_label(words).rect();
         assert!(r.width() <= 180.0 && r.height() > 30.0, "{r:?}");
+    }
+
+    #[test]
+    fn long_words_are_cut_where_the_place_asks_for_one_line() {
+        let words = "Import as Image Sequence, one picture a frame, in the order of their names";
+        let mut on = false;
+        let mut h = Harness::builder().with_size(egui::vec2(180.0, 200.0)).build_ui(|ui| {
+            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+            ui.check(&mut on, words);
+        });
+        h.run();
+        let r = h.get_by_label(words).rect();
+        assert!(r.width() <= 180.0 && r.height() < 30.0, "{r:?}");
     }
 }

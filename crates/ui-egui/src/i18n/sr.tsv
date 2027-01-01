@@ -988,7 +988,6 @@
 	Remove Media Cache Files	Уклони датотеке кеша медија
 	Deleted {n} file(s), {size}.	Обрисано датотека: {n}, {size}.
 	Reset…	Поништи…
-	Source · {name}	Извор · {name}
 	Reset Effect	Поништи ефекат
 	Reset Parameter	Поништи параметар
 	Save Preset…	Сачувај предефинисано подешавање…

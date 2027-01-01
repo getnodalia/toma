@@ -12,7 +12,7 @@
 //! `settings.page` (the category's page), `settings.help`, `settings.reset`, `settings.cancel`,
 //! `settings.ok`.
 
-use crate::own::Controls as _;
+use crate::own::{Controls as _, Swatch};
 use egui::{Align, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -630,7 +630,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
 fn color_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, key: &str, label: &str) {
     let hex = choice_text(get(&d.values, key));
     let mut rgb = settings::parse_hex(&hex).unwrap_or([128, 128, 128]);
-    let r = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
+    let r = Swatch::new(key, label).show_rgb(ui, &mut rgb);
     app.auto.add(&format!("settings.{key}"), r.rect, label);
     if r.changed() {
         put(&mut d.values, key, json!(settings::hex(rgb)));
@@ -772,7 +772,7 @@ fn custom(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, name: &str) {
                         }
                         let ck = format!("labels.colors.{id}.color");
                         let mut rgb = settings::parse_hex(&choice_text(get(&d.values, &ck))).unwrap_or(l.rgb());
-                        let c = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
+                        let c = Swatch::new(&ck, crate::i18n::t(l.name())).show_rgb(ui, &mut rgb);
                         app.auto.add(&format!("settings.{ck}"), c.rect, l.name());
                         if c.changed() {
                             put(&mut d.values, &ck, json!(settings::hex(rgb)));

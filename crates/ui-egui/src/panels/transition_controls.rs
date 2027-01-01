@@ -29,7 +29,7 @@
 //! `.timeline.playhead`; `effectControls.divider`;
 //! the dialog's `transitionDuration.value`, `.ok`, `.cancel`.
 
-use crate::own::Controls as _;
+use crate::own::{ColorChange, Controls as _, Swatch};
 use egui::{Align2, Pos2, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_edit::Edge;
@@ -525,11 +525,11 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             // (`render/src/transitions`), so it must not be read through egui's linear colours
             let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-            let r = egui::color_picker::color_edit_button_srgba(ui, &mut srgb, egui::color_picker::Alpha::Opaque);
-            elems.push((eid, r.rect, format!("{c:?}")));
+            let picked = Swatch::new(pid, label).show(ui, &mut srgb);
+            elems.push((eid, picked.response.rect, format!("{c:?}")));
             let alpha = c[3];
-            r.changed().then(|| {
-                let mut v = drag(&r);
+            picked.response.changed().then(|| {
+                let mut v = json!({"merge": true, "begin": picked.change == ColorChange::Begins});
                 v["params"] = json!({ pid: [f32::from(srgb.r()) / 255.0, f32::from(srgb.g()) / 255.0, f32::from(srgb.b()) / 255.0, alpha] });
                 v
             })

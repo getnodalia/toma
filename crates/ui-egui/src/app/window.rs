@@ -43,13 +43,13 @@ impl TomaApp {
             self.ui.dock.restore_timeline();
         }
         if !self.ui.dock.contains(&p) {
+            // at the side, and over the Program monitor only when there is no side
+            let side = [PanelKind::Properties, PanelKind::EssentialSound, PanelKind::EssentialGraphics, PanelKind::LumetriColor]
+                .into_iter()
+                .find(|k| self.ui.dock.contains(k))
+                .unwrap_or(PanelKind::Program);
             let near = match p {
-                // a side panel beside Properties (or Essential Sound), never over the Program monitor
-                PanelKind::TextToSpeech => [PanelKind::Properties, PanelKind::EssentialSound, PanelKind::EssentialGraphics]
-                    .into_iter()
-                    .find(|k| self.ui.dock.contains(k))
-                    .unwrap_or(PanelKind::Program),
-                PanelKind::LumetriColor | PanelKind::EssentialGraphics | PanelKind::EssentialSound | PanelKind::Properties => PanelKind::Program,
+                PanelKind::TextToSpeech | PanelKind::LumetriColor | PanelKind::EssentialGraphics | PanelKind::EssentialSound | PanelKind::Properties => side,
                 PanelKind::Source
                 | PanelKind::EffectControls
                 | PanelKind::AudioClipMixer
@@ -58,7 +58,13 @@ impl TomaApp {
                 | PanelKind::AudioTrackMixer
                 | PanelKind::Text
                 | PanelKind::ReferenceMonitor
-                | PanelKind::Timecode => PanelKind::Source,
+                | PanelKind::Timecode => {
+                    if self.ui.dock.share_a_group(PanelKind::Source, PanelKind::Program) {
+                        side
+                    } else {
+                        PanelKind::Source
+                    }
+                }
                 _ => PanelKind::Project,
             };
             self.ui.dock.open_near(p, near);

@@ -17,7 +17,7 @@
 //! scratch rows `projectSettings.scratch.<key>` / `.browse` / `.same`.
 
 use crate::own::Controls as _;
-use crate::own::Slider;
+use crate::own::{Slider, Swatch};
 use egui::RichText;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -485,7 +485,7 @@ fn color(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &s
         ui.label(label);
         let c = p.get(key).and_then(Value::as_str).and_then(toma_color::parse_hex).unwrap_or([0.0, 0.0, 0.0, 1.0]);
         let mut rgb = [c[0], c[1], c[2]].map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8);
-        let r = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
+        let r = Swatch::new(key, label).show_rgb(ui, &mut rgb);
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(format!("#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2]));

@@ -18,7 +18,7 @@
 //! The UI state (`UiState::gfx_templates`) is serde, so agents can read and set it.
 
 use crate::own::Controls as _;
-use crate::own::Slider;
+use crate::own::{Slider, Swatch};
 use std::sync::Arc;
 
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
@@ -413,7 +413,7 @@ pub fn template_controls(
                 let col = pv.and_then(|v| v.as_color()).unwrap_or([1.0; 4]);
                 let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
                 let mut c32 = Color32::from_rgb(q(col[0]), q(col[1]), q(col[2]));
-                let r = egui::color_picker::color_edit_button_srgba(&mut vui, &mut c32, egui::color_picker::Alpha::Opaque);
+                let r = Swatch::new(("template-color", &c.id), &c.name).show(&mut vui, &mut c32).response;
                 autos.push((id, r.rect, c.name.clone()));
                 if r.changed() {
                     let [a, b2, cc, _] = c32.to_srgba_unmultiplied();

@@ -990,7 +990,6 @@
 	Remove Media Cache Files	删除媒体缓存文件
 	Deleted {n} file(s), {size}.	已删除 {n} 个文件，{size}。
 	Reset…	重置…
-	Source · {name}	源 · {name}
 	Reset Effect	重置效果
 	Reset Parameter	重置参数
 	Save Preset…	保存预设…

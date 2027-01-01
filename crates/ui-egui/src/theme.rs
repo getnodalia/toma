@@ -564,7 +564,13 @@ fn add_nodalia_fonts(fonts: &mut FontDefinitions) {
     }
 }
 
+/// The theme the app shows, for what is not told which.
+pub(crate) fn shown(ctx: &egui::Context) -> Tokens {
+    ctx.data(|d| d.get_temp(egui::Id::NULL)).unwrap_or_else(|| Tokens::for_kind(ThemeKind::Dark))
+}
+
 pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {
+    ctx.data_mut(|d| d.insert_temp(egui::Id::NULL, *t));
     let light = t.kind == ThemeKind::Light;
     // Toma decides between light and dark itself (Settings ▸ Appearance ▸ Appearance Mode), so
     // egui must not switch to its other built-in style when the system appearance changes.

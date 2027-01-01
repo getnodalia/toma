@@ -1,6 +1,9 @@
-use super::*;
+use super::{
+    Align2, ClipId, Color32, EffectInstance, HotNumberOptions, Icon, ParamValue, Rect, Sense, Stroke, TextPropsDialog, Tick, Tokens, TomaApp, TrackItem, Value,
+    graphic, icons, is_graphic_clip, json, layer_display_name, layer_indices, pos2, selected_graphic, vec2,
+};
 use crate::own::Controls as _;
-use crate::own::Spot;
+use crate::own::{Spot, Swatch};
 use toma_project::graphic_design::{CharStyle, char_style_at, range_styles};
 
 // ---------------------------------------------------------------------------------------------
@@ -8,6 +11,9 @@ use toma_project::graphic_design::{CharStyle, char_style_at, range_styles};
 // ---------------------------------------------------------------------------------------------
 
 const ROW: f32 = 28.0;
+/// The room at the right of a row, and that of the names beside a list.
+const ROW_END: f32 = 6.0;
+const NAMES: f32 = 130.0;
 
 fn pv(e: &EffectInstance, id: &str, mt: Tick) -> ParamValue {
     e.params.get(id).map(|p| p.value_at(mt)).or_else(|| e.def().and_then(|d| d.param(id)).map(|d| d.default.clone())).unwrap_or(ParamValue::Float(0.0))
@@ -159,15 +165,33 @@ impl Ctx<'_> {
     fn auto(&mut self, id: &str, r: Rect, label: &str) {
         self.autos.push((format!("graphics.prop.{id}"), r, label.to_string()));
     }
-    fn row(&self, ui: &mut egui::Ui, label: &str) -> (Rect, egui::Ui) {
+    /// A row with its name at the left and what `add` shows at the right edge of the panel, as wide as it
+    /// was in the pass before.
+    fn row<R>(&mut self, ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut Self, &mut egui::Ui) -> R) -> (Rect, R) {
+        let (r, place) = ui.allocate_exact_size(vec2(ui.available_width(), ROW), Sense::hover());
+        let key = place.id.with("wide");
+        let wide = ui.data(|d| d.get_temp::<f32>(key)).unwrap_or(0.0);
+        let mut vui = self.values(ui, r, r.max.x - ROW_END - wide, label);
+        let out = add(self, &mut vui);
+        let now = vui.min_rect().width();
+        if (now - wide).abs() > 0.1 {
+            ui.data_mut(|d| d.insert_temp(key, now));
+            ui.ctx().request_discard("a value of the graphics panel is as wide as another");
+        }
+        (r, out)
+    }
+    /// A row whose value takes all the room beside the names, such as a list.
+    fn wide_row(&self, ui: &mut egui::Ui, label: &str) -> egui::Ui {
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), ROW), Sense::hover());
-        ui.painter().text(pos2(r.min.x + 18.0, r.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), self.t.text_dim);
-        let v = ui.new_child(
-            egui::UiBuilder::new()
-                .max_rect(Rect::from_min_max(pos2(r.min.x + 130.0, r.min.y + 3.0), pos2(r.max.x - 6.0, r.max.y - 3.0)))
-                .layout(egui::Layout::left_to_right(egui::Align::Center)),
-        );
-        (r, v)
+        self.values(ui, r, r.min.x + NAMES, label)
+    }
+    /// The name of a row, cut before `from`, and where its values go.
+    fn values(&self, ui: &mut egui::Ui, r: Rect, from: f32, label: &str) -> egui::Ui {
+        let at = r.min.x + 18.0;
+        let name = crate::panels::project_views::elided_name(ui, label, Tokens::ui(12.0), self.t.text_dim, from - at - 8.0);
+        ui.painter().galley(pos2(at, r.center().y - name.size().y / 2.0), name, self.t.text_dim);
+        let place = Rect::from_min_max(pos2(from, r.min.y + 3.0), pos2(r.max.x - ROW_END, r.max.y - 3.0));
+        ui.new_child(egui::UiBuilder::new().max_rect(place).layout(egui::Layout::left_to_right(egui::Align::Center)))
     }
     /// The stopwatch in front of an animatable property's label (#2358): turns keyframing on or
     /// off at the playhead, like the one in Effect Controls. While a property animates, changing
@@ -192,33 +216,12 @@ impl Ctx<'_> {
     fn number(&mut self, ui: &mut egui::Ui, label: &str, field: NumberField<'_>) {
         let NumberField { id, speed, range, decimals: dec, unit } = field;
         let v = self.value(id).as_f64().unwrap_or(0.0);
-        let (r, mut vui) = self.row(ui, label);
-        let (resp, nv) = crate::widgets::hot_number(
-            &mut vui,
-            label,
-            egui::Id::unique(("gfxp", self.clip.0, self.layer, id)),
-            v,
-            HotNumberOptions::new(speed, range, dec, unit, &self.t),
-        );
+        let t = self.t;
+        let options = HotNumberOptions::new(speed, range, dec, unit, &t);
+        let key = egui::Id::unique(("gfxp", self.clip.0, self.layer, id));
+        let (r, (resp, nv)) = self.row(ui, label, |_, vui| crate::widgets::hot_number(vui, label, key, v, options));
         self.auto(id, resp.rect, label);
         self.stopwatch(ui, r, id);
-        if let Some(nv) = nv {
-            self.set(id, json!(nv));
-        }
-    }
-    /// Draw an inline numeric field without a label row or stopwatch, register it for automation
-    /// and emit the edited value through `Ctx::set` when it changes.
-    fn number_in(&mut self, vui: &mut egui::Ui, label: &str, field: NumberField<'_>) {
-        let NumberField { id, speed, range, decimals, unit } = field;
-        let v = self.value(id).as_f64().unwrap_or(0.0);
-        let (resp, nv) = crate::widgets::hot_number(
-            vui,
-            label,
-            egui::Id::unique(("gfxp", self.clip.0, self.layer, id)),
-            v,
-            HotNumberOptions::new(speed, range, decimals, unit, &self.t),
-        );
-        self.auto(id, resp.rect, id);
         if let Some(nv) = nv {
             self.set(id, json!(nv));
         }
@@ -226,53 +229,62 @@ impl Ctx<'_> {
     /// Draw X and Y hot numbers for this clip/layer/`id` with independent ids and ±100,000 bounds, register both and emit both components when either changes.
     fn point(&mut self, ui: &mut egui::Ui, label: &str, id: &str) {
         let v = pv(self.e, id, self.mt).as_vec2().unwrap_or_default();
-        let (r, mut vui) = self.row(ui, label);
+        let (r, ((rx, nx), (ry, ny))) = self.row(ui, label, |cx, vui| {
+            let axis = |vui: &mut egui::Ui, name: &str, value: f64, key: &str| {
+                let options = HotNumberOptions::new(1.0, (-100_000.0, 100_000.0), 1, name, &cx.t);
+                crate::widgets::hot_number(vui, &format!("{label}{name}"), egui::Id::unique(("gfxp", cx.clip.0, cx.layer, id, key)), value, options)
+            };
+            let x = axis(vui, " X", v.x, "x");
+            vui.add_space(10.0);
+            (x, axis(vui, " Y", v.y, "y"))
+        });
         self.stopwatch(ui, r, id);
-        let (rx, nx) = crate::widgets::hot_number(
-            &mut vui,
-            &format!("{label} X"),
-            egui::Id::unique(("gfxp", self.clip.0, self.layer, id, "x")),
-            v.x,
-            HotNumberOptions::new(1.0, (-100_000.0, 100_000.0), 1, " X", &self.t),
-        );
-        vui.add_space(10.0);
-        let (ry, ny) = crate::widgets::hot_number(
-            &mut vui,
-            &format!("{label} Y"),
-            egui::Id::unique(("gfxp", self.clip.0, self.layer, id, "y")),
-            v.y,
-            HotNumberOptions::new(1.0, (-100_000.0, 100_000.0), 1, " Y", &self.t),
-        );
         self.auto(&format!("{id}.x"), rx.rect, label);
         self.auto(&format!("{id}.y"), ry.rect, label);
         if nx.is_some() || ny.is_some() {
             self.set(id, json!([nx.unwrap_or(v.x), ny.unwrap_or(v.y)]));
         }
     }
+    /// A row that is only on or off.
+    fn flag_row(&mut self, ui: &mut egui::Ui, id: &str, label: &str) {
+        self.row(ui, label, |cx, vui| cx.check(vui, id, label));
+    }
+    /// A check box called `label`, which the row says.
     fn check(&mut self, vui: &mut egui::Ui, id: &str, label: &str) -> bool {
         let mut b = self.value(id).as_bool().unwrap_or(false);
-        let r = vui.check(&mut b, label);
+        let r = crate::widgets::accessible_name(vui.check(&mut b, ""), label);
         self.auto(id, r.rect, label);
         if r.changed() {
             self.set(id, json!(b));
         }
         b
     }
+    /// A row that is on or off and has a color. Whether it is on.
+    fn switched_color(&mut self, ui: &mut egui::Ui, id: &str, color: &str, label: &str) -> bool {
+        let (_, on) = self.row(ui, label, |cx, vui| {
+            let on = cx.check(vui, id, label);
+            cx.color(vui, color);
+            on
+        });
+        on
+    }
     fn color(&mut self, vui: &mut egui::Ui, id: &str) {
         let c = self.value(id).as_color().unwrap_or([1.0; 4]);
         let mut c32 = color32(c);
         // gradient stops carry opacity (#3094); the other colours stay opaque (the layer has its own opacity)
-        let alpha = if id.starts_with("gradient_") { egui::color_picker::Alpha::OnlyBlend } else { egui::color_picker::Alpha::Opaque };
-        let r = egui::color_picker::color_edit_button_srgba(vui, &mut c32, alpha);
+        let opacity = id.starts_with("gradient_");
+        let salt = ("gfxp", self.clip.0, self.layer, id);
+        let r = Swatch::new(salt, tl!("Color")).opacity(opacity).show(vui, &mut c32).response;
         self.auto(id, r.rect, id);
         if r.changed() {
-            self.set(id, json!(color_hex(c32.to_srgba_unmultiplied(), alpha != egui::color_picker::Alpha::Opaque)));
+            self.set(id, json!(color_hex(c32.to_srgba_unmultiplied(), opacity)));
         }
     }
-    /// Draw a combo box for a choice parameter, register it for automation and emit the selected
+    /// Draw a row with a combo box for a choice parameter, register it for automation and emit the selected
     /// index through `Ctx::set` when it changes. An out-of-range current value displays as an
     /// empty selection.
-    fn choice(&mut self, vui: &mut egui::Ui, id: &str, label: &str, opts: &[&str], width: f32) {
+    fn choice(&mut self, ui: &mut egui::Ui, id: &str, label: &str, opts: &[&str]) {
+        let mut vui = self.wide_row(ui, label);
         let cur = match self.value(id) {
             ParamValue::Choice(c) => c as usize,
             _ => 0,
@@ -280,8 +292,9 @@ impl Ctx<'_> {
         let mut sel = cur;
         let r = crate::own::Combo::new(("gfxc", self.clip.0, self.layer, id))
             .selected_text(opts.get(cur).map_or("", |o| crate::i18n::t(o)))
-            .width(width)
-            .show_ui(vui, |ui| {
+            .width(vui.available_width())
+            .truncate()
+            .show_ui(&mut vui, |ui| {
                 for (i, o) in opts.iter().enumerate() {
                     ui.choose(&mut sel, i, crate::i18n::t(o));
                 }
@@ -604,19 +617,22 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 _ => String::new(),
             };
             let fams = toma_text::picker_families();
-            let (_, mut vui) = cx.row(ui, tl!("Font"));
-            let r = crate::own::Combo::new(("gfx-font", clip.0, l)).selected_text(&family).width(170.0).height(400.0).show_ui(&mut vui, |ui| {
-                for (f, _) in &fams {
-                    if ui.choice(*f == family, f).clicked() {
-                        cx.set("font", json!(f));
+            let mut vui = cx.wide_row(ui, tl!("Font"));
+            let r = crate::own::Combo::new(("gfx-font", clip.0, l)).selected_text(&family).width(vui.available_width()).truncate().height(400.0).show_ui(
+                &mut vui,
+                |ui| {
+                    for (f, _) in &fams {
+                        if ui.choice(*f == family, f).clicked() {
+                            cx.set("font", json!(f));
+                        }
                     }
-                }
-            });
+                },
+            );
             let response = crate::widgets::accessible_name(r.response, "Font");
             cx.auto("font", response.rect, "Font");
             let styles: Vec<String> = fams.iter().find(|(f, _)| f.eq_ignore_ascii_case(&family)).map(|(_, s)| s.clone()).unwrap_or_default();
-            let (_, mut vui) = cx.row(ui, tl!("Font Style"));
-            let r = crate::own::Combo::new(("gfx-style", clip.0, l)).selected_text(&style).width(170.0).show_ui(&mut vui, |ui| {
+            let mut vui = cx.wide_row(ui, tl!("Font Style"));
+            let r = crate::own::Combo::new(("gfx-style", clip.0, l)).selected_text(&style).width(vui.available_width()).truncate().show_ui(&mut vui, |ui| {
                 for st in styles.iter().map(String::as_str).chain(["Bold", "Italic", "Bold Italic"]).filter({
                     let mut seen = Vec::new();
                     move |x: &&str| {
@@ -640,109 +656,94 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ParamValue::Choice(c) => c,
                 _ => 0,
             };
-            let (_, mut vui) = cx.row(ui, tl!("Alignment"));
-            for (i, (icon, tip)) in [
-                ("align-left", tl!("Left Align Text")),
-                ("align-center", tl!("Center Align Text")),
-                ("align-right", tl!("Right Align Text")),
-                ("align-justify", tl!("Justify")),
-            ]
-            .iter()
-            .enumerate()
-            {
-                let r = icon_button(&mut vui, icon, tip, Some(align == i as u32), &t);
-                cx.auto(&format!("align.{i}"), r.rect, tip);
-                if r.clicked() {
-                    cx.set("align", json!(i));
+            cx.row(ui, tl!("Alignment"), |cx, vui| {
+                for (i, (icon, tip)) in [
+                    ("align-left", tl!("Left Align Text")),
+                    ("align-center", tl!("Center Align Text")),
+                    ("align-right", tl!("Right Align Text")),
+                    ("align-justify", tl!("Justify")),
+                ]
+                .iter()
+                .enumerate()
+                {
+                    let r = icon_button(vui, icon, tip, Some(align == i as u32), &t);
+                    cx.auto(&format!("align.{i}"), r.rect, tip);
+                    if r.clicked() {
+                        cx.set("align", json!(i));
+                    }
                 }
-            }
+            });
             cx.number(ui, tl!("Tracking"), NumberField { id: "tracking", speed: 1.0, range: (-1000.0, 10_000.0), decimals: 0, unit: "" });
             cx.number(ui, tl!("Leading"), NumberField { id: "leading", speed: 0.5, range: (-5000.0, 5000.0), decimals: 0, unit: "" });
             cx.number(ui, tl!("Baseline Shift"), NumberField { id: "baseline_shift", speed: 0.5, range: (-5000.0, 5000.0), decimals: 0, unit: "" });
-            let vertical = pv(e, "vertical", mt).as_bool().unwrap_or(false);
-            let (_, mut vui) = cx.row(ui, tl!("Orientation"));
-            let mut value = vertical;
-            let response = vui.check(&mut value, tl!("Vertical Text"));
-            cx.auto("vertical", response.rect, "Vertical Text");
-            if response.changed() {
-                cx.set("vertical", json!(value));
-            }
+            cx.flag_row(ui, "vertical", tl!("Vertical Text"));
             cx.number(ui, tl!("Text Box Width"), NumberField { id: "box_width", speed: 2.0, range: (0.0, 100_000.0), decimals: 0, unit: "" });
             cx.number(ui, tl!("Text Box Height"), NumberField { id: "box_height", speed: 2.0, range: (0.0, 100_000.0), decimals: 0, unit: "" });
-            let (_, mut vui) = cx.row(ui, tl!("Style"));
             let caps = cx.caps();
-            for (id, label, tip, on, font) in [
-                ("faux_bold", "T", tl!("Faux Bold"), cx.flag("faux_bold"), Tokens::semibold(14.0)),
-                ("faux_italic", "T", tl!("Faux Italic"), cx.flag("faux_italic"), egui::FontId::new(14.0, egui::FontFamily::Proportional)),
-                ("all_caps", "TT", tl!("All Caps"), caps == 1, Tokens::ui(12.0)),
-                ("small_caps", "Tt", tl!("Small Caps"), caps == 2, Tokens::ui(12.0)),
-                ("underline", "U", tl!("Underline"), cx.flag("underline"), Tokens::ui(13.0)),
-                ("strikethrough", "S", tl!("Strikethrough"), cx.flag("strikethrough"), Tokens::ui(13.0)),
-            ] {
-                let r = letter_button(&mut vui, label, tip, on, &t, font);
-                letter_button_mark(&vui, id, &r, on, &t);
-                cx.auto(id, r.rect, tip);
-                if r.clicked() {
-                    match id {
-                        "all_caps" => cx.set("caps", json!(if caps == 1 { 0 } else { 1 })),
-                        "small_caps" => cx.set("caps", json!(if caps == 2 { 0 } else { 2 })),
-                        _ => cx.set(id, json!(!on)),
+            cx.row(ui, tl!("Style"), |cx, vui| {
+                vui.spacing_mut().item_spacing.x = 0.0;
+                for (id, label, tip, on, font) in [
+                    ("faux_bold", "T", tl!("Faux Bold"), cx.flag("faux_bold"), Tokens::semibold(14.0)),
+                    ("faux_italic", "T", tl!("Faux Italic"), cx.flag("faux_italic"), egui::FontId::new(14.0, egui::FontFamily::Proportional)),
+                    ("all_caps", "TT", tl!("All Caps"), caps == 1, Tokens::ui(12.0)),
+                    ("small_caps", "Tt", tl!("Small Caps"), caps == 2, Tokens::ui(12.0)),
+                    ("underline", "U", tl!("Underline"), cx.flag("underline"), Tokens::ui(13.0)),
+                    ("strikethrough", "S", tl!("Strikethrough"), cx.flag("strikethrough"), Tokens::ui(13.0)),
+                ] {
+                    let r = letter_button(vui, label, tip, on, &t, font);
+                    letter_button_mark(vui, id, &r, on, &t);
+                    cx.auto(id, r.rect, tip);
+                    if r.clicked() {
+                        match id {
+                            "all_caps" => cx.set("caps", json!(if caps == 1 { 0 } else { 1 })),
+                            "small_caps" => cx.set("caps", json!(if caps == 2 { 0 } else { 2 })),
+                            _ => cx.set(id, json!(!on)),
+                        }
                     }
                 }
-            }
-            let (_, mut vui) = cx.row(ui, tl!("OpenType"));
-            cx.check(&mut vui, "kerning", tl!("Kerning"));
-            cx.check(&mut vui, "ligatures", tl!("Ligatures"));
+            });
+            cx.flag_row(ui, "kerning", tl!("Kerning"));
+            cx.flag_row(ui, "ligatures", tl!("Ligatures"));
         }
         if e.effect == graphic::SHAPE_LAYER && section(ui, app, "Shape", &t) {
-            let (_, mut vui) = cx.row(ui, tl!("Shape"));
-            cx.choice(&mut vui, "shape", tl!("Shape"), graphic::SHAPE_OPTS, 120.0);
+            cx.choice(ui, "shape", tl!("Shape"), graphic::SHAPE_OPTS);
             cx.point(ui, tl!("Size"), "size");
             cx.number(ui, tl!("Corner Radius"), NumberField { id: "corner_radius", speed: 0.5, range: (0.0, 10_000.0), decimals: 0, unit: "" });
             cx.number(ui, tl!("Polygon Sides"), NumberField { id: "sides", speed: 0.05, range: (3.0, 64.0), decimals: 0, unit: "" });
         }
         // ---- appearance
         if section(ui, app, "Appearance", &t) {
-            let (_, mut vui) = cx.row(ui, tl!("Fill"));
-            let fill_on = cx.check(&mut vui, "fill", "");
-            cx.color(&mut vui, "fill_color");
+            let fill_on = cx.switched_color(ui, "fill", "fill_color", tl!("Fill"));
             if fill_on {
-                vui.add_space(6.0);
-                cx.choice(&mut vui, "fill_kind", tl!("Fill Type"), graphic::FILL_KIND_OPTS, 130.0);
+                cx.choice(ui, "fill_kind", tl!("Fill Type"), graphic::FILL_KIND_OPTS);
             }
             let fill_kind = match pv(e, "fill_kind", mt) {
                 ParamValue::Choice(c) => c,
                 _ => 0,
             };
             if fill_on && fill_kind == 1 {
-                let (_, mut vui) = cx.row(ui, tl!("Gradient"));
-                cx.color(&mut vui, "gradient_start");
-                cx.color(&mut vui, "gradient_end");
+                cx.row(ui, tl!("Gradient"), |cx, vui| {
+                    cx.color(vui, "gradient_start");
+                    cx.color(vui, "gradient_end");
+                });
                 cx.number(ui, tl!("   Angle"), NumberField { id: "gradient_angle", speed: 0.5, range: (-3600.0, 3600.0), decimals: 0, unit: " °" });
             }
             for (on, col, w, kind, label, width_label, type_label) in [
                 ("stroke", "stroke_color", "stroke_width", "stroke_type", tl!("Stroke"), tl!("Stroke Width"), tl!("Stroke Type")),
                 ("stroke2", "stroke2_color", "stroke2_width", "stroke2_type", tl!("Stroke 2"), tl!("Stroke 2 Width"), tl!("Stroke 2 Type")),
             ] {
-                let (_, mut vui) = cx.row(ui, label);
-                cx.check(&mut vui, on, "");
-                cx.color(&mut vui, col);
-                vui.add_space(6.0);
-                cx.number_in(&mut vui, width_label, NumberField { id: w, speed: 0.2, range: (0.0, 1000.0), decimals: 1, unit: "" });
-                vui.add_space(6.0);
-                cx.choice(&mut vui, kind, type_label, graphic::STROKE_OPTS, 70.0);
+                if cx.switched_color(ui, on, col, label) {
+                    cx.choice(ui, kind, type_label, graphic::STROKE_OPTS);
+                    cx.number(ui, width_label, NumberField { id: w, speed: 0.2, range: (0.0, 1000.0), decimals: 1, unit: "" });
+                }
             }
-            let (_, mut vui) = cx.row(ui, tl!("Background"));
-            let bg = cx.check(&mut vui, "background", "");
-            cx.color(&mut vui, "background_color");
+            let bg = cx.switched_color(ui, "background", "background_color", tl!("Background"));
             if bg {
                 cx.number(ui, tl!("   Opacity"), NumberField { id: "background_opacity", speed: 0.5, range: (0.0, 100.0), decimals: 0, unit: " %" });
                 cx.number(ui, tl!("   Size"), NumberField { id: "background_size", speed: 0.5, range: (0.0, 1000.0), decimals: 0, unit: "" });
                 cx.number(ui, tl!("   Corner Radius"), NumberField { id: "background_radius", speed: 0.5, range: (0.0, 1000.0), decimals: 0, unit: "" });
             }
-            let (_, mut vui) = cx.row(ui, tl!("Shadow"));
-            let sh = cx.check(&mut vui, "shadow", "");
-            cx.color(&mut vui, "shadow_color");
+            let sh = cx.switched_color(ui, "shadow", "shadow_color", tl!("Shadow"));
             if sh {
                 cx.number(ui, tl!("   Opacity"), NumberField { id: "shadow_opacity", speed: 0.5, range: (0.0, 100.0), decimals: 0, unit: " %" });
                 cx.number(ui, tl!("   Angle"), NumberField { id: "shadow_angle", speed: 0.5, range: (-36_000.0, 36_000.0), decimals: 0, unit: " °" });
@@ -860,6 +861,7 @@ mod tests {
     use toma_project::graphic_design::{CharStyle, LayerExtra, apply_char_style};
 
     use super::*;
+    use toma_geom::Vec2;
 
     /// With text selected, the Properties controls show the selected characters' own style, not the
     /// layer's (which an edit with a selection leaves unchanged), so the Fill colour and the RGB

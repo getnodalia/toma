@@ -1,8 +1,8 @@
 //! Reusable opaque sRGB color editor with an optional native host picker.
 //! Callers own dialogs, palettes and project commands.
-//! The fallback reuses egui's established picker. Opaque label bytes stay in sRGB;
+//! Without one it is the editor of every other color. Opaque label bytes stay in sRGB;
 //! floating-point effect colors and their alpha handling are outside this editor.
-use crate::own::Controls as _;
+use crate::own::{ColorChange, Controls as _, color_editor};
 use crate::{HostHooks, automation::Registry};
 use egui::{Color32, Sense, Stroke, vec2};
 use serde::{Deserialize, Serialize};
@@ -133,9 +133,9 @@ pub fn show(ui: &mut egui::Ui, auto: &mut Registry, hooks: &mut HostHooks, prefi
     // through the linear floating-point representation used by effect parameters.
     let [r, g, b] = draft.preview_rgb();
     let mut color = Color32::from_rgb(r, g, b);
-    let picker = ui.push_id(prefix, |ui| egui::color_picker::color_picker_color32(ui, &mut color, egui::color_picker::Alpha::Opaque));
-    auto.add_response(&format!("{prefix}.picker"), &picker.response, tl!("Color picker"));
-    if picker.inner {
+    let (rect, change) = color_editor(ui, ui.scope_id().with(prefix), &mut color, false);
+    auto.add(&format!("{prefix}.picker"), rect, tl!("Color picker"));
+    if change != ColorChange::None {
         draft.rgb = [color.r(), color.g(), color.b()];
         draft.hex = HexColor(draft.rgb).hex().trim_start_matches('#').to_string();
     }

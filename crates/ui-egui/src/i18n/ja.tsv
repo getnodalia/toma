@@ -1001,7 +1001,6 @@
 	Remove Media Cache Files	メディアキャッシュファイルの削除
 	Deleted {n} file(s), {size}.	{n} 個のファイル、{size} を削除しました。
 	Reset…	リセット…
-	Source · {name}	ソース · {name}
 	Reset Effect	エフェクトをリセット
 	Reset Parameter	パラメーターをリセット
 	Save Preset…	プリセットを保存…

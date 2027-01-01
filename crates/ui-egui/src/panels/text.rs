@@ -7,7 +7,7 @@
 //! sequence transcript as speaker paragraphs of clickable words (click, Shift+click to extend);
 //! the selection marks In/Out and can be extracted or lifted (`transcript.*` commands).
 
-use crate::own::Controls as _;
+use crate::own::{ColorChange, Controls as _, Swatch};
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{CaptionAlign, CaptionAnchor, CaptionFormat};
@@ -710,11 +710,11 @@ fn style_strip(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, track_idx: usize, 
             actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "size": size})));
         }
         let mut col = Color32::from_rgba_unmultiplied(st.color[0], st.color[1], st.color[2], st.color[3]);
-        let resp = egui::color_picker::color_edit_button_srgba(ui, &mut col, egui::color_picker::Alpha::Opaque);
-        app.auto.add("text.captions.style.color", resp.rect, "Text colour");
-        if resp.changed() {
+        let picked = Swatch::new("caption-color", tl!("Color")).show(ui, &mut col);
+        app.auto.add("text.captions.style.color", picked.response.rect, "Text colour");
+        if picked.response.changed() {
             let c = col.to_srgba_unmultiplied();
-            actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "color": c})));
+            actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "color": c, "merge": true, "begin": picked.change == ColorChange::Begins})));
         }
         let mut bg = st.background;
         let resp = ui.check(&mut bg, tl!("Box"));

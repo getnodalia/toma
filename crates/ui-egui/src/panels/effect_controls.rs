@@ -3,7 +3,7 @@
 //! keyframe lane on the right. Also hosts the Color Grading panel body (same editor, grouped).
 
 use crate::own::Controls as _;
-use crate::own::Spot;
+use crate::own::{Spot, Swatch};
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{ClipId, EffectInstance, ParamKind, ParamValue, TrackItem, TrackKind};
@@ -25,7 +25,7 @@ const ROW_H: f32 = 22.0;
 /// laid out for at least 260 points (values from 150 points in, the reset button at the end).
 const MIN_LIST_W: f32 = 260.0;
 const MIN_LANE_W: f32 = 60.0;
-/// Keyframe lane header: the time ruler (beside the Source / Sequence pills) and the clip's bar.
+/// Keyframe lane header: the time ruler (beside the clip's name) and the clip's bar.
 const RULER_H: f32 = 24.0;
 const CLIP_BAR_H: f32 = 18.0;
 /// Distance between the keyframe navigator's buttons (◀ ◆ ▶).
@@ -209,15 +209,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let list_w = list_w.clamp(MIN_LIST_W, max_list);
     let split = rect.min.x + list_w;
     let head = Rect::from_min_size(rect.min + vec2(8.0, 4.0), vec2(split - rect.min.x - 12.0, 24.0));
-    // Premiere: two pill tabs — "Source · clip" and "Sequence · clip" (active)
-    let pill = |ui: &mut egui::Ui, r: Rect, text: &str, active: bool| {
-        ui.painter().rect_filled(r, t.radius_sm, if active { t.pill_active_bg } else { t.field_bg });
-        let cp = ui.painter().with_clip_rect(r.shrink(2.0));
-        cp.text(pos2(r.min.x + 8.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), if active { t.text } else { t.text_dim });
-    };
-    let half = (head.width() - 6.0) / 2.0;
-    pill(ui, Rect::from_min_size(head.min, vec2(half, 24.0)), &tlf!("Source · {name}", name = it.name), false);
-    pill(ui, Rect::from_min_size(head.min + vec2(half + 6.0, 0.0), vec2(half, 24.0)), &format!("{} · {}", seq_name(app), it.name), true);
+    // what is edited: the clip, and the sequence it is in
+    let called = super::project_views::elided_name(ui, &it.name, Tokens::semibold(13.0), t.text, head.width());
+    let left = head.width() - called.size().x - 8.0;
+    ui.painter().galley(pos2(head.min.x, head.center().y - called.size().y / 2.0), called.clone(), t.text);
+    if left > 40.0 {
+        let within = super::project_views::elided_name(ui, &seq_name(app), Tokens::ui(12.0), t.text_dim, left);
+        ui.painter().galley(pos2(head.min.x + called.size().x + 8.0, head.center().y - within.size().y / 2.0), within, t.text_dim);
+    }
     // keyframe lane header, as Premiere's: a time ruler over the clip's stretch of the sequence,
     // which the playhead's handle rides on, and the clip's bar under it
     let lane = Rect::from_min_max(pos2(split + 4.0, rect.min.y + 4.0), pos2(rect.max.x - 6.0, rect.max.y - 26.0));
@@ -858,10 +857,10 @@ fn param_value_widget(
             // and writing it as `Color32` keeps the swatch, the picker and the hex field agreed.
             let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-            let sw = egui::color_picker::color_edit_button_srgba(vui, &mut srgb, egui::color_picker::Alpha::Opaque);
+            let sw = Swatch::new(id.with("swatch"), crate::i18n::t(pd.label)).show(vui, &mut srgb).response;
             app.auto.add(&format!("effectControls.{}.{}.swatch", e.effect, pkey), sw.rect, pd.label);
             if sw.changed() {
-                // `Alpha::Opaque` doesn't edit alpha, so the parameter keeps the one it had.
+                // the swatch leaves the opacity alone, so the parameter keeps the one it had
                 set = Some(json!([srgb.r() as f32 / 255.0, srgb.g() as f32 / 255.0, srgb.b() as f32 / 255.0, c[3]]));
             }
             // Eyedropper: arm it, then click a pixel in the Program monitor (Esc cancels)
@@ -1113,7 +1112,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         // colour parameter, so they must not be read through egui's linear `Rgba`.
                         let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
                         let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-                        if egui::color_picker::color_edit_button_srgba(ui, &mut srgb, egui::color_picker::Alpha::Opaque).changed() {
+                        if Swatch::new(("lum", pd.id), crate::i18n::t(pd.label)).show(ui, &mut srgb).response.changed() {
                             let v = [srgb.r() as f32 / 255.0, srgb.g() as f32 / 255.0, srgb.b() as f32 / 255.0, 1.0];
                             actions.push(json!({"clip": clip.0, "effect": idx, "param": pd.id, "value": v}));
                         }

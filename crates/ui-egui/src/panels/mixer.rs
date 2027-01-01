@@ -206,7 +206,7 @@ fn slot_box(ui: &mut egui::Ui, r: Rect, text: Option<&str>, dim: bool, name: &st
 }
 
 /// How many slots a strip shows: the ones in use in the fullest one, and the next.
-fn slots_shown<'a>(strips: &[TrackId], seq: &'a Sequence, most: usize, used: impl Fn(&Track) -> usize) -> usize {
+fn slots_shown(strips: &[TrackId], seq: &Sequence, most: usize, used: impl Fn(&Track) -> usize) -> usize {
     strips.iter().filter_map(|id| seq.strip(*id)).map(|tr| used(&tr) + 1).max().unwrap_or(1).min(most)
 }
 

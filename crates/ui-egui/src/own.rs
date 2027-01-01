@@ -14,6 +14,7 @@ mod menu;
 mod number;
 mod progress;
 mod spot;
+mod swatch;
 
 pub(crate) use area::Area;
 pub(crate) use button::{Button, Controls};
@@ -24,6 +25,7 @@ pub(crate) use mark::{Check, Radio};
 pub(crate) use number::{Hot, Number};
 pub(crate) use progress::{paint_progress, progress};
 pub(crate) use spot::Spot;
+pub(crate) use swatch::{Change as ColorChange, Swatch, editor as color_editor};
 
 use crate::panels::mixer::{db_to_pos, pos_to_db};
 use crate::theme::Tokens;

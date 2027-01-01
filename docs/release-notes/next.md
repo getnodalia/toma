@@ -14,6 +14,9 @@
 - **Avisos en tu idioma.** Los mensajes más comunes de la barra de estado, como «No hay clips seleccionados», la cola de exportación y el informe de compatibilidad están traducidos a los 29 idiomas.
 - **Mezclador.** Cada pista es una tarjeta con su fader, un dial de panorama y medidores de color plano; ajusta con precisión manteniendo Ctrl, Escape deja el fader como estaba y los nombres de los efectos están traducidos.
 - **Subtítulos, textos, cola y atajos.** Cada subtítulo, texto de gráfico y exportación en cola es una tarjeta con sus tiempos y su texto a lo ancho; el teclado de atajos usa tonos tranquilos y un punto en los que solo valen en un panel. Los avisos salen arriba y ya no tapan los controles de reproducción ni los botones de un diálogo.
+- **Elegir un color.** El selector es nuevo: una superficie amplia con la saturación y el brillo, una banda con los tonos y el código del color para escribirlo o pegarlo. Recuerda el tono aunque pases por gris o negro, y arrastrar el color de un subtítulo es un solo paso al deshacer.
+- **Propiedades de un título.** Cada dato tiene su fila, con las cifras alineadas a la derecha, y ningún nombre tapa su valor; el tipo y la anchura de un trazo aparecen al activarlo.
+- **Paneles que no estorban.** Un panel se abre al lado del monitor de programa, sin taparlo, y ya no aparece «Bibliotecas», que estaba vacío. Metadatos, Código de tiempo, Controles de efectos y Marcadores tienen cabeceras más limpias y los nombres enteros; en un panel estrecho, las ruedas de color se ponen una debajo de otra, más grandes.
 
 ## English
 
@@ -29,3 +32,6 @@
 - **Messages in your language.** The commonest messages in the status bar, such as “No clips selected”, the export queue and the compatibility report are translated into the 29 languages.
 - **Mixer.** Each track is a card with its fader, a pan dial and flat coloured meters; hold Ctrl to adjust finely, Escape puts a fader back as it was, and the effects' names are translated.
 - **Captions, text, queue and shortcuts.** Every caption, graphic text and queued export is a card with its times and its text across the whole width; the shortcut keyboard has calm tones, with a dot on the ones that only one panel has. Messages show at the top and no longer cover the playback controls or a dialog's buttons.
+- **Choosing a color.** The picker is new: a wide surface with the saturation and the brightness, a strip with the hues, and the color's code to type or paste. It remembers the hue when you pass through grey or black, and dragging a caption's color is a single undo step.
+- **A title's properties.** Everything has a row of its own, with the figures lined up at the right, and no name covers its value; a stroke's type and width show once it is on.
+- **Panels that stay out of the way.** A panel opens beside the Program monitor instead of over it, and “Libraries”, which was empty, is gone. Metadata, Timecode, Effect Controls and Markers have calmer headers and whole names; in a narrow panel the color wheels stand one under another, larger.
