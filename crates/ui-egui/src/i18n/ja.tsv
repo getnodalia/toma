@@ -556,6 +556,10 @@
 	Mute	ミュート
 	Send {n} Level	センド {n} のレベル
 	Show Keyframes	キーフレームを表示
+	Lock Track	トラックをロック
+	Sync Lock	同期ロック
+	Show Track	トラックを表示
+	Show Layer	レイヤーを表示
 	Clip Keyframes	クリップのキーフレーム
 	Track Keyframes	トラックのキーフレーム
 	Delete	削除

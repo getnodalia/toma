@@ -555,6 +555,10 @@
 	Mute	Silenciar
 	Send {n} Level	Nivel del envío {n}
 	Show Keyframes	Mostrar fotogramas clave
+	Lock Track	Bloquear pista
+	Sync Lock	Bloqueo de sincronización
+	Show Track	Mostrar pista
+	Show Layer	Mostrar capa
 	Clip Keyframes	Fotogramas clave del clip
 	Track Keyframes	Fotogramas clave de la pista
 	Delete	Eliminar

@@ -542,6 +542,10 @@
 	Mute	Némítás
 	Send {n} Level	{n}. küldés szintje
 	Show Keyframes	Kulcskockák megjelenítése
+	Lock Track	Sáv zárolása
+	Sync Lock	Szinkronzár
+	Show Track	Sáv megjelenítése
+	Show Layer	Réteg megjelenítése
 	Clip Keyframes	Klip kulcskockái
 	Track Keyframes	Sáv kulcskockái
 	Delete	Törlés

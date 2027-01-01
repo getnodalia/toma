@@ -553,6 +553,10 @@
 	Mute	Bisukan
 	Send {n} Level	Level Kirim {n}
 	Show Keyframes	Tampilkan Bingkai Kunci
+	Lock Track	Kunci Trek
+	Sync Lock	Kunci Sinkronisasi
+	Show Track	Tampilkan Trek
+	Show Layer	Tampilkan Lapisan
 	Clip Keyframes	Bingkai Kunci Klip
 	Track Keyframes	Bingkai Kunci Trek
 	Delete	Hapus

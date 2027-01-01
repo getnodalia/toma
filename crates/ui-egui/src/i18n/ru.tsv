@@ -529,6 +529,10 @@
 	Mute	Без звука
 	Send {n} Level	Уровень посыла {n}
 	Show Keyframes	Показать ключевые кадры
+	Lock Track	Заблокировать дорожку
+	Sync Lock	Блокировка синхронизации
+	Show Track	Показать дорожку
+	Show Layer	Показать слой
 	Clip Keyframes	Ключевые кадры клипа
 	Track Keyframes	Ключевые кадры дорожки
 	Delete	Удалить

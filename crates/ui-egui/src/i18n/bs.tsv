@@ -558,6 +558,10 @@
 	Mute	Utišaj
 	Send {n} Level	Nivo slanja {n}
 	Show Keyframes	Prikaži ključne sličice
+	Lock Track	Zaključaj traku
+	Sync Lock	Zaključavanje sinhronizacije
+	Show Track	Prikaži traku
+	Show Layer	Prikaži sloj
 	Clip Keyframes	Ključne sličice klipa
 	Track Keyframes	Ključne sličice trake
 	Delete	Izbriši

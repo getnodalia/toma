@@ -542,6 +542,10 @@
 	Mute	Dempen
 	Send {n} Level	Send-niveau {n}
 	Show Keyframes	Keyframes tonen
+	Lock Track	Spoor vergrendelen
+	Sync Lock	Synchronisatievergrendeling
+	Show Track	Spoor tonen
+	Show Layer	Laag tonen
 	Clip Keyframes	Clipkeyframes
 	Track Keyframes	Spoorkeyframes
 	Delete	Verwijderen

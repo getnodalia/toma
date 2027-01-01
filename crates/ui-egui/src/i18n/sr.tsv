@@ -542,6 +542,10 @@
 	Mute	Утишај
 	Send {n} Level	Ниво слања {n}
 	Show Keyframes	Прикажи кључне кадрове
+	Lock Track	Закључај траку
+	Sync Lock	Закључавање синхронизације
+	Show Track	Прикажи траку
+	Show Layer	Прикажи слој
 	Clip Keyframes	Кључни кадрови клипа
 	Track Keyframes	Кључни кадрови траке
 	Delete	Обриши

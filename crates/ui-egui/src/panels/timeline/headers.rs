@@ -2,6 +2,7 @@ use super::layout::Row;
 use super::menus::{run_track_menu, track_column_menu, track_header_popup};
 use super::{Align2, Color32, CursorIcon, Icon, Rect, Sense, Sequence, TRACK_HEADER_TINT, Tokens, TomaApp, TrackKind, Value, json, label_color, pos2, vec2};
 use crate::own::Controls as _;
+use crate::own::Spot;
 
 /// A track-header button: the source patch, in the accent colour, or the track target, a quiet chip.
 struct PatchButton<'a> {
@@ -176,7 +177,7 @@ fn lock_button(ui: &mut egui::Ui, r: &Row, tr: &toma_project::Track, hrect: Rect
     ui.set_opacity(if near || tr.locked { 1.0 } else { 0.0 });
     let icon = if tr.locked { Icon::Lock } else { Icon::Unlock };
     let ink = if tr.locked { t.icon_active } else { t.text_dim };
-    let resp = crate::widgets::icon_toggle(ui, rect, icon, true, t, egui::Id::unique(("locked", r.track.0)), Some(ink));
+    let resp = Spot::new(rect, egui::Id::unique(("locked", r.track.0)), tl!("Lock Track")).quiet().on(tr.locked).small_icon(ui, icon, ink, t);
     ui.set_opacity(1.0);
     (rect, resp)
 }
@@ -204,7 +205,12 @@ fn header_line_buttons(
     let opacity = ui.opacity();
     let sr = small(62.0, upper_y);
     ui.set_opacity(if near || !tr.sync_lock { opacity } else { 0.0 });
-    let sresp = crate::widgets::icon_toggle(ui, sr, Icon::SyncLock, tr.sync_lock, t, egui::Id::unique(("syncLock", r.track.0)), Some(t.text_dim));
+    let sresp = Spot::new(sr, egui::Id::unique(("syncLock", r.track.0)), tl!("Sync Lock")).quiet().on(tr.sync_lock).small_icon(
+        ui,
+        Icon::SyncLock,
+        if tr.sync_lock { t.text_dim } else { t.text_faint },
+        t,
+    );
     app.auto.add(&format!("timeline.track.{label}.syncLock"), sr, "Toggle Sync Lock");
     if sresp.clicked() {
         actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "syncLock": !tr.sync_lock})));
@@ -212,14 +218,11 @@ fn header_line_buttons(
     ui.set_opacity(opacity);
     if r.kind == TrackKind::Video {
         let er = small(135.0, upper_y);
-        let eresp = crate::widgets::icon_toggle(
+        let eresp = Spot::new(er, egui::Id::unique(("enabled", r.track.0)), tl!("Show Track")).quiet().on(tr.enabled).small_icon(
             ui,
-            er,
             if tr.enabled { Icon::Eye } else { Icon::EyeOff },
-            true,
+            t.text_dim,
             t,
-            egui::Id::unique(("enabled", r.track.0)),
-            Some(t.text_dim),
         );
         app.auto.add(&format!("timeline.track.{label}.enabled"), er, "Toggle Track Output");
         if eresp.clicked() {
@@ -227,23 +230,23 @@ fn header_line_buttons(
         }
     } else {
         let mr = Rect::from_center_size(pos2(hrect.min.x + 118.0, upper_y), vec2(14.0, 14.0));
-        let mresp = crate::widgets::letter_toggle_clipped(
+        let mresp = Spot::new(mr.expand(1.0), egui::Id::unique(("mute", r.track.0)), tl!("Mute")).quiet().within(visible).on(tr.muted).letter(
             ui,
-            mr,
-            visible,
             "M",
-            tr.muted,
             Color32::from_rgb(0x2d, 0x9d, 0x78),
             t,
-            egui::Id::unique(("mute", r.track.0)),
         );
         app.auto.add(&format!("timeline.track.{label}.muted"), mr, "Mute Track");
         if mresp.clicked() {
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "muted": !tr.muted})));
         }
         let s2 = Rect::from_center_size(pos2(hrect.min.x + 135.0, upper_y), vec2(14.0, 14.0));
-        let so =
-            crate::widgets::letter_toggle_clipped(ui, s2, visible, "S", tr.solo, Color32::from_rgb(0xf0, 0xf0, 0x4f), t, egui::Id::unique(("solo", r.track.0)));
+        let so = Spot::new(s2.expand(1.0), egui::Id::unique(("solo", r.track.0)), tl!("Solo")).quiet().within(visible).on(tr.solo).letter(
+            ui,
+            "S",
+            Color32::from_rgb(0xf0, 0xf0, 0x4f),
+            t,
+        );
         app.auto.add(&format!("timeline.track.{label}.solo"), s2, "Solo Track");
         if so.clicked() {
             actions.push(("timeline.setTrack".into(), json!({"track": r.track.0, "solo": !tr.solo})));

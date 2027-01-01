@@ -576,6 +576,10 @@
 	Mute	Stumm
 	Send {n} Level	Pegel Send {n}
 	Show Keyframes	Keyframes anzeigen
+	Lock Track	Spur sperren
+	Sync Lock	Synchronisationssperre
+	Show Track	Spur anzeigen
+	Show Layer	Ebene anzeigen
 	Clip Keyframes	Clip-Keyframes
 	Track Keyframes	Spur-Keyframes
 	Delete	Löschen

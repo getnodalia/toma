@@ -536,6 +536,10 @@
 	Mute	Sessize Al
 	Send {n} Level	Gönderim {n} Düzeyi
 	Show Keyframes	Anahtar Kareleri Göster
+	Lock Track	Parçayı Kilitle
+	Sync Lock	Eşitleme Kilidi
+	Show Track	Parçayı Göster
+	Show Layer	Katmanı Göster
 	Clip Keyframes	Klip Anahtar Kareleri
 	Track Keyframes	İz Anahtar Kareleri
 	Delete	Sil

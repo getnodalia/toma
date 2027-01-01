@@ -2,10 +2,12 @@
 
 pub mod color_picker;
 
+use crate::own::Spot;
 use egui::{Align2, Color32, Rect, Response, Sense, Stroke, Ui, pos2, vec2};
 use toma_time::{FrameRate, Tick, TimeDisplay, parse_time_display};
 
 use crate::icons::{self, Icon};
+use crate::own::{Hot, Number};
 use crate::theme::Tokens;
 
 #[derive(Clone, Copy)]
@@ -77,136 +79,16 @@ impl<'a> HotNumberOptions<'a> {
 /// value fields apart.
 /// Returns (response, Some(new value) when changed).
 pub fn hot_number(ui: &mut Ui, label: &str, id: egui::Id, value: f64, options: HotNumberOptions<'_>) -> (Response, Option<f64>) {
-    let editing_id = id.with("editing");
-    let mut editing: Option<String> = ui.data(|d| d.get_temp(editing_id));
-    if let Some(buf) = editing.as_mut() {
-        return hot_number_editor(ui, label, id, value, options.range, options.suffix, buf);
-    }
-    hot_number_display(ui, id, value, options)
-}
-
-/// The single-line text editor shown after a click on a hot number.
-fn hot_number_editor(ui: &mut Ui, label: &str, id: egui::Id, value: f64, range: (f64, f64), suffix: &str, buf: &mut String) -> (Response, Option<f64>) {
-    let editing_id = id.with("editing");
-    let edit_id = id.with("edit");
-    let select_all_id = id.with("select-all");
-    arrows_start_from_the_end(ui, edit_id, buf);
-    // Up/Down step the typed value and commit it, leaving it selected (before the `TextEdit` sees the key)
-    let stepped = step_typed_value(ui, edit_id, buf, value, range, suffix);
-    let r = accessible_name(ui.add(text_line(buf).id(edit_id).desired_width(56.0).font(Tokens::ui(12.0))), label);
-    let mut out = stepped;
-    if r.lost_focus() {
-        // the field's own unit can be typed anywhere; calc ignores the common ones
-        let typed = if suffix.trim().is_empty() { buf.clone() } else { buf.replace(suffix.trim(), "") };
-        if let Some(v) = crate::calc::eval(&typed, value) {
-            out = Some(v.clamp(range.0, range.1));
-        }
-        ui.data_mut(|d| d.remove::<String>(editing_id));
-    } else {
-        let b = buf.clone();
-        ui.data_mut(|d| d.insert_temp(editing_id, b));
-        // select the whole value once the field has focus (egui collapses a selection to a caret
-        // in a field that does not have it yet), so typing replaces it as in Premiere
-        let focused = holds_focus(&r);
-        let selected_now = focused && ui.data_mut(|d| d.remove_temp::<bool>(select_all_id)).is_some();
-        if selected_now {
-            let mut st = egui::text_edit::TextEditState::load(ui.ctx(), edit_id).unwrap_or_default();
-            st.cursor.set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), egui::text::CCursor::new(buf.chars().count()))));
-            st.store(ui.ctx(), edit_id);
-        }
-        // the focus and the selection show on the next frame, which nothing else would trigger
-        if !focused || selected_now {
-            ui.ctx().request_repaint();
-        }
-        // only until it has focus: `request_focus` resets the field's focus-lock filter, and the
-        // arrow keys would then move focus out of the field (committing it) instead of the caret
-        if !focused {
-            r.request_focus();
-        }
-    }
-    (r, out)
-}
-
-/// Up/Down in a hot number's text field step the typed value as Premiere does: by 1, or by the last
-/// shown digit when the range is narrow (Exposure steps 0.01); Shift is x10 and Command x0.1, the
-/// drag multipliers. The new value replaces the text, stays selected (typing still replaces it) and
-/// is returned to be applied. The keys are consumed so the `TextEdit` does not move its caret.
-/// Call before drawing the `TextEdit` with id `edit_id` that holds `buf`.
-fn step_typed_value(ui: &Ui, edit_id: egui::Id, buf: &mut String, value: f64, range: (f64, f64), suffix: &str) -> Option<f64> {
-    let mut direction = 0.0;
-    let mut mult = 1.0;
-    ui.input_mut(|i| {
-        // Shift wins over Command, as in the drag. The modifiers are those of the key press
-        // itself, so a Shift+Command press is consumed and gets the Shift multiplier.
-        for (key, dir) in [(egui::Key::ArrowUp, 1.0), (egui::Key::ArrowDown, -1.0)] {
-            let mods = i
-                .events
-                .iter()
-                .find_map(|e| match e {
-                    egui::Event::Key { key: k, pressed: true, modifiers, .. } if *k == key => Some(*modifiers),
-                    _ => None,
-                })
-                .unwrap_or(i.modifiers);
-            let m = if mods.shift {
-                10.0
-            } else if mods.command {
-                0.1
-            } else {
-                1.0
-            };
-            if direction == 0.0 && i.consume_key(mods, key) {
-                direction = dir;
-                mult = m;
-            }
-        }
-    });
-    if direction == 0.0 {
-        return None;
-    }
-    let typed = if suffix.trim().is_empty() { buf.trim().to_owned() } else { buf.trim().replace(suffix.trim(), "") };
-    let current = crate::calc::eval(&typed, value).filter(|v| v.is_finite())?;
-    // the last shown digit: of a plain typed number as typed; of a calculation, of its result
-    let shown = if typed.trim().parse::<f64>().is_ok() {
-        typed.trim().split_once('.').map_or(0, |(_, f)| f.chars().filter(char::is_ascii_digit).count()).min(6)
-    } else {
-        let r = format!("{current:.6}");
-        r.split_once('.').map_or(0, |(_, f)| f.trim_end_matches('0').len())
-    };
-    let narrow = (range.1 - range.0).abs() <= 10.0;
-    let base = if narrow { 10f64.powi(-(shown as i32)) } else { 1.0 };
-    let step = base * mult;
-    // the step is a power of ten; up to seven digits, so Command keeps a tenth of a sixth digit
-    let step_digits = (-step.log10()).round().clamp(0.0, 7.0) as usize;
-    let decimals = shown.max(step_digits);
-    let text = format!("{:.decimals$}", (current + direction * step).clamp(range.0, range.1));
-    let new = text.parse::<f64>().ok()?;
-    let len = text.chars().count();
-    *buf = text;
-    let mut st = egui::text_edit::TextEditState::load(ui.ctx(), edit_id).unwrap_or_default();
-    st.cursor.set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), egui::text::CCursor::new(len))));
-    st.store(ui.ctx(), edit_id);
-    // at the edge of the range the value does not change: nothing to apply
-    ((new - value).abs() > f64::EPSILON).then_some(new)
-}
-
-/// Whether a field has keyboard focus, also while the window is in the background: `has_focus` is
-/// false then, as it is between control-channel inputs.
-fn holds_focus(r: &Response) -> bool {
-    r.ctx.memory(|m| m.has_focus(r.id))
-}
-
-/// Left/Right on a field's whole selected value start from its last digit: egui would jump to the
-/// start. Call before drawing the `TextEdit` with id `edit_id` that holds `text`.
-fn arrows_start_from_the_end(ui: &Ui, edit_id: egui::Id, text: &str) {
-    let arrow = ui.input(|i| i.modifiers.is_none() && (i.key_pressed(egui::Key::ArrowLeft) || i.key_pressed(egui::Key::ArrowRight)));
-    if arrow && let Some(mut st) = egui::text_edit::TextEditState::load(ui.ctx(), edit_id) {
-        let len = text.chars().count();
-        let all = [egui::text::CCursor::new(0), egui::text::CCursor::new(len)];
-        if len > 0 && st.cursor.char_range().is_some_and(|c| c.sorted_cursors() == all) {
-            st.cursor.set_char_range(Some(egui::text::CCursorRange::one(egui::text::CCursor::new(len))));
-            st.store(ui.ctx(), edit_id);
-        }
-    }
+    let HotNumberOptions { speed, range: (min, max), decimals, suffix, tokens: t } = options;
+    let unit = suffix.trim().to_owned();
+    // the field's own unit can be typed anywhere; calc ignores the common ones
+    let parse = move |text: &str, was: f64| if unit.is_empty() { crate::calc::eval(text, was) } else { crate::calc::eval(&text.replace(&unit, ""), was) };
+    let hot = Hot { font: Tokens::medium(12.5), ink: t.text, lit: Some(t.hot_text), size: None };
+    let mut now = value;
+    let number = Number::new(&mut now).id(id).hot(hot).speed(speed).range(min..=max).fixed_decimals(decimals).suffix(suffix).parse(parse);
+    let response = accessible_name(number.show(ui).response, label);
+    let changed = response.changed().then_some(now);
+    (response, changed)
 }
 
 /// Select the whole text of a single-line field when a click or Tab focuses it, so typing replaces the value as in Premiere.
@@ -231,51 +113,6 @@ pub fn select_all_on_focus(ui: &Ui, r: &Response, text: &str) {
     }
 }
 
-/// The painted, draggable value shown while the field is not in text-edit mode.
-fn hot_number_display(ui: &mut Ui, id: egui::Id, value: f64, options: HotNumberOptions<'_>) -> (Response, Option<f64>) {
-    let HotNumberOptions { speed, range, decimals, suffix, tokens: t } = options;
-    let text = format!("{value:.decimals$}{suffix}");
-    let galley = ui.painter().layout_no_wrap(text, Tokens::medium(12.5), t.text);
-    let (rect, resp) = ui.allocate_exact_size(galley.size() + vec2(4.0, 4.0), Sense::click_and_drag());
-    let col = if resp.hovered() || resp.dragged() { t.hot_text } else { t.text };
-    ui.painter().galley_with_override_text_color(rect.min + vec2(2.0, 2.0), galley, col);
-    if resp.hovered() || resp.dragged() {
-        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeHorizontal);
-        let y = rect.max.y - 1.0;
-        ui.painter().line_segment([pos2(rect.min.x + 2.0, y), pos2(rect.max.x - 2.0, y)], Stroke::new(1.0, col.gamma_multiply(0.6)));
-    }
-    let mut out = None;
-    if resp.dragged() {
-        let dx = resp.drag_delta().x as f64;
-        let mult = hot_number_drag_multiplier(ui);
-        let nv = (value + dx * speed * mult).clamp(range.0, range.1);
-        if (nv - value).abs() > f64::EPSILON {
-            out = Some(nv);
-        }
-    }
-    if resp.clicked() {
-        ui.data_mut(|d| {
-            d.insert_temp(id.with("editing"), format!("{value:.decimals$}"));
-            d.insert_temp(id.with("select-all"), true);
-        });
-        ui.ctx().request_repaint();
-    }
-    (resp, out)
-}
-
-/// Drag sensitivity: Shift ×10, Command ×0.1, otherwise ×1. Typed values are unaffected.
-fn hot_number_drag_multiplier(ui: &Ui) -> f64 {
-    ui.input(|i| {
-        if i.modifiers.shift {
-            10.0
-        } else if i.modifiers.command {
-            0.1
-        } else {
-            1.0
-        }
-    })
-}
-
 /// A large blue timecode readout (monitors/timeline) that moves its playhead: drag horizontally to
 /// scrub (1 frame per point, Shift ×10), click to type a time (Enter or clicking away commits,
 /// Escape cancels). Returns the time to go to (never before `min`), or why a typed time is invalid.
@@ -292,85 +129,42 @@ pub fn timecode_field(
     display: TimeDisplay,
     color: Color32,
 ) -> Option<Result<Tick, String>> {
-    let editing_id = id.with("editing");
-    let edit_id = id.with("edit");
-    let select_all_id = id.with("select-all");
-    if let Some(mut buf) = ui.data(|d| d.get_temp::<String>(editing_id)) {
-        arrows_start_from_the_end(ui, edit_id, &buf);
-        let r = accessible_name(ui.put(rect, text_line(&mut buf).id(edit_id).font(Tokens::timecode()).desired_width(rect.width())), "Timecode");
-        if r.lost_focus() {
-            ui.data_mut(|d| d.remove::<String>(editing_id));
-            if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                return None;
-            }
-            let typed = parse_time_display(&buf, rate, drop_frame, display, rate.frame_at(time));
-            return Some(typed.map(|f| rate.tick_of(f).max(min)).map_err(|e| e.to_string()));
-        }
-        // select the whole value once the field has focus: egui collapses a selection to a caret
-        // in a field that does not have it yet
-        let focused = holds_focus(&r);
-        let selected_now = focused && ui.data_mut(|d| d.remove_temp::<bool>(select_all_id)).is_some();
-        if selected_now {
-            let mut st = egui::text_edit::TextEditState::load(ui.ctx(), edit_id).unwrap_or_default();
-            st.cursor.set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), egui::text::CCursor::new(buf.chars().count()))));
-            st.store(ui.ctx(), edit_id);
-        }
-        // the focus and the selection show on the next frame, which nothing else would trigger
-        if !focused || selected_now {
-            ui.ctx().request_repaint();
-        }
-        ui.data_mut(|d| d.insert_temp(editing_id, buf));
-        // only until it has focus: `request_focus` resets the field's focus-lock filter, and the
-        // arrow keys would then move focus out of the field (committing it) instead of the caret
-        if !focused {
-            r.request_focus();
-        }
-        return None;
-    }
-    let resp = ui.interact(rect, id, Sense::click_and_drag());
-    ui.painter().text(pos2(rect.min.x, rect.center().y), Align2::LEFT_CENTER, text, Tokens::timecode(), color);
-    // (frame at the press, frames dragged so far, where the pointer was pressed)
-    let drag_id = id.with("drag");
-    let mult = if ui.input(|i| i.modifiers.shift) { 10.0 } else { 1.0 };
+    let (frame, first) = (rate.frame_at(time), rate.frame_at(min));
+    let shown = text.to_owned();
+    let format = move |v: f64| {
+        let at = v as i64;
+        if at == frame { shown.clone() } else { toma_time::format_time(rate.tick_of(at), rate, drop_frame, display, 48_000) }
+    };
+    let read = move |text: &str| parse_time_display(text, rate, drop_frame, display, frame);
+    let mut now = frame as f64;
+    // written, it has an edge around its text, which at rest goes where `rect` begins
+    let place = Rect::from_center_size(rect.center() - vec2(2.0, 0.0), vec2(rect.width() + 4.0, rect.height().max(26.0)));
+    let number = Number::new(&mut now)
+        .id(id)
+        .hot(Hot { font: Tokens::timecode(), ink: color, lit: None, size: Some(place.size()) })
+        .range(first as f64..=1e12)
+        .fixed_decimals(0)
+        .reads(format, move |text, _| read(text).ok().map(|f| f as f64));
+    let told = ui.scope_builder(egui::UiBuilder::new().max_rect(place), |ui| number.show(ui)).inner;
+    let resp = accessible_name(told.response, "Timecode");
+    // hidden while scrubbing, put back where it was pressed on release
+    let pressed_id = id.with("pressed");
     if resp.drag_started() {
         let origin = ui.input(|i| i.pointer.press_origin()).unwrap_or(rect.center());
-        let now = resp.interact_pointer_pos().unwrap_or(origin);
-        // egui reports a drag only past its click threshold: count the movement before that,
-        // less this frame's delta, which the `dragged` branch below adds
-        let early = f64::from(now.x - origin.x - resp.drag_delta().x) * mult;
-        ui.data_mut(|d| d.insert_temp(drag_id, (rate.frame_at(time), early, origin)));
+        ui.data_mut(|d| d.insert_temp(pressed_id, origin));
     }
-    let mut out = None;
     if resp.dragged() {
-        // hidden while scrubbing, put back where it was pressed on release (below)
         ui.ctx().set_cursor_icon(egui::CursorIcon::None);
-        if let Some((start, acc, origin)) = ui.data(|d| d.get_temp::<(i64, f64, egui::Pos2)>(drag_id)) {
-            // held at `min` so dragging back moves again at once
-            let acc = (acc + f64::from(resp.drag_delta().x) * mult).max((rate.frame_at(min) - start) as f64);
-            ui.data_mut(|d| d.insert_temp(drag_id, (start, acc, origin)));
-            let target = rate.tick_of(start.saturating_add(acc.trunc() as i64)).max(min);
-            if target != time {
-                out = Some(Ok(target));
-            }
-        }
-    } else if resp.hovered() {
-        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeHorizontal);
     }
     if resp.drag_stopped()
-        && let Some((_, _, origin)) = ui.data_mut(|d| d.remove_temp::<(i64, f64, egui::Pos2)>(drag_id))
+        && let Some(origin) = ui.data_mut(|d| d.remove_temp::<egui::Pos2>(pressed_id))
     {
         ui.ctx().send_viewport_cmd(egui::ViewportCommand::CursorPosition(origin));
     }
-    if resp.clicked() {
-        // the field asks for focus itself next frame: asking now, before it exists, leaves the
-        // accessibility tree focused on a node it does not have
-        ui.data_mut(|d| {
-            d.insert_temp(editing_id, text.to_string());
-            d.insert_temp(select_all_id, true);
-        });
-        ui.ctx().request_repaint();
+    if let Some(Err(e)) = told.refused.map(|t| read(&t)) {
+        return Some(Err(e.to_string()));
     }
-    out
+    resp.changed().then(|| Ok(rate.tick_of(now as i64).max(min)))
 }
 
 /// Escape closes a dialog or popup only when no mouse button is held: with one held it cancels the
@@ -405,10 +199,8 @@ pub fn revert_drag_on_escape<T: Clone + Send + Sync + 'static>(ctx: &egui::Conte
 /// A twirl-down section header (Effect Controls / Color Grading style). Returns open state.
 pub fn section_header(ui: &mut Ui, id: egui::Id, title: &str, open: bool, t: &Tokens, bold: bool) -> (Response, bool) {
     let w = ui.available_width();
-    let (rect, resp) = ui.allocate_exact_size(vec2(w, 22.0), Sense::click());
-    if resp.hovered() {
-        ui.painter().rect_filled(rect, 0.0, t.hover);
-    }
+    let (rect, _) = ui.allocate_exact_size(vec2(w, 22.0), Sense::hover());
+    let resp = Spot::new(rect, id, title).quiet().on(open).ground([Color32::TRANSPARENT, t.hover, t.hover], 0.0).show(ui);
     let chev = Rect::from_center_size(pos2(rect.min.x + 10.0, rect.center().y), vec2(12.0, 12.0));
     icons::paint(ui.painter(), chev, if open { Icon::ChevronDown } else { Icon::ChevronRight }, t.text_dim);
     ui.painter().text(
@@ -418,48 +210,8 @@ pub fn section_header(ui: &mut Ui, id: egui::Id, title: &str, open: bool, t: &To
         if bold { Tokens::semibold(12.0) } else { Tokens::ui(12.0) },
         t.text,
     );
-    let _ = id;
     let open = if resp.clicked() { !open } else { open };
     (resp, open)
-}
-
-/// A small pill toggle button with text (e.g. "M", "S" on track headers).
-pub fn letter_toggle(ui: &mut Ui, rect: Rect, letter: &str, on: bool, on_color: Color32, t: &Tokens, id: egui::Id) -> Response {
-    letter_toggle_clipped(ui, rect, ui.clip_rect(), letter, on, on_color, t, id)
-}
-
-/// [`letter_toggle`] shown only where `rect` meets `clip`, such as a Timeline track header scrolled
-/// partly out of its half: the button keeps its size and is cut off at the edge, takes clicks only
-/// where it shows, and draws nothing once it is scrolled out entirely.
-#[allow(clippy::too_many_arguments)]
-pub fn letter_toggle_clipped(ui: &mut Ui, rect: Rect, clip: Rect, letter: &str, on: bool, on_color: Color32, t: &Tokens, id: egui::Id) -> Response {
-    let visible = rect.intersect(clip);
-    let resp = ui.interact(if visible.is_positive() { visible } else { Rect::NOTHING }, id, Sense::click());
-    if !visible.is_positive() {
-        return resp;
-    }
-    let p = ui.painter().with_clip_rect(visible.intersect(ui.clip_rect()));
-    let bg = if on {
-        on_color
-    } else if resp.hovered() {
-        t.hover
-    } else {
-        Color32::TRANSPARENT
-    };
-    p.rect_filled(rect.expand(1.0), 5.0, bg);
-    p.text(rect.center(), Align2::CENTER_CENTER, letter, Tokens::semibold(10.5), if on { Color32::BLACK } else { t.text_dim });
-    resp
-}
-
-/// A flat icon toggle inside a rect.
-pub fn icon_toggle(ui: &mut Ui, rect: Rect, icon: Icon, on: bool, t: &Tokens, id: egui::Id, on_color: Option<Color32>) -> Response {
-    let resp = ui.interact(rect, id, Sense::click());
-    if resp.hovered() {
-        ui.painter().rect_filled(rect, 5.0, t.hover);
-    }
-    let col = if on { on_color.unwrap_or(t.icon) } else { t.text_faint };
-    icons::paint(ui.painter(), rect.shrink(rect.width() * 0.16), icon, col);
-    resp
 }
 
 /// A one-line text field with its text centred across the height, as every other control has it.
@@ -553,8 +305,7 @@ pub fn zoom_capsule(p: &egui::Painter, bar: Rect, thumb: Rect, hover: bool, t: &
 /// Premiere-style dropdown text ("Fit ▾").
 pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::Id) -> Response {
     // No outline: the fill, a shade off the panel, shows the control; hovering changes the shade.
-    let resp = ui.interact(rect, id, Sense::click());
-    ui.painter().rect_filled(rect, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
+    let resp = Spot::new(rect, id, text).quiet().ground([t.field_bg, t.hover, t.hover], t.radius_sm).show(ui);
     let words = crate::panels::project_views::elided_name(ui, text, Tokens::ui(12.0), t.text, (rect.width() - 29.0).max(0.0));
     ui.painter().galley(pos2(rect.min.x + 9.0, rect.center().y - words.size().y / 2.0), words, t.text);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.max.x - 11.0, rect.center().y), vec2(9.0, 9.0)), Icon::ChevronDown, t.text_dim);
@@ -806,29 +557,32 @@ mod tests {
     fn a_hot_number_edit_field_uses_the_parameter_label() {
         use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
-        let id = egui::Id::unique("hot-labelled");
+        let t = Tokens::for_kind(ThemeKind::Dark);
+        let mut ready = false;
         let mut harness = Harness::builder().with_size(egui::vec2(240.0, 60.0)).build_ui_state(
             move |ui, _: &mut ()| {
-                let t = Tokens::for_kind(ThemeKind::Dark);
-                ui.data_mut(|d| {
-                    d.insert_temp(id.with("editing"), "12.5".to_string());
-                    d.insert_temp(id.with("select-all"), false);
-                });
-                hot_number(ui, "Position X", id, 12.5, HotNumberOptions::new(1.0, (-1000.0, 1000.0), 1, "", &t));
+                if !std::mem::replace(&mut ready, true) {
+                    crate::theme::install(ui.ctx(), &t);
+                    return;
+                }
+                hot_number(ui, "Position X", egui::Id::unique("hot-labelled"), 12.5, HotNumberOptions::new(1.0, (-1000.0, 1000.0), 1, "", &t));
             },
             (),
         );
         harness.run_steps(2);
+        harness.get_by_label("Position X").click();
+        harness.run_steps(2);
+        assert!(harness.ctx.text_edit_focused());
         harness.check_accessibility();
         assert!(harness.query_by_label("Position X").is_some(), "the field is reachable by its parameter label");
         assert!(harness.query_by_label("Value").is_none(), "the generic label is gone");
     }
 
     /// A Timeline track's Mute and Solo buttons drew their letter outside the header once its track
-    /// was scrolled out of the audio half, over the video tracks: what a clipped letter toggle
+    /// was scrolled out of the audio half, over the video tracks: what a cut button
     /// draws stays inside the clip, and nothing is drawn once it is out entirely.
     #[test]
-    fn a_clipped_letter_toggle_draws_only_inside_its_clip() {
+    fn a_cut_button_draws_only_inside_its_clip() {
         let t = Tokens::for_kind(ThemeKind::Dark);
         let ctx = egui::Context::default();
         crate::theme::install(&ctx, &t); // the letters' semibold font
@@ -837,8 +591,9 @@ mod tests {
             for _ in 0..2 {
                 let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
                     let r = Rect::from_min_size(pos2(20.0, y), vec2(14.0, 14.0));
-                    letter_toggle_clipped(ui, r, clip, "M", false, Color32::WHITE, &t, egui::Id::unique("m"));
-                    letter_toggle_clipped(ui, r.translate(vec2(20.0, 0.0)), clip, "S", true, Color32::YELLOW, &t, egui::Id::unique("s"));
+                    Spot::new(r, egui::Id::unique("m"), "Mute").within(clip).on(false).letter(ui, "M", Color32::WHITE, &t);
+                    let s = r.translate(vec2(20.0, 0.0));
+                    Spot::new(s, egui::Id::unique("s"), "Solo").within(clip).on(true).letter(ui, "S", Color32::YELLOW, &t);
                 });
                 out.textures_delta.clear();
                 assert_eq!(!out.shapes.is_empty(), shows, "button at y {y}");
@@ -861,7 +616,7 @@ mod tests {
         for _ in 0..4 {
             frame(&ctx, vec![], id);
         }
-        let st = egui::text_edit::TextEditState::load(&ctx, id.with("edit")).unwrap_or_default();
+        let st = egui::text_edit::TextEditState::load(&ctx, id).unwrap_or_default();
         let range = st.cursor.char_range().map(|c| c.sorted_cursors());
         assert_eq!(range, Some([egui::text::CCursor::new(0), egui::text::CCursor::new(5)]));
     }

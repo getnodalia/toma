@@ -1,5 +1,6 @@
 use super::*;
 use crate::own::Controls as _;
+use crate::own::Spot;
 use toma_project::graphic_design::{CharStyle, char_style_at, range_styles};
 
 // ---------------------------------------------------------------------------------------------
@@ -172,22 +173,15 @@ impl Ctx<'_> {
     /// off at the playhead, like the one in Effect Controls. While a property animates, changing
     /// it here adds or updates a keyframe at the playhead instead of changing it everywhere. A
     /// Type-tool selection edits the selected characters, which have no keyframes: no stopwatch.
-    fn stopwatch(&mut self, ui: &egui::Ui, row: Rect, id: &str) {
+    fn stopwatch(&mut self, ui: &mut egui::Ui, row: Rect, id: &str) {
         let animatable = self.e.def().and_then(|d| d.param(id)).is_some_and(|d| d.animatable);
         if !animatable || (self.range.is_some() && char_style_key(id).is_some()) {
             return;
         }
         let animated = self.e.params.get(id).is_some_and(|p| p.is_animated());
         let sw = Rect::from_center_size(pos2(row.min.x + 8.0, row.center().y), vec2(12.0, 12.0));
-        let resp = ui.interact(sw.expand(2.0), egui::Id::unique(("gfxsw", self.clip.0, self.layer, id)), Sense::click()).on_hover_text(tl!("Toggle animation"));
-        let tint = if animated {
-            self.t.accent
-        } else if resp.hovered() {
-            self.t.text
-        } else {
-            self.t.text_faint
-        };
-        icons::paint(ui.painter(), sw, Icon::Stopwatch, tint);
+        let watch = Spot::new(sw.expand(2.0), egui::Id::unique(("gfxsw", self.clip.0, self.layer, id)), tl!("Toggle animation")).on(animated);
+        let resp = watch.icon(ui, Icon::Stopwatch, 12.0, if animated { [self.t.accent; 2] } else { [self.t.text_faint, self.t.text] });
         self.autos.push((format!("graphics.prop.{id}.stopwatch"), sw, "Toggle animation".to_string()));
         if resp.clicked() {
             self.actions.push(("effects.toggleAnimation".into(), json!({"clip": self.clip.0, "effect": self.eidx, "param": id})));
@@ -309,7 +303,8 @@ fn section_header(ui: &mut egui::Ui, app: &mut TomaApp, name: &str, t: &Tokens) 
     ui.add_space(4.0);
     let key = format!("gfx:{name}");
     let open = !app.ui.collapsed_fx.contains(&key);
-    let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
+    let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
+    let resp = Spot::new(r, egui::Id::unique(&key), crate::i18n::t(name)).quiet().on(open).show(ui);
     ui.painter().line_segment([r.left_top(), r.right_top()], Stroke::new(1.0, t.separator));
     icons::paint(
         ui.painter(),
@@ -329,79 +324,19 @@ fn section_header(ui: &mut egui::Ui, app: &mut TomaApp, name: &str, t: &Tokens) 
     (open, r)
 }
 
-/// A small code-drawn alignment glyph (original artwork: bars against an edge line).
-fn align_glyph(p: &egui::Painter, r: Rect, how: &str, c: Color32) {
-    let s = Stroke::new(1.2, c);
-    let (x0, x1, y0, y1) = (r.min.x + 2.0, r.max.x - 2.0, r.min.y + 2.0, r.max.y - 2.0);
-    let (cx, cy) = ((x0 + x1) / 2.0, (y0 + y1) / 2.0);
-    let bar = |a: Pos2, b: Pos2| p.rect_filled(Rect::from_two_pos(a, b), 0.0, c);
-    match how {
-        "left" => {
-            p.line_segment([pos2(x0, y0), pos2(x0, y1)], s);
-            bar(pos2(x0 + 2.0, y0 + 2.0), pos2(x1, y0 + 5.0));
-            bar(pos2(x0 + 2.0, y1 - 5.0), pos2(cx + 1.0, y1 - 2.0));
-        }
-        "right" => {
-            p.line_segment([pos2(x1, y0), pos2(x1, y1)], s);
-            bar(pos2(x0, y0 + 2.0), pos2(x1 - 2.0, y0 + 5.0));
-            bar(pos2(cx - 1.0, y1 - 5.0), pos2(x1 - 2.0, y1 - 2.0));
-        }
-        "hcenter" => {
-            p.line_segment([pos2(cx, y0), pos2(cx, y1)], s);
-            bar(pos2(x0 + 1.0, y0 + 2.0), pos2(x1 - 1.0, y0 + 5.0));
-            bar(pos2(cx - 3.0, y1 - 5.0), pos2(cx + 3.0, y1 - 2.0));
-        }
-        "top" => {
-            p.line_segment([pos2(x0, y0), pos2(x1, y0)], s);
-            bar(pos2(x0 + 2.0, y0 + 2.0), pos2(x0 + 5.0, y1));
-            bar(pos2(x1 - 5.0, y0 + 2.0), pos2(x1 - 2.0, cy + 1.0));
-        }
-        "bottom" => {
-            p.line_segment([pos2(x0, y1), pos2(x1, y1)], s);
-            bar(pos2(x0 + 2.0, y0), pos2(x0 + 5.0, y1 - 2.0));
-            bar(pos2(x1 - 5.0, cy - 1.0), pos2(x1 - 2.0, y1 - 2.0));
-        }
-        "vcenter" => {
-            p.line_segment([pos2(x0, cy), pos2(x1, cy)], s);
-            bar(pos2(x0 + 2.0, y0 + 1.0), pos2(x0 + 5.0, y1 - 1.0));
-            bar(pos2(x1 - 5.0, cy - 3.0), pos2(x1 - 2.0, cy + 3.0));
-        }
-        "dh" => {
-            for x in [x0 + 1.0, cx - 1.5, x1 - 4.0] {
-                bar(pos2(x, y0 + 3.0), pos2(x + 3.0, y1 - 3.0));
-            }
-        }
-        "dv" => {
-            for y in [y0 + 1.0, cy - 1.5, y1 - 4.0] {
-                bar(pos2(x0 + 3.0, y), pos2(x1 - 3.0, y + 3.0));
-            }
-        }
-        // paragraph alignment: four text lines
-        a @ ("pl" | "pc" | "pr" | "pj") => {
-            for (i, w) in [1.0f32, 0.6, 0.85, 0.5].iter().enumerate() {
-                let w = if a == "pj" && i < 3 { 1.0 } else { *w } * (x1 - x0);
-                let y = y0 + 1.0 + i as f32 * 3.2;
-                let xa = match a {
-                    "pc" => cx - w / 2.0,
-                    "pr" => x1 - w,
-                    _ => x0,
-                };
-                p.line_segment([pos2(xa, y), pos2(xa + w, y)], s);
-            }
-        }
-        _ => {}
+/// A button of the panel with `tip` for a name; the ground of the ones that are on is a shade brighter.
+fn tool<'a>(ui: &mut egui::Ui, width: f32, tip: &'a str, on: Option<bool>, t: &Tokens) -> Spot<'a> {
+    let (r, place) = ui.allocate_exact_size(vec2(width, 22.0), Sense::hover());
+    let mut spot = Spot::new(r, place.id.with("tool"), tip);
+    if let Some(on) = on {
+        spot = spot.on(on);
     }
+    spot.lit(t)
 }
 
-fn glyph_button(ui: &mut egui::Ui, how: &str, tip: &str, on: bool, t: &Tokens) -> egui::Response {
-    let (r, resp) = ui.allocate_exact_size(vec2(24.0, 22.0), Sense::click());
-    if on {
-        ui.painter().rect_filled(r, 3.0, Color32::from_rgb(0x4b, 0x4b, 0x4b));
-    } else if resp.hovered() {
-        ui.painter().rect_filled(r, t.radius_sm, t.hover);
-    }
-    align_glyph(ui.painter(), Rect::from_center_size(r.center(), vec2(16.0, 14.0)), how, if resp.hovered() || on { t.text } else { t.text_dim });
-    resp.on_hover_text(tip)
+fn icon_button(ui: &mut egui::Ui, icon: &str, tip: &str, on: Option<bool>, t: &Tokens) -> egui::Response {
+    let ink = if on == Some(true) { t.text } else { t.text_dim };
+    tool(ui, 24.0, tip, on, t).named_icon(ui, icon, 16.0, [ink, t.text])
 }
 
 /// The stroke some letter buttons draw over their letter: slanted for Faux Italic, through it for
@@ -421,14 +356,8 @@ fn letter_button_mark(ui: &egui::Ui, id: &str, r: &egui::Response, on: bool, t: 
 }
 
 fn letter_button(ui: &mut egui::Ui, text: &str, tip: &str, on: bool, t: &Tokens, font: egui::FontId) -> egui::Response {
-    let (r, resp) = ui.allocate_exact_size(vec2(26.0, 22.0), Sense::click());
-    if on {
-        ui.painter().rect_filled(r, 3.0, Color32::from_rgb(0x4b, 0x4b, 0x4b));
-    } else if resp.hovered() {
-        ui.painter().rect_filled(r, t.radius_sm, t.hover);
-    }
-    ui.painter().text(r.center(), Align2::CENTER_CENTER, text, font, if on || resp.hovered() { t.text } else { t.text_dim });
-    resp.on_hover_text(tip)
+    let ink = if on { t.text } else { t.text_dim };
+    tool(ui, 26.0, tip, Some(on), t).text(ui, text, font, [ink, t.text])
 }
 
 /// The graphic editor (Properties panel / Essential Graphics ▸ Edit).
@@ -450,16 +379,12 @@ fn layers_section(
     if section(ui, app, "Layers", &t) {
         ui.horizontal(|ui| {
             ui.add_space(14.0);
-            for (label, key, tip, cmd, p) in [
-                ("T", "NewTextLayer", tl!("New Text Layer"), "graphics.newText", json!({"clip": clip.0, "text": tl!("New Text")})),
-                ("", "NewRectangle", tl!("New Rectangle"), "graphics.newShape", json!({"clip": clip.0, "shape": "rectangle"})),
-                ("", "NewEllipse", tl!("New Ellipse"), "graphics.newShape", json!({"clip": clip.0, "shape": "ellipse", "size": [200, 200]})),
+            for (icon, key, tip, cmd, p) in [
+                ("text", "NewTextLayer", tl!("New Text Layer"), "graphics.newText", json!({"clip": clip.0, "text": tl!("New Text")})),
+                ("rectangle", "NewRectangle", tl!("New Rectangle"), "graphics.newShape", json!({"clip": clip.0, "shape": "rectangle"})),
+                ("ellipse", "NewEllipse", tl!("New Ellipse"), "graphics.newShape", json!({"clip": clip.0, "shape": "ellipse", "size": [200, 200]})),
             ] {
-                let r = letter_button(ui, label, tip, false, &t, Tokens::semibold(13.0));
-                if label.is_empty() {
-                    let ir = Rect::from_center_size(r.rect.center(), vec2(14.0, 14.0));
-                    icons::paint(ui.painter(), ir, if key == "NewRectangle" { Icon::Rectangle } else { Icon::Ellipse }, t.text_dim);
-                }
+                let r = icon_button(ui, icon, tip, None, &t);
                 autos.push((format!("graphics.{key}"), r.rect, tip.into()));
                 if r.clicked() {
                     actions.push((cmd.into(), p));
@@ -467,39 +392,37 @@ fn layers_section(
             }
             ui.add_space(8.0);
             if let Some(l) = sel {
-                for (label, tip, to) in [("↑", tl!("Bring Forward"), "forward"), ("↓", tl!("Send Backward"), "backward")] {
-                    let r = letter_button(ui, label, tip, false, &t, Tokens::ui(13.0));
+                for (icon, tip, to) in [("bring-forward", tl!("Bring Forward"), "forward"), ("send-backward", tl!("Send Backward"), "backward")] {
+                    let r = icon_button(ui, icon, tip, None, &t);
                     autos.push((format!("graphics.arrange.{to}"), r.rect, tip.into()));
                     if r.clicked() {
                         actions.push(("graphics.arrangeLayer".into(), json!({"clip": clip.0, "layer": l, "to": to})));
                     }
                 }
-                let (dr, dresp) = ui.allocate_exact_size(vec2(24.0, 22.0), Sense::click());
-                icons::paint(ui.painter(), dr.shrink(4.0), Icon::Trash, if dresp.hovered() { t.text } else { t.text_dim });
-                autos.push(("graphics.deleteLayer".into(), dr, "Delete Layer".into()));
-                if dresp.on_hover_text(tl!("Delete Layer")).clicked() {
+                let r = icon_button(ui, "delete", tl!("Delete Layer"), None, &t);
+                autos.push(("graphics.deleteLayer".into(), r.rect, "Delete Layer".into()));
+                if r.clicked() {
                     actions.push(("graphics.deleteLayer".into(), json!({"clip": clip.0, "layer": l})));
                 }
             }
         });
         for (li, &ei) in idx.iter().enumerate().rev() {
             let e = &it.effects[ei];
-            let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::click());
+            let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::hover());
             let on = sel == Some(li);
-            if on {
-                ui.painter().rect_filled(r, 2.0, Color32::from_rgb(0x2e, 0x3d, 0x55));
-            } else if resp.hovered() {
-                ui.painter().rect_filled(r, t.radius_sm, t.hover);
-            }
-            let kind = if e.effect == graphic::TEXT_LAYER { "T" } else { "◆" };
-            ui.painter().text(pos2(r.min.x + 22.0, r.center().y), Align2::CENTER_CENTER, kind, Tokens::semibold(12.0), t.text_dim);
-            ui.painter().text(pos2(r.min.x + 38.0, r.center().y), Align2::LEFT_CENTER, layer_display_name(e, li), Tokens::ui(12.0), t.text);
+            let name = layer_display_name(e, li);
+            let ground = if on { [t.row_selected; 3] } else { [Color32::TRANSPARENT, t.hover, t.hover] };
+            let resp = Spot::new(r, egui::Id::unique(("gfx-layer", clip.0, li)), &name).quiet().on(on).ground(ground, t.radius_sm).show(ui);
+            let kind = if e.effect == graphic::TEXT_LAYER { Icon::Type } else { Icon::Rectangle };
+            icons::paint(ui.painter(), Rect::from_center_size(pos2(r.min.x + 22.0, r.center().y), vec2(14.0, 14.0)), kind, t.text_dim);
+            let shown = crate::panels::project_views::elided_name(ui, &name, Tokens::ui(12.0), t.text, (r.width() - 66.0).max(0.0));
+            ui.painter().galley(pos2(r.min.x + 38.0, r.center().y - shown.size().y / 2.0), shown, t.text);
             // visibility
             let er = Rect::from_center_size(pos2(r.max.x - 14.0, r.center().y), vec2(16.0, 16.0));
-            let eresp = ui.interact(er, egui::Id::unique(("gfx-eye", clip.0, li)), Sense::click());
-            icons::paint(ui.painter(), er.shrink(2.0), if e.enabled { Icon::Eye } else { Icon::EyeOff }, t.text_dim);
+            let eye = Spot::new(er, egui::Id::unique(("gfx-eye", clip.0, li)), tl!("Show Layer")).quiet().on(e.enabled);
+            let eresp = eye.icon(ui, if e.enabled { Icon::Eye } else { Icon::EyeOff }, 12.0, [t.text_dim, t.text]);
             autos.push((format!("graphics.layers.{li}.visible"), er, "Toggle visibility".into()));
-            autos.push((format!("graphics.layers.{li}"), r, layer_display_name(e, li)));
+            autos.push((format!("graphics.layers.{li}"), r, name));
             if eresp.clicked() {
                 actions.push(("graphics.set".into(), json!({"clip": clip.0, "layer": li, "props": {"enabled": !e.enabled}})));
             } else if resp.clicked() {
@@ -525,10 +448,10 @@ fn text_section_header(
     let (open, head) = section_header(ui, app, "Text", &t);
     // Text Properties: the layer type (point / paragraph) and text styling
     let wr = Rect::from_center_size(pos2(head.max.x - 16.0, head.center().y), vec2(22.0, 22.0));
-    let wresp = ui.interact(wr, egui::Id::unique(("gfx-text-props", clip.0, l)), Sense::click());
-    icons::paint(ui.painter(), wr.shrink(4.0), Icon::Wrench, if wresp.hovered() { t.text } else { t.text_dim });
+    let wrench = Spot::new(wr, egui::Id::unique(("gfx-text-props", clip.0, l)), tl!("Text Properties"));
+    let wresp = wrench.icon(ui, Icon::Wrench, 14.0, [t.text_dim, t.text]);
     autos.push(("graphics.textProperties".into(), wr, "Text Properties".into()));
-    if wresp.on_hover_text(tl!("Text Properties")).clicked() {
+    if wresp.clicked() {
         let flag = |id: &str| pv(e, id, mt).as_bool().unwrap_or(false);
         let ligatures = flag("ligatures");
         app.ui.text_props_dialog = Some(TextPropsDialog {
@@ -621,23 +544,25 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         if section(ui, app, "Align and Transform", &t) {
             ui.horizontal(|ui| {
                 ui.add_space(14.0);
-                for (how, tip) in [
-                    ("left", tl!("Align Left")),
-                    ("hcenter", tl!("Align Center Horizontally")),
-                    ("right", tl!("Align Right")),
-                    ("top", tl!("Align Top")),
-                    ("vcenter", tl!("Align Center Vertically")),
-                    ("bottom", tl!("Align Bottom")),
+                for (how, icon, tip) in [
+                    ("left", "align-objects-left", tl!("Align Left")),
+                    ("hcenter", "align-objects-center", tl!("Align Center Horizontally")),
+                    ("right", "align-objects-right", tl!("Align Right")),
+                    ("top", "align-objects-top", tl!("Align Top")),
+                    ("vcenter", "align-objects-middle", tl!("Align Center Vertically")),
+                    ("bottom", "align-objects-bottom", tl!("Align Bottom")),
                 ] {
-                    let r = glyph_button(ui, how, tip, false, &t);
+                    let r = icon_button(ui, icon, tip, None, &t);
                     cx.autos.push((format!("graphics.align.{how}"), r.rect, tip.into()));
                     if r.clicked() {
                         cx.actions.push(("graphics.align".into(), json!({"clip": clip.0, "align": how})));
                     }
                 }
                 ui.add_space(6.0);
-                for (how, axis, tip) in [("dh", "horizontal", tl!("Distribute Horizontally")), ("dv", "vertical", tl!("Distribute Vertically"))] {
-                    let r = glyph_button(ui, how, tip, false, &t);
+                for (icon, axis, tip) in
+                    [("distribute", "horizontal", tl!("Distribute Horizontally")), ("distribute-vertical", "vertical", tl!("Distribute Vertically"))]
+                {
+                    let r = icon_button(ui, icon, tip, None, &t);
                     cx.autos.push((format!("graphics.distribute.{axis}"), r.rect, tip.into()));
                     if r.clicked() {
                         cx.actions.push(("graphics.distribute".into(), json!({"clip": clip.0, "axis": axis, "layers": (0..idx.len()).collect::<Vec<_>>()})));
@@ -716,10 +641,16 @@ pub fn properties(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 _ => 0,
             };
             let (_, mut vui) = cx.row(ui, tl!("Alignment"));
-            for (i, (how, tip)) in
-                [("pl", tl!("Left Align Text")), ("pc", tl!("Center Align Text")), ("pr", tl!("Right Align Text")), ("pj", tl!("Justify"))].iter().enumerate()
+            for (i, (icon, tip)) in [
+                ("align-left", tl!("Left Align Text")),
+                ("align-center", tl!("Center Align Text")),
+                ("align-right", tl!("Right Align Text")),
+                ("align-justify", tl!("Justify")),
+            ]
+            .iter()
+            .enumerate()
             {
-                let r = glyph_button(&mut vui, how, tip, align == i as u32, &t);
+                let r = icon_button(&mut vui, icon, tip, Some(align == i as u32), &t);
                 cx.auto(&format!("align.{i}"), r.rect, tip);
                 if r.clicked() {
                     cx.set("align", json!(i));

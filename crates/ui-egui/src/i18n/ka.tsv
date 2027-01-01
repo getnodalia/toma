@@ -542,6 +542,10 @@
 	Mute	დადუმება
 	Send {n} Level	გაგზავნის დონე {n}
 	Show Keyframes	საკვანძო კადრების ჩვენება
+	Lock Track	ტრეკის ჩაკეტვა
+	Sync Lock	სინქრონიზაციის ჩაკეტვა
+	Show Track	ტრეკის ჩვენება
+	Show Layer	ფენის ჩვენება
 	Clip Keyframes	კლიპის საკვანძო კადრები
 	Track Keyframes	ტრეკის საკვანძო კადრები
 	Delete	წაშლა

@@ -542,6 +542,10 @@
 	Mute	Заглушаване
 	Send {n} Level	Ниво на изпращане {n}
 	Show Keyframes	Показване на ключовите кадри
+	Lock Track	Заключване на пистата
+	Sync Lock	Заключване на синхронизацията
+	Show Track	Показване на пистата
+	Show Layer	Показване на слоя
 	Clip Keyframes	Ключови кадри на клипа
 	Track Keyframes	Ключови кадри на пистата
 	Delete	Изтриване

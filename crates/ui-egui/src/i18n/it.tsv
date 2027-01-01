@@ -543,6 +543,10 @@
 	Mute	Muto
 	Send {n} Level	Livello mandata {n}
 	Show Keyframes	Mostra fotogrammi chiave
+	Lock Track	Blocca traccia
+	Sync Lock	Blocco sincronizzazione
+	Show Track	Mostra traccia
+	Show Layer	Mostra livello
 	Clip Keyframes	Fotogrammi chiave della clip
 	Track Keyframes	Fotogrammi chiave della traccia
 	Delete	Elimina

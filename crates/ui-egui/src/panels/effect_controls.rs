@@ -3,6 +3,7 @@
 //! keyframe lane on the right. Also hosts the Color Grading panel body (same editor, grouped).
 
 use crate::own::Controls as _;
+use crate::own::Spot;
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{ClipId, EffectInstance, ParamKind, ParamValue, TrackItem, TrackKind};
@@ -294,13 +295,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
                 // only the arrow twirls the effect open or shut; the rest of the header selects it
                 let tw = Rect::from_center_size(pos2(r.min.x + 10.0, r.center().y), vec2(10.0, 10.0));
-                icons::paint(bui.painter(), tw, if open { Icon::ChevronDown } else { Icon::ChevronRight }, t.text_dim);
-                let twresp = bui.interact(tw.expand(3.0), egui::Id::unique(("fx-twirl", clip.0, idx)), Sense::click());
+                let arrow = if open { Icon::ChevronDown } else { Icon::ChevronRight };
+                let twirl = Spot::new(tw.expand(3.0), egui::Id::unique(("fx-twirl", clip.0, idx)), crate::i18n::t(def.name)).quiet().on(open);
+                let twresp = twirl.icon(bui, arrow, 10.0, [t.text_dim, t.text]);
                 app.auto.add(&format!("effectControls.effect.{}.twirl", e.effect), tw, "twirl");
                 // fx enable toggle
                 let fxr = Rect::from_center_size(pos2(r.min.x + 28.0, r.center().y), vec2(18.0, 14.0));
-                let fxresp = bui.interact(fxr, egui::Id::unique(("fxen", clip.0, idx)), Sense::click());
-                bui.painter().text(fxr.center(), Align2::CENTER_CENTER, "fx", Tokens::semibold(10.5), if e.enabled { t.text } else { t.text_faint });
+                let fx = Spot::new(fxr, egui::Id::unique(("fxen", clip.0, idx)), tl!("Enable")).quiet().on(e.enabled);
+                let fxresp = fx.text(bui, "fx", Tokens::semibold(10.5), [if e.enabled { t.text } else { t.text_faint }; 2]);
                 if !e.enabled {
                     bui.painter().line_segment([fxr.left_bottom(), fxr.right_top()], Stroke::new(1.0, t.text_faint));
                 }
@@ -311,8 +313,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 row_label(bui, pos2(r.min.x + 42.0, r.center().y), crate::i18n::t(def.name), r.max.x - 26.0 - (r.min.x + 42.0), Tokens::ui(12.0), t.text);
                 // reset button
                 let rr = Rect::from_center_size(pos2(r.max.x - 14.0, r.center().y), vec2(16.0, 16.0));
-                let rresp = bui.interact(rr, egui::Id::unique(("fxreset", clip.0, idx)), Sense::click()).on_hover_text(tl!("Reset Effect"));
-                icons::paint(bui.painter(), rr.shrink(2.0), Icon::Reset, if rresp.hovered() { t.text } else { t.text_dim });
+                let reset = Spot::new(rr, egui::Id::unique(("fxreset", clip.0, idx)), tl!("Reset Effect"));
+                let rresp = reset.icon(bui, Icon::Reset, 12.0, [t.text_dim, t.text]);
                 if rresp.clicked() {
                     actions.push(("effects.reset".into(), json!({"clip": clip.0, "index": idx})));
                 }
@@ -451,9 +453,8 @@ fn custom_setup_row(app: &mut TomaApp, ui: &mut egui::Ui, body: Rect, lane: &Rec
     row_line(ui, r, lane, &t);
     ui.painter().text(pos2(r.min.x + 42.0, r.center().y), Align2::LEFT_CENTER, tl!("Custom Setup"), Tokens::ui(12.0), t.text_dim);
     let br = Rect::from_min_size(pos2(r.min.x + 160.0, r.min.y + 2.0), vec2(60.0, ROW_H - 4.0));
-    let resp = ui.interact(br, egui::Id::unique(("fx-custom-setup", clip.0, idx)), Sense::click());
-    ui.painter().rect_filled(br, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
-    ui.painter().text(br.center(), Align2::CENTER_CENTER, tl!("Edit…"), Tokens::ui(11.5), t.text);
+    let edit = Spot::new(br, egui::Id::unique(("fx-custom-setup", clip.0, idx)), tl!("Edit…")).quiet();
+    let resp = edit.ground([t.field_bg, t.hover, t.pressed], t.radius_sm).text(ui, tl!("Edit…"), Tokens::ui(11.5), [t.text; 2]);
     app.auto.add(&format!("effectControls.effect.{effect}.edit"), br, "Edit…");
     if resp.clicked() {
         crate::panels::audio_fx_editor::open(app, crate::panels::audio_fx_editor::FxTarget::Clip { clip: clip.0, index: idx });
@@ -539,7 +540,7 @@ fn keyframe_nav(
         {
             // the arrows almost the row's height to click, as Premiere's
             let r = Rect::from_center_size(at + vec2(d * NAV_STEP, 0.0), vec2(14.0, 20.0));
-            let resp = ui.interact(r, id.with(name), Sense::click()).on_hover_text(crate::i18n::t(tip));
+            let resp = Spot::new(r, id.with(name), crate::i18n::t(tip)).show(ui);
             let c = r.center();
             let pts = vec![c + vec2(-3.5 * d, -5.5), c + vec2(-3.5 * d, 5.5), c + vec2(3.5 * d, 0.0)];
             ui.painter().add(egui::Shape::convex_polygon(pts, if target.is_some() { t.text } else { t.text_faint }, Stroke::NONE));
@@ -552,7 +553,7 @@ fn keyframe_nav(
         }
     }
     let r = Rect::from_center_size(at, vec2(15.0, 15.0));
-    let resp = ui.interact(r.expand(1.5), id.with("key"), Sense::click()).on_hover_text(crate::i18n::t(tip));
+    let resp = Spot::new(r.expand(1.5), id.with("key"), crate::i18n::t(tip)).show(ui);
     if param.is_some_and(|p| p.keyframes.iter().any(|k| k.time == mt)) {
         icons::paint(ui.painter(), r, Icon::Keyframe, t.hot_text);
     } else {
@@ -678,8 +679,8 @@ pub(crate) fn param_row(
         let key = graph_key(clip, idx, pkey);
         let open = app.ui.expanded_fx.contains(&key);
         let tw = Rect::from_center_size(pos2(r.min.x + 12.0, r.center().y), vec2(12.0, 12.0));
-        let tresp = ui.interact(tw.expand(2.0), egui::Id::unique(("twirl", clip.0, idx, pkey)), Sense::click()).on_hover_text(tl!("Show graphs"));
-        icons::paint(ui.painter(), tw, if open { Icon::ChevronDown } else { Icon::ChevronRight }, t.text_dim);
+        let twirl = Spot::new(tw.expand(2.0), egui::Id::unique(("twirl", clip.0, idx, pkey)), tl!("Show graphs")).on(open);
+        let tresp = twirl.icon(ui, if open { Icon::ChevronDown } else { Icon::ChevronRight }, 12.0, [t.text_dim, t.text]);
         app.auto.add(&format!("effectControls.{}.{}.graphs", e.effect, pkey), tw, "Show graphs");
         if tresp.clicked() {
             if open {
@@ -691,8 +692,8 @@ pub(crate) fn param_row(
     }
     if pd.animatable {
         let sw = Rect::from_center_size(pos2(x, r.center().y), vec2(14.0, 14.0));
-        let resp = ui.interact(sw, egui::Id::unique(("sw", clip.0, idx, pkey)), Sense::click()).on_hover_text(tl!("Toggle animation"));
-        icons::paint(ui.painter(), sw, Icon::Stopwatch, if param.is_animated() { t.accent } else { t.text_dim });
+        let watch = Spot::new(sw, egui::Id::unique(("sw", clip.0, idx, pkey)), tl!("Toggle animation")).on(param.is_animated());
+        let resp = watch.icon(ui, Icon::Stopwatch, 14.0, if param.is_animated() { [t.accent; 2] } else { [t.text_dim, t.text] });
         if resp.clicked() {
             actions.push(("effects.toggleAnimation".into(), with_mask(json!({"clip": clip.0, "effect": idx, "param": pd.id}))));
         }
@@ -739,8 +740,8 @@ pub(crate) fn param_row(
     // keyframes and gets one at the playhead)
     if mask.is_none() {
         let rr = Rect::from_center_size(pos2(r.max.x - 14.0, r.center().y), vec2(12.0, 12.0));
-        let rresp = ui.interact(rr, egui::Id::unique(("param-reset", clip.0, idx, pkey)), Sense::click()).on_hover_text(tl!("Reset Parameter"));
-        icons::paint(ui.painter(), rr, Icon::Reset, if rresp.hovered() { t.text } else { t.text_dim });
+        let reset = Spot::new(rr, egui::Id::unique(("param-reset", clip.0, idx, pkey)), tl!("Reset Parameter"));
+        let rresp = reset.icon(ui, Icon::Reset, 12.0, [t.text_dim, t.text]);
         app.auto.add(&format!("effectControls.{}.{}.reset", e.effect, pkey), rr, "Reset Parameter");
         if rresp.clicked() {
             actions.push(("effects.resetParam".into(), json!({"clip": clip.0, "effect": eff_json, "param": pd.id})));
@@ -763,7 +764,7 @@ pub(crate) fn param_row(
             let kr = keys.key(app, ui, reference.clone(), it, *lane, original, &resp, k.interp);
             app.auto.add(&format!("effectControls.{}.{}.keyframe.{}", e.effect, pkey, k.time.0), kr, "keyframe");
             let selected = app.ui.keyframe_selection.contains(&reference);
-            let col = if selected { t.hot_text } else { Color32::from_rgb(0xb0, 0xb0, 0xb0) };
+            let col = if selected { t.hot_text } else { t.text_dim };
             selection::paint(ui.painter(), kr, k.interp, col);
             if resp.clicked_by(egui::PointerButton::Primary) {
                 actions.push(("playhead.set".into(), json!({"time": tl.0})));
@@ -1175,7 +1176,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let section = |ui: &mut egui::Ui, app: &mut TomaApp, name: &str, reset: Option<(usize, u64)>, actions: &mut Vec<(String, Value)>| -> bool {
         let key = format!("props:{name}");
         let open = !app.ui.collapsed_fx.contains(&key);
-        let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
+        let resp = Spot::new(r, egui::Id::unique(&key), crate::i18n::t(name)).quiet().on(open).show(ui);
         let near = ui.rect_contains_pointer(r);
         let title = ui.painter().text(pos2(r.min.x, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
         icons::paint(
@@ -1186,10 +1188,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         );
         if let Some((idx, c)) = reset {
             let rr = Rect::from_center_size(pos2(r.max.x - 8.0, r.center().y), vec2(14.0, 14.0));
-            if near {
-                icons::paint(ui.painter(), rr, Icon::Reset, t.text_dim);
-            }
-            if ui.interact(rr, egui::Id::unique(("props-reset", name, c)), Sense::click()).clicked() {
+            let ink = if near { [t.text_dim, t.text] } else { [Color32::TRANSPARENT; 2] };
+            if Spot::new(rr, egui::Id::unique(("props-reset", name, c)), tl!("Reset")).quiet().icon(ui, Icon::Reset, 14.0, ink).clicked() {
                 actions.push(("effects.reset".into(), json!({"clip": c, "index": idx})));
             }
         }
@@ -1386,9 +1386,10 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         }
         // speed footer
         bui.add_space(12.0);
-        let (br, bresp) = bui.allocate_exact_size(vec2(118.0, 26.0), Sense::click());
-        bui.painter().rect_filled(br, t.radius_sm, if bresp.hovered() { t.hover } else { t.field_bg });
-        bui.painter().text(br.center(), Align2::CENTER_CENTER, tlf!("Speed {n}%", n = format!("{:.0}", it.speed * 100.0)), Tokens::ui(12.0), t.text);
+        let (br, _) = bui.allocate_exact_size(vec2(118.0, 26.0), Sense::hover());
+        let speed = tlf!("Speed {n}%", n = format!("{:.0}", it.speed * 100.0));
+        let button = Spot::new(br, egui::Id::unique("props-speed"), &speed).quiet().ground([t.field_bg, t.hover, t.pressed], t.radius_sm);
+        let bresp = button.text(bui, &speed, Tokens::ui(12.0), [t.text; 2]);
         app.auto.add("properties.speed", br, "Speed");
         open_speed = bresp.clicked();
     });
@@ -2250,7 +2251,7 @@ mod uniform_scale_tests {
         frame(&mut app, vec![button(start, false)]);
         frame(&mut app, vec![]);
         let pkey = egui::Id::unique(("pv", clip.0, idx, "scale_width"));
-        let typing = ctx.data(|d| d.get_temp::<String>(pkey.with("editing")).is_some());
+        let typing = egui::text_edit::TextEditState::load(&ctx, pkey).is_some();
         (dragged, typing)
     }
 

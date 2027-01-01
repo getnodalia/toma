@@ -8,6 +8,7 @@
 - **Navegador de medios.** Cabe entero en un panel estrecho, los tipos de archivo están traducidos y sus carpetas, lista y miniaturas se ven como las del panel Proyecto; el panel Efectos también.
 - **Historial, Información y Marcadores.** Tienen las mismas filas que el resto de los paneles, y en Información los datos quedan alineados en dos columnas.
 - **Menús y controles.** Los menús tienen los mismos márgenes en todas sus filas, se recorren con las flechas del teclado y ya no quedan «Preferences…» ni «Quit» en inglés. Las casillas sin marcar se distinguen mejor.
+- **Propiedades y Controles de efectos.** Los botones de alinear, distribuir y ordenar capas usan los iconos de Creator y dicen lo que hacen a los lectores de pantalla, igual que los de las pistas. En cualquier cifra, arrastra para cambiarla, haz clic para escribirla y pulsa Escape para dejarla como estaba.
 
 ## English
 
@@ -17,3 +18,4 @@
 - **Media Browser.** It fits whole in a narrow panel, the file types are translated, and its folders, list and thumbnails look like the Project panel's, and so does the Effects panel.
 - **History, Info and Markers.** They have the same rows as the other panels, and Info lines its facts up in two columns.
 - **Menus and controls.** Every row of a menu has the same margins, the arrow keys walk through them, and “Preferences…” and “Quit” are translated. Empty check boxes are easier to see.
+- **Properties and Effect Controls.** The buttons that align, distribute and order layers use Creator's icons and tell screen readers what they do, and so do the tracks' buttons. Drag any figure to change it, click to type it, and press Escape to leave it as it was.

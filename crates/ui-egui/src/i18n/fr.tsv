@@ -549,6 +549,10 @@
 	Mute	Couper le son
 	Send {n} Level	Niveau du départ {n}
 	Show Keyframes	Afficher les images clés
+	Lock Track	Verrouiller la piste
+	Sync Lock	Verrouillage de la synchronisation
+	Show Track	Afficher la piste
+	Show Layer	Afficher le calque
 	Clip Keyframes	Images clés du clip
 	Track Keyframes	Images clés de la piste
 	Delete	Supprimer

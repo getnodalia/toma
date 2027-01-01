@@ -202,6 +202,7 @@ fn arrow_keys_move_the_caret_in_the_source_text() {
 mod arrow_step {
     use egui::{Event, Key, Modifiers};
     use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable as _;
     use toma_ui_egui::theme::{ThemeKind, Tokens};
     use toma_ui_egui::widgets::{HotNumberOptions, hot_number};
 
@@ -211,21 +212,19 @@ mod arrow_step {
         changes: Vec<f64>,
     }
 
-    /// A field already in its text editor with `typed` in it, over `range`.
+    /// A field that is being written and says `typed`, all of it selected, over `range`.
     fn editing(value: f64, typed: &str, range: (f64, f64), decimals: usize) -> Harness<'static, Field> {
-        let typed = typed.to_owned();
+        let t = Tokens::for_kind(ThemeKind::Dark);
+        let mut ready = false;
+        // what lives on between frames goes by this, and some tests have several
+        static MADE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let id = egui::Id::unique(("hot", MADE.fetch_add(1, std::sync::atomic::Ordering::Relaxed)));
         let mut h = Harness::builder().with_size(egui::vec2(200.0, 60.0)).build_ui_state(
             move |ui, f: &mut Field| {
-                let id = egui::Id::unique("hot");
-                let t = Tokens::for_kind(ThemeKind::Dark);
-                if ui.data(|d| d.get_temp::<bool>(id.with("seeded"))).is_none() {
-                    // the number at rest is in the theme's medium weight
+                if !std::mem::replace(&mut ready, true) {
+                    // the number is in the theme's medium weight, there from the next frame
                     toma_ui_egui::theme::install(ui.ctx(), &t);
-                    ui.data_mut(|d| {
-                        d.insert_temp(id.with("seeded"), true);
-                        d.insert_temp(id.with("editing"), typed.clone());
-                        d.insert_temp(id.with("select-all"), true);
-                    });
+                    return;
                 }
                 let (_, nv) = hot_number(ui, "Exposure", id, f.value, HotNumberOptions::new(0.01, range, decimals, "", &t));
                 if let Some(v) = nv {
@@ -235,7 +234,13 @@ mod arrow_step {
             },
             Field { value, changes: vec![] },
         );
-        h.run_steps(4);
+        h.run_steps(2);
+        h.get_by_label("Exposure").click();
+        h.run_steps(2);
+        h.input_mut().events.push(Event::Text(typed.into()));
+        h.run_steps(2);
+        press(&mut h, Key::A, Modifiers::COMMAND);
+        assert!(h.state().changes.is_empty(), "what is typed waits for Enter");
         h
     }
 
@@ -329,5 +334,20 @@ mod arrow_step {
         let mut h = editing(3.0, "abc", (0.0, 100.0), 0);
         press(&mut h, Key::ArrowUp, Modifiers::NONE);
         assert!(h.state().changes.is_empty());
+    }
+
+    #[test]
+    fn escape_forgets_what_was_typed_and_enter_on_what_it_showed_changes_nothing() {
+        let mut h = editing(3.0, "40", (0.0, 100.0), 0);
+        press(&mut h, Key::Escape, Modifiers::NONE);
+        assert!(!h.ctx.text_edit_focused());
+        assert_eq!(h.state().value, 3.0);
+        // 12.345 shows as 12
+        h.state_mut().value = 12.345;
+        h.run_steps(2);
+        h.get_by_label("Exposure").click();
+        h.run_steps(2);
+        press(&mut h, Key::Enter, Modifiers::NONE);
+        assert_eq!((h.state().value, h.state().changes.len()), (12.345, 0));
     }
 }

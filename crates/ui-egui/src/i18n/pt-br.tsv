@@ -550,6 +550,10 @@
 	Mute	Silenciar
 	Send {n} Level	Nível do envio {n}
 	Show Keyframes	Mostrar quadros-chave
+	Lock Track	Bloquear faixa
+	Sync Lock	Bloqueio de sincronização
+	Show Track	Mostrar faixa
+	Show Layer	Mostrar camada
 	Clip Keyframes	Quadros-chave do clipe
 	Track Keyframes	Quadros-chave da faixa
 	Delete	Excluir

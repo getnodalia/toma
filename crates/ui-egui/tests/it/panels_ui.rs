@@ -916,7 +916,8 @@ fn painted_text(d: &Driver) -> Vec<(String, egui::Pos2, egui::FontId, egui::Colo
         match s {
             egui::Shape::Text(t) => {
                 if let Some(sec) = t.galley.job.sections.first() {
-                    out.push((t.galley.text().to_string(), t.pos, sec.format.font_id.clone(), sec.format.color));
+                    let over = (sec.format.color == egui::Color32::PLACEHOLDER).then_some(t.fallback_color);
+                    out.push((t.galley.text().to_string(), t.pos, sec.format.font_id.clone(), t.override_text_color.or(over).unwrap_or(sec.format.color)));
                 }
             }
             egui::Shape::Vec(v) => v.iter().for_each(|s| walk(s, out)),

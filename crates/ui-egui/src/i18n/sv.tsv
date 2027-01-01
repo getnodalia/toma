@@ -539,6 +539,10 @@
 	Mute	Tysta
 	Send {n} Level	Nivå för send {n}
 	Show Keyframes	Visa nyckelbildrutor
+	Lock Track	Lås spår
+	Sync Lock	Synkroniseringslås
+	Show Track	Visa spår
+	Show Layer	Visa lager
 	Clip Keyframes	Klippnyckelbildrutor
 	Track Keyframes	Spårnyckelbildrutor
 	Delete	Radera

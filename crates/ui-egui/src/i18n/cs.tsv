@@ -538,6 +538,10 @@
 	Mute	Ztlumit
 	Send {n} Level	Úroveň odeslání {n}
 	Show Keyframes	Zobrazit klíčové snímky
+	Lock Track	Zamknout stopu
+	Sync Lock	Zámek synchronizace
+	Show Track	Zobrazit stopu
+	Show Layer	Zobrazit vrstvu
 	Clip Keyframes	Klíčové snímky klipu
 	Track Keyframes	Klíčové snímky stopy
 	Delete	Odstranit

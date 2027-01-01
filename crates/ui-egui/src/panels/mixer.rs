@@ -21,6 +21,7 @@
 //! which are also the commands `mixer.showHideTracks` and `mixer.meterInputOnly`.
 
 use crate::own::Controls as _;
+use crate::own::Spot;
 use std::collections::HashMap;
 
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
@@ -312,7 +313,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
     }
     let muted = shown(app, &tr, LANE_MUTE, cx.now) >= 0.5;
     let b = |x: f32| Rect::from_min_size(pos2(x, fader_bottom + 50.0), vec2(22.0, 18.0));
-    let m_r = crate::widgets::letter_toggle(ui, b(center - 25.0), "M", muted, MUTE_ON, &t, egui::Id::unique(("simple", &ap, "M")));
+    let m_r = Spot::new(b(center - 25.0), egui::Id::unique(("simple", &ap, "M")), tl!("Mute")).quiet().on(muted).letter(ui, "M", MUTE_ON, &t);
     app.auto.add(&format!("{ap}.mute"), b(center - 25.0), "Mute Track");
     if m_r.clicked() {
         if cx.recording && tr.mixer.mode.writes() {
@@ -323,7 +324,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
             cx.cmd("mixer.setStrip", json!({"strip": sid, "muted": !tr.muted}));
         }
     }
-    let s_r = crate::widgets::letter_toggle(ui, b(center + 3.0), "S", tr.solo, SOLO_ON, &t, egui::Id::unique(("simple", &ap, "S")));
+    let s_r = Spot::new(b(center + 3.0), egui::Id::unique(("simple", &ap, "S")), tl!("Solo")).quiet().on(tr.solo).letter(ui, "S", SOLO_ON, &t);
     app.auto.add(&format!("{ap}.solo"), b(center + 3.0), "Solo Track");
     if s_r.clicked() {
         cx.cmd("mixer.setStrip", json!({"strip": sid, "solo": !tr.solo}));
@@ -808,7 +809,7 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
         let bw = 18.0;
         let bx = sr.center().x - bw * 1.5 - 6.0;
         let b = |i: f32| Rect::from_min_size(pos2(bx + i * (bw + 6.0), y), vec2(bw, 16.0));
-        let m_r = crate::widgets::letter_toggle(ui, b(0.0), "M", muted, MUTE_ON, &t, egui::Id::unique((&ap, "M")));
+        let m_r = Spot::new(b(0.0), egui::Id::unique((&ap, "M")), tl!("Mute")).quiet().on(muted).letter(ui, "M", MUTE_ON, &t);
         app.auto.add(&format!("{ap}.mute"), b(0.0), "Mute Track");
         if m_r.clicked() {
             if cx.recording && mode.writes() {
@@ -819,22 +820,20 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "muted": !tr.muted}));
             }
         }
-        let s_r = crate::widgets::letter_toggle(ui, b(1.0), "S", tr.solo, SOLO_ON, &t, egui::Id::unique((&ap, "S")));
+        let s_r = Spot::new(b(1.0), egui::Id::unique((&ap, "S")), tl!("Solo")).quiet().on(tr.solo).letter(ui, "S", SOLO_ON, &t);
         app.auto.add(&format!("{ap}.solo"), b(1.0), "Solo Track");
         if s_r.clicked() {
             cx.cmd("mixer.setStrip", json!({"strip": sid, "solo": !tr.solo}));
         }
         let is_sub = seq.submix_tracks.iter().any(|s| s.id == id);
         if is_sub {
-            let r_r = crate::widgets::letter_toggle(ui, b(2.0), "◆", tr.mixer.solo_safe, Color32::from_gray(0xc8), &t, egui::Id::unique((&ap, "safe")))
-                .on_hover_text(tl!("Solo safe"));
+            let r_r = Spot::new(b(2.0), egui::Id::unique((&ap, "safe")), tl!("Solo safe")).on(tr.mixer.solo_safe).letter(ui, "◆", Color32::from_gray(0xc8), &t);
             app.auto.add(&format!("{ap}.soloSafe"), b(2.0), "Solo Safe");
             if r_r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "soloSafe": !tr.mixer.solo_safe}));
             }
         } else {
-            let r_r = crate::widgets::letter_toggle(ui, b(2.0), "R", tr.mixer.record_arm, RED, &t, egui::Id::unique((&ap, "R")))
-                .on_hover_text(tl!("Enable track for recording"));
+            let r_r = Spot::new(b(2.0), egui::Id::unique((&ap, "R")), tl!("Enable track for recording")).on(tr.mixer.record_arm).letter(ui, "R", RED, &t);
             app.auto.add(&format!("{ap}.record"), b(2.0), "Enable Track for Recording");
             if r_r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "recordArm": !tr.mixer.record_arm}));
@@ -1208,18 +1207,22 @@ pub fn clip_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         let y = sr.min.y + 72.0;
         let step = ((sr.width() - 6.0 - 18.0) / 2.0).min(24.0);
         let b = |k: f32| Rect::from_min_size(pos2(sr.center().x - step - 9.0 + k * step, y), vec2(18.0, 16.0));
-        let mr = crate::widgets::letter_toggle(ui, b(0.0), "M", tr.muted, MUTE_ON, &t, egui::Id::unique((&ap, "M")));
+        let mr = Spot::new(b(0.0), egui::Id::unique((&ap, "M")), tl!("Mute")).quiet().on(tr.muted).letter(ui, "M", MUTE_ON, &t);
         app.auto.add(&format!("{ap}.mute"), b(0.0), "Mute Track");
         if mr.clicked() {
             acts.push(("mixer.setStrip".into(), json!({"strip": tr.id.0, "muted": !tr.muted})));
         }
-        let so = crate::widgets::letter_toggle(ui, b(1.0), "S", tr.solo, SOLO_ON, &t, egui::Id::unique((&ap, "S")));
+        let so = Spot::new(b(1.0), egui::Id::unique((&ap, "S")), tl!("Solo")).quiet().on(tr.solo).letter(ui, "S", SOLO_ON, &t);
         app.auto.add(&format!("{ap}.solo"), b(1.0), "Solo Track");
         if so.clicked() {
             acts.push(("mixer.setStrip".into(), json!({"strip": tr.id.0, "solo": !tr.solo})));
         }
-        let kresp = crate::widgets::icon_toggle(ui, b(2.0), Icon::Keyframe, kf, &t, egui::Id::unique((&ap, "kf")), Some(t.accent))
-            .on_hover_text(tl!("Write keyframes"));
+        let kresp = Spot::new(b(2.0), egui::Id::unique((&ap, "kf")), tl!("Write keyframes")).on(kf).small_icon(
+            ui,
+            Icon::Keyframe,
+            if kf { t.accent } else { t.text_faint },
+            &t,
+        );
         app.auto.add(&format!("{ap}.keyframe"), b(2.0), "Write Keyframes");
         if kresp.clicked() {
             write_kf.insert(tr.id.0, !kf);

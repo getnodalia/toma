@@ -12,15 +12,16 @@
 //! UI commands: `voiceover.recordToggle {track?}` and `voiceover.settingsDialog`.
 
 use crate::own::Controls as _;
+use crate::own::Spot;
 use crate::widgets::CenteredDialog as _;
-use egui::{Align2, Color32, Rect, RichText, Sense, Stroke, pos2, vec2};
+use egui::{Align2, Color32, Rect, RichText, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_engine::voiceover::VoiceOverPrefs;
 use toma_project::TrackId;
 use toma_time::Tick;
 
 use crate::TomaApp;
-use crate::icons::{self, Icon};
+use crate::icons::Icon;
 use crate::theme::Tokens;
 
 const RED: Color32 = Color32::from_rgb(0xd8, 0x50, 0x3f);
@@ -45,19 +46,19 @@ fn draft_id() -> egui::Id {
 /// The microphone button of an audio track header. Returns the requested action.
 pub fn header_button(app: &mut TomaApp, ui: &mut egui::Ui, track: TrackId, r: Rect, visible: Rect, label: &str, t: &Tokens) -> Option<Action> {
     let recording_here = app.session.voiceover.rec.as_ref().is_some_and(|x| x.track == track);
-    let resp = ui.interact(r.intersect(visible), egui::Id::unique(("vo", track.0)), Sense::click());
-    if resp.hovered() {
-        ui.painter().rect_filled(r, t.radius_sm, t.hover);
-    }
-    let col = if recording_here { RED } else { t.text_dim };
-    icons::paint(&ui.painter().with_clip_rect(visible), r.shrink(1.0), Icon::Mic, col);
+    let hint = tl!("Voice-over record (right-click: Voice-Over Record Settings…)");
+    let resp = Spot::new(r, egui::Id::unique(("vo", track.0)), hint).within(visible).ground([Color32::TRANSPARENT, t.hover, t.hover], t.radius_sm).icon(
+        ui,
+        Icon::Mic,
+        r.width() - 2.0,
+        [if recording_here { RED } else { t.text_dim }; 2],
+    );
     let id = format!("timeline.track.{label}.voiceover");
     app.auto.add(&id, r, if recording_here { "Stop Voice-over Recording" } else { "Voice-over Record" });
     let mut act = None;
     if resp.clicked() {
         act = Some(Action::Toggle(track));
     }
-    let resp = resp.on_hover_text(tl!("Voice-over record (right-click: Voice-Over Record Settings…)"));
     resp.context_menu(|ui| {
         let b = ui.press(tl!("Voice-Over Record Settings…"));
         app.auto.add(&format!("{id}.settings"), b.rect, "Voice-Over Record Settings…");
