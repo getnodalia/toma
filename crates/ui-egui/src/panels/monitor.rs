@@ -218,7 +218,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
     let cinema = app.ui.fullscreen_program && which == Which::Program;
-    let buttons = if cinema { Vec::new() } else { transport_buttons(app, which) };
+    let buttons = transport_buttons(app, which, cinema);
     let layout = ControlsLayout::of(rect.width(), which, &buttons, &monitor_view::view(app, which).transport_hidden);
     let (controls_h, pad) = if cinema { (0.0, 0.0) } else { (layout.height(), 4.0) };
     // the picture lines up with the scrubber under it
@@ -429,9 +429,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
     mini_timeline(app, ui, bar, which, origin, time, duration, rate, mark_in, mark_out);
 
     // ---- transport buttons
-    if monitor_view::view(app, which).show_transport {
-        transport(app, ui, transport_row, which, &buttons);
-    }
+    transport(app, ui, transport_row, which, &buttons);
 }
 
 /// How a monitor's controls are laid out under its picture, by the monitor's width.
@@ -1180,7 +1178,10 @@ fn in_cluster(command: &str, source: bool) -> bool {
 
 type TransportButton = (Icon, &'static str, &'static str);
 
-fn transport_buttons(app: &TomaApp, which: Which) -> Vec<TransportButton> {
+fn transport_buttons(app: &TomaApp, which: Which, cinema: bool) -> Vec<TransportButton> {
+    if cinema || !monitor_view::view(app, which).show_transport {
+        return Vec::new();
+    }
     if which == Which::Source {
         vec![
             (Icon::Marker, "markers.add", tl!("Add Marker (M)")),
@@ -1219,6 +1220,9 @@ fn transport_buttons(app: &TomaApp, which: Which) -> Vec<TransportButton> {
 
 /// Draw the selected buttons and reserve a separate slot for the editor even when the row overflows.
 fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which, all_buttons: &[TransportButton]) {
+    if all_buttons.is_empty() {
+        return;
+    }
     let t = app.tokens;
     let src = which == Which::Source;
     let hidden = monitor_view::view(app, which).transport_hidden.clone();
