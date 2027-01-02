@@ -40,10 +40,8 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
     let ruler = layout.ruler;
     // background of the whole top block
     p.rect_filled(Rect::from_min_max(rect.min, pos2(rect.max.x, ruler.max.y)), 0.0, t.panel_bg);
-    // toolbar: the everyday tools, then snapping and markers; the rest show under the pointer
+    // Everyday tools, switches and grouped editing tools keep the same slots at rest and on hover.
     let y = rect.min.y + 5.0;
-    let row = Rect::from_min_max(pos2(rect.min.x, rect.min.y), pos2(rect.max.x, ruler.min.y));
-    let near = ui.rect_contains_pointer(row) || egui::Popup::is_any_open(ui.ctx());
     // A layout without a Tools panel keeps the tools in this row.
     let inline_tools = !app.ui.dock.contains(&crate::dock::PanelKind::Tools);
     let (main, others): (Vec<_>, Vec<_>) = if inline_tools {
@@ -58,29 +56,30 @@ pub(super) fn draw_top(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, seq: &S
         .map(|group| {
             let at = pos2(x, y);
             x += 36.0;
-            (group, at, true)
+            (group, at)
         })
         .collect();
     crate::panels::tools::buttons(app, ui, places);
-    x = toggle_buttons(app, ui, pos2(x, y), near);
+    x = toggle_buttons(app, ui, pos2(x, y));
     let places: Vec<_> = others
         .into_iter()
         .map(|group| {
-            let shown = near || group.contains(&app.ui.tool);
             let at = pos2(x, y);
             x += 36.0;
-            (group, at, shown)
+            (group, at)
         })
         .collect();
     crate::panels::tools::buttons(app, ui, places);
-    // zoom: − slider +, at the right end of the row
-    let zoom = zoom_rect(rect, y);
-    if zoom.min.x > x + 8.0 {
+    // Reserve the entire timecode before sizing the zoom slider on compact timelines.
+    let zoom = zoom_rect(rect, y, x + 112.0);
+    let tc_x = if zoom.width() >= 80.0 {
         zoom_control(app, ui, zoom, t);
-    }
-    // the time, quiet, left of the zoom
+        zoom.left() - 112.0
+    } else {
+        (rect.right() - 114.0).max(x)
+    };
     let tc = format_time(app.session.playhead(), rate, seq.settings.drop_frame, seq.settings.display, seq.settings.sample_rate as i64);
-    let tc_rect = Rect::from_min_size(pos2((zoom.min.x - 112.0).max(x), y + 6.0), vec2(100.0, 20.0));
+    let tc_rect = Rect::from_min_size(pos2(tc_x, y + 6.0), vec2(100.0, 20.0));
     let tc_id = egui::Id::unique(("timeline-tc", seq_id));
     match crate::widgets::timecode_field(
         ui,
@@ -295,33 +294,30 @@ fn timeline_settings(app: &mut TomaApp, ui: &mut egui::Ui) {
     }
 }
 
-/// The toolbar's snap and marker buttons, and the ones that show only under the pointer. Returns the
-/// x after the last.
-fn toggle_buttons(app: &mut TomaApp, ui: &mut egui::Ui, at: egui::Pos2, near: bool) -> f32 {
+/// Draw all timeline switches and return the start of the next tool group.
+fn toggle_buttons(app: &mut TomaApp, ui: &mut egui::Ui, at: egui::Pos2) -> f32 {
     let t = app.tokens;
     let p = ui.painter().clone();
     let mut x = at.x;
-    let toggles: [(Icon, &str, bool, bool, &str, bool); 6] = [
-        (Icon::Magnet, "snap", app.session.state.snapping, true, tl!("Snap in Timeline (S)"), true),
-        (Icon::Marker, "marker", false, false, tl!("Add Marker (M)"), true),
-        (Icon::Nest, "nest", !app.session.state.sequences_as_clips, true, tl!("Insert and overwrite sequences as nests or individual clips"), false),
-        (Icon::Link, "linked", app.session.state.linked_selection, true, tl!("Linked Selection"), false),
-        (Icon::Captions, "captions", false, false, tl!("Caption track options"), false),
-        (Icon::Wrench, "settings", false, false, tl!("Timeline Display Settings"), false),
+    let toggles: [(Icon, &str, bool, bool, &str); 6] = [
+        (Icon::Magnet, "snap", app.session.state.snapping, true, tl!("Snap in Timeline (S)")),
+        (Icon::Marker, "marker", false, false, tl!("Add Marker (M)")),
+        (Icon::Nest, "nest", !app.session.state.sequences_as_clips, true, tl!("Insert and overwrite sequences as nests or individual clips")),
+        (Icon::Link, "linked", app.session.state.linked_selection, true, tl!("Linked Selection")),
+        (Icon::Captions, "captions", false, false, tl!("Caption track options")),
+        (Icon::Wrench, "settings", false, false, tl!("Timeline Display Settings")),
     ];
-    for (icon, key, on, toggle, tip, always) in toggles {
+    for (icon, key, on, toggle, tip) in toggles {
         let r = Rect::from_min_size(pos2(x, at.y), vec2(32.0, 32.0));
         let resp = ui.interact(r, egui::Id::unique(("tl-toggle", key)), Sense::click()).on_hover_text(tip);
         app.auto.add(&format!("timeline.toggle.{key}"), r, tip);
-        if always || near {
-            if toggle && on {
-                p.circle_filled(r.center(), 16.0, t.pressed);
-            } else if resp.hovered() {
-                p.circle_filled(r.center(), 16.0, t.hover);
-            }
-            let ink = if toggle && on { t.accent } else { t.text_dim };
-            icons::paint(&p, r.shrink(8.0), icon, ink);
+        if toggle && on {
+            p.circle_filled(r.center(), 16.0, t.pressed);
+        } else if resp.hovered() {
+            p.circle_filled(r.center(), 16.0, t.hover);
         }
+        let ink = if toggle && on { t.accent } else { t.text_dim };
+        icons::paint(&p, r.shrink(8.0), icon, ink);
         if resp.clicked() {
             let _ = match key {
                 "nest" => app.session.execute("sequence.nestSequences", json!({})),
@@ -340,8 +336,10 @@ fn toggle_buttons(app: &mut TomaApp, ui: &mut egui::Ui, at: egui::Pos2, near: bo
     x
 }
 
-fn zoom_rect(rect: Rect, y: f32) -> Rect {
-    Rect::from_min_size(pos2(rect.max.x - 190.0, y + 6.0), vec2(176.0, 20.0))
+fn zoom_rect(rect: Rect, y: f32, start: f32) -> Rect {
+    let end = rect.right() - 14.0;
+    let width = (end - start).clamp(0.0, 176.0);
+    Rect::from_min_size(pos2(end - width, y + 6.0), vec2(width, 20.0))
 }
 
 /// The timeline's zoom: a minus, a capsule slider and a plus.
