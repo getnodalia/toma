@@ -520,8 +520,12 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             }
         });
         ui.add_space(6.0);
-        let area = crate::own::Area::both().id_salt(("sequence-page", d.tab.as_str())).max_height(max_h).min_scrolled_height(max_h);
-        area.auto_shrink([false, false]).show(ui, |ui| {
+        // A two-axis NodUI pane applies its minimum to both axes. Reserve the viewport
+        // independently so a tall display never increases the width of the dialog.
+        let (viewport, _) = ui.allocate_exact_size(egui::vec2(width, max_h), egui::Sense::hover());
+        let mut page = ui.new_child(egui::UiBuilder::new().max_rect(viewport));
+        let area = crate::own::Area::both().id_salt(("sequence-page", d.tab.as_str())).auto_shrink([false, false]);
+        area.show(&mut page, |ui| {
             ui.set_width(620.0);
             match d.tab.as_str() {
                 "color" if !new_sequence => color(ui, &mut d, &mut elems),
