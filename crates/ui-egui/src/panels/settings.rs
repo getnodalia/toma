@@ -888,6 +888,39 @@ fn rows(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, list: &[Row]) {
     }
 }
 
+fn preference_icon(id: &str) -> &'static str {
+    match id {
+        "general" => "settings",
+        "appearance" => "palette",
+        "audio" => "volume",
+        "audioHardware" => "headphones",
+        "autoSave" => "save",
+        "color" => "color-wheel",
+        "graphics" => "shapes",
+        "labels" => "tag",
+        "media" => "film",
+        "mediaAnalysis" => "histogram",
+        "mediaCache" => "drive",
+        "memory" => "database",
+        "playback" => "play",
+        "plugins" => "package",
+        "timeline" => "timeline",
+        "trim" => "trim",
+        "assistant" => "sparkle",
+        _ => "properties",
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn preference_pages_have_system_icons() {
+    for id in pages().map(|(id, _)| id) {
+        let name = preference_icon(id);
+        assert_ne!(name, "properties", "{id}");
+        assert!(nodalia_theme::icons::get(name).is_some(), "{name}");
+    }
+}
+
 /// Draw the dialog; returns whether it stays open.
 pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let Some(mut d) = app.ui.settings.take() else { return false };
@@ -896,29 +929,40 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let mut close = false;
     let mut apply = false;
     let look = t.creator();
-    // (its close disc closes it like Cancel)
+    let body_h = (ctx.content_rect().height() - 172.0).clamp(96.0, BODY_H);
     let shown = crate::own::Dialog::new(egui::Id::unique("settings-modal"), tl!("Preferences")).width(W).over().open(ctx, t, |ui| {
         ui.horizontal_top(|ui| {
-            // category list, as the suite's navigation rows
-            let (list, _) = ui.allocate_exact_size(vec2(LIST_W, BODY_H), Sense::hover());
-            let mut nav = ui.new_child(egui::UiBuilder::new().max_rect(list).layout(Layout::top_down(Align::Min)));
-            nav.spacing_mut().item_spacing.y = 2.0;
-            for (id, title) in pages() {
-                let sel = d.page == id;
-                let r = nodalia_theme::creator::nav_row(&mut nav, &look, crate::i18n::t(title), sel, false);
-                app.auto.add(&format!("settings.category.{id}"), r.rect, title);
-                if r.clicked() {
-                    d.page = id.into();
-                    d.message.clear();
+            let (list, _) = ui.allocate_exact_size(vec2(LIST_W, body_h), Sense::hover());
+            let mut rail = ui.new_child(egui::UiBuilder::new().max_rect(list).layout(Layout::top_down(Align::Min)));
+            crate::own::Area::vertical().id_salt("settings-nav").max_height(body_h).auto_shrink([false, false]).show(&mut rail, |nav| {
+                nav.spacing_mut().item_spacing.y = 2.0;
+                for (id, title) in pages() {
+                    let sel = d.page == id;
+                    let label = crate::i18n::t(title);
+                    let row = nav.horizontal(|ui| {
+                        let (tile, hit) = ui.allocate_exact_size(vec2(18.0, 28.0), Sense::CLICK);
+                        let icon_rect = egui::Rect::from_center_size(tile.center(), vec2(16.0, 16.0));
+                        if let Some(icon) = nodalia_theme::icons::get(preference_icon(id)) {
+                            let ink = if sel { t.accent } else { t.icon };
+                            nodalia_theme::icons::paint(ui.painter(), icon_rect, icon, nodalia_theme::icons::Style::bold(ink));
+                        }
+                        let r = nodalia_theme::creator::nav_row(ui, &look, label, sel, false);
+                        app.auto.add(&format!("settings.category.{id}"), r.rect, title);
+                        hit.clicked() || r.clicked()
+                    });
+                    if row.inner {
+                        d.page = id.into();
+                        d.message.clear();
+                    }
                 }
-            }
+            });
             ui.add_space(20.0);
             // the page
             let Some((id, title)) = pages().find(|(id, _)| *id == d.page) else { return };
             ui.vertical(|ui| {
                 ui.set_width(ui.available_width());
-                ui.set_height(BODY_H);
-                let page = crate::own::Area::vertical().id_salt(("settings-page", id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
+                ui.set_height(body_h);
+                let page = crate::own::Area::vertical().id_salt(("settings-page", id)).auto_shrink([false, false]).max_height(body_h).show(ui, |ui| {
                     // room for the scroll bar, which floats over the page
                     ui.set_max_width(ui.available_width() - 14.0);
                     ui.spacing_mut().item_spacing.y = 6.0;
