@@ -13,9 +13,9 @@ repository = "https://github.com/getnodalia/toma"
 [workspace.dependencies]
 nodalia-base64 = { git = "https://github.com/getnodalia/foundation", rev = "5a4baa723f45a873002aa425bcb8f9ba7c1f7ad9", version = "=1.0.0" }
 nodalia-inflate = { git = "https://github.com/getnodalia/foundation", rev = "5a4baa723f45a873002aa425bcb8f9ba7c1f7ad9", version = "=1.0.0" }
-nodalia-region = { git = "https://github.com/getnodalia/nodalia-design", rev = "52cb30424ba9668129deaf54a210c6ba4ea83802" }
-nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
-nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "9f6840e101ee411be1e8e2105f797dbe593b37fe" }
+nodalia-region = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 nodalia-psd = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "1e42a2c6ab95b950f52fe047c3b8b9136eec7c43" }
 # Shared bounded classic TIFF directory traversal.
 nodalia-tiff = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "c3f2dc0503aa35a7e50415101c09af685dccd765" }
@@ -98,25 +98,25 @@ nodalia-ui = { version = "0.1.0", git = "https://github.com/getnodalia/foundatio
 # egui 0.37: bundled fonts are opt-in, and the monochrome symbol/emoji faces moved to their own
 # feature. Toma paints ✔ ✓ ✖ ⚡ ⚠ ⚙ ♪ ☑ in panel chrome, so both features are part of the
 # production font policy (system_fonts stays off).
-egui = { version = "0.37", features = ["default_fonts", "monochrome_emoji_fonts"] }
+egui = { version = "0.38", features = ["default_fonts", "monochrome_emoji_fonts"] }
 # Resizable table columns (About ▸ Contributors / Models); no image loaders.
-egui_extras = { version = "0.37", default-features = false }
-eframe = { version = "0.37", default-features = false }
-egui_kittest = "0.37"
+egui_extras = { version = "0.38", default-features = false }
+eframe = { version = "0.38", default-features = false }
+egui_kittest = "0.38"
 # In-app updates from this app's GitHub releases, with the update windows for egui.
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["egui"] }
 # The loading banner. Its own pin: nodalia-design#181.
-nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3", features = ["egui"] }
-nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d" }
+nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["egui"] }
+nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 # Nodalia's own typefaces: the interface is drawn in Nodalia Arco.
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b" }
-nodui-kit-core = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
-nodui-kit-egui = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
-nodui-controls = { git = "https://github.com/getnodalia/nodui", rev = "1d5ca1b9b1fb4d72e7be11edc91505c852e0d051" }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "971df10ef20e1161c16b194e5765f3e71b51b2c2" }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodui-kit-core = { git = "https://github.com/getnodalia/nodui", rev = "f9cd7bb8d6f46bb3f76a1aff75eb9dbf2adb7ae4" }
+nodui-kit-egui = { git = "https://github.com/getnodalia/nodui", rev = "f9cd7bb8d6f46bb3f76a1aff75eb9dbf2adb7ae4" }
+nodui-controls = { git = "https://github.com/getnodalia/nodui", rev = "f9cd7bb8d6f46bb3f76a1aff75eb9dbf2adb7ae4" }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 # The AI assistant: the chat, the providers and the MCP door, shared by the suite.
-nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "971df10ef20e1161c16b194e5765f3e71b51b2c2" }
-rfd = "0.17"
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+rfd = "0.18"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

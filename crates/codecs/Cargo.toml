@@ -21,14 +21,14 @@ toma-isobmff = { workspace = true }
 toma-matroska = { workspace = true }
 nodalia-media = { workspace = true, features = ["avi", "mpegts", "mxf", "ogg"] }
 toma-bitstream = { workspace = true }
-nodalia-jpeg = { git = "https://github.com/getnodalia/foundation", rev = "ca4898e104f0578c1bc1b316461a97ec578a2fce" }
+nodalia-jpeg = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 rayon = { workspace = true }
 thiserror = { workspace = true }
 log = { workspace = true }
 # Decode timing counters (`gop_stats`); std's Instant panics on wasm32.
 web-time = "1"
 # Bootstrap audio decoding (MPL-2.0, used unmodified); replaced by own decoders over time.
-symphonia = { version = "0.5.5", default-features = false, features = ["aac", "mp1", "mp2", "mp3", "flac", "alac", "pcm", "wav", "aiff", "ogg", "vorbis", "isomp4"] }
+symphonia = { version = "0.6.0", default-features = false, features = ["aac", "mp1", "mp2", "mp3", "flac", "alac", "pcm", "wav", "aiff", "ogg", "vorbis", "isomp4"] }
 
 [dev-dependencies]
 toma-testkit = { workspace = true }

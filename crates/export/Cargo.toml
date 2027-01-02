@@ -11,7 +11,7 @@ workspace = true
 
 [dependencies]
 nodalia-audio = { workspace = true }
-nodalia-jpeg = { git = "https://github.com/getnodalia/foundation", rev = "e80c73f55de372dfccd30869770dd848c3865864" }
+nodalia-jpeg = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 nodalia-exr = { workspace = true }
 nodalia-tga = { workspace = true }
 nodalia-dpx = { workspace = true }
