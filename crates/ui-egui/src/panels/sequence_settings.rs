@@ -496,16 +496,21 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let mut keep = true;
     let mut apply = false;
     let mut elems: Elems = Vec::new();
-    let max_h = ctx.content_rect().height() * 0.8;
+    // General has the most rows. Keep the same room on every tab, without losing the
+    // bottom quality controls on displays that can show the entire form.
+    let screen = ctx.content_rect().height();
+    let max_h = (screen * 0.8).min(screen - 172.0).clamp(96.0, 784.0);
     let title = if new_sequence { tl!("New Sequence") } else { tl!("Sequence Settings") };
     let tabs: &[(&str, &str)] = if new_sequence {
         &[("general", "General"), ("tracks", "Tracks")]
     } else {
         &[("general", "General"), ("color", "Color Management"), ("vr", "VR Properties")]
     };
-    let closed = crate::own::Dialog::new(egui::Id::unique("Sequence Settings"), title).width(620.0).show(ctx, app.tokens, |ui| {
-        ui.set_width(620.0);
-        ui.horizontal(|ui| {
+    let width = (ctx.content_rect().width() - 64.0).clamp(280.0, 620.0);
+    let dialog = crate::own::Dialog::new(egui::Id::unique(("Sequence Settings", new_sequence)), title).width(width);
+    let closed = dialog.show(ctx, app.tokens, |ui| {
+        ui.set_width(width);
+        ui.horizontal_wrapped(|ui| {
             for &(id, label) in tabs {
                 let r = ui.add(crate::own::Button::tab(app.tokens, d.tab == id, t(label)));
                 if r.clicked() {
@@ -515,11 +520,19 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             }
         });
         ui.add_space(6.0);
-        crate::own::Area::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| match d.tab.as_str() {
-            "color" if !new_sequence => color(ui, &mut d, &mut elems),
-            "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
-            "vr" if !new_sequence => vr(ui, &mut elems),
-            _ => general(ui, &mut d, &cur, audio_samples, &mut elems),
+        // A two-axis NodUI pane applies its minimum to both axes. Reserve the viewport
+        // independently so a tall display never increases the width of the dialog.
+        let (viewport, _) = ui.allocate_exact_size(egui::vec2(width, max_h), egui::Sense::hover());
+        let mut page = ui.new_child(egui::UiBuilder::new().max_rect(viewport));
+        let area = crate::own::Area::both().id_salt(("sequence-page", d.tab.as_str())).auto_shrink([false, false]);
+        area.show(&mut page, |ui| {
+            ui.set_width(620.0);
+            match d.tab.as_str() {
+                "color" if !new_sequence => color(ui, &mut d, &mut elems),
+                "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
+                "vr" if !new_sequence => vr(ui, &mut elems),
+                _ => general(ui, &mut d, &cur, audio_samples, &mut elems),
+            }
         });
         ui.add_space(10.0);
         crate::widgets::dialog_buttons(ui, |ui| {
