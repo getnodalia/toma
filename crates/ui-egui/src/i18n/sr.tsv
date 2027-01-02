@@ -239,6 +239,8 @@
 	Plugins…	Додаци…
 	Polygon	Полигон
 	Preferences	Подешавања
+	Preferences…	Подешавања…
+	Quit	Изађи
 	Previous in Sequence	Претходно у секвенци
 	Previous in Track	Претходно на траци
 	Program	Програм
@@ -540,6 +542,10 @@
 	Mute	Утишај
 	Send {n} Level	Ниво слања {n}
 	Show Keyframes	Прикажи кључне кадрове
+	Lock Track	Закључај траку
+	Sync Lock	Закључавање синхронизације
+	Show Track	Прикажи траку
+	Show Layer	Прикажи слој
 	Clip Keyframes	Кључни кадрови клипа
 	Track Keyframes	Кључни кадрови траке
 	Delete	Обриши
@@ -982,7 +988,6 @@
 	Remove Media Cache Files	Уклони датотеке кеша медија
 	Deleted {n} file(s), {size}.	Обрисано датотека: {n}, {size}.
 	Reset…	Поништи…
-	Source · {name}	Извор · {name}
 	Reset Effect	Поништи ефекат
 	Reset Parameter	Поништи параметар
 	Save Preset…	Сачувај предефинисано подешавање…
@@ -1105,7 +1110,9 @@
 	Show All	Прикажи све
 	Post-Fader	После фејдера
 	Remove Effect	Уклони ефекат
-	Fill the slots above first	Прво попуните горње слотове
+	Sends	Слања
+	Add Effect	Додај ефекат
+	Add Send	Додај слање
 	pre 	пре
 	Pre-Fader	Пре фејдера
 	Mute Send	Искључи звук слања
@@ -3864,3 +3871,62 @@
 	Color Wheels	Точкови боја
 	Original	Оригинал
 	What is this clip?	Шта је овај клип?
+	All Supported Files	Све подржане датотеке
+	Video Files	Видео датотеке
+	Audio Files	Аудио датотеке
+	Still Images	Непокретне слике
+	Projects and Interchange	Пројекти и датотеке за размену
+	Caption	Титл
+	Move Up	Горе
+	Move Down	Доле
+	Retry	Покушај поново
+	Undock Panel Group	Откачи групу панела
+	Close Panel Group	Затвори групу панела
+	Refreshed {n} media item(s) changed on disk	Освежене медијске ставке измењене на диску: {n}
+	Source audio stopped responding: playing without sound	Звук извора не реагује: репродукција без звука
+	Source audio failed: {e}	Грешка звука извора: {e}
+	no clips selected	Нема изабраних клипова
+	select a clip	Изаберите клип
+	select a clip with audio	Изаберите клип са звуком
+	select clips in the Project panel	Изаберите клипове на панелу Пројекат
+	select a clip in the Project panel	Изаберите клип на панелу Пројекат
+	no clip in the Source monitor	Нема клипа у изворном монитору
+	no multi-camera clip at the playhead	Нема клипа мултикамере на показивачу репродукције
+	nothing selected	Ништа није изабрано
+	nothing to undo	Нема шта да се опозове
+	nothing to redo	Нема шта да се понови
+	clipboard is empty	Остава је празна
+	mark an In and an Out point first	Прво означите тачку улаза и тачку излаза
+	mark an In or Out point first	Прво означите тачку улаза или излаза
+	no edit points selected	Нема изабраних тачака монтаже
+	there are no guides to save	Нема вођица за чување
+	the sequence is empty	Секвенца је празна
+	no active sequence	Нема активне секвенце
+	no clip at the playhead	Нема клипа на показивачу репродукције
+	no matches	Нема резултата
+	there are no captions	Нема титлова
+	the sequence has no caption track	Секвенца нема траку титлова
+	select a graphic clip	Изаберите графички клип
+	no targeted tracks	Нема циљних трака
+	copy a clip first	Прво копирајте клип
+	select an offline clip	Изаберите офлајн клип
+	there are no through edits to join	Нема пресека за спајање
+	select clips in the Project panel or the Timeline	Изаберите клипове на панелу Пројекат или на временској линији
+	no clip under the playhead	Нема клипа испод показивача репродукције
+	a preset needs a name	Унапред подешена поставка мора имати назив
+	the project has not been saved yet	Пројекат још није сачуван
+	the clip's media is offline	Медиј клипа је офлајн
+	no tracks to delete	Нема трака за брисање
+	there are no render files	Нема датотека рендеровања
+	select clips or edit points	Изаберите клипове или тачке монтаже
+	no transition could be applied to the selection	На избор није могао да се примени ниједан прелаз
+	the history is empty	Историја је празна
+	the frame is still loading; export it again in a moment	Кадар се још учитава; извезите га поново за који тренутак
+	save the project first: extracted audio is written next to it	Прво сачувајте пројекат: издвојени звук се уписује поред њега
+	cancelled	Отказано
+	select a clip with a media file	Изаберите клип са медијском датотеком
+	select a nested sequence clip	Изаберите клип угнежђене секвенце
+	use Find… first	Прво употребите „Пронађи…”
+	Operating system	Оперативни систем
+	GPU acceleration	GPU убрзање
+	{n} hardware threads	Хардверске нити: {n}

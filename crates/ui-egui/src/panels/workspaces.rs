@@ -4,7 +4,7 @@
 //! preferences file. A built-in workspace can be changed and reset but not deleted or renamed;
 //! deleting its saved changes brings back the original.
 
-use egui::Align2;
+use crate::own::Controls as _;
 use serde_json::{Value, json};
 
 use crate::TomaApp;
@@ -167,7 +167,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
     let Some(mut d) = app.ui.workspace_dialog.clone() else { return };
     let mut elems: Vec<(String, egui::Rect, String)> = Vec::new();
     let mut push = |id: &str, r: &egui::Response, label: &str| elems.push((id.to_string(), r.rect, label.to_string()));
-    let mut close = crate::widgets::escape_closes(ctx);
+    let mut close = false;
     let mut act: Option<(&str, Value)> = None;
     let names = dock::names(&app.workspaces);
     let changed: Vec<String> = app.workspaces.saved.iter().map(|s| s.name.clone()).collect();
@@ -175,83 +175,80 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
         WorkspaceDialog::SaveAs { .. } => ("New Workspace", tl!("New Workspace")),
         WorkspaceDialog::Edit { .. } => ("Edit Workspaces", tl!("Edit Workspaces")),
     };
-    egui::Window::new(shown)
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique(title))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*shown) {
-                close = true;
+    let closed = crate::own::Dialog::new(egui::Id::unique(title), shown).show(ctx, app.tokens, |ui| {
+        match &mut d {
+            WorkspaceDialog::SaveAs { name } => {
+                ui.horizontal(|ui| {
+                    ui.label(tl!("Name:"));
+                    let r = ui.add(crate::widgets::text_line(name));
+                    push("workspaces.save.name", &r, "Name");
+                });
+                crate::widgets::dialog_buttons(ui, |ui| {
+                    let r = ui.press(tl!("Cancel"));
+                    push("workspaces.save.cancel", &r, "Cancel");
+                    close |= r.clicked();
+                    let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+                    push("workspaces.save.ok", &r, "OK");
+                    if r.clicked() {
+                        act = Some(("window.workspace.saveAs", json!({"name": name.clone()})));
+                    }
+                });
             }
-            match &mut d {
-                WorkspaceDialog::SaveAs { name } => {
-                    ui.horizontal(|ui| {
-                        ui.label(tl!("Name:"));
-                        let r = ui.text_edit_singleline(name);
-                        push("workspaces.save.name", &r, "Name");
-                    });
-                    crate::widgets::dialog_buttons(ui, |ui| {
-                        let r = ui.button(tl!("Cancel"));
-                        push("workspaces.save.cancel", &r, "Cancel");
-                        close |= r.clicked();
-                        let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                        push("workspaces.save.ok", &r, "OK");
-                        if r.clicked() {
-                            act = Some(("window.workspace.saveAs", json!({"name": name.clone()})));
-                        }
-                    });
+            WorkspaceDialog::Edit { selected, name } => {
+                for (i, n) in names.iter().enumerate() {
+                    let r = ui.choice(selected.as_ref() == Some(n), crate::i18n::t(n));
+                    push(&format!("workspaces.edit.row.{i}"), &r, n);
+                    if r.clicked() {
+                        *selected = Some(n.clone());
+                        *name = n.clone();
+                    }
                 }
-                WorkspaceDialog::Edit { selected, name } => {
-                    for (i, n) in names.iter().enumerate() {
-                        let r = ui.selectable_label(selected.as_ref() == Some(n), crate::i18n::t(n));
-                        push(&format!("workspaces.edit.row.{i}"), &r, n);
-                        if r.clicked() {
-                            *selected = Some(n.clone());
-                            *name = n.clone();
+                ui.add_space(6.0);
+                let sel = selected.clone().filter(|s| names.contains(s));
+                let own = sel.as_deref().is_some_and(|s| !is_builtin(s));
+                ui.horizontal(|ui| {
+                    ui.label(tl!("Name:"));
+                    let r = crate::widgets::accessible_name(ui.add_enabled(own, crate::widgets::text_line(name)), "Name");
+                    push("workspaces.edit.name", &r, "Name");
+                    let r = ui.add_enabled(own && sel.as_deref() != Some(name.trim()), crate::own::Button::new(tl!("Rename")));
+                    push("workspaces.edit.rename", &r, "Rename");
+                    if r.clicked()
+                        && let Some(s) = &sel
+                    {
+                        act = Some(("window.workspace.rename", json!({"from": s, "to": name.clone()})));
+                        *selected = Some(name.trim().to_string());
+                    }
+                });
+                // a built-in workspace can't be deleted; its saved changes can
+                let restore = sel.as_deref().is_some_and(|s| is_builtin(s) && changed.iter().any(|c| c == s));
+                let mut delete = None;
+                let shut = crate::widgets::dialog_buttons_beside(
+                    ui,
+                    |ui| {
+                        delete = Some(ui.add_enabled(own || restore, crate::own::Button::new(if restore { tl!("Restore Original") } else { tl!("Delete") })));
+                    },
+                    |ui| ui.press(tl!("Close")),
+                );
+                if let Some(r) = delete {
+                    push("workspaces.edit.delete", &r, if restore { "Restore Original" } else { "Delete" });
+                    if r.clicked()
+                        && let Some(s) = &sel
+                    {
+                        act = Some(("window.workspace.delete", json!({"name": s})));
+                        if own {
+                            *selected = None;
+                            name.clear();
                         }
                     }
-                    ui.separator();
-                    let sel = selected.clone().filter(|s| names.contains(s));
-                    let own = sel.as_deref().is_some_and(|s| !is_builtin(s));
-                    ui.horizontal(|ui| {
-                        ui.label(tl!("Name:"));
-                        let r = crate::widgets::accessible_name(ui.add_enabled(own, crate::widgets::text_line(name)), "Name");
-                        push("workspaces.edit.name", &r, "Name");
-                        let r = ui.add_enabled(own && sel.as_deref() != Some(name.trim()), egui::Button::new(tl!("Rename")));
-                        push("workspaces.edit.rename", &r, "Rename");
-                        if r.clicked()
-                            && let Some(s) = &sel
-                        {
-                            act = Some(("window.workspace.rename", json!({"from": s, "to": name.clone()})));
-                            *selected = Some(name.trim().to_string());
-                        }
-                    });
-                    ui.horizontal(|ui| {
-                        // a built-in workspace can't be deleted; its saved changes can
-                        let restore = sel.as_deref().is_some_and(|s| is_builtin(s) && changed.iter().any(|c| c == s));
-                        let label = if restore { "Restore Original" } else { "Delete" };
-                        let r = ui.add_enabled(own || restore, egui::Button::new(if restore { tl!("Restore Original") } else { tl!("Delete") }));
-                        push("workspaces.edit.delete", &r, label);
-                        if r.clicked()
-                            && let Some(s) = &sel
-                        {
-                            act = Some(("window.workspace.delete", json!({"name": s})));
-                            if own {
-                                *selected = None;
-                                name.clear();
-                            }
-                        }
-                        let r = ui.button(tl!("Close"));
-                        push("workspaces.edit.close", &r, "Close");
-                        close |= r.clicked();
-                    });
                 }
+                push("workspaces.edit.close", &shut, "Close");
+                close |= shut.clicked();
             }
-        });
+        }
+    });
+    if closed {
+        close = true;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }

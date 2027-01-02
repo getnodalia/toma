@@ -20,9 +20,15 @@
 //! then `mixer.showHide.<A1|S1>` per strip) and Meter Input(s) Only (`mixer.menu.meterInputOnly`),
 //! which are also the commands `mixer.showHideTracks` and `mixer.meterInputOnly`.
 
+mod parts;
+pub(crate) use parts::{corners, zones};
+
+use crate::own::Controls as _;
+use crate::own::Drawn as _;
+use crate::own::Spot;
 use std::collections::HashMap;
 
-use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
+use egui::{Align2, Color32, Rect, Sense, pos2, vec2};
 use serde_json::{Value, json};
 use toma_engine::mixer::strip_label;
 use toma_project::mixer::{
@@ -33,6 +39,7 @@ use toma_time::{TimeDisplay, format_time};
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::Slider;
 use crate::theme::Tokens;
 use crate::widgets::HotNumberOptions;
 
@@ -41,12 +48,22 @@ use crate::widgets::HotNumberOptions;
 /// Fader taper: (dB, position 0 … 1). Our own law: most of the travel around unity gain.
 const TAPER: [(f64, f32); 10] =
     [(-96.0, 0.0), (-60.0, 0.05), (-40.0, 0.14), (-30.0, 0.24), (-20.0, 0.38), (-12.0, 0.52), (-6.0, 0.64), (0.0, 0.76), (6.0, 0.88), (15.0, 1.0)];
-/// Labels on the fader scale.
-const SCALE: [f64; 10] = [15.0, 6.0, 0.0, -6.0, -12.0, -20.0, -30.0, -40.0, -60.0, -96.0];
-const STRIP_W: f32 = 98.0;
+const STRIP_W: f32 = 112.0;
+/// Between two strips.
+const GAP: f32 = 8.0;
 /// Narrowest Clip Mixer strip: the M / S / keyframe buttons side by side.
 const CLIP_STRIP_MIN_W: f32 = 62.0;
-const SLOT_H: f32 = 15.0;
+/// A Clip Mixer strip narrower than this gives up part of its margins.
+const CLIP_NARROW: f32 = 90.0;
+const SLOT_H: f32 = 24.0;
+/// From a row of choices to the next.
+const CHOICE_H: f32 = 28.0;
+/// Over the effects and over the sends.
+const CAPTION_H: f32 = 18.0;
+/// A pan control and what is under it.
+const PAN_H: f32 = 64.0;
+/// A fader is never lower than this.
+const LEAST_FADER: f32 = 136.0;
 const RED: Color32 = Color32::from_rgb(0xd8, 0x50, 0x3f);
 const MUTE_ON: Color32 = Color32::from_rgb(0x2d, 0x9d, 0x78);
 const SOLO_ON: Color32 = Color32::from_rgb(0xf0, 0xf0, 0x4f);
@@ -80,6 +97,11 @@ pub fn pos_to_db(p: f32) -> f64 {
 
 fn db_text(db: f64) -> String {
     if db <= FADER_MIN_DB { "-∞".into() } else { format!("{db:.1}") }
+}
+
+/// [`db_text`] the way the person's region writes it.
+fn db_shown(ctx: &egui::Context, db: f64) -> String {
+    if db <= FADER_MIN_DB { db_text(db) } else { crate::widgets::number(ctx, db, 1) }
 }
 
 // ------------------------------------------------------------------------------------- meters
@@ -139,23 +161,6 @@ pub fn poll_meters(app: &mut TomaApp, ui: &egui::Ui) -> HashMap<u64, Vec<[f32; 2
     st
 }
 
-/// One bar per channel (level, peak hold) with a clip light on top; 5.1 meters carry channel names.
-fn draw_meters(ui: &egui::Ui, r: Rect, m: &[[f32; 2]], channels: usize, t: &Tokens) {
-    let p = ui.painter();
-    p.rect_filled(r, 3.0, t.meter_bg);
-    let n = channels.max(1);
-    let gap = if n > 2 { 1.0 } else { 2.0 };
-    let w = (r.width() - gap * (n as f32 - 1.0)) / n as f32;
-    for c in 0..n {
-        let v = m.get(c).copied().unwrap_or([-90.0; 2]);
-        let br = Rect::from_min_size(pos2(r.min.x + c as f32 * (w + gap), r.min.y + 6.0), vec2(w, r.height() - 6.0));
-        crate::widgets::meter_bar(p, br, v[0], v[1], t);
-        // clip light
-        let lr = Rect::from_min_size(pos2(br.min.x, r.min.y), vec2(w, 4.0));
-        p.rect_filled(lr, 1.0, if v[1] >= -0.1 { RED } else { t.meter_clip_off });
-    }
-}
-
 /// Meter levels for the automation label, one per channel (silent channels read -90.0).
 fn meter_text(m: &[[f32; 2]], channels: usize) -> String {
     (0..channels).map(|c| format!("{:.1}", m.get(c).map_or(-90.0, |v| v[0]))).collect::<Vec<_>>().join(" / ")
@@ -186,15 +191,44 @@ fn small_text(ui: &egui::Ui, pos: egui::Pos2, align: Align2, s: &str, size: f32,
     ui.painter().text(pos, align, s, Tokens::ui(size), c);
 }
 
-fn slot_box(ui: &mut egui::Ui, r: Rect, text: &str, filled: bool, dim: bool, t: &Tokens, id: egui::Id) -> egui::Response {
-    let resp = ui.interact(r, id, Sense::click());
-    ui.painter().rect_filled(r, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
-    let col = if !filled || dim { t.text_faint } else { t.text };
-    let galley = ui.painter().layout_no_wrap(text.to_string(), Tokens::ui(10.0), col);
-    let clip = ui.painter().with_clip_rect(r.shrink(1.0).intersect(ui.clip_rect()));
-    clip.galley(pos2(r.min.x + 4.0, r.center().y - galley.size().y / 2.0), galley, col);
-    icons::paint(ui.painter(), Rect::from_center_size(pos2(r.max.x - 7.0, r.center().y), vec2(7.0, 7.0)), Icon::ChevronDown, t.text_dim);
+/// What a slot holds, or the way to fill the next one where `text` is none.
+fn slot_box(ui: &mut egui::Ui, r: Rect, text: Option<&str>, dim: bool, name: &str, t: &Tokens, id: egui::Id) -> egui::Response {
+    let rest = if text.is_some() { t.field_bg } else { Color32::TRANSPARENT };
+    let resp = Spot::new(r, id, name).quiet().ground([rest, t.hover, t.pressed], 6.0).show(ui);
+    match text {
+        Some(text) => {
+            let ink = if dim { t.text_faint } else { t.text };
+            let words = super::project_views::elided_name(ui, text, Tokens::ui(11.5), ink, r.width() - 14.0);
+            ui.painter().galley(pos2(r.min.x + 7.0, r.center().y - words.size().y / 2.0), words, ink);
+        }
+        None => icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(11.0, 11.0)), Icon::Plus, t.text_dim),
+    }
     resp
+}
+
+/// How many slots a strip shows: the ones in use in the fullest one, and the next.
+fn slots_shown(strips: &[TrackId], seq: &Sequence, most: usize, used: impl Fn(&Track) -> usize) -> usize {
+    strips.iter().filter_map(|id| seq.strip(*id)).map(|tr| used(&tr) + 1).max().unwrap_or(1).min(most)
+}
+
+/// A control held by the pointer: heard while it moves (`mixer.touch`) and kept when it is let go
+/// (`mixer.release`), or as it was after Escape.
+fn hold(app: &mut TomaApp, ui: &egui::Ui, cx: &mut Ctx, id: TrackId, lane: &str, before: f64, shown: &crate::own::Shown) {
+    let start = egui::Id::unique(("mixer-held", id.0, lane));
+    if let Some(change) = shown.change {
+        if change.begins {
+            ui.data_mut(|d| d.insert_temp(start, before));
+        }
+        if !shown.released || ui.data(|d| d.get_temp::<f64>(start)).is_none_or(|was| (was - change.value).abs() > 1e-4) {
+            cx.cmd("mixer.touch", json!({"strip": id.0, "lane": lane, "value": change.value, "time": cx.now.0}));
+        } else if !cx.recording {
+            app.session.previews.live.clear(id, lane);
+            return;
+        }
+    }
+    if shown.released {
+        cx.cmd("mixer.release", json!({"strip": id.0, "lane": lane, "time": cx.now.0}));
+    }
 }
 
 /// The DSP-backed audio effects that can go in an insert slot.
@@ -227,18 +261,17 @@ pub fn simple_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let column = (rect.width() / n).clamp(72.0, 110.0);
     let total = column * n;
     let x0 = rect.min.x + ((rect.width() - total) / 2.0).max(0.0);
-    let (off, sb_h) = strip_scroll(app, ui, rect, rect.min.x, total, rect.width(), "mixer");
-    let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(rect));
-    cui.set_clip_rect(rect.intersect(ui.clip_rect()));
-    for (i, id) in strips.iter().enumerate() {
-        let x = x0 + i as f32 * column - off;
-        if x + column < rect.min.x || x > rect.max.x {
-            continue;
+    let size = vec2(total + (x0 - rect.min.x) * 2.0, rect.height());
+    strip_area(app, ui, rect, size, "mixer", |app, ui, all| {
+        for (i, id) in strips.iter().enumerate() {
+            let x = all.min.x + x0 - rect.min.x + i as f32 * column;
+            let sr = Rect::from_min_max(pos2(x, all.min.y + 12.0), pos2(x + column, all.max.y - 8.0));
+            if sr.intersects(ui.clip_rect()) {
+                let m = meters.get(&id.0).cloned().unwrap_or_default();
+                simple_strip(app, ui, &mut cx, *id, sr, &m);
+            }
         }
-        let sr = Rect::from_min_max(pos2(x, rect.min.y + 12.0), pos2(x + column, rect.max.y - 8.0 - sb_h));
-        let m = meters.get(&id.0).cloned().unwrap_or_default();
-        simple_strip(app, &mut cui, &mut cx, *id, sr, &m);
-    }
+    });
     let acts = std::mem::take(&mut cx.acts);
     run_actions(app, &ui.ctx().clone(), acts);
 }
@@ -256,32 +289,11 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
     let height = (fader_bottom - sr.min.y).min(420.0);
     if height > 50.0 {
         let well = Rect::from_min_max(pos2(center - 23.0, fader_bottom - height), pos2(center + 9.0, fader_bottom));
-        let travel = well.height() - well.width();
         let vol = shown(app, &tr, LANE_VOLUME, cx.now);
-        let knob = pos2(well.center().x, well.max.y - well.width() / 2.0 - db_to_pos(vol) * travel);
-        let resp =
-            ui.interact(well, egui::Id::unique(("simple", &ap, "fader")), Sense::click_and_drag()).on_hover_text(tl!("Volume (drag; double-click: 0 dB)"));
-        let radius = well.width() / 2.0;
-        ui.painter().rect_filled(well, radius, t.field_bg);
-        ui.painter().rect_filled(Rect::from_min_max(pos2(well.min.x, knob.y - radius), well.max), radius, t.accent);
-        ui.painter().circle_filled(knob, if resp.hovered() || resp.dragged() { radius - 3.0 } else { radius - 4.0 }, Color32::WHITE);
+        let mut held = crate::own::fader(tl!("Volume"), vol).show(ui, egui::Id::unique(("simple", &ap, "fader")), well, t);
+        held.response = held.response.on_hover_text(tl!("Volume (drag; double-click: 0 dB)"));
         app.auto.add(&format!("{ap}.fader"), well, &format!("Volume {}", db_text(vol)));
-        if resp.dragged() {
-            let dy = resp.drag_delta().y;
-            if dy != 0.0 {
-                let fine = if ui.input(|i| i.modifiers.command) { 0.1 } else { 1.0 };
-                let nv = pos_to_db(db_to_pos(vol) - dy * fine / travel.max(1.0));
-                cx.cmd("mixer.touch", json!({"strip": sid, "lane": LANE_VOLUME, "value": nv, "time": cx.now.0}));
-            } else if resp.drag_started() {
-                cx.cmd("mixer.touch", json!({"strip": sid, "lane": LANE_VOLUME, "value": vol, "time": cx.now.0}));
-            }
-        }
-        if resp.drag_stopped() {
-            cx.cmd("mixer.release", json!({"strip": sid, "lane": LANE_VOLUME, "time": cx.now.0}));
-        }
-        if resp.double_clicked() {
-            cx.cmd("mixer.setValue", json!({"strip": sid, "lane": LANE_VOLUME, "value": 0.0}));
-        }
+        hold(app, ui, cx, id, LANE_VOLUME, vol, &held);
         // the loudest channel, as one thin bar beside the fader
         let level = meter.iter().map(|v| v[0]).fold(-90.0_f32, f32::max);
         let bar = Rect::from_min_max(pos2(center + 17.0, well.min.y), pos2(center + 25.0, well.max.y));
@@ -301,7 +313,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
         ui,
         pos2(center, fader_bottom + 36.0),
         Align2::CENTER_CENTER,
-        &format!("{} dB", db_text(shown(app, &tr, LANE_VOLUME, cx.now))),
+        &format!("{} dB", db_shown(ui.ctx(), shown(app, &tr, LANE_VOLUME, cx.now))),
         12.0,
         t.text_dim,
     );
@@ -310,7 +322,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
     }
     let muted = shown(app, &tr, LANE_MUTE, cx.now) >= 0.5;
     let b = |x: f32| Rect::from_min_size(pos2(x, fader_bottom + 50.0), vec2(22.0, 18.0));
-    let m_r = crate::widgets::letter_toggle(ui, b(center - 25.0), "M", muted, MUTE_ON, &t, egui::Id::unique(("simple", &ap, "M")));
+    let m_r = Spot::new(b(center - 25.0), egui::Id::unique(("simple", &ap, "M")), tl!("Mute")).quiet().on(muted).letter(ui, "M", MUTE_ON, &t);
     app.auto.add(&format!("{ap}.mute"), b(center - 25.0), "Mute Track");
     if m_r.clicked() {
         if cx.recording && tr.mixer.mode.writes() {
@@ -321,7 +333,7 @@ fn simple_strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId,
             cx.cmd("mixer.setStrip", json!({"strip": sid, "muted": !tr.muted}));
         }
     }
-    let s_r = crate::widgets::letter_toggle(ui, b(center + 3.0), "S", tr.solo, SOLO_ON, &t, egui::Id::unique(("simple", &ap, "S")));
+    let s_r = Spot::new(b(center + 3.0), egui::Id::unique(("simple", &ap, "S")), tl!("Solo")).quiet().on(tr.solo).letter(ui, "S", SOLO_ON, &t);
     app.auto.add(&format!("{ap}.solo"), b(center + 3.0), "Solo Track");
     if s_r.clicked() {
         cx.cmd("mixer.setStrip", json!({"strip": sid, "solo": !tr.solo}));
@@ -373,32 +385,31 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     };
     let meters = poll_meters(app, ui);
     let mut cx = Ctx { t, seq, now: app.session.playhead(), recording: app.session.mixrec.active(), acts: Vec::new() };
-    let footer = Rect::from_min_max(pos2(rect.min.x, rect.max.y - 34.0), rect.max);
-    let body = Rect::from_min_max(pos2(rect.min.x, rect.min.y + 2.0), pos2(rect.max.x, footer.min.y));
-    // effects / sends disclosure at the left edge
-    let arrow = Rect::from_min_size(pos2(body.min.x + 2.0, body.min.y + 4.0), vec2(14.0, 18.0));
-    let aresp = ui.interact(arrow, egui::Id::unique("mixer-fx-toggle"), Sense::click()).on_hover_text(tl!("Show/Hide Effects and Sends"));
-    icons::paint(ui.painter(), arrow.shrink(2.0), if app.ui.mixer_fx_open { Icon::ChevronDown } else { Icon::ChevronRight }, t.icon);
-    app.auto.add("mixer.showEffects", arrow, "Show/Hide Effects and Sends");
+    let footer = Rect::from_min_max(pos2(rect.min.x, rect.max.y - 44.0), rect.max);
+    let body = Rect::from_min_max(pos2(rect.min.x + 10.0, rect.min.y + 8.0), pos2(rect.max.x - 10.0, footer.min.y - 4.0));
+    // the slots and the menu of the panel, at the left of its foot
+    let at = |i: f32| Rect::from_center_size(pos2(footer.min.x + 26.0 + i * 32.0, footer.center().y), vec2(28.0, 28.0));
+    let inks = [t.icon, t.tab_text_active];
+    let slots = Spot::new(at(0.0), egui::Id::unique("mixer-fx-toggle"), tl!("Show/Hide Effects and Sends")).on(app.ui.mixer_fx_open).lit(t);
+    let aresp = slots.icon(ui, Icon::Fx, 16.0, inks);
+    app.auto.add("mixer.showEffects", at(0.0), "Show/Hide Effects and Sends");
     if aresp.clicked() {
         app.ui.mixer_fx_open = !app.ui.mixer_fx_open;
     }
     // panel menu: Show/Hide Tracks, Meter Input(s) Only
-    let menu_r = Rect::from_min_size(pos2(body.min.x + 2.0, body.min.y + 26.0), vec2(14.0, 18.0));
-    let mresp = ui.interact(menu_r, egui::Id::unique("mixer-menu"), Sense::click()).on_hover_text(tl!("Audio Track Mixer menu"));
-    icons::paint(ui.painter(), menu_r.shrink(2.0), Icon::Hamburger, if mresp.hovered() { t.tab_text_active } else { t.icon });
-    app.auto.add("mixer.menu", menu_r, "Audio Track Mixer menu");
+    let mresp = Spot::new(at(1.0), egui::Id::unique("mixer-menu"), tl!("Audio Track Mixer menu")).lit(t).icon(ui, Icon::Hamburger, 16.0, inks);
+    app.auto.add("mixer.menu", at(1.0), "Audio Track Mixer menu");
     let show_hide_id = egui::Id::unique(SHOW_HIDE_TRACKS_OPEN);
     let mut show_hide: bool = ui.data(|d| d.get_temp(show_hide_id)).unwrap_or(false);
     let (show_hide_key, meter_input_key) = (panel_key(app, "mixer.showHideTracks"), panel_key(app, "mixer.meterInputOnly"));
     egui::Popup::menu(&mresp).show(|ui| {
-        let r = ui.add(egui::Button::new(tl!("Show/Hide Tracks…")).shortcut_text(show_hide_key));
+        let r = ui.add(crate::own::Button::new(tl!("Show/Hide Tracks…")).shortcut_text(show_hide_key));
         app.auto.add("mixer.menu.showHide", r.rect, "Show/Hide Tracks…");
         if r.clicked() {
             show_hide = true;
         }
         let on = app.ui.mixer_meter_input_only;
-        let r = ui.add(egui::Button::selectable(on, tl!("Meter Input(s) Only")).shortcut_text(meter_input_key));
+        let r = ui.add(crate::own::Button::choice(on, tl!("Meter Input(s) Only")).shortcut_text(meter_input_key));
         app.auto.add("mixer.menu.meterInputOnly", r.rect, "Meter Input(s) Only");
         if r.clicked() {
             app.ui.mixer_meter_input_only = !on;
@@ -407,125 +418,109 @@ pub fn track_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if show_hide {
         let mut open = true;
         let mut close = false;
-        egui::Window::new(tl!("Show/Hide Tracks"))
-            .title_bar(false)
-            .open(&mut { open })
-            .id(egui::Id::unique("mixer-show-hide"))
-            .collapsible(false)
-            .resizable(false)
-            .show(ui.ctx(), |ui| {
-                if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Show/Hide Tracks")) {
-                    open = false;
-                }
-                for id in seq.audio_tracks.iter().chain(&seq.submix_tracks).map(|t| t.id) {
-                    let label = strip_label(seq, id);
-                    let name = seq.mix_track(id).map(|t| t.name.clone()).unwrap_or_default();
-                    let mut shown = !app.ui.mixer_hidden.contains(&id.0);
-                    let r = ui.checkbox(&mut shown, format!("{label}  {name}"));
-                    app.auto.add(&format!("mixer.showHide.{label}"), r.rect, &format!("Show {label}"));
-                    if r.changed() {
-                        if shown {
-                            app.ui.mixer_hidden.retain(|h| *h != id.0);
-                        } else if !app.ui.mixer_hidden.contains(&id.0) {
-                            app.ui.mixer_hidden.push(id.0);
-                        }
+        let closed = crate::own::Dialog::new(egui::Id::unique("mixer-show-hide"), tl!("Show/Hide Tracks")).show(ui.ctx(), app.tokens, |ui| {
+            for id in seq.audio_tracks.iter().chain(&seq.submix_tracks).map(|t| t.id) {
+                let label = strip_label(seq, id);
+                let name = seq.mix_track(id).map(|t| t.name.clone()).unwrap_or_default();
+                let mut shown = !app.ui.mixer_hidden.contains(&id.0);
+                let r = ui.check(&mut shown, format!("{label}  {name}"));
+                app.auto.add(&format!("mixer.showHide.{label}"), r.rect, &format!("Show {label}"));
+                if r.changed() {
+                    if shown {
+                        app.ui.mixer_hidden.retain(|h| *h != id.0);
+                    } else if !app.ui.mixer_hidden.contains(&id.0) {
+                        app.ui.mixer_hidden.push(id.0);
                     }
                 }
-                ui.horizontal(|ui| {
-                    let r = ui.button(tl!("Show All"));
-                    app.auto.add("mixer.showHide.all", r.rect, "Show All");
-                    if r.clicked() {
-                        app.ui.mixer_hidden.clear();
-                    }
-                    let r = ui.button(tl!("OK"));
-                    app.auto.add("mixer.showHide.ok", r.rect, "OK");
-                    if r.clicked() {
-                        close = true;
-                    }
-                });
-            });
+            }
+            ui.add_space(6.0);
+            let mut all = None;
+            let ok = crate::widgets::dialog_buttons_beside(
+                ui,
+                |ui| all = Some(ui.press(tl!("Show All"))),
+                |ui| ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens)),
+            );
+            if let Some(r) = all {
+                app.auto.add("mixer.showHide.all", r.rect, "Show All");
+                if r.clicked() {
+                    app.ui.mixer_hidden.clear();
+                }
+            }
+            app.auto.add("mixer.showHide.ok", ok.rect, "OK");
+            close = ok.clicked();
+        });
+        if closed {
+            open = false;
+        }
         show_hide = open && !close;
     }
     ui.data_mut(|d| d.insert_temp(show_hide_id, show_hide));
     let strips: Vec<TrackId> = seq.strip_ids().into_iter().filter(|id| !app.ui.mixer_hidden.contains(&id.0)).collect();
-    let x0 = body.min.x + 18.0;
-    let total = strips.len() as f32 * (STRIP_W + 2.0);
-    let avail = body.max.x - x0 - 2.0;
-    let (off, sb_h) = strip_scroll(app, ui, body, x0, total, avail, "mixer");
-    // strips never get shorter than their controls plus a usable fader: scroll vertically instead
-    let need = 4.0 + if app.ui.mixer_fx_open { 10.0 * SLOT_H + 10.0 } else { 0.0 } + 112.0 + 26.0 + 24.0 + 6.0 + 170.0 + 42.0;
-    let clip = Rect::from_min_max(pos2(x0, body.min.y), pos2(body.max.x - 8.0, body.max.y - sb_h));
-    let voff_id = egui::Id::unique("mixer-vscroll");
-    let max_voff = (need - (clip.height() - 4.0)).max(0.0);
-    let mut voff: f32 = ui.data(|d| d.get_temp(voff_id)).unwrap_or(0.0);
-    if ui.rect_contains_pointer(body) && !ui.input(|i| i.modifiers.shift) {
-        voff -= ui.input(|i| i.smooth_scroll_delta.y);
-    }
-    voff = voff.clamp(0.0, max_voff);
-    if max_voff > 0.0 {
-        let bar = Rect::from_min_max(pos2(body.max.x - 7.0, clip.min.y + 2.0), pos2(body.max.x - 2.0, clip.max.y - 2.0));
-        ui.painter().rect_filled(bar, t.radius_sm, t.field_bg);
-        let kh = (bar.height() * clip.height() / (need + 4.0)).max(20.0);
-        let ky = bar.min.y + (bar.height() - kh) * voff / max_voff;
-        let knob = Rect::from_min_size(pos2(bar.min.x, ky), vec2(bar.width(), kh));
-        let kr = ui.interact(knob, egui::Id::unique("mixer-vscroll-knob"), Sense::drag());
-        ui.painter().rect_filled(knob, 3.0, if kr.dragged() { t.accent } else { t.fader_knob });
-        if kr.dragged() {
-            voff = (voff + kr.drag_delta().y * (need + 4.0) / bar.height()).clamp(0.0, max_voff);
-        }
-        app.auto.add("mixer.vscroll", knob, "Scroll strips vertically");
-    }
-    ui.data_mut(|d| d.insert_temp(voff_id, voff));
-    let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(clip));
-    cui.set_clip_rect(clip.intersect(ui.clip_rect()));
-    for (i, id) in strips.iter().enumerate() {
-        let sx = x0 + i as f32 * (STRIP_W + 2.0) - off;
-        if sx + STRIP_W < clip.min.x || sx > clip.max.x {
-            continue;
-        }
-        let sr = Rect::from_min_size(pos2(sx, clip.min.y + 2.0 - voff), vec2(STRIP_W, (clip.height() - 4.0).max(need)));
-        let is_track = seq.audio_tracks.iter().any(|t| t.id == *id && t.mixer.record_arm);
-        let m = if app.ui.mixer_meter_input_only {
+    let slots = app.ui.mixer_fx_open.then(|| Slots {
+        effects: slots_shown(&strips, seq, toma_project::mixer::MAX_INSERTS, |tr| tr.effects.len()),
+        sends: slots_shown(&strips, seq, toma_project::mixer::MAX_SENDS, |tr| tr.mixer.sends.len()),
+    });
+    // strips never get shorter than their controls plus a usable fader: they scroll instead
+    let need = parts::PAD * 2.0 + slots.map_or(0.0, Slots::height) + CHOICE_H * 3.0 + PAN_H + 8.0 + LEAST_FADER + parts::FOOT_H;
+    let size = vec2(strips.len() as f32 * (STRIP_W + GAP) - GAP, need.max(body.height()));
+    strip_area(app, ui, body, size, "mixer", |app, ui, all| {
+        for (i, id) in strips.iter().enumerate() {
+            let x = all.min.x + i as f32 * (STRIP_W + GAP);
+            let sr = Rect::from_x_y_ranges(x..=x + STRIP_W, all.y_range());
+            if !sr.intersects(ui.clip_rect()) {
+                continue;
+            }
+            let armed = seq.audio_tracks.iter().any(|t| t.id == *id && t.mixer.record_arm);
             // Meter Input(s) Only: armed tracks show the recording input; other meters are idle
-            if is_track { meters.get(&INPUT_METER).cloned().unwrap_or_default() } else { Vec::new() }
-        } else {
-            meters.get(&id.0).cloned().unwrap_or_default()
-        };
-        strip(app, &mut cui, &mut cx, *id, sr, &m);
-    }
+            let m = match (app.ui.mixer_meter_input_only, armed) {
+                (false, _) => meters.get(&id.0),
+                (true, true) => meters.get(&INPUT_METER),
+                (true, false) => None,
+            };
+            strip(app, ui, &mut cx, *id, sr, slots, m.map_or(&[][..], Vec::as_slice));
+        }
+    });
     transport(app, ui, footer, &mut cx);
     let acts = std::mem::take(&mut cx.acts);
     run_actions(app, &ui.ctx().clone(), acts);
 }
 
-/// Horizontal scrolling of a row of strips `total` wide shown in `avail` from `x0`: the wheel (and
-/// Shift + wheel) over `body`, and a knob along its bottom edge (`<key>.scroll`). Returns the offset
-/// and the height the scrollbar takes (0 when everything fits).
-fn strip_scroll(app: &mut TomaApp, ui: &egui::Ui, body: Rect, x0: f32, total: f32, avail: f32, key: &str) -> (f32, f32) {
-    let t = app.tokens;
-    let max_off = (total - avail).max(0.0);
-    let off_id = egui::Id::unique(format!("{key}-hscroll"));
-    let mut off: f32 = ui.data(|d| d.get_temp(off_id)).unwrap_or(0.0);
-    if ui.rect_contains_pointer(body) {
-        let sd = ui.input(|i| i.smooth_scroll_delta);
-        off -= sd.x + if ui.input(|i| i.modifiers.shift) { sd.y } else { 0.0 };
+/// The slots at the top of every strip of the track mixer.
+#[derive(Clone, Copy)]
+struct Slots {
+    effects: usize,
+    sends: usize,
+}
+
+impl Slots {
+    fn height(self) -> f32 {
+        CAPTION_H * 2.0 + (self.effects + self.sends) as f32 * SLOT_H + 12.0
     }
-    off = off.clamp(0.0, max_off);
-    if max_off > 0.0 {
-        let bar = Rect::from_min_max(pos2(x0, body.max.y - 10.0), pos2(body.max.x - 4.0, body.max.y - 2.0));
-        ui.painter().rect_filled(bar, t.radius_sm, t.field_bg);
-        let kw = (bar.width() * avail / total).max(20.0);
-        let kx = bar.min.x + (bar.width() - kw) * off / max_off;
-        let knob = Rect::from_min_size(pos2(kx, bar.min.y), vec2(kw, bar.height()));
-        let kr = ui.interact(knob, egui::Id::unique(format!("{key}-hscroll-knob")), Sense::drag());
-        ui.painter().rect_filled(knob, 4.0, if kr.dragged() { t.accent } else { t.fader_knob });
-        if kr.dragged() {
-            off = (off + kr.drag_delta().x * total / bar.width()).clamp(0.0, max_off);
-        }
-        app.auto.add(&format!("{key}.scroll"), knob, "Scroll strips");
+}
+
+/// A row of strips `size` large in `place`, where it scrolls: `add` draws them in the rectangle it
+/// is given. Its bars are `<key>.scroll` and `<key>.vscroll`.
+fn strip_area(app: &mut TomaApp, ui: &mut egui::Ui, place: Rect, mut size: egui::Vec2, key: &str, add: impl FnOnce(&mut TomaApp, &mut egui::Ui, Rect)) {
+    // the bar at the bottom has its own room
+    if size.x > place.width() + 0.5 && size.y <= place.height() {
+        size.y = place.height() - 12.0;
     }
-    ui.data_mut(|d| d.insert_temp(off_id, off));
-    (off, if max_off > 0.0 { 12.0 } else { 0.0 })
+    let mut inside = ui.new_child(egui::UiBuilder::new().max_rect(place));
+    let low = size.y + if size.x > place.width() + 0.5 { 12.0 } else { 0.0 };
+    let shown = crate::own::Area::both().id_salt((key, "strips")).auto_shrink([false, false]).show(&mut inside, |ui| {
+        let (all, _) = ui.allocate_exact_size(vec2(size.x, low), Sense::hover());
+        add(app, ui, all.with_max_y(all.min.y + size.y));
+    });
+    let (w, h) = (place.width(), place.height());
+    if size.x > w + 0.5 {
+        let x = place.min.x + shown.offset.x / size.x * w;
+        app.auto.add(&format!("{key}.scroll"), Rect::from_min_max(pos2(x, place.max.y - 8.0), pos2(x + w * w / size.x, place.max.y)), "Scroll strips");
+    }
+    if low > h + 0.5 {
+        let y = place.min.y + shown.offset.y / low * h;
+        let bar = Rect::from_min_max(pos2(place.max.x - 8.0, y), pos2(place.max.x, y + h * h / low));
+        app.auto.add(&format!("{key}.vscroll"), bar, "Scroll strips vertically");
+    }
 }
 
 fn run_actions(app: &mut TomaApp, ctx: &egui::Context, acts: Vec<(String, Value)>) {
@@ -544,181 +539,176 @@ fn run_actions(app: &mut TomaApp, ctx: &egui::Context, acts: Vec<(String, Value)
 /// The effect and send slots at the top of a mixer strip: their popups (bypass, post-fader,
 /// level, routing, submixes) and the double-click that opens the effect editor. Returns the
 /// `y` below them.
-#[allow(clippy::too_many_arguments)]
-fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, x: f32, w: f32, mut y: f32) -> f32 {
+fn mixer_slots(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, slots: Slots, sr: Rect) -> f32 {
     let t = cx.t;
     let seq = cx.seq;
+    let (x, w) = (sr.min.x + parts::PAD, sr.width() - parts::PAD * 2.0);
+    let mut y = sr.min.y + parts::PAD;
     let Some(tr) = seq.strip(id).map(|c| c.into_owned()) else { return y };
+    let caption = |ui: &egui::Ui, y: f32, text: &str| small_text(ui, pos2(x + 2.0, y + 7.0), Align2::LEFT_CENTER, text, 11.0, t.text_dim);
     let label = strip_label(seq, id);
     let ap = format!("mixer.{label}");
     let is_master = id == MASTER_STRIP;
     let sid = json!(id.0);
     // ---- effect and send slots
-    if app.ui.mixer_fx_open {
-        let mut open_editor = None;
-        for k in 0..toma_project::mixer::MAX_INSERTS {
-            let r = Rect::from_min_size(pos2(x + 4.0, y), vec2(w - 8.0, SLOT_H - 2.0));
-            let fx = tr.effects.get(k);
-            let text = match fx {
-                Some(e) => format!("{}{}", if e.post_fader { "> " } else { "" }, e.def().map(|d| d.name).unwrap_or(&e.effect)),
-                None => String::new(),
-            };
-            let resp = slot_box(ui, r, &text, fx.is_some(), fx.is_some_and(|e| !e.enabled), &t, egui::Id::unique((&ap, "fx", k)));
-            app.auto.add(&format!("{ap}.fx.{k}"), r, &if text.is_empty() { format!("Effect slot {}", k + 1) } else { text.clone() });
-            let can_add = fx.is_none() && k == tr.effects.len();
-            egui::Popup::menu(&resp).show(|ui| {
-                ui.set_min_width(180.0);
-                match fx {
-                    Some(e) => {
-                        if crate::panels::audio_fx_editor::can_edit_insert(&e.effect) {
-                            let r0 = ui.button(tl!("Edit…"));
-                            app.auto.add(&format!("{ap}.fx.{k}.edit"), r0.rect, "Edit…");
-                            if r0.clicked() {
-                                open_editor = Some(crate::panels::audio_fx_editor::FxTarget::Insert { strip: id.0, slot: k });
-                            }
-                            ui.separator();
-                        }
-                        let on = e.enabled;
-                        let r1 = ui.selectable_label(!on, tl!("Bypass"));
-                        app.auto.add(&format!("{ap}.fx.{k}.bypass"), r1.rect, "Bypass");
-                        if r1.clicked() {
-                            cx.cmd("mixer.setInsert", json!({"strip": sid, "slot": k, "enabled": !on}));
-                        }
-                        let r2 = ui.selectable_label(e.post_fader, tl!("Post-Fader"));
-                        app.auto.add(&format!("{ap}.fx.{k}.postFader"), r2.rect, "Post-Fader");
-                        if r2.clicked() {
-                            cx.cmd("mixer.setInsert", json!({"strip": sid, "slot": k, "postFader": !e.post_fader}));
+    let mut open_editor = None;
+    caption(ui, y, tl!("Effects"));
+    y += CAPTION_H;
+    for k in 0..slots.effects.min(tr.effects.len() + 1) {
+        let r = Rect::from_min_size(pos2(x, y + k as f32 * SLOT_H), vec2(w, SLOT_H - 3.0));
+        let fx = tr.effects.get(k);
+        let text = match fx {
+            Some(e) => format!("{}{}", if e.post_fader { "> " } else { "" }, e.def().map_or(e.effect.as_str(), |d| crate::i18n::t(d.name))),
+            None => String::new(),
+        };
+        let name = if text.is_empty() { tl!("Add Effect").to_owned() } else { text.clone() };
+        let resp = slot_box(ui, r, fx.map(|_| text.as_str()), fx.is_some_and(|e| !e.enabled), &name, &t, egui::Id::unique((&ap, "fx", k)));
+        app.auto.add(&format!("{ap}.fx.{k}"), r, &if text.is_empty() { format!("Effect slot {}", k + 1) } else { text.clone() });
+        egui::Popup::menu(&resp).show(|ui| {
+            ui.set_min_width(180.0);
+            match fx {
+                Some(e) => {
+                    if crate::panels::audio_fx_editor::can_edit_insert(&e.effect) {
+                        let r0 = ui.press(tl!("Edit…"));
+                        app.auto.add(&format!("{ap}.fx.{k}.edit"), r0.rect, "Edit…");
+                        if r0.clicked() {
+                            open_editor = Some(crate::panels::audio_fx_editor::FxTarget::Insert { strip: id.0, slot: k });
                         }
                         ui.separator();
-                        let r3 = ui.button(tl!("Remove Effect"));
-                        app.auto.add(&format!("{ap}.fx.{k}.remove"), r3.rect, "Remove Effect");
-                        if r3.clicked() {
-                            cx.cmd("mixer.removeInsert", json!({"strip": sid, "slot": k}));
+                    }
+                    let on = e.enabled;
+                    let r1 = ui.choice(!on, tl!("Bypass"));
+                    app.auto.add(&format!("{ap}.fx.{k}.bypass"), r1.rect, "Bypass");
+                    if r1.clicked() {
+                        cx.cmd("mixer.setInsert", json!({"strip": sid, "slot": k, "enabled": !on}));
+                    }
+                    let r2 = ui.choice(e.post_fader, tl!("Post-Fader"));
+                    app.auto.add(&format!("{ap}.fx.{k}.postFader"), r2.rect, "Post-Fader");
+                    if r2.clicked() {
+                        cx.cmd("mixer.setInsert", json!({"strip": sid, "slot": k, "postFader": !e.post_fader}));
+                    }
+                    ui.separator();
+                    let r3 = ui.press(tl!("Remove Effect"));
+                    app.auto.add(&format!("{ap}.fx.{k}.remove"), r3.rect, "Remove Effect");
+                    if r3.clicked() {
+                        cx.cmd("mixer.removeInsert", json!({"strip": sid, "slot": k}));
+                    }
+                }
+                None => {
+                    // Premiere's effect-slot menu: one submenu per Audio Effects folder.
+                    let fx = insert_effects();
+                    let mut folders: Vec<&str> = Vec::new();
+                    for d in &fx {
+                        let f = d.category.get(1).copied().unwrap_or("");
+                        if !folders.contains(&f) {
+                            folders.push(f);
                         }
                     }
-                    None if can_add => {
-                        // Premiere's effect-slot menu: one submenu per Audio Effects folder.
-                        let fx = insert_effects();
-                        let mut folders: Vec<&str> = Vec::new();
-                        for d in &fx {
-                            let f = d.category.get(1).copied().unwrap_or("");
-                            if !folders.contains(&f) {
-                                folders.push(f);
-                            }
-                        }
-                        for folder in folders {
-                            let items: Vec<_> = fx.iter().filter(|d| d.category.get(1).copied().unwrap_or("") == folder).collect();
-                            let mut add = |ui: &mut egui::Ui| {
-                                for d in &items {
-                                    let r = ui.button(d.name);
-                                    app.auto.add(&format!("{ap}.fx.{k}.{}", d.id), r.rect, d.name);
-                                    if r.clicked() {
-                                        cx.cmd("mixer.addInsert", json!({"strip": sid, "effect": d.id}));
-                                        ui.close();
-                                    }
+                    for folder in folders {
+                        let items: Vec<_> = fx.iter().filter(|d| d.category.get(1).copied().unwrap_or("") == folder).collect();
+                        let mut add = |ui: &mut egui::Ui| {
+                            for d in &items {
+                                let r = ui.press(crate::i18n::t(d.name));
+                                app.auto.add(&format!("{ap}.fx.{k}.{}", d.id), r.rect, d.name);
+                                if r.clicked() {
+                                    cx.cmd("mixer.addInsert", json!({"strip": sid, "effect": d.id}));
+                                    ui.close();
                                 }
-                            };
-                            if folder.is_empty() {
-                                add(ui);
-                            } else {
-                                let mr = ui.menu_button(folder, |ui| add(ui));
-                                app.auto.add(&format!("{ap}.fx.{k}.folder.{folder}"), mr.response.rect, folder);
                             }
+                        };
+                        if folder.is_empty() {
+                            add(ui);
+                        } else {
+                            let mr = ui.menu(crate::i18n::t(folder), |ui| add(ui));
+                            app.auto.add(&format!("{ap}.fx.{k}.folder.{folder}"), mr.response.rect, folder);
                         }
-                    }
-                    None => {
-                        ui.label(tl!("Fill the slots above first"));
                     }
                 }
-            });
-            if resp.double_clicked()
-                && let Some(e) = fx
-                && crate::panels::audio_fx_editor::can_edit_insert(&e.effect)
-            {
-                open_editor = Some(crate::panels::audio_fx_editor::FxTarget::Insert { strip: id.0, slot: k });
             }
-            y += SLOT_H;
+        });
+        if resp.double_clicked()
+            && let Some(e) = fx
+            && crate::panels::audio_fx_editor::can_edit_insert(&e.effect)
+        {
+            open_editor = Some(crate::panels::audio_fx_editor::FxTarget::Insert { strip: id.0, slot: k });
         }
-        if let Some(target) = open_editor {
-            crate::panels::audio_fx_editor::open(app, target);
-        }
-        y += 4.0;
-        for k in 0..toma_project::mixer::MAX_SENDS {
-            let r = Rect::from_min_size(pos2(x + 4.0, y), vec2(w - 8.0, SLOT_H - 2.0));
-            let snd = tr.mixer.sends.get(k);
-            let text = match snd {
-                Some(s) => format!("{}{} {}", if s.pre_fader { tl!("pre ") } else { "" }, strip_label(seq, s.target), db_text(s.level_db)),
-                None => String::new(),
-            };
-            if is_master {
-                y += SLOT_H;
-                continue;
-            }
-            let resp = slot_box(ui, r, &text, snd.is_some(), snd.is_some_and(|s| s.muted), &t, egui::Id::unique((&ap, "send", k)));
-            app.auto.add(&format!("{ap}.send.{k}"), r, &if text.is_empty() { format!("Send slot {}", k + 1) } else { text.clone() });
-            let can_add = snd.is_none() && k == tr.mixer.sends.len();
-            let tg = targets(seq, id);
-            egui::Popup::menu(&resp).show(|ui| {
-                ui.set_min_width(180.0);
-                match snd {
-                    Some(s) => {
-                        let mut lvl = s.level_db;
-                        let sl = ui.add(nodalia_theme::slider::Slider::new(&mut lvl, FADER_MIN_DB..=FADER_MAX_DB).text("dB"));
-                        app.auto.add(&format!("{ap}.send.{k}.level"), sl.rect, "Send level");
-                        if sl.changed() {
-                            cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "levelDb": lvl}));
-                        }
-                        let r1 = ui.selectable_label(s.pre_fader, tl!("Pre-Fader"));
-                        app.auto.add(&format!("{ap}.send.{k}.preFader"), r1.rect, "Pre-Fader");
-                        if r1.clicked() {
-                            cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "preFader": !s.pre_fader}));
-                        }
-                        let r2 = ui.selectable_label(s.muted, tl!("Mute Send"));
-                        app.auto.add(&format!("{ap}.send.{k}.mute"), r2.rect, "Mute Send");
-                        if r2.clicked() {
-                            cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "muted": !s.muted}));
-                        }
-                        ui.separator();
-                        let r3 = ui.button(tl!("Remove Send"));
-                        app.auto.add(&format!("{ap}.send.{k}.remove"), r3.rect, "Remove Send");
-                        if r3.clicked() {
-                            cx.cmd("mixer.removeSend", json!({"strip": sid, "send": k}));
-                        }
-                    }
-                    None if can_add => {
-                        for s in &tg {
-                            let lbl = format!("{} ({})", strip_label(seq, s.id), s.name);
-                            let r = ui.button(&lbl);
-                            app.auto.add(&format!("{ap}.send.{k}.{}", strip_label(seq, s.id)), r.rect, &lbl);
-                            if r.clicked() {
-                                cx.cmd("mixer.addSend", json!({"strip": sid, "target": s.id.0}));
-                            }
-                        }
-                        if seq.submix_tracks.iter().all(|s| s.id != id) {
-                            let r = ui.button(tl!("New Submix"));
-                            app.auto.add(&format!("{ap}.send.{k}.newSubmix"), r.rect, "New Submix");
-                            if r.clicked() {
-                                let n = seq.submix_tracks.len();
-                                cx.cmd("mixer.addSubmix", json!({}));
-                                cx.cmd("mixer.addSend", json!({"strip": sid, "target": format!("S{}", n + 1)}));
-                            }
-                        }
-                    }
-                    None => {
-                        ui.label(tl!("Fill the slots above first"));
-                    }
-                }
-            });
-            y += SLOT_H;
-        }
-        y += 6.0;
     }
+    y += slots.effects as f32 * SLOT_H + 4.0;
+    if let Some(target) = open_editor {
+        crate::panels::audio_fx_editor::open(app, target);
+    }
+    if !is_master {
+        caption(ui, y, tl!("Sends"));
+    }
+    y += CAPTION_H;
+    for k in 0..if is_master { 0 } else { slots.sends.min(tr.mixer.sends.len() + 1) } {
+        let r = Rect::from_min_size(pos2(x, y + k as f32 * SLOT_H), vec2(w, SLOT_H - 3.0));
+        let snd = tr.mixer.sends.get(k);
+        let text = match snd {
+            Some(s) => format!("{}{} {}", if s.pre_fader { tl!("pre ") } else { "" }, strip_label(seq, s.target), db_shown(ui.ctx(), s.level_db)),
+            None => String::new(),
+        };
+        let name = if text.is_empty() { tl!("Add Send").to_owned() } else { text.clone() };
+        let resp = slot_box(ui, r, snd.map(|_| text.as_str()), snd.is_some_and(|s| s.muted), &name, &t, egui::Id::unique((&ap, "send", k)));
+        app.auto.add(&format!("{ap}.send.{k}"), r, &if text.is_empty() { format!("Send slot {}", k + 1) } else { text.clone() });
+        let tg = targets(seq, id);
+        egui::Popup::menu(&resp).show(|ui| {
+            ui.set_min_width(180.0);
+            match snd {
+                Some(s) => {
+                    let mut lvl = s.level_db;
+                    let slider = Slider::new(tl!("Level"), (FADER_MIN_DB, FADER_MAX_DB), 1).reset(Some(0.0)).text("dB");
+                    let sl = slider.show(ui, egui::Id::unique((&ap, "send-level", k)), &mut lvl, t);
+                    app.auto.add(&format!("{ap}.send.{k}.level"), sl.response.rect, "Send level");
+                    if sl.change.is_some() {
+                        cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "levelDb": lvl}));
+                    }
+                    let r1 = ui.choice(s.pre_fader, tl!("Pre-Fader"));
+                    app.auto.add(&format!("{ap}.send.{k}.preFader"), r1.rect, "Pre-Fader");
+                    if r1.clicked() {
+                        cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "preFader": !s.pre_fader}));
+                    }
+                    let r2 = ui.choice(s.muted, tl!("Mute Send"));
+                    app.auto.add(&format!("{ap}.send.{k}.mute"), r2.rect, "Mute Send");
+                    if r2.clicked() {
+                        cx.cmd("mixer.setSend", json!({"strip": sid, "send": k, "muted": !s.muted}));
+                    }
+                    ui.separator();
+                    let r3 = ui.press(tl!("Remove Send"));
+                    app.auto.add(&format!("{ap}.send.{k}.remove"), r3.rect, "Remove Send");
+                    if r3.clicked() {
+                        cx.cmd("mixer.removeSend", json!({"strip": sid, "send": k}));
+                    }
+                }
+                None => {
+                    for s in &tg {
+                        let lbl = format!("{} ({})", strip_label(seq, s.id), s.name);
+                        let r = ui.press(&lbl);
+                        app.auto.add(&format!("{ap}.send.{k}.{}", strip_label(seq, s.id)), r.rect, &lbl);
+                        if r.clicked() {
+                            cx.cmd("mixer.addSend", json!({"strip": sid, "target": s.id.0}));
+                        }
+                    }
+                    if seq.submix_tracks.iter().all(|s| s.id != id) {
+                        let r = ui.press(tl!("New Submix"));
+                        app.auto.add(&format!("{ap}.send.{k}.newSubmix"), r.rect, "New Submix");
+                        if r.clicked() {
+                            let n = seq.submix_tracks.len();
+                            cx.cmd("mixer.addSubmix", json!({}));
+                            cx.cmd("mixer.addSend", json!({"strip": sid, "target": format!("S{}", n + 1)}));
+                        }
+                    }
+                }
+            }
+        });
+    }
+    y += slots.sends as f32 * SLOT_H + 8.0;
 
     y
 }
 
 /// Draw one mixer strip. A missing track is a no-op; automation ids use `mixer.<label>`; the master strip has `MASTER_STRIP` handling.
-fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Rect, meter: &[[f32; 2]]) {
+fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Rect, slots: Option<Slots>, meter: &[[f32; 2]]) {
     let t = cx.t;
     let seq = cx.seq;
     let Some(tr) = seq.strip(id).map(|c| c.into_owned()) else { return };
@@ -726,87 +716,107 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
     let ap = format!("mixer.{label}");
     let is_master = id == MASTER_STRIP;
     let sid = json!(id.0);
-    ui.painter().rect_filled(sr, t.radius_sm, t.hover.gamma_multiply(0.35));
-    let x = sr.min.x;
-    let w = sr.width();
-    let mut y = sr.min.y + 4.0;
-
-    y = mixer_slots(app, ui, cx, id, x, w, y);
+    parts::card(ui, sr, &t);
+    let (x, w) = (sr.min.x + parts::PAD, sr.width() - parts::PAD * 2.0);
+    let mut y = slots.map_or(sr.min.y + parts::PAD, |slots| mixer_slots(app, ui, cx, id, slots, sr));
+    let choice = |y: f32| Rect::from_min_size(pos2(x, y), vec2(w, CHOICE_H - 4.0));
 
     // ---- input / output
     if !is_master {
-        let ir = Rect::from_min_size(pos2(x + 4.0, y), vec2(w - 8.0, 20.0));
+        let ir = choice(y);
         let iresp = crate::widgets::dropdown_text(ui, ir, crate::i18n::t(tr.mixer.input_map.label()), &t, egui::Id::unique((&ap, "input")));
         app.auto.add(&format!("{ap}.input"), ir, "Input channel mapping");
         egui::Popup::menu(&iresp).show(|ui| {
             for m in InputMap::ALL {
-                let r = ui.selectable_label(m == tr.mixer.input_map, crate::i18n::t(m.label()));
+                let r = ui.choice(m == tr.mixer.input_map, crate::i18n::t(m.label()));
                 app.auto.add(&format!("{ap}.input.{}", m.label()), r.rect, m.label());
                 if r.clicked() {
                     cx.cmd("mixer.setStrip", json!({"strip": sid, "inputMap": m.label()}));
                 }
             }
         });
-        y += 24.0;
-        let or = Rect::from_min_size(pos2(x + 4.0, y), vec2(w - 8.0, 20.0));
+        y += CHOICE_H;
+        let or = choice(y);
         let out_label =
             tr.mixer.output.map(|o| seq.mix_track(o).map(|s| s.name.clone()).unwrap_or_else(|| tl!("Mix").into())).unwrap_or_else(|| tl!("Mix").into());
         let oresp = crate::widgets::dropdown_text(ui, or, &out_label, &t, egui::Id::unique((&ap, "output")));
         app.auto.add(&format!("{ap}.output"), or, "Track output assignment");
         let tg = targets(seq, id);
         egui::Popup::menu(&oresp).show(|ui| {
-            let r = ui.selectable_label(tr.mixer.output.is_none(), tl!("Mix"));
+            let r = ui.choice(tr.mixer.output.is_none(), tl!("Mix"));
             app.auto.add(&format!("{ap}.output.Mix"), r.rect, "Mix");
             if r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "output": "Mix"}));
             }
             for s in &tg {
-                let r = ui.selectable_label(tr.mixer.output == Some(s.id), &s.name);
+                let r = ui.choice(tr.mixer.output == Some(s.id), &s.name);
                 app.auto.add(&format!("{ap}.output.{}", strip_label(seq, s.id)), r.rect, &s.name);
                 if r.clicked() {
                     cx.cmd("mixer.setStrip", json!({"strip": sid, "output": s.id.0}));
                 }
             }
         });
-        y += 26.0;
+        y += CHOICE_H + 4.0;
         if seq.pans_51(id) {
-            pan51_panner(app, ui, cx, &tr, &ap, &sid, Rect::from_min_size(pos2(x + 4.0, y), vec2(w - 8.0, 62.0)));
-            y += 62.0;
+            pan51_panner(app, ui, cx, &tr, &ap, &sid, Rect::from_min_size(pos2(x, y), vec2(w, PAN_H)));
         } else {
-            pan_knob(app, ui, cx, id, sr, y);
-            y += 62.0;
+            pan_dial(app, ui, cx, id, &tr, &ap, pos2(sr.center().x, y));
         }
+        y += PAN_H;
     } else {
-        y += 112.0;
+        y += CHOICE_H * 2.0 + 4.0 + PAN_H;
     }
 
     // ---- automation mode
-    let mr = Rect::from_min_size(pos2(x + 4.0, y), vec2(w - 8.0, 20.0));
+    let mr = choice(y);
     let mode = tr.mixer.mode;
     let mresp = crate::widgets::dropdown_text(ui, mr, crate::i18n::t(mode.label()), &t, egui::Id::unique((&ap, "mode")));
     if cx.recording && mode.writes() {
-        ui.painter().rect_stroke(mr, 4.0, Stroke::new(1.0, RED), StrokeKind::Inside);
+        ui.painter().rect_filled(mr, t.radius_sm, RED.gamma_multiply(0.3));
     }
     app.auto.add(&format!("{ap}.mode"), mr, &format!("Automation mode: {}", mode.label()));
     egui::Popup::menu(&mresp).show(|ui| {
         for m in AutomationMode::ALL {
-            let r = ui.selectable_label(m == mode, crate::i18n::t(m.label()));
+            let r = ui.choice(m == mode, crate::i18n::t(m.label()));
             app.auto.add(&format!("{ap}.mode.{}", m.label()), r.rect, m.label());
             if r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "mode": m.label()}));
             }
         }
     });
-    y += 26.0;
+    y += CHOICE_H + 4.0;
+
+    // ---- fader and meters
+    let foot = sr.max.y - parts::FOOT_H - 2.0;
+    let area = Rect::from_min_max(pos2(x, y), pos2(x + w, foot - 4.0));
+    let vol = shown(app, &tr, LANE_VOLUME, cx.now);
+    let channels = if meter.is_empty() { toma_render::mixer::width_of(tr.channels) } else { meter.len() };
+    let level = parts::Level { ap: &ap, what: "Volume", db: vol, enabled: true, meter, channels };
+    let held = parts::level(ui, &mut app.auto, area, level, &t);
+    hold(app, ui, cx, id, LANE_VOLUME, vol, &held);
+
+    // ---- name and level
+    let nr = Rect::from_min_size(pos2(x, foot), vec2(w, 20.0));
+    if is_master {
+        parts::name(ui, nr, "", tl!("Mix"), &t)
+    } else {
+        parts::name(ui, nr, &label, &tr.name, &t)
+    }
+    app.auto.add(&format!("{ap}.name"), nr, &tr.name);
+    let vr = Rect::from_min_size(pos2(x, foot + 21.0), vec2(w, 18.0));
+    let options = HotNumberOptions::new(0.1, (FADER_MIN_DB, FADER_MAX_DB), 1, " dB", &t);
+    let (vresp, nv) = parts::number_in(ui, vr, tl!("Volume"), egui::Id::unique((&ap, "value")), vol.max(-96.0), true, options);
+    app.auto.add(&format!("{ap}.value"), vresp.rect, &db_text(vol));
+    if let Some(v) = nv {
+        cx.cmd("mixer.setValue", json!({"strip": sid, "lane": LANE_VOLUME, "value": v}));
+    }
 
     // ---- M / S / R
     if !is_master {
         let muted = shown(app, &tr, LANE_MUTE, cx.now) >= 0.5;
-        let bw = 18.0;
-        let bx = sr.center().x - bw * 1.5 - 6.0;
-        let b = |i: f32| Rect::from_min_size(pos2(bx + i * (bw + 6.0), y), vec2(bw, 16.0));
-        let m_r = crate::widgets::letter_toggle(ui, b(0.0), "M", muted, MUTE_ON, &t, egui::Id::unique((&ap, "M")));
-        app.auto.add(&format!("{ap}.mute"), b(0.0), "Mute Track");
+        let b = |i: usize| parts::button(pos2(sr.center().x, foot + 54.0), i, 3, w);
+        let m_r = Spot::new(b(0), egui::Id::unique((&ap, "M")), tl!("Mute")).quiet().on(muted).letter(ui, "M", MUTE_ON, &t);
+        app.auto.add(&format!("{ap}.mute"), b(0), "Mute Track");
         if m_r.clicked() {
             if cx.recording && mode.writes() {
                 let v = if muted { 0.0 } else { 1.0 };
@@ -816,160 +826,36 @@ fn strip(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Re
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "muted": !tr.muted}));
             }
         }
-        let s_r = crate::widgets::letter_toggle(ui, b(1.0), "S", tr.solo, SOLO_ON, &t, egui::Id::unique((&ap, "S")));
-        app.auto.add(&format!("{ap}.solo"), b(1.0), "Solo Track");
+        let s_r = Spot::new(b(1), egui::Id::unique((&ap, "S")), tl!("Solo")).quiet().on(tr.solo).letter(ui, "S", SOLO_ON, &t);
+        app.auto.add(&format!("{ap}.solo"), b(1), "Solo Track");
         if s_r.clicked() {
             cx.cmd("mixer.setStrip", json!({"strip": sid, "solo": !tr.solo}));
         }
         let is_sub = seq.submix_tracks.iter().any(|s| s.id == id);
         if is_sub {
-            let r_r = crate::widgets::letter_toggle(ui, b(2.0), "◆", tr.mixer.solo_safe, Color32::from_gray(0xc8), &t, egui::Id::unique((&ap, "safe")))
-                .on_hover_text(tl!("Solo safe"));
-            app.auto.add(&format!("{ap}.soloSafe"), b(2.0), "Solo Safe");
+            let r_r = Spot::new(b(2), egui::Id::unique((&ap, "safe")), tl!("Solo safe")).on(tr.mixer.solo_safe).letter(ui, "◆", Color32::from_gray(0xc8), &t);
+            app.auto.add(&format!("{ap}.soloSafe"), b(2), "Solo Safe");
             if r_r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "soloSafe": !tr.mixer.solo_safe}));
             }
         } else {
-            let r_r = crate::widgets::letter_toggle(ui, b(2.0), "R", tr.mixer.record_arm, RED, &t, egui::Id::unique((&ap, "R")))
-                .on_hover_text(tl!("Enable track for recording"));
-            app.auto.add(&format!("{ap}.record"), b(2.0), "Enable Track for Recording");
+            let r_r = Spot::new(b(2), egui::Id::unique((&ap, "R")), tl!("Enable track for recording")).on(tr.mixer.record_arm).letter(ui, "R", RED, &t);
+            app.auto.add(&format!("{ap}.record"), b(2), "Enable Track for Recording");
             if r_r.clicked() {
                 cx.cmd("mixer.setStrip", json!({"strip": sid, "recordArm": !tr.mixer.record_arm}));
             }
         }
     }
-    y += 24.0;
-
-    // ---- fader + meters
-    let name_h = 20.0;
-    let value_h = 18.0;
-    let area = Rect::from_min_max(pos2(x, y + 6.0), pos2(sr.max.x, sr.max.y - name_h - value_h - 4.0));
-    if area.height() > 40.0 {
-        let track = Rect::from_min_max(pos2(x + 33.0, area.min.y + 8.0), pos2(x + 37.0, area.max.y - 8.0));
-        let ypos = |db: f64| track.max.y - db_to_pos(db) * track.height();
-        let tall = track.height() > 150.0;
-        // scale
-        small_text(ui, pos2(x + 26.0, area.min.y - 2.0), Align2::RIGHT_CENTER, "dB", 9.0, t.text_dim);
-        for d in SCALE.iter().copied().filter(|d| tall || [15.0, 0.0, -12.0, -30.0, -96.0].contains(d)) {
-            let yy = ypos(d);
-            let s = if d <= FADER_MIN_DB { "-∞".to_string() } else { format!("{}", d as i32) };
-            small_text(ui, pos2(x + 26.0, yy), Align2::RIGHT_CENTER, &s, 9.0, t.text_dim);
-            ui.painter().line_segment([pos2(x + 28.0, yy), pos2(x + 31.0, yy)], Stroke::new(1.0, t.text_faint));
-        }
-        ui.painter().rect_filled(track, 2.0, t.control_well);
-        let vol = shown(app, &tr, LANE_VOLUME, cx.now);
-        let cy = ypos(vol);
-        let cap = Rect::from_center_size(pos2(track.center().x, cy), vec2(18.0, 26.0));
-        let fresp =
-            ui.interact(cap.expand(3.0), egui::Id::unique((&ap, "fader")), Sense::click_and_drag()).on_hover_text(tl!("Volume (drag; double-click: 0 dB)"));
-        let held = app.session.previews.live.get(id, LANE_VOLUME).is_some();
-        let col = if fresp.dragged() || held { t.accent } else { t.control_handle };
-        ui.painter().rect_filled(cap, 5.0, t.control_handle_bg);
-        ui.painter().rect_stroke(cap, 5.0, Stroke::new(1.5, col), StrokeKind::Inside);
-        ui.painter().line_segment([pos2(cap.min.x + 5.0, cy), pos2(cap.max.x - 5.0, cy)], Stroke::new(2.0, col));
-        app.auto.add(&format!("{ap}.fader"), cap, &format!("Volume {}", db_text(vol)));
-        if fresp.dragged() {
-            let dy = fresp.drag_delta().y;
-            if dy != 0.0 {
-                let fine = if ui.input(|i| i.modifiers.command) { 0.1 } else { 1.0 };
-                let nv = pos_to_db(db_to_pos(vol) - dy * fine / track.height());
-                cx.cmd("mixer.touch", json!({"strip": sid, "lane": LANE_VOLUME, "value": nv, "time": cx.now.0}));
-            } else if fresp.drag_started() {
-                cx.cmd("mixer.touch", json!({"strip": sid, "lane": LANE_VOLUME, "value": vol, "time": cx.now.0}));
-            }
-        }
-        if fresp.drag_stopped() {
-            cx.cmd("mixer.release", json!({"strip": sid, "lane": LANE_VOLUME, "time": cx.now.0}));
-        }
-        if fresp.double_clicked() {
-            cx.cmd("mixer.setValue", json!({"strip": sid, "lane": LANE_VOLUME, "value": 0.0}));
-        }
-        // meters with their own scale (0 … −54 dB)
-        let nch = toma_render::mixer::width_of(tr.channels);
-        let mrect = Rect::from_min_max(pos2(x + 46.0, area.min.y), pos2(x + 70.0, area.max.y));
-        let nshow = if meter.is_empty() { nch } else { meter.len() };
-        draw_meters(ui, mrect, meter, nshow, &t);
-        app.auto.add(&format!("{ap}.meter"), mrect, &format!("Meter {} dB", meter_text(meter, nshow)));
-        let bar_top = mrect.min.y + 6.0;
-        let bar_h = mrect.height() - 6.0;
-        let mut d = 0;
-        let step = if tall { 6 } else { 18 };
-        while d >= -54 {
-            let yy = bar_top + bar_h * (-d as f32 / 60.0);
-            small_text(ui, pos2(x + 91.0, yy), Align2::RIGHT_CENTER, &format!("{d}"), 8.5, t.text_dim);
-            ui.painter().line_segment([pos2(x + 71.0, yy), pos2(x + 74.0, yy)], Stroke::new(1.0, t.text_faint));
-            d -= step;
-        }
-        small_text(ui, pos2(x + 91.0, mrect.max.y + 6.0), Align2::RIGHT_CENTER, "dB", 8.5, t.text_dim);
-        // fader value (hot text)
-        let vr = Rect::from_min_size(pos2(x + 4.0, sr.max.y - name_h - value_h), vec2(56.0, value_h));
-        let mut vui = ui.new_child(egui::UiBuilder::new().max_rect(vr));
-        let (vresp, nv) = crate::widgets::hot_number(
-            &mut vui,
-            tl!("Volume"),
-            egui::Id::unique((&ap, "value")),
-            vol.max(-96.0),
-            HotNumberOptions::new(0.1, (FADER_MIN_DB, FADER_MAX_DB), 1, "", &t),
-        );
-        app.auto.add(&format!("{ap}.value"), vresp.rect, &db_text(vol));
-        if let Some(v) = nv {
-            cx.cmd("mixer.setValue", json!({"strip": sid, "lane": LANE_VOLUME, "value": v}));
-        }
-    }
-    // ---- name
-    let nr = Rect::from_min_max(pos2(x, sr.max.y - name_h), sr.max);
-    ui.painter().line_segment([pos2(nr.min.x + 4.0, nr.min.y), pos2(nr.max.x - 4.0, nr.min.y)], Stroke::new(1.0, t.separator));
-    if is_master {
-        small_text(ui, nr.center(), Align2::CENTER_CENTER, tl!("Mix"), 12.0, t.text);
-    } else {
-        small_text(ui, pos2(nr.min.x + 6.0, nr.center().y), Align2::LEFT_CENTER, &label, 12.0, t.text);
-        let name = ui.painter().with_clip_rect(Rect::from_min_max(pos2(nr.min.x + 26.0, nr.min.y), nr.max).intersect(ui.clip_rect()));
-        name.text(pos2(nr.min.x + 30.0, nr.center().y), Align2::LEFT_CENTER, &tr.name, Tokens::ui(12.0), t.text);
-    }
-    app.auto.add(&format!("{ap}.name"), nr, &tr.name);
 }
 
-/// The pan knob under a strip's output row: drag to pan (heard live), double-click to centre,
-/// with the numeric pan value below it.
-fn pan_knob(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, sr: Rect, y: f32) {
-    let seq = cx.seq;
-    let Some(tr) = seq.strip(id).map(|c| c.into_owned()) else { return };
-    let label = strip_label(seq, id);
-    let ap = format!("mixer.{label}");
-    let sid = json!(id.0);
-    let t = cx.t;
-    // ---- pan knob
-    let pan = shown(app, &tr, LANE_PAN, cx.now);
-    let kc = pos2(sr.center().x, y + 20.0);
-    let kr = Rect::from_center_size(kc, vec2(38.0, 38.0));
-    let kresp = ui.interact(kr, egui::Id::unique((&ap, "pan")), Sense::click_and_drag()).on_hover_text(tl!("Pan / balance (drag; double-click: centre)"));
-    let ring = if kresp.hovered() || kresp.dragged() { t.tab_text_active } else { t.control_handle_dim };
-    ui.painter().circle_stroke(kc, 16.0, Stroke::new(2.0, ring));
-    let ang = (pan / 100.0) as f32 * 135f32.to_radians();
-    ui.painter().line_segment([kc, kc + vec2(ang.sin(), -ang.cos()) * 14.0], Stroke::new(2.0, ring));
-    small_text(ui, pos2(kc.x - 22.0, kc.y + 17.0), Align2::CENTER_CENTER, "L", 11.0, t.hot_text);
-    small_text(ui, pos2(kc.x + 22.0, kc.y + 17.0), Align2::CENTER_CENTER, "R", 11.0, t.hot_text);
-    app.auto.add(&format!("{ap}.pan"), kr, "Pan");
-    if kresp.dragged() {
-        let d = kresp.drag_delta();
-        let np = (pan + (d.x - d.y) as f64).clamp(-100.0, 100.0);
-        if np != pan {
-            cx.cmd("mixer.touch", json!({"strip": sid, "lane": LANE_PAN, "value": np, "time": cx.now.0}));
-        }
-    }
-    if kresp.drag_stopped() {
-        cx.cmd("mixer.release", json!({"strip": sid, "lane": LANE_PAN, "time": cx.now.0}));
-    }
-    if kresp.double_clicked() {
-        cx.cmd("mixer.setValue", json!({"strip": sid, "lane": LANE_PAN, "value": 0.0}));
-    }
-    let vr = Rect::from_center_size(pos2(kc.x, y + 48.0), vec2(56.0, 16.0));
-    let mut vui = ui.new_child(egui::UiBuilder::new().max_rect(vr).layout(egui::Layout::top_down(egui::Align::Center)));
-    let (vresp, nv) =
-        crate::widgets::hot_number(&mut vui, tl!("Pan"), egui::Id::unique((&ap, "panValue")), pan, HotNumberOptions::new(1.0, (-100.0, 100.0), 1, "", &t));
-    app.auto.add(&format!("{ap}.panValue"), vresp.rect, &format!("{pan:.1}"));
-    if let Some(v) = nv {
-        cx.cmd("mixer.setValue", json!({"strip": sid, "lane": LANE_PAN, "value": v}));
+/// The pan dial under a strip's output: a drag is heard live, a double click centres it, and its
+/// number is under it.
+fn pan_dial(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, id: TrackId, tr: &Track, ap: &str, top: egui::Pos2) {
+    let pan = shown(app, tr, LANE_PAN, cx.now);
+    let (held, written) = parts::pan(ui, &mut app.auto, ap, top, pan, true, &cx.t);
+    hold(app, ui, cx, id, LANE_PAN, pan, &held);
+    if let Some(v) = written {
+        cx.cmd("mixer.setValue", json!({"strip": id.0, "lane": LANE_PAN, "value": v}));
     }
 }
 
@@ -980,21 +866,22 @@ fn pan51_panner(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, tr: &Track, 
     let t = cx.t;
     let px = shown(app, tr, LANE_PAN51_X, cx.now);
     let py = shown(app, tr, LANE_PAN51_Y, cx.now);
-    let sq = Rect::from_min_size(pos2(r.min.x, r.min.y), vec2(46.0, 46.0));
+    let sq = Rect::from_min_size(pos2(r.min.x, r.min.y), vec2(50.0, 50.0));
     let resp =
         ui.interact(sq, egui::Id::unique((ap, "pan51")), Sense::click_and_drag()).on_hover_text(tl!("5.1 panner (drag the puck; double-click: front centre)"));
     let p = ui.painter();
-    p.rect_filled(sq, 3.0, t.panner_bg);
-    p.rect_stroke(sq, 3.0, Stroke::new(1.0, if resp.hovered() || resp.dragged() { t.tab_text_active } else { t.panner_border }), StrokeKind::Inside);
-    let inner = sq.shrink(5.0);
+    let lit = resp.hovered() || resp.dragged();
+    p.rect_filled(sq, t.radius_sm, t.text.gamma_multiply(if lit { 0.17 } else { 0.13 }));
+    let inner = sq.shrink(7.0);
     let to_pos =
         |x: f64, y: f64| pos2(inner.center().x + (x / 100.0) as f32 * inner.width() / 2.0, inner.center().y - (y / 100.0) as f32 * inner.height() / 2.0);
     // speakers
     for (x, y) in [(-100.0, 100.0), (0.0, 100.0), (100.0, 100.0), (-100.0, -100.0), (100.0, -100.0)] {
-        p.rect_filled(Rect::from_center_size(to_pos(x, y), vec2(4.0, 4.0)), 1.0, t.panner_speaker);
+        p.circle_filled(to_pos(x, y), 2.0, t.text_faint);
     }
     let puck = to_pos(px, py);
-    p.circle_filled(puck, 4.0, if resp.dragged() { t.accent } else { t.hot_text });
+    p.circle_filled(puck, if lit { 6.0 } else { 5.0 }, t.accent);
+    p.circle_filled(puck, 2.0, Color32::WHITE);
     app.auto.add(&format!("{ap}.pan51"), sq, &format!("5.1 panner x {px:.0} y {py:.0}"));
     if resp.dragged() {
         let d = resp.drag_delta();
@@ -1049,57 +936,51 @@ fn pan51_panner(app: &mut TomaApp, ui: &mut egui::Ui, cx: &mut Ctx, tr: &Track, 
     }
 }
 
+/// The foot of the track mixer: the time, the transport and the length of the sequence.
 fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, cx: &mut Ctx) {
     let t = cx.t;
-    let seq = cx.seq;
-    ui.painter().line_segment([pos2(row.min.x, row.min.y + 0.5), pos2(row.max.x, row.min.y + 0.5)], Stroke::new(1.0, t.separator));
-    let tc = format_time(cx.now, seq.settings.frame_rate, seq.settings.drop_frame, TimeDisplay::Timecode, seq.settings.sample_rate as i64);
-    ui.painter().text(pos2(row.min.x + 12.0, row.center().y), Align2::LEFT_CENTER, tc, Tokens::mono(13.0), t.text);
-    let dur = format_time(seq.duration(), seq.settings.frame_rate, seq.settings.drop_frame, TimeDisplay::Timecode, seq.settings.sample_rate as i64);
-    ui.painter().text(pos2(row.max.x - 12.0, row.center().y), Align2::RIGHT_CENTER, dur, Tokens::mono(12.0), t.text_dim);
-    let playing = app.playback.playing;
+    let settings = &cx.seq.settings;
     let buttons: [(Icon, &str, &str); 6] = [
         (Icon::GoToIn, "markers.goToIn", tl!("Go to In Point")),
         (Icon::GoToOut, "markers.goToOut", tl!("Go to Out Point")),
-        (if playing { Icon::Pause } else { Icon::Play }, "playback.toggle", tl!("Play-Stop Toggle (Space)")),
+        (if app.playback.playing { Icon::Pause } else { Icon::Play }, "playback.toggle", tl!("Play-Stop Toggle (Space)")),
         (Icon::Play, "playback.inToOut", tl!("Play In to Out")),
         (Icon::Loop, "playback.loop", tl!("Loop")),
         (Icon::Mic, "voiceover.recordToggle", tl!("Record (voice-over on the record-enabled track)")),
     ];
-    let bw = 30.0;
-    let mut x = row.center().x - bw * buttons.len() as f32 / 2.0;
+    const SIDE: f32 = 28.0;
+    const PLAY: f32 = 34.0;
+    let wide = SIDE * 5.0 + PLAY + 6.0 * 5.0;
+    // the times show where they leave the buttons in the middle
+    let beside = row.width() / 2.0 - wide / 2.0;
+    let time = |time| format_time(time, settings.frame_rate, settings.drop_frame, TimeDisplay::Timecode, settings.sample_rate as i64);
+    let mut x = if beside > 190.0 { row.center().x - wide / 2.0 } else { (row.max.x - 12.0 - wide).max(row.min.x + 84.0) };
+    if beside > 190.0 {
+        ui.painter().text(pos2(row.min.x + 84.0, row.center().y), Align2::LEFT_CENTER, time(cx.now), Tokens::mono(13.0), t.text);
+        ui.painter().text(pos2(row.max.x - 14.0, row.center().y), Align2::RIGHT_CENTER, time(cx.seq.duration()), Tokens::mono(12.0), t.text_dim);
+    }
     for (icon, cmd, tip) in buttons {
-        let r = Rect::from_min_size(pos2(x, row.min.y + 4.0), vec2(bw - 2.0, 26.0));
-        let resp = ui.interact(r, egui::Id::unique(("mixer-transport", cmd)), Sense::click()).on_hover_text(tip);
-        app.auto.add(&format!("mixer.transport.{cmd}"), r, tip);
-        if resp.hovered() {
-            ui.painter().rect_filled(r, t.radius_sm, t.hover);
-        }
-        let on = cmd == "playback.loop" && app.playback.looping;
-        let col = if on {
-            t.accent
-        } else if resp.hovered() {
-            t.tab_text_active
+        let side = if cmd == "playback.toggle" { PLAY } else { SIDE };
+        let r = Rect::from_center_size(pos2(x + side / 2.0, row.center().y), vec2(side, side));
+        let clicked = if cmd == "voiceover.recordToggle" {
+            let resp = Spot::new(r, egui::Id::unique(("mixer-transport", cmd)), tip).on(app.session.voiceover.recording()).lit(t).show(ui);
+            app.auto.add(&format!("mixer.transport.{cmd}"), r, tip);
+            ui.painter().circle_filled(r.center(), 6.0, RED);
+            resp.clicked()
         } else {
-            t.icon
+            super::monitor::transport_button(app, ui, r, "mixer", icon, cmd, tip)
         };
-        if cmd == "voiceover.recordToggle" {
-            let on = app.session.voiceover.recording();
-            ui.painter().circle_filled(r.center(), 6.0, if on { RED } else { RED.gamma_multiply(0.55) });
-        } else {
-            icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(14.0, 14.0)), icon, col);
-            if cmd == "playback.inToOut" {
-                // braces around the play triangle
-                let c = r.center();
-                for s in [-1.0f32, 1.0] {
-                    ui.painter().line_segment([pos2(c.x + s * 10.0, c.y - 6.0), pos2(c.x + s * 10.0, c.y + 6.0)], Stroke::new(1.5, col));
-                }
+        if cmd == "playback.inToOut" {
+            // braces around the play triangle
+            for s in [-1.0f32, 1.0] {
+                let edge = Rect::from_center_size(r.center() + vec2(s * 10.0, 0.0), vec2(2.0, 12.0));
+                ui.painter().rect_filled(edge, 1.0, t.icon);
             }
         }
-        if resp.clicked() {
+        if clicked {
             cx.cmd(cmd, json!({}));
         }
-        x += bw;
+        x += side + 6.0;
     }
 }
 
@@ -1123,161 +1004,124 @@ pub fn clip_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut write_kf: HashMap<u64, bool> = ui.data(|d| d.get_temp(kf_id)).unwrap_or_default();
     // Like Premiere, the strips narrow so that every track fits the panel; below the narrowest
     // usable strip the row scrolls instead, so no track is out of reach (#1922).
-    let x0 = rect.min.x + 6.0;
-    let avail = rect.max.x - x0 - 2.0;
-    let n = seq.audio_tracks.len();
-    let sw = (avail / n.max(1) as f32 - 2.0).clamp(CLIP_STRIP_MIN_W, STRIP_W);
-    let (off, sb_h) = strip_scroll(app, ui, rect, x0, n as f32 * (sw + 2.0), avail, "clipMixer");
-    let view = Rect::from_min_max(pos2(x0, rect.min.y), pos2(rect.max.x - 2.0, rect.max.y - sb_h));
-    let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(view));
-    cui.set_clip_rect(view.intersect(ui.clip_rect()));
-    let ui = &mut cui;
-    for (i, tr) in seq.audio_tracks.iter().enumerate() {
-        let x = x0 + i as f32 * (sw + 2.0) - off;
-        if x + sw < view.min.x || x > view.max.x {
-            continue;
-        }
-        let sr = Rect::from_min_max(pos2(x, rect.min.y + 4.0), pos2(x + sw, view.max.y - 4.0));
-        let label = format!("A{}", i + 1);
-        let ap = format!("clipMixer.{label}");
-        ui.painter().rect_filled(sr, t.radius_sm, t.hover.gamma_multiply(0.35));
-        let clip = tr.item_at(now).filter(|c| c.enabled);
-        let active = clip.is_some();
-        let dimc = |c: Color32| if active { c } else { c.gamma_multiply(0.4) };
-        let mt = clip.map(|c| c.source_time_at(now));
-        let vol = clip.and_then(|c| c.effect("volume")).map(|e| e.f64_at("level", mt.unwrap_or_default())).unwrap_or(0.0);
-        let pan = clip.and_then(|c| c.effect("panner")).map(|e| e.f64_at("balance", mt.unwrap_or_default())).unwrap_or(0.0);
-        let kf = *write_kf.get(&tr.id.0).unwrap_or(&false);
-        // during an automation pass, moves are live gestures (recorded in Latch / Touch / Write)
-        let gestures = app.session.mixrec.active();
-        let lane_of = |effect: &str| if effect == "panner" { "pan" } else { "volume" };
-        let set = |acts: &mut Vec<(String, Value)>, effect: &str, param: &str, v: f64, begin: bool| {
-            if gestures {
-                acts.push(("clipMixer.touch".into(), json!({"track": tr.id.0, "lane": lane_of(effect), "value": v, "time": now.0})));
-            } else if let Some(c) = clip {
-                acts.push(("clipMixer.set".into(), json!({"clip": c.id.0, "effect": effect, "param": param, "value": v, "keyframe": kf, "begin": begin})));
+    let place = Rect::from_min_max(rect.min + vec2(10.0, 8.0), rect.max - vec2(10.0, 8.0));
+    let n = seq.audio_tracks.len().max(1) as f32;
+    let gap = if (place.width() + GAP) / n - GAP < CLIP_NARROW { 4.0 } else { GAP };
+    let sw = ((place.width() + gap) / n - gap).clamp(CLIP_STRIP_MIN_W, STRIP_W);
+    strip_area(app, ui, place, vec2(n * (sw + gap) - gap, place.height()), "clipMixer", |app, ui, all| {
+        for (i, tr) in seq.audio_tracks.iter().enumerate() {
+            let x = all.min.x + i as f32 * (sw + gap);
+            let sr = Rect::from_x_y_ranges(x..=x + sw, all.y_range());
+            if !sr.intersects(ui.clip_rect()) {
+                continue;
             }
-        };
-        let release = |acts: &mut Vec<(String, Value)>, effect: &str| {
-            if gestures {
-                acts.push(("clipMixer.release".into(), json!({"track": tr.id.0, "lane": lane_of(effect), "time": now.0})));
+            let label = format!("A{}", i + 1);
+            let ap = format!("clipMixer.{label}");
+            parts::card(ui, sr, &t);
+            let pad = if sw < CLIP_NARROW { 4.0 } else { parts::PAD };
+            let (left, w) = (sr.min.x + pad, sr.width() - pad * 2.0);
+            let clip = tr.item_at(now).filter(|c| c.enabled);
+            let active = clip.is_some();
+            let mt = clip.map(|c| c.source_time_at(now));
+            let vol = clip.and_then(|c| c.effect("volume")).map(|e| e.f64_at("level", mt.unwrap_or_default())).unwrap_or(0.0);
+            let pan = clip.and_then(|c| c.effect("panner")).map(|e| e.f64_at("balance", mt.unwrap_or_default())).unwrap_or(0.0);
+            let kf = *write_kf.get(&tr.id.0).unwrap_or(&false);
+            // during an automation pass, moves are live gestures (recorded in Latch / Touch / Write)
+            let gestures = app.session.mixrec.active();
+            let lane_of = |effect: &str| if effect == "panner" { "pan" } else { "volume" };
+            let set = |acts: &mut Vec<(String, Value)>, effect: &str, param: &str, v: f64, begin: bool| {
+                if gestures {
+                    acts.push(("clipMixer.touch".into(), json!({"track": tr.id.0, "lane": lane_of(effect), "value": v, "time": now.0})));
+                } else if let Some(c) = clip {
+                    acts.push(("clipMixer.set".into(), json!({"clip": c.id.0, "effect": effect, "param": param, "value": v, "keyframe": kf, "begin": begin})));
+                }
+            };
+            let release = |acts: &mut Vec<(String, Value)>, effect: &str| {
+                if gestures {
+                    acts.push(("clipMixer.release".into(), json!({"track": tr.id.0, "lane": lane_of(effect), "time": now.0})));
+                }
+            };
+            let live = &app.session.previews.live;
+            let vol = live.get(tr.id, toma_render::audio::CLIP_LANE_VOLUME).map(|o| o.value).unwrap_or(vol);
+            let pan = live.get(tr.id, toma_render::audio::CLIP_LANE_PAN).map(|o| o.value).unwrap_or(pan);
+            let (dial, written) = parts::pan(ui, &mut app.auto, &ap, pos2(sr.center().x, sr.min.y + parts::PAD + CHOICE_H + 4.0), pan, active, &t);
+            let written = written.filter(|_| active);
+            if let Some(c) = dial.change {
+                set(&mut acts, "panner", "balance", c.value, c.begins);
+            } else if let Some(v) = written {
+                set(&mut acts, "panner", "balance", v, true);
             }
-        };
-        let live = &app.session.previews.live;
-        let vol = live.get(tr.id, toma_render::audio::CLIP_LANE_VOLUME).map(|o| o.value).unwrap_or(vol);
-        let pan = live.get(tr.id, toma_render::audio::CLIP_LANE_PAN).map(|o| o.value).unwrap_or(pan);
-        // pan knob
-        let kc = pos2(sr.center().x, sr.min.y + 36.0);
-        let kr = Rect::from_center_size(kc, vec2(30.0, 30.0));
-        let kresp = ui.interact(kr, egui::Id::unique((&ap, "pan")), Sense::click_and_drag());
-        ui.painter().circle_stroke(kc, 14.0, Stroke::new(2.0, dimc(t.control_handle_dim)));
-        let ang = (pan / 100.0) as f32 * 135f32.to_radians();
-        ui.painter().line_segment([kc, kc + vec2(ang.sin(), -ang.cos()) * 12.0], Stroke::new(2.0, dimc(t.control_handle_dim)));
-        small_text(ui, pos2(kc.x - 18.0, kc.y + 16.0), Align2::CENTER_CENTER, "L", 11.0, dimc(t.hot_text));
-        small_text(ui, pos2(kc.x + 18.0, kc.y + 16.0), Align2::CENTER_CENTER, "R", 11.0, dimc(t.hot_text));
-        small_text(ui, pos2(kc.x, kc.y + 26.0), Align2::CENTER_CENTER, &format!("{pan:.1}"), 11.5, dimc(t.hot_text));
-        app.auto.add(&format!("{ap}.pan"), kr, "Clip pan");
-        if kresp.dragged() && active {
-            let d = kresp.drag_delta();
-            set(&mut acts, "panner", "balance", (pan + (d.x - d.y) as f64).clamp(-100.0, 100.0), kresp.drag_started());
-        }
-        if kresp.drag_stopped() {
-            release(&mut acts, "panner");
-        }
-        if kresp.double_clicked() {
-            set(&mut acts, "panner", "balance", 0.0, true);
-        }
-        // automation mode (Clip Mixer)
-        let mode = toma_engine::mixer::clip_mode(&app.session, tr.id);
-        let mdr = Rect::from_min_size(pos2(sr.min.x + 4.0, sr.min.y + 2.0), vec2(sr.width() - 8.0, 16.0));
-        let mdresp = crate::widgets::dropdown_text(ui, mdr, crate::i18n::t(mode.label()), &t, egui::Id::unique((&ap, "mode")));
-        app.auto.add(&format!("{ap}.mode"), mdr, &format!("Clip automation mode: {}", mode.label()));
-        egui::Popup::menu(&mdresp).show(|ui| {
-            for m in AutomationMode::ALL {
-                let r = ui.selectable_label(m == mode, crate::i18n::t(m.label()));
-                app.auto.add(&format!("{ap}.mode.{}", m.label()), r.rect, m.label());
-                if r.clicked() {
-                    acts.push(("clipMixer.setMode".into(), json!({"track": tr.id.0, "mode": m.label()})));
+            if dial.released || written.is_some() {
+                release(&mut acts, "panner");
+            }
+            // automation mode (Clip Mixer)
+            let mode = toma_engine::mixer::clip_mode(&app.session, tr.id);
+            let mdr = Rect::from_min_size(pos2(left, sr.min.y + parts::PAD), vec2(w, CHOICE_H - 4.0));
+            let mdresp = crate::widgets::dropdown_text(ui, mdr, crate::i18n::t(mode.label()), &t, egui::Id::unique((&ap, "mode")));
+            app.auto.add(&format!("{ap}.mode"), mdr, &format!("Clip automation mode: {}", mode.label()));
+            egui::Popup::menu(&mdresp).show(|ui| {
+                for m in AutomationMode::ALL {
+                    let r = ui.choice(m == mode, crate::i18n::t(m.label()));
+                    app.auto.add(&format!("{ap}.mode.{}", m.label()), r.rect, m.label());
+                    if r.clicked() {
+                        acts.push(("clipMixer.setMode".into(), json!({"track": tr.id.0, "mode": m.label()})));
+                    }
+                }
+            });
+            // M S ◇
+            let foot = sr.max.y - parts::FOOT_H - 2.0;
+            let b = |i: usize| parts::button(pos2(sr.center().x, foot + 54.0), i, 3, w);
+            let mr = Spot::new(b(0), egui::Id::unique((&ap, "M")), tl!("Mute")).quiet().on(tr.muted).letter(ui, "M", MUTE_ON, &t);
+            app.auto.add(&format!("{ap}.mute"), b(0), "Mute Track");
+            if mr.clicked() {
+                acts.push(("mixer.setStrip".into(), json!({"strip": tr.id.0, "muted": !tr.muted})));
+            }
+            let so = Spot::new(b(1), egui::Id::unique((&ap, "S")), tl!("Solo")).quiet().on(tr.solo).letter(ui, "S", SOLO_ON, &t);
+            app.auto.add(&format!("{ap}.solo"), b(1), "Solo Track");
+            if so.clicked() {
+                acts.push(("mixer.setStrip".into(), json!({"strip": tr.id.0, "solo": !tr.solo})));
+            }
+            let kresp = Spot::new(b(2), egui::Id::unique((&ap, "kf")), tl!("Write keyframes")).on(kf).small_icon(
+                ui,
+                Icon::Keyframe,
+                if kf { t.accent } else { t.text_faint },
+                &t,
+            );
+            app.auto.add(&format!("{ap}.keyframe"), b(2), "Write Keyframes");
+            if kresp.clicked() {
+                write_kf.insert(tr.id.0, !kf);
+            }
+            // fader and meters
+            let m = meters.get(&tr.id.0).map_or(&[][..], Vec::as_slice);
+            let channels = if m.is_empty() { toma_render::mixer::width_of(tr.channels) } else { m.len() };
+            let area = Rect::from_min_max(pos2(left, sr.min.y + parts::PAD + CHOICE_H + PAN_H + 12.0), pos2(left + w, foot - 4.0));
+            if area.height() > 50.0 {
+                let level = parts::Level { ap: &ap, what: "Clip volume", db: vol, enabled: active, meter: m, channels };
+                let held = parts::level(ui, &mut app.auto, area, level, &t);
+                if let Some(c) = held.change {
+                    set(&mut acts, "volume", "level", c.value, c.begins);
+                }
+                if held.released {
+                    release(&mut acts, "volume");
                 }
             }
-        });
-        // M S ◇
-        let y = sr.min.y + 72.0;
-        let step = ((sr.width() - 6.0 - 18.0) / 2.0).min(24.0);
-        let b = |k: f32| Rect::from_min_size(pos2(sr.center().x - step - 9.0 + k * step, y), vec2(18.0, 16.0));
-        let mr = crate::widgets::letter_toggle(ui, b(0.0), "M", tr.muted, MUTE_ON, &t, egui::Id::unique((&ap, "M")));
-        app.auto.add(&format!("{ap}.mute"), b(0.0), "Mute Track");
-        if mr.clicked() {
-            acts.push(("mixer.setStrip".into(), json!({"strip": tr.id.0, "muted": !tr.muted})));
-        }
-        let so = crate::widgets::letter_toggle(ui, b(1.0), "S", tr.solo, SOLO_ON, &t, egui::Id::unique((&ap, "S")));
-        app.auto.add(&format!("{ap}.solo"), b(1.0), "Solo Track");
-        if so.clicked() {
-            acts.push(("mixer.setStrip".into(), json!({"strip": tr.id.0, "solo": !tr.solo})));
-        }
-        let kresp = crate::widgets::icon_toggle(ui, b(2.0), Icon::Keyframe, kf, &t, egui::Id::unique((&ap, "kf")), Some(t.accent))
-            .on_hover_text(tl!("Write keyframes"));
-        app.auto.add(&format!("{ap}.keyframe"), b(2.0), "Write Keyframes");
-        if kresp.clicked() {
-            write_kf.insert(tr.id.0, !kf);
-        }
-        // fader + meter
-        let area = Rect::from_min_max(pos2(sr.min.x, y + 30.0), pos2(sr.max.x, sr.max.y - 46.0));
-        if area.height() > 40.0 {
-            let track = Rect::from_min_max(pos2(sr.min.x + 33.0, area.min.y + 8.0), pos2(sr.min.x + 37.0, area.max.y - 8.0));
-            let ypos = |db: f64| track.max.y - db_to_pos(db) * track.height();
-            for d in SCALE {
-                let s = if d <= FADER_MIN_DB { "-∞".to_string() } else { format!("{}", d as i32) };
-                small_text(ui, pos2(sr.min.x + 26.0, ypos(d)), Align2::RIGHT_CENTER, &s, 9.0, t.text_dim);
+            // dB readout: drag to scrub, click to type a value (clamped to the fader range), like the track mixer
+            let vr = Rect::from_min_size(pos2(left, foot + 21.0), vec2(w, 18.0));
+            let options = HotNumberOptions::new(0.1, (FADER_MIN_DB, FADER_MAX_DB), 1, " dB", &t);
+            let (vresp, nv) = parts::number_in(ui, vr, tl!("Volume"), egui::Id::unique((&ap, "value")), vol.max(-96.0), active, options);
+            app.auto.add(&format!("{ap}.value"), vresp.rect, &db_text(vol));
+            if let (Some(v), true) = (nv, active) {
+                set(&mut acts, "volume", "level", v, !vresp.dragged() || vresp.drag_started());
+                if !vresp.dragged() {
+                    release(&mut acts, "volume");
+                }
             }
-            ui.painter().rect_filled(track, 2.0, t.control_well);
-            let cy = ypos(vol);
-            let cap = Rect::from_center_size(pos2(track.center().x, cy), vec2(18.0, 26.0));
-            let fresp = ui.interact(cap.expand(3.0), egui::Id::unique((&ap, "fader")), Sense::click_and_drag());
-            ui.painter().rect_filled(cap, 5.0, t.control_handle_bg);
-            ui.painter().rect_stroke(cap, 5.0, Stroke::new(1.5, dimc(t.control_handle)), StrokeKind::Inside);
-            ui.painter().line_segment([pos2(cap.min.x + 5.0, cy), pos2(cap.max.x - 5.0, cy)], Stroke::new(2.0, dimc(t.control_handle)));
-            app.auto.add(&format!("{ap}.fader"), cap, &format!("Clip volume {}", db_text(vol)));
-            if fresp.dragged() && active && fresp.drag_delta().y != 0.0 {
-                set(&mut acts, "volume", "level", pos_to_db(db_to_pos(vol) - fresp.drag_delta().y / track.height()), fresp.drag_started());
-            }
-            if fresp.drag_stopped() {
+            if vresp.drag_stopped() {
                 release(&mut acts, "volume");
             }
-            if fresp.double_clicked() {
-                set(&mut acts, "volume", "level", 0.0, true);
-            }
-            let mrect = Rect::from_min_max(pos2(sr.min.x + 46.0, area.min.y), pos2(sr.max.x - 6.0, area.max.y));
-            let m = meters.get(&tr.id.0).cloned().unwrap_or_default();
-            draw_meters(ui, mrect, &m, if m.is_empty() { toma_render::mixer::width_of(tr.channels) } else { m.len() }, &t);
+            parts::name(ui, Rect::from_min_size(pos2(left, foot), vec2(w, 20.0)), &label, &tr.name, &t);
         }
-        // dB readout: drag to scrub, click to type a value (clamped to the fader range), like the track mixer
-        let vr = Rect::from_min_size(pos2(sr.min.x + 4.0, sr.max.y - 42.0), vec2(50.0, 16.0));
-        let mut vui = ui.new_child(egui::UiBuilder::new().max_rect(vr));
-        if !active {
-            vui.set_opacity(0.4);
-        }
-        let (vresp, nv) = crate::widgets::hot_number(
-            &mut vui,
-            tl!("Volume"),
-            egui::Id::unique((&ap, "value")),
-            vol.max(-96.0),
-            HotNumberOptions::new(0.1, (FADER_MIN_DB, FADER_MAX_DB), 1, "", &t),
-        );
-        app.auto.add(&format!("{ap}.value"), vresp.rect, &db_text(vol));
-        if let (Some(v), true) = (nv, active) {
-            set(&mut acts, "volume", "level", v, !vresp.dragged() || vresp.drag_started());
-            if !vresp.dragged() {
-                release(&mut acts, "volume");
-            }
-        }
-        if vresp.drag_stopped() {
-            release(&mut acts, "volume");
-        }
-        let name = ui.painter().with_clip_rect(sr.intersect(ui.clip_rect()));
-        name.text(pos2(sr.min.x + 6.0, sr.max.y - 10.0), Align2::LEFT_CENTER, &label, Tokens::ui(12.0), t.text);
-        name.text(pos2(sr.min.x + 30.0, sr.max.y - 10.0), Align2::LEFT_CENTER, &tr.name, Tokens::ui(12.0), t.text);
-    }
+    });
     ui.data_mut(|d| d.insert_temp(kf_id, write_kf));
     run_actions(app, &ui.ctx().clone(), acts);
 }
@@ -1285,29 +1129,6 @@ pub fn clip_mixer(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn meter_well_and_inactive_clip_light_follow_theme() {
-        for kind in [crate::theme::ThemeKind::Dark, crate::theme::ThemeKind::Medium, crate::theme::ThemeKind::Light] {
-            let t = Tokens::for_kind(kind);
-            let ctx = egui::Context::default();
-            let area = Rect::from_min_size(pos2(20.0, 20.0), vec2(40.0, 100.0));
-            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| draw_meters(ui, area, &[[-90.0; 2]], 1, &t));
-            out.textures_delta.clear();
-            let rectangles: Vec<_> = out
-                .shapes
-                .iter()
-                .filter_map(|s| match &s.shape {
-                    egui::Shape::Rect(r) => Some(r),
-                    _ => None,
-                })
-                .collect();
-            let well = rectangles.iter().find(|r| r.rect == area).expect("painted meter well");
-            assert_eq!(well.fill, t.meter_bg, "meter well did not follow {kind:?}");
-            let light = rectangles.iter().find(|r| r.rect.height() == 4.0).expect("painted clip light");
-            assert_eq!(light.fill, t.meter_clip_off, "clip light did not follow {kind:?}");
-        }
-    }
 
     #[test]
     fn taper_roundtrips_and_is_monotonic() {

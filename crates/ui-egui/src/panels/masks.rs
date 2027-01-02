@@ -10,6 +10,7 @@
 //! `program.mask.out.<i>`, `program.mask.body`, `program.mask.feather`, `program.mask.expansion`,
 //! `program.mask.roundness`, `program.mask.marquee`, `program.maskPen`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_geom::{Affine, Vec2};
@@ -84,9 +85,9 @@ pub(crate) fn effect_rows(
         let selected = app.session.state.selected_mask == Some(toma_engine::masks::MaskSel { clip, effect: idx, mask: k });
         let (r, resp) = ui.allocate_exact_size(vec2(body.width(), ROW_H), Sense::click());
         if selected {
-            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.row_selected);
+            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.row_selected);
         } else if resp.hovered() {
-            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.hover);
+            ui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.hover);
         }
         crate::panels::effect_controls::row_line(ui, r, lane, &t);
         let tw = Rect::from_center_size(pos2(r.min.x + 26.0, r.center().y), vec2(10.0, 10.0));
@@ -119,17 +120,13 @@ pub(crate) fn effect_rows(
         let mut mui = ui.new_child(egui::UiBuilder::new().max_rect(mr).layout(egui::Layout::left_to_right(egui::Align::Center)));
         let mut mode = m.mode;
         crate::panels::effect_controls::fit_to_row(&mut mui);
-        let combo = nodalia_ui::ComboBox::from_id_salt(("mask-mode", clip.0, idx, k))
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(crate::i18n::t(mode.label()))
-            .width(88.0)
-            .show_ui(&mut mui, |ui| {
-                for md in MaskMode::ALL {
-                    if ui.selectable_value(&mut mode, md, crate::i18n::t(md.label())).changed() {
-                        actions.push(("masks.set".into(), json!({"clip": clip.0, "effect": idx, "mask": k, "mode": md.label()})));
-                    }
+        let combo = crate::own::Combo::new(("mask-mode", clip.0, idx, k)).selected_text(crate::i18n::t(mode.label())).width(88.0).show_ui(&mut mui, |ui| {
+            for md in MaskMode::ALL {
+                if ui.choose(&mut mode, md, crate::i18n::t(md.label())).changed() {
+                    actions.push(("masks.set".into(), json!({"clip": clip.0, "effect": idx, "mask": k, "mode": md.label()})));
                 }
-            });
+            }
+        });
         crate::widgets::accessible_name(combo.response, "Mask mode");
         app.auto.add(&format!("{base}.mode"), mr, "Mask mode");
         if twresp.clicked() {
@@ -146,7 +143,7 @@ pub(crate) fn effect_rows(
             }
         }
         resp.context_menu(|ui| {
-            if ui.button(tl!("Delete Mask")).clicked() {
+            if ui.press(tl!("Delete Mask")).clicked() {
                 actions.push(("masks.remove".into(), json!({"clip": clip.0, "effect": idx, "mask": k})));
                 ui.close();
             }
@@ -172,7 +169,7 @@ pub(crate) fn effect_rows(
         let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(cr).layout(egui::Layout::left_to_right(egui::Align::Center)));
         crate::panels::effect_controls::fit_to_row(&mut cui);
         let mut inv = m.inverted;
-        if crate::widgets::accessible_name(cui.checkbox(&mut inv, ""), "Invert").changed() {
+        if cui.add(crate::own::Check::new(&mut inv, "").named("Invert")).changed() {
             actions.push(("masks.set".into(), json!({"clip": clip.0, "effect": idx, "mask": k, "inverted": inv})));
         }
         app.auto.add(&format!("{base}.inverted"), cr, "Inverted");
@@ -976,7 +973,7 @@ pub fn path_value(app: &mut TomaApp, ui: &mut egui::Ui, clip: ClipId, effect: us
     let resp = resp.on_hover_text(tlf!("Tracking method: {method}", method = crate::i18n::t(m.track_method.label())));
     egui::Popup::menu(&resp).show(|ui| {
         for tm in toma_project::TrackMethod::ALL {
-            if ui.selectable_label(tm == m.track_method, crate::i18n::t(tm.label())).clicked() {
+            if ui.choice(tm == m.track_method, crate::i18n::t(tm.label())).clicked() {
                 actions.push(("masks.set".into(), json!({"clip": clip.0, "effect": effect, "mask": k, "trackMethod": tm.label()})));
             }
         }

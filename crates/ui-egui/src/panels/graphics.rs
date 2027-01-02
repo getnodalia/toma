@@ -21,7 +21,6 @@
 //! `program.layer.<clip>.<layer>.corner.<n>`,
 //! `program.textEdit`, `graphics.*` in the panels.
 
-use crate::widgets::CenteredDialog as _;
 use egui::ime_context::ImeTarget;
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
@@ -56,6 +55,7 @@ pub(crate) use ime::{DrawnImeEditor, current_reset_destination, finish_graphics_
 pub(crate) use layer_identity::current_layer_identity;
 pub use overlay::monitor_overlay;
 pub(crate) use overlay::{TEXT_EDIT_ID, deselect_on_monitor, select_all_edited_text};
+pub(crate) use properties::icon_button;
 pub use properties::{dialogs, properties};
 #[cfg(test)]
 use text_edit::{

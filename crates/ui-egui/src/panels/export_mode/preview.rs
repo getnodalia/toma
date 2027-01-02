@@ -71,7 +71,7 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
                         "Sequence, {w}x{h}, {fps} fps, {rate} Hz",
                         w = q.settings.width,
                         h = q.settings.height,
-                        fps = rate.label(),
+                        fps = crate::widgets::regional(ui.ctx(), &rate.label()),
                         rate = q.settings.sample_rate
                     ),
                 );
@@ -79,9 +79,9 @@ pub(super) fn preview_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, s
                     ui,
                     "Range",
                     &format!(
-                        "{} ({:.2} s)",
+                        "{} ({} s)",
                         crate::i18n::t(RANGES.iter().find(|(k, _)| *k == ex.range).map(|x| x.1).unwrap_or("")),
-                        (range.1 - range.0).seconds()
+                        crate::widgets::number(ui.ctx(), (range.1 - range.0).seconds(), 2)
                     ),
                 );
             });
@@ -125,7 +125,7 @@ pub(super) fn range_controls(ui: &mut egui::Ui, reg: &mut Reg, t: &Tokens, ex: &
         let (start, end) = range_ticks(ex, q);
         let span = toma_time::TimeRange::from_bounds(start, end);
         let frames = rate.frame_at(end - Tick(1)).saturating_add(1).saturating_sub(rate.frame_at(start)).max(0);
-        let seconds = format!("{:.3}", span.duration.seconds());
+        let seconds = crate::widgets::number(ui.ctx(), span.duration.seconds(), 3);
         let label = if frames == 1 {
             tlf!("1 frame ({seconds} s)", seconds = seconds)
         } else {

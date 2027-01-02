@@ -94,6 +94,23 @@ impl TomaApp {
     }
 
     pub fn thumbnail(&mut self, ctx: &egui::Context, item: toma_project::ItemId, t: Tick, width: u32) -> Option<(egui::TextureId, egui::Vec2)> {
+        let (key, img) = self.thumbnail_frame(item, t, width)?;
+        let name = format!("thumb-{}-{}-{}", item.0, key.frame, width);
+        if let Some(img) = img {
+            let id = self.texture_for(ctx, &name, key, &img);
+            self.thumb_touched(ctx, &name);
+            return Some((id, egui::vec2(img.w as f32, img.h as f32)));
+        }
+        let shown = self.texture_existing(&name);
+        if shown.is_some() {
+            self.thumb_touched(ctx, &name);
+        }
+        shown
+    }
+
+    /// The frame that shows `item` at `t`, and its picture once it is made: until then it is
+    /// requested. None for what has no picture.
+    pub(crate) fn thumbnail_frame(&mut self, item: toma_project::ItemId, t: Tick, width: u32) -> Option<(FrameKey, Option<std::sync::Arc<frames::Rgba>>)> {
         let pi = self.session.project.item(item)?;
         let src_w = match &pi.kind {
             toma_project::ItemKind::Media(m) => m.info.video.as_ref()?.width,
@@ -102,22 +119,14 @@ impl TomaApp {
         };
         let rate = pi.frame_rate();
         let frame = rate.frame_at(t);
-        let rev = self.item_revision(item);
-        let key = FrameKey { target: Target::Item(item), frame, size: width, revision: rev, draft: false };
-        let name = format!("thumb-{}-{}-{}", item.0, frame, width);
-        if let Some(img) = self.frames.get(&key) {
-            let id = self.texture_for(ctx, &name, key, &img);
-            self.thumb_touched(ctx, &name);
-            return Some((id, egui::vec2(img.w as f32, img.h as f32)));
+        let key = FrameKey { target: Target::Item(item), frame, size: width, revision: self.item_revision(item), draft: false };
+        let img = self.frames.get(&key);
+        if img.is_none() {
+            let scale = width as f32 / src_w.max(1) as f32;
+            let project = self.session.project.clone();
+            self.frames.request(key, rate.tick_of(frame), scale, &project, 50);
         }
-        let scale = width as f32 / src_w.max(1) as f32;
-        let project = self.session.project.clone();
-        self.frames.request(key, rate.tick_of(frame), scale, &project, 50);
-        let shown = self.texture_existing(&name);
-        if shown.is_some() {
-            self.thumb_touched(ctx, &name);
-        }
-        shown
+        Some((key, img))
     }
 
     /// Note that thumbnail texture `name` is used in this pass, and free the least recently used

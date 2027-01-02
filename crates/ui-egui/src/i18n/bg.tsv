@@ -239,6 +239,8 @@
 	Plugins…	Добавки…
 	Polygon	Многоъгълник
 	Preferences	Настройки
+	Preferences…	Настройки…
+	Quit	Изход
 	Previous in Sequence	Предишен в последователността
 	Previous in Track	Предишен в пистата
 	Program	Програма
@@ -540,6 +542,10 @@
 	Mute	Заглушаване
 	Send {n} Level	Ниво на изпращане {n}
 	Show Keyframes	Показване на ключовите кадри
+	Lock Track	Заключване на пистата
+	Sync Lock	Заключване на синхронизацията
+	Show Track	Показване на пистата
+	Show Layer	Показване на слоя
 	Clip Keyframes	Ключови кадри на клипа
 	Track Keyframes	Ключови кадри на пистата
 	Delete	Изтриване
@@ -982,7 +988,6 @@
 	Remove Media Cache Files	Премахване на файловете от кеша на медията
 	Deleted {n} file(s), {size}.	Изтрити {n} файл(а), {size}.
 	Reset…	Нулиране…
-	Source · {name}	Източник · {name}
 	Reset Effect	Нулиране на ефекта
 	Reset Parameter	Нулиране на параметъра
 	Save Preset…	Запази предварителна настройка…
@@ -1105,7 +1110,9 @@
 	Show All	Показване на всичко
 	Post-Fader	След фейдъра
 	Remove Effect	Премахване на ефекта
-	Fill the slots above first	Първо запълнете слотовете по-горе
+	Sends	Изпращания
+	Add Effect	Добавяне на ефект
+	Add Send	Добавяне на изпращане
 	pre 	пред
 	Pre-Fader	Преди фейдъра
 	Mute Send	Заглушаване на изпращането
@@ -3864,3 +3871,62 @@
 	Color Wheels	Цветни колела
 	Original	Оригинал
 	What is this clip?	Какъв е този клип?
+	All Supported Files	Всички поддържани файлове
+	Video Files	Видео файлове
+	Audio Files	Аудио файлове
+	Still Images	Неподвижни изображения
+	Projects and Interchange	Проекти и файлове за обмен
+	Caption	Надпис
+	Move Up	Нагоре
+	Move Down	Надолу
+	Retry	Опитай отново
+	Undock Panel Group	Откачане на групата панели
+	Close Panel Group	Затваряне на групата панели
+	Refreshed {n} media item(s) changed on disk	Обновени медийни елементи, променени на диска: {n}
+	Source audio stopped responding: playing without sound	Звукът на източника не отговаря: възпроизвеждане без звук
+	Source audio failed: {e}	Грешка в звука на източника: {e}
+	no clips selected	Няма избрани клипове
+	select a clip	Изберете клип
+	select a clip with audio	Изберете клип със звук
+	select clips in the Project panel	Изберете клипове в панела Проект
+	select a clip in the Project panel	Изберете клип в панела Проект
+	no clip in the Source monitor	Няма клип в монитора на източника
+	no multi-camera clip at the playhead	Няма мултикамерен клип при индикатора
+	nothing selected	Нищо не е избрано
+	nothing to undo	Няма нищо за отмяна
+	nothing to redo	Няма нищо за повтаряне
+	clipboard is empty	Клипбордът е празен
+	mark an In and an Out point first	Първо отбележете входна и изходна точка
+	mark an In or Out point first	Първо отбележете входна или изходна точка
+	no edit points selected	Няма избрани точки на редакция
+	there are no guides to save	Няма водачи за запазване
+	the sequence is empty	Секвенцията е празна
+	no active sequence	Няма активна секвенция
+	no clip at the playhead	Няма клип при индикатора
+	no matches	Няма резултати
+	there are no captions	Няма субтитри
+	the sequence has no caption track	Секвенцията няма писта за субтитри
+	select a graphic clip	Изберете графичен клип
+	no targeted tracks	Няма целеви писти
+	copy a clip first	Първо копирайте клип
+	select an offline clip	Изберете офлайн клип
+	there are no through edits to join	Няма преминаващи редакции за свързване
+	select clips in the Project panel or the Timeline	Изберете клипове в панела Проект или във времевата линия
+	no clip under the playhead	Няма клип под индикатора
+	a preset needs a name	Предварителната настройка трябва да има име
+	the project has not been saved yet	Проектът още не е запазен
+	the clip's media is offline	Медията на клипа е офлайн
+	no tracks to delete	Няма писти за изтриване
+	there are no render files	Няма файлове от рендиране
+	select clips or edit points	Изберете клипове или точки на редакция
+	no transition could be applied to the selection	Към избраното не можа да се приложи преход
+	the history is empty	Историята е празна
+	the frame is still loading; export it again in a moment	Кадърът още се зарежда; експортирайте го отново след малко
+	save the project first: extracted audio is written next to it	Първо запазете проекта: извлеченият звук се записва до него
+	cancelled	Отменено
+	select a clip with a media file	Изберете клип с медиен файл
+	select a nested sequence clip	Изберете клип с вложена секвенция
+	use Find… first	Първо използвайте „Търсене…“
+	Operating system	Операционна система
+	GPU acceleration	GPU ускорение
+	{n} hardware threads	{n} хардуерни нишки

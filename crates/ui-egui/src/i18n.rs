@@ -459,6 +459,21 @@ pub fn t(text: &str) -> &str {
     current().tr(text)
 }
 
+/// What the engine says in `message`, for a person: in their language if it is known, without the
+/// command it is about, which is for whoever calls it by name.
+pub fn said(message: &str) -> String {
+    const ABOUT: [(&str, &str); 2] = [("invalid parameters for `", "`: "), ("command `", "` is not available right now: ")];
+    let text = ABOUT.iter().find_map(|(start, end)| Some(message.strip_prefix(start)?.split_once(end)?.1)).unwrap_or(message);
+    let told = t(text);
+    let word = text.split(' ').next().unwrap_or_default();
+    // a sentence and not the name of a file
+    if told != text || !word.bytes().all(|b| b.is_ascii_lowercase()) {
+        return told.to_string();
+    }
+    let mut letters = text.chars();
+    letters.next().map(|first| first.to_uppercase().chain(letters).collect()).unwrap_or_default()
+}
+
 /// Uppercase `text` in the current interface language (with Turkish-aware casing when the
 /// language is Turkish).
 pub fn to_uppercase(text: &str) -> String {

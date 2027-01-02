@@ -257,6 +257,8 @@
 	Plugins…	プラグイン…
 	Polygon	多角形
 	Preferences	環境設定
+	Preferences…	環境設定…
+	Quit	終了
 	Previous in Sequence	シーケンス内の前
 	Previous in Track	トラック内の前
 	Program	プログラム
@@ -554,6 +556,10 @@
 	Mute	ミュート
 	Send {n} Level	センド {n} のレベル
 	Show Keyframes	キーフレームを表示
+	Lock Track	トラックをロック
+	Sync Lock	同期ロック
+	Show Track	トラックを表示
+	Show Layer	レイヤーを表示
 	Clip Keyframes	クリップのキーフレーム
 	Track Keyframes	トラックのキーフレーム
 	Delete	削除
@@ -995,7 +1001,6 @@
 	Remove Media Cache Files	メディアキャッシュファイルの削除
 	Deleted {n} file(s), {size}.	{n} 個のファイル、{size} を削除しました。
 	Reset…	リセット…
-	Source · {name}	ソース · {name}
 	Reset Effect	エフェクトをリセット
 	Reset Parameter	パラメーターをリセット
 	Save Preset…	プリセットを保存…
@@ -1116,7 +1121,9 @@
 	Show All	すべてを表示
 	Post-Fader	ポストフェーダー
 	Remove Effect	エフェクトを削除
-	Fill the slots above first	先に上のスロットを埋めてください
+	Sends	センド
+	Add Effect	エフェクトを追加
+	Add Send	センドを追加
 	pre 	プリ 
 	Pre-Fader	プリフェーダー
 	Mute Send	センドをミュート
@@ -3901,3 +3908,62 @@
 	Color Wheels	カラーホイール
 	Original	オリジナル
 	What is this clip?	このクリップは何ですか？
+	All Supported Files	サポートされているすべてのファイル
+	Video Files	ビデオファイル
+	Audio Files	オーディオファイル
+	Still Images	静止画像
+	Projects and Interchange	プロジェクトと交換ファイル
+	Caption	キャプション
+	Move Up	上へ
+	Move Down	下へ
+	Retry	再試行
+	Undock Panel Group	パネルグループのドッキングを解除
+	Close Panel Group	パネルグループを閉じる
+	Refreshed {n} media item(s) changed on disk	ディスク上で変更されたメディア {n} 件を更新しました
+	Source audio stopped responding: playing without sound	ソースのオーディオが応答しません。音声なしで再生しています
+	Source audio failed: {e}	ソースのオーディオでエラーが発生しました: {e}
+	no clips selected	クリップが選択されていません
+	select a clip	クリップを選択してください
+	select a clip with audio	オーディオのあるクリップを選択してください
+	select clips in the Project panel	プロジェクトパネルでクリップを選択してください
+	select a clip in the Project panel	プロジェクトパネルでクリップを1つ選択してください
+	no clip in the Source monitor	ソースモニターにクリップがありません
+	no multi-camera clip at the playhead	再生ヘッドの位置にマルチカメラクリップがありません
+	nothing selected	何も選択されていません
+	nothing to undo	取り消す操作がありません
+	nothing to redo	やり直す操作がありません
+	clipboard is empty	クリップボードは空です
+	mark an In and an Out point first	先にイン点とアウト点を設定してください
+	mark an In or Out point first	先にイン点またはアウト点を設定してください
+	no edit points selected	編集点が選択されていません
+	there are no guides to save	保存するガイドがありません
+	the sequence is empty	シーケンスは空です
+	no active sequence	アクティブなシーケンスがありません
+	no clip at the playhead	再生ヘッドの位置にクリップがありません
+	no matches	一致するものがありません
+	there are no captions	キャプションがありません
+	the sequence has no caption track	シーケンスにキャプショントラックがありません
+	select a graphic clip	グラフィッククリップを選択してください
+	no targeted tracks	ターゲットトラックがありません
+	copy a clip first	先にクリップをコピーしてください
+	select an offline clip	オフラインのクリップを選択してください
+	there are no through edits to join	結合できるスルー編集点がありません
+	select clips in the Project panel or the Timeline	プロジェクトパネルまたはタイムラインでクリップを選択してください
+	no clip under the playhead	再生ヘッドの下にクリップがありません
+	a preset needs a name	プリセットには名前が必要です
+	the project has not been saved yet	プロジェクトはまだ保存されていません
+	the clip's media is offline	クリップのメディアがオフラインです
+	no tracks to delete	削除するトラックがありません
+	there are no render files	レンダリングファイルがありません
+	select clips or edit points	クリップまたは編集点を選択してください
+	no transition could be applied to the selection	選択範囲にトランジションを適用できませんでした
+	the history is empty	履歴は空です
+	the frame is still loading; export it again in a moment	フレームを読み込み中です。少し待ってからもう一度書き出してください
+	save the project first: extracted audio is written next to it	先にプロジェクトを保存してください。抽出したオーディオはその隣に書き込まれます
+	cancelled	キャンセルしました
+	select a clip with a media file	メディアファイルのあるクリップを選択してください
+	select a nested sequence clip	ネストされたシーケンスクリップを選択してください
+	use Find… first	先に「検索…」を使ってください
+	Operating system	オペレーティングシステム
+	GPU acceleration	GPU アクセラレーション
+	{n} hardware threads	ハードウェアスレッド {n} 個

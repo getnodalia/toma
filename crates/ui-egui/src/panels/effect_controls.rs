@@ -2,6 +2,9 @@
 //! Premiere, then standard effects), generated from parameter schemas, with stopwatches and a
 //! keyframe lane on the right. Also hosts the Color Grading panel body (same editor, grouped).
 
+use crate::own::Controls as _;
+use crate::own::Drawn as _;
+use crate::own::{Spot, Swatch};
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{ClipId, EffectInstance, ParamKind, ParamValue, TrackItem, TrackKind};
@@ -9,6 +12,7 @@ use toma_time::Tick;
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::{CAPSULE, Capsule};
 use crate::state::KeyframeRef;
 use crate::theme::Tokens;
 use crate::widgets::HotNumberOptions;
@@ -22,7 +26,7 @@ const ROW_H: f32 = 22.0;
 /// laid out for at least 260 points (values from 150 points in, the reset button at the end).
 const MIN_LIST_W: f32 = 260.0;
 const MIN_LANE_W: f32 = 60.0;
-/// Keyframe lane header: the time ruler (beside the Source / Sequence pills) and the clip's bar.
+/// Keyframe lane header: the time ruler (beside the clip's name) and the clip's bar.
 const RULER_H: f32 = 24.0;
 const CLIP_BAR_H: f32 = 18.0;
 /// Distance between the keyframe navigator's buttons (◀ ◆ ▶).
@@ -206,15 +210,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let list_w = list_w.clamp(MIN_LIST_W, max_list);
     let split = rect.min.x + list_w;
     let head = Rect::from_min_size(rect.min + vec2(8.0, 4.0), vec2(split - rect.min.x - 12.0, 24.0));
-    // Premiere: two pill tabs — "Source · clip" and "Sequence · clip" (active)
-    let pill = |ui: &mut egui::Ui, r: Rect, text: &str, active: bool| {
-        ui.painter().rect_filled(r, t.radius_sm, if active { t.pill_active_bg } else { t.field_bg });
-        let cp = ui.painter().with_clip_rect(r.shrink(2.0));
-        cp.text(pos2(r.min.x + 8.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), if active { t.text } else { t.text_dim });
-    };
-    let half = (head.width() - 6.0) / 2.0;
-    pill(ui, Rect::from_min_size(head.min, vec2(half, 24.0)), &tlf!("Source · {name}", name = it.name), false);
-    pill(ui, Rect::from_min_size(head.min + vec2(half + 6.0, 0.0), vec2(half, 24.0)), &format!("{} · {}", seq_name(app), it.name), true);
+    // what is edited: the clip, and the sequence it is in
+    let called = super::project_views::elided_name(ui, &it.name, Tokens::semibold(13.0), t.text, head.width());
+    let left = head.width() - called.size().x - 8.0;
+    ui.painter().galley(pos2(head.min.x, head.center().y - called.size().y / 2.0), called.clone(), t.text);
+    if left > 40.0 {
+        let within = super::project_views::elided_name(ui, &seq_name(app), Tokens::ui(12.0), t.text_dim, left);
+        ui.painter().galley(pos2(head.min.x + called.size().x + 8.0, head.center().y - within.size().y / 2.0), within, t.text_dim);
+    }
     // keyframe lane header, as Premiere's: a time ruler over the clip's stretch of the sequence,
     // which the playhead's handle rides on, and the clip's bar under it
     let lane = Rect::from_min_max(pos2(split + 4.0, rect.min.y + 4.0), pos2(rect.max.x - 6.0, rect.max.y - 26.0));
@@ -235,7 +238,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     // scrollbar sits at the panel's right edge (#643)
     let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(body.min, pos2(lane.max.x, body.max.y))).id_salt("ec-body"));
     bui.set_clip_rect(Rect::from_min_max(body.min, pos2(rect.max.x, body.max.y)));
-    let scroll_out = egui::ScrollArea::vertical().id_salt("ec-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
+    let scroll_out = crate::own::Area::vertical().id_salt("ec-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
         for (clip, it, kind) in &clips {
             let clip = *clip;
             let (hr, _) = bui.allocate_exact_size(vec2(body.width(), 18.0), Sense::hover());
@@ -246,7 +249,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let hint = tl!("Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time");
                 let ir = Rect::from_center_size(pos2(hr.max.x - 14.0, hr.center().y), vec2(18.0, 18.0));
                 // a small button: keyboard-focusable, with an accessible name, tooltip on hover or focus
-                let resp = bui.put(ir, egui::Button::new("").frame(false));
+                let resp = bui.put(ir, crate::own::Button::new("").frame(false));
                 icons::paint(bui.painter(), ir.shrink(2.0), Icon::Info, t.text_dim);
                 if resp.ctx.has_accesskit_node(resp.id) {
                     resp.ctx.accesskit_node_builder(resp.id, |node| node.set_label(hint));
@@ -279,9 +282,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let selected = app.session.state.selected_effect.as_ref().is_some_and(|s| s.clip == clip && s.index(&it.effects) == Some(idx));
                 let (r, resp) = bui.allocate_exact_size(vec2(body.width(), ROW_H), Sense::click());
                 if selected {
-                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.row_selected);
+                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.row_selected);
                 } else if resp.hovered() {
-                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.hover);
+                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.hover);
                 }
                 row_line(bui, r, &lane, &t);
                 if first_added {
@@ -292,13 +295,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
                 // only the arrow twirls the effect open or shut; the rest of the header selects it
                 let tw = Rect::from_center_size(pos2(r.min.x + 10.0, r.center().y), vec2(10.0, 10.0));
-                icons::paint(bui.painter(), tw, if open { Icon::ChevronDown } else { Icon::ChevronRight }, t.text_dim);
-                let twresp = bui.interact(tw.expand(3.0), egui::Id::unique(("fx-twirl", clip.0, idx)), Sense::click());
+                let arrow = if open { Icon::ChevronDown } else { Icon::ChevronRight };
+                let twirl = Spot::new(tw.expand(3.0), egui::Id::unique(("fx-twirl", clip.0, idx)), crate::i18n::t(def.name)).quiet().on(open);
+                let twresp = twirl.icon(bui, arrow, 10.0, [t.text_dim, t.text]);
                 app.auto.add(&format!("effectControls.effect.{}.twirl", e.effect), tw, "twirl");
                 // fx enable toggle
                 let fxr = Rect::from_center_size(pos2(r.min.x + 28.0, r.center().y), vec2(18.0, 14.0));
-                let fxresp = bui.interact(fxr, egui::Id::unique(("fxen", clip.0, idx)), Sense::click());
-                bui.painter().text(fxr.center(), Align2::CENTER_CENTER, "fx", Tokens::semibold(10.5), if e.enabled { t.text } else { t.text_faint });
+                let fx = Spot::new(fxr, egui::Id::unique(("fxen", clip.0, idx)), tl!("Enable")).quiet().on(e.enabled);
+                let fxresp = fx.text(bui, "fx", Tokens::semibold(10.5), [if e.enabled { t.text } else { t.text_faint }; 2]);
                 if !e.enabled {
                     bui.painter().line_segment([fxr.left_bottom(), fxr.right_top()], Stroke::new(1.0, t.text_faint));
                 }
@@ -309,8 +313,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 row_label(bui, pos2(r.min.x + 42.0, r.center().y), crate::i18n::t(def.name), r.max.x - 26.0 - (r.min.x + 42.0), Tokens::ui(12.0), t.text);
                 // reset button
                 let rr = Rect::from_center_size(pos2(r.max.x - 14.0, r.center().y), vec2(16.0, 16.0));
-                let rresp = bui.interact(rr, egui::Id::unique(("fxreset", clip.0, idx)), Sense::click()).on_hover_text(tl!("Reset Effect"));
-                icons::paint(bui.painter(), rr.shrink(2.0), Icon::Reset, if rresp.hovered() { t.text } else { t.text_dim });
+                let reset = Spot::new(rr, egui::Id::unique(("fxreset", clip.0, idx)), tl!("Reset Effect"));
+                let rresp = reset.icon(bui, Icon::Reset, 12.0, [t.text_dim, t.text]);
                 if rresp.clicked() {
                     actions.push(("effects.reset".into(), json!({"clip": clip.0, "index": idx})));
                 }
@@ -327,13 +331,13 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let mut save_preset = false;
                 let fx_id = e.effect.clone();
                 resp.context_menu(|ui| {
-                    let sp = ui.button(tl!("Save Preset…"));
+                    let sp = ui.press(tl!("Save Preset…"));
                     app.auto.add(&format!("effectControls.effect.{fx_id}.savePreset"), sp.rect, "Save Preset…");
                     if sp.clicked() {
                         save_preset = true;
                         ui.close();
                     }
-                    if !def.intrinsic && ui.button(tl!("Clear")).clicked() {
+                    if !def.intrinsic && ui.press(tl!("Clear")).clicked() {
                         actions.push(("effects.remove".into(), json!({"clip": clip.0, "index": idx})));
                         ui.close();
                     }
@@ -449,9 +453,8 @@ fn custom_setup_row(app: &mut TomaApp, ui: &mut egui::Ui, body: Rect, lane: &Rec
     row_line(ui, r, lane, &t);
     ui.painter().text(pos2(r.min.x + 42.0, r.center().y), Align2::LEFT_CENTER, tl!("Custom Setup"), Tokens::ui(12.0), t.text_dim);
     let br = Rect::from_min_size(pos2(r.min.x + 160.0, r.min.y + 2.0), vec2(60.0, ROW_H - 4.0));
-    let resp = ui.interact(br, egui::Id::unique(("fx-custom-setup", clip.0, idx)), Sense::click());
-    ui.painter().rect_filled(br, t.radius_sm, if resp.hovered() { t.hover } else { t.field_bg });
-    ui.painter().text(br.center(), Align2::CENTER_CENTER, tl!("Edit…"), Tokens::ui(11.5), t.text);
+    let edit = Spot::new(br, egui::Id::unique(("fx-custom-setup", clip.0, idx)), tl!("Edit…")).quiet();
+    let resp = edit.ground([t.field_bg, t.hover, t.pressed], t.radius_sm).text(ui, tl!("Edit…"), Tokens::ui(11.5), [t.text; 2]);
     app.auto.add(&format!("effectControls.effect.{effect}.edit"), br, "Edit…");
     if resp.clicked() {
         crate::panels::audio_fx_editor::open(app, crate::panels::audio_fx_editor::FxTarget::Clip { clip: clip.0, index: idx });
@@ -537,7 +540,7 @@ fn keyframe_nav(
         {
             // the arrows almost the row's height to click, as Premiere's
             let r = Rect::from_center_size(at + vec2(d * NAV_STEP, 0.0), vec2(14.0, 20.0));
-            let resp = ui.interact(r, id.with(name), Sense::click()).on_hover_text(crate::i18n::t(tip));
+            let resp = Spot::new(r, id.with(name), crate::i18n::t(tip)).show(ui);
             let c = r.center();
             let pts = vec![c + vec2(-3.5 * d, -5.5), c + vec2(-3.5 * d, 5.5), c + vec2(3.5 * d, 0.0)];
             ui.painter().add(egui::Shape::convex_polygon(pts, if target.is_some() { t.text } else { t.text_faint }, Stroke::NONE));
@@ -550,7 +553,7 @@ fn keyframe_nav(
         }
     }
     let r = Rect::from_center_size(at, vec2(15.0, 15.0));
-    let resp = ui.interact(r.expand(1.5), id.with("key"), Sense::click()).on_hover_text(crate::i18n::t(tip));
+    let resp = Spot::new(r.expand(1.5), id.with("key"), crate::i18n::t(tip)).show(ui);
     if param.is_some_and(|p| p.keyframes.iter().any(|k| k.time == mt)) {
         icons::paint(ui.painter(), r, Icon::Keyframe, t.hot_text);
     } else {
@@ -676,8 +679,8 @@ pub(crate) fn param_row(
         let key = graph_key(clip, idx, pkey);
         let open = app.ui.expanded_fx.contains(&key);
         let tw = Rect::from_center_size(pos2(r.min.x + 12.0, r.center().y), vec2(12.0, 12.0));
-        let tresp = ui.interact(tw.expand(2.0), egui::Id::unique(("twirl", clip.0, idx, pkey)), Sense::click()).on_hover_text(tl!("Show graphs"));
-        icons::paint(ui.painter(), tw, if open { Icon::ChevronDown } else { Icon::ChevronRight }, t.text_dim);
+        let twirl = Spot::new(tw.expand(2.0), egui::Id::unique(("twirl", clip.0, idx, pkey)), tl!("Show graphs")).on(open);
+        let tresp = twirl.icon(ui, if open { Icon::ChevronDown } else { Icon::ChevronRight }, 12.0, [t.text_dim, t.text]);
         app.auto.add(&format!("effectControls.{}.{}.graphs", e.effect, pkey), tw, "Show graphs");
         if tresp.clicked() {
             if open {
@@ -689,8 +692,8 @@ pub(crate) fn param_row(
     }
     if pd.animatable {
         let sw = Rect::from_center_size(pos2(x, r.center().y), vec2(14.0, 14.0));
-        let resp = ui.interact(sw, egui::Id::unique(("sw", clip.0, idx, pkey)), Sense::click()).on_hover_text(tl!("Toggle animation"));
-        icons::paint(ui.painter(), sw, Icon::Stopwatch, if param.is_animated() { t.accent } else { t.text_dim });
+        let watch = Spot::new(sw, egui::Id::unique(("sw", clip.0, idx, pkey)), tl!("Toggle animation")).on(param.is_animated());
+        let resp = watch.icon(ui, Icon::Stopwatch, 14.0, if param.is_animated() { [t.accent; 2] } else { [t.text_dim, t.text] });
         if resp.clicked() {
             actions.push(("effects.toggleAnimation".into(), with_mask(json!({"clip": clip.0, "effect": idx, "param": pd.id}))));
         }
@@ -737,8 +740,8 @@ pub(crate) fn param_row(
     // keyframes and gets one at the playhead)
     if mask.is_none() {
         let rr = Rect::from_center_size(pos2(r.max.x - 14.0, r.center().y), vec2(12.0, 12.0));
-        let rresp = ui.interact(rr, egui::Id::unique(("param-reset", clip.0, idx, pkey)), Sense::click()).on_hover_text(tl!("Reset Parameter"));
-        icons::paint(ui.painter(), rr, Icon::Reset, if rresp.hovered() { t.text } else { t.text_dim });
+        let reset = Spot::new(rr, egui::Id::unique(("param-reset", clip.0, idx, pkey)), tl!("Reset Parameter"));
+        let rresp = reset.icon(ui, Icon::Reset, 12.0, [t.text_dim, t.text]);
         app.auto.add(&format!("effectControls.{}.{}.reset", e.effect, pkey), rr, "Reset Parameter");
         if rresp.clicked() {
             actions.push(("effects.resetParam".into(), json!({"clip": clip.0, "effect": eff_json, "param": pd.id})));
@@ -761,7 +764,7 @@ pub(crate) fn param_row(
             let kr = keys.key(app, ui, reference.clone(), it, *lane, original, &resp, k.interp);
             app.auto.add(&format!("effectControls.{}.{}.keyframe.{}", e.effect, pkey, k.time.0), kr, "keyframe");
             let selected = app.ui.keyframe_selection.contains(&reference);
-            let col = if selected { t.hot_text } else { Color32::from_rgb(0xb0, 0xb0, 0xb0) };
+            let col = if selected { t.hot_text } else { t.text_dim };
             selection::paint(ui.painter(), kr, k.interp, col);
             if resp.clicked_by(egui::PointerButton::Primary) {
                 actions.push(("playhead.set".into(), json!({"time": tl.0})));
@@ -828,7 +831,7 @@ fn param_value_widget(
         (ParamKind::Bool, ParamValue::Bool(b)) => {
             let mut v = *b;
             fit_to_row(vui);
-            if crate::widgets::accessible_name(vui.checkbox(&mut v, ""), crate::i18n::t(pd.label)).changed() {
+            if vui.add(crate::own::Check::new(&mut v, "").named(crate::i18n::t(pd.label))).changed() {
                 set = Some(json!(v));
             }
         }
@@ -837,17 +840,13 @@ fn param_value_widget(
             fit_to_row(vui);
             // (narrower when the effect list is narrow, so it stays left of the divider)
             let w = vui.available_width().min(130.0);
-            let combo = nodalia_ui::ComboBox::from_id_salt(id)
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o)))
-                .width(w)
-                .show_ui(vui, |ui| {
-                    for (i, o) in opts.iter().enumerate() {
-                        if ui.selectable_value(&mut sel, i, crate::i18n::t(o)).changed() {
-                            set = Some(json!(i));
-                        }
+            let combo = crate::own::Combo::new(id).selected_text(opts.get(sel).map_or("", |o| crate::i18n::t(o))).width(w).show_ui(vui, |ui| {
+                for (i, o) in opts.iter().enumerate() {
+                    if ui.choose(&mut sel, i, crate::i18n::t(o)).changed() {
+                        set = Some(json!(i));
                     }
-                });
+                }
+            });
             crate::widgets::accessible_name(combo.response, crate::i18n::t(pd.label));
         }
         (ParamKind::Color, ParamValue::Color(c)) => {
@@ -859,10 +858,10 @@ fn param_value_widget(
             // and writing it as `Color32` keeps the swatch, the picker and the hex field agreed.
             let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-            let sw = egui::color_picker::color_edit_button_srgba(vui, &mut srgb, egui::color_picker::Alpha::Opaque);
+            let sw = Swatch::new(id.with("swatch"), crate::i18n::t(pd.label)).show(vui, &mut srgb).response;
             app.auto.add(&format!("effectControls.{}.{}.swatch", e.effect, pkey), sw.rect, pd.label);
             if sw.changed() {
-                // `Alpha::Opaque` doesn't edit alpha, so the parameter keeps the one it had.
+                // the swatch leaves the opacity alone, so the parameter keeps the one it had
                 set = Some(json!([srgb.r() as f32 / 255.0, srgb.g() as f32 / 255.0, srgb.b() as f32 / 255.0, c[3]]));
             }
             // Eyedropper: arm it, then click a pixel in the Program monitor (Esc cancels)
@@ -911,9 +910,9 @@ fn param_value_widget(
             let w = 150.0_f32.min(vui.available_width()).max(40.0);
             let prefix = format!("effectControls.text.{}.{}.option", idx, pd.id);
             let combo = if pd.id == "font" {
-                nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(current).width(w).height(400.0).show_ui(vui, |ui| {
+                crate::own::Combo::new(salt).selected_text(current).width(w).height(400.0).show_ui(vui, |ui| {
                     for (f, _) in &fams {
-                        let r = ui.selectable_label(f == current, f);
+                        let r = ui.choice(f == current, f);
                         app.auto.add(&format!("{prefix}.{f}"), r.rect, f);
                         if r.clicked() {
                             set = Some(json!(f));
@@ -932,9 +931,9 @@ fn param_value_widget(
                         styles.push(extra);
                     }
                 }
-                nodalia_ui::ComboBox::from_id_salt(salt).icon(crate::widgets::combo_chevron).selected_text(current).width(w).show_ui(vui, |ui| {
+                crate::own::Combo::new(salt).selected_text(current).width(w).show_ui(vui, |ui| {
                     for st in styles {
-                        let r = ui.selectable_label(st == current, st);
+                        let r = ui.choice(st == current, st);
                         app.auto.add(&format!("{prefix}.{st}"), r.rect, st);
                         if r.clicked() {
                             set = Some(json!(st));
@@ -1052,7 +1051,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink(6.0)).id_salt("lumetri"));
     bui.label(egui::RichText::new(tlf!("Master · {name}", name = it.name)).color(t.text_dim));
     let Some(idx) = idx else {
-        if bui.button(tl!("Add Color Grading to clip")).clicked() {
+        if bui.press(tl!("Add Color Grading to clip")).clicked() {
             let _ = app.session.execute("effects.apply", json!({"clips": [clip.0], "effect": "lumetri"}));
         }
         return;
@@ -1062,7 +1061,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let ph = app.session.playhead();
     let mt = it.effect_time_at(ph.clamp(it.start, it.end() - Tick(1)));
     let mut actions = Vec::new();
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut bui, |ui| {
+    crate::own::Area::vertical().beside().auto_shrink([false, false]).show(&mut bui, |ui| {
         let mut groups: Vec<&str> = Vec::new();
         for p in &def.params {
             if let Some(g) = p.group
@@ -1114,7 +1113,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         // colour parameter, so they must not be read through egui's linear `Rgba`.
                         let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
                         let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-                        if egui::color_picker::color_edit_button_srgba(ui, &mut srgb, egui::color_picker::Alpha::Opaque).changed() {
+                        if Swatch::new(("lum", pd.id), crate::i18n::t(pd.label)).show(ui, &mut srgb).response.changed() {
                             let v = [srgb.r() as f32 / 255.0, srgb.g() as f32 / 255.0, srgb.b() as f32 / 255.0, 1.0];
                             actions.push(json!({"clip": clip.0, "effect": idx, "param": pd.id, "value": v}));
                         }
@@ -1177,7 +1176,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let section = |ui: &mut egui::Ui, app: &mut TomaApp, name: &str, reset: Option<(usize, u64)>, actions: &mut Vec<(String, Value)>| -> bool {
         let key = format!("props:{name}");
         let open = !app.ui.collapsed_fx.contains(&key);
-        let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
+        let resp = Spot::new(r, egui::Id::unique(&key), crate::i18n::t(name)).quiet().on(open).show(ui);
         let near = ui.rect_contains_pointer(r);
         let title = ui.painter().text(pos2(r.min.x, r.center().y), Align2::LEFT_CENTER, crate::i18n::t(name), Tokens::semibold(13.0), t.text);
         icons::paint(
@@ -1188,10 +1188,8 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         );
         if let Some((idx, c)) = reset {
             let rr = Rect::from_center_size(pos2(r.max.x - 8.0, r.center().y), vec2(14.0, 14.0));
-            if near {
-                icons::paint(ui.painter(), rr, Icon::Reset, t.text_dim);
-            }
-            if ui.interact(rr, egui::Id::unique(("props-reset", name, c)), Sense::click()).clicked() {
+            let ink = if near { [t.text_dim, t.text] } else { [Color32::TRANSPARENT; 2] };
+            if Spot::new(rr, egui::Id::unique(("props-reset", name, c)), tl!("Reset")).quiet().icon(ui, Icon::Reset, 14.0, ink).clicked() {
                 actions.push(("effects.reset".into(), json!({"clip": c, "index": idx})));
             }
         }
@@ -1206,7 +1204,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     };
     let mut open_speed = false;
     // the sections scroll: a short panel would otherwise cut Audio and the speed button off (#1322)
-    egui::ScrollArea::vertical().id_salt("props-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
+    crate::own::Area::vertical().id_salt("props-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
         // keep the rows (and their keyframe arrows) clear of the scrollbar at the panel edge
         bui.set_max_width((bui.available_width() - 14.0).max(1.0));
         let eff_idx = |id: &str| it.effects.iter().position(|e| e.effect == id);
@@ -1272,7 +1270,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     };
                     if let Some((range, reset)) = slider
                         && let Some(ParamValue::Float(v)) = val("motion", p)
-                        && let Some(nv) = capsule_row(bui, ("pc", p, clip.0), v, range, reset)
+                        && let Some(nv) = capsule_row(bui, &t, label, ("pc", p, clip.0), v, range, reset)
                     {
                         actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "motion", "param": p, "value": nv.round()})));
                     }
@@ -1297,7 +1295,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 }
                 properties_nav(app, bui, r, tl!("Opacity"), clip, &it, mt, "opacity", "opacity", &mut actions);
                 if let Some(ParamValue::Float(v)) = val("opacity", "opacity")
-                    && let Some(nv) = capsule_row(bui, ("pc-op", clip.0), v, (0.0, 100.0), 100.0)
+                    && let Some(nv) = capsule_row(bui, &t, tl!("Opacity"), ("pc-op", clip.0), v, (0.0, 100.0), 100.0)
                 {
                     actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "opacity", "param": "opacity", "value": nv.round()})));
                 }
@@ -1329,7 +1327,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": nv})));
             }
             properties_nav(app, bui, r, tl!("Level"), clip, it, mt, "volume", "level", &mut actions);
-            if let Some(nv) = capsule_row(bui, ("pc-vol", clip.0), v, (-48.0, 15.0), 0.0) {
+            if let Some(nv) = capsule_row(bui, &t, tl!("Level"), ("pc-vol", clip.0), v, (-48.0, 15.0), 0.0) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "volume", "param": "level", "value": (nv * 10.0).round() / 10.0})));
             }
             let r = row(bui, tl!("Pan"));
@@ -1349,7 +1347,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             if let Some(nv) = nv {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv})));
             }
-            if let Some(nv) = capsule_row(bui, ("pc-pan", clip.0), v, (-100.0, 100.0), 0.0) {
+            if let Some(nv) = capsule_row(bui, &t, tl!("Pan"), ("pc-pan", clip.0), v, (-100.0, 100.0), 0.0) {
                 actions.push(("effects.setParam".into(), json!({"clip": clip.0, "effect": "panner", "param": "balance", "value": nv.round()})));
             }
         }
@@ -1388,9 +1386,10 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         }
         // speed footer
         bui.add_space(12.0);
-        let (br, bresp) = bui.allocate_exact_size(vec2(118.0, 26.0), Sense::click());
-        bui.painter().rect_filled(br, t.radius_sm, if bresp.hovered() { t.hover } else { t.field_bg });
-        bui.painter().text(br.center(), Align2::CENTER_CENTER, tlf!("Speed {n}%", n = format!("{:.0}", it.speed * 100.0)), Tokens::ui(12.0), t.text);
+        let (br, _) = bui.allocate_exact_size(vec2(118.0, 26.0), Sense::hover());
+        let speed = tlf!("Speed {n}%", n = format!("{:.0}", it.speed * 100.0));
+        let button = Spot::new(br, egui::Id::unique("props-speed"), &speed).quiet().ground([t.field_bg, t.hover, t.pressed], t.radius_sm);
+        let bresp = button.text(bui, &speed, Tokens::ui(12.0), [t.text; 2]);
         app.auto.add("properties.speed", br, "Speed");
         open_speed = bresp.clicked();
     });
@@ -1421,32 +1420,27 @@ fn card_end(ui: &mut egui::Ui, (slot, top): (egui::layers::ShapeIdx, f32), t: &T
 
 /// The wide capsule slider under a property's row: drag or click to set, double-click to reset.
 /// Returns the new value.
-fn capsule_row(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: f64, (lo, hi): (f64, f64), reset: f64) -> Option<f64> {
+fn capsule_row(
+    ui: &mut egui::Ui,
+    t: &Tokens,
+    label: &str,
+    id: impl std::hash::Hash + std::fmt::Debug,
+    value: f64,
+    range: (f64, f64),
+    reset: f64,
+) -> Option<f64> {
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::hover());
-    let track = Rect::from_min_max(pos2(row.min.x + 10.0, row.center().y - 1.0), pos2(row.max.x - 10.0, row.center().y + 1.0));
-    if track.width() < 24.0 {
+    if row.width() < 44.0 {
         return None;
     }
-    let f = ((value - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
-    let hit = Rect::from_min_max(pos2(track.min.x - 6.0, row.min.y), pos2(track.max.x + 6.0, row.max.y));
-    let resp = ui.interact(hit, egui::Id::unique(id), Sense::click_and_drag());
-    let mut capsule = nodalia_theme::slider::Capsule::new(track, f).height(20.0);
-    if lo < 0.0 && reset == 0.0 {
-        capsule = capsule.from((-lo / (hi - lo)) as f32);
-    }
-    capsule.paint(ui, &resp);
-    if resp.double_clicked() {
-        return Some(reset);
-    }
-    let p = resp.interact_pointer_pos().filter(|_| resp.dragged() || resp.clicked())?;
-    let f = f64::from(((p.x - track.min.x) / track.width()).clamp(0.0, 1.0));
-    Some(lo + f * (hi - lo))
+    let rect = Rect::from_center_size(row.center(), vec2(row.width(), CAPSULE));
+    Capsule::new(label, value, range).reset(Some(reset)).show(ui, egui::Id::unique(id), rect, t).change.map(|c| c.value)
 }
 
-/// Where a row's highlight (hover, selection) is painted: the row less its first point, which is
-/// where the focused panel's outline runs, so the highlight doesn't cut through the outline.
+/// Where a row's highlight (hover, selection) is painted: inside the row, clear of the focused
+/// panel's outline and of the highlight of the next row.
 pub(crate) fn row_fill(r: Rect) -> Rect {
-    Rect::from_min_max(pos2(r.min.x + 1.0, r.min.y), r.max)
+    r.shrink2(vec2(3.0, 1.0))
 }
 
 /// Run the panel's actions (also the Color Grading panel's). Parameter changes made
@@ -2257,7 +2251,7 @@ mod uniform_scale_tests {
         frame(&mut app, vec![button(start, false)]);
         frame(&mut app, vec![]);
         let pkey = egui::Id::unique(("pv", clip.0, idx, "scale_width"));
-        let typing = ctx.data(|d| d.get_temp::<String>(pkey.with("editing")).is_some());
+        let typing = egui::text_edit::TextEditState::load(&ctx, pkey).is_some();
         (dragged, typing)
     }
 

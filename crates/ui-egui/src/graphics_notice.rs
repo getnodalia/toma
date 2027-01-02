@@ -5,6 +5,7 @@
 //! Automation ids: `graphics.notice` (the notice), `graphics.notice.reset` (Use Default Graphics),
 //! `graphics.notice.close`.
 
+use crate::own::Controls as _;
 use crate::{TomaApp, i18n};
 
 /// Puts the default graphics mode back for the next start; the error says what could not be saved.
@@ -43,13 +44,10 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
     }
     let title = tlf!("Safe graphics mode: {mode}", mode = i18n::t(&notice.mode));
     let (mut reset, mut close) = (false, false);
-    let shown = egui::Window::new("graphics-notice")
-        .id(egui::Id::unique("graphics-notice"))
-        .title_bar(false)
-        .collapsible(false)
-        .resizable(false)
-        .anchor(egui::Align2::RIGHT_BOTTOM, [-12.0, -32.0])
-        .show(ctx, |ui| {
+    let frame = egui::Frame::window(&ctx.global_style()).fill(app.tokens.panel_bg);
+    let notice_area = egui::Area::new(egui::Id::unique("graphics-notice")).anchor(egui::Align2::RIGHT_BOTTOM, [-12.0, -32.0]);
+    let shown = notice_area.show(ctx, |ui| {
+        frame.show(ui, |ui| {
             ui.set_max_width(360.0);
             ui.label(egui::RichText::new(&title).strong());
             ui.add_space(4.0);
@@ -62,19 +60,18 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.horizontal(|ui| {
                 if !notice.reset_done {
                     let label = tl!("Use Default Graphics");
-                    let r = ui.button(label);
+                    let r = ui.press(label);
                     app.auto.add_response("graphics.notice.reset", &r, label);
                     reset = r.clicked();
                 }
                 let label = tl!("Close");
-                let c = ui.button(label);
+                let c = ui.press(label);
                 app.auto.add_response("graphics.notice.close", &c, label);
                 close = c.clicked();
             });
         });
-    if let Some(shown) = shown {
-        app.auto.add("graphics.notice", shown.response.rect, &title);
-    }
+    });
+    app.auto.add("graphics.notice", shown.response.rect, &title);
     if reset && let Err(e) = notice.reset() {
         app.ui.status = e;
     }

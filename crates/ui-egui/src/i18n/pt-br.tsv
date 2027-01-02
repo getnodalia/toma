@@ -252,6 +252,8 @@
 	Plugins…	Plug-ins…
 	Polygon	Polígono
 	Preferences	Preferências
+	Preferences…	Preferências…
+	Quit	Sair
 	Previous in Sequence	Anterior na sequência
 	Previous in Track	Anterior na faixa
 	Program	Programa
@@ -548,6 +550,10 @@
 	Mute	Silenciar
 	Send {n} Level	Nível do envio {n}
 	Show Keyframes	Mostrar quadros-chave
+	Lock Track	Bloquear faixa
+	Sync Lock	Bloqueio de sincronização
+	Show Track	Mostrar faixa
+	Show Layer	Mostrar camada
 	Clip Keyframes	Quadros-chave do clipe
 	Track Keyframes	Quadros-chave da faixa
 	Delete	Excluir
@@ -988,7 +994,6 @@
 	Remove Media Cache Files	Remover arquivos de cache de mídia
 	Deleted {n} file(s), {size}.	{n} arquivo(s) excluído(s), {size}.
 	Reset…	Redefinir…
-	Source · {name}	Origem · {name}
 	Reset Effect	Redefinir efeito
 	Reset Parameter	Redefinir parâmetro
 	Save Preset…	Salvar predefinição…
@@ -1111,7 +1116,9 @@
 	Show All	Mostrar tudo
 	Post-Fader	Pós-fader
 	Remove Effect	Remover efeito
-	Fill the slots above first	Preencha primeiro os slots acima
+	Sends	Envios
+	Add Effect	Adicionar efeito
+	Add Send	Adicionar envio
 	pre 	pré 
 	Pre-Fader	Pré-fader
 	Mute Send	Silenciar envio
@@ -3898,3 +3905,62 @@
 	Color Wheels	Rodas de cores
 	Original	Original
 	What is this clip?	O que é este clipe?
+	All Supported Files	Todos os arquivos compatíveis
+	Video Files	Arquivos de vídeo
+	Audio Files	Arquivos de áudio
+	Still Images	Imagens estáticas
+	Projects and Interchange	Projetos e arquivos de intercâmbio
+	Caption	Legenda
+	Move Up	Para cima
+	Move Down	Para baixo
+	Retry	Tentar novamente
+	Undock Panel Group	Desencaixar grupo de painéis
+	Close Panel Group	Fechar grupo de painéis
+	Refreshed {n} media item(s) changed on disk	Itens de mídia atualizados após alteração no disco: {n}
+	Source audio stopped responding: playing without sound	O áudio de origem parou de responder: reproduzindo sem som
+	Source audio failed: {e}	Falha no áudio de origem: {e}
+	no clips selected	Nenhum clipe selecionado
+	select a clip	Selecione um clipe
+	select a clip with audio	Selecione um clipe com áudio
+	select clips in the Project panel	Selecione clipes no painel Projeto
+	select a clip in the Project panel	Selecione um clipe no painel Projeto
+	no clip in the Source monitor	Nenhum clipe no monitor de origem
+	no multi-camera clip at the playhead	Nenhum clipe multicâmera no cursor de reprodução
+	nothing selected	Nada selecionado
+	nothing to undo	Nada para desfazer
+	nothing to redo	Nada para refazer
+	clipboard is empty	A área de transferência está vazia
+	mark an In and an Out point first	Marque primeiro um ponto de entrada e um de saída
+	mark an In or Out point first	Marque primeiro um ponto de entrada ou de saída
+	no edit points selected	Nenhum ponto de edição selecionado
+	there are no guides to save	Nenhuma guia para salvar
+	the sequence is empty	A sequência está vazia
+	no active sequence	Nenhuma sequência ativa
+	no clip at the playhead	Nenhum clipe no cursor de reprodução
+	no matches	Nenhum resultado
+	there are no captions	Não há legendas
+	the sequence has no caption track	A sequência não tem faixa de legendas
+	select a graphic clip	Selecione um clipe de gráfico
+	no targeted tracks	Nenhuma faixa de destino
+	copy a clip first	Copie um clipe primeiro
+	select an offline clip	Selecione um clipe offline
+	there are no through edits to join	Nenhuma edição contígua para unir
+	select clips in the Project panel or the Timeline	Selecione clipes no painel Projeto ou na linha do tempo
+	no clip under the playhead	Nenhum clipe sob o cursor de reprodução
+	a preset needs a name	A predefinição precisa de um nome
+	the project has not been saved yet	O projeto ainda não foi salvo
+	the clip's media is offline	A mídia do clipe está offline
+	no tracks to delete	Nenhuma faixa para excluir
+	there are no render files	Não há arquivos de renderização
+	select clips or edit points	Selecione clipes ou pontos de edição
+	no transition could be applied to the selection	Não foi possível aplicar nenhuma transição à seleção
+	the history is empty	O histórico está vazio
+	the frame is still loading; export it again in a moment	O quadro ainda está carregando; exporte de novo em instantes
+	save the project first: extracted audio is written next to it	Salve o projeto primeiro: o áudio extraído é gravado ao lado dele
+	cancelled	Cancelado
+	select a clip with a media file	Selecione um clipe com arquivo de mídia
+	select a nested sequence clip	Selecione um clipe de sequência aninhada
+	use Find… first	Use Localizar… primeiro
+	Operating system	Sistema operacional
+	GPU acceleration	Aceleração por GPU
+	{n} hardware threads	{n} threads de hardware

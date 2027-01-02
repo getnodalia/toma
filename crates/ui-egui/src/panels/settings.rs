@@ -12,7 +12,8 @@
 //! `settings.page` (the category's page), `settings.help`, `settings.reset`, `settings.cancel`,
 //! `settings.ok`.
 
-use egui::{Align, Align2, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, vec2};
+use crate::own::{Controls as _, Swatch};
+use egui::{Align, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use toma_engine::settings::{self, DeviceList, Field, Kind, Row};
@@ -116,7 +117,7 @@ pub fn cycle_appearance(app: &mut TomaApp, ctx: &egui::Context) {
 
 /// Favorite shortcuts use a stable light-then-dark order, independently of insertion order.
 pub fn appearance_context_menu(app: &mut TomaApp, ui: &mut Ui) {
-    if ui.button(tl!("Appearance Settings…")).clicked() {
+    if ui.press(tl!("Appearance Settings…")).clicked() {
         if let Err(error) = open(app, "appearance") {
             app.ui.status = error;
         }
@@ -130,7 +131,7 @@ pub fn appearance_context_menu(app: &mut TomaApp, ui: &mut Ui) {
         }
         for (id, label) in group {
             let kind = crate::theme::ThemeKind::from_pref(id);
-            if ui.selectable_label(app.tokens.kind == kind, crate::i18n::t(label)).clicked() {
+            if ui.choice(app.tokens.kind == kind, crate::i18n::t(label)).clicked() {
                 set_theme(app, ui.ctx(), kind);
                 ui.close();
             }
@@ -285,7 +286,7 @@ fn theme_card(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, key: &str, 
                     let row = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), 24.0));
                     let hovered = ui.ctx().pointer_hover_pos().is_some_and(|pos| row.contains(pos));
                     ui.horizontal(|ui| {
-                        let r = ui.radio(current == *v, RichText::new(crate::i18n::t(l)).size(12.5));
+                        let r = ui.mark(current == *v, RichText::new(crate::i18n::t(l)).size(12.5));
                         app.auto.add(&format!("settings.{key}.{v}"), r.rect, l);
                         if r.clicked() {
                             put(&mut d.values, key, json!(v));
@@ -389,14 +390,6 @@ fn diff(prefix: &str, old: &Value, new: &Value, out: &mut Map<String, Value>) {
     }
 }
 
-fn modal_frame(t: &Tokens) -> Frame {
-    Frame::new()
-        .fill(t.panel_bg)
-        .stroke(Stroke::new(1.0, t.separator))
-        .corner_radius(CornerRadius::same(crate::theme::ISLAND_RADIUS as u8))
-        .inner_margin(Margin::same(0))
-}
-
 /// A dialog button in the creator suite's look (`nodalia_theme::creator`): the accent pill for the
 /// primary action, an outlined pill otherwise.
 fn button(app: &mut TomaApp, ui: &mut Ui, id: &str, label: &str, primary: bool) -> bool {
@@ -456,15 +449,14 @@ fn combo(app: &mut TomaApp, ui: &mut Ui, key: &str, label: &str, current: &str, 
     let mut chosen = None;
     let mut items: Vec<(String, Rect, String)> = Vec::new();
     // the current choice is cut to the box's width (the open list shows it whole)
-    let r = nodalia_ui::ComboBox::from_id_salt(("settings", key))
-        .icon(crate::widgets::combo_chevron)
+    let r = crate::own::Combo::new(("settings", key))
         .selected_text(RichText::new(crate::i18n::t(&shown)).size(12.5))
         .width(width.min(ui.available_width()))
         .truncate()
         .height(480.0)
         .show_ui(ui, |ui| {
             for (v, l) in opts {
-                let r = ui.selectable_label(v == current, crate::i18n::t(l));
+                let r = ui.choice(v == current, crate::i18n::t(l));
                 items.push((format!("settings.{key}.{v}"), r.rect, l.clone()));
                 if r.clicked() {
                     chosen = Some(v.clone());
@@ -503,7 +495,7 @@ fn device_opts(app: &mut TomaApp, d: &mut SettingsDraft, list: DeviceList) -> Ve
 fn number(app: &mut TomaApp, ui: &mut Ui, key: &str, value: f64, range: (f64, f64), decimals: usize, label: &str) -> Option<f64> {
     let mut x = value;
     let speed = ((range.1 - range.0) / 2000.0).clamp(0.05, 1.0);
-    let dv = crate::widgets::number_drag(&mut x).range(range.0..=range.1).speed(speed).fixed_decimals(decimals);
+    let dv = crate::own::Number::new(&mut x).range(range.0..=range.1).speed(speed).fixed_decimals(decimals);
     let r = ui.add_sized(vec2(84.0, 24.0), dv);
     app.auto.add(&format!("settings.{key}"), r.rect, label);
     (r.changed() && x != value).then_some(x)
@@ -529,7 +521,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
                     // a long label wraps at the page edge
                     ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
                     let mut b = cur.as_bool().unwrap_or(false);
-                    let r = ui.checkbox(&mut b, RichText::new(crate::i18n::t(f.label)).size(12.5));
+                    let r = ui.check(&mut b, RichText::new(crate::i18n::t(f.label)).size(12.5));
                     app.auto.add(&format!("settings.{}", f.key), r.rect, f.label);
                     if r.changed() {
                         put(&mut d.values, f.key, json!(b));
@@ -610,7 +602,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
                         put(&mut d.values, f.key, json!(s));
                     }
                     if matches!(f.kind, Kind::Path) {
-                        let b = ui.button(browse);
+                        let b = ui.press(browse);
                         app.auto.add(&format!("settings.{}.browse", f.key), b.rect, "Browse…");
                         if b.clicked() {
                             let key = f.key;
@@ -638,7 +630,7 @@ fn draw_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
 fn color_field(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, key: &str, label: &str) {
     let hex = choice_text(get(&d.values, key));
     let mut rgb = settings::parse_hex(&hex).unwrap_or([128, 128, 128]);
-    let r = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
+    let r = Swatch::new(key, label).show_rgb(ui, &mut rgb);
     app.auto.add(&format!("settings.{key}"), r.rect, label);
     if r.changed() {
         put(&mut d.values, key, json!(settings::hex(rgb)));
@@ -780,7 +772,7 @@ fn custom(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, name: &str) {
                         }
                         let ck = format!("labels.colors.{id}.color");
                         let mut rgb = settings::parse_hex(&choice_text(get(&d.values, &ck))).unwrap_or(l.rgb());
-                        let c = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
+                        let c = Swatch::new(&ck, crate::i18n::t(l.name())).show_rgb(ui, &mut rgb);
                         app.auto.add(&format!("settings.{ck}"), c.rect, l.name());
                         if c.changed() {
                             put(&mut d.values, &ck, json!(settings::hex(rgb)));
@@ -879,7 +871,7 @@ fn rows(app: &mut TomaApp, ui: &mut Ui, d: &mut SettingsDraft, list: &[Row]) {
             Row::Button { id, label, command } => {
                 ui.horizontal(|ui| {
                     field_label(ui, tl!("Remove Media Cache Files"));
-                    let b = ui.button(crate::i18n::t(label));
+                    let b = ui.press(crate::i18n::t(label));
                     app.auto.add(&format!("settings.{id}"), b.rect, label);
                     if b.clicked() {
                         d.message = match app.session.execute(command, json!({})) {
@@ -903,21 +895,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let t = app.tokens;
     let mut close = false;
     let mut apply = false;
-    let resp = egui::Modal::new(egui::Id::unique("settings-modal")).frame(modal_frame(&t)).show(ctx, |ui| {
-        ui.set_width(W);
-        // The heading with Nodalia's close disc at its end (closes like Cancel).
-        let look = t.creator();
-        let (bar, _) = ui.allocate_exact_size(vec2(W, 52.0), Sense::hover());
-        ui.painter().text(bar.left_center() + vec2(20.0, 0.0), Align2::LEFT_CENTER, tl!("Preferences"), Tokens::semibold(15.0), t.text);
-        app.auto.add("settings.window", bar, "Preferences");
-        let disc = Rect::from_center_size(egui::pos2(bar.right() - 30.0, bar.center().y), vec2(24.0, 24.0));
-        app.auto.add("settings.close", disc, "Close");
-        if nodalia_theme::creator::close_button(ui, &look, disc, egui::Id::unique("settings-close")) {
-            close = true;
-        }
-        ui.add_space(4.0);
+    let look = t.creator();
+    // (its close disc closes it like Cancel)
+    let shown = crate::own::Dialog::new(egui::Id::unique("settings-modal"), tl!("Preferences")).width(W).over().open(ctx, t, |ui| {
         ui.horizontal_top(|ui| {
-            ui.add_space(16.0);
             // category list, as the suite's navigation rows
             let (list, _) = ui.allocate_exact_size(vec2(LIST_W, BODY_H), Sense::hover());
             let mut nav = ui.new_child(egui::UiBuilder::new().max_rect(list).layout(Layout::top_down(Align::Min)));
@@ -935,9 +916,9 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             // the page
             let Some((id, title)) = pages().find(|(id, _)| *id == d.page) else { return };
             ui.vertical(|ui| {
-                ui.set_width(W - LIST_W - 60.0);
+                ui.set_width(ui.available_width());
                 ui.set_height(BODY_H);
-                let page = egui::ScrollArea::vertical().id_salt(("settings-page", id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
+                let page = crate::own::Area::vertical().id_salt(("settings-page", id)).auto_shrink([false, false]).max_height(BODY_H).show(ui, |ui| {
                     // room for the scroll bar, which floats over the page
                     ui.set_max_width(ui.available_width() - 14.0);
                     ui.spacing_mut().item_spacing.y = 6.0;
@@ -958,7 +939,6 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
         });
         ui.add_space(14.0);
         ui.horizontal(|ui| {
-            ui.add_space(20.0);
             if button(app, ui, "settings.help", tl!("Help"), false) {
                 crate::links::open(app, ctx, &format!("{}/blob/main/docs/project-files.md#settings", crate::links::GITHUB));
             }
@@ -969,18 +949,18 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
                 d.values[d.page.as_str()] = defaults[d.page.as_str()].clone();
                 put(&mut d.values, "general.recentProjects", keep);
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                ui.add_space(20.0);
-                if button(app, ui, "settings.ok", tl!("OK"), true) {
-                    apply = true;
-                }
+            crate::widgets::dialog_buttons(ui, |ui| {
                 if button(app, ui, "settings.cancel", tl!("Cancel"), false) {
                     close = true;
                 }
+                if button(app, ui, "settings.ok", tl!("OK"), true) {
+                    apply = true;
+                }
             });
         });
-        ui.add_space(14.0);
     });
+    app.auto.add("settings.window", shown.title, "Preferences");
+    app.auto.add("settings.close", shown.disc, "Close");
     if apply {
         let mut changes = Map::new();
         diff("", &app.session.prefs.to_value(), &d.values, &mut changes);
@@ -992,8 +972,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             Err(e) => d.message = e.to_string(),
         }
     }
-    // (the modal's own close also fires on Escape: not while a drag is being cancelled)
-    if (resp.should_close() && !ctx.input(|i| i.pointer.any_down())) || crate::widgets::escape_closes(ctx) {
+    if shown.closed {
         close = true;
     }
     if !close {
@@ -1024,7 +1003,7 @@ mod tests {
         app.session.execute("prefs.set", json!({"key": "appearance.favoriteThemes", "value": ["light", "dark"]})).unwrap();
         let mut h = Harness::builder().with_size(vec2(400.0, 240.0)).build_ui_state(
             |ui, app| {
-                ui.button("Appearance").context_menu(|ui| appearance_context_menu(app, ui));
+                ui.press("Appearance").context_menu(|ui| appearance_context_menu(app, ui));
             },
             app,
         );

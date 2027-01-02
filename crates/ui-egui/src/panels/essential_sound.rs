@@ -12,6 +12,7 @@
 //! `essentialSound.volume.on` / `.levelDb`, `essentialSound.mute`, and in Browse
 //! `essentialSound.browse.<Type>.<preset>`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Painter, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::TrackItem;
@@ -19,6 +20,7 @@ use toma_project::essential::{self as es, AudioType, EssentialSound, Section, Sl
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::{CAPSULE, Capsule};
 use crate::theme::Tokens;
 
 const PAD: f32 = 16.0;
@@ -114,7 +116,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 fn browse(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, presets: &[es::Preset], items: &[TrackItem]) {
     let t = cx.t;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(PAD, 4.0))).id_salt("es-browse"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 10.0);
         if items.is_empty() {
             ui.label(egui::RichText::new(tl!("Select audio clips, then click a preset to apply it.")).color(t.text_faint).size(11.5));
@@ -163,7 +165,7 @@ fn edit(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, items: &[TrackItem], preset
     let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.max.y - footer_h));
     let mut child =
         ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(body.min + vec2(PAD, 2.0), body.max - vec2(PAD - 2.0, 2.0))).id_salt("es-edit"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 10.0);
         ui.label(egui::RichText::new(&title).font(Tokens::semibold(14.0)).color(t.text));
         ui.add_space(6.0);
@@ -258,9 +260,9 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
     let mut draft: Option<String> = ui.data(|d| d.get_temp(draft_id));
     ui.horizontal(|ui| {
         let w = ui.available_width() - 56.0;
-        let cb = nodalia_ui::ComboBox::from_id_salt("es-preset").icon(crate::widgets::combo_chevron).selected_text(&current).width(w).show_ui(ui, |ui| {
+        let cb = crate::own::Combo::new("es-preset").selected_text(&current).width(w).show_ui(ui, |ui| {
             for p in &mine {
-                if ui.selectable_label(p.name == st.preset, &p.name).clicked() {
+                if ui.choice(p.name == st.preset, &p.name).clicked() {
                     picked = Some(p.name.clone());
                 }
             }
@@ -291,7 +293,7 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
                 "Preset name",
             );
             cx.auto.add("essentialSound.preset.name", r.rect, "Preset name");
-            let ok = ui.button(tl!("Save"));
+            let ok = ui.press(tl!("Save"));
             cx.auto.add("essentialSound.preset.ok", ok.rect, "Save");
             if (ok.clicked() || (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)))) && !d.trim().is_empty() {
                 cx.run("essentialSound.savePreset", json!({"name": d.trim()}));
@@ -337,7 +339,15 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
                     switch_row(ui, cx, tl!("EQ"), "clarity.eq.on", st.clarity.eq.on, on);
                     let names: Vec<&str> = es::EQ_PRESETS.iter().map(|p| p.name).collect();
                     combo(ui, cx, "clarity.eqPreset", &names, &st.clarity.eq_preset, on && st.clarity.eq.on);
-                    slider(ui, cx, tl!("Amount"), "clarity.eq.amount", st.clarity.eq.amount, (0.0, 10.0), 1, "", on && st.clarity.eq.on);
+                    slider(
+                        ui,
+                        cx,
+                        true,
+                        "clarity.eq.amount",
+                        Capsule::new(tl!("Amount"), st.clarity.eq.amount, (0.0, 10.0)).enabled(on && st.clarity.eq.on),
+                        1,
+                        "",
+                    );
                     switch_row(ui, cx, tl!("Enhance Speech"), "clarity.enhance.on", st.clarity.enhance.on, on);
                     choice_row(
                         ui,
@@ -348,14 +358,30 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
                         on && st.clarity.enhance.on,
                         |i| json!(i),
                     );
-                    slider(ui, cx, tl!("Mix"), "clarity.enhance.amount", st.clarity.enhance.amount, (0.0, 10.0), 1, "", on && st.clarity.enhance.on);
+                    slider(
+                        ui,
+                        cx,
+                        true,
+                        "clarity.enhance.amount",
+                        Capsule::new(tl!("Mix"), st.clarity.enhance.amount, (0.0, 10.0)).enabled(on && st.clarity.enhance.on),
+                        1,
+                        "",
+                    );
                 }
                 Section::Creative => {
                     switch_row(ui, cx, tl!("Reverb"), "creative.reverb.on", st.creative.reverb.on, on);
                     ui.label(egui::RichText::new(tl!("Preset:")).color(t.text_dim).size(12.0));
                     let names: Vec<&str> = es::REVERB_PRESETS.iter().map(|p| p.name).collect();
                     combo(ui, cx, "creative.reverbPreset", &names, &st.creative.reverb_preset, on && st.creative.reverb.on);
-                    slider(ui, cx, tl!("Amount"), "creative.reverb.amount", st.creative.reverb.amount, (0.0, 10.0), 1, "", on && st.creative.reverb.on);
+                    slider(
+                        ui,
+                        cx,
+                        true,
+                        "creative.reverb.amount",
+                        Capsule::new(tl!("Amount"), st.creative.reverb.amount, (0.0, 10.0)).enabled(on && st.creative.reverb.on),
+                        1,
+                        "",
+                    );
                     if kind == AudioType::Ambience {
                         slot(ui, cx, tl!("Stereo Width"), "creative.width", st.creative.width, on);
                     }
@@ -368,7 +394,7 @@ fn typed_body(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Tra
                             .size(11.5),
                     );
                 }
-                Section::Pan => slider(ui, cx, tl!("Pan"), "pan.value", st.pan.value, (-100.0, 100.0), 1, "", on),
+                Section::Pan => slider(ui, cx, true, "pan.value", Capsule::new(tl!("Pan"), st.pan.value, (-100.0, 100.0)).enabled(on), 1, ""),
             }
             ui.add_space(8.0);
         }
@@ -385,7 +411,11 @@ fn loudness(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Track
         cx.run("essentialSound.autoMatch", json!({}));
     }
     let text = match (st.loudness.measured_lufs, st.loudness.target_lufs) {
-        (Some(m), Some(tg)) => format!("{m:.1} → {tg:.1} LUFS ({:+.1} dB)", st.loudness.gain_db),
+        (Some(m), Some(tg)) => {
+            let n = |v: f64| crate::widgets::number(ui.ctx(), v, 1);
+            let plus = if st.loudness.gain_db < 0.0 { "" } else { "+" };
+            format!("{} → {} LUFS ({plus}{} dB)", n(m), n(tg), n(st.loudness.gain_db))
+        }
         _ => tl!("Not matched yet").to_string(),
     };
     ui.painter().text(pos2(br.max.x + 10.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), t.text_dim);
@@ -446,9 +476,9 @@ fn ducking(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, on: bool) {
     if resp.clicked() && on {
         cx.set("ducking.againstUntyped", json!(!sel), true);
     }
-    slider(ui, cx, tl!("Sensitivity"), "ducking.sensitivity", st.ducking.sensitivity, (0.0, 10.0), 1, "", on);
-    slider(ui, cx, tl!("Reduce By"), "ducking.reduceDb", st.ducking.reduce_db, (-40.0, 0.0), 1, " dB", on);
-    slider(ui, cx, tl!("Fades"), "ducking.fadeS", st.ducking.fade_s * 1000.0, (0.0, 5000.0), 0, " ms", on);
+    slider(ui, cx, true, "ducking.sensitivity", Capsule::new(tl!("Sensitivity"), st.ducking.sensitivity, (0.0, 10.0)).enabled(on), 1, "");
+    slider(ui, cx, true, "ducking.reduceDb", Capsule::new(tl!("Reduce By"), st.ducking.reduce_db, (-40.0, 0.0)).enabled(on), 1, " dB");
+    slider(ui, cx, true, "ducking.fadeS", Capsule::new(tl!("Fades"), st.ducking.fade_s * 1000.0, (0.0, 5000.0)).enabled(on), 0, " ms");
     ui.add_space(4.0);
     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
     let br = Rect::from_min_size(r.min + vec2(0.0, 2.0), vec2(150.0, 24.0));
@@ -469,10 +499,16 @@ fn footer(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, st: Option<&EssentialSoun
     }
     ui.painter().text(pos2(row.min.x + 38.0, row.center().y), Align2::LEFT_CENTER, tl!("Clip Volume"), Tokens::ui(12.5), t.text);
     let vr = Rect::from_min_max(pos2(row.max.x - 70.0, row.min.y), row.max);
-    ui.painter().text(pos2(vr.max.x - 18.0, vr.center().y), Align2::RIGHT_CENTER, format!("{:.1}", st.volume.level_db), Tokens::ui(12.0), t.hot_text);
+    ui.painter().text(
+        pos2(vr.max.x - 18.0, vr.center().y),
+        Align2::RIGHT_CENTER,
+        crate::widgets::number(ui.ctx(), st.volume.level_db, 1),
+        Tokens::ui(12.0),
+        t.hot_text,
+    );
     ui.painter().text(pos2(vr.max.x, vr.center().y), Align2::RIGHT_CENTER, "dB", Tokens::ui(12.0), t.text_dim);
     let track = Rect::from_min_max(pos2(row.min.x + 38.0, row.max.y + 6.0), pos2(row.max.x, row.max.y + 18.0));
-    slider_track(ui, cx, track, "volume.levelDb", st.volume.level_db, (-24.0, 15.0), st.volume.on);
+    slider_track(ui, cx, track, "volume.levelDb", Capsule::new(tl!("Clip Volume"), st.volume.level_db, (-24.0, 15.0)).enabled(st.volume.on));
     let mr = Rect::from_min_size(pos2(rect.min.x + PAD, rect.max.y - 24.0), vec2(28.0, 14.0));
     if switch(ui, cx, mr, st.mute, "essentialSound.mute", "Mute") {
         cx.set("mute", json!(!st.mute), true);
@@ -537,72 +573,52 @@ fn switch_row(ui: &mut egui::Ui, cx: &mut Ctx, label: &str, key: &str, on: bool,
 /// Switch + label row and its 0…10 amount slider.
 fn slot(ui: &mut egui::Ui, cx: &mut Ctx, label: &str, key: &str, s: Slot, active: bool) {
     switch_row(ui, cx, label, &format!("{key}.on"), s.on, active);
-    slider(ui, cx, "", &format!("{key}.amount"), s.amount, (0.0, 10.0), 1, "", active && s.on);
+    let capsule = Capsule::new(label, s.amount, (0.0, 10.0)).enabled(active && s.on);
+    slider(ui, cx, false, &format!("{key}.amount"), capsule, 1, "");
 }
 
-/// Label + value line, then a track with a ring knob.
-#[allow(clippy::too_many_arguments)]
-fn slider(ui: &mut egui::Ui, cx: &mut Ctx, label: &str, key: &str, v: f64, range: (f64, f64), decimals: usize, suffix: &str, active: bool) {
+/// A capsule with its value beside it, or, `headed`, under a line with its name and its value.
+fn slider(ui: &mut egui::Ui, cx: &mut Ctx, headed: bool, key: &str, capsule: Capsule, decimals: usize, suffix: &str) {
     let t = cx.t;
-    let h = if label.is_empty() { 26.0 } else { 46.0 };
-    let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), h), Sense::hover());
-    let col = if active { t.text_dim } else { t.text_faint };
-    let ty = if label.is_empty() {
-        let vx = r.max.x;
-        ui.painter().text(pos2(vx, r.center().y), Align2::RIGHT_CENTER, format!("{v:.decimals$}{suffix}"), Tokens::ui(11.5), col);
-        r.center().y
+    let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), if headed { 46.0 } else { 26.0 }), Sense::hover());
+    let (ink, dim) = if capsule.is_enabled() { (t.text, t.text_dim) } else { (t.text_faint, t.text_faint) };
+    let value = format!("{:.decimals$}{suffix}", capsule.value());
+    let line = if headed { r.min.y + 10.0 } else { r.center().y };
+    ui.painter().text(pos2(r.max.x, line), Align2::RIGHT_CENTER, value, Tokens::ui(11.5), dim);
+    let track = if headed {
+        ui.painter().text(pos2(r.min.x, line), Align2::LEFT_CENTER, capsule.label(), Tokens::ui(12.5), ink);
+        Rect::from_min_max(pos2(r.min.x, r.min.y + 26.0), pos2(r.max.x, r.min.y + 38.0))
     } else {
-        ui.painter().text(pos2(r.min.x, r.min.y + 10.0), Align2::LEFT_CENTER, label, Tokens::ui(12.5), if active { t.text } else { t.text_faint });
-        ui.painter().text(pos2(r.max.x, r.min.y + 10.0), Align2::RIGHT_CENTER, format!("{v:.decimals$}{suffix}"), Tokens::ui(11.5), col);
-        r.min.y + 32.0
+        Rect::from_min_max(pos2(r.min.x + 42.0, line - 6.0), pos2(r.max.x - 40.0, line + 6.0))
     };
-    let right = if label.is_empty() { r.max.x - 40.0 } else { r.max.x };
-    let track = Rect::from_min_max(pos2(r.min.x + if label.is_empty() { 42.0 } else { 0.0 }, ty - 6.0), pos2(right, ty + 6.0));
-    slider_track(ui, cx, track, key, v, range, active);
+    slider_track(ui, cx, track, key, capsule);
 }
 
 /// The bare slider: NDL's capsule. Sends `essentialSound.set` while dragged.
-fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, v: f64, (lo, hi): (f64, f64), active: bool) {
-    let f = ((v - lo) / (hi - lo)).clamp(0.0, 1.0) as f32;
-    let resp = ui.interact(track.expand2(vec2(0.0, 4.0)), egui::Id::unique(("es-slider", key)), Sense::click_and_drag());
-    let travel = track.shrink2(vec2(10.0, 0.0));
-    let mut capsule = nodalia_theme::slider::Capsule::new(travel, f).height(20.0).enabled(active);
-    if lo < 0.0 && hi > 0.0 {
-        capsule = capsule.from((-lo / (hi - lo)) as f32);
-    }
-    capsule.paint(ui, &resp);
+fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, capsule: Capsule) {
+    let rect = Rect::from_center_size(track.center(), vec2(track.width(), CAPSULE));
+    let before = capsule.value();
+    let change = capsule.show(ui, egui::Id::unique(("es-slider", key)), rect, cx.t).change;
     cx.auto.add(&format!("essentialSound.{key}"), track, key);
-    if !active {
-        return;
-    }
-    if (resp.dragged() || resp.clicked())
-        && let Some(p) = resp.interact_pointer_pos()
-    {
-        let nf = ((p.x - travel.min.x) / travel.width()).clamp(0.0, 1.0) as f64;
-        let mut nv = lo + nf * (hi - lo);
-        nv = (nv * 10.0).round() / 10.0;
-        if (nv - v).abs() > 1e-9 {
-            // Fades are edited in ms and stored in seconds.
-            let send = if key == "ducking.fadeS" { (nv / 1000.0 * 100.0).round() / 100.0 } else { nv };
-            cx.set(key, json!(send), resp.drag_started() || resp.clicked());
-        }
+    let Some(change) = change else { return };
+    let value = (change.value * 10.0).round() / 10.0;
+    if (value - before).abs() > 1e-9 {
+        // Fades are edited in ms and stored in seconds.
+        let send = if key == "ducking.fadeS" { (value / 1000.0 * 100.0).round() / 100.0 } else { value };
+        cx.set(key, json!(send), change.begins);
     }
 }
 
 fn combo(ui: &mut egui::Ui, cx: &mut Ctx, key: &str, names: &[&str], current: &str, active: bool) {
     let mut picked = None;
     ui.add_enabled_ui(active, |ui| {
-        let cb = nodalia_ui::ComboBox::from_id_salt(("es-combo", key))
-            .icon(crate::widgets::combo_chevron)
-            .selected_text(crate::i18n::t(current))
-            .width(ui.available_width() - 4.0)
-            .show_ui(ui, |ui| {
-                for n in names {
-                    if ui.selectable_label(*n == current, crate::i18n::t(n)).clicked() {
-                        picked = Some(n.to_string());
-                    }
+        let cb = crate::own::Combo::new(("es-combo", key)).selected_text(crate::i18n::t(current)).width(ui.available_width() - 4.0).show_ui(ui, |ui| {
+            for n in names {
+                if ui.choice(*n == current, crate::i18n::t(n)).clicked() {
+                    picked = Some(n.to_string());
                 }
-            });
+            }
+        });
         cx.auto.add(&format!("essentialSound.{key}"), cb.response.rect, key);
     });
     if let Some(n) = picked {

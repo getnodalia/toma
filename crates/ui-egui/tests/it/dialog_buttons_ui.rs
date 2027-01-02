@@ -143,3 +143,48 @@ fn settings_buttons_show_the_pointing_hand() {
     d.menu("app.settings.general");
     d.assert_pointing_hand(&["settings.help", "settings.reset", "settings.ok", "settings.cancel"]);
 }
+
+/// Every dialog stays in the window, no wider than it asks for once it is laid out, and ends in
+/// its buttons: at the right of its foot, the one that accepts last.
+#[test]
+fn dialogs_stay_in_the_window_and_end_in_their_buttons() {
+    /// The command, the width it asks for inside its margins and its last button.
+    const DIALOGS: &[(&str, f32, &str)] = &[
+        ("sequence.addTracks", 320.0, "addTracks.ok"),
+        ("sequence.deleteTracks", 340.0, "deleteTracks.ok"),
+        ("sequence.settings", 620.0, "sequenceSettings.ok"),
+        ("sequence.normalizeMixTrack", 420.0, "normalizeMix.ok"),
+        ("help.systemCompatibilityReport", 420.0, "systemReport.ok"),
+        ("file.projectSettings.general", 420.0, "projectSettings.ok"),
+        ("edit.find", 420.0, "find.ok"),
+        ("projectPanel.metadataDisplay", 480.0, "projectDialog.ok"),
+        ("window.workspace.edit", 390.0, "workspaces.edit.close"),
+        ("mixer.showHideTracks", 340.0, "mixer.showHide.ok"),
+        ("voiceover.settingsDialog", 340.0, "voiceover.ok"),
+        ("file.exportFrame", 412.0, "exportFrame.export"),
+    ];
+    /// Its margins and its border.
+    const EDGES: f32 = 34.0;
+    let mut wrong = Vec::new();
+    for &(command, width, last) in DIALOGS {
+        let mut d = Driver::new(demo());
+        d.menu(command);
+        d.frames(6);
+        let button = d.rect(last);
+        let ctx = &d.harness.ctx;
+        let Some(dialog) = ctx.layer_id_at(button.center()).and_then(|layer| ctx.memory(|m| m.area_rect(layer.id))) else {
+            wrong.push(format!("{command}: no dialog around {button:?}"));
+            continue;
+        };
+        if !d.harness.ctx.content_rect().contains_rect(dialog) {
+            wrong.push(format!("{command}: {dialog:?} goes out of the window"));
+        }
+        if (dialog.width() - EDGES - width).abs() > 1.5 {
+            wrong.push(format!("{command}: {} wide, not {width}", dialog.width() - EDGES));
+        }
+        if (dialog.max - egui::vec2(16.0, 16.0) - button.max).length() > 2.5 {
+            wrong.push(format!("{command}: its last button ends at {:?} in {dialog:?}", button.max));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

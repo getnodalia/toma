@@ -2,6 +2,7 @@
 //! command table below (commands that only affect the frontend: tools, playback, zoom, panels).
 //! `invoke` is the single entry point used by menus, shortcuts and the control channel.
 
+use crate::own::Controls as _;
 use serde_json::{Value, json};
 
 use crate::TomaApp;
@@ -1301,10 +1302,10 @@ pub fn menu_bar(app: &mut TomaApp, ui: &mut egui::Ui) {
         let mut titles = Vec::with_capacity(MENUS.len());
         for top in MENUS {
             let mine: Vec<&MenuItem> = items.iter().filter(|i| i.path.first().map(String::as_str) == Some(top)).collect();
-            let r = ui.menu_button(app.ui.language.tr(top), |ui| {
+            let r = ui.menu(app.ui.language.tr(top), |ui| {
                 ui.set_min_width(260.0);
                 if mine.is_empty() {
-                    ui.add_enabled(false, egui::Button::new(tl!("(empty)")));
+                    ui.add_enabled(false, crate::own::Button::new(tl!("(empty)")));
                 }
                 menu_level(ui, &mine, 1, &mut clicked, &mut app.auto, &labels);
             });
@@ -1327,10 +1328,10 @@ pub fn menu_column(app: &mut TomaApp, ui: &mut egui::Ui) {
     let mut clicked: Option<String> = None;
     for top in MENUS {
         let mine: Vec<&MenuItem> = items.iter().filter(|i| i.path.first().map(String::as_str) == Some(top)).collect();
-        let r = ui.menu_button(app.ui.language.tr(top), |ui| {
+        let r = ui.menu(app.ui.language.tr(top), |ui| {
             ui.set_min_width(260.0);
             if mine.is_empty() {
-                ui.add_enabled(false, egui::Button::new(tl!("(empty)")));
+                ui.add_enabled(false, crate::own::Button::new(tl!("(empty)")));
             }
             menu_level(ui, &mine, 1, &mut clicked, &mut app.auto, &labels);
         });
@@ -1376,7 +1377,7 @@ fn menu_level(
             subs.push(sub);
             let inner: Vec<&MenuItem> = items.iter().copied().filter(|x| x.path.get(depth).map(String::as_str) == Some(sub)).collect();
             let language = ui.ctx().data(|d| d.get_temp::<crate::i18n::Language>(egui::Id::unique("interface-language"))).unwrap_or_default();
-            ui.menu_button(language.tr(sub), |ui| {
+            ui.menu(language.tr(sub), |ui| {
                 ui.set_min_width(220.0);
                 menu_level(ui, &inner, depth + 1, clicked, auto, labels);
             });
@@ -1417,7 +1418,7 @@ pub fn label_choice(
 ) -> egui::Response {
     let name = labels.name(l);
     let text = crate::i18n::t(&name);
-    let r = ui.button(format!("{GUTTER}{text}"));
+    let r = ui.press(format!("{GUTTER}{text}"));
     auto.add(&format!("{prefix}.{}", l.name()), r.rect, text);
     paint_swatch(ui, r.rect, label_color(labels, l));
     r
@@ -1464,7 +1465,7 @@ fn menu_entry(ui: &mut egui::Ui, it: &MenuItem, auto: &mut crate::automation::Re
     // Checkmarks and label swatches each occupy the same left gutter.
     let swatch = label_menu_swatch(&it.id, labels);
     let label = if it.checked.is_some() || swatch.is_some() { format!("{GUTTER}{}", it.label) } else { it.label.clone() };
-    let mut b = egui::Button::new(label);
+    let mut b = crate::own::Button::new(label);
     if let Some(s) = &it.shortcut {
         b = b.shortcut_text(shortcut_text(s));
     }
@@ -1488,7 +1489,7 @@ fn menu_entry(ui: &mut egui::Ui, it: &MenuItem, auto: &mut crate::automation::Re
 /// reported to accessibility as a plain button; `Some` is a checkable row, reported with its state
 /// and showing the checkmark when true.
 pub fn checked_entry(ui: &mut egui::Ui, label: &str, enabled: bool, checked: Option<bool>) -> egui::Response {
-    let r = ui.add_enabled(enabled, egui::Button::new(format!("{GUTTER}{label}")));
+    let r = ui.add_enabled(enabled, crate::own::Button::new(format!("{GUTTER}{label}")));
     r.widget_info(|| match checked {
         Some(checked) => egui::WidgetInfo::selected(egui::Role::Button, enabled, checked, label),
         None => egui::WidgetInfo::labeled(egui::Role::Button, enabled, label),

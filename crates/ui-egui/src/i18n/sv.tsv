@@ -245,6 +245,8 @@
 	Plugins…	Plugins…
 	Polygon	Polygon
 	Preferences	Inställningar
+	Preferences…	Inställningar…
+	Quit	Avsluta
 	Previous in Sequence	Föregående i sekvens
 	Previous in Track	Föregående i spår
 	Program	Program
@@ -537,6 +539,10 @@
 	Mute	Tysta
 	Send {n} Level	Nivå för send {n}
 	Show Keyframes	Visa nyckelbildrutor
+	Lock Track	Lås spår
+	Sync Lock	Synkroniseringslås
+	Show Track	Visa spår
+	Show Layer	Visa lager
 	Clip Keyframes	Klippnyckelbildrutor
 	Track Keyframes	Spårnyckelbildrutor
 	Delete	Radera
@@ -979,7 +985,6 @@
 	Remove Media Cache Files	Ta bort mediecachefiler
 	Deleted {n} file(s), {size}.	Raderade {n} fil(er), {size}.
 	Reset…	Återställ…
-	Source · {name}	Källa · {name}
 	Reset Effect	Återställ effekt
 	Reset Parameter	Återställ parameter
 	Save Preset…	Spara förinställning…
@@ -1102,7 +1107,9 @@
 	Show All	Visa alla
 	Post-Fader	Efter fader
 	Remove Effect	Ta bort effekt
-	Fill the slots above first	Fyll platserna ovanför först
+	Sends	Sends
+	Add Effect	Lägg till effekt
+	Add Send	Lägg till send
 	pre 	före 
 	Pre-Fader	Före fader
 	Mute Send	Tysta send
@@ -3891,3 +3898,62 @@
 	Color Wheels	Färghjul
 	Original	Original
 	What is this clip?	Vad är det här för klipp?
+	All Supported Files	Alla filer som stöds
+	Video Files	Videofiler
+	Audio Files	Ljudfiler
+	Still Images	Stillbilder
+	Projects and Interchange	Projekt och utbytesfiler
+	Caption	Undertext
+	Move Up	Upp
+	Move Down	Ned
+	Retry	Försök igen
+	Undock Panel Group	Lossa panelgrupp
+	Close Panel Group	Stäng panelgrupp
+	Refreshed {n} media item(s) changed on disk	Uppdaterade medieobjekt som ändrats på disken: {n}
+	Source audio stopped responding: playing without sound	Källjudet svarar inte: spelar upp utan ljud
+	Source audio failed: {e}	Källjudet misslyckades: {e}
+	no clips selected	Inga klipp valda
+	select a clip	Välj ett klipp
+	select a clip with audio	Välj ett klipp med ljud
+	select clips in the Project panel	Välj klipp i projektpanelen
+	select a clip in the Project panel	Välj ett klipp i projektpanelen
+	no clip in the Source monitor	Inget klipp i källmonitorn
+	no multi-camera clip at the playhead	Inget flerkameraklipp vid spelmarkören
+	nothing selected	Inget valt
+	nothing to undo	Inget att ångra
+	nothing to redo	Inget att göra om
+	clipboard is empty	Urklipp är tomt
+	mark an In and an Out point first	Markera först en in-punkt och en ut-punkt
+	mark an In or Out point first	Markera först en in- eller ut-punkt
+	no edit points selected	Inga redigeringspunkter valda
+	there are no guides to save	Inga stödlinjer att spara
+	the sequence is empty	Sekvensen är tom
+	no active sequence	Ingen aktiv sekvens
+	no clip at the playhead	Inget klipp vid spelmarkören
+	no matches	Inga träffar
+	there are no captions	Det finns inga undertexter
+	the sequence has no caption track	Sekvensen har inget undertextspår
+	select a graphic clip	Välj ett grafikklipp
+	no targeted tracks	Inga målspår
+	copy a clip first	Kopiera ett klipp först
+	select an offline clip	Välj ett offlineklipp
+	there are no through edits to join	Inga genomgående snitt att sammanfoga
+	select clips in the Project panel or the Timeline	Välj klipp i projektpanelen eller på tidslinjen
+	no clip under the playhead	Inget klipp under spelmarkören
+	a preset needs a name	Förinställningen måste ha ett namn
+	the project has not been saved yet	Projektet har inte sparats än
+	the clip's media is offline	Klippets media är offline
+	no tracks to delete	Inga spår att ta bort
+	there are no render files	Det finns inga renderingsfiler
+	select clips or edit points	Välj klipp eller redigeringspunkter
+	no transition could be applied to the selection	Ingen övergång kunde användas på markeringen
+	the history is empty	Historiken är tom
+	the frame is still loading; export it again in a moment	Bildrutan läses fortfarande in; exportera den igen om en stund
+	save the project first: extracted audio is written next to it	Spara projektet först: extraherat ljud skrivs bredvid det
+	cancelled	Avbrutet
+	select a clip with a media file	Välj ett klipp med en mediefil
+	select a nested sequence clip	Välj ett klipp med kapslad sekvens
+	use Find… first	Använd Sök… först
+	Operating system	Operativsystem
+	GPU acceleration	GPU-acceleration
+	{n} hardware threads	{n} maskinvarutrådar

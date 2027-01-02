@@ -389,6 +389,27 @@ fn saved_projects_are_listed_in_home_and_open_recent() {
 }
 
 #[test]
+fn home_holds_every_recent_project_that_is_kept() {
+    let dir = std::env::temp_dir().join(format!("fc-ui-home-all-recents-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut d = Driver::new();
+    // Wide enough that the tray shows ten cards without scrolling.
+    d.harness.set_size(egui::vec2(5000.0, 980.0));
+    d.harness.state_mut().session.prefs.general.recent_projects.clear();
+    for i in (1..=10).rev() {
+        // A card whose file is gone can't be clicked, so the files have to be there.
+        let path = dir.join(format!("cut {i}.tom"));
+        std::fs::write(&path, b"").unwrap();
+        d.harness.state_mut().session.prefs.note_recent(&path.to_string_lossy());
+    }
+    d.click("header.home");
+    d.frames(10);
+    let rows = d.ok("ui.elements", json!({"prefix": "import.recent."}));
+    assert_eq!(rows.as_array().unwrap().len(), 10, "{rows}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn saving_the_project_says_where_in_the_status_bar() {
     let dir = std::env::temp_dir().join(format!("fc-ui-saved-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();

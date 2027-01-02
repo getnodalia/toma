@@ -1,4 +1,5 @@
 //! A separate project palette manager, shared by marker and clip menus.
+use crate::own::Controls as _;
 use crate::{
     TomaApp,
     widgets::color_picker::{self, ColorDraft},
@@ -31,16 +32,19 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         return;
     }
     let mut close = false;
-    let modal = egui::Modal::new(egui::Id::unique("palette-manager")).show(ctx, |ui| {
-        ui.set_width(360.0);
-        ui.heading(if draft.editing { if draft.old.is_some() { tl!("Edit Custom Color") } else { tl!("Add Custom Color") } } else { tl!("Project Colors") });
+    let title = match (draft.editing, draft.old) {
+        (true, Some(_)) => tl!("Edit Custom Color"),
+        (true, None) => tl!("Add Custom Color"),
+        (false, _) => tl!("Project Colors"),
+    };
+    let shown = crate::own::Dialog::new(egui::Id::unique("palette-manager"), title).width(360.0).over().open(ctx, app.tokens, |ui| {
         if draft.editing {
             ui.label(tl!("Name"));
-            let r = ui.text_edit_singleline(&mut draft.name);
+            let r = ui.add(crate::widgets::text_line(&mut draft.name));
             app.auto.add_response("palette.name", &r, tl!("Name"));
             color_picker::show(ui, &mut app.auto, &mut app.hooks, "paletteColor", &mut draft.color);
             ui.horizontal(|ui| {
-                let r = ui.add_enabled(draft.color.value().is_some(), egui::Button::new(tl!("Save")));
+                let r = ui.add_enabled(draft.color.value().is_some(), crate::own::Button::new(tl!("Save")));
                 app.auto.add_response("palette.save", &r, tl!("Save color"));
                 if r.clicked()
                     && let Some(color) = draft.color.value()
@@ -59,7 +63,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                         Err(e) => draft.error = e.to_string(),
                     }
                 }
-                let r = ui.button(tl!("Cancel"));
+                let r = ui.press(tl!("Cancel"));
                 app.auto.add_response("palette.cancelEdit", &r, tl!("Cancel"));
                 if r.clicked() {
                     draft.editing = false;
@@ -69,7 +73,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
         } else {
             let colors = app.session.project.custom_colors.clone();
-            egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+            crate::own::Area::vertical().max_height(300.0).show(ui, |ui| {
                 if colors.is_empty() {
                     ui.label(tl!("No saved colors"));
                 }
@@ -78,7 +82,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                         let r = super::marker_properties::swatch(ui, color.0, false);
                         app.auto.add_response(&format!("palette.swatch.{}", color.hex()), &r, &color.hex());
                         ui.label(super::custom_colors::name(app, color));
-                        let edit = ui.button(tl!("Edit"));
+                        let edit = ui.press(tl!("Edit"));
                         app.auto.add_response(&format!("palette.edit.{}", color.hex()), &edit, tl!("Edit color"));
                         if edit.clicked() || r.clicked() {
                             draft.old = Some(color);
@@ -87,7 +91,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                             draft.editing = true;
                             draft.error.clear();
                         }
-                        let r = ui.button(tl!("Remove"));
+                        let r = ui.press(tl!("Remove"));
                         app.auto.add_response(&format!("palette.remove.{}", color.hex()), &r, tl!("Remove saved color"));
                         if r.clicked()
                             && let Err(e) = app.session.execute("colors.removeCustom", json!({"color":color}))
@@ -99,7 +103,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
             ui.small(tl!("Editing or removing a swatch leaves assigned colors unchanged."));
             ui.horizontal(|ui| {
-                let r = ui.button("+");
+                let r = ui.press("+");
                 app.auto.add_response("palette.add", &r, tl!("Add custom color"));
                 if r.clicked() {
                     draft.editing = true;
@@ -108,17 +112,17 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     draft.color = ColorDraft::new([128, 128, 128]);
                     draft.error.clear();
                 }
-                let r = ui.button(tl!("Done"));
+                let r = ui.press(tl!("Done"));
                 app.auto.add_response("palette.close", &r, tl!("Done"));
                 close = r.clicked();
             });
         }
         if !draft.error.is_empty() {
-            ui.colored_label(ui.visuals().error_fg_color, &draft.error);
+            crate::widgets::dialog_error(ui, &draft.error);
         }
     });
-    app.auto.add_response("palette.dialog", &modal.response, tl!("Project Colors"));
-    if !close && !modal.should_close() {
+    app.auto.add("palette.dialog", shown.rect, tl!("Project Colors"));
+    if !close && !shown.closed {
         app.ui.palette_manager = Some(draft);
     }
 }

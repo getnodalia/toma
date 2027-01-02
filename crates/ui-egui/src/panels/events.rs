@@ -5,12 +5,21 @@
 //! `events.clearAll`, `events.row.<id>`, `events.details`; Progress — `progress.job.<id>`,
 //! `progress.cancel.<id>`, `progress.showFinished`. State: `ui.panels.events` / `ui.panels.progress`.
 
+use crate::own::Controls as _;
+use crate::own::Drawn as _;
 use egui::{Align2, Color32, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::json;
 use toma_engine::panels::{Level, LogEntry};
 
 use crate::TomaApp;
+use crate::icons::Icon;
+use crate::own::Spot;
 use crate::theme::Tokens;
+
+const ROW_H: f32 = 28.0;
+const CARD_RADIUS: f32 = 10.0;
+/// From the edge of a job to what it says.
+const JOB_PAD: f32 = 12.0;
 
 fn level_color(l: Level) -> Color32 {
     match l {
@@ -67,16 +76,15 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             Level::Warning => tl!("Warnings and Errors"),
             Level::Error => tl!("Errors Only"),
         };
-        let r =
-            nodalia_ui::ComboBox::from_id_salt("events-filter").icon(crate::widgets::combo_chevron).selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
-                for l in [Level::Info, Level::Warning, Level::Error] {
-                    let r = ui.selectable_label(min == l, label(l));
-                    elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
-                    if r.clicked() {
-                        level = Some(l);
-                    }
+        let r = crate::own::Combo::new("events-filter").selected_text(label(min)).width(150.0).show_ui(ui, |ui| {
+            for l in [Level::Info, Level::Warning, Level::Error] {
+                let r = ui.choice(min == l, label(l));
+                elems.push((format!("events.filter.{}", l.label().to_ascii_lowercase()), r.rect, label(l).into()));
+                if r.clicked() {
+                    level = Some(l);
                 }
-            });
+            }
+        });
         elems.push(("events.filter".into(), r.response.rect, label(min).into()));
         let log = &app.session.log;
         for l in [Level::Error, Level::Warning, Level::Info] {
@@ -84,32 +92,29 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             glyph(ui.painter(), gr.center(), l);
             ui.add(egui::Label::new(RichText::new(log.count(l).to_string()).color(t.text_dim)).extend());
         }
-        let r = ui.button(tl!("Clear All"));
+        let r = ui.press(tl!("Clear All"));
         elems.push(("events.clearAll".into(), r.rect, "Clear All".into()));
         clear = r.clicked();
     });
     ui.add_space(4.0);
     let details_h = if st.selected.is_some() { 70.0 } else { 0.0 };
     let list_h = (ui.available_height() - details_h).max(20.0);
-    egui::ScrollArea::vertical().max_height(list_h).auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().beside().max_height(list_h).auto_shrink([false, false]).show(ui, |ui| {
         if entries.is_empty() {
             ui.label(RichText::new(tl!("No events.")).color(t.text_faint));
         }
-        for (n, e) in entries.iter().enumerate() {
-            let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 22.0), Sense::click());
+        for e in &entries {
+            let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::hover());
             let selected = st.selected == Some(e.id);
-            if selected {
-                ui.painter().rect_filled(r, 0.0, t.row_selected);
-            } else if resp.hovered() {
-                ui.painter().rect_filled(r, 0.0, t.hover);
-            } else if n % 2 == 1 {
-                ui.painter().rect_filled(r, 0.0, t.row_alt);
-            }
-            glyph(ui.painter(), pos2(r.min.x + 10.0, r.center().y), e.level);
+            let fill = if selected { [t.row_selected; 3] } else { [Color32::TRANSPARENT, t.hover, t.hover] };
+            let place = r.shrink2(vec2(0.0, 1.0));
+            let resp = Spot::new(place, egui::Id::unique(("events-row", e.id)), &e.message).quiet().on(selected).ground(fill, t.radius_sm).show(ui);
+            glyph(ui.painter(), pos2(r.min.x + 14.0, r.center().y), e.level);
             let when = ago(e.time_ms);
-            let right = ui.painter().text(pos2(r.max.x - 6.0, r.center().y), Align2::RIGHT_CENTER, &when, Tokens::ui(11.0), t.text_faint);
-            let msg = if e.count > 1 { format!("{}  (×{})", e.message, e.count) } else { e.message.clone() };
-            let clip = Rect::from_min_max(pos2(r.min.x + 22.0, r.min.y), pos2(right.min.x - 8.0, r.max.y));
+            let right = ui.painter().text(pos2(r.max.x - 8.0, r.center().y), Align2::RIGHT_CENTER, &when, Tokens::ui(11.0), t.text_faint);
+            let told = crate::i18n::said(&e.message);
+            let msg = if e.count > 1 { format!("{told}  (×{})", e.count) } else { told };
+            let clip = Rect::from_min_max(pos2(r.min.x + 28.0, r.min.y), pos2(right.min.x - 8.0, r.max.y));
             ui.painter().with_clip_rect(clip).text(pos2(clip.min.x, r.center().y), Align2::LEFT_CENTER, &msg, Tokens::ui(12.0), t.text);
             elems.push((format!("events.row.{}", e.id), r, msg));
             if resp.clicked() {
@@ -120,9 +125,9 @@ pub fn events(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if let Some(sel) = st.selected.and_then(|id| entries.iter().find(|e| e.id == id)) {
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), details_h - 4.0), Sense::hover());
         ui.painter().rect_filled(r, t.radius_sm, t.field_bg);
-        let text = format!("{} · {} · {}\n{}", crate::i18n::t(sel.level.label()), sel.source, ago(sel.time_ms), sel.message);
-        let g = ui.painter().layout(text, Tokens::ui(11.5), t.text, r.width() - 12.0);
-        ui.painter().with_clip_rect(r).galley(r.min + vec2(6.0, 4.0), g, t.text);
+        let text = format!("{} · {} · {}\n{}", crate::i18n::t(sel.level.label()), sel.source, ago(sel.time_ms), crate::i18n::said(&sel.message));
+        let g = ui.painter().layout(text, Tokens::ui(11.5), t.text, r.width() - 20.0);
+        ui.painter().with_clip_rect(r).galley(r.min + vec2(10.0, 8.0), g, t.text);
         elems.push(("events.details".into(), r, sel.message.clone()));
     }
     for (id, r, l) in elems {
@@ -152,12 +157,12 @@ pub fn progress(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let mut elems: Vec<(String, Rect, String)> = Vec::new();
     let mut cancel = None;
     let mut finished = show_finished;
-    let r = ui.checkbox(&mut finished, tl!("Show finished jobs"));
+    let r = ui.check(&mut finished, tl!("Show finished jobs"));
     elems.push(("progress.showFinished".into(), r.rect, "Show finished jobs".into()));
     ui.add_space(4.0);
     let active = jobs.iter().filter(|j| j["finished"] != json!(true)).count();
     let (now, texts) = (app.now(), &mut app.steady_texts);
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().beside().auto_shrink([false, false]).show(ui, |ui| {
         let mut shown = 0;
         for j in &jobs {
             let done = j["finished"] == json!(true);
@@ -168,9 +173,9 @@ pub fn progress(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let id = j["id"].as_u64().unwrap_or(0);
             let label = crate::i18n::t(j["label"].as_str().unwrap_or("Job"));
             let frac = j["progress"].as_f64().unwrap_or(0.0).clamp(0.0, 1.0) as f32;
-            let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::hover());
-            ui.painter().rect_filled(r.shrink(1.0), 3.0, t.row_alt);
-            ui.painter().text(r.min + vec2(8.0, 6.0), Align2::LEFT_TOP, label, Tokens::semibold(12.0), t.text);
+            let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 56.0), Sense::hover());
+            ui.painter().rect_filled(r, CARD_RADIUS, t.field_bg);
+            ui.painter().text(r.min + vec2(JOB_PAD, 8.0), Align2::LEFT_TOP, label, Tokens::semibold(12.0), t.text);
             let err = j["result"]["error"].as_str();
             let status = match (done, err) {
                 (true, Some(e)) if e.to_ascii_lowercase().contains("cancel") => tl!("Cancelled").to_string(),
@@ -183,30 +188,25 @@ pub fn progress(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                     if s.is_empty() { format!("{:.0} %  ({n}){left}", frac * 100.0) } else { format!("{:.0} %  {s}{left}", frac * 100.0) }
                 }),
             };
-            let bar = Rect::from_min_max(pos2(r.min.x + 8.0, r.min.y + 24.0), pos2(r.max.x - 36.0, r.min.y + 30.0));
-            ui.painter().rect_filled(bar, t.radius_sm, t.field_bg);
+            let bar = Rect::from_min_max(pos2(r.min.x + JOB_PAD, r.min.y + 28.0), pos2(r.max.x - 38.0, r.min.y + 34.0));
             let fill = if err.is_some() && done { t.danger } else { t.accent };
             let f = if done && err.is_none() { 1.0 } else { frac };
-            ui.painter().rect_filled(Rect::from_min_max(bar.min, pos2(bar.min.x + bar.width() * f, bar.max.y)), 3.0, fill);
+            crate::own::paint_progress(ui.painter(), bar, f, [t.pressed, fill]);
             let col = if err.is_some() { t.danger } else { t.text_dim };
             if done {
-                ui.painter().text(pos2(r.min.x + 8.0, r.max.y - 4.0), Align2::LEFT_BOTTOM, &status, Tokens::ui(10.5), col);
+                ui.painter().text(pos2(r.min.x + JOB_PAD, r.max.y - 6.0), Align2::LEFT_BOTTOM, &status, Tokens::ui(10.5), col);
             } else {
                 // once a second, with digits of one width, so the counts and the time left don't shuffle the line
                 let (pieces, _) = crate::widgets::tabular_text(ui.painter(), &status, &Tokens::ui(10.5), col);
                 let h = pieces.iter().map(|(_, g)| g.size().y).fold(0.0, f32::max);
-                crate::widgets::paint_tabular(ui.painter(), pos2(r.min.x + 8.0, r.max.y - 4.0 - h / 2.0), pieces, col);
+                crate::widgets::paint_tabular(ui.painter(), pos2(r.min.x + JOB_PAD, r.max.y - 6.0 - h / 2.0), pieces, col);
             }
             elems.push((format!("progress.job.{id}"), r, format!("{label}: {status}")));
             if !done {
-                let cr = Rect::from_center_size(pos2(r.max.x - 18.0, bar.center().y), vec2(20.0, 20.0));
-                let resp = ui.interact(cr, egui::Id::unique(("progress-cancel", id)), Sense::click());
-                let col = if resp.hovered() { t.danger } else { t.icon };
-                let s = Stroke::new(1.5, col);
-                ui.painter().line_segment([cr.center() + vec2(-5.0, -5.0), cr.center() + vec2(5.0, 5.0)], s);
-                ui.painter().line_segment([cr.center() + vec2(5.0, -5.0), cr.center() + vec2(-5.0, 5.0)], s);
+                let cr = Rect::from_center_size(pos2(r.max.x - 18.0, bar.center().y), vec2(22.0, 22.0));
+                let resp = Spot::new(cr, egui::Id::unique(("progress-cancel", id)), tl!("Cancel")).small_icon(ui, Icon::Close, t.icon, &t);
                 elems.push((format!("progress.cancel.{id}"), cr, format!("Cancel {label}")));
-                if resp.on_hover_text(tl!("Cancel")).clicked() {
+                if resp.clicked() {
                     cancel = Some(id);
                 }
             }

@@ -3,6 +3,7 @@ use super::{
     Align2, Color32, Drag, EDGE_PX, Icon, ItemId, Rect, Sense, Sequence, Stroke, ThumbnailMode, Tick, TimeRange, Tokens, TomaApp, Value, format_time, icons,
     json, marker_range_rect, marker_rect, pos2, vec2, work_area_rect,
 };
+use crate::own::Controls as _;
 use crate::panels::timeline_hit::marker_end_rect;
 
 /// The Ruler's two strides, in frames: `(tick, label)`.
@@ -247,47 +248,47 @@ fn draw_markers(app: &mut TomaApp, ui: &egui::Ui, clip: &egui::Painter, layout: 
 /// The Timeline Display Settings popup from the ruler toolbar: thumbnails, waveforms, edit
 /// markers and the track-height presets.
 fn timeline_settings(app: &mut TomaApp, ui: &mut egui::Ui) {
-    let c = ui.checkbox(&mut app.ui.timeline.show_thumbnails, tl!("Show Video Thumbnails"));
+    let c = ui.check(&mut app.ui.timeline.show_thumbnails, tl!("Show Video Thumbnails"));
     app.auto.add("timeline.settings.showThumbnails", c.rect, "Show Video Thumbnails");
     let on = app.ui.timeline.show_thumbnails;
     ui.indent("timeline.settings.thumbnails", |ui| {
         for (mode, label) in
             [(ThumbnailMode::Head, tl!("Head")), (ThumbnailMode::HeadAndTail, tl!("Head and Tail")), (ThumbnailMode::Continuous, tl!("Continuous"))]
         {
-            let r = ui.add_enabled(on, egui::RadioButton::new(app.ui.timeline.thumbnail_mode == mode, label));
+            let r = ui.add_enabled(on, crate::own::Radio::new(app.ui.timeline.thumbnail_mode == mode, label));
             app.auto.add(&format!("timeline.settings.thumbnails.{}", mode.name()), r.rect, label);
             if r.clicked() {
                 app.ui.timeline.thumbnail_mode = mode;
             }
         }
     });
-    ui.checkbox(&mut app.ui.timeline.show_waveforms, tl!("Show Audio Waveform"));
-    let c = ui.checkbox(&mut app.ui.timeline.show_video_names, tl!("Show Video Names"));
+    ui.check(&mut app.ui.timeline.show_waveforms, tl!("Show Audio Waveform"));
+    let c = ui.check(&mut app.ui.timeline.show_video_names, tl!("Show Video Names"));
     app.auto.add("timeline.settings.showVideoNames", c.rect, "Show Video Names");
-    let c = ui.checkbox(&mut app.ui.timeline.show_audio_names, tl!("Show Audio Names"));
+    let c = ui.check(&mut app.ui.timeline.show_audio_names, tl!("Show Audio Names"));
     app.auto.add("timeline.settings.showAudioNames", c.rect, "Show Audio Names");
-    let c = ui.checkbox(&mut app.ui.timeline.show_master, tl!("Mix"));
+    let c = ui.check(&mut app.ui.timeline.show_master, tl!("Mix"));
     app.auto.add("timeline.settings.showMix", c.rect, "Mix");
     ui.separator();
     let mut te = app.session.state.show_through_edits;
-    let c = ui.checkbox(&mut te, tl!("Show Through Edits"));
+    let c = ui.check(&mut te, tl!("Show Through Edits"));
     app.auto.add("timeline.settings.showThroughEdits", c.rect, "Show Through Edits");
     if c.changed() {
         let _ = app.session.execute("sequence.showThroughEdits", json!({"on": te}));
     }
     let mut df = app.session.state.show_duplicate_frame_markers;
-    let c = ui.checkbox(&mut df, tl!("Show Duplicate Frame Markers"));
+    let c = ui.check(&mut df, tl!("Show Duplicate Frame Markers"));
     app.auto.add("timeline.settings.showDuplicateFrameMarkers", c.rect, "Show Duplicate Frame Markers");
     if c.changed() {
         let _ = app.session.execute("sequence.showDuplicateFrameMarkers", json!({"on": df}));
     }
     ui.separator();
-    if ui.button(tl!("Expand All Tracks")).clicked() {
+    if ui.press(tl!("Expand All Tracks")).clicked() {
         app.ui.timeline.video_track_h = 64.0;
         app.ui.timeline.audio_track_h = 64.0;
         ui.close();
     }
-    if ui.button(tl!("Minimize All Tracks")).clicked() {
+    if ui.press(tl!("Minimize All Tracks")).clicked() {
         app.ui.timeline.video_track_h = 26.0;
         app.ui.timeline.audio_track_h = 26.0;
         ui.close();

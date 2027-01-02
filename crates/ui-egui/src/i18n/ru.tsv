@@ -233,6 +233,8 @@
 	Plugins…	Плагины…
 	Polygon	Многоугольник
 	Preferences	Настройки
+	Preferences…	Настройки…
+	Quit	Выход
 	Previous in Sequence	Предыдущий в последовательности
 	Previous in Track	Предыдущий на дорожке
 	Program	Программа
@@ -527,6 +529,10 @@
 	Mute	Без звука
 	Send {n} Level	Уровень посыла {n}
 	Show Keyframes	Показать ключевые кадры
+	Lock Track	Заблокировать дорожку
+	Sync Lock	Блокировка синхронизации
+	Show Track	Показать дорожку
+	Show Layer	Показать слой
 	Clip Keyframes	Ключевые кадры клипа
 	Track Keyframes	Ключевые кадры дорожки
 	Delete	Удалить
@@ -969,7 +975,6 @@
 	Remove Media Cache Files	Удалить файлы кеша медиафайлов
 	Deleted {n} file(s), {size}.	Удалено файлов: {n}, {size}.
 	Reset…	Сбросить…
-	Source · {name}	Источник · {name}
 	Reset Effect	Сбросить эффект
 	Reset Parameter	Сбросить параметр
 	Save Preset…	Сохранить пресет…
@@ -1092,7 +1097,9 @@
 	Show All	Показать всё
 	Post-Fader	После фейдера
 	Remove Effect	Удалить эффект
-	Fill the slots above first	Сначала заполните ячейки выше
+	Sends	Посылы
+	Add Effect	Добавить эффект
+	Add Send	Добавить посыл
 	pre 	до 
 	Pre-Fader	До фейдера
 	Mute Send	Заглушить посыл
@@ -3880,3 +3887,62 @@
 	Color Wheels	Цветовые круги
 	Original	Оригинал
 	What is this clip?	Что это за клип?
+	All Supported Files	Все поддерживаемые файлы
+	Video Files	Видеофайлы
+	Audio Files	Аудиофайлы
+	Still Images	Неподвижные изображения
+	Projects and Interchange	Проекты и файлы обмена
+	Caption	Субтитр
+	Move Up	Вверх
+	Move Down	Вниз
+	Retry	Повторить
+	Undock Panel Group	Отстыковать группу панелей
+	Close Panel Group	Закрыть группу панелей
+	Refreshed {n} media item(s) changed on disk	Обновлённые медиаэлементы, изменённые на диске: {n}
+	Source audio stopped responding: playing without sound	Звук источника не отвечает: воспроизведение без звука
+	Source audio failed: {e}	Ошибка звука источника: {e}
+	no clips selected	Клипы не выбраны
+	select a clip	Выберите клип
+	select a clip with audio	Выберите клип со звуком
+	select clips in the Project panel	Выберите клипы на панели «Проект»
+	select a clip in the Project panel	Выберите клип на панели «Проект»
+	no clip in the Source monitor	В мониторе источника нет клипа
+	no multi-camera clip at the playhead	В позиции курсора воспроизведения нет мультикамерного клипа
+	nothing selected	Ничего не выбрано
+	nothing to undo	Нечего отменять
+	nothing to redo	Нечего повторять
+	clipboard is empty	Буфер обмена пуст
+	mark an In and an Out point first	Сначала отметьте точки входа и выхода
+	mark an In or Out point first	Сначала отметьте точку входа или выхода
+	no edit points selected	Точки монтажа не выбраны
+	there are no guides to save	Нет направляющих для сохранения
+	the sequence is empty	Последовательность пуста
+	no active sequence	Нет активной последовательности
+	no clip at the playhead	В позиции курсора воспроизведения нет клипа
+	no matches	Нет совпадений
+	there are no captions	Субтитров нет
+	the sequence has no caption track	В последовательности нет дорожки субтитров
+	select a graphic clip	Выберите графический клип
+	no targeted tracks	Нет целевых дорожек
+	copy a clip first	Сначала скопируйте клип
+	select an offline clip	Выберите офлайн-клип
+	there are no through edits to join	Нет сквозных склеек для объединения
+	select clips in the Project panel or the Timeline	Выберите клипы на панели «Проект» или на таймлайне
+	no clip under the playhead	Под курсором воспроизведения нет клипа
+	a preset needs a name	Укажите имя набора настроек
+	the project has not been saved yet	Проект ещё не сохранён
+	the clip's media is offline	Медиафайл клипа недоступен
+	no tracks to delete	Нет дорожек для удаления
+	there are no render files	Файлов рендеринга нет
+	select clips or edit points	Выберите клипы или точки монтажа
+	no transition could be applied to the selection	К выделению не удалось применить ни один переход
+	the history is empty	История пуста
+	the frame is still loading; export it again in a moment	Кадр ещё загружается; экспортируйте его снова чуть позже
+	save the project first: extracted audio is written next to it	Сначала сохраните проект: извлечённый звук записывается рядом с ним
+	cancelled	Отменено
+	select a clip with a media file	Выберите клип с медиафайлом
+	select a nested sequence clip	Выберите клип вложенной последовательности
+	use Find… first	Сначала воспользуйтесь командой «Найти…»
+	Operating system	Операционная система
+	GPU acceleration	Ускорение на GPU
+	{n} hardware threads	Аппаратные потоки: {n}

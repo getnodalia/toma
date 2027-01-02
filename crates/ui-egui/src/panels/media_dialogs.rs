@@ -14,6 +14,7 @@
 //!   `pm.handles`, `pm.includeProxies`, `pm.includePreviews`, `pm.destination`, `pm.browse`,
 //!   `pm.calculate`, `pm.sizes`, `pm.ok`, `pm.cancel`.
 
+use crate::own::Controls as _;
 use egui::{Color32, RichText};
 use serde_json::{Value, json};
 
@@ -162,152 +163,139 @@ fn link_media(app: &mut TomaApp, ctx: &egui::Context) {
     let preview = sel_path.as_deref().and_then(|p| preview_texture(app, ctx, p));
     let rows_max_h = (ctx.content_rect().height() * 0.3).clamp(90.0, 320.0);
     let width = (ctx.content_rect().width() - 40.0).clamp(1.0, 760.0);
-    egui::Window::new(tl!("Link Media"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Link Media"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(width)
-        .max_width(width)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Link Media")) {
-                keep = false;
-            }
-            egui::ScrollArea::vertical().id_salt("link-media-body-scroll").max_height((ctx.content_rect().height() - 140.0).max(1.0)).show(ui, |ui| {
-                ui.label(tlf!("{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.", n = rows.len()));
-                ui.add_space(6.0);
-                egui::ScrollArea::both().id_salt("link-media-rows-scroll").max_height(rows_max_h).auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("link-media-rows").num_columns(4).striped(true).spacing([14.0, 4.0]).show(ui, |ui| {
-                        for h in [tl!("Clip Name"), tl!("File Name"), tl!("File Path"), tl!("Status")] {
-                            ui.label(RichText::new(h).strong());
+    let closed = crate::own::Dialog::new(egui::Id::unique("Link Media"), tl!("Link Media")).width(width).show(ctx, app.tokens, |ui| {
+        crate::own::Area::vertical().id_salt("link-media-body-scroll").max_height((ctx.content_rect().height() - 140.0).max(1.0)).show(ui, |ui| {
+            ui.label(tlf!("{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.", n = rows.len()));
+            ui.add_space(6.0);
+            crate::own::Area::both().id_salt("link-media-rows-scroll").max_height(rows_max_h).auto_shrink([false, true]).show(ui, |ui| {
+                egui::Grid::new("link-media-rows").num_columns(4).spacing([14.0, 4.0]).show(ui, |ui| {
+                    for h in [tl!("Clip Name"), tl!("File Name"), tl!("File Path"), tl!("Status")] {
+                        ui.label(RichText::new(h).strong());
+                    }
+                    ui.end_row();
+                    for (k, (_, name, fname, path, status)) in rows.iter().enumerate() {
+                        let r = ui.choice(d.row == k, name);
+                        push(&mut elems, format!("linkMedia.row.{k}"), &r, name.clone());
+                        if r.clicked() && d.row != k {
+                            d.row = k;
+                            d.candidates.clear();
+                            d.candidate = None;
                         }
+                        ui.label(fname);
+                        ui.label(RichText::new(path).small());
+                        ui.label(RichText::new(*status).color(Color32::from_rgb(0xe0, 0x5a, 0x5a)));
                         ui.end_row();
-                        for (k, (_, name, fname, path, status)) in rows.iter().enumerate() {
-                            let r = ui.selectable_label(d.row == k, name);
-                            push(&mut elems, format!("linkMedia.row.{k}"), &r, name.clone());
-                            if r.clicked() && d.row != k {
-                                d.row = k;
-                                d.candidates.clear();
-                                d.candidate = None;
-                            }
-                            ui.label(fname);
-                            ui.label(RichText::new(path).small());
-                            ui.label(RichText::new(*status).color(Color32::from_rgb(0xe0, 0x5a, 0x5a)));
-                            ui.end_row();
-                        }
-                    });
-                });
-                ui.separator();
-                ui.horizontal_wrapped(|ui| {
-                    ui.label(tl!("Match file properties:"));
-                    for (id, label, v) in [
-                        ("fileName", tl!("File Name"), &mut d.file_name),
-                        ("extension", tl!("File Extension"), &mut d.extension),
-                        ("clipId", tl!("Clip ID (fingerprint)"), &mut d.clip_id),
-                        ("duration", tl!("Duration"), &mut d.duration),
-                        ("mediaStart", tl!("Media Start"), &mut d.media_start),
-                        ("metadata", tl!("Frame Size / Rate"), &mut d.metadata),
-                    ] {
-                        let r = ui.checkbox(v, label);
-                        push(&mut elems, format!("linkMedia.match.{id}"), &r, label);
                     }
                 });
-                ui.horizontal_wrapped(|ui| {
-                    let r = ui.checkbox(&mut d.align_timecode, tl!("Align Timecode"));
-                    push(&mut elems, "linkMedia.alignTimecode", &r, "Align Timecode");
-                    let r = ui.checkbox(&mut d.relink_others, tl!("Relink others automatically"));
-                    push(&mut elems, "linkMedia.relinkOthers", &r, "Relink others automatically");
-                });
-                ui.separator();
-                ui.horizontal_wrapped(|ui| {
-                    ui.label(tl!("Search in:"));
-                    let r = crate::widgets::accessible_name(
-                        ui.add(crate::widgets::text_line(&mut d.folder).desired_width((ui.available_width() * 0.5).min(360.0)).hint_text(tl!("Folder"))),
-                        "Folder",
-                    );
-                    push(&mut elems, "linkMedia.folder", &r, "folder");
-                    let r = ui.button(tl!("Browse…"));
-                    push(&mut elems, "linkMedia.browse", &r, "Browse…");
-                    if r.clicked() {
-                        action = Some("browse");
-                    }
-                    let r = ui.checkbox(&mut d.exact_name, tl!("Exact name matches only"));
-                    push(&mut elems, "linkMedia.exactName", &r, "Exact name matches only");
-                    let r = ui.button(tl!("Search"));
-                    push(&mut elems, "linkMedia.search", &r, "Search");
-                    if r.clicked() {
-                        action = Some("search");
-                    }
-                });
-                ui.horizontal(|ui| {
-                    let candidates_width = (ui.available_width() - 192.0 - ui.spacing().item_spacing.x).max(1.0);
-                    ui.vertical(|ui| {
-                        ui.set_width(candidates_width);
-                        if d.candidates.is_empty() {
-                            ui.label(RichText::new(tl!("No candidates yet — Search a folder or Locate the file.")).weak());
-                        }
-                        egui::ScrollArea::vertical().id_salt("link-media-candidates-scroll").max_height(108.0).auto_shrink([false, true]).show(ui, |ui| {
-                            for (k, (path, ok, idm, problems)) in d.candidates.iter().enumerate() {
-                                let mark = match (ok, idm) {
-                                    (true, Some(true)) => tl!("✔ same file"),
-                                    (true, _) => tl!("✔ matches"),
-                                    (false, Some(false)) => tl!("✖ different file"),
-                                    _ => "✖",
-                                };
-                                let text = format!("{mark}  {path}");
-                                let r = ui.selectable_label(
-                                    d.candidate == Some(k),
-                                    RichText::new(&text).color(if *ok { Color32::LIGHT_GREEN } else { Color32::from_rgb(0xe0, 0x8a, 0x6a) }),
-                                );
-                                let r = if problems.is_empty() { r } else { r.on_hover_text(problems) };
-                                push(&mut elems, format!("linkMedia.candidate.{k}"), &r, text);
-                                if r.clicked() {
-                                    d.candidate = Some(k);
-                                }
-                            }
-                        });
-                    });
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(192.0, 108.0), egui::Sense::hover());
-                    ui.painter().rect_filled(rect, 3.0, Color32::from_rgb(12, 12, 12));
-                    match &preview {
-                        Some(t) => {
-                            let fitted = crate::panels::monitor::fit(rect, t.size()[0] as f32, t.size()[1] as f32);
-                            ui.painter().image(t.id(), fitted, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
-                        }
-                        None => {
-                            ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, tl!("Preview"), crate::theme::Tokens::ui(11.0), Color32::GRAY);
-                        }
-                    }
-                    elems.push(("linkMedia.preview".into(), rect, "preview".into()));
-                });
-                if !d.message.is_empty() {
-                    ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
-                }
             });
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
-                for (id, label) in [("offlineAll", tl!("Offline All")), ("offline", tl!("Offline")), ("cancel", tl!("Cancel")), ("locate", tl!("Locate…"))] {
-                    let r = ui.button(label);
-                    push(&mut elems, format!("linkMedia.{id}"), &r, label);
-                    if r.clicked() {
-                        action = Some(id);
-                    }
-                }
-                let r = ui.add_enabled(d.candidate.is_some(), crate::widgets::primary_button(tl!("Link"), &app.tokens));
-                push(&mut elems, "linkMedia.link", &r, "Link");
-                if r.clicked() {
-                    action = Some("link");
+                ui.label(tl!("Match file properties:"));
+                for (id, label, v) in [
+                    ("fileName", tl!("File Name"), &mut d.file_name),
+                    ("extension", tl!("File Extension"), &mut d.extension),
+                    ("clipId", tl!("Clip ID (fingerprint)"), &mut d.clip_id),
+                    ("duration", tl!("Duration"), &mut d.duration),
+                    ("mediaStart", tl!("Media Start"), &mut d.media_start),
+                    ("metadata", tl!("Frame Size / Rate"), &mut d.metadata),
+                ] {
+                    let r = ui.check(v, label);
+                    push(&mut elems, format!("linkMedia.match.{id}"), &r, label);
                 }
             });
+            ui.horizontal_wrapped(|ui| {
+                let r = ui.check(&mut d.align_timecode, tl!("Align Timecode"));
+                push(&mut elems, "linkMedia.alignTimecode", &r, "Align Timecode");
+                let r = ui.check(&mut d.relink_others, tl!("Relink others automatically"));
+                push(&mut elems, "linkMedia.relinkOthers", &r, "Relink others automatically");
+            });
+            ui.add_space(6.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tl!("Search in:"));
+                let r = crate::widgets::accessible_name(
+                    ui.add(crate::widgets::text_line(&mut d.folder).desired_width((ui.available_width() * 0.5).min(360.0)).hint_text(tl!("Folder"))),
+                    "Folder",
+                );
+                push(&mut elems, "linkMedia.folder", &r, "folder");
+                let r = ui.press(tl!("Browse…"));
+                push(&mut elems, "linkMedia.browse", &r, "Browse…");
+                if r.clicked() {
+                    action = Some("browse");
+                }
+                let r = ui.check(&mut d.exact_name, tl!("Exact name matches only"));
+                push(&mut elems, "linkMedia.exactName", &r, "Exact name matches only");
+                let r = ui.press(tl!("Search"));
+                push(&mut elems, "linkMedia.search", &r, "Search");
+                if r.clicked() {
+                    action = Some("search");
+                }
+            });
+            ui.horizontal(|ui| {
+                let candidates_width = (ui.available_width() - 192.0 - ui.spacing().item_spacing.x).max(1.0);
+                ui.vertical(|ui| {
+                    ui.set_width(candidates_width);
+                    if d.candidates.is_empty() {
+                        ui.label(RichText::new(tl!("No candidates yet — Search a folder or Locate the file.")).weak());
+                    }
+                    crate::own::Area::vertical().id_salt("link-media-candidates-scroll").max_height(108.0).auto_shrink([false, true]).show(ui, |ui| {
+                        for (k, (path, ok, idm, problems)) in d.candidates.iter().enumerate() {
+                            let mark = match (ok, idm) {
+                                (true, Some(true)) => tl!("✔ same file"),
+                                (true, _) => tl!("✔ matches"),
+                                (false, Some(false)) => tl!("✖ different file"),
+                                _ => "✖",
+                            };
+                            let text = format!("{mark}  {path}");
+                            let r = ui.choice(
+                                d.candidate == Some(k),
+                                RichText::new(&text).color(if *ok { Color32::LIGHT_GREEN } else { Color32::from_rgb(0xe0, 0x8a, 0x6a) }),
+                            );
+                            let r = if problems.is_empty() { r } else { r.on_hover_text(problems) };
+                            push(&mut elems, format!("linkMedia.candidate.{k}"), &r, text);
+                            if r.clicked() {
+                                d.candidate = Some(k);
+                            }
+                        }
+                    });
+                });
+                let (rect, _) = ui.allocate_exact_size(egui::vec2(192.0, 108.0), egui::Sense::hover());
+                ui.painter().rect_filled(rect, 3.0, Color32::from_rgb(12, 12, 12));
+                match &preview {
+                    Some(t) => {
+                        let fitted = crate::panels::monitor::fit(rect, t.size()[0] as f32, t.size()[1] as f32);
+                        ui.painter().image(t.id(), fitted, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
+                    }
+                    None => {
+                        ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, tl!("Preview"), crate::theme::Tokens::ui(11.0), Color32::GRAY);
+                    }
+                }
+                elems.push(("linkMedia.preview".into(), rect, "preview".into()));
+            });
+            if !d.message.is_empty() {
+                ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
+            }
         });
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            for (id, label) in [("offlineAll", tl!("Offline All")), ("offline", tl!("Offline")), ("cancel", tl!("Cancel")), ("locate", tl!("Locate…"))] {
+                let r = ui.press(label);
+                push(&mut elems, format!("linkMedia.{id}"), &r, label);
+                if r.clicked() {
+                    action = Some(id);
+                }
+            }
+            let r = ui.add_enabled(d.candidate.is_some(), crate::widgets::primary_button(tl!("Link"), &app.tokens));
+            push(&mut elems, "linkMedia.link", &r, "Link");
+            if r.clicked() {
+                action = Some("link");
+            }
+        });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        action = Some("cancel");
     }
     let (item, ..) = rows[d.row].clone();
     let relink = |app: &mut TomaApp, d: &mut LinkMediaDraft, path: String| relink_to(app, d, &json!(item), path);
@@ -386,38 +374,30 @@ fn make_offline(app: &mut TomaApp, ctx: &egui::Context) {
     let mut keep = true;
     let mut ok = false;
     let n = app.session.state.project_selection.len();
-    egui::Window::new(tl!("Make Offline"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Make Offline"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Make Offline")) {
-                keep = false;
-            }
-            ui.label(tlf!("Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.", n));
-            let r = ui.radio(!delete, tl!("Media files remain on disk"));
-            push(&mut elems, "makeOffline.keep", &r, "Media files remain on disk");
-            if r.clicked() {
-                delete = false;
-            }
-            let r = ui.radio(delete, tl!("Media files are deleted"));
-            push(&mut elems, "makeOffline.delete", &r, "Media files are deleted");
-            if r.clicked() {
-                delete = true;
-            }
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
-                push(&mut elems, "makeOffline.cancel", &r, "Cancel");
-                keep &= !r.clicked();
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                push(&mut elems, "makeOffline.ok", &r, "OK");
-                ok = r.clicked();
-            });
+    let closed = crate::own::Dialog::new(egui::Id::unique("Make Offline"), tl!("Make Offline")).show(ctx, app.tokens, |ui| {
+        ui.label(tlf!("Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.", n));
+        let r = ui.mark(!delete, tl!("Media files remain on disk"));
+        push(&mut elems, "makeOffline.keep", &r, "Media files remain on disk");
+        if r.clicked() {
+            delete = false;
+        }
+        let r = ui.mark(delete, tl!("Media files are deleted"));
+        push(&mut elems, "makeOffline.delete", &r, "Media files are deleted");
+        if r.clicked() {
+            delete = true;
+        }
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            push(&mut elems, "makeOffline.cancel", &r, "Cancel");
+            keep &= !r.clicked();
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            push(&mut elems, "makeOffline.ok", &r, "OK");
+            ok = r.clicked();
         });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }
@@ -427,7 +407,7 @@ fn make_offline(app: &mut TomaApp, ctx: &egui::Context) {
         }
         keep = false;
     }
-    app.ui.make_offline = (keep && !crate::widgets::escape_closes(ctx)).then_some(delete);
+    app.ui.make_offline = keep.then_some(delete);
 }
 
 fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
@@ -436,52 +416,42 @@ fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
     let mut keep = true;
     let mut ok = false;
     let mut browse = false;
-    egui::Window::new(tl!("Create Proxies"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Create Proxies"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Create Proxies")) {
-                keep = false;
+    let closed = crate::own::Dialog::new(egui::Id::unique("Create Proxies"), tl!("Create Proxies")).show(ctx, app.tokens, |ui| {
+        ui.label(tlf!("{n} clip(s) selected.", n = d.items.len()));
+        ui.add_space(4.0);
+        ui.label(RichText::new(tl!("Format and size")).strong());
+        for p in toma_engine::proxies::PRESETS.iter().filter(|p| p.proxy) {
+            let r = ui.mark(d.preset == p.id, p.label);
+            push(&mut elems, format!("proxies.preset.{}", p.id), &r, p.label);
+            if r.clicked() {
+                d.preset = p.id.into();
             }
-            ui.label(tlf!("{n} clip(s) selected.", n = d.items.len()));
-            ui.add_space(4.0);
-            ui.label(RichText::new(tl!("Format and size")).strong());
-            for p in toma_engine::proxies::PRESETS.iter().filter(|p| p.proxy) {
-                let r = ui.radio(d.preset == p.id, p.label);
-                push(&mut elems, format!("proxies.preset.{}", p.id), &r, p.label);
-                if r.clicked() {
-                    d.preset = p.id.into();
-                }
-            }
-            ui.add_space(4.0);
-            ui.label(RichText::new(tl!("Destination")).strong());
-            ui.horizontal(|ui| {
-                let r = crate::widgets::accessible_name(
-                    ui.add(
-                        crate::widgets::text_line(&mut d.destination).desired_width(320.0).hint_text(tl!("Next to the original media, in a Proxies folder")),
-                    ),
-                    "Destination",
-                );
-                push(&mut elems, "proxies.destination", &r, "destination");
-                let r = ui.button(tl!("Browse…"));
-                push(&mut elems, "proxies.browse", &r, "Browse…");
-                browse = r.clicked();
-            });
-            ui.label(RichText::new(tl!("Proxies are made in the background and attached when done. Export always uses full-resolution media.")).weak());
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
-                push(&mut elems, "proxies.cancel", &r, "Cancel");
-                keep &= !r.clicked();
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                push(&mut elems, "proxies.ok", &r, "OK");
-                ok = r.clicked();
-            });
+        }
+        ui.add_space(4.0);
+        ui.label(RichText::new(tl!("Destination")).strong());
+        ui.horizontal(|ui| {
+            let r = crate::widgets::accessible_name(
+                ui.add(crate::widgets::text_line(&mut d.destination).desired_width(320.0).hint_text(tl!("Next to the original media, in a Proxies folder"))),
+                "Destination",
+            );
+            push(&mut elems, "proxies.destination", &r, "destination");
+            let r = ui.press(tl!("Browse…"));
+            push(&mut elems, "proxies.browse", &r, "Browse…");
+            browse = r.clicked();
         });
+        ui.label(RichText::new(tl!("Proxies are made in the background and attached when done. Export always uses full-resolution media.")).weak());
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            push(&mut elems, "proxies.cancel", &r, "Cancel");
+            keep &= !r.clicked();
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            push(&mut elems, "proxies.ok", &r, "OK");
+            ok = r.clicked();
+        });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }
@@ -500,7 +470,7 @@ fn create_proxies(app: &mut TomaApp, ctx: &egui::Context) {
         }
         keep = false;
     }
-    app.ui.create_proxies = (keep && !crate::widgets::escape_closes(ctx)).then_some(d);
+    app.ui.create_proxies = keep.then_some(d);
 }
 
 fn pm_params(d: &ProjectManagerDraft, dry: bool) -> Value {
@@ -525,100 +495,92 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
     let mut keep = true;
     let (mut ok, mut calc, mut browse) = (false, false, false);
     let seqs: Vec<(u64, String)> = app.session.project.sequences().map(|i| (i.id.0, i.name.clone())).collect();
-    egui::Window::new(tl!("Project Manager"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Project Manager"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Project Manager")) {
-                keep = false;
-            }
-            ui.label(RichText::new(tl!("Sequences")).strong());
-            for (id, name) in &seqs {
-                let mut on = d.sequences.contains(id);
-                let r = ui.checkbox(&mut on, name);
-                push(&mut elems, format!("pm.seq.{id}"), &r, name.clone());
-                if r.changed() {
-                    if on {
-                        d.sequences.push(*id);
-                    } else {
-                        d.sequences.retain(|s| s != id);
-                    }
+    let closed = crate::own::Dialog::new(egui::Id::unique("Project Manager"), tl!("Project Manager")).show(ctx, app.tokens, |ui| {
+        ui.label(RichText::new(tl!("Sequences")).strong());
+        for (id, name) in &seqs {
+            let mut on = d.sequences.contains(id);
+            let r = ui.check(&mut on, name);
+            push(&mut elems, format!("pm.seq.{id}"), &r, name.clone());
+            if r.changed() {
+                if on {
+                    d.sequences.push(*id);
+                } else {
+                    d.sequences.retain(|s| s != id);
                 }
             }
-            ui.separator();
-            ui.label(RichText::new(tl!("Resulting Project")).strong());
-            for (id, label) in [("collect", tl!("Collect Files and Copy to New Location")), ("consolidate", tl!("Consolidate and Transcode"))] {
-                let r = ui.radio(d.mode == id, label);
-                push(&mut elems, format!("pm.mode.{id}"), &r, label);
-                if r.clicked() {
-                    d.mode = id.into();
-                }
+        }
+        ui.add_space(6.0);
+        ui.label(RichText::new(tl!("Resulting Project")).strong());
+        for (id, label) in [("collect", tl!("Collect Files and Copy to New Location")), ("consolidate", tl!("Consolidate and Transcode"))] {
+            let r = ui.mark(d.mode == id, label);
+            push(&mut elems, format!("pm.mode.{id}"), &r, label);
+            if r.clicked() {
+                d.mode = id.into();
             }
-            if d.mode == "consolidate" {
-                ui.indent("pm-presets", |ui| {
-                    for p in toma_engine::proxies::PRESETS.iter().filter(|p| !p.proxy) {
-                        let r = ui.radio(d.preset == p.id, p.label);
-                        push(&mut elems, format!("pm.preset.{}", p.id), &r, p.label);
-                        if r.clicked() {
-                            d.preset = p.id.into();
-                        }
+        }
+        if d.mode == "consolidate" {
+            ui.indent("pm-presets", |ui| {
+                for p in toma_engine::proxies::PRESETS.iter().filter(|p| !p.proxy) {
+                    let r = ui.mark(d.preset == p.id, p.label);
+                    push(&mut elems, format!("pm.preset.{}", p.id), &r, p.label);
+                    if r.clicked() {
+                        d.preset = p.id.into();
                     }
-                });
-            }
-            ui.separator();
-            ui.label(RichText::new(tl!("Options")).strong());
-            let r = ui.checkbox(&mut d.exclude_unused, tl!("Exclude Unused Clips"));
-            push(&mut elems, "pm.excludeUnused", &r, "Exclude Unused Clips");
-            ui.horizontal(|ui| {
-                ui.add_enabled_ui(d.mode == "consolidate", |ui| {
-                    ui.label(tl!("Include Handles:"));
-                    let r = ui.add(crate::widgets::number_drag(&mut d.handles).range(0..=600).suffix(tl!(" frames")));
-                    push(&mut elems, "pm.handles", &r, format!("{} frames", d.handles));
-                });
+                }
             });
-            ui.add_enabled_ui(d.mode == "collect", |ui| {
-                let r = ui.checkbox(&mut d.include_proxies, tl!("Include Proxies"));
-                push(&mut elems, "pm.includeProxies", &r, "Include Proxies");
-            });
-            let r = ui.checkbox(&mut d.include_previews, tl!("Include Preview Files"));
-            push(&mut elems, "pm.includePreviews", &r, "Include Preview Files");
-            ui.separator();
-            ui.label(RichText::new(tl!("Destination Path")).strong());
-            ui.horizontal(|ui| {
-                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.destination).desired_width(360.0)), "Destination");
-                push(&mut elems, "pm.destination", &r, "destination");
-                let r = ui.button(tl!("Browse…"));
-                push(&mut elems, "pm.browse", &r, "Browse…");
-                browse = r.clicked();
-            });
-            ui.horizontal(|ui| {
-                let text = match d.estimate {
-                    Some((a, b, n)) => tlf!("Disk space: original {original} · resulting {result} ({n} files)", original = mb(a), result = mb(b), n),
-                    None => tl!("Disk space: —").into(),
-                };
-                let r = ui.label(&text);
-                push(&mut elems, "pm.sizes", &r, text);
-                let r = ui.button(tl!("Calculate"));
-                push(&mut elems, "pm.calculate", &r, "Calculate");
-                calc = r.clicked();
-            });
-            if !d.message.is_empty() {
-                ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
-            }
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
-                push(&mut elems, "pm.cancel", &r, "Cancel");
-                keep &= !r.clicked();
-                let r = ui.add_enabled(!d.destination.is_empty() && !d.sequences.is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                push(&mut elems, "pm.ok", &r, "OK");
-                ok = r.clicked();
+        }
+        ui.add_space(6.0);
+        ui.label(RichText::new(tl!("Options")).strong());
+        let r = ui.check(&mut d.exclude_unused, tl!("Exclude Unused Clips"));
+        push(&mut elems, "pm.excludeUnused", &r, "Exclude Unused Clips");
+        ui.horizontal(|ui| {
+            ui.add_enabled_ui(d.mode == "consolidate", |ui| {
+                ui.label(tl!("Include Handles:"));
+                let r = ui.add(crate::own::Number::new(&mut d.handles).range(0..=600).suffix(tl!(" frames")));
+                push(&mut elems, "pm.handles", &r, format!("{} frames", d.handles));
             });
         });
+        ui.add_enabled_ui(d.mode == "collect", |ui| {
+            let r = ui.check(&mut d.include_proxies, tl!("Include Proxies"));
+            push(&mut elems, "pm.includeProxies", &r, "Include Proxies");
+        });
+        let r = ui.check(&mut d.include_previews, tl!("Include Preview Files"));
+        push(&mut elems, "pm.includePreviews", &r, "Include Preview Files");
+        ui.add_space(6.0);
+        ui.label(RichText::new(tl!("Destination Path")).strong());
+        ui.horizontal(|ui| {
+            let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.destination).desired_width(360.0)), "Destination");
+            push(&mut elems, "pm.destination", &r, "destination");
+            let r = ui.press(tl!("Browse…"));
+            push(&mut elems, "pm.browse", &r, "Browse…");
+            browse = r.clicked();
+        });
+        ui.horizontal(|ui| {
+            let text = match d.estimate {
+                Some((a, b, n)) => tlf!("Disk space: original {original} · resulting {result} ({n} files)", original = mb(a), result = mb(b), n),
+                None => tl!("Disk space: —").into(),
+            };
+            let r = ui.label(&text);
+            push(&mut elems, "pm.sizes", &r, text);
+            let r = ui.press(tl!("Calculate"));
+            push(&mut elems, "pm.calculate", &r, "Calculate");
+            calc = r.clicked();
+        });
+        if !d.message.is_empty() {
+            ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
+        }
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            push(&mut elems, "pm.cancel", &r, "Cancel");
+            keep &= !r.clicked();
+            let r = ui.add_enabled(!d.destination.is_empty() && !d.sequences.is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            push(&mut elems, "pm.ok", &r, "OK");
+            ok = r.clicked();
+        });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }
@@ -658,7 +620,7 @@ fn project_manager(app: &mut TomaApp, ctx: &egui::Context) {
             Err(e) => d.message = e.to_string(),
         }
     }
-    app.ui.project_manager = (keep && !crate::widgets::escape_closes(ctx)).then_some(d);
+    app.ui.project_manager = keep.then_some(d);
 }
 
 /// Link Media: relink `item` to `path` with the dialog's matching options; the result goes into `d`.

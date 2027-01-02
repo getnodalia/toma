@@ -1,6 +1,7 @@
 //! Modal dialogs (About; Keyboard Shortcuts in `shortcuts_dialog`; Settings in `settings`;
 //! Recovery/Revert in `file_dialogs`).
 
+use crate::own::Controls as _;
 use crate::{Dialog, TomaApp};
 
 pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
@@ -38,34 +39,9 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let mut open = true;
     match d {
         Dialog::About => {
-            let t = app.tokens;
-            let look = t.creator();
-            let frame = egui::Frame::window(&ctx.global_style())
-                .inner_margin(egui::Margin::same(18))
-                .corner_radius(egui::CornerRadius::same(crate::theme::ISLAND_RADIUS as u8));
-            egui::Window::new(tl!("About Toma"))
-                .id(egui::Id::unique("About Toma"))
-                .title_bar(false)
-                .collapsible(false)
-                .resizable(false)
-                .pivot(egui::Align2::CENTER_CENTER)
-                .default_pos(crate::widgets::dialog_center(ctx))
-                .frame(frame)
-                .show(ctx, |ui| {
-                    // The heading with Nodalia's close disc at its end, as every creator dialog.
-                    let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width().max(380.0), 28.0), egui::Sense::hover());
-                    ui.painter().text(row.left_center(), egui::Align2::LEFT_CENTER, tl!("About Toma"), crate::theme::Tokens::semibold(15.0), t.text);
-                    let close = egui::Rect::from_center_size(egui::pos2(row.right() - 12.0, row.center().y), egui::vec2(24.0, 24.0));
-                    app.auto.add("about.close", close, "Close");
-                    if nodalia_theme::creator::close_button(ui, &look, close, egui::Id::unique("about-close")) {
-                        open = false;
-                    }
-                    ui.add_space(8.0);
-                    about(app, ui);
-                });
-            if crate::widgets::escape_closes(ctx) {
-                open = false;
-            }
+            let shown = crate::own::Dialog::new(egui::Id::unique("About Toma"), tl!("About Toma")).width(380.0).open(ctx, app.tokens, |ui| about(app, ui));
+            app.auto.add("about.close", shown.disc, "Close");
+            open = !shown.closed;
         }
         Dialog::Shortcuts => {
             if !crate::panels::shortcuts_dialog::show(app, ctx) && app.dialog == Some(d) {
@@ -138,60 +114,49 @@ fn audio_gain(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let mut keep = true;
     let mut apply = false;
     let mut elems: Vec<(String, egui::Rect, String)> = Vec::new();
-    egui::Window::new(tl!("Audio Gain"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Audio Gain"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Audio Gain")) {
+    let closed = crate::own::Dialog::new(egui::Id::unique("Audio Gain"), tl!("Audio Gain")).show(ctx, app.tokens, |ui| {
+        ui.add_space(6.0);
+        egui::Grid::new("audio-gain").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
+            let rows: [(&str, &str, &mut f64); 4] = [
+                ("set", tl!("Set Gain to:"), &mut draft.set_db),
+                ("adjust", tl!("Adjust Gain by:"), &mut draft.adjust_db),
+                ("normalizeMax", tl!("Normalize Max Peak to:"), &mut draft.max_peak_db),
+                ("normalizeAll", tl!("Normalize All Peaks to:"), &mut draft.all_peaks_db),
+            ];
+            for (id, label, v) in rows {
+                let r = ui.mark(draft.mode == id, label);
+                elems.push((format!("audioGain.{id}"), r.rect, label.to_string()));
+                if r.clicked() {
+                    draft.mode = id.to_string();
+                }
+                let f = ui.add_enabled(draft.mode == id, crate::own::Number::new(v).speed(0.1).range(-96.0..=96.0).suffix(" dB"));
+                elems.push((format!("audioGain.{id}.value"), f.rect, format!("{v:.1} dB")));
+                ui.end_row();
+            }
+        });
+        ui.add_space(8.0);
+        let pk_text = tlf!("Peak Amplitude: {peak}", peak = peak.map(|p| format!("{p:.1} dB")).unwrap_or_else(|| "—".into()));
+        let pk = ui.label(&pk_text);
+        elems.push(("audioGain.peak".into(), pk.rect, pk_text));
+        ui.add_space(8.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let c = ui.press(tl!("Cancel"));
+            elems.push(("audioGain.cancel".into(), c.rect, "Cancel".into()));
+            if c.clicked() {
                 keep = false;
             }
-            ui.add_space(6.0);
-            egui::Grid::new("audio-gain").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
-                let rows: [(&str, &str, &mut f64); 4] = [
-                    ("set", tl!("Set Gain to:"), &mut draft.set_db),
-                    ("adjust", tl!("Adjust Gain by:"), &mut draft.adjust_db),
-                    ("normalizeMax", tl!("Normalize Max Peak to:"), &mut draft.max_peak_db),
-                    ("normalizeAll", tl!("Normalize All Peaks to:"), &mut draft.all_peaks_db),
-                ];
-                for (id, label, v) in rows {
-                    let r = ui.radio(draft.mode == id, label);
-                    elems.push((format!("audioGain.{id}"), r.rect, label.to_string()));
-                    if r.clicked() {
-                        draft.mode = id.to_string();
-                    }
-                    let f = ui.add_enabled(draft.mode == id, crate::widgets::number_drag(v).speed(0.1).range(-96.0..=96.0).suffix(" dB"));
-                    elems.push((format!("audioGain.{id}.value"), f.rect, format!("{v:.1} dB")));
-                    ui.end_row();
-                }
-            });
-            ui.add_space(8.0);
-            let pk_text = tlf!("Peak Amplitude: {peak}", peak = peak.map(|p| format!("{p:.1} dB")).unwrap_or_else(|| "—".into()));
-            let pk = ui.label(&pk_text);
-            elems.push(("audioGain.peak".into(), pk.rect, pk_text));
-            ui.add_space(8.0);
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.button(tl!("Cancel"));
-                elems.push(("audioGain.cancel".into(), c.rect, "Cancel".into()));
-                if c.clicked() {
-                    keep = false;
-                }
-                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("audioGain.ok".into(), o.rect, "OK".into()));
-                if o.clicked() {
-                    apply = true;
-                }
-            });
+            let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            elems.push(("audioGain.ok".into(), o.rect, "OK".into()));
+            if o.clicked() {
+                apply = true;
+            }
         });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        keep = false;
     }
     if apply {
         let db = match draft.mode.as_str() {
@@ -231,111 +196,91 @@ fn add_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let mut elems: Vec<(String, egui::Rect, String)> = Vec::new();
     let audio_types: [(&str, &str); 4] = [("standard", tl!("Standard")), ("5.1", "5.1"), ("adaptive", tl!("Adaptive")), ("mono", tl!("Mono"))];
     let submix_types: [(&str, &str); 4] = [("stereo", tl!("Stereo")), ("5.1", "5.1"), ("adaptive", tl!("Adaptive")), ("mono", tl!("Mono"))];
-    egui::Window::new(tl!("Add Tracks"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Add Tracks"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(320.0)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Add Tracks")) {
-                keep = false;
-            }
-            // everything spans the width the window has: no empty band beside the fields
-            ui.set_width(ui.available_width());
-            // the label column is as wide as its widest label; the lists take the rest of the row,
-            // up to the group's right edge (as in Premiere's dialog)
-            let font = egui::TextStyle::Body.resolve(ui.style());
-            let label_w = [tl!("Amount"), tl!("Placement"), tl!("Track type")]
-                .iter()
-                .map(|l| ui.painter().layout_no_wrap(l.to_string(), font.clone(), egui::Color32::WHITE).size().x)
-                .fold(0.0, f32::max);
-            let row_h = ui.spacing().interact_size.y;
-            let label = |ui: &mut egui::Ui, text: &str| {
-                ui.allocate_ui_with_layout(egui::vec2(label_w, row_h), egui::Layout::right_to_left(egui::Align::Center), |ui| ui.label(text));
-            };
-            let groups: [(&str, &str, &mut u32, &mut usize, &[String], Option<(&mut String, &[(&str, &str); 4])>); 3] = [
-                ("video", tl!("Add video tracks"), &mut d.video, &mut d.video_after, &vnames, None),
-                ("audio", tl!("Add audio tracks"), &mut d.audio, &mut d.audio_after, &anames, Some((&mut d.audio_type, &audio_types))),
-                ("submix", tl!("Add audio submix tracks"), &mut d.submix, &mut d.submix_after, &snames, Some((&mut d.submix_type, &submix_types))),
-            ];
-            for (kind, title, amount, after, tracks, track_type) in groups {
-                ui.add_space(4.0);
-                ui.label(egui::RichText::new(title).strong());
-                crate::widgets::group(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.horizontal(|ui| {
-                        label(ui, tl!("Amount"));
-                        let r = ui.add(crate::widgets::number_drag(amount).range(0..=99).speed(0.1));
-                        elems.push((format!("addTracks.{kind}.amount"), r.rect, amount.to_string()));
-                    });
-                    ui.horizontal(|ui| {
-                        label(ui, tl!("Placement"));
-                        *after = (*after).min(tracks.len());
-                        let place = |n: usize| match n.checked_sub(1).and_then(|i| tracks.get(i)) {
-                            Some(name) => tlf!("After {name}", name),
-                            None => tl!("Before First Track").to_string(),
-                        };
-                        let shown = place(*after);
-                        let list_w = ui.available_width();
-                        // nowhere to choose from while the sequence has no track of the kind
-                        ui.add_enabled_ui(!tracks.is_empty(), |ui| {
-                            let r = nodalia_ui::ComboBox::from_id_salt(("add-tracks-placement", kind))
-                                .icon(crate::widgets::combo_chevron)
-                                .selected_text(&shown)
-                                .width(list_w)
-                                .show_ui(ui, |ui| {
-                                    for n in 0..=tracks.len() {
-                                        let label = place(n);
-                                        let o = ui.selectable_value(after, n, &label);
-                                        elems.push((format!("addTracks.{kind}.placement.option.{n}"), o.rect, label));
-                                    }
-                                });
-                            elems.push((format!("addTracks.{kind}.placement"), r.response.rect, shown.clone()));
-                        });
-                    });
-                    if let Some((chosen, types)) = track_type {
-                        ui.horizontal(|ui| {
-                            label(ui, tl!("Track type"));
-                            let shown = types.iter().find(|(id, _)| *id == chosen.as_str()).map_or(types[0].1, |(_, label)| label).to_string();
-                            let list_w = ui.available_width();
-                            let r = nodalia_ui::ComboBox::from_id_salt(("add-tracks-type", kind))
-                                .icon(crate::widgets::combo_chevron)
-                                .selected_text(&shown)
-                                .width(list_w)
-                                .show_ui(ui, |ui| {
-                                    for (id, label) in types {
-                                        let o = ui.selectable_value(chosen, id.to_string(), *label);
-                                        elems.push((format!("addTracks.{kind}.type.option.{id}"), o.rect, label.to_string()));
-                                    }
-                                });
-                            elems.push((format!("addTracks.{kind}.type"), r.response.rect, shown));
-                        });
-                    }
+    let closed = crate::own::Dialog::new(egui::Id::unique("Add Tracks"), tl!("Add Tracks")).width(320.0).show(ctx, app.tokens, |ui| {
+        // everything spans the width the window has: no empty band beside the fields
+        ui.set_width(ui.available_width());
+        // the label column is as wide as its widest label; the lists take the rest of the row,
+        // up to the group's right edge (as in Premiere's dialog)
+        let font = egui::TextStyle::Body.resolve(ui.style());
+        let label_w = [tl!("Amount"), tl!("Placement"), tl!("Track type")]
+            .iter()
+            .map(|l| ui.painter().layout_no_wrap(l.to_string(), font.clone(), egui::Color32::WHITE).size().x)
+            .fold(0.0, f32::max);
+        let row_h = ui.spacing().interact_size.y;
+        let label = |ui: &mut egui::Ui, text: &str| {
+            ui.allocate_ui_with_layout(egui::vec2(label_w, row_h), egui::Layout::right_to_left(egui::Align::Center), |ui| ui.label(text));
+        };
+        let groups: [(&str, &str, &mut u32, &mut usize, &[String], Option<(&mut String, &[(&str, &str); 4])>); 3] = [
+            ("video", tl!("Add video tracks"), &mut d.video, &mut d.video_after, &vnames, None),
+            ("audio", tl!("Add audio tracks"), &mut d.audio, &mut d.audio_after, &anames, Some((&mut d.audio_type, &audio_types))),
+            ("submix", tl!("Add audio submix tracks"), &mut d.submix, &mut d.submix_after, &snames, Some((&mut d.submix_type, &submix_types))),
+        ];
+        for (kind, title, amount, after, tracks, track_type) in groups {
+            ui.add_space(4.0);
+            ui.label(egui::RichText::new(title).strong());
+            crate::widgets::group(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    label(ui, tl!("Amount"));
+                    let r = ui.add(crate::own::Number::new(amount).range(0..=99).speed(0.1));
+                    elems.push((format!("addTracks.{kind}.amount"), r.rect, amount.to_string()));
                 });
-            }
-            ui.add_space(10.0);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("addTracks.ok".into(), o.rect, "OK".into()));
-                if o.clicked() {
-                    apply = true;
-                }
-                let c = ui.button(tl!("Cancel"));
-                elems.push(("addTracks.cancel".into(), c.rect, "Cancel".into()));
-                if c.clicked() {
-                    keep = false;
+                ui.horizontal(|ui| {
+                    label(ui, tl!("Placement"));
+                    *after = (*after).min(tracks.len());
+                    let place = |n: usize| match n.checked_sub(1).and_then(|i| tracks.get(i)) {
+                        Some(name) => tlf!("After {name}", name),
+                        None => tl!("Before First Track").to_string(),
+                    };
+                    let shown = place(*after);
+                    let list_w = ui.available_width();
+                    // nowhere to choose from while the sequence has no track of the kind
+                    ui.add_enabled_ui(!tracks.is_empty(), |ui| {
+                        let r = crate::own::Combo::new(("add-tracks-placement", kind)).selected_text(&shown).width(list_w).show_ui(ui, |ui| {
+                            for n in 0..=tracks.len() {
+                                let label = place(n);
+                                let o = ui.choose(after, n, &label);
+                                elems.push((format!("addTracks.{kind}.placement.option.{n}"), o.rect, label));
+                            }
+                        });
+                        elems.push((format!("addTracks.{kind}.placement"), r.response.rect, shown.clone()));
+                    });
+                });
+                if let Some((chosen, types)) = track_type {
+                    ui.horizontal(|ui| {
+                        label(ui, tl!("Track type"));
+                        let shown = types.iter().find(|(id, _)| *id == chosen.as_str()).map_or(types[0].1, |(_, label)| label).to_string();
+                        let list_w = ui.available_width();
+                        let r = crate::own::Combo::new(("add-tracks-type", kind)).selected_text(&shown).width(list_w).show_ui(ui, |ui| {
+                            for (id, label) in types {
+                                let o = ui.choose(chosen, id.to_string(), *label);
+                                elems.push((format!("addTracks.{kind}.type.option.{id}"), o.rect, label.to_string()));
+                            }
+                        });
+                        elems.push((format!("addTracks.{kind}.type"), r.response.rect, shown));
+                    });
                 }
             });
+        }
+        ui.add_space(10.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let c = ui.press(tl!("Cancel"));
+            elems.push(("addTracks.cancel".into(), c.rect, "Cancel".into()));
+            if c.clicked() {
+                keep = false;
+            }
+            let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            elems.push(("addTracks.ok".into(), o.rect, "OK".into()));
+            if o.clicked() {
+                apply = true;
+            }
         });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        keep = false;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::Enter)) && !ctx.egui_wants_keyboard_input() {
         apply = true;
@@ -375,72 +320,57 @@ fn delete_tracks(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let mut keep = true;
     let mut apply = false;
     let mut elems: Vec<(String, egui::Rect, String)> = Vec::new();
-    egui::Window::new(tl!("Delete Tracks"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Delete Tracks"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Delete Tracks")) {
+    let closed = crate::own::Dialog::new(egui::Id::unique("Delete Tracks"), tl!("Delete Tracks")).show(ctx, app.tokens, |ui| {
+        ui.set_min_width(300.0);
+        for (kind, title, delete, on, target, list) in [
+            ("video", tl!("Video Tracks"), tl!("Delete Video Tracks"), &mut draft.video, &mut draft.video_target, &vnames),
+            ("audio", tl!("Audio Tracks"), tl!("Delete Audio Tracks"), &mut draft.audio, &mut draft.audio_target, &anames),
+            ("captions", tl!("Caption Tracks"), tl!("Delete Caption Tracks"), &mut draft.captions, &mut draft.captions_target, &cnames),
+        ] {
+            if list.is_empty() {
+                continue;
+            }
+            ui.add_space(4.0);
+            ui.label(egui::RichText::new(title).strong());
+            let label = delete.to_string();
+            let c = ui.check(on, &label);
+            elems.push((format!("deleteTracks.{kind}"), c.rect, label));
+            ui.horizontal(|ui| {
+                ui.add_space(22.0);
+                let shown = if target == "empty" { tl!("All Empty Tracks").to_string() } else { target.clone() };
+                ui.add_enabled_ui(*on, |ui| {
+                    let r = crate::own::Combo::new(("delete-tracks", kind)).selected_text(&shown).width(170.0).show_ui(ui, |ui| {
+                        let e = ui.choose(target, "empty".to_string(), tl!("All Empty Tracks"));
+                        elems.push((format!("deleteTracks.{kind}.option.empty"), e.rect, "All Empty Tracks".into()));
+                        for n in list {
+                            let r = ui.choose(target, n.clone(), n);
+                            elems.push((format!("deleteTracks.{kind}.option.{n}"), r.rect, n.clone()));
+                        }
+                    });
+                    elems.push((format!("deleteTracks.{kind}.target"), r.response.rect, shown));
+                });
+            });
+        }
+        ui.add_space(10.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let c = ui.press(tl!("Cancel"));
+            elems.push(("deleteTracks.cancel".into(), c.rect, "Cancel".into()));
+            if c.clicked() {
                 keep = false;
             }
-            ui.set_min_width(300.0);
-            for (kind, title, delete, on, target, list) in [
-                ("video", tl!("Video Tracks"), tl!("Delete Video Tracks"), &mut draft.video, &mut draft.video_target, &vnames),
-                ("audio", tl!("Audio Tracks"), tl!("Delete Audio Tracks"), &mut draft.audio, &mut draft.audio_target, &anames),
-                ("captions", tl!("Caption Tracks"), tl!("Delete Caption Tracks"), &mut draft.captions, &mut draft.captions_target, &cnames),
-            ] {
-                if list.is_empty() {
-                    continue;
-                }
-                ui.add_space(4.0);
-                ui.label(egui::RichText::new(title).strong());
-                let label = delete.to_string();
-                let c = ui.checkbox(on, &label);
-                elems.push((format!("deleteTracks.{kind}"), c.rect, label));
-                ui.horizontal(|ui| {
-                    ui.add_space(22.0);
-                    let shown = if target == "empty" { tl!("All Empty Tracks").to_string() } else { target.clone() };
-                    ui.add_enabled_ui(*on, |ui| {
-                        let r = nodalia_ui::ComboBox::from_id_salt(("delete-tracks", kind))
-                            .icon(crate::widgets::combo_chevron)
-                            .selected_text(&shown)
-                            .width(170.0)
-                            .show_ui(ui, |ui| {
-                                let e = ui.selectable_value(target, "empty".to_string(), tl!("All Empty Tracks"));
-                                elems.push((format!("deleteTracks.{kind}.option.empty"), e.rect, "All Empty Tracks".into()));
-                                for n in list {
-                                    let r = ui.selectable_value(target, n.clone(), n);
-                                    elems.push((format!("deleteTracks.{kind}.option.{n}"), r.rect, n.clone()));
-                                }
-                            });
-                        elems.push((format!("deleteTracks.{kind}.target"), r.response.rect, shown));
-                    });
-                });
+            let o =
+                ui.add_enabled(draft.video || draft.audio || (draft.captions && !cnames.is_empty()), crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            elems.push(("deleteTracks.ok".into(), o.rect, "OK".into()));
+            if o.clicked() {
+                apply = true;
             }
-            ui.add_space(10.0);
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.button(tl!("Cancel"));
-                elems.push(("deleteTracks.cancel".into(), c.rect, "Cancel".into()));
-                if c.clicked() {
-                    keep = false;
-                }
-                let o = ui
-                    .add_enabled(draft.video || draft.audio || (draft.captions && !cnames.is_empty()), crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("deleteTracks.ok".into(), o.rect, "OK".into()));
-                if o.clicked() {
-                    apply = true;
-                }
-            });
         });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        keep = false;
     }
     if apply {
         let mut p = serde_json::Map::new();

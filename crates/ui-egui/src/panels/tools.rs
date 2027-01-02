@@ -2,6 +2,7 @@
 //! it is too short to hold them. Grouped tools show a small flyout triangle; right-click, a long
 //! press or pressing and dragging opens the group to pick another tool.
 
+use crate::own::Controls as _;
 use egui::{Rect, Sense, pos2, vec2};
 
 use crate::TomaApp;
@@ -130,7 +131,7 @@ pub(crate) fn buttons(app: &mut TomaApp, ui: &mut egui::Ui, places: Vec<(Vec<Too
             let close_behavior = if held && resp.clicked() { egui::PopupCloseBehavior::IgnoreClicks } else { egui::PopupCloseBehavior::CloseOnClickOutside };
             egui::Popup::menu(&resp).open_memory(command).close_behavior(close_behavior).show(|ui| {
                 for tl in &group {
-                    let row = ui.selectable_label(app.ui.tool == *tl, flyout_label(app, *tl));
+                    let row = ui.choice(app.ui.tool == *tl, flyout_label(app, *tl));
                     app.auto.add_response(&format!("tools.select.{tl:?}"), &row, tl.label());
                     // letting go over a row of a flyout this press opened picks that tool
                     let released_on = held && ui.input(|i| i.pointer.primary_released() && i.pointer.interact_pos().is_some_and(|p| row.rect.contains(p)));

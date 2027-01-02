@@ -235,6 +235,8 @@
 	Plugins…	Плагіни…
 	Polygon	Багатокутник
 	Preferences	Налаштування
+	Preferences…	Налаштування…
+	Quit	Вийти
 	Previous in Sequence	Попередній у секвенції
 	Previous in Track	Попередній на доріжці
 	Program	Програма
@@ -1484,7 +1486,9 @@
 	Fill Right with Left	Заповнити правий лівим
 	Fill Selector	Вибір заливки
 	Fill Type	Тип заливки
-	Fill the slots above first	Спершу заповніть комірки вище
+	Sends	Посили
+	Add Effect	Додати ефект
+	Add Send	Додати посил
 	Film Dissolve	Плівкове розчинення
 	Film Dissolve (Legacy)	Плівкове розчинення (застаріле)
 	Film Emulation	Імітація плівки
@@ -2965,6 +2969,10 @@
 	Show Focus Area	Показати область фокуса
 	Show Home	Показати головну
 	Show Keyframes	Показати ключові кадри
+	Lock Track	Заблокувати доріжку
+	Sync Lock	Блокування синхронізації
+	Show Track	Показати доріжку
+	Show Layer	Показати шар
 	Show Mask	Показати маску
 	Show Mask Tracker Preview	Показати попередній перегляд відстеження маски
 	Show Multi-Camera Preview Monitor	Показати монітор попереднього перегляду багатокамерності
@@ -3077,7 +3085,6 @@
 	Source Timecode	Таймкод джерела
 	Source channels the selected audio clips play:	Канали джерела, які відтворюють вибрані аудіокліпи:
 	Source code on GitHub	Вихідний код на GitHub
-	Source · {name}	Джерело · {name}
 	Source:	Джерело:
 	Spacer	Роздільник
 	Spanish	Іспанська
@@ -3875,3 +3882,62 @@
 	Color Wheels	Колірні кола
 	Original	Оригінал
 	What is this clip?	Що це за кліп?
+	All Supported Files	Усі підтримувані файли
+	Video Files	Відеофайли
+	Audio Files	Аудіофайли
+	Still Images	Нерухомі зображення
+	Projects and Interchange	Проєкти та файли обміну
+	Caption	Субтитр
+	Move Up	Вгору
+	Move Down	Вниз
+	Retry	Повторити
+	Undock Panel Group	Відкріпити групу панелей
+	Close Panel Group	Закрити групу панелей
+	Refreshed {n} media item(s) changed on disk	Оновлені медіаелементи, змінені на диску: {n}
+	Source audio stopped responding: playing without sound	Звук джерела не відповідає: відтворення без звуку
+	Source audio failed: {e}	Помилка звуку джерела: {e}
+	no clips selected	Кліпи не вибрано
+	select a clip	Виберіть кліп
+	select a clip with audio	Виберіть кліп зі звуком
+	select clips in the Project panel	Виберіть кліпи на панелі «Проєкт»
+	select a clip in the Project panel	Виберіть кліп на панелі «Проєкт»
+	no clip in the Source monitor	У моніторі джерела немає кліпу
+	no multi-camera clip at the playhead	У позиції відтворення немає багатокамерного кліпу
+	nothing selected	Нічого не вибрано
+	nothing to undo	Немає чого скасовувати
+	nothing to redo	Немає чого повторювати
+	clipboard is empty	Буфер обміну порожній
+	mark an In and an Out point first	Спершу позначте точки входу та виходу
+	mark an In or Out point first	Спершу позначте точку входу або виходу
+	no edit points selected	Монтажні точки не вибрано
+	there are no guides to save	Немає напрямних для збереження
+	the sequence is empty	Секвенція порожня
+	no active sequence	Немає активної секвенції
+	no clip at the playhead	У позиції відтворення немає кліпу
+	no matches	Немає збігів
+	there are no captions	Субтитрів немає
+	the sequence has no caption track	У секвенції немає доріжки субтитрів
+	select a graphic clip	Виберіть графічний кліп
+	no targeted tracks	Немає цільових доріжок
+	copy a clip first	Спершу скопіюйте кліп
+	select an offline clip	Виберіть автономний кліп
+	there are no through edits to join	Немає наскрізних монтажних точок для об'єднання
+	select clips in the Project panel or the Timeline	Виберіть кліпи на панелі «Проєкт» або на часовій шкалі
+	no clip under the playhead	Під курсором відтворення немає кліпу
+	a preset needs a name	Набір параметрів повинен мати назву
+	the project has not been saved yet	Проєкт ще не збережено
+	the clip's media is offline	Медіафайл кліпу недоступний
+	no tracks to delete	Немає доріжок для видалення
+	there are no render files	Файлів рендерингу немає
+	select clips or edit points	Виберіть кліпи або монтажні точки
+	no transition could be applied to the selection	До вибраного не вдалося застосувати жодного переходу
+	the history is empty	Історія порожня
+	the frame is still loading; export it again in a moment	Кадр ще завантажується; експортуйте його знову за мить
+	save the project first: extracted audio is written next to it	Спершу збережіть проєкт: видобутий звук записується поруч із ним
+	cancelled	Скасовано
+	select a clip with a media file	Виберіть кліп із медіафайлом
+	select a nested sequence clip	Виберіть кліп вкладеної секвенції
+	use Find… first	Спершу скористайтеся командою «Знайти…»
+	Operating system	Операційна система
+	GPU acceleration	Прискорення на GPU
+	{n} hardware threads	Апаратні потоки: {n}

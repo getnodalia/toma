@@ -13,6 +13,7 @@
 //! `scopes.menu.colorSpace.<space>`, `scopes.menu.brightness.<b>`, `scopes.menu.targets.<75|100>`;
 //! `scopes.hdrWaveform` while levels are shown in cd/m². State: `ui.panels.scopes`.
 
+use crate::own::Controls as _;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
@@ -120,23 +121,19 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, space: Option<ColorSpac
     let sr = Rect::from_min_size(pos2(r.max.x - scale_w - 6.0, r.min.y + 4.0), vec2(scale_w, 22.0));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(sr));
     let mut scale = scale0;
-    let cb = nodalia_ui::ComboBox::from_id_salt("scopes-scale")
-        .icon(crate::widgets::combo_chevron)
-        .selected_text(crate::i18n::t(scale.label()))
-        .width(scale_w - 8.0)
-        .show_ui(&mut child, |ui| {
-            for s in Scale::ALL {
-                let r = ui.selectable_value(&mut scale, s, crate::i18n::t(s.label()));
-                app.auto.add(&format!("scopes.menu.scale.{}", s.label().replace(' ', "")), r.rect, s.label());
-            }
-        });
+    let cb = crate::own::Combo::new("scopes-scale").selected_text(crate::i18n::t(scale.label())).width(scale_w - 8.0).show_ui(&mut child, |ui| {
+        for s in Scale::ALL {
+            let r = ui.choose(&mut scale, s, crate::i18n::t(s.label()));
+            app.auto.add(&format!("scopes.menu.scale.{}", s.label().replace(' ', "")), r.rect, s.label());
+        }
+    });
     app.auto.add("scopes.scale", cb.response.rect, "Signal scale");
     let galley = ui.painter().layout_no_wrap(tl!("Clamp Signal").into(), Tokens::ui(12.0), t.text);
     let cw = galley.size().x + 24.0;
     let cr = Rect::from_min_size(pos2(sr.min.x - cw - 10.0, r.min.y + 4.0), vec2(cw, 22.0));
     let mut clamp = clamp0;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(cr));
-    let cresp = child.checkbox(&mut clamp, tl!("Clamp Signal"));
+    let cresp = child.check(&mut clamp, tl!("Clamp Signal"));
     app.auto.add("scopes.clamp", cresp.rect, "Clamp Signal");
     let wr = Rect::from_center_size(pos2(cr.min.x - 16.0, r.center().y), vec2(22.0, 22.0));
     let wresp = ui.interact(wr, egui::Id::unique("scopes-wrench"), Sense::click());
@@ -158,7 +155,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, r: Rect, space: Option<ColorSpac
 type Picks = Vec<(String, Rect, String, bool)>;
 
 fn pick(ui: &mut egui::Ui, out: &mut Picks, id: &str, label: &str, on: bool) {
-    let r = ui.selectable_label(on, label);
+    let r = ui.choice(on, label);
     out.push((id.to_string(), r.rect, label.to_string(), r.clicked()));
 }
 
@@ -167,7 +164,7 @@ pub fn settings_menu(app: &mut TomaApp, ui: &mut egui::Ui) {
     ui.set_min_width(220.0);
     let st = app.ui.panels.scopes.clone();
     let mut out: Picks = Vec::new();
-    let pr = ui.menu_button(tl!("Presets"), |ui| {
+    let pr = ui.menu(tl!("Presets"), |ui| {
         for (i, p) in SCOPE_PRESETS.iter().enumerate() {
             pick(ui, &mut out, &format!("scopes.menu.preset.{i}"), crate::i18n::t(p.0), st.preset == p.0);
         }
@@ -184,7 +181,7 @@ pub fn settings_menu(app: &mut TomaApp, ui: &mut egui::Ui) {
     }
     ui.separator();
     let sub = |ui: &mut egui::Ui, out: &mut Picks, id: &str, label: &str, f: &mut dyn FnMut(&mut egui::Ui, &mut Picks)| {
-        let r = ui.menu_button(label, |ui| f(ui, out));
+        let r = ui.menu(label, |ui| f(ui, out));
         out.push((format!("scopes.menu.{id}"), r.response.rect, label.into(), false));
     };
     sub(ui, &mut out, "paradeTypes", tl!("Parade Type"), &mut |ui, out| {

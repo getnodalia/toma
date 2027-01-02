@@ -242,6 +242,8 @@
 	Plugins…	Eklentiler…
 	Polygon	Çokgen
 	Preferences	Tercihler
+	Preferences…	Tercihler…
+	Quit	Çık
 	Previous in Sequence	Sekanstaki Önceki
 	Previous in Track	İzdeki Önceki
 	Program	Program
@@ -534,6 +536,10 @@
 	Mute	Sessize Al
 	Send {n} Level	Gönderim {n} Düzeyi
 	Show Keyframes	Anahtar Kareleri Göster
+	Lock Track	Parçayı Kilitle
+	Sync Lock	Eşitleme Kilidi
+	Show Track	Parçayı Göster
+	Show Layer	Katmanı Göster
 	Clip Keyframes	Klip Anahtar Kareleri
 	Track Keyframes	İz Anahtar Kareleri
 	Delete	Sil
@@ -976,7 +982,6 @@
 	Remove Media Cache Files	Medya Önbellek Dosyalarını Kaldır
 	Deleted {n} file(s), {size}.	{n} dosya silindi, {size}.
 	Reset…	Sıfırla…
-	Source · {name}	Kaynak · {name}
 	Reset Effect	Efekti Sıfırla
 	Reset Parameter	Parametreyi Sıfırla
 	Save Preset…	Önayarı Kaydet…
@@ -1099,7 +1104,9 @@
 	Show All	Tümünü Göster
 	Post-Fader	Post-Fader
 	Remove Effect	Efekti Kaldır
-	Fill the slots above first	Önce yukarıdaki yuvaları doldurun
+	Sends	Gönderimler
+	Add Effect	Efekt Ekle
+	Add Send	Gönderim Ekle
 	pre 	pre 
 	Pre-Fader	Pre-Fader
 	Mute Send	Gönderimi Sessize Al
@@ -3884,3 +3891,62 @@
 	Color Wheels	Renk Çarkları
 	Original	Orijinal
 	What is this clip?	Bu klip ne?
+	All Supported Files	Desteklenen tüm dosyalar
+	Video Files	Video dosyaları
+	Audio Files	Ses dosyaları
+	Still Images	Durağan görüntüler
+	Projects and Interchange	Projeler ve değişim dosyaları
+	Caption	Altyazı
+	Move Up	Yukarı
+	Move Down	Aşağı
+	Retry	Yeniden Dene
+	Undock Panel Group	Panel Grubunu Ayır
+	Close Panel Group	Panel Grubunu Kapat
+	Refreshed {n} media item(s) changed on disk	Diskte değişen ve yenilenen ortam öğeleri: {n}
+	Source audio stopped responding: playing without sound	Kaynak sesi yanıt vermiyor: ses olmadan oynatılıyor
+	Source audio failed: {e}	Kaynak sesi başarısız oldu: {e}
+	no clips selected	Seçili klip yok
+	select a clip	Bir klip seçin
+	select a clip with audio	Sesli bir klip seçin
+	select clips in the Project panel	Proje panelinde klip seçin
+	select a clip in the Project panel	Proje panelinde bir klip seçin
+	no clip in the Source monitor	Kaynak monitöründe klip yok
+	no multi-camera clip at the playhead	Oynatma kafasında çoklu kamera klibi yok
+	nothing selected	Hiçbir şey seçili değil
+	nothing to undo	Geri alınacak bir şey yok
+	nothing to redo	Yinelenecek bir şey yok
+	clipboard is empty	Pano boş
+	mark an In and an Out point first	Önce bir giriş ve bir çıkış noktası işaretleyin
+	mark an In or Out point first	Önce bir giriş veya çıkış noktası işaretleyin
+	no edit points selected	Seçili düzenleme noktası yok
+	there are no guides to save	Kaydedilecek kılavuz yok
+	the sequence is empty	Sekans boş
+	no active sequence	Etkin sekans yok
+	no clip at the playhead	Oynatma kafasında klip yok
+	no matches	Eşleşme yok
+	there are no captions	Altyazı yok
+	the sequence has no caption track	Sekansta altyazı izi yok
+	select a graphic clip	Bir grafik klibi seçin
+	no targeted tracks	Hedeflenen iz yok
+	copy a clip first	Önce bir klip kopyalayın
+	select an offline clip	Çevrimdışı bir klip seçin
+	there are no through edits to join	Birleştirilecek bitişik kesim yok
+	select clips in the Project panel or the Timeline	Proje panelinde veya zaman çizelgesinde klip seçin
+	no clip under the playhead	Oynatma kafasının altında klip yok
+	a preset needs a name	Ön ayarın bir adı olmalı
+	the project has not been saved yet	Proje henüz kaydedilmedi
+	the clip's media is offline	Klibin medyası çevrimdışı
+	no tracks to delete	Silinecek iz yok
+	there are no render files	İşleme dosyası yok
+	select clips or edit points	Klip veya düzenleme noktası seçin
+	no transition could be applied to the selection	Seçime hiçbir geçiş uygulanamadı
+	the history is empty	Geçmiş boş
+	the frame is still loading; export it again in a moment	Kare hâlâ yükleniyor; birazdan yeniden dışa aktarın
+	save the project first: extracted audio is written next to it	Önce projeyi kaydedin: ayıklanan ses yanına yazılır
+	cancelled	İptal edildi
+	select a clip with a media file	Medya dosyası olan bir klip seçin
+	select a nested sequence clip	İç içe bir sekans klibi seçin
+	use Find… first	Önce Bul… komutunu kullanın
+	Operating system	İşletim sistemi
+	GPU acceleration	GPU hızlandırma
+	{n} hardware threads	{n} donanım iş parçacığı

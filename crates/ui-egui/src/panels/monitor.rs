@@ -7,6 +7,7 @@
 //! failing that the frame asked for a refresh earlier, so the picture follows a scrub or a value
 //! that is dragged instead of waiting for the mouse to rest.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use serde_json::json;
 use toma_project::ItemKind;
@@ -581,7 +582,7 @@ fn controls_row(
     app.auto.add(&format!("{prefix}.resolution"), rr, "Select Playback Resolution");
     egui::Popup::menu(&rresp).show(|ui| {
         for r in PlaybackRes::ALL {
-            if ui.selectable_label(r == res, crate::i18n::t(r.label())).clicked() {
+            if ui.choice(r == res, crate::i18n::t(r.label())).clicked() {
                 monitor_view::view_mut(app, which).res = r;
             }
         }
@@ -600,11 +601,11 @@ fn controls_row(
         ui.set_min_width(240.0);
         monitor_view::wrench_items(app, ui, which);
         let mv = monitor_view::view_mut(app, which);
-        ui.checkbox(&mut mv.safe_margins, tl!("Safe Margins"));
-        ui.checkbox(&mut mv.show_transport, tl!("Show Transport Controls"));
+        ui.check(&mut mv.safe_margins, tl!("Safe Margins"));
+        ui.check(&mut mv.show_transport, tl!("Show Transport Controls"));
         if which == Which::Source {
             let mut looping = app.source_playback.clock.looping;
-            let response = ui.checkbox(&mut looping, tl!("Loop marked range"));
+            let response = ui.check(&mut looping, tl!("Loop marked range"));
             app.auto.add("source.settings.loop", response.rect, "Loop marked range");
             if response.changed()
                 && let Err(e) = crate::menus::invoke(app, &ctx, "playback.loop", json!({"monitor":"source"}))
@@ -614,14 +615,14 @@ fn controls_row(
         }
         if which == Which::Program {
             ui.separator();
-            ui.checkbox(&mut app.ui.show_scopes, tl!("Video Scopes"));
-            ui.checkbox(&mut app.playback.looping, tl!("Loop"));
+            ui.check(&mut app.ui.show_scopes, tl!("Video Scopes"));
+            ui.check(&mut app.playback.looping, tl!("Loop"));
             ui.separator();
             let mut follows = app.session.state.multicam_audio_follows_video;
-            if ui.checkbox(&mut follows, tl!("Multi-Camera Audio Follows Video")).changed() {
+            if ui.check(&mut follows, tl!("Multi-Camera Audio Follows Video")).changed() {
                 let _ = app.session.execute("multicam.audioFollowsVideo", json!({"enabled": follows}));
             }
-            ui.checkbox(&mut app.ui.multicam_record, tl!("Multi-Camera Record"));
+            ui.check(&mut app.ui.multicam_record, tl!("Multi-Camera Record"));
             let v = app.session.state.multicam_view.clone();
             for (cmd, label, on) in [
                 ("multicam.selectionTopDown", tl!("Multi-Camera Selection Top Down"), v.top_down),
@@ -630,19 +631,19 @@ fn controls_row(
                 ("multicam.transmitView", tl!("Transmit Multi-Camera View"), v.transmit),
             ] {
                 let mut b = on;
-                if ui.checkbox(&mut b, label).changed() {
+                if ui.check(&mut b, label).changed() {
                     let _ = app.session.execute(cmd, json!({"enabled": b}));
                 }
             }
-            ui.menu_button(tl!("Multi-Camera Layout"), |ui| {
+            ui.menu(tl!("Multi-Camera Layout"), |ui| {
                 for (k, label) in [("auto", tl!("Automatic")), ("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4")] {
-                    if ui.selectable_label(v.layout_name() == k, label).clicked() {
+                    if ui.choice(v.layout_name() == k, label).clicked() {
                         let _ = app.session.execute("multicam.gridLayout", json!({"layout": k}));
                         ui.close();
                     }
                 }
             });
-            if ui.button(tl!("Edit Cameras…")).clicked() {
+            if ui.press(tl!("Edit Cameras…")).clicked() {
                 let _ = crate::panels::multicam::route(app, "multicam.editCamerasDialog", &json!({}));
                 ui.close();
             }
@@ -1243,17 +1244,17 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
         egui::Popup::menu(&resp).width(editor_width).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
             ui.set_width(editor_width);
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
-            let scroll = egui::ScrollArea::vertical().id_salt((prefix, "editor-scroll")).max_height(editor_height).show(ui, |ui| {
+            let scroll = crate::own::Area::vertical().id_salt((prefix, "editor-scroll")).max_height(editor_height).show(ui, |ui| {
                 for &(_, cmd, tip) in &all_buttons {
                     let mut visible = transport_visible(&edited_hidden, cmd);
-                    let checkbox = ui.checkbox(&mut visible, tip);
+                    let checkbox = ui.check(&mut visible, tip);
                     app.auto.add(&format!("{prefix}.transport.editor.{cmd}"), checkbox.rect, tip);
                     if checkbox.changed() {
                         set_transport_visible(&mut edited_hidden, cmd, visible);
                     }
                 }
                 ui.separator();
-                let reset = ui.button(tl!("Reset"));
+                let reset = ui.press(tl!("Reset"));
                 app.auto.add(&format!("{prefix}.transport.editor.reset"), reset.rect, "Reset");
                 if reset.clicked() {
                     edited_hidden = crate::state::MonitorView::default().transport_hidden;
@@ -1272,7 +1273,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
     let gap = if widths.iter().sum::<f32>() + (count - 1.0).max(0.0) * 6.0 <= available { 6.0 } else { 2.0 };
     let Some(fit) = nodalia_ui::layout::fit_toolbar(&widths, available, gap, TRANSPORT_BUTTON) else {
         ui.scope_builder(egui::UiBuilder::new().max_rect(Rect::from_min_max(row.min, pos2((row.right() - 30.0).max(row.left()), row.bottom()))), |ui| {
-            egui::ScrollArea::horizontal().id_salt((prefix, "transport-scroll")).show(ui, |ui| {
+            crate::own::Area::horizontal().id_salt((prefix, "transport-scroll")).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     for (icon, command, label) in &buttons {
                         let (rect, _) = ui.allocate_exact_size(vec2(TRANSPORT_BUTTON, TRANSPORT_BUTTON), Sense::hover());
@@ -1334,7 +1335,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
                     "source.playback.toggle" => Some(app.source_playback.clock.playing),
                     _ => None,
                 };
-                let response = if let Some(selected) = selected { ui.selectable_label(selected, *label) } else { ui.button(*label) };
+                let response = if let Some(selected) = selected { ui.choice(selected, *label) } else { ui.press(*label) };
                 app.auto.add_response(&format!("{prefix}.transport.{command}"), &response, label);
                 if response.clicked() {
                     invoke_transport(app, ui.ctx(), which, command);
@@ -1359,7 +1360,7 @@ fn transport_is_lit(command: &str, proxies_enabled: bool, loop_enabled: bool) ->
 }
 
 /// Draw one transport button with a unique id, automation registration, hover fill, proxy accent and a larger play icon; returns whether it was clicked.
-fn transport_button(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, prefix: &str, icon: Icon, command: &str, label: &str) -> bool {
+pub(super) fn transport_button(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, prefix: &str, icon: Icon, command: &str, label: &str) -> bool {
     let t = app.tokens;
     let response = ui.interact(rect, egui::Id::unique((prefix, command)), Sense::click()).on_hover_text(label);
     app.auto.add_response(&format!("{prefix}.transport.{command}"), &response, label);
@@ -1417,7 +1418,7 @@ pub fn source_panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         app.session.state.source_history.iter().filter_map(|i| app.session.project.item(*i).map(|it| (i.0, it.name.clone()))).collect();
     for (id, name) in &recent {
         let shown = current.is_some_and(|c| c.0 == *id);
-        let r = ui.button(if shown { format!("✓ {name}") } else { name.clone() });
+        let r = ui.press(if shown { format!("✓ {name}") } else { name.clone() });
         app.auto.add(&format!("panel.menu.Source.recent.{id}"), r.rect, name);
         if r.clicked() {
             if !shown && let Err(e) = app.session.execute("source.open", json!({"item": id})) {
@@ -1430,7 +1431,7 @@ pub fn source_panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         ui.separator();
     }
     for (cmd, id, label) in [("source.close", "close", tl!("Close")), ("source.closeAll", "closeAll", tl!("Close All"))] {
-        let r = ui.add_enabled(current.is_some(), egui::Button::new(label));
+        let r = ui.add_enabled(current.is_some(), crate::own::Button::new(label));
         app.auto.add(&format!("panel.menu.Source.{id}"), r.rect, label);
         if r.clicked() {
             if let Err(e) = app.session.execute(cmd, json!({})) {

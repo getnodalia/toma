@@ -29,6 +29,7 @@
 //! `.timeline.playhead`; `effectControls.divider`;
 //! the dialog's `transitionDuration.value`, `.ok`, `.cancel`.
 
+use crate::own::{ColorChange, Controls as _, Swatch};
 use egui::{Align2, Pos2, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_edit::Edge;
@@ -77,14 +78,12 @@ fn timecode(frames: f64, rate: FrameRate, drop_frame: bool) -> String {
 /// A duration field in frames that reads and takes timecode (or a frame count, or, when the text is
 /// neither, a calculation in frames such as `48/2`).
 fn duration_field(ui: &mut egui::Ui, frames: &mut i64, max: i64, rate: FrameRate, drop_frame: bool) -> egui::Response {
-    let current = *frames as f64;
-    ui.add(egui::DragValue::new(frames).range(1..=max.max(1)).speed(0.25).custom_formatter(move |v, _| timecode(v, rate, drop_frame)).custom_parser(move |s| {
-        match s.trim().parse::<i64>() {
-            Ok(n) => Some(n as f64),
-            // timecode first: `1.00` is a second there, not one
-            Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| crate::calc::eval(s, current)),
-        }
-    }))
+    let parse = move |s: &str, was: f64| match s.trim().parse::<i64>() {
+        Ok(n) => Some(n as f64),
+        // timecode first: `1.00` is a second there, not one
+        Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| nodui_controls::sum::read(s, was)),
+    };
+    ui.add(crate::own::Number::new(frames).range(1..=max.max(1)).speed(0.25).reads(move |v| timecode(v, rate, drop_frame), parse))
 }
 
 /// Effect Controls for a selected transition. `rect` is the panel.
@@ -121,7 +120,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
         let y = ui.cursor().top() - 4.0;
         ui.painter().line_segment([pos2(list.min.x, y), pos2(list.max.x, y)], Stroke::new(1.0, t.separator));
     };
-    egui::ScrollArea::vertical().id_salt(("tr-ec-scroll", id.0)).auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().beside().id_salt(("tr-ec-scroll", id.0)).auto_shrink([false, false]).show(&mut child, |ui| {
         egui::Grid::new(("tr-ec-grid", id.0)).num_columns(2).spacing([14.0, 8.0]).show(ui, |ui| {
             ui.label(tl!("Duration"));
             let mut frames = rate.frame_at(x.duration).max(1);
@@ -137,14 +136,13 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
             let shown = crate::i18n::t(align.label());
             let r = ui
                 .add_enabled_ui(!one_sided, |ui| {
-                    nodalia_ui::ComboBox::from_id_salt(("tr-align", id.0))
-                        .icon(crate::widgets::combo_chevron)
+                    crate::own::Combo::new(("tr-align", id.0))
                         .selected_text(shown)
                         .width(170.0)
                         .show_ui(ui, |ui| {
                             for a in Alignment::MENU {
                                 let label = crate::i18n::t(a.label());
-                                let o = ui.selectable_label(a == align, label);
+                                let o = ui.choice(a == align, label);
                                 if o.clicked() && a != align {
                                     changes.push(json!({"align": a.id()}));
                                 }
@@ -160,7 +158,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
 
             ui.label(tl!("Reverse"));
             let mut rev = x.reverse;
-            let r = ui.checkbox(&mut rev, "");
+            let r = ui.check(&mut rev, "");
             elems.push(("effectControls.transition.reverse".into(), r.rect, rev.to_string()));
             if r.changed() {
                 changes.push(json!({"reverse": rev}));
@@ -180,7 +178,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
             }
         });
         ui.add_space(8.0);
-        let r = ui.button(tl!("Reset"));
+        let r = ui.press(tl!("Reset"));
         elems.push(("effectControls.transition.reset".into(), r.rect, "Reset".into()));
         if r.clicked() {
             changes.push(json!({"reset": true}));
@@ -480,7 +478,7 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
         (ParamKind::Float { min, max, soft_min, soft_max, unit, decimals }, ParamValue::Float(v)) => {
             let mut v = *v;
             let speed = ((soft_max - soft_min) / 200.0).max(0.001);
-            let r = ui.add(crate::widgets::number_drag(&mut v).range(*min..=*max).speed(speed).max_decimals(usize::from(*decimals)).suffix(*unit));
+            let r = ui.add(crate::own::Number::new(&mut v).range(*min..=*max).speed(speed).max_decimals(usize::from(*decimals)).suffix(*unit));
             elems.push((eid, r.rect, format!("{v}")));
             r.changed().then(|| {
                 let mut c = drag(&r);
@@ -490,7 +488,7 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
         }
         (ParamKind::Angle, ParamValue::Float(v)) => {
             let mut v = *v;
-            let r = ui.add(crate::widgets::number_drag(&mut v).speed(0.5).suffix("°"));
+            let r = ui.add(crate::own::Number::new(&mut v).speed(0.5).suffix("°"));
             elems.push((eid, r.rect, format!("{v}")));
             r.changed().then(|| {
                 let mut c = drag(&r);
@@ -500,7 +498,7 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
         }
         (ParamKind::Bool, ParamValue::Bool(b)) => {
             let mut b = *b;
-            let r = crate::widgets::accessible_name(ui.checkbox(&mut b, ""), label);
+            let r = ui.add(crate::own::Check::new(&mut b, "").named(label));
             elems.push((eid, r.rect, b.to_string()));
             r.changed().then(|| json!({"params": { pid: b }}))
         }
@@ -508,18 +506,15 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             let shown = opts.get(*c as usize).copied().unwrap_or("");
             let mut picked = None;
             let mut options = Vec::new();
-            let r = nodalia_ui::ComboBox::from_id_salt(("tr-param", pid.to_string()))
-                .icon(crate::widgets::combo_chevron)
-                .selected_text(crate::i18n::t(shown))
-                .show_ui(ui, |ui| {
-                    for (i, o) in opts.iter().enumerate() {
-                        let r = ui.selectable_label(i == *c as usize, crate::i18n::t(o));
-                        if r.clicked() && i != *c as usize {
-                            picked = Some(i);
-                        }
-                        options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
+            let r = crate::own::Combo::new(("tr-param", pid.to_string())).selected_text(crate::i18n::t(shown)).show_ui(ui, |ui| {
+                for (i, o) in opts.iter().enumerate() {
+                    let r = ui.choice(i == *c as usize, crate::i18n::t(o));
+                    if r.clicked() && i != *c as usize {
+                        picked = Some(i);
                     }
-                });
+                    options.push((format!("{eid}.option.{i}"), r.rect, o.to_string()));
+                }
+            });
             elems.extend(options);
             let response = crate::widgets::accessible_name(r.response, label);
             elems.push((eid, response.rect, shown.to_string()));
@@ -530,11 +525,11 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             // (`render/src/transitions`), so it must not be read through egui's linear colours
             let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-            let r = egui::color_picker::color_edit_button_srgba(ui, &mut srgb, egui::color_picker::Alpha::Opaque);
-            elems.push((eid, r.rect, format!("{c:?}")));
+            let picked = Swatch::new(pid, label).show(ui, &mut srgb);
+            elems.push((eid, picked.response.rect, format!("{c:?}")));
             let alpha = c[3];
-            r.changed().then(|| {
-                let mut v = drag(&r);
+            picked.response.changed().then(|| {
+                let mut v = json!({"merge": true, "begin": picked.change == ColorChange::Begins});
                 v["params"] = json!({ pid: [f32::from(srgb.r()) / 255.0, f32::from(srgb.g()) / 255.0, f32::from(srgb.b()) / 255.0, alpha] });
                 v
             })
@@ -544,8 +539,8 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             let (mut px, mut py) = (if p.x.is_nan() { frame.0 / 2.0 } else { p.x }, if p.y.is_nan() { frame.1 / 2.0 } else { p.y });
             let mut out = None;
             ui.horizontal(|ui| {
-                let rx = ui.add(crate::widgets::number_drag(&mut px).speed(1.0).prefix("x "));
-                let ry = ui.add(crate::widgets::number_drag(&mut py).speed(1.0).prefix("y "));
+                let rx = ui.add(crate::own::Number::new(&mut px).speed(1.0).prefix("x "));
+                let ry = ui.add(crate::own::Number::new(&mut py).speed(1.0).prefix("y "));
                 elems.push((format!("{eid}.x"), rx.rect, format!("{px}")));
                 elems.push((format!("{eid}.y"), ry.rect, format!("{py}")));
                 for r in [&rx, &ry] {
@@ -584,40 +579,28 @@ pub fn duration_dialog(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let (rate, drop_frame) = (seq.settings.frame_rate.sane(), seq.settings.drop_frame);
     let (mut keep, mut apply) = (true, false);
     let mut elems: Elems = Vec::new();
-    egui::Window::new(tl!("Set Transition Duration"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .collapsible(false)
-        .resizable(false)
-        .default_width(260.0)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Set Transition Duration")) {
-                keep = false;
-            }
+    let closed =
+        crate::own::Dialog::new(egui::Id::unique(tl!("Set Transition Duration")), tl!("Set Transition Duration")).width(260.0).show(ctx, app.tokens, |ui| {
             ui.horizontal(|ui| {
                 ui.label(tl!("Duration:"));
                 let r = duration_field(ui, &mut d.frames, max_frames, rate, drop_frame);
                 elems.push(("transitionDuration.value".into(), r.rect, timecode(d.frames as f64, rate, drop_frame)));
             });
             ui.add_space(8.0);
-            // one row high: a right-to-left layout would otherwise take the window's whole height
-            let row = egui::vec2(ui.available_width().max(220.0), ui.spacing().interact_size.y);
-            ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            crate::widgets::dialog_buttons(ui, |ui| {
+                let c = ui.press(tl!("Cancel"));
+                elems.push(("transitionDuration.cancel".into(), c.rect, "Cancel".into()));
+                keep &= !c.clicked();
                 let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
                 elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
                 apply |= o.clicked();
-                let c = ui.button(tl!("Cancel"));
-                elems.push(("transitionDuration.cancel".into(), c.rect, "Cancel".into()));
-                keep &= !c.clicked();
             });
         });
+    if closed {
+        keep = false;
+    }
     for (eid, r, l) in elems {
         app.auto.add(&eid, r, &l);
-    }
-    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-        keep = false;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::Enter)) && !ctx.egui_wants_keyboard_input() {
         apply = true;

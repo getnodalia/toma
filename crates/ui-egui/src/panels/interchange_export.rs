@@ -7,7 +7,7 @@
 //! `<p>.audioFormat.<wav|aiff|mxf>` (mxf: AAF only), `<p>.sampleRate.<rate>`, `<p>.bitDepth.<16|24>`, `<p>.trimAudio`,
 //! `<p>.handles` (frames), `<p>.renderAudioEffects`, `<p>.title` (OMF), `<p>.ok`, `<p>.cancel`.
 
-use crate::widgets::CenteredDialog as _;
+use crate::own::Controls as _;
 use serde_json::{Value, json};
 
 use crate::TomaApp;
@@ -71,20 +71,17 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let mut elems: Vec<(String, egui::Rect, String)> = Vec::new();
     let title = if d.omf { "OMF Export Settings" } else { "AAF Export Settings" };
     let shown = if d.omf { tl!("OMF Export Settings") } else { tl!("AAF Export Settings") };
-    egui::Window::new(shown).title_bar(false).id(egui::Id::unique(title)).collapsible(false).resizable(false).centered(ctx).show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, &*shown) {
-            close = true;
-        }
+    let closed = crate::own::Dialog::new(egui::Id::unique(title), shown).show(ctx, app.tokens, |ui| {
         ui.set_min_width(380.0);
         egui::Grid::new("interchange-export-grid").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
             if d.omf {
                 ui.label(tl!("OMF Title:"));
-                let r = ui.text_edit_singleline(&mut d.title);
+                let r = ui.add(crate::widgets::text_line(&mut d.title));
                 elems.push((format!("{p}.title"), r.rect, d.title.clone()));
                 ui.end_row();
             } else {
                 ui.label("");
-                let r = ui.checkbox(&mut d.mixdown_video, tl!("Mixdown video"));
+                let r = ui.check(&mut d.mixdown_video, tl!("Mixdown video"));
                 elems.push((format!("{p}.mixdownVideo"), r.rect, d.mixdown_video.to_string()));
                 ui.end_row();
             }
@@ -96,7 +93,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     vec![("embedded", tl!("Embed")), ("separate", tl!("Separate Files")), ("linked", tl!("Link to Media"))]
                 };
                 for (k, label) in &modes {
-                    let r = ui.radio(d.audio == *k, *label);
+                    let r = ui.mark(d.audio == *k, *label);
                     if r.clicked() {
                         d.audio = k;
                     }
@@ -109,7 +106,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 let formats: &[(&'static str, &str)] =
                     if d.omf { &[("wav", "Broadcast Wave"), ("aiff", "AIFF")] } else { &[("wav", "Broadcast Wave"), ("aiff", "AIFF"), ("mxf", "OP-Atom MXF")] };
                 for &(k, label) in formats {
-                    let r = ui.add_enabled(d.audio == "separate", egui::RadioButton::new(d.format == k, label));
+                    let r = ui.add_enabled(d.audio == "separate", crate::own::Radio::new(d.format == k, label));
                     if r.clicked() {
                         d.format = k;
                     }
@@ -120,7 +117,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.label(tl!("Sample Rate:"));
             ui.horizontal(|ui| {
                 for r in RATES {
-                    let b = ui.radio(d.sample_rate == r, format!("{r}"));
+                    let b = ui.mark(d.sample_rate == r, format!("{r}"));
                     if b.clicked() {
                         d.sample_rate = r;
                     }
@@ -131,7 +128,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.label(tl!("Bits per Sample:"));
             ui.horizontal(|ui| {
                 for b in [16u16, 24] {
-                    let r = ui.radio(d.bits == b, format!("{b}"));
+                    let r = ui.mark(d.bits == b, format!("{b}"));
                     if r.clicked() {
                         d.bits = b;
                     }
@@ -141,25 +138,25 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             ui.end_row();
             ui.label(tl!("Rendering:"));
             let linked = d.audio == "linked";
-            let r = ui.add_enabled(!linked, egui::Checkbox::new(&mut d.trim, tl!("Trim audio files")));
+            let r = ui.add_enabled(!linked, crate::own::Check::new(&mut d.trim, tl!("Trim audio files")));
             elems.push((format!("{p}.trimAudio"), r.rect, d.trim.to_string()));
             ui.end_row();
             ui.label(tl!("Handle Frames:"));
-            let r = ui.add_enabled(d.trim && !linked, crate::widgets::number_drag(&mut d.handles).range(0..=10_000));
+            let r = ui.add_enabled(d.trim && !linked, crate::own::Number::new(&mut d.handles).range(0..=10_000));
             elems.push((format!("{p}.handles"), r.rect, d.handles.to_string()));
             ui.end_row();
             ui.label("");
-            let r = ui.add_enabled(!linked, egui::Checkbox::new(&mut d.render_effects, tl!("Render audio clip effects")));
+            let r = ui.add_enabled(!linked, crate::own::Check::new(&mut d.render_effects, tl!("Render audio clip effects")));
             elems.push((format!("{p}.renderAudioEffects"), r.rect, d.render_effects.to_string()));
             ui.end_row();
             ui.label("");
-            let r = ui.checkbox(&mut d.breakout, tl!("Breakout to mono"));
+            let r = ui.check(&mut d.breakout, tl!("Breakout to mono"));
             elems.push((format!("{p}.breakoutToMono"), r.rect, d.breakout.to_string()));
             ui.end_row();
         });
         ui.add_space(8.0);
         crate::widgets::dialog_buttons(ui, |ui| {
-            let c = ui.button(tl!("Cancel"));
+            let c = ui.press(tl!("Cancel"));
             elems.push((format!("{p}.cancel"), c.rect, "Cancel".into()));
             if c.clicked() {
                 close = true;
@@ -171,11 +168,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             }
         });
     });
+    if closed {
+        close = true;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        close = true;
     }
     if apply {
         close = true;

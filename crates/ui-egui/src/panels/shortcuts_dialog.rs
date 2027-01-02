@@ -12,8 +12,9 @@
 //! `shortcuts.cell.<command>` (click = record), `shortcuts.add.<command>`, `shortcuts.assignKey`,
 //! `shortcuts.undo`, `shortcuts.redo`, `shortcuts.clear`, `shortcuts.cancel`, `shortcuts.ok`.
 
+use crate::own::Controls as _;
 use egui::text::LayoutJob;
-use egui::{Align2, Color32, CornerRadius, FontId, Rect, RichText, Sense, Stroke, StrokeKind, TextFormat, pos2, vec2};
+use egui::{Align2, Color32, FontId, Rect, RichText, Sense, Stroke, StrokeKind, TextFormat, pos2, vec2};
 use serde::Serialize;
 use serde_json::{Value, json};
 use toma_engine::shortcuts::{APPLICATION, Chord, KEYS, Mods, PANELS, Platform};
@@ -22,11 +23,6 @@ use crate::TomaApp;
 use crate::native_dialogs::FileDialog;
 use crate::theme::Tokens;
 
-/// Key colours (our own palette): application-wide, panel-specific, unassigned, held modifier.
-pub const APP_KEY: Color32 = Color32::from_rgb(0x74, 0x57, 0xc8);
-pub const PANEL_KEY: Color32 = Color32::from_rgb(0x4a, 0xa6, 0x84);
-pub const FREE_KEY: Color32 = Color32::from_rgb(0x5a, 0x5a, 0x5e);
-const MOD_KEY: Color32 = Color32::from_rgb(0x2f, 0x62, 0xc0);
 const WARN: Color32 = Color32::from_rgb(0xe8, 0xa0, 0x3c);
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -148,24 +144,8 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let screen = ctx.content_rect();
     let size = dialog_size(screen.size());
     let mut close: Option<bool> = None; // Some(true) = OK, Some(false) = Cancel
-    let mut open = true;
-    egui::Window::new(tl!("Keyboard Shortcuts"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .open(&mut { open })
-        .id(egui::Id::unique("Keyboard Shortcuts"))
-        .id(egui::Id::unique("keyboard-shortcuts"))
-        .collapsible(false)
-        .resizable(false)
-        .fixed_size(size)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .frame(egui::Frame::window(&ctx.global_style()).fill(t.panel_bg).inner_margin(14.0))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Keyboard Shortcuts")) {
-                open = false;
-            }
-            ui.set_width(size.x);
+    let closed =
+        crate::own::Dialog::new(egui::Id::unique("keyboard-shortcuts"), tl!("Keyboard Shortcuts")).width(size.x).height(size.y - 36.0).show(ctx, t, |ui| {
             header(app, ui, &t);
             ui.add_space(8.0);
             let kb_h = keyboard_height(size);
@@ -188,7 +168,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             ui.add_space(6.0);
             close = footer(app, ui, &t);
         });
-    if !open {
+    if closed {
         close = Some(false);
     }
     match close {
@@ -216,7 +196,7 @@ fn keyboard_height(size: egui::Vec2) -> f32 {
 }
 
 fn small_button(app: &mut TomaApp, ui: &mut egui::Ui, id: &str, label: &str, enabled: bool) -> bool {
-    let r = ui.add_enabled(enabled, egui::Button::new(RichText::new(label).size(12.5)).min_size(vec2(0.0, 24.0)));
+    let r = ui.add_enabled(enabled, crate::own::Button::new(RichText::new(label).size(12.5)).min_size(vec2(0.0, 24.0)));
     app.auto.add(id, r.rect, label);
     r.clicked()
 }
@@ -230,17 +210,16 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Preset:")).size(13.0).color(t.text_dim));
         let shown = if modified { tlf!("{active} (modified)", active) } else { active.clone() };
-        let r =
-            nodalia_ui::ComboBox::from_id_salt("shortcuts-preset").icon(crate::widgets::combo_chevron).width(280.0).selected_text(shown).show_ui(ui, |ui| {
-                for name in builtin.iter().chain(custom.iter()) {
-                    let r = ui.selectable_label(*name == active && !modified, name);
-                    app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
-                    if r.clicked() {
-                        exec(app, "shortcuts.loadPreset", json!({"name": name}));
-                        app.shortcut_editor.message = tlf!("Loaded “{name}”", name);
-                    }
+        let r = crate::own::Combo::new("shortcuts-preset").width(280.0).selected_text(shown).show_ui(ui, |ui| {
+            for name in builtin.iter().chain(custom.iter()) {
+                let r = ui.choice(*name == active && !modified, name);
+                app.auto.add(&format!("shortcuts.preset.{name}"), r.rect, name);
+                if r.clicked() {
+                    exec(app, "shortcuts.loadPreset", json!({"name": name}));
+                    app.shortcut_editor.message = tlf!("Loaded “{name}”", name);
                 }
-            });
+            }
+        });
         app.auto.add("shortcuts.preset", r.response.rect, "Preset");
         ui.add_space(8.0);
         if small_button(app, ui, "shortcuts.saveAs", tl!("Save As…"), true) {
@@ -300,14 +279,13 @@ fn header(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Commands:")).size(13.0).color(t.text_dim));
         let cur = app.shortcut_editor.context.clone();
-        let r = nodalia_ui::ComboBox::from_id_salt("shortcuts-context")
-            .icon(crate::widgets::combo_chevron)
+        let r = crate::own::Combo::new("shortcuts-context")
             .width(280.0)
             .selected_text(crate::i18n::t(if cur.is_empty() { APPLICATION } else { &cur }))
             .show_ui(ui, |ui| {
                 for c in std::iter::once(APPLICATION).chain(PANELS.iter().copied()) {
                     let label = if c == APPLICATION { crate::i18n::t(c).to_string() } else { tlf!("{panel} Panel", panel = crate::i18n::t(c)) };
-                    let r = ui.selectable_label(cur == c, label);
+                    let r = ui.choice(cur == c, label);
                     app.auto.add(&format!("shortcuts.context.{c}"), r.rect, c);
                     if r.clicked() {
                         app.shortcut_editor.context = c.to_string();
@@ -463,6 +441,15 @@ fn key_legend(name: &str, mac: bool) -> String {
     }
 }
 
+const KEY_RADIUS: f32 = 6.0;
+/// From the side of a key to what is written on it.
+const KEY_PAD: f32 = 6.0;
+
+/// The dot, in the corner of a key, of a shortcut that only one panel has.
+fn panel_mark(p: &egui::Painter, key: Rect, t: &Tokens) {
+    p.circle_filled(key.right_bottom() - vec2(8.0, 8.0), 2.5, t.accent);
+}
+
 fn keyboard(app: &mut TomaApp, ui: &mut egui::Ui, area: Rect, t: &Tokens) {
     let mac = cfg!(target_os = "macos");
     // held modifiers count as the filter too (outside recording)
@@ -502,46 +489,39 @@ fn keyboard(app: &mut TomaApp, ui: &mut egui::Ui, area: Rect, t: &Tokens) {
         };
         let resp = ui.interact(r, egui::Id::unique(&id), Sense::click());
         let p = ui.painter();
-        let base = if is_mod {
-            if mod_on { MOD_KEY } else { FREE_KEY.gamma_multiply(0.8) }
-        } else if app_cmd.is_some() {
-            APP_KEY
-        } else if panel_cmd.is_some() {
-            PANEL_KEY
-        } else {
-            FREE_KEY
+        let ground = match (is_mod, resp.hovered()) {
+            (true, _) if mod_on => t.accent,
+            (_, true) => t.hover,
+            (false, false) if app_cmd.is_some() => t.pressed,
+            _ => t.field_bg,
         };
-        p.rect_filled(r, CornerRadius::same(3), base);
-        if app_cmd.is_some() && panel_cmd.is_some() {
-            // both: lower-right triangle in the panel colour
-            p.add(egui::Shape::convex_polygon(vec![r.right_top(), r.right_bottom(), r.left_bottom()], PANEL_KEY, Stroke::NONE));
-        }
-        if resp.hovered() {
-            p.rect_stroke(r, CornerRadius::same(3), Stroke::new(1.5, Color32::WHITE), StrokeKind::Inside);
+        p.rect_filled(r, KEY_RADIUS, ground);
+        if panel_cmd.is_some() {
+            panel_mark(p, r, t);
         }
         if app.shortcut_editor.key.as_deref() == Some(name) {
-            p.rect_stroke(r, CornerRadius::same(3), Stroke::new(2.0, t.accent), StrokeKind::Inside);
+            p.rect_stroke(r, KEY_RADIUS, Stroke::new(1.5, t.accent), StrokeKind::Inside);
         }
+        let (ink, dim) = if mod_on { (Tokens::ink_on(t.accent), Tokens::ink_on(t.accent)) } else { (t.text, t.text_dim) };
         let fs = (uy * 0.2).clamp(8.5, 12.0);
         if let Some(cmd) = app_cmd.as_ref().or(panel_cmd.as_ref()) {
-            // the name gets the key above its legend: 3 pt margins top and bottom, 1 pt between
+            // the name gets the key above its legend: 4 and 3 pt margins, 1 pt between
             let legend_h = ui.fonts_mut(|f| f.row_height(&FontId::proportional(fs)));
-            let space = vec2(r.width() - 8.0, r.height() - 7.0 - legend_h);
+            let space = vec2(r.width() - 2.0 * KEY_PAD, r.height() - 8.0 - legend_h);
             let label = label_of(app, cmd);
             let fit = remembered_key_label(ui, &label, space, fs);
-            let mut job = LayoutJob::single_section(fit.rows.join("\n"), TextFormat::simple(FontId::proportional(fit.size), Color32::WHITE));
+            let mut job = LayoutJob::single_section(fit.rows.join("\n"), TextFormat::simple(FontId::proportional(fit.size), ink));
             job.wrap.max_width = f32::INFINITY;
             let g = ui.fonts_mut(|f| f.layout_job(job));
-            ui.painter().with_clip_rect(r).galley(r.min + vec2(4.0, 3.0), g, Color32::WHITE);
+            ui.painter().with_clip_rect(r).galley(r.min + vec2(KEY_PAD, 4.0), g, ink);
         }
         // the key's own legend stays inside the key too ("⌦ Fwd Del" ran into End)
-        ui.painter().with_clip_rect(r).text(
-            r.left_bottom() + vec2(4.0, -3.0),
-            Align2::LEFT_BOTTOM,
-            key_legend(name, mac),
-            FontId::proportional(fs),
-            Color32::from_white_alpha(220),
-        );
+        let legend = key_legend(name, mac);
+        // and off the dot of a panel's shortcut
+        let room = r.width() - 2.0 * KEY_PAD - if panel_cmd.is_some() { 6.0 } else { 0.0 };
+        let wide = ui.fonts_mut(|f| f.layout_no_wrap(legend.clone(), FontId::proportional(fs), dim).size().x);
+        let fs = (fs * (room / wide.max(1.0)).min(1.0)).max(MIN_KEY_LABEL_FS);
+        ui.painter().with_clip_rect(r).text(r.left_bottom() + vec2(KEY_PAD, -3.0), Align2::LEFT_BOTTOM, legend, FontId::proportional(fs), dim);
         let tip = match (&app_cmd, &panel_cmd) {
             (Some(a), Some(b)) => format!("{} / {} ({})", label_of(app, a), label_of(app, b), panel.clone().unwrap_or_default()),
             (Some(a), None) => label_of(app, a),
@@ -773,13 +753,16 @@ fn ellipsize(text: &str, max_w: f32, width: &mut impl FnMut(&str) -> f32) -> Str
 
 fn legend(ui: &mut egui::Ui, t: &Tokens) {
     ui.horizontal(|ui| {
-        for (c, text) in [
-            (APP_KEY, tl!("Application shortcuts work whatever panel has focus")),
-            (PANEL_KEY, tl!("Panel shortcuts override application shortcuts while that panel has focus")),
-            (MOD_KEY, tl!("Modifier held / selected")),
+        for (ground, mark, text) in [
+            (t.pressed, false, tl!("Application shortcuts work whatever panel has focus")),
+            (t.field_bg, true, tl!("Panel shortcuts override application shortcuts while that panel has focus")),
+            (t.accent, false, tl!("Modifier held / selected")),
         ] {
-            let (r, _) = ui.allocate_exact_size(vec2(14.0, 14.0), Sense::hover());
-            ui.painter().rect_filled(r, 2.0, c);
+            let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
+            ui.painter().rect_filled(r, 4.0, ground);
+            if mark {
+                panel_mark(ui.painter(), r, t);
+            }
             ui.label(RichText::new(text).size(12.0).color(t.text_dim));
             ui.add_space(14.0);
         }
@@ -810,30 +793,23 @@ fn command_list(app: &mut TomaApp, ui: &mut egui::Ui, height: f32, t: &Tokens) {
     let (hr, _) = ui.allocate_exact_size(vec2(w, 22.0), Sense::hover());
     ui.painter().text(hr.left_center() + vec2(8.0, 0.0), Align2::LEFT_CENTER, tl!("Command"), Tokens::semibold(12.5), t.text_dim);
     ui.painter().text(pos2(hr.min.x + w * 0.58, hr.center().y), Align2::LEFT_CENTER, tl!("Shortcut"), Tokens::semibold(12.5), t.text_dim);
-    egui::ScrollArea::vertical().id_salt("shortcuts-list").max_height(height - 50.0).auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().id_salt("shortcuts-list").max_height(height - 50.0).auto_shrink([false, false]).show(ui, |ui| {
         let mut last_cat = String::new();
-        for (i, row) in rows.iter().enumerate() {
+        for row in &rows {
             let id = row["id"].as_str().unwrap_or("").to_string();
             let cat = row["category"].as_str().unwrap_or("").to_string();
             if cat != last_cat {
                 let (cr, _) = ui.allocate_exact_size(vec2(w, 22.0), Sense::hover());
-                let c = cr.left_center() + vec2(9.0, 0.0);
-                ui.painter().add(egui::Shape::convex_polygon(vec![c + vec2(-4.0, -2.5), c + vec2(4.0, -2.5), c + vec2(0.0, 3.0)], t.text_dim, Stroke::NONE));
-                ui.painter().text(cr.left_center() + vec2(20.0, 0.0), Align2::LEFT_CENTER, crate::i18n::t(&cat), Tokens::semibold(12.0), t.text);
+                ui.painter().text(cr.left_center() + vec2(8.0, 0.0), Align2::LEFT_CENTER, crate::i18n::t(&cat), Tokens::semibold(12.0), t.text);
                 last_cat = cat;
             }
             let (r, resp) = ui.allocate_exact_size(vec2(w, 26.0), Sense::click());
             let selected = app.shortcut_editor.selected.as_deref() == Some(id.as_str());
-            let bg = if selected {
-                t.row_selected
-            } else if i % 2 == 0 {
-                t.app_bg
-            } else {
-                t.row_alt
-            };
-            ui.painter().rect_filled(r, 0.0, bg);
+            if selected || resp.hovered() {
+                ui.painter().rect_filled(r.shrink2(vec2(0.0, 1.0)), t.radius_sm, if selected { t.row_selected } else { t.hover });
+            }
             ui.painter().text(
-                r.left_center() + vec2(22.0, 0.0),
+                r.left_center() + vec2(18.0, 0.0),
                 Align2::LEFT_CENTER,
                 crate::i18n::t(row["label"].as_str().unwrap_or("")),
                 Tokens::ui(12.5),
@@ -917,11 +893,10 @@ fn key_detail(app: &mut TomaApp, ui: &mut egui::Ui, height: f32, t: &Tokens) {
     ui.painter().text(hr.left_center() + vec2(8.0, 0.0), Align2::LEFT_CENTER, tl!("Modifiers"), Tokens::semibold(12.5), t.text_dim);
     ui.painter().text(hr.left_center() + vec2(110.0, 0.0), Align2::LEFT_CENTER, tl!("Command"), Tokens::semibold(12.5), t.text_dim);
     let list = key.as_ref().and_then(|k| app.session.execute("shortcuts.forKey", json!({"key": k})).ok()).unwrap_or_default();
-    egui::ScrollArea::vertical().id_salt("shortcuts-key").max_height(height - 90.0).auto_shrink([false, false]).show(ui, |ui| {
+    crate::own::Area::vertical().id_salt("shortcuts-key").max_height(height - 90.0).auto_shrink([false, false]).show(ui, |ui| {
         let w = ui.available_width();
-        for (i, b) in list.as_array().into_iter().flatten().enumerate() {
+        for b in list.as_array().into_iter().flatten() {
             let (r, _) = ui.allocate_exact_size(vec2(w, 24.0), Sense::hover());
-            ui.painter().rect_filled(r, 0.0, if i % 2 == 0 { t.app_bg } else { t.row_alt });
             let keys = b["keys"].as_str().unwrap_or("");
             let mods = Chord::parse(keys).map(|c| {
                 let k = Chord { mods: c.mods, key: c.key };
@@ -988,7 +963,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, t: &Tokens) -> Option<bool> {
             if ok.clicked() {
                 close = Some(true);
             }
-            let cancel = ui.add(egui::Button::new(RichText::new(tl!("Cancel")).size(13.0)).min_size(vec2(72.0, 28.0)).corner_radius(14.0));
+            let cancel = ui.add(crate::own::Button::new(RichText::new(tl!("Cancel")).size(13.0)).min_size(vec2(72.0, 28.0)).corner_radius(14.0));
             app.auto.add("shortcuts.cancel", cancel.rect, "Cancel");
             if cancel.clicked() {
                 close = Some(false);

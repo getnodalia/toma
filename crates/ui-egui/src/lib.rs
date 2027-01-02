@@ -38,7 +38,6 @@ macro_rules! tlf {
 pub mod assistant;
 pub mod automation;
 pub mod brand;
-pub mod calc;
 pub mod capture;
 mod cjk;
 pub mod control;
@@ -58,6 +57,7 @@ mod ime_reset;
 pub mod links;
 pub mod menus;
 pub mod native_dialogs;
+mod own;
 pub mod panels;
 pub mod perf;
 #[cfg(not(target_arch = "wasm32"))]
@@ -198,6 +198,15 @@ pub struct TomaApp {
     pub session: Session,
     /// Frames of the recent projects shown on Home.
     pub(crate) recent_thumbs: recent_thumbs::RecentThumbs,
+    /// What Home remembers between frames (its "see all" and the ages of the recent files).
+    pub(crate) home_start: nodalia_theme::creator_start::State,
+    pub(crate) looks: panels::color_looks::Looks,
+    pub(crate) clips: panels::clips::Clips,
+    pub(crate) icon_views: panels::icon_view::IconViews,
+    pub(crate) list_views: panels::list_view::ListViews,
+    pub(crate) browser_cards: panels::browser_cards::BrowserCards,
+    pub(crate) lists: panels::rows::Lists,
+    pub(crate) grading_cards: panels::effects::GradingCards,
     pub ui: UiState,
     pub tokens: Tokens,
     pub frames: Arc<FrameServer>,

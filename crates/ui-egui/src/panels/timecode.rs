@@ -8,6 +8,7 @@
 //! `timecode.row.<i>.mode.<mode>`, `.source.<source>`, `.display.<n>`, `.remove`.
 //! State: `ui.panels.timecode`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Rect, Sense, pos2, vec2};
 use toma_project::ItemKind;
 use toma_time::{FrameRate, Tick, TimeDisplay, format_time};
@@ -111,7 +112,10 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     for (i, row) in rows.iter().enumerate() {
         let big = i == 0;
         let (value, caption) = row_text(app, row);
-        let size = if big { (rect.height() * 0.32).clamp(22.0, 64.0).min(rect.width() / 7.0) } else { 20.0 };
+        // as large as there is room for, with some at its sides
+        let wide = ui.painter().layout_no_wrap(value.clone(), Tokens::mono(20.0), t.text).size().x.max(1.0);
+        let fits = 20.0 * (rect.width() - 40.0).max(20.0) / wide;
+        let size = if big { (rect.height() * 0.32).clamp(22.0, 64.0).min(fits) } else { fits.min(20.0) };
         let h = size * 1.25 + if show_name { 16.0 } else { 4.0 };
         let r = Rect::from_min_size(pos2(rect.min.x + 8.0, y), vec2(rect.width() - 16.0, h));
         if r.max.y > rect.max.y - 24.0 && i > 0 {
@@ -128,7 +132,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             let mut nr = *row;
             let mut picks: Vec<(String, Rect, String, bool)> = Vec::new();
             let mut pick = |ui: &mut egui::Ui, id: String, label: &str, on: bool| {
-                let r = ui.selectable_label(on, label);
+                let r = ui.choice(on, label);
                 picks.push((id, r.rect, label.to_string(), r.clicked()));
                 r.clicked()
             };

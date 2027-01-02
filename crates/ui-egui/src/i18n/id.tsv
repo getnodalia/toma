@@ -255,6 +255,8 @@
 	Plugins…	Plugin…
 	Polygon	Poligon
 	Preferences	Preferensi
+	Preferences…	Preferensi…
+	Quit	Keluar
 	Previous in Sequence	Sebelumnya di Sekuens
 	Previous in Track	Sebelumnya di Trek
 	Program	Program
@@ -551,6 +553,10 @@
 	Mute	Bisukan
 	Send {n} Level	Level Kirim {n}
 	Show Keyframes	Tampilkan Bingkai Kunci
+	Lock Track	Kunci Trek
+	Sync Lock	Kunci Sinkronisasi
+	Show Track	Tampilkan Trek
+	Show Layer	Tampilkan Lapisan
 	Clip Keyframes	Bingkai Kunci Klip
 	Track Keyframes	Bingkai Kunci Trek
 	Delete	Hapus
@@ -991,7 +997,6 @@
 	Remove Media Cache Files	Hapus Berkas Cache Media
 	Deleted {n} file(s), {size}.	{n} berkas dihapus, {size}.
 	Reset…	Atur Ulang…
-	Source · {name}	Sumber · {name}
 	Reset Effect	Atur Ulang Efek
 	Reset Parameter	Atur Ulang Parameter
 	Save Preset…	Simpan Preset…
@@ -1114,7 +1119,9 @@
 	Show All	Tampilkan Semua
 	Post-Fader	Pasca-Fader
 	Remove Effect	Hapus Efek
-	Fill the slots above first	Isi slot di atas terlebih dahulu
+	Sends	Send
+	Add Effect	Tambah Efek
+	Add Send	Tambah Send
 	pre 	pra 
 	Pre-Fader	Pra-Fader
 	Mute Send	Bisukan Send
@@ -3895,3 +3902,62 @@
 	Color Wheels	Roda Warna
 	Original	Asli
 	What is this clip?	Klip apa ini?
+	All Supported Files	Semua file yang didukung
+	Video Files	File video
+	Audio Files	File audio
+	Still Images	Gambar diam
+	Projects and Interchange	Proyek dan file pertukaran
+	Caption	Teks
+	Move Up	Naik
+	Move Down	Turun
+	Retry	Coba Lagi
+	Undock Panel Group	Lepaskan Grup Panel
+	Close Panel Group	Tutup Grup Panel
+	Refreshed {n} media item(s) changed on disk	Item media yang diperbarui karena berubah di disk: {n}
+	Source audio stopped responding: playing without sound	Audio sumber berhenti merespons: diputar tanpa suara
+	Source audio failed: {e}	Audio sumber gagal: {e}
+	no clips selected	Tidak ada klip yang dipilih
+	select a clip	Pilih sebuah klip
+	select a clip with audio	Pilih klip yang memiliki audio
+	select clips in the Project panel	Pilih klip di panel Proyek
+	select a clip in the Project panel	Pilih sebuah klip di panel Proyek
+	no clip in the Source monitor	Tidak ada klip di monitor sumber
+	no multi-camera clip at the playhead	Tidak ada klip multi-kamera di kepala putar
+	nothing selected	Tidak ada yang dipilih
+	nothing to undo	Tidak ada yang bisa diurungkan
+	nothing to redo	Tidak ada yang bisa diulangi
+	clipboard is empty	Papan klip kosong
+	mark an In and an Out point first	Tandai titik masuk dan titik keluar terlebih dahulu
+	mark an In or Out point first	Tandai titik masuk atau titik keluar terlebih dahulu
+	no edit points selected	Tidak ada titik edit yang dipilih
+	there are no guides to save	Tidak ada garis bantu untuk disimpan
+	the sequence is empty	Sekuens kosong
+	no active sequence	Tidak ada sekuens aktif
+	no clip at the playhead	Tidak ada klip di kepala putar
+	no matches	Tidak ada hasil
+	there are no captions	Tidak ada takarir
+	the sequence has no caption track	Sekuens tidak memiliki trek takarir
+	select a graphic clip	Pilih klip grafis
+	no targeted tracks	Tidak ada trek target
+	copy a clip first	Salin sebuah klip terlebih dahulu
+	select an offline clip	Pilih klip offline
+	there are no through edits to join	Tidak ada edit tembus untuk digabungkan
+	select clips in the Project panel or the Timeline	Pilih klip di panel Proyek atau linimasa
+	no clip under the playhead	Tidak ada klip di bawah kepala putar
+	a preset needs a name	Prasetel memerlukan nama
+	the project has not been saved yet	Proyek belum disimpan
+	the clip's media is offline	Media klip sedang offline
+	no tracks to delete	Tidak ada trek untuk dihapus
+	there are no render files	Tidak ada berkas render
+	select clips or edit points	Pilih klip atau titik edit
+	no transition could be applied to the selection	Tidak ada transisi yang dapat diterapkan pada pilihan
+	the history is empty	Riwayat kosong
+	the frame is still loading; export it again in a moment	Bingkai masih dimuat; ekspor lagi sebentar lagi
+	save the project first: extracted audio is written next to it	Simpan proyek terlebih dahulu: audio yang diekstrak ditulis di sampingnya
+	cancelled	Dibatalkan
+	select a clip with a media file	Pilih klip yang memiliki berkas media
+	select a nested sequence clip	Pilih klip sekuens bersarang
+	use Find… first	Gunakan Cari… terlebih dahulu
+	Operating system	Sistem operasi
+	GPU acceleration	Akselerasi GPU
+	{n} hardware threads	{n} utas perangkat keras

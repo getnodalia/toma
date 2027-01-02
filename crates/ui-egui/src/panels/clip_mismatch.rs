@@ -6,7 +6,7 @@
 //!
 //! Automation ids: `clipMismatch.change`, `clipMismatch.keep`.
 
-use egui::{Frame, Margin, RichText};
+use egui::RichText;
 use serde_json::{Value, json};
 use toma_engine::project::{ItemId, SequenceSettings};
 
@@ -64,28 +64,21 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     };
     let t = app.tokens;
     let mut answer = None;
-    let r = egui::Modal::new(egui::Id::unique("clip-mismatch-modal")).frame(super::file_dialogs::modal_frame(&t)).show(ctx, |ui| {
-        ui.set_width(500.0);
-        Frame::new().inner_margin(Margin { left: 28, right: 28, top: 24, bottom: 20 }).show(ui, |ui| {
-            ui.label(RichText::new(tl!("Clip Mismatch Warning")).size(18.0).strong().color(t.text));
-            ui.add_space(6.0);
-            ui.separator();
-            ui.add_space(6.0);
-            ui.label(RichText::new(tl!("This clip does not match the sequence settings.")).size(13.5).color(t.text));
-            ui.add_space(8.0);
-            ui.label(RichText::new(tlf!("Clip: {settings}", settings = describe(&clip))).size(12.5).color(t.text_dim));
-            ui.label(RichText::new(tlf!("Sequence: {settings}", settings = describe(&seq))).size(12.5).color(t.text_dim));
-            ui.add_space(8.0);
-            ui.label(RichText::new(tl!("Change the sequence to match the clip's settings?")).size(13.5).color(t.text));
-            ui.add_space(18.0);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if super::file_dialogs::button(app, ui, "clipMismatch.change", tl!("Change Sequence Settings"), true) {
-                    answer = Some(true);
-                }
-                if super::file_dialogs::button(app, ui, "clipMismatch.keep", tl!("Keep Existing Settings"), false) {
-                    answer = Some(false);
-                }
-            });
+    let left = crate::own::Dialog::new(egui::Id::unique("clip-mismatch-modal"), tl!("Clip Mismatch Warning")).width(444.0).over().show(ctx, t, |ui| {
+        ui.label(RichText::new(tl!("This clip does not match the sequence settings.")).size(13.5).color(t.text));
+        ui.add_space(8.0);
+        ui.label(RichText::new(tlf!("Clip: {settings}", settings = describe(&clip))).size(12.5).color(t.text_dim));
+        ui.label(RichText::new(tlf!("Sequence: {settings}", settings = describe(&seq))).size(12.5).color(t.text_dim));
+        ui.add_space(8.0);
+        ui.label(RichText::new(tl!("Change the sequence to match the clip's settings?")).size(13.5).color(t.text));
+        ui.add_space(18.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            if super::file_dialogs::button(app, ui, "clipMismatch.keep", tl!("Keep Existing Settings"), false) {
+                answer = Some(false);
+            }
+            if super::file_dialogs::button(app, ui, "clipMismatch.change", tl!("Change Sequence Settings"), true) {
+                answer = Some(true);
+            }
         });
     });
     if let Some(change) = answer {
@@ -99,8 +92,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
         }
         return false;
     }
-    // (the modal's own close also fires on Escape: not while a drag is being cancelled, #580)
-    if r.should_close() && !ctx.input(|i| i.pointer.any_down()) {
+    if left {
         app.clip_mismatch = None;
         return false;
     }

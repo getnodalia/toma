@@ -239,6 +239,8 @@
 	Plugins…	الملحقات…
 	Polygon	مضلع
 	Preferences	التفضيلات
+	Preferences…	التفضيلات…
+	Quit	إنهاء
 	Previous in Sequence	السابق في التسلسل
 	Previous in Track	السابق في المسار
 	Program	البرنامج
@@ -540,6 +542,10 @@
 	Mute	كتم
 	Send {n} Level	مستوى الإرسال {n}
 	Show Keyframes	إظهار الإطارات المفتاحية
+	Lock Track	قفل المسار
+	Sync Lock	قفل المزامنة
+	Show Track	إظهار المسار
+	Show Layer	إظهار الطبقة
 	Clip Keyframes	الإطارات المفتاحية للمقطع
 	Track Keyframes	الإطارات المفتاحية للمسار
 	Delete	حذف
@@ -982,7 +988,6 @@
 	Remove Media Cache Files	إزالة ملفات ذاكرة الوسائط المؤقتة
 	Deleted {n} file(s), {size}.	تم حذف {n} ملف (ملفات)، {size}.
 	Reset…	إعادة تعيين…
-	Source · {name}	المصدر · {name}
 	Reset Effect	إعادة تعيين التأثير
 	Reset Parameter	إعادة تعيين المعلمة
 	Save Preset…	حفظ الإعداد المسبق…
@@ -1105,7 +1110,9 @@
 	Show All	إظهار الكل
 	Post-Fader	بعد الفيدر
 	Remove Effect	إزالة التأثير
-	Fill the slots above first	املأ الفتحات أعلاه أولًا
+	Sends	الإرسالات
+	Add Effect	إضافة تأثير
+	Add Send	إضافة إرسال
 	pre 	قبل
 	Pre-Fader	قبل الفيدر
 	Mute Send	كتم الإرسال
@@ -3864,3 +3871,62 @@
 	Color Wheels	عجلات الألوان
 	Original	الأصلي
 	What is this clip?	ما نوع هذا المقطع؟
+	All Supported Files	كل الملفات المدعومة
+	Video Files	ملفات الفيديو
+	Audio Files	ملفات الصوت
+	Still Images	صور ثابتة
+	Projects and Interchange	المشاريع وملفات التبادل
+	Caption	تسمية توضيحية
+	Move Up	أعلى
+	Move Down	أسفل
+	Retry	إعادة المحاولة
+	Undock Panel Group	إلغاء إرساء مجموعة اللوحات
+	Close Panel Group	إغلاق مجموعة اللوحات
+	Refreshed {n} media item(s) changed on disk	عناصر الوسائط المحدَّثة بعد تغيّرها على القرص: {n}
+	Source audio stopped responding: playing without sound	توقف صوت المصدر عن الاستجابة: التشغيل بدون صوت
+	Source audio failed: {e}	فشل صوت المصدر: {e}
+	no clips selected	لا توجد مقاطع محددة
+	select a clip	حدد مقطعًا
+	select a clip with audio	حدد مقطعًا به صوت
+	select clips in the Project panel	حدد مقاطع في لوحة المشروع
+	select a clip in the Project panel	حدد مقطعًا في لوحة المشروع
+	no clip in the Source monitor	لا يوجد مقطع في شاشة المصدر
+	no multi-camera clip at the playhead	لا يوجد مقطع متعدد الكاميرات عند رأس التشغيل
+	nothing selected	لم يتم تحديد أي شيء
+	nothing to undo	لا يوجد ما يمكن التراجع عنه
+	nothing to redo	لا يوجد ما يمكن إعادته
+	clipboard is empty	الحافظة فارغة
+	mark an In and an Out point first	حدد نقطة دخول ونقطة خروج أولًا
+	mark an In or Out point first	حدد نقطة دخول أو خروج أولًا
+	no edit points selected	لا توجد نقاط تحرير محددة
+	there are no guides to save	لا توجد خطوط إرشاد لحفظها
+	the sequence is empty	التسلسل فارغ
+	no active sequence	لا يوجد تسلسل نشط
+	no clip at the playhead	لا يوجد مقطع عند رأس التشغيل
+	no matches	لا توجد نتائج
+	there are no captions	لا توجد تسميات توضيحية
+	the sequence has no caption track	لا يحتوي التسلسل على مسار للتسميات التوضيحية
+	select a graphic clip	حدد مقطع رسومات
+	no targeted tracks	لا توجد مسارات مستهدفة
+	copy a clip first	انسخ مقطعًا أولًا
+	select an offline clip	حدد مقطعًا غير متصل
+	there are no through edits to join	لا توجد تحريرات متصلة لضمها
+	select clips in the Project panel or the Timeline	حدد مقاطع في لوحة المشروع أو المخطط الزمني
+	no clip under the playhead	لا يوجد مقطع تحت رأس التشغيل
+	a preset needs a name	يحتاج الإعداد المسبق إلى اسم
+	the project has not been saved yet	لم يُحفظ المشروع بعد
+	the clip's media is offline	وسائط المقطع غير متصلة
+	no tracks to delete	لا توجد مسارات لحذفها
+	there are no render files	لا توجد ملفات تصيير
+	select clips or edit points	حدد مقاطع أو نقاط تحرير
+	no transition could be applied to the selection	تعذر تطبيق أي انتقال على التحديد
+	the history is empty	السجل فارغ
+	the frame is still loading; export it again in a moment	ما زال الإطار قيد التحميل؛ صدّره مرة أخرى بعد لحظات
+	save the project first: extracted audio is written next to it	احفظ المشروع أولًا: يُكتب الصوت المستخرج بجانبه
+	cancelled	أُلغي
+	select a clip with a media file	حدد مقطعًا له ملف وسائط
+	select a nested sequence clip	حدد مقطع تسلسل متداخل
+	use Find… first	استخدم «بحث…» أولًا
+	Operating system	نظام التشغيل
+	GPU acceleration	تسريع GPU
+	{n} hardware threads	مسارات المعالجة: {n}

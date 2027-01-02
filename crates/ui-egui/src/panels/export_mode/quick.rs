@@ -1,5 +1,6 @@
 use super::settings::{draft_text, location_link};
 use super::{Align2, Color32, DEFAULT_PRESET, Reg, Sense, Tokens, TomaApp, builtin_presets, is_export_busy, json, pos2, preset_key, vec2};
+use crate::own::Controls as _;
 
 // ---------------------------------------------------------------------------------------------
 // Quick Export (header)
@@ -86,7 +87,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new(tl!("Quick Export")).strong().size(14.0));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let r = ui.small_button(tl!("Close"));
+                    let r = ui.small_press(tl!("Close"));
                     reg.add("quickExport.close", r.rect, "Close");
                     close = r.clicked();
                 });
@@ -99,7 +100,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
                 browse = r.clicked();
                 ui.add_space(4.0);
                 ui.label(egui::RichText::new(tl!("Preset")).color(t.text_dim).size(11.5));
-                egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+                crate::own::Area::vertical().max_height(220.0).show(ui, |ui| {
                     for name in &presets {
                         let r = list_row(ui, &t, preset_key(name) == preset_key(&q.quick_preset), crate::i18n::t(name), 320.0);
                         reg.add(format!("quickExport.preset.{name}"), r.rect, name.clone());
@@ -112,7 +113,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
                 ui.label(egui::RichText::new(tlf!("Estimated file size: {size}", size = est.as_deref().unwrap_or("–"))).color(t.text_dim).size(11.5));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let r = ui.add(
-                        egui::Button::new(egui::RichText::new(tl!("Export")).color(crate::theme::Tokens::ink_on(t.accent)))
+                        crate::own::Button::new(egui::RichText::new(tl!("Export")).color(crate::theme::Tokens::ink_on(t.accent)))
                             .fill(t.accent)
                             .corner_radius(12.0)
                             .min_size(vec2(90.0, 26.0)),
@@ -145,7 +146,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
         }
         close = true;
     }
-    if close || crate::widgets::escape_closes(ctx) || (clicked_elsewhere && !toggled) {
+    if close || crate::own::escape_closes(ctx) || (clicked_elsewhere && !toggled) {
         app.ui.export.quick_open = false;
     }
 }

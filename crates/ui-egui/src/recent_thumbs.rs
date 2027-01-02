@@ -5,7 +5,10 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use nodalia_theme::thumbs::{self, Thumbnail, Thumbs};
+use nodalia_theme::thumbs::{Thumbnail, Thumbs};
+
+/// The longest side of a frame: Home shows them larger than a file list's card.
+const SIDE: u32 = 720;
 
 /// The store behind Recent projects. In memory until the desktop app asks for the disk cache
 /// ([`crate::TomaApp::cache_recent_thumbnails`]), so tests and tools never write to it.
@@ -13,13 +16,13 @@ pub(crate) struct RecentThumbs(Thumbs);
 
 impl Default for RecentThumbs {
     fn default() -> Self {
-        Self(Thumbs::in_dir(None, Arc::new(render)))
+        Self(Thumbs::sized_in_dir(None, SIDE, Arc::new(render)))
     }
 }
 
 impl RecentThumbs {
     pub(crate) fn on_disk() -> Self {
-        Self(Thumbs::new("toma", Arc::new(render)))
+        Self(Thumbs::sized("toma", SIDE, Arc::new(render)))
     }
 
     /// The thumbnail of `path` (its texture and size) once it is drawn; the first call starts it.
@@ -44,8 +47,8 @@ impl RecentThumbs {
 }
 
 fn render(path: &Path) -> Option<Thumbnail> {
-    let (w, h, rgba) = toma_engine::project_thumb::render(path.to_str()?, thumbs::SIZE, Arc::new(toma_engine::FsServices))?;
-    Thumbnail::fit(u32::try_from(w).ok()?, u32::try_from(h).ok()?, &rgba)
+    let (w, h, rgba) = toma_engine::project_thumb::render(path.to_str()?, SIDE, Arc::new(toma_engine::FsServices))?;
+    Thumbnail::fit_to(SIDE, u32::try_from(w).ok()?, u32::try_from(h).ok()?, &rgba)
 }
 
 impl crate::TomaApp {

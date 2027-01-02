@@ -239,6 +239,8 @@
 	Plugins…	პლაგინები…
 	Polygon	მრავალკუთხედი
 	Preferences	პარამეტრები
+	Preferences…	პარამეტრები…
+	Quit	გასვლა
 	Previous in Sequence	წინა მიმდევრობაში
 	Previous in Track	წინა ტრეკზე
 	Program	პროგრამა
@@ -540,6 +542,10 @@
 	Mute	დადუმება
 	Send {n} Level	გაგზავნის დონე {n}
 	Show Keyframes	საკვანძო კადრების ჩვენება
+	Lock Track	ტრეკის ჩაკეტვა
+	Sync Lock	სინქრონიზაციის ჩაკეტვა
+	Show Track	ტრეკის ჩვენება
+	Show Layer	ფენის ჩვენება
 	Clip Keyframes	კლიპის საკვანძო კადრები
 	Track Keyframes	ტრეკის საკვანძო კადრები
 	Delete	წაშლა
@@ -982,7 +988,6 @@
 	Remove Media Cache Files	მედიის ქეშის ფაილების წაშლა
 	Deleted {n} file(s), {size}.	წაიშალა {n} ფაილი, {size}.
 	Reset…	გადატვირთვა…
-	Source · {name}	წყარო · {name}
 	Reset Effect	ეფექტის გადატვირთვა
 	Reset Parameter	პარამეტრის გადატვირთვა
 	Save Preset…	პრესეტის შენახვა…
@@ -1105,7 +1110,9 @@
 	Show All	ყველას ჩვენება
 	Post-Fader	ფეიდერის შემდეგ
 	Remove Effect	ეფექტის წაშლა
-	Fill the slots above first	ჯერ შეავსეთ ზემოთ მდებარე სლოტები
+	Sends	გაგზავნები
+	Add Effect	ეფექტის დამატება
+	Add Send	გაგზავნის დამატება
 	pre 	წინ
 	Pre-Fader	ფეიდერამდე
 	Mute Send	გაგზავნის დადუმება
@@ -3864,3 +3871,62 @@
 	Color Wheels	ფერის ბორბლები
 	Original	ორიგინალი
 	What is this clip?	რა არის ეს კლიპი?
+	All Supported Files	ყველა მხარდაჭერილი ფაილი
+	Video Files	ვიდეო ფაილები
+	Audio Files	აუდიო ფაილები
+	Still Images	უძრავი გამოსახულებები
+	Projects and Interchange	პროექტები და გაცვლის ფაილები
+	Caption	სუბტიტრი
+	Move Up	ზემოთ
+	Move Down	ქვემოთ
+	Retry	ხელახლა ცდა
+	Undock Panel Group	პანელების ჯგუფის გამოყოფა
+	Close Panel Group	პანელების ჯგუფის დახურვა
+	Refreshed {n} media item(s) changed on disk	დისკზე შეცვლილი და განახლებული მედიაელემენტები: {n}
+	Source audio stopped responding: playing without sound	წყაროს აუდიო აღარ პასუხობს: დაკვრა ხმის გარეშე
+	Source audio failed: {e}	წყაროს აუდიოს შეცდომა: {e}
+	no clips selected	კლიპები არჩეული არ არის
+	select a clip	აირჩიეთ კლიპი
+	select a clip with audio	აირჩიეთ ხმიანი კლიპი
+	select clips in the Project panel	აირჩიეთ კლიპები პროექტის პანელში
+	select a clip in the Project panel	აირჩიეთ კლიპი პროექტის პანელში
+	no clip in the Source monitor	წყაროს მონიტორში კლიპი არ არის
+	no multi-camera clip at the playhead	დაკვრის მაჩვენებელთან მრავალკამერიანი კლიპი არ არის
+	nothing selected	არაფერია არჩეული
+	nothing to undo	გასაუქმებელი არაფერია
+	nothing to redo	გასამეორებელი არაფერია
+	clipboard is empty	ბუფერი ცარიელია
+	mark an In and an Out point first	ჯერ მონიშნეთ შესვლისა და გასვლის წერტილები
+	mark an In or Out point first	ჯერ მონიშნეთ შესვლის ან გასვლის წერტილი
+	no edit points selected	მონტაჟის წერტილები არჩეული არ არის
+	there are no guides to save	შესანახი დამხმარე ხაზები არ არის
+	the sequence is empty	მიმდევრობა ცარიელია
+	no active sequence	აქტიური მიმდევრობა არ არის
+	no clip at the playhead	დაკვრის მაჩვენებელთან კლიპი არ არის
+	no matches	შედეგები არ არის
+	there are no captions	სუბტიტრები არ არის
+	the sequence has no caption track	მიმდევრობას სუბტიტრების ბილიკი არ აქვს
+	select a graphic clip	აირჩიეთ გრაფიკული კლიპი
+	no targeted tracks	სამიზნე ბილიკები არ არის
+	copy a clip first	ჯერ დააკოპირეთ კლიპი
+	select an offline clip	აირჩიეთ ოფლაინ კლიპი
+	there are no through edits to join	შესაერთებელი გამჭოლი ჭრები არ არის
+	select clips in the Project panel or the Timeline	აირჩიეთ კლიპები პროექტის პანელში ან დროის ხაზზე
+	no clip under the playhead	დაკვრის მაჩვენებლის ქვეშ კლიპი არ არის
+	a preset needs a name	შაბლონს სახელი სჭირდება
+	the project has not been saved yet	პროექტი ჯერ შენახული არ არის
+	the clip's media is offline	კლიპის მედია ოფლაინ არის
+	no tracks to delete	წასაშლელი ბილიკები არ არის
+	there are no render files	რენდერის ფაილები არ არის
+	select clips or edit points	აირჩიეთ კლიპები ან მონტაჟის წერტილები
+	no transition could be applied to the selection	მონიშნულზე გადასვლის გამოყენება ვერ მოხერხდა
+	the history is empty	ისტორია ცარიელია
+	the frame is still loading; export it again in a moment	კადრი ჯერ იტვირთება; ცოტა ხანში ხელახლა გაიტანეთ
+	save the project first: extracted audio is written next to it	ჯერ შეინახეთ პროექტი: ამოღებული ხმა მის გვერდით იწერება
+	cancelled	გაუქმდა
+	select a clip with a media file	აირჩიეთ კლიპი მედიაფაილით
+	select a nested sequence clip	აირჩიეთ ჩადგმული მიმდევრობის კლიპი
+	use Find… first	ჯერ გამოიყენეთ „ძიება…“
+	Operating system	ოპერაციული სისტემა
+	GPU acceleration	GPU აჩქარება
+	{n} hardware threads	აპარატული ნაკადები: {n}

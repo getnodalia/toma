@@ -1,10 +1,16 @@
 //! Smaller panels: History, Markers, Info (the Media Browser is `panels::media_browser`).
 
-use egui::{Align2, Color32, Rect, Sense, pos2, vec2};
+use crate::own::Controls as _;
+use std::rc::Rc;
+
+use egui::{Color32, Rect, Sense, pos2, vec2};
+use nodui_kit_core::view::ItemAction;
 use toma_time::{TimeDisplay, format_time};
 
+use super::rows::{Cell, Look, Row};
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::color;
 use crate::state::Tool;
 use crate::theme::Tokens;
 
@@ -78,71 +84,53 @@ pub(crate) fn history_icon(command: Option<&str>) -> Icon {
     HISTORY_COMMAND_PREFIXES.iter().find(|(p, _)| id.starts_with(p)).map_or(Icon::Square, |(_, icon)| *icon)
 }
 
-/// Where a History row draws its icon: a 14-point square at the row's left.
-fn history_icon_rect(row: Rect) -> Rect {
-    Rect::from_center_size(pos2(row.min.x + 13.0, row.center().y), vec2(14.0, 14.0))
-}
+/// How tall the rows of these panels are.
+const ROW: f32 = 24.0;
 
 pub fn history(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
-    let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink(6.0)));
-    let undo: Vec<(String, Icon)> = app.session.history.undo.iter().map(|h| (h.0.clone(), history_icon(h.2.as_deref()))).collect();
-    let redo: Vec<(String, Icon)> = app.session.history.redo.iter().rev().map(|h| (h.0.clone(), history_icon(h.2.as_deref()))).collect();
-    let mut target: Option<i64> = None;
-    // the visible rect and label of each row drawn, oldest first, with its icon and the icon's visible rect
-    let mut shown: Vec<(Rect, String, Option<(Icon, Rect)>)> = Vec::new();
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
-        let mut row = |ui: &mut egui::Ui, label: &str, icon: Option<Icon>, current: bool, dim: bool| -> bool {
-            let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::click());
-            if current {
-                ui.painter().rect_filled(r, 0.0, t.row_selected);
-            } else if resp.hovered() {
-                ui.painter().rect_filled(r, 0.0, t.hover);
-            }
-            if let Some(icon) = icon {
-                icons::paint(ui.painter(), history_icon_rect(r), icon, if dim { t.text_faint } else { t.icon });
-            }
-            ui.painter().text(pos2(r.min.x + 26.0, r.center().y), Align2::LEFT_CENTER, label, Tokens::ui(12.0), if dim { t.text_faint } else { t.text });
-            let clip = ui.clip_rect();
-            shown.push((r.intersect(clip), label.to_string(), icon.map(|icon| (icon, history_icon_rect(r).intersect(clip)))));
-            resp.clicked()
-        };
-        if row(ui, tl!("Open"), None, undo.is_empty(), false) {
-            target = Some(-(undo.len() as i64));
-        }
-        for (i, (l, icon)) in undo.iter().enumerate() {
-            if row(ui, crate::i18n::t(l), Some(*icon), i + 1 == undo.len(), false) {
-                target = Some(i as i64 + 1 - undo.len() as i64);
-            }
-        }
-        for (i, (l, icon)) in redo.iter().enumerate() {
-            if row(ui, crate::i18n::t(l), Some(*icon), false, true) {
-                target = Some(i as i64 + 1);
-            }
-        }
-    });
-    // automation ids `history.row.<n>` (0 is Open) and `history.row.<n>.icon`, labeled with the icon's name
-    for (n, (r, label, icon)) in shown.into_iter().enumerate() {
-        if !r.is_positive() {
-            continue;
-        }
-        app.auto.add(&format!("history.row.{n}"), r, &label);
-        if let Some((icon, icon_rect)) = icon
-            && icon_rect.is_positive()
-        {
-            app.auto.add(&format!("history.row.{n}.icon"), icon_rect, &format!("{icon:?}"));
+    let r = rect.with_min_y(rect.min.y + 4.0);
+    let history = &app.session.history;
+    let steps = history.undo.iter().chain(history.redo.iter().rev());
+    let steps = steps.map(|h| (crate::i18n::t(&h.0).to_owned(), Some(history_icon(h.2.as_deref()))));
+    let steps: Vec<(String, Option<Icon>)> = std::iter::once((tl!("Open").to_owned(), None)).chain(steps).collect();
+    let now = history.undo.len();
+    let mut rows = app.lists.take("history", Look { tokens: t, font: 12.0, height: ROW, lead: 0.0 });
+    let visible = rows.visible(steps.len(), r.height());
+    // what was undone is still there, to be done again
+    let ink = |i: usize, ink| if i > now { t.text_faint } else { ink };
+    for i in visible.clone() {
+        if let Some((name, _)) = steps.get(i) {
+            rows.set(i, Row { chosen: i == now, name: Rc::from(name.as_str()), at: 28.0, free: 4.0, ink: color(ink(i, t.text)), ..Row::default() });
         }
     }
-    if let Some(n) = target {
-        if n < 0 {
-            for _ in 0..-n {
-                app.session.undo();
-            }
-        } else {
-            for _ in 0..n {
-                app.session.redo();
+    let shown = rows.show(ui, egui::Id::unique("history-rows"), r, steps.len(), &[r.width() - 8.0]);
+    let clip = r.intersect(ui.clip_rect());
+    let painter = ui.painter().with_clip_rect(clip);
+    // automation ids `history.row.<n>` (0 is Open) and `history.row.<n>.icon`, labeled with the icon's name
+    for i in visible {
+        let Some((name, icon)) = steps.get(i) else { continue };
+        let row = shown.row(i);
+        if !row.intersect(clip).is_positive() {
+            continue;
+        }
+        app.auto.add(&format!("history.row.{i}"), row.intersect(clip), name);
+        if let Some(icon) = icon {
+            let place = Rect::from_center_size(pos2(row.min.x + 16.0, row.center().y), vec2(14.0, 14.0));
+            icons::paint(&painter, place, *icon, ink(i, t.icon));
+            if place.intersect(clip).is_positive() {
+                app.auto.add(&format!("history.row.{i}.icon"), place.intersect(clip), &format!("{icon:?}"));
             }
         }
+    }
+    let to = shown.done.iter().rev().find_map(|(i, action)| matches!(action, ItemAction::Click { .. }).then_some(*i));
+    app.lists.keep("history", rows);
+    let to = to.unwrap_or(now);
+    for _ in to..now {
+        app.session.undo();
+    }
+    for _ in now..to {
+        app.session.redo();
     }
 }
 
@@ -156,7 +144,7 @@ pub fn history_panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     let mut close = false;
     for (id, label, command) in [("deleteRedoable", tl!("Delete Redoable Actions"), "history.deleteRedoable"), ("clear", tl!("Clear History"), "history.clear")]
     {
-        let r = ui.add_enabled(app.session.is_enabled(command), egui::Button::new(label));
+        let r = ui.add_enabled(app.session.is_enabled(command), crate::own::Button::new(label));
         app.auto.add_response(&format!("panel.menu.History.{id}"), &r, label);
         if r.clicked() {
             if let Err(e) = crate::menus::invoke(app, &ctx, command, serde_json::json!({})) {
@@ -189,34 +177,26 @@ pub fn history_dialogs(app: &mut TomaApp, ctx: &egui::Context) {
         return;
     }
     let mut close = !app.session.history.can_redo();
-    egui::Window::new(tl!("Delete Redoable Actions"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(key.with("window"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Delete Redoable Actions")) {
+    let closed = crate::own::Dialog::new(key.with("window"), tl!("Delete Redoable Actions")).show(ctx, app.tokens, |ui| {
+        ui.label(tl!("Delete the dimmed actions after the current state? They cannot be redone."));
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            app.auto.add("history.deleteRedoable.cancel", r.rect, "Cancel");
+            close |= r.clicked();
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            app.auto.add("history.deleteRedoable.ok", r.rect, "OK");
+            if r.clicked() {
+                if let Err(e) = app.session.execute("history.deleteRedoable", serde_json::json!({})) {
+                    app.ui.status = e.to_string();
+                }
                 close = true;
             }
-            ui.label(tl!("Delete the dimmed actions after the current state? They cannot be redone."));
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.button(tl!("Cancel"));
-                app.auto.add("history.deleteRedoable.cancel", r.rect, "Cancel");
-                close |= r.clicked();
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                app.auto.add("history.deleteRedoable.ok", r.rect, "OK");
-                if r.clicked() {
-                    if let Err(e) = app.session.execute("history.deleteRedoable", serde_json::json!({})) {
-                        app.ui.status = e.to_string();
-                    }
-                    close = true;
-                }
-            });
         });
-    if close || crate::widgets::escape_closes(ctx) {
+    });
+    if closed {
+        close = true;
+    }
+    if close {
         ctx.data_mut(|d| d.remove::<bool>(key));
     }
 }
@@ -239,10 +219,10 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
         p
     };
     let label = crate::i18n::t("Label");
-    let menu = ui.menu_button(label, |ui| {
+    let menu = ui.menu(label, |ui| {
         for color in toma_project::Label::ALL {
             let name = crate::i18n::t(color.name());
-            let r = ui.selectable_label(marker.custom_color.is_none() && color == marker.color, name);
+            let r = ui.choice(marker.custom_color.is_none() && color == marker.color, name);
             app.auto.add_response(&format!("{prefix}.color.{}", color.name()), &r, name);
             if r.clicked() {
                 if let Err(error) = app.session.execute("markers.edit", params(color.name())) {
@@ -253,7 +233,7 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
         }
         ui.separator();
         let customs = super::custom_colors::available(app);
-        egui::ScrollArea::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
+        crate::own::Area::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
             for color in &customs {
                 let hex = color.hex();
                 let [r, g, b] = color.0;
@@ -262,7 +242,7 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
                         let (rect, swatch) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::click());
                         ui.painter().rect_filled(rect, 2.0, Color32::from_rgb(r, g, b));
                         ui.painter().rect_stroke(rect, 2.0, egui::Stroke::new(1.0, ui.visuals().text_color()), egui::StrokeKind::Inside);
-                        swatch.union(ui.selectable_label(marker.custom_color == Some(*color), super::custom_colors::name(app, *color)))
+                        swatch.union(ui.choice(marker.custom_color == Some(*color), super::custom_colors::name(app, *color)))
                     })
                     .inner;
                 app.auto.add_response(&format!("{prefix}.custom.{hex}"), &response, &hex);
@@ -274,7 +254,7 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
                 }
             }
         });
-        let response = ui.button(tl!("Custom Color…"));
+        let response = ui.press(tl!("Custom Color…"));
         app.auto.add_response(&format!("{prefix}.customColor"), &response, tl!("Custom Color"));
         if response.clicked() {
             super::marker_properties::open_owned(app, marker, owner);
@@ -287,13 +267,13 @@ pub(crate) fn marker_owned_menu(app: &mut TomaApp, ui: &mut egui::Ui, marker: &t
         }
     });
     app.auto.add_response(&format!("{prefix}.label"), &menu.response, label);
-    let response = ui.button(tl!("Edit Marker…"));
+    let response = ui.press(tl!("Edit Marker…"));
     app.auto.add_response(&format!("{prefix}.properties"), &response, tl!("Edit Marker"));
     if response.clicked() {
         super::marker_properties::open_owned(app, marker, owner);
         ui.close();
     }
-    let response = ui.button(tl!("Delete Marker"));
+    let response = ui.press(tl!("Delete Marker"));
     app.auto.add_response(&format!("{prefix}.delete"), &response, tl!("Delete Marker"));
     if response.clicked() {
         let mut p = owner.params();
@@ -309,53 +289,93 @@ pub fn markers(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     super::markers_panel::show(app, ui, rect);
 }
 
-pub fn info(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
-    let t = app.tokens;
-    let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink(8.0)));
-    let ui = &mut child;
-    let line = |ui: &mut egui::Ui, k: &str, v: String| {
-        ui.horizontal(|ui| {
-            ui.add_sized(vec2(90.0, 16.0), egui::Label::new(egui::RichText::new(k).color(t.text_dim)).truncate());
-            ui.add(egui::Label::new(v).truncate());
-        });
-    };
-    if let Some(item) = super::metadata::target(app).and_then(|id| app.session.project.item(id)).cloned() {
-        let header = ui.label(egui::RichText::new(&item.name).strong());
-        app.auto.add_response("info.item", &header, &item.name);
-        line(ui, tl!("Type:"), crate::i18n::t(item.type_label()).to_string());
+/// A line of the Info panel.
+enum Fact {
+    /// What the ones after it are about, and its automation id.
+    About(&'static str, String),
+    Says(String, String),
+    /// Some room between two parts.
+    Space,
+}
+
+fn facts(app: &TomaApp, ctx: &egui::Context) -> Vec<Fact> {
+    let session = &app.session;
+    let mut all = Vec::new();
+    let mut says = |name: &str, value: String| all.push(Fact::Says(name.to_owned(), value));
+    if let Some(item) = super::metadata::target(app).and_then(|id| session.project.item(id)) {
+        says(tl!("Type:"), crate::i18n::t(item.type_label()).to_string());
         if let Some(m) = item.as_media() {
             if let Some(v) = &m.info.video {
-                line(ui, tl!("Video:"), format!("{} fps, {} x {} ({:.4})", v.frame_rate.label(), v.width, v.height, v.par.0 as f32 / v.par.1 as f32));
-                line(ui, tl!("Codec:"), v.codec.clone());
+                says(
+                    tl!("Video:"),
+                    format!(
+                        "{} fps, {} × {} ({})",
+                        crate::widgets::regional(ctx, &v.frame_rate.label()),
+                        v.width,
+                        v.height,
+                        crate::widgets::number(ctx, f64::from(v.par.0) / f64::from(v.par.1), 4)
+                    ),
+                );
+                says(tl!("Codec:"), v.codec.clone());
             }
             if let Some(a) = m.info.audio() {
-                line(ui, tl!("Audio:"), format!("{} Hz - {} ch - {}", a.sample_rate, a.channels, a.codec));
+                says(tl!("Audio:"), format!("{} Hz - {} ch - {}", a.sample_rate, a.channels, a.codec));
             }
         }
-        line(ui, tl!("Duration:"), format_time(item.duration(), item.frame_rate(), false, TimeDisplay::Timecode, 48000));
-        ui.separator();
+        says(tl!("Duration:"), format_time(item.duration(), item.frame_rate(), false, TimeDisplay::Timecode, 48000));
+        all.insert(0, Fact::About("info.item", item.name.clone()));
+        all.push(Fact::Space);
     }
-    if let Some(seq) = app.session.active_sequence() {
-        let name = app.session.state.active_sequence.and_then(|s| app.session.project.item(s)).map(|i| i.name.clone()).unwrap_or_default();
-        let header = ui.label(egui::RichText::new(&name).strong());
-        app.auto.add_response("info.sequence", &header, &name);
-        line(
-            ui,
+    if let Some(seq) = session.active_sequence() {
+        let name = session.state.active_sequence.and_then(|s| session.project.item(s)).map(|i| i.name.clone()).unwrap_or_default();
+        all.push(Fact::About("info.sequence", name));
+        let mut says = |name: &str, value: String| all.push(Fact::Says(name.to_owned(), value));
+        let set = &seq.settings;
+        says(
             tl!("Settings:"),
-            format!("{}x{} · {} fps · {} Hz", seq.settings.width, seq.settings.height, seq.settings.frame_rate.label(), seq.settings.sample_rate),
+            format!("{} × {} · {} fps · {} Hz", set.width, set.height, crate::widgets::regional(ctx, &set.frame_rate.label()), set.sample_rate),
         );
-        line(ui, tl!("Playhead:"), format_time(app.session.playhead(), seq.settings.frame_rate, seq.settings.drop_frame, TimeDisplay::Timecode, 48000));
-        for (i, tr) in seq.video_tracks.iter().enumerate().rev() {
-            let at = tr.item_at(app.session.playhead()).map(|x| x.name.clone()).unwrap_or_default();
-            line(ui, &tlf!("Video {n}:", n = i + 1), at);
+        says(tl!("Playhead:"), format_time(session.playhead(), set.frame_rate, set.drop_frame, TimeDisplay::Timecode, 48000));
+        let at = |track: &toma_project::Track| track.item_at(session.playhead()).map(|x| x.name.clone()).unwrap_or_default();
+        for (i, track) in seq.video_tracks.iter().enumerate().rev() {
+            says(&tlf!("Video {n}:", n = i + 1), at(track));
         }
-        for (i, tr) in seq.audio_tracks.iter().enumerate() {
-            let at = tr.item_at(app.session.playhead()).map(|x| x.name.clone()).unwrap_or_default();
-            line(ui, &tlf!("Audio {n}:", n = i + 1), at);
+        for (i, track) in seq.audio_tracks.iter().enumerate() {
+            says(&tlf!("Audio {n}:", n = i + 1), at(track));
+        }
+        all.push(Fact::Space);
+    }
+    let speed = tlf!("{fps} fps · {n} frames queued", fps = format!("{:.0}", app.fps), n = app.frames.queue_len());
+    all.push(Fact::Says(tl!("UI:").to_owned(), speed));
+    all
+}
+
+pub fn info(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
+    let t = app.tokens;
+    let r = rect.with_min_y(rect.min.y + 4.0);
+    let all = facts(app, ui.ctx());
+    let mut rows = app.lists.take("info", Look { tokens: t, font: 12.0, height: ROW, lead: 0.0 });
+    // the names take what the longest needs, up to half
+    let wide = |name: &str| ui.painter().layout_no_wrap(name.to_owned(), Tokens::ui(12.0), t.text).size().x;
+    let names = all.iter().map(|f| if let Fact::Says(name, _) = f { wide(name) } else { 0.0 });
+    let names = (names.fold(60.0, f32::max) + 24.0).min(r.width() / 2.0);
+    for i in rows.visible(all.len(), r.height()) {
+        let row = |name: &str, ink| Row { still: true, name: Rc::from(name), at: 12.0, free: 6.0, ink: color(ink), ..Row::default() };
+        let row = match all.get(i) {
+            Some(Fact::About(_, name)) => Row { strong: true, ..row(name, t.text) },
+            Some(Fact::Says(name, value)) => Row { cells: vec![Cell { text: Rc::from(value.as_str()), chip: None }], ..row(name, t.text_dim) },
+            Some(Fact::Space) => row("", t.text),
+            None => continue,
+        };
+        rows.set(i, row);
+    }
+    let shown = rows.show(ui, egui::Id::unique("info-rows"), r, all.len(), &[names, r.width() - names - 8.0]);
+    for (i, fact) in all.iter().enumerate() {
+        if let Fact::About(id, name) = fact {
+            app.auto.add(id, shown.row(i).intersect(r), name);
         }
     }
-    ui.separator();
-    line(ui, tl!("UI:"), tlf!("{fps} fps · {n} frames queued", fps = format!("{:.0}", app.fps), n = app.frames.queue_len()));
+    app.lists.keep("info", rows);
 }
 
 #[cfg(test)]

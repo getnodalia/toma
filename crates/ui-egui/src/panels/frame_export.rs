@@ -1,9 +1,7 @@
 //! Monitor Export Frame settings, with captured target/time and a destination folder.
+use crate::TomaApp;
 use crate::native_dialogs::FileDialog;
-use crate::{
-    TomaApp,
-    icons::{self, Icon},
-};
+use crate::own::Controls as _;
 use serde_json::{Value, json};
 use toma_engine::keyboard::StillFormat;
 use toma_engine::keyboard::{FrameExportTarget, frame_export_target};
@@ -75,166 +73,107 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let mut replace = false;
     let mut elems = Vec::new();
     let mut popup_rects = Vec::new();
-    let frame = egui::Frame::new().fill(app.tokens.panel_bg).inner_margin(0).corner_radius(6);
-    let position_id = egui::Id::unique("frame-export-position");
-    let position = ctx.data(|m| m.get_temp::<egui::Pos2>(position_id));
-    let mut movement = egui::Vec2::ZERO;
-    // Only the custom white header moves the window; form controls keep their own gestures.
-    let window_id = egui::Id::unique("frame-export-window");
-    let mut window = egui::Window::new("Export Frame")
-        .id(window_id)
-        .title_bar(false)
-        .movable(false)
-        .collapsible(false)
-        .resizable(false)
-        .frame(frame)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(ctx.content_rect().center());
-    if let Some(position) = position {
-        window = window.current_pos(position);
-    }
-    let shown = window.show(ctx, |ui| {
-        ui.set_width(440.0);
-        let (bar, _) = ui.allocate_exact_size(egui::vec2(440.0, 30.0), egui::Sense::hover());
-        ui.painter().rect_filled(bar, egui::CornerRadius { nw: 6, ne: 6, sw: 0, se: 0 }, egui::Color32::WHITE);
-        ui.painter().text(
-            bar.left_center() + egui::vec2(10.0, 0.0),
-            egui::Align2::LEFT_CENTER,
-            tl!("Export Frame"),
-            egui::FontId::proportional(13.0),
-            egui::Color32::from_gray(90),
-        );
-        let x = egui::Rect::from_center_size(bar.right_center() - egui::vec2(16.0, 0.0), egui::vec2(24.0, 24.0));
-        let header = egui::Rect::from_min_max(bar.min, egui::pos2(x.left(), bar.bottom()));
-        let drag = ui.interact(header, egui::Id::unique("export-frame-header"), egui::Sense::drag()).on_hover_cursor(egui::CursorIcon::Grab);
-        if drag.dragged() {
-            movement = drag.drag_delta();
-            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
-        }
-        elems.push(("exportFrame.header".into(), header, "Move Export Frame".into()));
-        let response = ui.interact(x, egui::Id::unique("export-frame-close"), egui::Sense::click()).on_hover_text(tl!("Close"));
-        icons::paint(ui.painter(), x.shrink(7.0), Icon::Close, egui::Color32::from_gray(90));
-        elems.push(("exportFrame.close".to_string(), x, "Close".to_string()));
-        close = response.clicked();
-        egui::Frame::NONE.inner_margin(14).show(ui, |ui| {
-            egui::Grid::new("frame-export-settings").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
-                ui.label(tl!("Name:"));
-                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(300.0)), "Name");
-                elems.push(("exportFrame.name".into(), r.rect, d.name.clone()));
-                ui.end_row();
-                ui.label(tl!("Format:"));
-                let combo = nodalia_ui::ComboBox::from_id_salt("frame-export-format")
-                    .icon(crate::widgets::combo_chevron)
-                    .width(292.0)
-                    .selected_text(d.format.label())
-                    .show_ui(ui, |ui| {
-                        for format in StillFormat::ALL {
-                            let r = ui.selectable_value(&mut d.format, format, format.label());
-                            elems.push((format!("exportFrame.format.{}", format.extension()), r.rect, format.label().into()));
-                        }
-                        ui.min_rect()
-                    });
-                if let Some(rect) = combo.inner {
-                    popup_rects.push(rect);
+    let shown = crate::own::Dialog::new(egui::Id::unique("frame-export-window"), tl!("Export Frame")).width(412.0).open(ctx, app.tokens, |ui| {
+        egui::Grid::new("frame-export-settings").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
+            ui.label(tl!("Name:"));
+            let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(300.0)), "Name");
+            elems.push(("exportFrame.name".into(), r.rect, d.name.clone()));
+            ui.end_row();
+            ui.label(tl!("Format:"));
+            let combo = crate::own::Combo::new("frame-export-format").width(292.0).selected_text(d.format.label()).show_ui(ui, |ui| {
+                for format in StillFormat::ALL {
+                    let r = ui.choose(&mut d.format, format, format.label());
+                    elems.push((format!("exportFrame.format.{}", format.extension()), r.rect, format.label().into()));
                 }
-                elems.push(("exportFrame.format".into(), combo.response.rect, d.format.label().into()));
-                ui.end_row();
-                if !d.format.supports_16() {
-                    d.depth = 8;
-                }
-                ui.label(tl!("Depth:"));
-                let combo = nodalia_ui::ComboBox::from_id_salt("frame-export-depth")
-                    .icon(crate::widgets::combo_chevron)
-                    .width(292.0)
-                    .selected_text(tlf!("{bits} Bit", bits = d.depth))
-                    .show_ui(ui, |ui| {
-                        for bits in [8, 16] {
-                            let r = ui.add_enabled(bits == 8 || d.format.supports_16(), egui::Button::selectable(d.depth == bits, tlf!("{bits} Bit", bits)));
-                            if r.clicked() {
-                                d.depth = bits;
-                            }
-                            elems.push((format!("exportFrame.depth.{bits}"), r.rect, format!("{bits} Bit")));
-                        }
-                        ui.min_rect()
-                    });
-                if let Some(rect) = combo.inner {
-                    popup_rects.push(rect);
-                }
-                elems.push(("exportFrame.depth".into(), combo.response.rect, format!("{} Bit", d.depth)));
-                ui.end_row();
-                ui.label(tl!("Path:"));
-                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.folder).desired_width(300.0)), "Path");
-                elems.push(("exportFrame.path".into(), r.rect, d.folder.clone()));
-                ui.end_row();
+                ui.min_rect()
             });
-            ui.add_space(12.0);
-            ui.horizontal(|ui| {
-                let r = ui.checkbox(&mut d.import, tl!("Import into project"));
-                elems.push(("exportFrame.import".into(), r.rect, d.import.to_string()));
-                ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 26.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let r = ui.add_enabled(FileDialog::Folder { at: Some(String::new()) }.available(&app.hooks), egui::Button::new(tl!("Browse…")));
-                    browse = r.clicked();
-                    elems.push(("exportFrame.browse".into(), r.rect, "Browse".into()));
-                });
-            });
-            ui.add_space(12.0);
-            if let Some(e) = &d.error {
-                let r = ui.colored_label(egui::Color32::from_rgb(0xe0, 0x60, 0x60), e);
-                elems.push(("exportFrame.error".into(), r.rect, e.clone()));
+            if let Some(rect) = combo.inner {
+                popup_rects.push(rect);
             }
-            if let Some(path) = d.replace.clone() {
-                ui.label(tlf!("This file already exists: {path}", path));
-                ui.horizontal(|ui| {
-                    let r = ui.button(tl!("Replace"));
-                    replace = r.clicked();
-                    elems.push(("exportFrame.replace".into(), r.rect, "Replace".into()));
-                    let r = ui.button(tl!("Keep existing file"));
+            elems.push(("exportFrame.format".into(), combo.response.rect, d.format.label().into()));
+            ui.end_row();
+            if !d.format.supports_16() {
+                d.depth = 8;
+            }
+            ui.label(tl!("Depth:"));
+            let combo = crate::own::Combo::new("frame-export-depth").width(292.0).selected_text(tlf!("{bits} Bit", bits = d.depth)).show_ui(ui, |ui| {
+                for bits in [8, 16] {
+                    let r = ui.add_enabled(bits == 8 || d.format.supports_16(), crate::own::Button::choice(d.depth == bits, tlf!("{bits} Bit", bits)));
                     if r.clicked() {
-                        d.replace = None;
+                        d.depth = bits;
                     }
-                    elems.push(("exportFrame.keep".into(), r.rect, "Keep existing file".into()));
-                });
-            } else {
-                ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 26.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let r = ui.button(tl!("Cancel"));
-                    close |= r.clicked();
-                    elems.push(("exportFrame.cancel".into(), r.rect, "Cancel".into()));
-                    let r = ui.add_enabled(!d.name.trim().is_empty() && !d.folder.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                    apply = r.clicked();
-                    elems.push(("exportFrame.export".into(), r.rect, "OK".into()));
-                });
+                    elems.push((format!("exportFrame.depth.{bits}"), r.rect, format!("{bits} Bit")));
+                }
+                ui.min_rect()
+            });
+            if let Some(rect) = combo.inner {
+                popup_rects.push(rect);
             }
-            ui.add_space(12.0);
-            ui.separator();
-            ui.label(tlf!(
-                "{kind} — {width} × {height}",
-                kind = if d.target.source { tl!("Source") } else { tl!("Program") },
-                width = d.target.width,
-                height = d.target.height
-            ));
-            ui.label(&d.target.name);
-            let r = ui.label(tlf!("Frame time: {time}", time = d.timecode));
-            elems.push(("exportFrame.timecode".into(), r.rect, d.timecode.clone()));
+            elems.push(("exportFrame.depth".into(), combo.response.rect, format!("{} Bit", d.depth)));
+            ui.end_row();
+            ui.label(tl!("Path:"));
+            let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.folder).desired_width(300.0)), "Path");
+            elems.push(("exportFrame.path".into(), r.rect, d.folder.clone()));
+            ui.end_row();
         });
-    });
-    if let Some(shown) = &shown {
-        // A press outside the dialog and its own dropdowns cancels the draft. Background
-        // controls still receive the same press, so switching modes or menus works normally.
-        close |= ctx.input(|i| {
-            i.pointer.any_pressed() && i.pointer.interact_pos().is_some_and(|p| !shown.response.rect.contains(p) && !popup_rects.iter().any(|r| r.contains(p)))
+        ui.add_space(12.0);
+        ui.horizontal(|ui| {
+            let r = ui.check(&mut d.import, tl!("Import into project"));
+            elems.push(("exportFrame.import".into(), r.rect, d.import.to_string()));
+            ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 26.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let r = ui.add_enabled(FileDialog::Folder { at: Some(String::new()) }.available(&app.hooks), crate::own::Button::new(tl!("Browse…")));
+                browse = r.clicked();
+                elems.push(("exportFrame.browse".into(), r.rect, "Browse".into()));
+            });
         });
-    }
-    if shown.is_some() && movement != egui::Vec2::ZERO {
-        // Keep the unrounded requested pivot between drag frames so subpixel deltas cannot accumulate rounding drift.
-        if let Some(pivot) = position.or_else(|| egui::containers::AreaState::load(ctx, window_id).and_then(|state| state.pivot_pos)) {
-            ctx.data_mut(|m| m.insert_temp(position_id, pivot + movement));
+        ui.add_space(12.0);
+        ui.weak(tlf!(
+            "{kind} — {width} × {height}",
+            kind = if d.target.source { tl!("Source") } else { tl!("Program") },
+            width = d.target.width,
+            height = d.target.height
+        ));
+        ui.weak(&d.target.name);
+        let r = ui.weak(tlf!("Frame time: {time}", time = d.timecode));
+        elems.push(("exportFrame.timecode".into(), r.rect, d.timecode.clone()));
+        ui.add_space(12.0);
+        if let Some(e) = &d.error {
+            let r = crate::widgets::dialog_error(ui, e);
+            elems.push(("exportFrame.error".into(), r.rect, e.clone()));
         }
-        ctx.request_repaint();
-    }
+        if let Some(path) = d.replace.clone() {
+            ui.label(tlf!("This file already exists: {path}", path));
+            crate::widgets::dialog_buttons(ui, |ui| {
+                let r = ui.press(tl!("Keep existing file"));
+                if r.clicked() {
+                    d.replace = None;
+                }
+                elems.push(("exportFrame.keep".into(), r.rect, "Keep existing file".into()));
+                let r = ui.add(crate::widgets::primary_button(tl!("Replace"), &app.tokens));
+                replace = r.clicked();
+                elems.push(("exportFrame.replace".into(), r.rect, "Replace".into()));
+            });
+        } else {
+            crate::widgets::dialog_buttons(ui, |ui| {
+                let r = ui.press(tl!("Cancel"));
+                close |= r.clicked();
+                elems.push(("exportFrame.cancel".into(), r.rect, "Cancel".into()));
+                let r = ui.add_enabled(!d.name.trim().is_empty() && !d.folder.trim().is_empty(), crate::widgets::primary_button(tl!("OK"), &app.tokens));
+                apply = r.clicked();
+                elems.push(("exportFrame.export".into(), r.rect, "OK".into()));
+            });
+        }
+    });
+    close |= shown.closed;
+    elems.push(("exportFrame.header".into(), shown.title, "Move Export Frame".into()));
+    elems.push(("exportFrame.close".into(), shown.disc, "Close".into()));
+    // A press outside the dialog and its own dropdowns cancels the draft. Background controls still
+    // receive the same press, so switching modes or menus works normally.
+    close |= ctx
+        .input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some_and(|p| !shown.rect.contains(p) && !popup_rects.iter().any(|r| r.contains(p))));
     for (id, rect, label) in elems {
         app.auto.add(&id, rect, &label);
     }
-    close |= crate::widgets::escape_closes(ctx);
     if browse && !close {
         let folder = toma_engine::export_tools::expand_home(d.folder.trim());
         let ctx = ctx.clone();

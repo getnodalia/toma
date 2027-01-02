@@ -1,7 +1,7 @@
 //! Edit / Clip / File menu dialogs (M3.10): Paste Attributes, Remove Attributes, Offline File,
 //! Make Subclip, Edit Subclip, Modify ▸ Audio Channels, Modify ▸ Timecode, Frame Hold Options,
 //! Field Options, Clip Speed / Duration, Nest… (Nested Sequence Name), Rename…, and the Close Project,
-//! Open Project and Quit "save changes?" prompts.
+//! Open Project, New Project (from Home) and Quit "save changes?" prompts.
 //!
 //! The open dialog lives in `UiState::clip_dialog` (serde): the engine command it runs and the
 //! parameters being edited — the same JSON the command takes — so agents can open a dialog from
@@ -31,10 +31,12 @@
 //! - Close Project `closeProject.save`, `closeProject.dontSave`, `closeProject.cancel`;
 //! - Open Project (asked once the project to open is chosen, see [`ask_before_open`])
 //!   `openProject.save`, `openProject.dontSave`, `openProject.cancel`;
+//! - New Project (a blank sheet of Home, see [`ask_before_new`]) `newProject.save`,
+//!   `newProject.dontSave`, `newProject.cancel`;
 //! - Quit (asked when the window is closed with unsaved changes, see [`intercept_quit`])
 //!   `quit.save`, `quit.dontSave`, `quit.cancel`.
 
-use crate::widgets::CenteredDialog as _;
+use crate::own::Controls as _;
 use egui::RichText;
 use serde_json::{Value, json};
 use toma_project::{AudioChannelMap, AudioChannels, ItemKind, TrackKind};
@@ -68,6 +70,7 @@ fn meta(command: &str) -> Option<(&'static str, &'static str)> {
         "file.closeProject" => (tl!("Save Project"), "closeProject"),
         "app.quit" => (tl!("Save Project"), "quit"),
         "file.open" => (tl!("Save Project"), "openProject"),
+        "file.newProject" => (tl!("Save Project"), "newProject"),
         _ => return None,
     })
 }
@@ -132,7 +135,8 @@ pub fn route(app: &mut TomaApp, id: &str, params: &Value) -> Option<Result<Value
     if id == "file.saveAll" && app.session.path.is_none() {
         return Some(app.file_dialog("file.save", params));
     }
-    if (id == "file.closeProject" && !app.session.is_dirty()) || id == "app.quit" {
+    // File ▸ New ▸ Project runs at once; only a sheet of Home asks first (`ask_before_new`)
+    if (id == "file.closeProject" && !app.session.is_dirty()) || id == "app.quit" || id == "file.newProject" {
         return None;
     }
     meta(id)?;
@@ -160,6 +164,18 @@ pub fn ask_before_open(app: &mut TomaApp, path: &str) -> Option<Result<Value, St
     app.ui.clip_dialog =
         Some(ClipDialogDraft { command: "file.open".into(), params: json!({"path": path}), info: asked_over(&app.session), error: String::new() });
     Some(Ok(json!({"dialog": "openProject"})))
+}
+
+/// A blank sheet of Home with unsaved changes: Save / Don't Save / Cancel is asked first, and the
+/// new project, of the sheet's `size`, starts once the answer lets it. False when there is nothing
+/// unsaved, so the caller starts it now.
+pub fn ask_before_new(app: &mut TomaApp, size: Option<(u32, u32)>) -> bool {
+    if !app.session.is_dirty() {
+        return false;
+    }
+    let params = size.map_or_else(|| json!({}), |(width, height)| json!({"width": width, "height": height}));
+    app.ui.clip_dialog = Some(ClipDialogDraft { command: "file.newProject".into(), params, info: asked_over(&app.session), error: String::new() });
+    true
 }
 
 /// A request to close the window (Quit, the title bar's close button, the OS): with unsaved
@@ -294,7 +310,7 @@ fn defaults(app: &TomaApp, id: &str) -> (Value, Value) {
     }
 }
 
-/// The info of the Close Project, Open Project and Quit prompts: the project they are asked over
+/// The info of the Close Project, Open Project, New Project and Quit prompts: the project they are asked over
 /// (`Session::document_epoch`). When another project replaces it, the prompt closes.
 fn asked_over(s: &toma_engine::Session) -> Value {
     json!({"project": s.document_epoch})
@@ -320,7 +336,7 @@ fn format_of(name: &str) -> AudioChannels {
 
 fn check(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &str, label: &str, enabled: bool) {
     let mut v = p.get(key).and_then(Value::as_bool).unwrap_or(false);
-    let r = ui.add_enabled(enabled, egui::Checkbox::new(&mut v, label));
+    let r = ui.add_enabled(enabled, crate::own::Check::new(&mut v, label));
     push(elems, format!("{pre}.{key}"), &r, label);
     if r.changed() {
         p[key] = json!(v);
@@ -348,7 +364,7 @@ fn number(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_f64).unwrap_or(0.0);
-        let r = ui.add(crate::widgets::number_drag(&mut v).range(options.range).suffix(options.suffix));
+        let r = ui.add(crate::own::Number::new(&mut v).range(options.range).suffix(options.suffix));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -360,7 +376,7 @@ fn frames(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &
     ui.horizontal(|ui| {
         ui.label(label);
         let mut v = p.get(key).and_then(Value::as_i64).unwrap_or(0);
-        let r = ui.add(crate::widgets::number_drag(&mut v).range(0..=i64::MAX / 4).suffix(" fr"));
+        let r = ui.add(crate::own::Number::new(&mut v).range(0..=i64::MAX / 4).suffix(" fr"));
         push(elems, format!("{pre}.{key}"), &r, label);
         if r.changed() {
             p[key] = json!(v);
@@ -391,10 +407,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let can_save = app.session.path.is_some() || crate::native_dialogs::FileDialog::SaveProject { name: String::new() }.available(&app.hooks);
     // the title is translated; the window keeps one id whatever the interface language
     let id = egui::Id::unique(("clip-dialog", pre));
-    egui::Window::new(title).title_bar(false).id(id).collapsible(false).resizable(false).default_width(360.0).centered(ctx).show(ctx, |ui| {
-        if crate::widgets::dialog_header(ui, &app.tokens, &*title) {
-            action = Some("cancel");
-        }
+    let closed = crate::own::Dialog::new(id, title).width(360.0).show(ctx, app.tokens, |ui| {
         let p = &mut d.params;
         let mut valid = true;
         match d.command.as_str() {
@@ -424,7 +437,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 for (id, name) in &effects {
                     let mut on = p["effects"].as_array().is_some_and(|x| x.iter().any(|e| e.as_str() == Some(id)));
-                    let r = ui.checkbox(&mut on, crate::i18n::t(name));
+                    let r = ui.check(&mut on, crate::i18n::t(name));
                     push(&mut elems, format!("{pre}.effect.{id}"), &r, name.as_str());
                     if r.changed() {
                         let mut list: Vec<Value> = p["effects"].as_array().cloned().unwrap_or_default();
@@ -436,7 +449,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     }
                 }
                 if d.command == "edit.pasteAttributes" {
-                    ui.separator();
+                    ui.add_space(6.0);
                     check(ui, &mut elems, pre, p, "scaleTimes", tl!("Scale Attribute Times"), true);
                 }
             }
@@ -521,7 +534,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Clip Channel Format:"));
                         for (k, l) in formats() {
-                            let r = ui.radio(p["format"].as_str() == Some(k), l);
+                            let r = ui.mark(p["format"].as_str() == Some(k), l);
                             push(&mut elems, format!("{pre}.format.{k}"), &r, l);
                             if r.clicked() {
                                 p["format"] = json!(k);
@@ -533,7 +546,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         ui.label(tl!("Number of Audio Clips:"));
                         let mut count = clips.len() as u32;
-                        let r = ui.add(crate::widgets::number_drag(&mut count).range(1..=n as u32));
+                        let r = ui.add(crate::own::Number::new(&mut count).range(1..=n as u32));
                         push(&mut elems, format!("{pre}.count"), &r, "Number of Audio Clips");
                         if r.changed() {
                             let count = count.max(1) as usize;
@@ -545,7 +558,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                         }
                     });
                     ui.label(RichText::new(tl!("Media Source Channels")).strong());
-                    egui::Grid::new("audio-channel-matrix").striped(true).show(ui, |ui| {
+                    egui::Grid::new("audio-channel-matrix").show(ui, |ui| {
                         ui.label("");
                         for c in 0..n {
                             ui.label(tlf!("Ch. {n}", n = c + 1));
@@ -555,7 +568,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                             ui.label(tlf!("Clip {n}", n = ci + 1));
                             for c in 0..n {
                                 let mut on = chans.contains(&c);
-                                let r = ui.checkbox(&mut on, "");
+                                let r = ui.check(&mut on, "");
                                 push(&mut elems, format!("{pre}.clip.{ci}.ch.{c}"), &r, format!("Clip {} Ch. {}", ci + 1, c + 1));
                                 if r.changed() {
                                     if on {
@@ -576,7 +589,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.horizontal(|ui| {
                         for c in 0..n.max(2) {
                             let mut on = chans.contains(&c);
-                            let r = ui.checkbox(&mut on, tlf!("Ch. {n}", n = c + 1));
+                            let r = ui.check(&mut on, tlf!("Ch. {n}", n = c + 1));
                             push(&mut elems, format!("{pre}.clip.0.ch.{c}"), &r, format!("Ch. {}", c + 1));
                             if r.changed() {
                                 if on {
@@ -601,7 +614,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 let on = p["enabled"].as_bool().unwrap_or(true);
                 ui.add_enabled_ui(on, |ui| {
                     for (k, l) in hold_on() {
-                        let r = ui.radio(p["holdOn"].as_str() == Some(k), l);
+                        let r = ui.mark(p["holdOn"].as_str() == Some(k), l);
                         push(&mut elems, format!("{pre}.holdOn.{k}"), &r, l);
                         if r.clicked() {
                             p["holdOn"] = json!(k);
@@ -617,7 +630,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 check(ui, &mut elems, pre, p, "reverseFieldDominance", tl!("Reverse Field Dominance"), true);
                 ui.label(RichText::new(tl!("Processing Options")).strong());
                 for (k, l) in [("none", tl!("None")), ("alwaysDeinterlace", tl!("Always Deinterlace")), ("flickerRemoval", tl!("Flicker Removal"))] {
-                    let r = ui.radio(p["processing"].as_str() == Some(k), l);
+                    let r = ui.mark(p["processing"].as_str() == Some(k), l);
                     push(&mut elems, format!("{pre}.processing.{k}"), &r, l);
                     if r.clicked() {
                         p["processing"] = json!(k);
@@ -657,23 +670,23 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 check(ui, &mut elems, pre, p, "ripple", tl!("Ripple Edit, Shifting Trailing Clips"), true);
                 ui.label(RichText::new(tl!("Time Interpolation")).strong());
                 for m in toma_project::TimeInterpolation::ALL {
-                    let r = ui.radio(p["interpolation"].as_str() == Some(m.name()), crate::i18n::t(m.label()));
+                    let r = ui.mark(p["interpolation"].as_str() == Some(m.name()), crate::i18n::t(m.label()));
                     push(&mut elems, format!("{pre}.interpolation.{}", m.name()), &r, m.label());
                     if r.clicked() {
                         p["interpolation"] = json!(m.name());
                     }
                 }
             }
-            "file.closeProject" | "app.quit" | "file.open" => {
+            "file.closeProject" | "app.quit" | "file.open" | "file.newProject" => {
                 ui.label(tlf!("Save changes to “{project_name}” before closing?", project_name));
                 ui.add_space(8.0);
                 crate::widgets::dialog_buttons(ui, |ui| {
-                    let r = ui.button(tl!("Cancel"));
+                    let r = ui.press(tl!("Cancel"));
                     push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
                     if r.clicked() {
                         action = Some("cancel");
                     }
-                    let r = ui.button(tl!("Don't Save"));
+                    let r = ui.press(tl!("Don't Save"));
                     push(&mut elems, format!("{pre}.dontSave"), &r, "Don't Save");
                     if r.clicked() {
                         action = Some("dontSave");
@@ -689,11 +702,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             _ => {}
         }
         if !d.error.is_empty() {
-            ui.colored_label(egui::Color32::from_rgb(0xe0, 0x60, 0x60), &d.error);
+            crate::widgets::dialog_error(ui, &d.error);
         }
         ui.add_space(6.0);
         crate::widgets::dialog_buttons(ui, |ui| {
-            let r = ui.button(tl!("Cancel"));
+            let r = ui.press(tl!("Cancel"));
             push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
             if r.clicked() {
                 action = Some("cancel");
@@ -705,15 +718,15 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             }
         });
     });
+    if closed {
+        action = Some("cancel");
+    }
     for (id, r, l) in elems {
         app.auto.add_response(&id, &r, &l);
     }
-    if crate::widgets::escape_closes(ctx) {
-        action = Some("cancel");
-    }
     if action.is_none()
         && ctx.input(|i| i.key_pressed(egui::Key::Enter) && !i.pointer.any_down())
-        && !matches!(d.command.as_str(), "file.closeProject" | "app.quit" | "file.open")
+        && !matches!(d.command.as_str(), "file.closeProject" | "app.quit" | "file.open" | "file.newProject")
     {
         action = Some("ok");
     }
@@ -767,7 +780,8 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 }
                 // a newer prompt (Quit asked while Close Project's dialog was open) is the one to
                 // finish or to show again
-                let newer = matches!(app.ui.clip_dialog.as_ref().map(|c| c.command.as_str()), Some("app.quit" | "file.closeProject" | "file.open"));
+                let newer =
+                    matches!(app.ui.clip_dialog.as_ref().map(|c| c.command.as_str()), Some("app.quit" | "file.closeProject" | "file.open" | "file.newProject"));
                 let prompt = if newer { app.ui.clip_dialog.take().unwrap_or(prompt) } else { prompt };
                 let Some(path) = paths.into_iter().next() else {
                     // cancelled: the prompt again, unless another dialog is open now
@@ -801,7 +815,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
 }
 
 /// Go on after the unsaved-changes prompt (Don't Save, or Save once it saved): close the project,
-/// then for Quit close the window; for Open open the chosen project instead of closing.
+/// then for Quit close the window; for Open and New open the chosen project instead of closing.
 fn leave(app: &mut TomaApp, ctx: &egui::Context, prompt: &ClipDialogDraft) {
     let command = prompt.command.as_str();
     // Quit ▸ Don't Save discards the changes: closing the project also clears their recovery
@@ -813,6 +827,10 @@ fn leave(app: &mut TomaApp, ctx: &egui::Context, prompt: &ClipDialogDraft) {
         app.ui.status = e.to_string();
     }
     app.ui.clip_dialog = None;
+    if command == "file.newProject" {
+        let side = |key: &str| prompt.params[key].as_u64().and_then(|v| u32::try_from(v).ok());
+        crate::panels::import_mode::start_project(app, ctx, side("width").zip(side("height")));
+    }
     if command == "app.quit" {
         app.quit_confirmed = true;
         ctx.send_viewport_cmd(egui::ViewportCommand::Close);

@@ -309,13 +309,13 @@ fn history_icon_targets_follow_rows_scrolled_part_out() {
         let rows: Vec<&(String, egui::Rect)> = rects.iter().filter(|(id, _)| !id.ends_with(".icon")).collect();
         for (id, row) in &rows {
             let icon = rects.iter().find(|(i, _)| *i == format!("{id}.icon")).map(|(_, r)| *r);
-            if row.height() < 19.5 {
+            if row.height() < 23.5 {
                 clipped += 1;
             }
             let Some(icon) = icon else { continue };
             let inside = row.expand(0.01).contains_rect(icon);
             assert!(inside, "{id}: icon {icon:?} outside its row {row:?}");
-            assert!((icon.min.x - (row.min.x + 6.0)).abs() < 0.01, "{id}: icon {icon:?} is not at the drawn icon's left edge in {row:?}");
+            assert!((icon.min.x - (row.min.x + 9.0)).abs() < 0.01, "{id}: icon {icon:?} is not at the drawn icon's left edge in {row:?}");
             assert!(icon.height() <= 14.01 && icon.height() > 0.0, "{id}: icon {icon:?}");
         }
         let Some((last, _)) = rows.last() else { panic!("no History rows") };
@@ -716,10 +716,10 @@ fn info_follows_the_timeline_item_and_keeps_sequence_information() {
     let (mut d, _, b, _) = inspector_selection_driver();
     let name = d.app().session.project.item(b).unwrap().name.clone();
     d.click("panel.tab.Info");
-    assert!(d.harness.query_by_label(&name).is_some(), "Info must show the selected Timeline item's name");
+    assert!(d.harness.query_all_by_label(&name).next().is_some(), "Info must show the selected Timeline item's name");
     assert_eq!(d.label("info.item"), name, "the item header belongs to Info, not another panel");
     assert!(!d.label("info.sequence").is_empty());
-    assert!(d.harness.query_by_label("Settings:").is_some(), "Info keeps its lower sequence-information section");
+    assert!(d.harness.query_all_by_label("Settings:").next().is_some(), "Info keeps its lower sequence-information section");
     d.snapshot("panels-info-timeline-selection", None);
 }
 
@@ -847,23 +847,27 @@ fn effects_are_indented_under_their_folders() {
     let mut d = Driver::demo();
     d.ok("ui.panel.show", json!({"panel": "Effects"}));
     d.frames(3);
-    // Presets is opened last: its Import/Scan rows push the Color Grading sub-folders below the
-    // panel's visible area, where they can no longer be clicked.
-    for folder in ["Video Effects", "Video Effects/Blur & Sharpen", "Color Grading Presets", "Color Grading Presets/Monochrome", "Presets"] {
-        d.click(&format!("effects.folder.{folder}"));
-    }
-    d.frames(2);
     let preset = d.app().session.presets.all()[0].name.clone();
     let lumetri = toma_render::lumetri_presets::presets().into_iter().find(|p| p.folder == "Monochrome").unwrap().name;
-    for (outer, inner) in [
-        ("Video Effects", "Blur & Sharpen"),
-        ("Blur & Sharpen", "Gaussian Blur"),
-        ("Presets", preset.as_str()),
-        ("Color Grading Presets", "Monochrome"),
-        ("Monochrome", lumetri),
-    ] {
-        let (a, b) = (text_x(&mut d, outer), text_x(&mut d, inner));
-        assert!(b >= a + 12.0, "`{inner}` ({b}) is not indented under `{outer}` ({a})");
+    // one tree at a time: only the rows in view are drawn
+    let trees: [(&[&str], &[&str]); 3] = [
+        (&["Video Effects", "Video Effects/Blur & Sharpen"], &["Video Effects", "Blur & Sharpen", "Gaussian Blur"]),
+        (&["Presets"], &["Presets", &preset]),
+        (&["Color Grading Presets", "Color Grading Presets/Monochrome"], &["Color Grading Presets", "Monochrome", lumetri]),
+    ];
+    for (folders, rows) in trees {
+        for folder in folders {
+            d.click(&format!("effects.folder.{folder}"));
+        }
+        d.frames(2);
+        for pair in rows.windows(2) {
+            let (outer, inner) = (pair[0], pair[1]);
+            let (a, b) = (text_x(&mut d, outer), text_x(&mut d, inner));
+            assert!(b >= a + 12.0, "`{inner}` ({b}) is not indented under `{outer}` ({a})");
+        }
+        for folder in folders.iter().rev() {
+            d.click(&format!("effects.folder.{folder}"));
+        }
     }
 }
 
@@ -912,7 +916,8 @@ fn painted_text(d: &Driver) -> Vec<(String, egui::Pos2, egui::FontId, egui::Colo
         match s {
             egui::Shape::Text(t) => {
                 if let Some(sec) = t.galley.job.sections.first() {
-                    out.push((t.galley.text().to_string(), t.pos, sec.format.font_id.clone(), sec.format.color));
+                    let over = (sec.format.color == egui::Color32::PLACEHOLDER).then_some(t.fallback_color);
+                    out.push((t.galley.text().to_string(), t.pos, sec.format.font_id.clone(), t.override_text_color.or(over).unwrap_or(sec.format.color)));
                 }
             }
             egui::Shape::Vec(v) => v.iter().for_each(|s| walk(s, out)),

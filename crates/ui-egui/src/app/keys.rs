@@ -1,5 +1,8 @@
 use super::{Dialog, PanelKind, TomaApp, dock, dock_ui, json, menus, panels};
 
+/// The Project panel's shortcuts that act on the chosen clip or on the one under the pointer.
+const CLIP_KEYS: [&str; 5] = ["project.delete", "source.open", "projectPanel.markIn", "projectPanel.markOut", "projectPanel.hoverScrub"];
+
 impl TomaApp {
     /// Per-pass shortcut handling: reset the pasted image, rebuild bindings only when the shortcut revision or workspace set changes, and leave unmodified keys
     /// to a focused text field except dock dividers.
@@ -120,7 +123,10 @@ impl TomaApp {
             });
         }
         clipboard_events_as_keys(&mut i.events, modifiers, label_selected);
-        let panel = self.bindings.iter().filter(|b| b.3.as_deref() == Some(focused));
+        // The Media panel shows the clips of the Project panel, so what acts on one works there too.
+        let media = self.ui.focused == PanelKind::Media;
+        let shared = |b: &menus::KeyBinding| media && b.3.as_deref() == Some("Project") && CLIP_KEYS.contains(&b.2.as_str());
+        let panel = self.bindings.iter().filter(|b| b.3.as_deref() == Some(focused) || shared(b));
         let app_wide = self.bindings.iter().filter(|b| b.3.is_none());
         let mut candidates: Vec<&menus::KeyBinding> = panel.chain(app_wide).collect();
         candidates.sort_by_key(|b| std::cmp::Reverse(menus::specificity(b.0)));
@@ -147,9 +153,11 @@ impl TomaApp {
     fn fire_shortcuts(&mut self, ctx: &egui::Context, fire: Vec<String>) {
         for id in fire {
             // Clear in the Project panel removes the selected bin when no item is selected (#587).
-            let clear = if self.ui.focused == PanelKind::Project && id == "project.delete" {
+            // The Media panel shows no bins, so there it only removes clips.
+            let clear = if matches!(self.ui.focused, PanelKind::Project | PanelKind::Media) && id == "project.delete" {
                 self.ui.project_panel.rename = None;
-                crate::panels::project_views::clear_params(&self.session.state.project_selection, self.ui.project_panel.selected_bin)
+                let bin = self.ui.project_panel.selected_bin.filter(|_| self.ui.focused == PanelKind::Project);
+                crate::panels::project_views::clear_params(&self.session.state.project_selection, bin)
             } else {
                 None
             };

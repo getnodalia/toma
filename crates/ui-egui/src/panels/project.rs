@@ -11,6 +11,7 @@
 //! The views are drawn by `project_views`, the dialogs (Metadata Display…, view presets, Freeform
 //! View Options…, Save Arrangement…) by `project_dialogs`.
 
+use crate::own::Controls as _;
 use egui::{Align2, Color32, Rect, Sense, Stroke, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -19,6 +20,7 @@ use toma_project::{BinId, ItemId, ItemKind};
 
 use crate::TomaApp;
 use crate::icons::{self, Icon};
+use crate::own::Capsule;
 use crate::theme::Tokens;
 
 pub use crate::panels::project_views::{item_icon, media_badge};
@@ -440,7 +442,12 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
 
     // search row: field, item count (Find… is on the panel's foot)
     let row = Rect::from_min_size(pos2(rect.min.x + 8.0, head.max.y + 2.0), vec2(rect.width() - 16.0, 24.0));
-    let sw = (row.width() * 0.45).clamp(80.0, 240.0);
+    let total = count_items(app, v.bin);
+    let sel = app.session.state.project_selection.len();
+    let count = if sel > 0 { tlf!("{sel} of {total} items selected", sel, total) } else { tlf!("{total} items", total) };
+    let count_text = ui.painter().layout_no_wrap(count.clone(), Tokens::ui(fs - 1.0), t.text_dim);
+    // the field makes room for the count
+    let sw = (row.width() * 0.45).clamp(80.0, 240.0).min(row.width() - count_text.size().x - 10.0).max(60.0);
     let search_rect = Rect::from_min_size(row.min, vec2(sw, 22.0));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(search_rect).id_salt((&pre, "search")));
     let mut q = app.ui.project_search.clone();
@@ -448,10 +455,8 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     app.ui.project_search = q;
     app.auto.add(&format!("{pre}.search"), search_rect, "Search");
     let filter = app.ui.project_search.to_ascii_lowercase();
-    let total = count_items(app, v.bin);
-    let sel = app.session.state.project_selection.len();
-    let count = if sel > 0 { tlf!("{sel} of {total} items selected", sel, total) } else { tlf!("{total} items", total) };
-    ui.painter().text(pos2(row.max.x, row.center().y - 1.0), Align2::RIGHT_CENTER, &count, Tokens::ui(fs - 1.0), t.text_dim);
+    let at = Align2::RIGHT_CENTER.anchor_size(pos2(row.max.x, row.center().y - 1.0), count_text.size());
+    ui.painter().with_clip_rect(row.with_min_x(search_rect.max.x + 4.0)).galley(at.min, count_text, t.text_dim);
     app.auto.add(&format!("{pre}.count"), Rect::from_min_max(pos2(row.max.x - 160.0, row.min.y), row.max), &count);
 
     let mut y = row.max.y + 6.0;
@@ -465,8 +470,8 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(content).id_salt((&pre, "content")));
     cui.set_clip_rect(content.intersect(ui.clip_rect()));
     match v.mode {
-        ViewMode::List => crate::panels::project_views::list_view(app, &mut cui, content, v, &filter, actions),
-        ViewMode::Icon => crate::panels::project_views::icon_view(app, &mut cui, content, v, &filter, actions),
+        ViewMode::List => super::list_view::show(app, &mut cui, content, v, &filter, actions),
+        ViewMode::Icon => crate::panels::icon_view::show(app, &mut cui, content, v, &filter, actions),
         ViewMode::Freeform => crate::panels::project_views::freeform_view(app, &mut cui, content, v, &filter, actions),
     }
     // a revealed item the view did not draw (hidden from the panel) is not scrolled to later
@@ -600,26 +605,11 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
     let mut sz = v.icon_size;
     // it sizes Icon view's cards, the Freeform canvas and List view's thumbnails (#3774): a List
     // without thumbnails has nothing for it to size
-    let mut sui = ui.new_child(egui::UiBuilder::new().max_rect(sr).id_salt((pre, "zoom")));
-    if v.mode == ViewMode::List && !app.session.prefs.project_panel.thumbnails {
-        sui.disable();
-    }
-    let resp = crate::widgets::accessible_name(
-        sui.put(sr, nodalia_theme::slider::Slider::new(&mut sz, 48.0..=400.0).height(16.0).width(sw).show_value(false)),
-        tl!("Zoom"),
-    );
+    let sizes = v.mode != ViewMode::List || app.session.prefs.project_panel.thumbnails;
+    let slider = Capsule::new(tl!("Zoom"), f64::from(sz), (48.0, 400.0)).enabled(sizes).show(ui, egui::Id::unique((pre, "zoom")), sr, t);
     app.auto.add(&format!("{pre}.iconSize"), sr, "Zoom");
-    // a drag ended by Escape goes back to the size it started from (#580)
-    let orig_id = egui::Id::unique((pre, "icon-size-before-drag"));
-    if resp.drag_started() {
-        ui.data_mut(|d| d.insert_temp(orig_id, v.icon_size));
-    }
-    let escaped = resp.drag_stopped() && ui.input(|i| i.key_pressed(egui::Key::Escape));
-    if resp.drag_stopped()
-        && let Some(before) = ui.data_mut(|d| d.remove_temp(orig_id))
-        && escaped
-    {
-        sz = before;
+    if let Some(change) = slider.change {
+        sz = change.value as f32;
     }
     if sz != v.icon_size {
         match v.inst {
@@ -627,9 +617,9 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
             Inst::Tab(k) => app.ui.project_panel.tabs[k].icon_size = sz,
         }
     }
-    if v.inst == Inst::Main && (resp.drag_stopped() || (resp.changed() && !resp.dragged())) {
+    if v.inst == Inst::Main && (slider.released || (slider.change.is_some() && !slider.held)) {
         app.ui.project_panel.icon_size_drag = None;
-        if !escaped {
+        if sz != app.session.prefs.project_panel.view.icon_size {
             actions.push(("project.view.set".into(), json!({"iconSize": sz})));
         }
     }
@@ -727,7 +717,7 @@ pub fn bin_only(params: &Value) -> Option<Option<u64>> {
 /// names that bin, so a floating bin panel does not make its items in the main panel's bin.
 pub fn new_item_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, bin: Option<u64>, actions: &mut Actions) {
     for (label, c) in NEW_ITEMS {
-        let b = ui.button(crate::i18n::t(label));
+        let b = ui.press(crate::i18n::t(label));
         app.auto.add(&format!("{pre}.newItem.{c}"), b.rect, label);
         if b.clicked() {
             // Demo Footage has no bin
@@ -746,7 +736,7 @@ fn sort_icons_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, actions: &mu
     }
     for (col, label) in entries {
         let on = cur.column == col;
-        let r = ui.selectable_label(on, &label);
+        let r = ui.choice(on, &label);
         app.auto.add(&format!("{pre}.sortIcons.{}", if col.is_empty() { "userOrder" } else { col.as_str() }), r.rect, &label);
         if r.clicked() {
             actions.push(("project.view.set".into(), json!({"iconSort": {"column": col, "descending": false}})));
@@ -754,7 +744,7 @@ fn sort_icons_menu(app: &mut TomaApp, ui: &mut egui::Ui, pre: &str, actions: &mu
         }
     }
     ui.separator();
-    let r = ui.selectable_label(cur.descending, tl!("Descending"));
+    let r = ui.choice(cur.descending, tl!("Descending"));
     app.auto.add(&format!("{pre}.sortIcons.descending"), r.rect, "Descending");
     if r.clicked() {
         actions.push(("project.view.set".into(), json!({"iconSort": {"descending": !cur.descending}})));
@@ -778,7 +768,7 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     let (s_close, s_save, s_bin, s_find) = (sc("file.closeProject"), sc("file.save"), sc("file.newBin"), sc("edit.find"));
     {
         let mut item = |ui: &mut egui::Ui, id: &str, label: &str, enabled: bool, shortcut: Option<&str>| -> bool {
-            let mut b = egui::Button::new(label);
+            let mut b = crate::own::Button::new(label);
             if let Some(s) = shortcut {
                 b = b.shortcut_text(s);
             }
@@ -828,7 +818,7 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     for (mode, label, key) in
         [(ViewMode::List, tl!("List"), "Cmd+PageUp"), (ViewMode::Icon, tl!("Icon"), "Cmd+PageDown"), (ViewMode::Freeform, tl!("Freeform"), "")]
     {
-        let r = ui.add(egui::Button::selectable(v.mode == mode, label).shortcut_text(key));
+        let r = ui.add(crate::own::Button::choice(v.mode == mode, label).shortcut_text(key));
         app.auto.add(&format!("project.menu.view.{mode:?}"), r.rect, label);
         if r.clicked() {
             set_mode(app, inst, mode, &mut actions);
@@ -843,7 +833,7 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         ("hoverScrub", tl!("Hover Scrub"), pp.hover_scrub, "Shift+H"),
         ("thumbnailControlsAllDevices", tl!("Thumbnail controls for all pointing devices"), pp.thumbnail_controls_all_devices, ""),
     ] {
-        let r = ui.add(egui::Button::selectable(on, label).shortcut_text(shortcut));
+        let r = ui.add(crate::own::Button::choice(on, label).shortcut_text(shortcut));
         app.auto.add(&format!("project.menu.{key}"), r.rect, label);
         if r.clicked() {
             actions.push(("project.view.set".into(), json!({key: !on})));
@@ -851,9 +841,9 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         }
     }
     ui.separator();
-    let fr = ui.menu_button(tl!("Font Size"), |ui| {
+    let fr = ui.menu(tl!("Font Size"), |ui| {
         for f in FontSize::ALL {
-            let r = ui.selectable_label(pp.view.font_size == f, crate::i18n::t(f.label()));
+            let r = ui.choice(pp.view.font_size == f, crate::i18n::t(f.label()));
             app.auto.add(&format!("project.menu.fontSize.{f:?}"), r.rect, f.label());
             if r.clicked() {
                 actions.push(("project.view.set".into(), json!({"fontSize": f})));
@@ -863,27 +853,27 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     });
     app.auto.add("project.menu.fontSize", fr.response.rect, "Font Size");
     ui.separator();
-    let r = ui.button(tl!("Refresh Sort Order"));
+    let r = ui.press(tl!("Refresh Sort Order"));
     app.auto.add("project.menu.refreshSortOrder", r.rect, "Refresh Sort Order");
     if r.clicked() {
         actions.push(("project.sort".into(), json!({"column": pp.view.sort.column, "descending": pp.view.sort.descending})));
         close = true;
     }
     ui.separator();
-    let r = ui.button(tl!("Metadata Display…"));
+    let r = ui.press(tl!("Metadata Display…"));
     app.auto.add("project.menu.metadataDisplay", r.rect, "Metadata Display…");
     if r.clicked() {
         actions.push(("projectPanel.metadataDisplay".into(), json!({})));
         close = true;
     }
     let current = pp.current_preset.filter(|i| pp.presets.get(*i).is_some_and(Option::is_some));
-    let r = ui.add_enabled(current.is_some(), egui::Button::new(tl!("Save Current View Preset")));
+    let r = ui.add_enabled(current.is_some(), crate::own::Button::new(tl!("Save Current View Preset")));
     app.auto.add("project.menu.saveViewPreset", r.rect, "Save Current View Preset");
     if r.clicked() {
         actions.push(("project.viewPreset.save".into(), json!({})));
         close = true;
     }
-    let r = ui.button(tl!("Save As New View Preset"));
+    let r = ui.press(tl!("Save As New View Preset"));
     app.auto.add("project.menu.saveViewPresetAs", r.rect, "Save As New View Preset");
     if r.clicked() {
         actions.push(("projectPanel.saveViewPresetAs".into(), json!({})));
@@ -891,10 +881,10 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
     }
     let any = pp.presets.iter().any(Option::is_some);
     let rr = ui.add_enabled_ui(any, |ui| {
-        ui.menu_button(tl!("Restore View Preset"), |ui| {
+        ui.menu(tl!("Restore View Preset"), |ui| {
             for (i, p) in pp.presets.iter().enumerate() {
                 let label = p.as_ref().map(|p| p.name.clone()).unwrap_or_else(|| tlf!("Project View Preset {n}", n = i + 1));
-                let r = ui.add_enabled(p.is_some(), egui::Button::selectable(pp.current_preset == Some(i), label.clone()));
+                let r = ui.add_enabled(p.is_some(), crate::own::Button::choice(pp.current_preset == Some(i), label.clone()));
                 app.auto.add(&format!("project.menu.restoreViewPreset.{}", i + 1), r.rect, &label);
                 if r.clicked() {
                     actions.push(("project.viewPreset.restore".into(), json!({"slot": i + 1})));
@@ -904,14 +894,14 @@ pub fn panel_menu(app: &mut TomaApp, ui: &mut egui::Ui) -> bool {
         })
     });
     app.auto.add("project.menu.restoreViewPreset", rr.response.rect, "Restore View Preset");
-    let r = ui.add_enabled(any, egui::Button::new(tl!("Manage Saved View Presets")));
+    let r = ui.add_enabled(any, crate::own::Button::new(tl!("Manage Saved View Presets")));
     app.auto.add("project.menu.manageViewPresets", r.rect, "Manage Saved View Presets");
     if r.clicked() {
         actions.push(("projectPanel.manageViewPresets".into(), json!({})));
         close = true;
     }
     ui.separator();
-    let r = ui.add_enabled(v.mode == ViewMode::Freeform, egui::Button::new(tl!("Freeform View Options…")));
+    let r = ui.add_enabled(v.mode == ViewMode::Freeform, crate::own::Button::new(tl!("Freeform View Options…")));
     app.auto.add("project.menu.freeformOptions", r.rect, "Freeform View Options…");
     if r.clicked() {
         actions.push(("projectPanel.freeformOptions".into(), json!({})));
@@ -1050,7 +1040,11 @@ fn start_rename(app: &mut TomaApp, params: &Value) -> Result<Value, String> {
         (_, Some(b)) => app.session.project.root.find_bin(BinId(b)).map(|x| x.name.clone()).ok_or("no such bin")?,
         _ => return Err("rename needs an item or a bin".to_string()),
     };
-    let panel = view_of(app, shown_inst(app)).prefix;
+    let panel = match params.get("panel").and_then(Value::as_str) {
+        Some(panel) => panel.to_string(),
+        None if app.ui.focused == crate::dock::PanelKind::Media && item.is_some() => "media".into(),
+        None => view_of(app, shown_inst(app)).prefix,
+    };
     app.ui.project_panel.rename = Some(Rename { item, bin, text, panel });
     Ok(json!({"item": item, "bin": bin}))
 }

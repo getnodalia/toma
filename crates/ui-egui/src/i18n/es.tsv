@@ -252,6 +252,8 @@
 	Plugins…	Complementos…
 	Polygon	Polígono
 	Preferences	Preferencias
+	Preferences…	Preferencias…
+	Quit	Salir
 	Previous in Sequence	Anterior en la secuencia
 	Previous in Track	Anterior en la pista
 	Program	Programa
@@ -444,7 +446,7 @@
 	Show finished jobs	Mostrar tareas terminadas
 	Cancelled	Cancelada
 	Failed: {e}	Error: {e}
-	Done	Terminada
+	Done	Hecho
 	No background jobs.	No hay tareas en segundo plano.
 	Recover Unsaved Changes	Recuperar cambios no guardados
 	Untitled	Sin título
@@ -553,6 +555,10 @@
 	Mute	Silenciar
 	Send {n} Level	Nivel del envío {n}
 	Show Keyframes	Mostrar fotogramas clave
+	Lock Track	Bloquear pista
+	Sync Lock	Bloqueo de sincronización
+	Show Track	Mostrar pista
+	Show Layer	Mostrar capa
 	Clip Keyframes	Fotogramas clave del clip
 	Track Keyframes	Fotogramas clave de la pista
 	Delete	Eliminar
@@ -995,7 +1001,6 @@
 	Remove Media Cache Files	Eliminar archivos de caché de medios
 	Deleted {n} file(s), {size}.	Se eliminaron {n} archivo(s), {size}.
 	Reset…	Restablecer…
-	Source · {name}	Origen · {name}
 	Reset Effect	Restablecer efecto
 	Reset Parameter	Restablecer parámetro
 	Save Preset…	Guardar ajuste preestablecido…
@@ -1118,7 +1123,9 @@
 	Show All	Mostrar todo
 	Post-Fader	Post-fader
 	Remove Effect	Quitar efecto
-	Fill the slots above first	Rellena primero las ranuras de arriba
+	Sends	Envíos
+	Add Effect	Añadir efecto
+	Add Send	Añadir envío
 	pre 	pre 
 	Pre-Fader	Pre-fader
 	Mute Send	Silenciar envío
@@ -3896,3 +3903,62 @@
 	Color Wheels	Ruedas de color
 	Original	Original
 	What is this clip?	¿Qué es este clip?
+	All Supported Files	Todos los archivos compatibles
+	Video Files	Archivos de vídeo
+	Audio Files	Archivos de audio
+	Still Images	Imágenes fijas
+	Projects and Interchange	Proyectos y archivos de intercambio
+	Caption	Subtítulo
+	Move Up	Subir
+	Move Down	Bajar
+	Retry	Reintentar
+	Undock Panel Group	Desacoplar grupo de paneles
+	Close Panel Group	Cerrar grupo de paneles
+	Refreshed {n} media item(s) changed on disk	Elementos multimedia actualizados tras cambiar en el disco: {n}
+	Source audio stopped responding: playing without sound	El audio de origen ha dejado de responder: se reproduce sin sonido
+	Source audio failed: {e}	Error en el audio de origen: {e}
+	no clips selected	No hay clips seleccionados
+	select a clip	Selecciona un clip
+	select a clip with audio	Selecciona un clip con audio
+	select clips in the Project panel	Selecciona clips en el panel Proyecto
+	select a clip in the Project panel	Selecciona un clip en el panel Proyecto
+	no clip in the Source monitor	No hay ningún clip en el monitor de origen
+	no multi-camera clip at the playhead	No hay ningún clip multicámara en el cabezal
+	nothing selected	No hay nada seleccionado
+	nothing to undo	No hay nada que deshacer
+	nothing to redo	No hay nada que rehacer
+	clipboard is empty	El portapapeles está vacío
+	mark an In and an Out point first	Marca antes un punto de entrada y uno de salida
+	mark an In or Out point first	Marca antes un punto de entrada o de salida
+	no edit points selected	No hay puntos de edición seleccionados
+	there are no guides to save	No hay guías que guardar
+	the sequence is empty	La secuencia está vacía
+	no active sequence	No hay ninguna secuencia activa
+	no clip at the playhead	No hay ningún clip en el cabezal
+	no matches	No hay coincidencias
+	there are no captions	No hay subtítulos
+	the sequence has no caption track	La secuencia no tiene pista de subtítulos
+	select a graphic clip	Selecciona un clip de gráfico
+	no targeted tracks	No hay pistas de destino
+	copy a clip first	Copia antes un clip
+	select an offline clip	Selecciona un clip sin conexión
+	there are no through edits to join	No hay cortes continuos que unir
+	select clips in the Project panel or the Timeline	Selecciona clips en el panel Proyecto o en la línea de tiempo
+	no clip under the playhead	No hay ningún clip bajo el cabezal
+	a preset needs a name	El ajuste preestablecido necesita un nombre
+	the project has not been saved yet	El proyecto aún no se ha guardado
+	the clip's media is offline	El medio del clip está sin conexión
+	no tracks to delete	No hay pistas que eliminar
+	there are no render files	No hay archivos de procesamiento
+	select clips or edit points	Selecciona clips o puntos de edición
+	no transition could be applied to the selection	No se ha podido aplicar ninguna transición a la selección
+	the history is empty	El historial está vacío
+	the frame is still loading; export it again in a moment	El fotograma aún se está cargando; expórtalo de nuevo en un momento
+	save the project first: extracted audio is written next to it	Guarda antes el proyecto: el audio extraído se escribe junto a él
+	cancelled	Cancelado
+	select a clip with a media file	Selecciona un clip con archivo multimedia
+	select a nested sequence clip	Selecciona un clip de secuencia anidada
+	use Find… first	Usa antes «Buscar…»
+	Operating system	Sistema operativo
+	GPU acceleration	Aceleración por GPU
+	{n} hardware threads	{n} hilos de hardware

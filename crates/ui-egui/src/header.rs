@@ -4,6 +4,7 @@
 //! ([`TomaApp::custom_titlebar`]), the bar is the window's title bar too: its empty space drags
 //! the window and the round controls take its right end.
 
+use crate::own::Controls as _;
 use egui::{Rect, Sense, pos2, vec2};
 
 use crate::TomaApp;
@@ -147,10 +148,10 @@ fn screens(app: &mut TomaApp, ui: &mut egui::Ui, center: egui::Pos2, least_x: f3
 /// The workspaces, as a submenu of the main menu.
 fn workspaces_menu(app: &mut TomaApp, ui: &mut egui::Ui, chosen: &mut Option<String>) {
     let names = crate::dock::names(&app.workspaces);
-    let response = ui.menu_button(tl!("Workspaces"), |ui| {
+    let response = ui.menu(tl!("Workspaces"), |ui| {
         ui.set_min_width(240.0);
         for name in &names {
-            let row = ui.add(egui::Button::new(crate::i18n::t(name)).selected(*name == app.ui.workspace));
+            let row = ui.add(crate::own::Button::new(crate::i18n::t(name)).selected(*name == app.ui.workspace));
             app.auto.add(&format!("header.workspace.{name}"), row.rect, name);
             if row.clicked() {
                 app.ui.mode = Mode::Edit;
@@ -165,7 +166,7 @@ fn workspaces_menu(app: &mut TomaApp, ui: &mut egui::Ui, chosen: &mut Option<Str
             ("saveAs", tl!("Save as New Workspace…")),
             ("edit", tl!("Edit Workspaces…")),
         ] {
-            let row = ui.button(label);
+            let row = ui.press(label);
             app.auto.add(&format!("header.workspaces.{action}"), row.rect, label);
             if row.clicked() {
                 *chosen = Some(format!("window.workspace.{action}"));
@@ -195,7 +196,7 @@ fn main_menu(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 ui.separator();
             }
             let shortcut = crate::menus::UI_COMMANDS.iter().find(|c| c.id == *id).and_then(|c| c.shortcut).map(crate::menus::shortcut_text).unwrap_or_default();
-            let row = ui.add(egui::Button::new(crate::i18n::t(label)).shortcut_text(shortcut).min_size(vec2(0.0, 26.0)));
+            let row = ui.add(crate::own::Button::new(crate::i18n::t(label)).shortcut_text(shortcut));
             app.auto.add(&format!("header.mainMenu.{id}"), row.rect, label);
             if row.clicked() {
                 chosen = Some((*id).to_string());
@@ -292,7 +293,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
     let well = screens(app, ui, rect.center(), x);
     // The document's name, between Home and the screens while there is room.
-    let title = if app.session.is_dirty() { tlf!("{name} - Edited", name = app.session.project.name) } else { app.session.project.name.clone() };
+    let title = title(&app.session.project.name, app.session.is_dirty());
     let right = well.min.x.min(rx) - 12.0;
     if right > x + 40.0 {
         let mut job = egui::text::LayoutJob::simple_singleline(title, egui::FontId::new(13.5, egui::FontFamily::Name("medium".into())), t.text);
@@ -303,8 +304,26 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     }
 }
 
+/// The document's name in the title bar. A project that was never named is called "Untitled" in the
+/// file; here it reads in the interface's language.
+fn title(name: &str, edited: bool) -> String {
+    let name = if name == "Untitled" { tl!("Untitled") } else { name };
+    if edited { tlf!("{name} - Edited", name = name) } else { name.to_string() }
+}
+
 #[cfg(test)]
 mod tests {
+    use crate::i18n::Language;
+
+    #[test]
+    fn an_unnamed_project_reads_in_the_interface_language() {
+        use crate::i18n::{Language, set_current};
+        set_current(Language::Es);
+        let shown = (super::title("Untitled", false), super::title("Dunas", false));
+        set_current(Language::En);
+        assert_eq!(shown, ("Sin título".to_string(), "Dunas".to_string()));
+    }
+
     #[test]
     fn workspace_name_uppercasing_is_turkish_aware() {
         crate::i18n::set_current(crate::i18n::Language::Tr);
@@ -312,5 +331,14 @@ mod tests {
         assert_eq!(crate::i18n::to_uppercase("Altyazılar ve Grafikler"), "ALTYAZILAR VE GRAFİKLER");
         crate::i18n::set_current(crate::i18n::Language::En);
         assert_eq!(crate::i18n::to_uppercase("Birleştirme"), "BIRLEŞTIRME");
+    }
+
+    #[test]
+    fn the_main_menu_is_in_every_language() {
+        for language in Language::ALL.into_iter().filter(|l| *l != Language::En) {
+            for (label, _) in super::MAIN_MENU {
+                assert_ne!(language.tr(label), label, "{language:?}");
+            }
+        }
     }
 }
