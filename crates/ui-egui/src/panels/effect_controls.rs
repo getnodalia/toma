@@ -588,17 +588,12 @@ fn properties_nav(
         Some(p) if p.is_animated() => "Add keyframe",
         _ => "Turn on animation and add keyframe",
     };
-    // Beside the row's name, so the values end flush at the right; quiet until the pointer comes or
-    // the property is animated.
+    // Keep the keyframe control beside the name even before the first keyframe is set.
     let animated = prm.is_some_and(toma_project::Param::is_animated);
     let name_w = ui.painter().layout_no_wrap(label.to_owned(), Tokens::ui(12.0), app.tokens.text_dim).size().x;
     let at = pos2(row.min.x + name_w + if animated { 14.0 + NAV_STEP } else { 16.0 }, row.center().y);
     let id = egui::Id::unique(("props-nav", effect, param, clip.0));
-    let opacity = ui.opacity();
-    ui.set_opacity(if animated || ui.rect_contains_pointer(row) { opacity } else { 0.0 });
-    let clicked = keyframe_nav(app, ui, at, prm, mt, it, id, &format!("properties.{effect}.{param}"), tip, actions);
-    ui.set_opacity(opacity);
-    if clicked {
+    if keyframe_nav(app, ui, at, prm, mt, it, id, &format!("properties.{effect}.{param}"), tip, actions) {
         if it.effect(effect).is_none() {
             actions.push(("effects.apply".into(), json!({"clips": [clip.0], "effect": effect})));
         }
@@ -1188,7 +1183,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
         );
         if let Some((idx, c)) = reset {
             let rr = Rect::from_center_size(pos2(r.max.x - 8.0, r.center().y), vec2(14.0, 14.0));
-            let ink = if near { [t.text_dim, t.text] } else { [Color32::TRANSPARENT; 2] };
+            let ink = [t.text_dim, t.text];
             if Spot::new(rr, egui::Id::unique(("props-reset", name, c)), tl!("Reset")).quiet().icon(ui, Icon::Reset, 14.0, ink).clicked() {
                 actions.push(("effects.reset".into(), json!({"clip": c, "index": idx})));
             }

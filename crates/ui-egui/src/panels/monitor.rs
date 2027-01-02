@@ -218,7 +218,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
     let cinema = app.ui.fullscreen_program && which == Which::Program;
-    let (controls_h, pad) = if cinema { (0.0, 0.0) } else { (ControlsLayout::of(rect.width(), which, transport_count(app, which)).height(), 4.0) };
+    let buttons = if cinema { Vec::new() } else { transport_buttons(app, which) };
+    let layout = ControlsLayout::of(rect.width(), which, &buttons, &monitor_view::view(app, which).transport_hidden);
+    let (controls_h, pad) = if cinema { (0.0, 0.0) } else { (layout.height(), 4.0) };
     // the picture lines up with the scrubber under it
     let side = if cinema { 0.0 } else { 16.0_f32.min(rect.width() / 20.0) };
     let video_area = Rect::from_min_max(rect.min + vec2(side, pad), pos2(rect.max.x - side, rect.max.y - controls_h));
@@ -419,22 +421,17 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, which: Which) {
 
     // ---- controls row: timecode | zoom | res | wrench | duration
     let dur_tc = format_time(mark_out.map(|o| o + rate.frame_duration()).unwrap_or(duration) - range_start, rate, drop_frame, time_display, 48000);
-    let (bar, zoom_bar, transport_row) = controls_row(app, ui, rect, which, time, rate, drop_frame, time_display, origin, &dur_tc);
+    let (bar, zoom_bar, transport_row) = controls_row(app, ui, rect, which, layout, time, rate, drop_frame, time_display, origin, &dur_tc);
 
     // ---- mini timeline / scrub bar
     follow_playhead(app, which, origin, duration, time);
-    // The zoom bar appears once the ruler is zoomed or the pointer is over it, not as standing chrome.
-    // (It stays in place and draggable either way.)
-    let opacity = ui.opacity();
-    if monitor_view::view(app, which).time_zoom.is_none() && !ui.rect_contains_pointer(zoom_bar.expand2(vec2(0.0, 4.0))) {
-        ui.set_opacity(0.0);
-    }
     time_zoom_bar(app, ui, zoom_bar, which, origin, duration, rate);
-    ui.set_opacity(opacity);
     mini_timeline(app, ui, bar, which, origin, time, duration, rate, mark_in, mark_out);
 
     // ---- transport buttons
-    transport(app, ui, transport_row, which);
+    if monitor_view::view(app, which).show_transport {
+        transport(app, ui, transport_row, which, &buttons);
+    }
 }
 
 /// How a monitor's controls are laid out under its picture, by the monitor's width.
@@ -451,11 +448,12 @@ enum ControlsLayout {
 }
 
 impl ControlsLayout {
-    /// `buttons` is how many the monitor's transport shows: they go beside the timecodes and the
-    /// view settings only where every one of them fits, never into the overflow menu for it.
-    fn of(width: f32, which: Which, buttons: usize) -> Self {
-        let beside = if which == Which::Source { 560.0 } else { 450.0 };
-        let one_row = (beside + buttons as f32 * (TRANSPORT_BUTTON + 2.0)).max(660.0);
+    /// Only share the row if this monitor's selected buttons fit between the timecodes and view controls.
+    fn of(width: f32, which: Which, buttons: &[TransportButton], hidden: &[String]) -> Self {
+        let view_width = if which == Which::Source { 276.0 } else { 194.0 };
+        let buttons_width: f32 = buttons.iter().filter(|(_, cmd, _)| transport_visible(hidden, cmd)).map(|(_, cmd, _)| transport_width(cmd) + 2.0).sum();
+        // Outer margins, timecodes, gaps on either side of the transport, editor and view controls.
+        let one_row = (32.0 + 208.0 + 16.0 + TRANSPORT_RESERVE + view_width + buttons_width).max(660.0);
         if width >= one_row {
             Self::OneRow
         } else if width >= 540.0 {
@@ -489,6 +487,7 @@ fn controls_row(
     ui: &mut egui::Ui,
     rect: Rect,
     which: Which,
+    layout: ControlsLayout,
     time: Tick,
     rate: toma_time::FrameRate,
     drop_frame: bool,
@@ -500,7 +499,6 @@ fn controls_row(
     let ctx = ui.ctx().clone();
     let mv = monitor_view::view(app, which).clone();
     let prefix = if which == Which::Program { "program" } else { "source" };
-    let layout = ControlsLayout::of(rect.width(), which, transport_count(app, which));
     let one_row = layout == ControlsLayout::OneRow;
     let stacked_controls = layout.stacked();
     let separate_source_drag = layout == ControlsLayout::StackedDrag;
@@ -564,7 +562,8 @@ fn controls_row(
         row1.max.x - 196.0
     };
     let rr = Rect::from_min_size(pos2(resolution_x, settings_y), vec2(62.0, 24.0));
-    let mut right_start = zr.min.x;
+    // In Program, resolution and the gear precede Fit. Reserve the entire group, including its hit targets.
+    let mut right_start = zr.left().min(rr.left());
     if one_row && which == Which::Source {
         right_start -= 110.0;
         crate::panels::source_drag::controls(app, ui, Rect::from_min_size(pos2(right_start, settings_y), vec2(104.0, 24.0)));
@@ -574,10 +573,6 @@ fn controls_row(
     if separate_source_drag {
         crate::panels::source_drag::controls(app, ui, Rect::from_min_size(pos2(row1.center().x - 52.0, settings_y + 26.0), vec2(104.0, 24.0)));
     }
-    // Resolution and settings stay out of the way until the pointer is over the controls.
-    let near = ui.rect_contains_pointer(rect) || egui::Popup::is_any_open(&ctx);
-    let opacity = ui.opacity();
-    ui.set_opacity(if near { opacity } else { 0.0 });
     let rresp = crate::widgets::dropdown_text(ui, rr, crate::i18n::t(res.label()), &t, egui::Id::unique((prefix, "res")));
     app.auto.add(&format!("{prefix}.resolution"), rr, "Select Playback Resolution");
     egui::Popup::menu(&rresp).show(|ui| {
@@ -591,7 +586,6 @@ fn controls_row(
     let wresp = ui.interact(wr, egui::Id::unique((prefix, "wrench")), Sense::click());
     icons::paint(ui.painter(), wr.shrink(4.0), Icon::Wrench, if wresp.hovered() { t.tab_text_active } else { t.icon });
     app.auto.add(&format!("{prefix}.settings"), wr, "Settings");
-    ui.set_opacity(opacity);
     if cinema_button {
         full_screen_button(app, ui, Rect::from_min_size(pos2(zr.max.x + 6.0, settings_y + 1.0), vec2(22.0, 22.0)));
     }
@@ -1157,18 +1151,19 @@ fn set_transport_visible(hidden: &mut Vec<String>, command: &str, visible: bool)
     }
 }
 
-/// How many buttons a monitor's transport shows, by the choices made in its button editor.
-fn transport_count(app: &TomaApp, which: Which) -> usize {
-    let all: usize = if which == Which::Source { 12 } else { 15 };
-    all.saturating_sub(monitor_view::view(app, which).transport_hidden.len())
-}
-
 /// Width and height of a transport button.
 const TRANSPORT_BUTTON: f32 = 28.0;
 /// Play / Pause: the one control of the row that is always looked for, so it is bigger.
 const PLAY_BUTTON: f32 = 40.0;
 /// The capsule that holds the playback cluster.
 const CLUSTER_H: f32 = 46.0;
+
+/// Editor slot (30 pt) and 8 pt of padding at each end of the button strip.
+const TRANSPORT_RESERVE: f32 = 46.0;
+
+fn transport_width(command: &str) -> f32 {
+    if is_play(command) { PLAY_BUTTON } else { TRANSPORT_BUTTON }
+}
 
 fn is_play(command: &str) -> bool {
     matches!(command, "playback.toggle" | "source.playback.toggle")
@@ -1183,11 +1178,10 @@ fn in_cluster(command: &str, source: bool) -> bool {
     }
 }
 
-/// Draw a monitor's Source or Program transport. Row buttons use `transport_button`; overflow-menu entries call `invoke_transport` directly.
-fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
-    let t = app.tokens;
-    let src = which == Which::Source;
-    let buttons: Vec<(Icon, &str, &str)> = if src {
+type TransportButton = (Icon, &'static str, &'static str);
+
+fn transport_buttons(app: &TomaApp, which: Which) -> Vec<TransportButton> {
+    if which == Which::Source {
         vec![
             (Icon::Marker, "markers.add", tl!("Add Marker (M)")),
             (Icon::MarkIn, "src.markIn", tl!("Mark In (I)")),
@@ -1218,26 +1212,25 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
             (Icon::Extract, "sequence.extract", tl!("Extract (')")),
             (Icon::Camera, "exportFrame", tl!("Export Frame")),
             (Icon::Proxy, "media.toggleProxies", tl!("Toggle Proxies")),
+            (Icon::Loop, "playback.loop", tl!("Loop")),
         ]
-    };
-    let mut buttons = buttons;
-    if !src {
-        buttons.push((Icon::Loop, "playback.loop", tl!("Loop")));
     }
+}
+
+/// Draw the selected buttons and reserve a separate slot for the editor even when the row overflows.
+fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which, all_buttons: &[TransportButton]) {
+    let t = app.tokens;
+    let src = which == Which::Source;
     let hidden = monitor_view::view(app, which).transport_hidden.clone();
-    let all_buttons = buttons.clone();
-    buttons.retain(|(_, command, _)| transport_visible(&hidden, command));
+    let buttons: Vec<_> = all_buttons.iter().copied().filter(|(_, command, _)| transport_visible(&hidden, command)).collect();
     let prefix = if src { "source" } else { "program" };
     if row.width() >= 30.0 {
         // Keep the existing button-editor affordance only when it has its own space.
         // Customize this monitor's transport separately from the other monitor.
         let r = Rect::from_center_size(pos2(row.max.x - 19.0, row.center().y), vec2(22.0, 22.0));
         let resp = ui.interact(r, egui::Id::unique((prefix, "btn-editor")), Sense::click()).on_hover_text(tl!("Button Editor"));
-        let near = ui.rect_contains_pointer(row.expand(8.0)) || resp.has_focus();
         app.auto.add(&format!("{prefix}.transport.editor"), r, "Button Editor");
-        if near {
-            icons::paint(ui.painter(), r.shrink(5.0), Icon::Plus, if resp.hovered() { t.tab_text_active } else { t.text_dim });
-        }
+        icons::paint(ui.painter(), r.shrink(4.0), Icon::Plus, if resp.hovered() || resp.has_focus() { t.tab_text_active } else { t.icon });
         let mut edited_hidden = hidden.clone();
         let editor_width = (ui.ctx().content_rect().width() - 10.0).clamp(1.0, 225.0);
         let editor_height = (ui.ctx().content_rect().height() - 16.0).max(1.0);
@@ -1245,7 +1238,7 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
             ui.set_width(editor_width);
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
             let scroll = crate::own::Area::vertical().id_salt((prefix, "editor-scroll")).max_height(editor_height).show(ui, |ui| {
-                for &(_, cmd, tip) in &all_buttons {
+                for &(_, cmd, tip) in all_buttons {
                     let mut visible = transport_visible(&edited_hidden, cmd);
                     let checkbox = ui.check(&mut visible, tip);
                     app.auto.add(&format!("{prefix}.transport.editor.{cmd}"), checkbox.rect, tip);
@@ -1266,8 +1259,8 @@ fn transport(app: &mut TomaApp, ui: &mut egui::Ui, row: Rect, which: Which) {
             monitor_view::view_mut(app, which).transport_hidden = edited_hidden;
         }
     }
-    let available = (row.width() - 46.0).max(0.0);
-    let widths: Vec<f32> = buttons.iter().map(|(_, command, _)| if is_play(command) { PLAY_BUTTON } else { TRANSPORT_BUTTON }).collect();
+    let available = (row.width() - TRANSPORT_RESERVE).max(0.0);
+    let widths: Vec<f32> = buttons.iter().map(|(_, command, _)| transport_width(command)).collect();
     // roomy spacing when every button fits with it, tight spacing before any goes to the overflow menu
     let count = buttons.len() as f32;
     let gap = if widths.iter().sum::<f32>() + (count - 1.0).max(0.0) * 6.0 <= available { 6.0 } else { 2.0 };

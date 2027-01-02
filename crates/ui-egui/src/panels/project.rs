@@ -465,7 +465,10 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
         preview_area(app, ui, pr, &pre);
         y = pr.max.y + 6.0;
     }
-    let content = Rect::from_min_max(pos2(rect.min.x + 4.0, y), pos2(rect.max.x - 4.0, rect.max.y - FOOTER_H));
+    // Wrap the five actions below the view controls if the slider would be narrower than 40 pt.
+    let min_width = if v.mode == ViewMode::Icon { 314.0 } else { 284.0 };
+    let footer_h = if rect.width() < min_width { 2.0 * FOOTER_H } else { FOOTER_H };
+    let content = Rect::from_min_max(pos2(rect.min.x + 4.0, y), pos2(rect.max.x - 4.0, rect.max.y - footer_h));
     ui.painter().rect_filled(content, 4.0, t.panel_bg.gamma_multiply(0.92));
     let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(content).id_salt((&pre, "content")));
     cui.set_clip_rect(content.intersect(ui.clip_rect()));
@@ -478,12 +481,7 @@ fn body(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, actions: &mu
     if v.inst == Inst::Main {
         app.ui.project_panel.reveal = None;
     }
-    // The view buttons stay out of the way until the pointer is over the panel.
-    let near = ui.rect_contains_pointer(rect) || egui::Popup::is_any_open(ui.ctx());
-    let opacity = ui.opacity();
-    ui.set_opacity(if near { opacity } else { 0.0 });
-    footer(app, ui, Rect::from_min_max(pos2(rect.min.x, rect.max.y - FOOTER_H), rect.max), v, actions);
-    ui.set_opacity(opacity);
+    footer(app, ui, Rect::from_min_max(pos2(rect.min.x, content.max.y), rect.max), v, actions);
 }
 
 fn bin_path(root: &toma_project::Bin, target: BinId) -> Vec<String> {
@@ -600,7 +598,9 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
     }
     // thumbnail size: in UI state while dragging, saved on release (had the drag changed the
     // preferences already, the command would see nothing new and not write preferences.json)
-    let sw = (bar.width() - 300.0).clamp(40.0, 120.0);
+    let right = if bar.height() > FOOTER_H { 6.0 } else { 146.0 };
+    let sort = if v.mode == ViewMode::Icon { 30.0 } else { 0.0 };
+    let sw = (bar.width() - 98.0 - right - sort).clamp(1.0, 120.0);
     let sr = Rect::from_min_size(pos2(x + 8.0, bar.min.y + 8.0), vec2(sw, 16.0));
     let mut sz = v.icon_size;
     // it sizes Icon view's cards, the Freeform canvas and List view's thumbnails (#3774): a List
@@ -647,7 +647,7 @@ fn footer(app: &mut TomaApp, ui: &mut egui::Ui, bar: Rect, v: &View, actions: &m
         (Icon::Search, "find", tl!("Find")),
         (Icon::Automate, "clip.automateToSequence", tl!("Automate to Sequence")),
     ] {
-        let r = Rect::from_min_size(pos2(rx - 24.0, bar.min.y + 5.0), vec2(24.0, 22.0));
+        let r = Rect::from_min_size(pos2(rx - 24.0, bar.max.y - FOOTER_H + 5.0), vec2(24.0, 22.0));
         let enabled = match id {
             "project.delete" => clear.is_some(),
             "clip.automateToSequence" => automate,

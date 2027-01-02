@@ -66,6 +66,93 @@ fn overlaps(first: Rect, second: Rect) -> bool {
     intersection.width() > 0.0 && intersection.height() > 0.0
 }
 
+// Automation also lists invisible widgets. Check the paint output inside the hit target,
+// excluding the larger background shapes that cover the entire panel.
+fn assert_painted(h: &Harness<'_, TomaApp>, id: &str) {
+    let target = element(h, id);
+    let painted = h.output().shapes.iter().any(|s| {
+        let bounds = s.shape.visual_bounding_rect().intersect(s.clip_rect);
+        bounds.is_positive() && target.expand(2.0).contains_rect(bounds)
+    });
+    assert!(painted, "{id} has a hit target at {target:?} but no visible control");
+}
+
+fn assert_separate(h: &Harness<'_, TomaApp>, ids: &[&str]) {
+    for (i, &id) in ids.iter().enumerate() {
+        let a = element(h, id);
+        for &other in &ids[i + 1..] {
+            let b = element(h, other);
+            assert!(!overlaps(a, b), "{id} {a:?} overlaps {other} {b:?}");
+        }
+    }
+}
+
+#[test]
+fn editor_and_settings_have_separate_targets_without_hover() {
+    for (which, prefix) in [(Which::Program, "program"), (Which::Source, "source")] {
+        for width in [720.0, 820.0, 1120.0] {
+            let mut h = harness(width, ThemeKind::Dark, which);
+            for defaults in [false, true] {
+                if defaults {
+                    h.state_mut().ui.program = Default::default();
+                    h.state_mut().ui.source = Default::default();
+                }
+                h.event(Event::PointerGone);
+                h.run_steps(3);
+                let mut ids = Vec::new();
+                for e in &h.state().auto.elements {
+                    if e.id.starts_with(&format!("{prefix}.transport.")) || e.id.starts_with("source.drag.") {
+                        ids.push(e.id.as_str());
+                    }
+                }
+                let settings = ["resolution", "settings", "zoom", "timecode"].map(|name| format!("{prefix}.{name}"));
+                ids.extend(settings.iter().map(String::as_str));
+                assert_separate(&h, &ids);
+                for name in ["transport.editor", "resolution", "settings", "zoomBar"] {
+                    assert_painted(&h, &format!("{prefix}.{name}"));
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn project_and_timeline_tools_stay_visible_after_the_pointer_leaves() {
+    let mut session = Session::default();
+    session.execute("file.openDemoProject", json!({})).unwrap();
+    session.execute("project.view.set", json!({"view": "icon"})).unwrap();
+    let mut h = Harness::builder().with_size(vec2(1000.0, 680.0)).build_ui_state(
+        |ui, app: &mut TomaApp| {
+            app.set_theme(ui.ctx(), ThemeKind::Light);
+            app.auto.begin_frame();
+            let origin = ui.max_rect().min;
+            toma_ui_egui::panels::project::show(app, ui, Rect::from_min_size(origin, vec2(300.0, 310.0)));
+            toma_ui_egui::panels::timeline::show(app, ui, Rect::from_min_size(origin + vec2(0.0, 320.0), vec2(760.0, 320.0)));
+        },
+        TomaApp::new(session),
+    );
+    theme::install(&h.ctx, &h.state().tokens);
+    h.run_steps(4);
+    h.event(Event::PointerMoved(pos2(980.0, 30.0)));
+    h.run_steps(2);
+    for id in ["project.view.List", "project.button.new-item", "timeline.toggle.settings", "timeline.toggle.linked", "tools.Hand", "timeline.track.V1.locked"] {
+        assert_painted(&h, id);
+    }
+    assert_separate(&h, &["project.iconSize", "project.sortIcons", "project.button.clip.automateToSequence", "project.button.find"]);
+    assert_separate(&h, &["tools.Hand", "timeline.timecode", "timeline.zoomOut", "timeline.zoomSlider", "timeline.zoomIn"]);
+    assert_separate(
+        &h,
+        &[
+            "timeline.track.A1.syncLock",
+            "timeline.track.A1.voiceover",
+            "timeline.track.A1.keyframes",
+            "timeline.track.A1.locked",
+            "timeline.track.A1.muted",
+            "timeline.track.A1.solo",
+        ],
+    );
+}
+
 #[test]
 fn monitor_readouts_and_dropdowns_do_not_overlap() {
     let mut failures = Vec::new();
