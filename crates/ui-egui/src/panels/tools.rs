@@ -58,20 +58,18 @@ fn flyout_label(app: &TomaApp, tool: Tool) -> String {
 pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let groups = Tool::groups();
     let count = groups.len();
-    let places = groups.into_iter().enumerate().map_while(|(i, group)| button_pos(rect, i, count).map(|at| (group, at, true))).collect();
+    let places = groups.into_iter().enumerate().map_while(|(i, group)| button_pos(rect, i, count).map(|at| (group, at))).collect();
     buttons(app, ui, places);
 }
 
-/// Tool groups at the given places (top left corners); one not `shown` is invisible but still works.
-pub(crate) fn buttons(app: &mut TomaApp, ui: &mut egui::Ui, places: Vec<(Vec<Tool>, egui::Pos2, bool)>) {
+/// Tool groups at the given places (top left corners).
+pub(crate) fn buttons(app: &mut TomaApp, ui: &mut egui::Ui, places: Vec<(Vec<Tool>, egui::Pos2)>) {
     let t = app.tokens;
     let held_id = egui::Id::unique("tools-held");
     if ui.input(|i| i.pointer.any_pressed()) {
         ui.data_mut(|d| d.remove::<egui::Id>(held_id));
     }
-    let opacity = ui.opacity();
-    for (group, at, shown) in places {
-        ui.set_opacity(if shown { opacity } else { 0.0 });
+    for (group, at) in places {
         let current = if group.contains(&app.ui.tool) { app.ui.tool } else { group[0] };
         let r = Rect::from_min_size(at, vec2(SIZE, SIZE));
         let tip = tooltip(app, current);
@@ -143,7 +141,6 @@ pub(crate) fn buttons(app: &mut TomaApp, ui: &mut egui::Ui, places: Vec<(Vec<Too
             });
         }
     }
-    ui.set_opacity(opacity);
 }
 
 #[cfg(test)]

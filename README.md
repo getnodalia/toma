@@ -39,8 +39,9 @@ with no account and no cloud. It runs on Linux, macOS and Windows.
 </p>
 
 > [!IMPORTANT]
-> **Toma is at an early stage.** There are no published builds yet, and the Nodalia interface is
-> not wired in.
+> **Toma is at an early stage.** [Download a build for Linux, macOS or Windows](https://github.com/getnodalia/toma/releases/latest).
+
+[**Toma 0.18.0**](docs/release-notes/v0.18.0.md) · Preferences and Sequence Settings adapt to shorter windows. Scroll through the form while keeping the sequence tabs and actions in view.
 
 ## Build and run
 
