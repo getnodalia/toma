@@ -266,7 +266,7 @@ pub(super) fn settings_column(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) 
     let mut pick_overlay = false;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 10.0))).id_salt("export-settings"));
     let ex = &mut app.ui.export;
-    egui::ScrollArea::vertical().id_salt("export-settings-scroll").auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().id_salt("export-settings-scroll").auto_shrink([false, false]).show(&mut child, |ui| {
         // room for the scroll bar, which floats over the column
         ui.set_max_width(ui.available_width() - 18.0);
         ui.add_enabled_ui(!busy, |ui| {

@@ -117,6 +117,18 @@ fn scratch(name: &str) -> String {
     d.to_string_lossy().into_owned()
 }
 
+/// A panel that is opened does not cover what is being edited.
+#[test]
+fn a_panel_opens_at_the_side_of_the_program_monitor() {
+    for panel in ["EssentialSound", "EssentialGraphics", "LumetriColor", "Timecode", "LumetriScopes", "ReferenceMonitor", "AudioTrackMixer"] {
+        let dir = scratch(panel);
+        let mut d = Driver::demo(&dir);
+        d.exec(&format!("window.panel.{panel}"), json!({}));
+        d.frames(3);
+        assert!(!d.ids("program.picture").is_empty(), "{panel} covers the Program monitor");
+    }
+}
+
 #[test]
 fn write_add_click_to_edit_and_save_in_place() {
     let dir = scratch("flow");

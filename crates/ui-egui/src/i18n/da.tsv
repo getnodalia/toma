@@ -988,7 +988,6 @@
 	Remove Media Cache Files	Fjern mediecachefiler
 	Deleted {n} file(s), {size}.	{n} filer slettet, {size}.
 	Reset…	Nulstil…
-	Source · {name}	Kilde · {name}
 	Reset Effect	Nulstil effekt
 	Reset Parameter	Nulstil parameter
 	Save Preset…	Gem forudindstilling…
@@ -1111,7 +1110,9 @@
 	Show All	Vis alle
 	Post-Fader	Post-fader
 	Remove Effect	Fjern effekt
-	Fill the slots above first	Udfyld pladserne ovenfor først
+	Sends	Sends
+	Add Effect	Tilføj effekt
+	Add Send	Tilføj send
 	pre 	præ
 	Pre-Fader	Pre-fader
 	Mute Send	Slå send fra
@@ -3876,3 +3877,56 @@
 	Still Images	Stillbilleder
 	Projects and Interchange	Projekter og udvekslingsfiler
 	Caption	Undertekst
+	Move Up	Op
+	Move Down	Ned
+	Retry	Prøv igen
+	Undock Panel Group	Frigør panelgruppe
+	Close Panel Group	Luk panelgruppe
+	Refreshed {n} media item(s) changed on disk	Opdaterede medieelementer, der er ændret på disken: {n}
+	Source audio stopped responding: playing without sound	Kildelyden svarer ikke: afspiller uden lyd
+	Source audio failed: {e}	Kildelyden mislykkedes: {e}
+	no clips selected	Ingen klip valgt
+	select a clip	Vælg et klip
+	select a clip with audio	Vælg et klip med lyd
+	select clips in the Project panel	Vælg klip i projektpanelet
+	select a clip in the Project panel	Vælg et klip i projektpanelet
+	no clip in the Source monitor	Intet klip i kildemonitoren
+	no multi-camera clip at the playhead	Intet multikameraklip ved afspilningshovedet
+	nothing selected	Intet valgt
+	nothing to undo	Intet at fortryde
+	nothing to redo	Intet at gentage
+	clipboard is empty	Udklipsholderen er tom
+	mark an In and an Out point first	Markér først et startpunkt og et slutpunkt
+	mark an In or Out point first	Markér først et startpunkt eller slutpunkt
+	no edit points selected	Ingen redigeringspunkter valgt
+	there are no guides to save	Ingen hjælpelinjer at gemme
+	the sequence is empty	Sekvensen er tom
+	no active sequence	Ingen aktiv sekvens
+	no clip at the playhead	Intet klip ved afspilningshovedet
+	no matches	Ingen resultater
+	there are no captions	Der er ingen undertekster
+	the sequence has no caption track	Sekvensen har intet undertekstspor
+	select a graphic clip	Vælg et grafikklip
+	no targeted tracks	Ingen målspor
+	copy a clip first	Kopiér først et klip
+	select an offline clip	Vælg et offlineklip
+	there are no through edits to join	Ingen gennemgående redigeringer at sammenføje
+	select clips in the Project panel or the Timeline	Vælg klip i projektpanelet eller på tidslinjen
+	no clip under the playhead	Intet klip under afspilningshovedet
+	a preset needs a name	Forudindstillingen skal have et navn
+	the project has not been saved yet	Projektet er endnu ikke gemt
+	the clip's media is offline	Klippets medie er offline
+	no tracks to delete	Ingen spor at slette
+	there are no render files	Der er ingen renderfiler
+	select clips or edit points	Vælg klip eller redigeringspunkter
+	no transition could be applied to the selection	Ingen overgang kunne anvendes på markeringen
+	the history is empty	Historikken er tom
+	the frame is still loading; export it again in a moment	Billedet indlæses stadig; eksportér det igen om et øjeblik
+	save the project first: extracted audio is written next to it	Gem projektet først: udtrukket lyd skrives ved siden af det
+	cancelled	Annulleret
+	select a clip with a media file	Vælg et klip med en mediefil
+	select a nested sequence clip	Vælg et klip med indlejret sekvens
+	use Find… first	Brug først »Find…«
+	Operating system	Operativsystem
+	GPU acceleration	GPU-acceleration
+	{n} hardware threads	{n} hardwaretråde

@@ -503,55 +503,43 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     } else {
         &[("general", "General"), ("color", "Color Management"), ("vr", "VR Properties")]
     };
-    egui::Window::new(title)
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Sequence Settings"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(620.0)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*title) {
+    let closed = crate::own::Dialog::new(egui::Id::unique("Sequence Settings"), title).width(620.0).show(ctx, app.tokens, |ui| {
+        ui.set_width(620.0);
+        ui.horizontal(|ui| {
+            for &(id, label) in tabs {
+                let r = ui.add(crate::own::Button::tab(app.tokens, d.tab == id, t(label)));
+                if r.clicked() {
+                    d.tab = id.to_string();
+                }
+                elems.push((format!("sequenceSettings.tab.{id}"), r.rect, label.to_string()));
+            }
+        });
+        ui.add_space(6.0);
+        crate::own::Area::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| match d.tab.as_str() {
+            "color" if !new_sequence => color(ui, &mut d, &mut elems),
+            "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
+            "vr" if !new_sequence => vr(ui, &mut elems),
+            _ => general(ui, &mut d, &cur, audio_samples, &mut elems),
+        });
+        ui.add_space(10.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let c = ui.press(tl!("Cancel"));
+            elems.push(("sequenceSettings.cancel".into(), c.rect, "Cancel".into()));
+            if c.clicked() {
                 keep = false;
             }
-            ui.set_width(620.0);
-            ui.horizontal(|ui| {
-                for &(id, label) in tabs {
-                    let r = ui.choice(d.tab == id, t(label));
-                    if r.clicked() {
-                        d.tab = id.to_string();
-                    }
-                    elems.push((format!("sequenceSettings.tab.{id}"), r.rect, label.to_string()));
-                }
-            });
-            ui.separator();
-            egui::ScrollArea::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| match d.tab.as_str() {
-                "color" if !new_sequence => color(ui, &mut d, &mut elems),
-                "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
-                "vr" if !new_sequence => vr(ui, &mut elems),
-                _ => general(ui, &mut d, &cur, audio_samples, &mut elems),
-            });
-            ui.add_space(10.0);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("sequenceSettings.ok".into(), o.rect, "OK".into()));
-                if o.clicked() {
-                    apply = true;
-                }
-                let c = ui.press(tl!("Cancel"));
-                elems.push(("sequenceSettings.cancel".into(), c.rect, "Cancel".into()));
-                if c.clicked() {
-                    keep = false;
-                }
-            });
+            let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            elems.push(("sequenceSettings.ok".into(), o.rect, "OK".into()));
+            if o.clicked() {
+                apply = true;
+            }
         });
+    });
+    if closed {
+        keep = false;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        keep = false;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::Enter)) && !ctx.egui_wants_keyboard_input() {
         apply = true;

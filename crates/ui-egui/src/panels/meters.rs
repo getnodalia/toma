@@ -46,7 +46,9 @@ fn lufs_text(v: f64) -> String {
 }
 
 const SCALE_FONT: f32 = 8.5;
-const READOUT_FONT: f32 = 9.5;
+const READOUT_FONT: f32 = 11.0;
+/// From one row of the readout to the next.
+const READOUT_ROW: f32 = 15.0;
 
 /// Where the panel's parts go. What doesn't fit is left out rather than drawn over something
 /// else: as the panel narrows, the loudness readout drops its units and then goes, and the dB
@@ -74,11 +76,11 @@ fn parts(rect: Rect, names: &[&str], size: impl Fn(&str, egui::FontId) -> egui::
             // a row: the label at the left and the value at the right, 6 inside a box inset 4
             let room = rect.width() - 20.0;
             let label = size("TP", Tokens::ui(READOUT_FONT)).x;
-            let fits = |value: &str| label + 6.0 + size(value, Tokens::mono(READOUT_FONT)).x <= room;
+            let fits = |value: &str| label + 6.0 + size(value, Tokens::ui(READOUT_FONT)).x <= room;
             if fits("-88.8 dBTP") { Some(true) } else { fits("-88.8").then_some(false) }
         })
         .flatten();
-    let lufs_h = if readout.is_some() { 64.0 } else { 0.0 };
+    let lufs_h = if readout.is_some() { 4.0 * READOUT_ROW + 14.0 } else { 0.0 };
     let feet = rect.height() >= 90.0;
     let top = rect.min.y + 8.0;
     let bottom = (rect.max.y - lufs_h - if feet { 30.0 } else { 8.0 }).max(top);
@@ -142,6 +144,8 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     // one bar per channel of the Mix (2, or 6 for a 5.1 Mix)
     let nch = app.session.active_sequence().map(|q| toma_render::mixer::width_of(q.settings.audio_master)).unwrap_or(2);
     let names = toma_audio_dsp::channels::Layout::from_channels(nch).names();
+    // Bars much wider than this say no more: in a wide panel they stand in its middle.
+    let rect = Rect::from_center_size(rect.center(), vec2(rect.width().min((names.len() as f32 * 40.0 + 60.0).max(150.0)), rect.height()));
     // Each bar in its own well, scale 0 … −57 dB in 3 dB steps on the right, "dB" at the foot.
     // Loudness readout (BS.1770 / EBU R128) under the bars.
     let parts = parts(rect, names, |text, font| ui.painter().layout_no_wrap(text.to_string(), font, t.text).size());
@@ -151,9 +155,10 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
             (l.momentary(), l.short_term(), l.integrated(), l.true_peak_dbtp())
         });
         ui.painter().rect_filled(lr, t.radius_sm, t.field_bg);
-        let rows = [("M", lufs_text(m)), ("S", lufs_text(s)), ("I", lufs_text(i)), ("TP", lufs_text(tp))];
+        let text = |v: f64| if v.is_finite() && v > -70.0 { crate::widgets::number(ui.ctx(), v, 1) } else { lufs_text(v) };
+        let rows = [("M", text(m)), ("S", text(s)), ("I", text(i)), ("TP", text(tp))];
         for (k, (label, val)) in rows.iter().enumerate() {
-            let y = lr.min.y + 8.0 + k as f32 * 14.0;
+            let y = lr.min.y + 11.0 + k as f32 * READOUT_ROW;
             ui.painter().text(pos2(lr.min.x + 6.0, y), Align2::LEFT_CENTER, *label, Tokens::ui(READOUT_FONT), t.text_dim);
             let hot = *label == "I" || (*label == "TP" && tp > -1.0);
             let col = if *label == "TP" && tp > -1.0 {
@@ -168,7 +173,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 (true, true) => " dBTP",
                 (true, false) => " LUFS",
             };
-            ui.painter().text(pos2(lr.max.x - 6.0, y), Align2::RIGHT_CENTER, format!("{val}{unit}"), Tokens::mono(READOUT_FONT), col);
+            ui.painter().text(pos2(lr.max.x - 6.0, y), Align2::RIGHT_CENTER, format!("{val}{unit}"), Tokens::ui(READOUT_FONT), col);
         }
         app.auto.add("audioMeters.loudness", lr, &format!("M {} S {} I {} LUFS TP {} dBTP", lufs_text(m), lufs_text(s), lufs_text(i), lufs_text(tp)));
     }
@@ -302,10 +307,10 @@ mod tests {
                         let mut texts: Vec<Rect> = p.scale.iter().map(|(_, r)| *r).chain(p.unit).chain(p.names.iter().copied()).collect();
                         if let Some((r, units)) = p.readout {
                             for (k, label) in ["M", "S", "I", "TP"].into_iter().enumerate() {
-                                let y = r.min.y + 8.0 + k as f32 * 14.0;
+                                let y = r.min.y + 11.0 + k as f32 * READOUT_ROW;
                                 let value = if units { "-88.8 dBTP" } else { "-88.8" };
                                 let l = Align2::LEFT_CENTER.anchor_size(pos2(r.min.x + 6.0, y), size(label, Tokens::ui(READOUT_FONT)));
-                                let v = Align2::RIGHT_CENTER.anchor_size(pos2(r.max.x - 6.0, y), size(value, Tokens::mono(READOUT_FONT)));
+                                let v = Align2::RIGHT_CENTER.anchor_size(pos2(r.max.x - 6.0, y), size(value, Tokens::ui(READOUT_FONT)));
                                 assert!(!overlaps(l, v) && r.contains_rect(l) && r.contains_rect(v), "{w}×{h} readout row {label}");
                             }
                             texts.push(r);

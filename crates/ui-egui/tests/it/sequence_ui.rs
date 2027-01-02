@@ -567,7 +567,7 @@ fn custom_marker_cancel_and_desaturation_do_not_edit_the_project() {
     d.right_marker(id, false);
     d.click("timeline.markerMenu.properties");
     d.click("markerProperties.addColor");
-    // Click the established picker's saturation/value square near its white corner.
+    // Click the picker's saturation/value square near its white corner.
     // Preview changes only the draft until confirmation.
     let elements = d.ok("ui.elements", json!({"prefix":"markerColor.picker"}));
     let rect = elements[0]["rect"].as_array().unwrap();

@@ -990,7 +990,6 @@
 	Remove Media Cache Files	删除媒体缓存文件
 	Deleted {n} file(s), {size}.	已删除 {n} 个文件，{size}。
 	Reset…	重置…
-	Source · {name}	源 · {name}
 	Reset Effect	重置效果
 	Reset Parameter	重置参数
 	Save Preset…	保存预设…
@@ -1111,7 +1110,9 @@
 	Show All	全部显示
 	Post-Fader	后推子
 	Remove Effect	移除效果
-	Fill the slots above first	请先填满上方的插槽
+	Sends	发送
+	Add Effect	添加效果
+	Add Send	添加发送
 	pre 	前
 	Pre-Fader	前推子
 	Mute Send	静音发送
@@ -3910,3 +3911,56 @@
 	Still Images	静态图像
 	Projects and Interchange	项目和交换文件
 	Caption	字幕
+	Move Up	上移
+	Move Down	下移
+	Retry	重试
+	Undock Panel Group	取消面板组停靠
+	Close Panel Group	关闭面板组
+	Refreshed {n} media item(s) changed on disk	已刷新磁盘上更改的媒体项：{n}
+	Source audio stopped responding: playing without sound	源音频停止响应：正在无声播放
+	Source audio failed: {e}	源音频失败：{e}
+	no clips selected	未选择剪辑
+	select a clip	请选择一个剪辑
+	select a clip with audio	请选择带音频的剪辑
+	select clips in the Project panel	请在“项目”面板中选择剪辑
+	select a clip in the Project panel	请在“项目”面板中选择一个剪辑
+	no clip in the Source monitor	源监视器中没有剪辑
+	no multi-camera clip at the playhead	播放头处无多机位剪辑
+	nothing selected	未选择任何内容
+	nothing to undo	没有可撤销的操作
+	nothing to redo	没有可重做的操作
+	clipboard is empty	剪贴板为空
+	mark an In and an Out point first	请先标记入点和出点
+	mark an In or Out point first	请先标记入点或出点
+	no edit points selected	未选择编辑点
+	there are no guides to save	没有可保存的参考线
+	the sequence is empty	序列为空
+	no active sequence	没有活动序列
+	no clip at the playhead	播放头处没有剪辑
+	no matches	没有匹配项
+	there are no captions	没有字幕
+	the sequence has no caption track	序列没有字幕轨道
+	select a graphic clip	请选择一个图形剪辑
+	no targeted tracks	没有目标轨道
+	copy a clip first	请先复制一个剪辑
+	select an offline clip	请选择一个脱机剪辑
+	there are no through edits to join	没有可连接的贯通编辑
+	select clips in the Project panel or the Timeline	请在“项目”面板或时间轴中选择剪辑
+	no clip under the playhead	播放头下没有剪辑
+	a preset needs a name	预设需要名称
+	the project has not been saved yet	项目尚未保存
+	the clip's media is offline	剪辑的媒体已脱机
+	no tracks to delete	没有可删除的轨道
+	there are no render files	没有渲染文件
+	select clips or edit points	请选择剪辑或编辑点
+	no transition could be applied to the selection	无法对所选内容应用过渡
+	the history is empty	历史记录为空
+	the frame is still loading; export it again in a moment	帧仍在加载；请稍后再次导出
+	save the project first: extracted audio is written next to it	请先保存项目：提取的音频会写入项目旁边
+	cancelled	已取消
+	select a clip with a media file	请选择带媒体文件的剪辑
+	select a nested sequence clip	请选择一个嵌套序列剪辑
+	use Find… first	请先使用“查找…”
+	Operating system	操作系统
+	GPU acceleration	GPU 加速
+	{n} hardware threads	{n} 个硬件线程

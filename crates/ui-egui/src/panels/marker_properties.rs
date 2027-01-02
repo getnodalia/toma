@@ -138,11 +138,10 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let previous = index.and_then(|i| i.checked_sub(1)).and_then(|i| markers.get(i));
     let next = index.and_then(|i| i.checked_add(1)).and_then(|i| markers.get(i));
     let mut action = None;
-    let modal = egui::Modal::new(egui::Id::unique("marker-properties")).show(ctx, |ui| {
-        let width = (ctx.content_rect().width() - 40.0).clamp(240.0, 560.0);
-        let max_height = (ctx.content_rect().height() - 110.0).max(100.0);
-        ui.set_width(width);
-        ui.heading(format!("{} @ {}", tl!("Edit Marker"), draft.time));
+    let width = (ctx.content_rect().width() - 40.0).clamp(240.0, 560.0);
+    let max_height = (ctx.content_rect().height() - 130.0).max(100.0);
+    let heading = format!("{} @ {}", tl!("Edit Marker"), draft.time);
+    let left = crate::own::Dialog::new(egui::Id::unique("marker-properties"), heading).width(width).over().show(ctx, app.tokens, |ui| {
         ui.label(&title);
         ui.add_space(6.0);
         if width >= 560.0 {
@@ -160,14 +159,14 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
         } else {
             field_area(app, ui, &mut draft, width, (max_height - if width < 400.0 { 150.0 } else { 85.0 }).max(80.0), rate);
-            ui.separator();
+            ui.add_space(6.0);
             action = actions(app, ui, previous, next, false, valid_times(&draft, rate, drop));
         }
         if !draft.error.is_empty() {
-            ui.colored_label(ui.visuals().error_fg_color, &draft.error);
+            crate::widgets::dialog_error(ui, &draft.error);
         }
     });
-    if matches!(action, Some(Action::Cancel)) || modal.should_close() {
+    if matches!(action, Some(Action::Cancel)) || left {
         return;
     }
     match action {
@@ -195,7 +194,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
 
 fn field_area(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, width: f32, height: f32, rate: toma_time::FrameRate) {
     ui.allocate_ui_with_layout(vec2(width, height), egui::Layout::top_down(egui::Align::Min), |ui| {
-        egui::ScrollArea::vertical().id_salt("marker-fields").max_height(height).show(ui, |ui| {
+        crate::own::Area::vertical().id_salt("marker-fields").max_height(height).show(ui, |ui| {
             ui.set_width(width - 12.0);
             fields(app, ui, draft, rate);
         });
@@ -359,7 +358,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
     });
     ui.add_space(10.0);
     field_row(ui, tl!("Notes"), |ui| {
-        egui::ScrollArea::vertical().id_salt("marker-notes").max_height(120.0).auto_shrink([false, false]).show(ui, |ui| {
+        crate::own::Area::vertical().id_salt("marker-notes").max_height(120.0).auto_shrink([false, false]).show(ui, |ui| {
             let mut response =
                 crate::widgets::accessible_name(ui.add(crate::own::Field::lines(&mut draft.comment, 8).desired_width(f32::INFINITY)), tl!("Notes"));
             // Register the visible editor area so automation can still focus a long scrolled note.
@@ -393,7 +392,7 @@ fn fields(app: &mut TomaApp, ui: &mut egui::Ui, draft: &mut Draft, rate: toma_ti
             {
                 colors.push(color);
             }
-            egui::ScrollArea::vertical().id_salt("marker-custom-colors").max_height(100.0).show(ui, |ui| {
+            crate::own::Area::vertical().id_salt("marker-custom-colors").max_height(100.0).show(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing.x = 3.0;
                     for color in colors {
@@ -544,24 +543,22 @@ fn color_dialog(app: &mut TomaApp, ctx: &egui::Context, draft: &mut Draft) {
     let Some(editor) = &mut draft.color_editor else { return };
     let mut add = false;
     let mut cancel = false;
-    let modal = egui::Modal::new(egui::Id::unique("marker-custom-color")).show(ctx, |ui| {
-        ui.set_width(360.0);
-        ui.heading(tl!("Add Custom Color"));
+    let left = crate::own::Dialog::new(egui::Id::unique("marker-custom-color"), tl!("Add Custom Color")).width(360.0).over().show(ctx, app.tokens, |ui| {
         color_picker::show(ui, &mut app.auto, &mut app.hooks, "markerColor", editor);
         if !draft.error.is_empty() {
-            ui.colored_label(ui.visuals().error_fg_color, &draft.error);
+            crate::widgets::dialog_error(ui, &draft.error);
         }
-        ui.separator();
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let response = ui.add_enabled(editor.value().is_some(), crate::own::Button::new(tl!("Add color")));
-            app.auto.add_response("markerColor.add", &response, tl!("Add color"));
-            add = response.clicked();
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
             let response = ui.press(tl!("Cancel"));
             app.auto.add_response("markerColor.cancel", &response, tl!("Cancel"));
             cancel = response.clicked();
+            let response = ui.add_enabled(editor.value().is_some(), crate::widgets::primary_button(tl!("Add color"), &app.tokens));
+            app.auto.add_response("markerColor.add", &response, tl!("Add color"));
+            add = response.clicked();
         });
     });
-    if cancel || modal.should_close() {
+    if cancel || left {
         draft.color_editor = None;
         draft.error.clear();
     } else if add && let Some(color) = editor.value() {

@@ -44,13 +44,10 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
     }
     let title = tlf!("Safe graphics mode: {mode}", mode = i18n::t(&notice.mode));
     let (mut reset, mut close) = (false, false);
-    let shown = egui::Window::new("graphics-notice")
-        .id(egui::Id::unique("graphics-notice"))
-        .title_bar(false)
-        .collapsible(false)
-        .resizable(false)
-        .anchor(egui::Align2::RIGHT_BOTTOM, [-12.0, -32.0])
-        .show(ctx, |ui| {
+    let frame = egui::Frame::window(&ctx.global_style()).fill(app.tokens.panel_bg);
+    let notice_area = egui::Area::new(egui::Id::unique("graphics-notice")).anchor(egui::Align2::RIGHT_BOTTOM, [-12.0, -32.0]);
+    let shown = notice_area.show(ctx, |ui| {
+        frame.show(ui, |ui| {
             ui.set_max_width(360.0);
             ui.label(egui::RichText::new(&title).strong());
             ui.add_space(4.0);
@@ -73,9 +70,8 @@ pub(crate) fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 close = c.clicked();
             });
         });
-    if let Some(shown) = shown {
-        app.auto.add("graphics.notice", shown.response.rect, &title);
-    }
+    });
+    app.auto.add("graphics.notice", shown.response.rect, &title);
     if reset && let Err(e) = notice.reset() {
         app.ui.status = e;
     }

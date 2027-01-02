@@ -17,6 +17,19 @@ pub(crate) enum MarkerPart {
     Right,
 }
 
+/// `value` with `decimals` decimals, written the way the person's region writes numbers.
+pub(crate) fn number(ctx: &egui::Context, value: f64, decimals: usize) -> String {
+    regional(ctx, &format!("{value:.decimals$}"))
+}
+
+/// `figure`, written with a point, with the region's decimal separator.
+pub(crate) fn regional(ctx: &egui::Context, figure: &str) -> String {
+    match ctx.options(|o| o.decimal_separator) {
+        '.' => figure.to_owned(),
+        other => figure.replace('.', &other.to_string()),
+    }
+}
+
 /// Point markers use the whole flag; a range places its two halves at its endpoints.
 pub(crate) fn marker_glyph(painter: &egui::Painter, rect: Rect, tip_height: f32, part: MarkerPart, color: Color32) {
     let x = rect.center().x;
@@ -74,15 +87,17 @@ impl<'a> HotNumberOptions<'a> {
 }
 
 /// Premiere "hot text": a blue number you drag horizontally to scrub, click to type a number or a
-/// calculation ([`crate::calc`]). `label` is the property's accessible name (for example
+/// calculation ([`nodui_controls::sum`]). `label` is the property's accessible name (for example
 /// "Position X"), used when the field switches to a text editor so screen readers can tell the
 /// value fields apart.
 /// Returns (response, Some(new value) when changed).
 pub fn hot_number(ui: &mut Ui, label: &str, id: egui::Id, value: f64, options: HotNumberOptions<'_>) -> (Response, Option<f64>) {
     let HotNumberOptions { speed, range: (min, max), decimals, suffix, tokens: t } = options;
     let unit = suffix.trim().to_owned();
-    // the field's own unit can be typed anywhere; calc ignores the common ones
-    let parse = move |text: &str, was: f64| if unit.is_empty() { crate::calc::eval(text, was) } else { crate::calc::eval(&text.replace(&unit, ""), was) };
+    // the field's own unit can be typed anywhere; a sum ignores the common ones
+    let parse = move |text: &str, was: f64| {
+        if unit.is_empty() { nodui_controls::sum::read(text, was) } else { nodui_controls::sum::read(&text.replace(&unit, ""), was) }
+    };
     let hot = Hot { font: Tokens::medium(12.5), ink: t.text, lit: Some(t.hot_text), size: None };
     let mut now = value;
     let number = Number::new(&mut now).id(id).hot(hot).speed(speed).range(min..=max).fixed_decimals(decimals).suffix(suffix).parse(parse);
@@ -167,15 +182,9 @@ pub fn timecode_field(
     resp.changed().then(|| Ok(rate.tick_of(now as i64).max(min)))
 }
 
-/// Escape closes a dialog or popup only when no mouse button is held: with one held it cancels the
-/// drag in progress instead (#580).
-pub fn escape_closes(ctx: &egui::Context) -> bool {
-    ctx.input(|i| i.key_pressed(egui::Key::Escape) && !i.pointer.any_down())
-}
-
 /// Keep a dialog's `draft` as a mouse press begins; Escape while the button is held puts it back,
 /// so a dragged number, slider or color returns to its value (#580). Call before drawing the
-/// dialog's widgets, and close the dialog with [`escape_closes`] so the same Escape keeps it open.
+/// dialog's widgets, and close the dialog with [`crate::own::escape_closes`] so the same Escape keeps it open.
 /// The draft is put back on every frame until the button comes up: on the Escape frame itself a
 /// color picker's popup, drawn after this call, still sets its color from the pointer.
 pub fn revert_drag_on_escape<T: Clone + Send + Sync + 'static>(ctx: &egui::Context, id: egui::Id, draft: &mut T) {
@@ -232,8 +241,7 @@ pub fn dialog_buttons<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::I
     let id = ui.scope_id().with("dialog-buttons");
     let width = ui.data(|d| d.get_temp::<f32>(id));
     ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 8.0;
-        ui.spacing_mut().button_padding = vec2(14.0, 5.0);
+        dialog_button_spacing(ui);
         if let Some(w) = width {
             ui.add_space((ui.available_width() - w).max(0.0));
         }
@@ -242,10 +250,32 @@ pub fn dialog_buttons<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::I
         let w = ui.min_rect().max.x - start;
         if width != Some(w) {
             ui.data_mut(|d| d.insert_temp(id, w));
-            ui.ctx().request_repaint();
+            ui.ctx().request_discard("the buttons of a dialog go to its right");
         }
         inner
     })
+}
+
+/// [`dialog_buttons`] with others at the left: those that do something without closing it.
+pub fn dialog_buttons_beside<R>(ui: &mut Ui, left: impl FnOnce(&mut Ui), right: impl FnOnce(&mut Ui) -> R) -> R {
+    ui.horizontal(|ui| {
+        dialog_button_spacing(ui);
+        left(ui);
+        dialog_buttons(ui, right).inner
+    })
+    .inner
+}
+
+/// One size for every button under a dialog.
+pub(crate) fn dialog_button_spacing(ui: &mut Ui) {
+    ui.spacing_mut().item_spacing.x = 8.0;
+    ui.spacing_mut().button_padding = vec2(16.0, 6.0);
+    ui.spacing_mut().interact_size.y = 28.0;
+}
+
+/// Why a dialog could not do what it was asked.
+pub(crate) fn dialog_error(ui: &mut Ui, message: &str) -> Response {
+    ui.colored_label(ui.visuals().error_fg_color, crate::i18n::said(message))
 }
 
 /// A set of related controls in a dialog: a faint rounded fill, never an outline.
@@ -302,10 +332,20 @@ pub fn zoom_capsule(p: &egui::Painter, bar: Rect, thumb: Rect, hover: bool, t: &
     }
 }
 
+/// A dropdown narrower than this leaves its arrow out before it cuts its words.
+const NARROW_DROPDOWN: f32 = 64.0;
+
 /// Premiere-style dropdown text ("Fit ▾").
 pub fn dropdown_text(ui: &mut Ui, rect: Rect, text: &str, t: &Tokens, id: egui::Id) -> Response {
     // No outline: the fill, a shade off the panel, shows the control; hovering changes the shade.
     let resp = Spot::new(rect, id, text).quiet().ground([t.field_bg, t.hover, t.hover], t.radius_sm).show(ui);
+    let words = ui.painter().layout_no_wrap(text.to_owned(), Tokens::ui(12.0), t.text);
+    // in a narrow strip a whole word without its arrow says more than a letter with it
+    if rect.width() - 29.0 < words.size().x && rect.width() < NARROW_DROPDOWN {
+        let words = crate::panels::project_views::elided_name(ui, text, Tokens::ui(12.0), t.text, (rect.width() - 6.0).max(0.0));
+        ui.painter().galley(rect.center() - words.size() / 2.0, words, t.text);
+        return resp;
+    }
     let words = crate::panels::project_views::elided_name(ui, text, Tokens::ui(12.0), t.text, (rect.width() - 29.0).max(0.0));
     ui.painter().galley(pos2(rect.min.x + 9.0, rect.center().y - words.size().y / 2.0), words, t.text);
     icons::paint(ui.painter(), Rect::from_center_size(pos2(rect.max.x - 11.0, rect.center().y), vec2(9.0, 9.0)), Icon::ChevronDown, t.text_dim);
@@ -330,56 +370,19 @@ pub fn dialog_header(ui: &mut egui::Ui, t: &crate::theme::Tokens, title: &str) -
     clicked
 }
 
-/// Where dialogs open: the centre of the app window. Dialogs use it as `default_pos` with a
-/// centre pivot instead of `Window::anchor`, which would pin them: egui makes anchored windows
-/// immovable, so they could not be dragged by the title bar.
-pub fn dialog_center(ctx: &egui::Context) -> egui::Pos2 {
-    ctx.content_rect().center()
-}
-
-/// `.pivot(CENTER_CENTER).default_pos(dialog_center(ctx))` in one call, for short window chains.
-pub trait CenteredDialog {
-    fn centered(self, ctx: &egui::Context) -> Self;
-}
-
-impl CenteredDialog for egui::Window<'_> {
-    fn centered(self, ctx: &egui::Context) -> Self {
-        self.pivot(Align2::CENTER_CENTER).default_pos(dialog_center(ctx))
-    }
-}
-
 /// Level meter bar (dBFS), vertical.
 pub fn meter_bar(painter: &egui::Painter, rect: Rect, db: f32, peak_db: f32, t: &Tokens) {
-    // Premiere: green gradient (#579f51 → #70dc5d), yellow above −12 dB, red above −3 dB.
-    let norm = |d: f32| ((d + 60.0) / 60.0).clamp(0.0, 1.0);
-    let h = rect.height() * norm(db);
-    if h > 0.0 {
-        let n = 40;
-        for i in 0..n {
-            let f0 = i as f32 / n as f32;
-            let f1 = (i + 1) as f32 / n as f32;
-            if f0 * rect.height() > h {
-                break;
-            }
-            let y1 = rect.max.y - f0 * rect.height();
-            let y0 = rect.max.y - (f1 * rect.height()).min(h);
-            let db_here = -60.0 + f1 * 60.0;
-            let c = if db_here > -3.0 {
-                Color32::from_rgb(0xe3, 0x48, 0x50)
-            } else if db_here > -12.0 {
-                Color32::from_rgb(0xf0, 0xf0, 0x4f)
-            } else {
-                let k = f1 / 0.8;
-                let lerp = |a: u8, b: u8| (a as f32 + (b as f32 - a as f32) * k) as u8;
-                Color32::from_rgb(lerp(0x57, 0x70), lerp(0x9f, 0xdc), lerp(0x51, 0x5d))
-            };
-            painter.rect_filled(Rect::from_min_max(pos2(rect.min.x, y0), pos2(rect.max.x, y1)), 0.0, c);
-        }
+    let up = |share: f32| rect.max.y - rect.height() * share;
+    let zones: Vec<_> = crate::panels::mixer::zones(db, t).collect();
+    for (i, (from, to, color)) in zones.iter().enumerate() {
+        let part = Rect::from_min_max(pos2(rect.min.x, up(*to)), pos2(rect.max.x, up(*from)));
+        painter.rect_filled(part, crate::panels::mixer::corners(i, zones.len(), rect.width()), *color);
     }
-    if norm(peak_db) <= 0.0 {
+    let peak = ((peak_db + 60.0) / 60.0).clamp(0.0, 1.0);
+    if peak <= 0.0 {
         return;
     }
-    let py = (rect.max.y - rect.height() * norm(peak_db)).min(rect.max.y - 1.0);
+    let py = (rect.max.y - rect.height() * peak).min(rect.max.y - 1.0);
     painter.line_segment(
         [pos2(rect.min.x, py), pos2(rect.max.x, py)],
         Stroke::new(1.0, if peak_db > -0.5 { t.danger } else { Color32::from_rgb(0xf0, 0xf0, 0x4f) }),
@@ -478,6 +481,7 @@ mod tests {
     fn search_text_centres(text: &str) -> Vec<f32> {
         let ctx = egui::Context::default();
         let t = Tokens::for_kind(ThemeKind::Dark);
+        crate::theme::install(&ctx, &t); // what a button is high in the app, more than what the field leaves
         let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(400.0, 200.0))), ..Default::default() }, |ui| {
             let mut value = text.to_string();
             search_field(ui, &mut value, "Search", 200.0, &t);
@@ -583,6 +587,7 @@ mod tests {
     /// draws stays inside the clip, and nothing is drawn once it is out entirely.
     #[test]
     fn a_cut_button_draws_only_inside_its_clip() {
+        use crate::own::Drawn as _;
         let t = Tokens::for_kind(ThemeKind::Dark);
         let ctx = egui::Context::default();
         crate::theme::install(&ctx, &t); // the letters' semibold font
@@ -665,37 +670,5 @@ mod tests {
         let Some([from, to]) = range else { panic!("the drag leaves a selection") };
         assert_ne!(from, egui::text::CCursor::new(0), "the selection starts where the drag began");
         assert_eq!(to, egui::text::CCursor::new(5));
-    }
-
-    /// Dialogs open centred and can be dragged by their title bar (anchored ones could not).
-    #[test]
-    fn dialogs_open_centered_and_drag() {
-        let ctx = egui::Context::default();
-        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0));
-        let frame = |events: Vec<egui::Event>| {
-            let input = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
-            let mut rect = egui::Rect::NOTHING;
-            let mut out = ctx.run_ui(input, |ui| {
-                let ctx = ui.ctx().clone();
-                let win = egui::Window::new("Dialog").collapsible(false).resizable(false);
-                if let Some(r) = win.pivot(egui::Align2::CENTER_CENTER).default_pos(super::dialog_center(&ctx)).show(&ctx, |ui| ui.label("body")) {
-                    rect = r.response.rect;
-                }
-            });
-            out.textures_delta.clear();
-            rect
-        };
-        frame(Vec::new());
-        let start = frame(Vec::new());
-        assert!((start.center() - screen.center()).length() < 1.0, "opens centred: {start:?}");
-        let grab = egui::pos2(start.center().x, start.min.y + 8.0);
-        let to = grab + egui::vec2(-200.0, -150.0);
-        let press = |p, pressed| egui::Event::PointerButton { pos: p, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
-        frame(vec![egui::Event::PointerMoved(grab), press(grab, true)]);
-        frame(vec![egui::Event::PointerMoved(grab + egui::vec2(-100.0, -75.0))]);
-        frame(vec![egui::Event::PointerMoved(to)]);
-        frame(vec![press(to, false)]);
-        let end = frame(Vec::new());
-        assert!((end.center() - (start.center() + egui::vec2(-200.0, -150.0))).length() < 2.0, "moved with the drag: {start:?} -> {end:?}");
     }
 }

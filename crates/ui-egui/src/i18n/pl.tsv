@@ -982,7 +982,6 @@
 	Remove Media Cache Files	Usuń pliki pamięci podręcznej multimediów
 	Deleted {n} file(s), {size}.	Usunięto pliki: {n}, {size}.
 	Reset…	Resetuj…
-	Source · {name}	Źródło · {name}
 	Reset Effect	Resetuj efekt
 	Reset Parameter	Resetuj parametr
 	Save Preset…	Zapisz ustawienie…
@@ -1105,7 +1104,9 @@
 	Show All	Pokaż wszystko
 	Post-Fader	Za suwakiem
 	Remove Effect	Usuń efekt
-	Fill the slots above first	Najpierw wypełnij powyższe gniazda
+	Sends	Wysyłki
+	Add Effect	Dodaj efekt
+	Add Send	Dodaj wysyłkę
 	pre 	przed 
 	Pre-Fader	Przed suwakiem
 	Mute Send	Wycisz wysyłkę
@@ -3893,3 +3894,56 @@
 	Still Images	Obrazy nieruchome
 	Projects and Interchange	Projekty i pliki wymiany
 	Caption	Napis
+	Move Up	W górę
+	Move Down	W dół
+	Retry	Ponów
+	Undock Panel Group	Odepnij grupę paneli
+	Close Panel Group	Zamknij grupę paneli
+	Refreshed {n} media item(s) changed on disk	Odświeżone elementy multimedialne zmienione na dysku: {n}
+	Source audio stopped responding: playing without sound	Dźwięk źródła nie odpowiada: odtwarzanie bez dźwięku
+	Source audio failed: {e}	Błąd dźwięku źródła: {e}
+	no clips selected	Nie zaznaczono klipów
+	select a clip	Zaznacz klip
+	select a clip with audio	Zaznacz klip z dźwiękiem
+	select clips in the Project panel	Zaznacz klipy w panelu Projekt
+	select a clip in the Project panel	Zaznacz klip w panelu Projekt
+	no clip in the Source monitor	Brak klipu w monitorze źródłowym
+	no multi-camera clip at the playhead	Brak klipu wielokamerowego w miejscu głowicy
+	nothing selected	Nic nie zaznaczono
+	nothing to undo	Nie ma czego cofnąć
+	nothing to redo	Nie ma czego ponowić
+	clipboard is empty	Schowek jest pusty
+	mark an In and an Out point first	Najpierw zaznacz punkt wejścia i punkt wyjścia
+	mark an In or Out point first	Najpierw zaznacz punkt wejścia lub wyjścia
+	no edit points selected	Nie zaznaczono punktów edycji
+	there are no guides to save	Brak linii pomocniczych do zapisania
+	the sequence is empty	Sekwencja jest pusta
+	no active sequence	Brak aktywnej sekwencji
+	no clip at the playhead	Brak klipu w miejscu głowicy
+	no matches	Brak wyników
+	there are no captions	Brak napisów
+	the sequence has no caption track	Sekwencja nie ma ścieżki napisów
+	select a graphic clip	Zaznacz klip graficzny
+	no targeted tracks	Brak ścieżek docelowych
+	copy a clip first	Najpierw skopiuj klip
+	select an offline clip	Zaznacz klip offline
+	there are no through edits to join	Brak cięć ciągłych do połączenia
+	select clips in the Project panel or the Timeline	Zaznacz klipy w panelu Projekt lub na osi czasu
+	no clip under the playhead	Brak klipu pod głowicą
+	a preset needs a name	Ustawienie predefiniowane musi mieć nazwę
+	the project has not been saved yet	Projekt nie został jeszcze zapisany
+	the clip's media is offline	Multimedia klipu są offline
+	no tracks to delete	Brak ścieżek do usunięcia
+	there are no render files	Brak plików renderowania
+	select clips or edit points	Zaznacz klipy lub punkty edycji
+	no transition could be applied to the selection	Nie udało się zastosować przejścia do zaznaczenia
+	the history is empty	Historia jest pusta
+	the frame is still loading; export it again in a moment	Klatka wciąż się wczytuje; wyeksportuj ją ponownie za chwilę
+	save the project first: extracted audio is written next to it	Najpierw zapisz projekt: wyodrębniony dźwięk jest zapisywany obok niego
+	cancelled	Anulowano
+	select a clip with a media file	Zaznacz klip z plikiem multimedialnym
+	select a nested sequence clip	Zaznacz klip zagnieżdżonej sekwencji
+	use Find… first	Najpierw użyj polecenia „Znajdź…”
+	Operating system	System operacyjny
+	GPU acceleration	Akceleracja GPU
+	{n} hardware threads	Wątki sprzętowe: {n}

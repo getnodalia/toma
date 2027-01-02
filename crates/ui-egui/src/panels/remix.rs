@@ -33,7 +33,7 @@ pub fn open(app: &mut TomaApp, ctx: &egui::Context) -> Result<Value, String> {
         seconds: v["targetSeconds"].as_f64().unwrap_or_else(|| v["seconds"].as_f64().unwrap_or(0.0)),
         segments: v["segments"].as_f64().unwrap_or(50.0),
         variations: v["variations"].as_f64().unwrap_or(50.0),
-        info: tlf!("Current duration {seconds} s", seconds = format!("{:.2}", v["seconds"].as_f64().unwrap_or(0.0))),
+        info: tlf!("Current duration {seconds} s", seconds = crate::widgets::number(ctx, v["seconds"].as_f64().unwrap_or(0.0), 2)),
     };
     ctx.data_mut(|m| m.insert_temp(draft_id(), Some(d)));
     Ok(json!({"dialog": "remixProperties"}))
@@ -50,57 +50,46 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     let mut close = false;
     let mut apply = false;
     let mut elems: Vec<(String, egui::Rect, String)> = Vec::new();
-    egui::Window::new(tl!("Remix Properties"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Remix Properties"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Remix Properties")) {
+    let closed = crate::own::Dialog::new(egui::Id::unique("Remix Properties"), tl!("Remix Properties")).show(ctx, app.tokens, |ui| {
+        ui.set_min_width(320.0);
+        egui::Grid::new("remix-props").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
+            ui.label(tl!("Target Duration:"));
+            let r = ui.add(crate::own::Number::new(&mut d.seconds).speed(0.1).range(1.0..=36_000.0).suffix(" s").max_decimals(2));
+            elems.push(("remixProperties.duration".into(), r.rect, format!("{:.2} s", d.seconds)));
+            ui.end_row();
+            ui.label(tl!("Segments:"));
+            let slider = Slider::new(tl!("Segments:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
+            let r = slider.show(ui, egui::Id::unique("remix-segments"), &mut d.segments, app.tokens).response;
+            elems.push(("remixProperties.segments".into(), r.rect, format!("{:.0}", d.segments)));
+            ui.end_row();
+            ui.label(tl!("Variations:"));
+            let slider = Slider::new(tl!("Variations:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
+            let r = slider.show(ui, egui::Id::unique("remix-variations"), &mut d.variations, app.tokens).response;
+            elems.push(("remixProperties.variations".into(), r.rect, format!("{:.0}", d.variations)));
+            ui.end_row();
+        });
+        ui.add_space(6.0);
+        let i = ui.weak(&d.info);
+        elems.push(("remixProperties.info".into(), i.rect, d.info.clone()));
+        ui.add_space(8.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let c = ui.press(tl!("Cancel"));
+            elems.push(("remixProperties.cancel".into(), c.rect, "Cancel".into()));
+            if c.clicked() {
                 close = true;
             }
-            ui.set_min_width(320.0);
-            egui::Grid::new("remix-props").num_columns(2).spacing([12.0, 10.0]).show(ui, |ui| {
-                ui.label(tl!("Target Duration:"));
-                let r = ui.add(crate::own::Number::new(&mut d.seconds).speed(0.1).range(1.0..=36_000.0).suffix(" s").max_decimals(2));
-                elems.push(("remixProperties.duration".into(), r.rect, format!("{:.2} s", d.seconds)));
-                ui.end_row();
-                ui.label(tl!("Segments:"));
-                let slider = Slider::new(tl!("Segments:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
-                let r = slider.show(ui, egui::Id::unique("remix-segments"), &mut d.segments, &app.tokens).response;
-                elems.push(("remixProperties.segments".into(), r.rect, format!("{:.0}", d.segments)));
-                ui.end_row();
-                ui.label(tl!("Variations:"));
-                let slider = Slider::new(tl!("Variations:"), (0.0, 100.0), 0).text(tl!("Fewer · More"));
-                let r = slider.show(ui, egui::Id::unique("remix-variations"), &mut d.variations, &app.tokens).response;
-                elems.push(("remixProperties.variations".into(), r.rect, format!("{:.0}", d.variations)));
-                ui.end_row();
-            });
-            ui.add_space(6.0);
-            let i = ui.weak(&d.info);
-            elems.push(("remixProperties.info".into(), i.rect, d.info.clone()));
-            ui.add_space(8.0);
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let c = ui.press(tl!("Cancel"));
-                elems.push(("remixProperties.cancel".into(), c.rect, "Cancel".into()));
-                if c.clicked() {
-                    close = true;
-                }
-                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("remixProperties.ok".into(), o.rect, "OK".into()));
-                if o.clicked() {
-                    apply = true;
-                }
-            });
+            let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            elems.push(("remixProperties.ok".into(), o.rect, "OK".into()));
+            if o.clicked() {
+                apply = true;
+            }
         });
+    });
+    if closed {
+        close = true;
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        close = true;
     }
     if apply {
         let p = json!({"clip": d.clip, "seconds": d.seconds, "segments": d.segments, "variations": d.variations});

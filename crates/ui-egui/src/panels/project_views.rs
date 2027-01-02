@@ -806,8 +806,12 @@ pub(crate) fn elided_name(ui: &egui::Ui, name: &str, font: egui::FontId, color: 
 
 // ------------------------------------------------------------------------------------ freeform
 
-pub fn freeform_view(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View, filter: &str, actions: &mut Actions) {
+pub fn freeform_view(app: &mut TomaApp, ui: &mut egui::Ui, whole: Rect, v: &View, filter: &str, actions: &mut Actions) {
     let t = app.tokens;
+    // the canvas holds the clips, under the bins
+    let rect = whole.with_min_y(whole.min.y + super::freeform_bins::show(app, ui, whole, v, filter, actions));
+    let ui = &mut ui.new_child(egui::UiBuilder::new().max_rect(rect).id_salt((&v.prefix, "ff-canvas")));
+    ui.set_clip_rect(rect.intersect(ui.clip_rect()));
     let opts = app.session.prefs.project_panel.freeform.clone();
     // the footer's Zoom scales the canvas (#3774); cards keep their positions and sizes unscaled
     let z = freeform_zoom(v.icon_size);
@@ -825,18 +829,18 @@ pub fn freeform_view(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View,
             c.item == d || (sel.contains(&d) && sel.contains(&c.item)) || (stack_of_d.is_some() && c.stack == stack_of_d)
         })
     };
-    let extent =
-        cards.iter().fold(vec2(rect.width(), rect.height()), |e, c| vec2(e.x.max((c.x + c.size + 40.0) * z), e.y.max((c.y + c.size * 9.0 / 16.0 + 60.0) * z)));
+    // all the room there is, and more only where a card needs it
+    let extent = cards.iter().fold(ui.available_size(), |e, c| vec2(e.x.max((c.x + c.size + 40.0) * z), e.y.max((c.y + c.size * 9.0 / 16.0 + 60.0) * z)));
     // a middle-button drag anywhere on the canvas pans it, the content following the pointer, as in
     // the Timeline and the monitors (#579); cards move only with the primary button
     let (offset_key, pan_key) = (egui::Id::unique((&v.prefix, "ff-offset")), egui::Id::unique((&v.prefix, "ff-pan")));
     let view = ui.max_rect();
     let (middle, origin, pos) = ui.input(|i| (i.pointer.middle_down(), i.pointer.press_origin(), i.pointer.latest_pos()));
-    let mut area = egui::ScrollArea::both().id_salt((&v.prefix, "ff-scroll")).auto_shrink([false, false]);
+    let mut area = crate::own::Area::both().id_salt((&v.prefix, "ff-scroll")).auto_shrink([false, false]);
     // (where the middle button went down, the scroll offset then)
     let pan: Option<(egui::Pos2, egui::Vec2)> = ui.ctx().data(|d| d.get_temp(pan_key));
     match (middle, pan, origin, pos) {
-        (true, Some((from, start)), _, Some(p)) => area = area.scroll_offset((start - (p - from)).max(egui::Vec2::ZERO)),
+        (true, Some((from, start)), _, Some(p)) => area = area.at((start - (p - from)).max(egui::Vec2::ZERO)),
         (true, None, Some(o), _) if view.contains(o) => {
             let start: egui::Vec2 = ui.ctx().data(|d| d.get_temp(offset_key)).unwrap_or_default();
             ui.ctx().data_mut(|d| d.insert_temp(pan_key, (o, start)));
@@ -957,7 +961,7 @@ pub fn freeform_view(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, v: &View,
         let bin = Some(v.bin.0);
         bg.context_menu(|ui| canvas_menu(app, ui, v, bin, width, actions));
     });
-    ui.ctx().data_mut(|d| d.insert_temp(offset_key, out.state.unclamped_offset()));
+    ui.ctx().data_mut(|d| d.insert_temp(offset_key, out.offset));
 }
 
 /// The Freeform canvas scale for the footer's Zoom: 1 at the default size, as Icon view's card size.

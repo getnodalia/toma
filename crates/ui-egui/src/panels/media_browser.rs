@@ -148,7 +148,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     if prefs.view == "thumbnails" {
         let shown = app.ui.media_browser.thumbnail_drag.unwrap_or(prefs.thumbnail_size);
         let mut sz = shown;
-        let slider = Capsule::new(tl!("Zoom"), f64::from(shown), (60.0, 320.0)).show(ui, egui::Id::unique("media-browser-thumbnail-size"), zoom, &t);
+        let slider = Capsule::new(tl!("Zoom"), f64::from(shown), (60.0, 320.0)).show(ui, egui::Id::unique("media-browser-thumbnail-size"), zoom, t);
         app.auto.add("mediaBrowser.thumbnailSize", zoom, "Thumbnail size");
         if let Some(change) = slider.change {
             sz = change.value as f32;
@@ -601,54 +601,46 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
     let Some(mut cols) = app.ui.media_browser.edit_columns.clone() else { return };
     let mut close = false;
     let mut ok = false;
-    egui::Window::new(tl!("Edit Columns"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("mb-edit-columns"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Edit Columns")) {
-                close = true;
-            }
-            let mut mv: Option<(usize, isize)> = None;
-            for c in mb::ALL_COLUMNS {
-                ui.horizontal(|ui| {
-                    let mut on = cols.iter().any(|x| x == c);
-                    let r = ui.add_enabled(c != "Name", crate::own::Check::new(&mut on, crate::i18n::t(c)));
-                    app.auto.add(&format!("mediaBrowser.columns.{c}"), r.rect, c);
-                    if r.changed() {
-                        if on {
-                            cols.push(c.to_string());
-                        } else {
-                            cols.retain(|x| x != c);
-                        }
+    let closed = crate::own::Dialog::new(egui::Id::unique("mb-edit-columns"), tl!("Edit Columns")).show(ctx, app.tokens, |ui| {
+        let mut mv: Option<(usize, isize)> = None;
+        for c in mb::ALL_COLUMNS {
+            ui.horizontal(|ui| {
+                let mut on = cols.iter().any(|x| x == c);
+                let r = ui.add_enabled(c != "Name", crate::own::Check::new(&mut on, crate::i18n::t(c)));
+                app.auto.add(&format!("mediaBrowser.columns.{c}"), r.rect, c);
+                if r.changed() {
+                    if on {
+                        cols.push(c.to_string());
+                    } else {
+                        cols.retain(|x| x != c);
                     }
-                    if let Some(i) = cols.iter().position(|x| x == c).filter(|i| *i > 0) {
-                        if ui.add_enabled(i > 1, crate::own::Button::new("▲").small()).clicked() {
-                            mv = Some((i, -1));
-                        }
-                        if ui.add_enabled(i + 1 < cols.len(), crate::own::Button::new("▼").small()).clicked() {
-                            mv = Some((i, 1));
-                        }
+                }
+                if let Some(i) = cols.iter().position(|x| x == c).filter(|i| *i > 0) {
+                    if ui.add_enabled(i > 1, crate::own::Button::new("▲").small()).clicked() {
+                        mv = Some((i, -1));
                     }
-                });
-            }
-            if let Some((i, d)) = mv {
-                cols.swap(i, (i as isize + d) as usize);
-            }
-            ui.separator();
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.press(tl!("Cancel"));
-                app.auto.add("mediaBrowser.columns.cancel", r.rect, "Cancel");
-                close |= r.clicked();
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                app.auto.add("mediaBrowser.columns.ok", r.rect, "OK");
-                ok = r.clicked();
+                    if ui.add_enabled(i + 1 < cols.len(), crate::own::Button::new("▼").small()).clicked() {
+                        mv = Some((i, 1));
+                    }
+                }
             });
+        }
+        if let Some((i, d)) = mv {
+            cols.swap(i, (i as isize + d) as usize);
+        }
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            app.auto.add("mediaBrowser.columns.cancel", r.rect, "Cancel");
+            close |= r.clicked();
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            app.auto.add("mediaBrowser.columns.ok", r.rect, "OK");
+            ok = r.clicked();
         });
+    });
+    if closed {
+        close = true;
+    }
     if ok {
         let r = app.session.execute("mediaBrowser.settings", json!({"columns": cols}));
         if let Err(e) = r {
@@ -656,7 +648,7 @@ pub fn dialogs(app: &mut TomaApp, ctx: &egui::Context) {
         }
         close = true;
     }
-    app.ui.media_browser.edit_columns = if close || crate::widgets::escape_closes(ctx) { None } else { Some(cols) };
+    app.ui.media_browser.edit_columns = if close { None } else { Some(cols) };
 }
 
 #[cfg(test)]

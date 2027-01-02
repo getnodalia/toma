@@ -432,6 +432,31 @@ fn icon_view_cuts_long_names_and_shows_them_on_hover() {
 }
 
 #[test]
+fn freeform_view_shows_the_bins_over_a_canvas_that_fits() {
+    let mut d = project_driver();
+    d.exec("project.view.set", json!({"view": "freeform"}));
+    d.frames(3);
+    let root = d.app().session.project.root.clone();
+    let bins: Vec<u64> = root.children.iter().filter_map(|e| if let toma_project::BinEntry::Bin(b) = e { Some(b.id.0) } else { None }).collect();
+    assert!(!bins.is_empty(), "the demo keeps its clips in bins");
+    let (canvas, panel) = (d.rect("project.freeform"), d.rect("panel.Project"));
+    for bin in &bins {
+        let r = d.rect(&format!("project.bin.{bin}"));
+        assert!(r[1] + r[3] <= canvas[1], "bin {bin} at {r:?} is over the canvas {canvas:?}");
+    }
+    // with nothing beyond the panel there is nothing to scroll to
+    assert!(canvas[0] + canvas[2] <= panel[0] + panel[2] && canvas[1] + canvas[3] <= panel[1] + panel[3], "{canvas:?} in {panel:?}");
+    let first = format!("project.bin.{}", bins[0]);
+    d.click(&first);
+    assert_eq!(d.app().ui.project_panel.selected_bin, Some(bins[0]), "a click chooses it");
+    d.ok("ui.click", json!({"id": first, "button": "right"}));
+    d.frames(2);
+    d.click("project.binMenu.inPlace");
+    d.frames(2);
+    assert!(!d.has(&first), "opened in place");
+}
+
+#[test]
 fn freeform_view_places_and_stacks_cards() {
     let mut d = project_driver();
     let (bin, items) = d.footage();

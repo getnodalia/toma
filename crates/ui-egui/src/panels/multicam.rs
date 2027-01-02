@@ -105,131 +105,119 @@ pub fn show_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     let mut elems: Elems = Vec::new();
     let mut action: Option<&str> = None;
     let names: Vec<String> = d.items.iter().filter_map(|i| app.session.project.item(ItemId(*i)).map(|it| it.name.clone())).collect();
-    egui::Window::new(title)
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique(("sync-dialog", pre)))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(440.0)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*title) {
-                action = Some("cancel");
-            }
-            if pre != "sync" {
-                ui.horizontal(|ui| {
-                    ui.label(if pre == "merge" { tl!("Clip Name:") } else { tl!("Sequence Name:") });
-                    let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(300.0)), "Sequence Name");
-                    push(&mut elems, format!("{pre}.name"), &r, "name");
-                });
-                ui.label(RichText::new(tlf!("{n} clip(s): {names}", n = names.len(), names = names.join(", "))).weak().small());
-                ui.add_space(4.0);
-            } else {
-                let n = app.session.state.selection.len();
-                ui.label(RichText::new(tlf!("{n} clip(s) selected; the clip on the reference track stays put.", n)).weak().small());
-            }
-            crate::widgets::group(ui, |ui| {
-                ui.set_min_width(400.0);
-                ui.label(RichText::new(tl!("Synchronize Point")).strong());
-                for (m, label) in methods() {
-                    ui.horizontal(|ui| {
-                        let r = ui.mark(d.method == m, label);
-                        push(&mut elems, format!("{pre}.method.{m}"), &r, label);
-                        if r.clicked() {
-                            d.method = m.into();
-                        }
-                        match m {
-                            "timecode" => {
-                                let r = ui.add_enabled(d.method == "timecode", crate::own::Check::new(&mut d.ignore_hours, tl!("Ignore Hours")));
-                                push(&mut elems, format!("{pre}.ignoreHours"), &r, "Ignore Hours");
-                            }
-                            "marker" => {
-                                let r = crate::widgets::accessible_name(
-                                    ui.add_enabled(
-                                        d.method == "marker",
-                                        crate::widgets::text_line(&mut d.marker).hint_text(tl!("first marker")).desired_width(140.0),
-                                    ),
-                                    "first marker",
-                                );
-                                push(&mut elems, format!("{pre}.marker"), &r, "marker name");
-                            }
-                            _ => {}
-                        }
-                    });
-                }
-                ui.horizontal(|ui| {
-                    ui.label(if pre == "merge" { tl!("Offset Audio by:") } else { tl!("Offset:") });
-                    let r = ui.add(crate::own::Number::new(&mut d.offset).range(-100_000..=100_000).suffix(tl!(" frames")));
-                    push(&mut elems, format!("{pre}.offset"), &r, "offset");
-                });
+    let closed = crate::own::Dialog::new(egui::Id::unique(("sync-dialog", pre)), title).width(440.0).show(ctx, app.tokens, |ui| {
+        if pre != "sync" {
+            ui.horizontal(|ui| {
+                ui.label(if pre == "merge" { tl!("Clip Name:") } else { tl!("Sequence Name:") });
+                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(300.0)), "Sequence Name");
+                push(&mut elems, format!("{pre}.name"), &r, "name");
             });
-            match pre {
-                "sync" => {
-                    ui.horizontal(|ui| {
-                        ui.label(tl!("Reference track:"));
-                        let r = crate::widgets::accessible_name(
-                            ui.add(crate::widgets::text_line(&mut d.track).hint_text(tl!("lowest (V1…)")).desired_width(90.0)),
-                            "Reference track",
-                        );
-                        push(&mut elems, "sync.track", &r, "reference track");
-                    });
-                }
-                "merge" => {
-                    let r = ui.check(&mut d.remove_video_audio, tl!("Remove Audio from AV Clip"));
-                    push(&mut elems, "merge.removeVideoAudio", &r, "Remove Audio from AV Clip");
-                }
-                _ => {
-                    crate::widgets::group(ui, |ui| {
-                        ui.set_min_width(400.0);
-                        ui.label(RichText::new(tl!("Audio")).strong());
-                        ui.horizontal(|ui| {
-                            for (a, label) in [("camera1", tl!("Camera 1")), ("all", tl!("All Cameras")), ("switch", tl!("Switch Audio"))] {
-                                let r = ui.mark(d.audio == a, label);
-                                push(&mut elems, format!("mcam.audio.{a}"), &r, label);
-                                if r.clicked() {
-                                    d.audio = a.into();
-                                }
-                            }
-                        });
-                        ui.label(RichText::new(tl!("Camera Names")).strong());
-                        ui.horizontal(|ui| {
-                            for (a, label) in [("clip", tl!("Clip Names")), ("track", tl!("Enumerate Cameras")), ("metadata", tl!("Camera Angle Metadata"))] {
-                                let r = ui.mark(d.camera_names == a, label);
-                                push(&mut elems, format!("mcam.cameraNames.{a}"), &r, label);
-                                if r.clicked() {
-                                    d.camera_names = a.into();
-                                }
-                            }
-                        });
-                    });
-                    let r = ui.check(&mut d.processed_bin, tl!("Move source clips to Processed Clips bin"));
-                    push(&mut elems, "mcam.processedBin", &r, "Move source clips to Processed Clips bin");
-                }
+            ui.label(RichText::new(tlf!("{n} clip(s): {names}", n = names.len(), names = names.join(", "))).weak().small());
+            ui.add_space(4.0);
+        } else {
+            let n = app.session.state.selection.len();
+            ui.label(RichText::new(tlf!("{n} clip(s) selected; the clip on the reference track stays put.", n)).weak().small());
+        }
+        crate::widgets::group(ui, |ui| {
+            ui.set_min_width(400.0);
+            ui.label(RichText::new(tl!("Synchronize Point")).strong());
+            for (m, label) in methods() {
+                ui.horizontal(|ui| {
+                    let r = ui.mark(d.method == m, label);
+                    push(&mut elems, format!("{pre}.method.{m}"), &r, label);
+                    if r.clicked() {
+                        d.method = m.into();
+                    }
+                    match m {
+                        "timecode" => {
+                            let r = ui.add_enabled(d.method == "timecode", crate::own::Check::new(&mut d.ignore_hours, tl!("Ignore Hours")));
+                            push(&mut elems, format!("{pre}.ignoreHours"), &r, "Ignore Hours");
+                        }
+                        "marker" => {
+                            let r = crate::widgets::accessible_name(
+                                ui.add_enabled(
+                                    d.method == "marker",
+                                    crate::widgets::text_line(&mut d.marker).hint_text(tl!("first marker")).desired_width(140.0),
+                                ),
+                                "first marker",
+                            );
+                            push(&mut elems, format!("{pre}.marker"), &r, "marker name");
+                        }
+                        _ => {}
+                    }
+                });
             }
-            if !d.message.is_empty() {
-                ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
-            }
-            ui.add_space(6.0);
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.press(tl!("Cancel"));
-                push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
-                if r.clicked() {
-                    action = Some("cancel");
-                }
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                push(&mut elems, format!("{pre}.ok"), &r, "OK");
-                if r.clicked() {
-                    action = Some("ok");
-                }
+            ui.horizontal(|ui| {
+                ui.label(if pre == "merge" { tl!("Offset Audio by:") } else { tl!("Offset:") });
+                let r = ui.add(crate::own::Number::new(&mut d.offset).range(-100_000..=100_000).suffix(tl!(" frames")));
+                push(&mut elems, format!("{pre}.offset"), &r, "offset");
             });
         });
+        match pre {
+            "sync" => {
+                ui.horizontal(|ui| {
+                    ui.label(tl!("Reference track:"));
+                    let r = crate::widgets::accessible_name(
+                        ui.add(crate::widgets::text_line(&mut d.track).hint_text(tl!("lowest (V1…)")).desired_width(90.0)),
+                        "Reference track",
+                    );
+                    push(&mut elems, "sync.track", &r, "reference track");
+                });
+            }
+            "merge" => {
+                let r = ui.check(&mut d.remove_video_audio, tl!("Remove Audio from AV Clip"));
+                push(&mut elems, "merge.removeVideoAudio", &r, "Remove Audio from AV Clip");
+            }
+            _ => {
+                crate::widgets::group(ui, |ui| {
+                    ui.set_min_width(400.0);
+                    ui.label(RichText::new(tl!("Audio")).strong());
+                    ui.horizontal(|ui| {
+                        for (a, label) in [("camera1", tl!("Camera 1")), ("all", tl!("All Cameras")), ("switch", tl!("Switch Audio"))] {
+                            let r = ui.mark(d.audio == a, label);
+                            push(&mut elems, format!("mcam.audio.{a}"), &r, label);
+                            if r.clicked() {
+                                d.audio = a.into();
+                            }
+                        }
+                    });
+                    ui.label(RichText::new(tl!("Camera Names")).strong());
+                    ui.horizontal(|ui| {
+                        for (a, label) in [("clip", tl!("Clip Names")), ("track", tl!("Enumerate Cameras")), ("metadata", tl!("Camera Angle Metadata"))] {
+                            let r = ui.mark(d.camera_names == a, label);
+                            push(&mut elems, format!("mcam.cameraNames.{a}"), &r, label);
+                            if r.clicked() {
+                                d.camera_names = a.into();
+                            }
+                        }
+                    });
+                });
+                let r = ui.check(&mut d.processed_bin, tl!("Move source clips to Processed Clips bin"));
+                push(&mut elems, "mcam.processedBin", &r, "Move source clips to Processed Clips bin");
+            }
+        }
+        if !d.message.is_empty() {
+            ui.colored_label(Color32::from_rgb(0xe0, 0x8a, 0x6a), &d.message);
+        }
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            push(&mut elems, format!("{pre}.cancel"), &r, "Cancel");
+            if r.clicked() {
+                action = Some("cancel");
+            }
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+            push(&mut elems, format!("{pre}.ok"), &r, "OK");
+            if r.clicked() {
+                action = Some("ok");
+            }
+        });
+    });
+    if closed {
+        action = Some("cancel");
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        action = Some("cancel");
     }
     match action {
         Some("cancel") => {
@@ -465,65 +453,51 @@ pub fn show_edit_cameras(app: &mut TomaApp, ctx: &egui::Context) {
     }
     let th = thumb_w * q.settings.height.max(1) as f32 / q.settings.width.max(1) as f32;
     let tokens = app.tokens;
-    egui::Window::new(tl!("Edit Cameras"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Edit Cameras"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(420.0)
-        .pivot(Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Edit Cameras")) {
+    let closed = crate::own::Dialog::new(egui::Id::unique("Edit Cameras"), tl!("Edit Cameras")).width(420.0).show(ctx, app.tokens, |ui| {
+        ui.label(RichText::new(tl!("Cameras shown in the Multi-Camera view (uncheck to hide).")).weak().small());
+        crate::own::Area::vertical().max_height(420.0).show(ui, |ui| {
+            for a in 0..d.names.len() {
+                ui.horizontal(|ui| {
+                    let r = ui.check(&mut d.enabled[a], "");
+                    push(&mut elems, format!("editCameras.enabled.{a}"), &r, "Enabled");
+                    let (tr, _) = ui.allocate_exact_size(vec2(thumb_w, th), Sense::hover());
+                    ui.painter().rect_filled(tr, 2.0, tokens.monitor_bg);
+                    match thumbs[a] {
+                        (_, Some(tex)) => {
+                            ui.painter().image(tex, tr, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+                        }
+                        (false, None) => {
+                            ui.painter().text(tr.center(), Align2::CENTER_CENTER, tl!("Audio"), Tokens::ui(10.0), tokens.text_dim);
+                        }
+                        _ => {}
+                    }
+                    elems.push((format!("editCameras.thumb.{a}"), tr, format!("Camera {}", a + 1)));
+                    ui.label(format!("{}", a + 1));
+                    let r =
+                        crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.names[a]).desired_width(180.0)), format!("Camera {}", a + 1));
+                    push(&mut elems, format!("editCameras.name.{a}"), &r, "Camera name");
+                });
+            }
+        });
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Cancel"));
+            push(&mut elems, "editCameras.cancel", &r, "Cancel");
+            if r.clicked() {
                 action = Some("cancel");
             }
-            ui.label(RichText::new(tl!("Cameras shown in the Multi-Camera view (uncheck to hide).")).weak().small());
-            egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
-                for a in 0..d.names.len() {
-                    ui.horizontal(|ui| {
-                        let r = ui.check(&mut d.enabled[a], "");
-                        push(&mut elems, format!("editCameras.enabled.{a}"), &r, "Enabled");
-                        let (tr, _) = ui.allocate_exact_size(vec2(thumb_w, th), Sense::hover());
-                        ui.painter().rect_filled(tr, 2.0, tokens.monitor_bg);
-                        match thumbs[a] {
-                            (_, Some(tex)) => {
-                                ui.painter().image(tex, tr, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-                            }
-                            (false, None) => {
-                                ui.painter().text(tr.center(), Align2::CENTER_CENTER, tl!("Audio"), Tokens::ui(10.0), tokens.text_dim);
-                            }
-                            _ => {}
-                        }
-                        elems.push((format!("editCameras.thumb.{a}"), tr, format!("Camera {}", a + 1)));
-                        ui.label(format!("{}", a + 1));
-                        let r = crate::widgets::accessible_name(
-                            ui.add(crate::widgets::text_line(&mut d.names[a]).desired_width(180.0)),
-                            format!("Camera {}", a + 1),
-                        );
-                        push(&mut elems, format!("editCameras.name.{a}"), &r, "Camera name");
-                    });
-                }
-            });
-            ui.add_space(6.0);
-            crate::widgets::dialog_buttons(ui, |ui| {
-                let r = ui.press(tl!("Cancel"));
-                push(&mut elems, "editCameras.cancel", &r, "Cancel");
-                if r.clicked() {
-                    action = Some("cancel");
-                }
-                let r = ui.add(crate::widgets::primary_button(tl!("OK"), &tokens));
-                push(&mut elems, "editCameras.ok", &r, "OK");
-                if r.clicked() {
-                    action = Some("ok");
-                }
-            });
+            let r = ui.add(crate::widgets::primary_button(tl!("OK"), &tokens));
+            push(&mut elems, "editCameras.ok", &r, "OK");
+            if r.clicked() {
+                action = Some("ok");
+            }
         });
+    });
+    if closed {
+        action = Some("cancel");
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
-    }
-    if crate::widgets::escape_closes(ctx) {
-        action = Some("cancel");
     }
     match action {
         Some("cancel") => app.ui.edit_cameras = None,

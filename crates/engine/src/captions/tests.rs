@@ -133,6 +133,14 @@ fn caption_commands_need_tracks_and_navigate() {
     let st = &s.active_sequence().unwrap().caption_tracks[0].style;
     assert_eq!(st.color, [255, 255, 0, 255]);
     assert!(s.execute("captions.setStyle", json!({"anchor": "sideways"})).is_err());
+    // a color dragged in its picker is one undo step, and the next drag another
+    for (color, begin) in [("#ff0000", true), ("#00ff00", false), ("#0000ff", true), ("#ffffff", false)] {
+        s.execute("captions.setStyle", json!({"color": color, "merge": true, "begin": begin})).unwrap();
+    }
+    for color in [[0, 255, 0, 255], [255, 255, 0, 255]] {
+        s.execute("edit.undo", json!({})).unwrap();
+        assert_eq!(s.active_sequence().unwrap().caption_tracks[0].style.color, color);
+    }
     s.execute("captions.setTimes", json!({"caption": id.0, "startSeconds": 0.5, "endSeconds": 2.5})).unwrap();
     assert!(s.execute("captions.setTimes", json!({"caption": id.0, "endSeconds": 3.5})).is_err(), "would overlap `two`");
     s.execute("captions.deleteTrack", json!({"track": "C1"})).unwrap();

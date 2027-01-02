@@ -16,6 +16,8 @@ use crate::theme::Tokens;
 pub enum PanelKind {
     Project,
     MediaBrowser,
+    /// It never held anything, and only the workspaces saved while it was offered name it:
+    /// [`saved_workspace`] takes it out of them.
     Libraries,
     Info,
     Effects,
@@ -49,10 +51,10 @@ pub enum PanelKind {
 }
 
 impl PanelKind {
-    pub const ALL: [PanelKind; 32] = [
+    /// The panels there are. [`PanelKind::Libraries`] is not one of them any more.
+    pub const ALL: [PanelKind; 31] = [
         PanelKind::Project,
         PanelKind::MediaBrowser,
-        PanelKind::Libraries,
         PanelKind::Info,
         PanelKind::Effects,
         PanelKind::Markers,
@@ -262,11 +264,15 @@ pub fn find(prefs: &WorkspacePrefs, query: &str) -> Option<String> {
 /// does not read or validate falls back to the default and stays in the file untouched.
 pub fn saved_workspace(prefs: &WorkspacePrefs, name: &str) -> Workspace {
     let saved = prefs.saved.iter().find(|saved| saved.name == name).and_then(|saved| {
-        let workspace = if saved.workspace.is_null() {
+        let mut workspace = if saved.workspace.is_null() {
             Workspace::new(legacy::layout(&saved.layout, &saved.floating)?)
         } else {
             serde_json::from_value::<Workspace>(saved.workspace.clone()).ok()?
         };
+        workspace.hidden.retain(|(panel, _)| *panel != PanelKind::Libraries);
+        for layout in std::iter::once(&mut workspace.layout).chain(&mut workspace.saved) {
+            let _ = layout.apply(Action::Close { panel: PanelKind::Libraries });
+        }
         workspace.validate().ok()?;
         Some(workspace)
     });
@@ -456,7 +462,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.52),
             hsplit(
                 Ratio(0.46),
-                tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0),
+                tabs(&[Project, MediaBrowser, Info, Effects, Markers, History], 0),
                 hsplit(Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer, Metadata], 0), tabs(&[Program], 0)),
             ),
             bottom_editing(),
@@ -494,11 +500,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
         ),
         "Captions and Graphics" => hsplit(
             Ratio(0.79),
-            vsplit(
-                Ratio(0.5),
-                hsplit(Ratio(0.38), tabs(&[Text, Project, Source, EffectControls, MediaBrowser, Libraries], 0), tabs(&[Program], 0)),
-                bottom_editing(),
-            ),
+            vsplit(Ratio(0.5), hsplit(Ratio(0.38), tabs(&[Text, Project, Source, EffectControls, MediaBrowser], 0), tabs(&[Program], 0)), bottom_editing()),
             tabs(&[EssentialGraphics, Properties], 0),
         ),
         // Vertical (9:16 editing, #1822): the Program monitor runs the full height on the right, beside
@@ -523,7 +525,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
                 tabs(&[Source, EffectControls, AudioClipMixer, Metadata, LumetriScopes, Text], 0),
                 hsplit(Ratio(0.6), tabs(&[Program], 0), tabs(&[LumetriColor, EssentialGraphics, EssentialSound, TextToSpeech, Properties, AudioTrackMixer], 0)),
             ),
-            hsplit(Ratio(0.26), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
+            hsplit(Ratio(0.26), tabs(&[Project, MediaBrowser, Info, Effects, Markers, History], 0), bottom_editing()),
         ),
         // Editing (default), Learning, Review: the media on the left, the picture, the selection's
         // controls on the right and the Timeline across the whole window, with its tools in its own
@@ -532,7 +534,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             Ratio(0.57),
             hsplit(
                 Ratio(0.22),
-                tabs(&[Media, Project, Effects, MediaBrowser, Libraries, Info, Markers, History], 0),
+                tabs(&[Media, Project, Effects, MediaBrowser, Info, Markers, History], 0),
                 hsplit(Ratio(0.71), tabs(&[Source, Program], 1), tabs(&[Properties, EffectControls, EssentialGraphics, Text, AudioClipMixer, Metadata], 0)),
             ),
             tabs(&[Timeline], 0),
@@ -551,6 +553,8 @@ pub trait LayoutExt {
     /// Put the Timeline panel back where the workspaces keep it (left of the audio meters) after
     /// it was closed, so opening a sequence always has somewhere to show it.
     fn restore_timeline(&mut self);
+    /// Whether one of `a` and `b` covers the other.
+    fn share_a_group(&self, a: PanelKind, b: PanelKind) -> bool;
     /// Add a panel as a tab next to `near` (else Project, Program or the first docked panel).
     fn open_near(&mut self, panel: PanelKind, near: PanelKind);
 }
@@ -562,6 +566,17 @@ impl LayoutExt for Layout {
 
     fn is_docked(&self, panel: PanelKind) -> bool {
         Layout { root: self.root.clone(), floating: vec![] }.contains(&panel)
+    }
+
+    fn share_a_group(&self, a: PanelKind, b: PanelKind) -> bool {
+        fn walk(node: &Node<PanelKind>, a: PanelKind, b: PanelKind) -> bool {
+            match node {
+                Node::Tabs { panels, .. } => panels.contains(&a) && panels.contains(&b),
+                Node::Split { first, second, .. } => walk(first, a, b) || walk(second, a, b),
+                _ => false,
+            }
+        }
+        self.root.as_ref().is_some_and(|root| walk(root, a, b)) || self.floating.iter().any(|window| walk(&window.root, a, b))
     }
 
     fn visible_panels(&self) -> Vec<PanelKind> {
@@ -810,7 +825,7 @@ pub fn sequence_tabs(ui: &mut egui::Ui, strip: Rect, seqs: &SeqTabs, t: &Tokens,
                 egui::Frame::popup(ui.style()).show(ui, |ui| {
                     ui.set_min_width(160.0);
                     // many open sequences: the list scrolls instead of leaving the window
-                    egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+                    crate::own::Area::vertical().max_height(360.0).show(ui, |ui| {
                         for (id, name) in &seqs.open {
                             let label = if seqs.active == Some(*id) { format!("✓ {name}") } else { name.clone() };
                             let resp = ui.press(label);
@@ -977,6 +992,32 @@ mod tests {
         assert!(!text.contains("\"layout\":{\"Split\""), "{text}");
         let back: WorkspacePrefs = serde_json::from_str(&text).unwrap();
         assert_eq!(saved_docking(&back, "Mine"), mine);
+    }
+
+    /// The Libraries panel never held anything; a workspace saved with it opens without it.
+    #[test]
+    fn a_saved_workspace_opens_without_the_libraries_panel() {
+        let old = serde_json::json!({"saved": [
+            {"name": "Older", "layout": {"Split": {"vertical": false, "size": {"Ratio": 0.3},
+                "a": {"Tabs": {"panels": ["Project", "Libraries", "Info"], "active": 1}}, "b": {"Tabs": {"panels": ["Timeline"], "active": 0}}}}},
+        ], "current": "Older"});
+        let prefs: WorkspacePrefs = serde_json::from_value(old).unwrap();
+        let layout = saved_docking(&prefs, "Older");
+        assert!(!layout.contains(&PanelKind::Libraries));
+        assert!(layout.contains(&PanelKind::Project) && layout.contains(&PanelKind::Info) && layout.is_visible(PanelKind::Timeline));
+
+        let mut mine = Workspace::new(Layout {
+            root: Some(hsplit(SplitSize::Ratio(0.3), tabs(&[PanelKind::Libraries], 0), tabs(&[PanelKind::Timeline], 0))),
+            floating: vec![],
+        });
+        mine.saved = Some(mine.layout.clone());
+        let saved = SavedWorkspace { name: "Mine".into(), workspace: serde_json::to_value(mine).unwrap(), ..Default::default() };
+        let back = saved_workspace(&WorkspacePrefs { saved: vec![saved], current: "Mine".into() }, "Mine");
+        assert_eq!(back.layout.root, Some(tabs(&[PanelKind::Timeline], 0)));
+        assert_eq!(back.saved, Some(back.layout.clone()));
+        for name in WORKSPACES {
+            assert!(!workspace(name).contains(&PanelKind::Libraries), "{name}");
+        }
     }
 
     /// A saved workspace still opens in versions that read only the earlier `layout` and

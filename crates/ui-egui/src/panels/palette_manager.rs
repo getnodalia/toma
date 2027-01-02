@@ -32,9 +32,12 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         return;
     }
     let mut close = false;
-    let modal = egui::Modal::new(egui::Id::unique("palette-manager")).show(ctx, |ui| {
-        ui.set_width(360.0);
-        ui.heading(if draft.editing { if draft.old.is_some() { tl!("Edit Custom Color") } else { tl!("Add Custom Color") } } else { tl!("Project Colors") });
+    let title = match (draft.editing, draft.old) {
+        (true, Some(_)) => tl!("Edit Custom Color"),
+        (true, None) => tl!("Add Custom Color"),
+        (false, _) => tl!("Project Colors"),
+    };
+    let shown = crate::own::Dialog::new(egui::Id::unique("palette-manager"), title).width(360.0).over().open(ctx, app.tokens, |ui| {
         if draft.editing {
             ui.label(tl!("Name"));
             let r = ui.add(crate::widgets::text_line(&mut draft.name));
@@ -70,7 +73,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
         } else {
             let colors = app.session.project.custom_colors.clone();
-            egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+            crate::own::Area::vertical().max_height(300.0).show(ui, |ui| {
                 if colors.is_empty() {
                     ui.label(tl!("No saved colors"));
                 }
@@ -115,11 +118,11 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
             });
         }
         if !draft.error.is_empty() {
-            ui.colored_label(ui.visuals().error_fg_color, &draft.error);
+            crate::widgets::dialog_error(ui, &draft.error);
         }
     });
-    app.auto.add_response("palette.dialog", &modal.response, tl!("Project Colors"));
-    if !close && !modal.should_close() {
+    app.auto.add("palette.dialog", shown.rect, tl!("Project Colors"));
+    if !close && !shown.closed {
         app.ui.palette_manager = Some(draft);
     }
 }

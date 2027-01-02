@@ -1152,7 +1152,9 @@
 	Fill Point	채우기 지점
 	Fill Right with Left	오른쪽을 왼쪽으로 채우기
 	Fill Selector	채우기 선택
-	Fill the slots above first	위 슬롯을 먼저 채우세요
+	Sends	전송
+	Add Effect	효과 추가
+	Add Send	전송 추가
 	Fill Type	채우기 유형
 	Film Dissolve	필름 디졸브
 	Film Dissolve (Legacy)	필름 디졸브(레거시)
@@ -2937,7 +2939,6 @@
 	Source Settings…	소스 설정…
 	Source Text	소스 텍스트
 	Source Timecode	소스 타임코드
-	Source · {name}	소스 · {name}
 	Source:	소스:
 	Spacer	스페이서
 	Spanish	스페인어
@@ -3893,3 +3894,56 @@
 	Still Images	스틸 이미지
 	Projects and Interchange	프로젝트 및 교환 파일
 	Caption	캡션
+	Move Up	위로
+	Move Down	아래로
+	Retry	다시 시도
+	Undock Panel Group	패널 그룹 도킹 해제
+	Close Panel Group	패널 그룹 닫기
+	Refreshed {n} media item(s) changed on disk	디스크에서 변경된 미디어 항목 {n}개를 새로 고침
+	Source audio stopped responding: playing without sound	소스 오디오가 응답하지 않음: 소리 없이 재생 중
+	Source audio failed: {e}	소스 오디오 오류: {e}
+	no clips selected	선택한 클립이 없습니다
+	select a clip	클립을 선택하세요
+	select a clip with audio	오디오가 있는 클립을 선택하세요
+	select clips in the Project panel	프로젝트 패널에서 클립을 선택하세요
+	select a clip in the Project panel	프로젝트 패널에서 클립 하나를 선택하세요
+	no clip in the Source monitor	소스 모니터에 클립이 없습니다
+	no multi-camera clip at the playhead	재생 헤드에 멀티 카메라 클립이 없습니다
+	nothing selected	선택한 항목이 없습니다
+	nothing to undo	실행 취소할 작업이 없습니다
+	nothing to redo	다시 실행할 작업이 없습니다
+	clipboard is empty	클립보드가 비어 있습니다
+	mark an In and an Out point first	먼저 시작 표시와 끝 표시를 지정하세요
+	mark an In or Out point first	먼저 시작 표시나 끝 표시를 지정하세요
+	no edit points selected	선택한 편집점이 없습니다
+	there are no guides to save	저장할 안내선이 없습니다
+	the sequence is empty	시퀀스가 비어 있습니다
+	no active sequence	활성 시퀀스가 없습니다
+	no clip at the playhead	재생 헤드에 클립이 없습니다
+	no matches	일치하는 항목이 없습니다
+	there are no captions	캡션이 없습니다
+	the sequence has no caption track	시퀀스에 캡션 트랙이 없습니다
+	select a graphic clip	그래픽 클립을 선택하세요
+	no targeted tracks	대상 트랙이 없습니다
+	copy a clip first	먼저 클립을 복사하세요
+	select an offline clip	오프라인 클립을 선택하세요
+	there are no through edits to join	결합할 통과 편집이 없습니다
+	select clips in the Project panel or the Timeline	프로젝트 패널이나 타임라인에서 클립을 선택하세요
+	no clip under the playhead	재생 헤드 아래에 클립이 없습니다
+	a preset needs a name	사전 설정에 이름이 필요합니다
+	the project has not been saved yet	프로젝트가 아직 저장되지 않았습니다
+	the clip's media is offline	클립의 미디어가 오프라인입니다
+	no tracks to delete	삭제할 트랙이 없습니다
+	there are no render files	렌더링 파일이 없습니다
+	select clips or edit points	클립이나 편집점을 선택하세요
+	no transition could be applied to the selection	선택 항목에 전환을 적용할 수 없습니다
+	the history is empty	작업 내역이 비어 있습니다
+	the frame is still loading; export it again in a moment	프레임을 아직 불러오는 중입니다. 잠시 후 다시 내보내세요
+	save the project first: extracted audio is written next to it	먼저 프로젝트를 저장하세요. 추출한 오디오는 그 옆에 저장됩니다
+	cancelled	취소됨
+	select a clip with a media file	미디어 파일이 있는 클립을 선택하세요
+	select a nested sequence clip	중첩된 시퀀스 클립을 선택하세요
+	use Find… first	먼저 찾기…를 사용하세요
+	Operating system	운영 체제
+	GPU acceleration	GPU 가속
+	{n} hardware threads	하드웨어 스레드 {n}개

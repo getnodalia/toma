@@ -116,7 +116,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
 fn browse(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, presets: &[es::Preset], items: &[TrackItem]) {
     let t = cx.t;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect.shrink2(vec2(PAD, 4.0))).id_salt("es-browse"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 10.0);
         if items.is_empty() {
             ui.label(egui::RichText::new(tl!("Select audio clips, then click a preset to apply it.")).color(t.text_faint).size(11.5));
@@ -165,7 +165,7 @@ fn edit(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, items: &[TrackItem], preset
     let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.max.y - footer_h));
     let mut child =
         ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(body.min + vec2(PAD, 2.0), body.max - vec2(PAD - 2.0, 2.0))).id_salt("es-edit"));
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().auto_shrink([false, false]).show(&mut child, |ui| {
         ui.set_max_width(ui.available_width() - 10.0);
         ui.label(egui::RichText::new(&title).font(Tokens::semibold(14.0)).color(t.text));
         ui.add_space(6.0);
@@ -411,7 +411,11 @@ fn loudness(ui: &mut egui::Ui, cx: &mut Ctx, st: &EssentialSound, items: &[Track
         cx.run("essentialSound.autoMatch", json!({}));
     }
     let text = match (st.loudness.measured_lufs, st.loudness.target_lufs) {
-        (Some(m), Some(tg)) => format!("{m:.1} → {tg:.1} LUFS ({:+.1} dB)", st.loudness.gain_db),
+        (Some(m), Some(tg)) => {
+            let n = |v: f64| crate::widgets::number(ui.ctx(), v, 1);
+            let plus = if st.loudness.gain_db < 0.0 { "" } else { "+" };
+            format!("{} → {} LUFS ({plus}{} dB)", n(m), n(tg), n(st.loudness.gain_db))
+        }
         _ => tl!("Not matched yet").to_string(),
     };
     ui.painter().text(pos2(br.max.x + 10.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), t.text_dim);
@@ -495,7 +499,13 @@ fn footer(ui: &mut egui::Ui, cx: &mut Ctx, rect: Rect, st: Option<&EssentialSoun
     }
     ui.painter().text(pos2(row.min.x + 38.0, row.center().y), Align2::LEFT_CENTER, tl!("Clip Volume"), Tokens::ui(12.5), t.text);
     let vr = Rect::from_min_max(pos2(row.max.x - 70.0, row.min.y), row.max);
-    ui.painter().text(pos2(vr.max.x - 18.0, vr.center().y), Align2::RIGHT_CENTER, format!("{:.1}", st.volume.level_db), Tokens::ui(12.0), t.hot_text);
+    ui.painter().text(
+        pos2(vr.max.x - 18.0, vr.center().y),
+        Align2::RIGHT_CENTER,
+        crate::widgets::number(ui.ctx(), st.volume.level_db, 1),
+        Tokens::ui(12.0),
+        t.hot_text,
+    );
     ui.painter().text(pos2(vr.max.x, vr.center().y), Align2::RIGHT_CENTER, "dB", Tokens::ui(12.0), t.text_dim);
     let track = Rect::from_min_max(pos2(row.min.x + 38.0, row.max.y + 6.0), pos2(row.max.x, row.max.y + 18.0));
     slider_track(ui, cx, track, "volume.levelDb", Capsule::new(tl!("Clip Volume"), st.volume.level_db, (-24.0, 15.0)).enabled(st.volume.on));
@@ -588,7 +598,7 @@ fn slider(ui: &mut egui::Ui, cx: &mut Ctx, headed: bool, key: &str, capsule: Cap
 fn slider_track(ui: &mut egui::Ui, cx: &mut Ctx, track: Rect, key: &str, capsule: Capsule) {
     let rect = Rect::from_center_size(track.center(), vec2(track.width(), CAPSULE));
     let before = capsule.value();
-    let change = capsule.show(ui, egui::Id::unique(("es-slider", key)), rect, &cx.t).change;
+    let change = capsule.show(ui, egui::Id::unique(("es-slider", key)), rect, cx.t).change;
     cx.auto.add(&format!("essentialSound.{key}"), track, key);
     let Some(change) = change else { return };
     let value = (change.value * 10.0).round() / 10.0;

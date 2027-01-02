@@ -1002,7 +1002,6 @@
 	Remove Media Cache Files	Ukloni keš datoteke medija
 	Deleted {n} file(s), {size}.	Izbrisano datoteka: {n}, {size}.
 	Reset…	Vrati na početno…
-	Source · {name}	Izvor · {name}
 	Reset Effect	Vrati efekat na početno
 	Reset Parameter	Vrati parametar na početno
 	Save Preset…	Sačuvaj postavku…
@@ -1126,7 +1125,9 @@
 	Show All	Prikaži sve
 	Post-Fader	Nakon fadera
 	Remove Effect	Ukloni efekat
-	Fill the slots above first	Prvo popunite mjesta iznad
+	Sends	Slanja
+	Add Effect	Dodaj efekat
+	Add Send	Dodaj slanje
 	pre 	pre 
 	Pre-Fader	Prije fadera
 	Mute Send	Utišaj slanje
@@ -3886,3 +3887,56 @@
 	Still Images	Nepokretne slike
 	Projects and Interchange	Projekti i datoteke za razmjenu
 	Caption	Titl
+	Move Up	Gore
+	Move Down	Dolje
+	Retry	Pokušaj ponovo
+	Undock Panel Group	Odvoji grupu panela
+	Close Panel Group	Zatvori grupu panela
+	Refreshed {n} media item(s) changed on disk	Osvježene medijske stavke izmijenjene na disku: {n}
+	Source audio stopped responding: playing without sound	Zvuk izvora ne reaguje: reprodukcija bez zvuka
+	Source audio failed: {e}	Greška zvuka izvora: {e}
+	no clips selected	Nema odabranih klipova
+	select a clip	Odaberite klip
+	select a clip with audio	Odaberite klip sa zvukom
+	select clips in the Project panel	Odaberite klipove u panelu Projekat
+	select a clip in the Project panel	Odaberite klip u panelu Projekat
+	no clip in the Source monitor	Nema klipa u izvornom monitoru
+	no multi-camera clip at the playhead	Nema klipa s više kamera na glavi za reprodukciju
+	nothing selected	Ništa nije odabrano
+	nothing to undo	Nema ništa za poništiti
+	nothing to redo	Nema ništa za ponoviti
+	clipboard is empty	Međuspremnik je prazan
+	mark an In and an Out point first	Prvo označite ulaznu i izlaznu tačku
+	mark an In or Out point first	Prvo označite ulaznu ili izlaznu tačku
+	no edit points selected	Nema odabranih tačaka montaže
+	there are no guides to save	Nema vodilica za spremanje
+	the sequence is empty	Sekvenca je prazna
+	no active sequence	Nema aktivne sekvence
+	no clip at the playhead	Nema klipa na glavi za reprodukciju
+	no matches	Nema rezultata
+	there are no captions	Nema titlova
+	the sequence has no caption track	Sekvenca nema traku titlova
+	select a graphic clip	Odaberite grafički klip
+	no targeted tracks	Nema ciljnih traka
+	copy a clip first	Prvo kopirajte klip
+	select an offline clip	Odaberite klip van mreže
+	there are no through edits to join	Nema prolaznih rezova za spajanje
+	select clips in the Project panel or the Timeline	Odaberite klipove u panelu Projekat ili na vremenskoj liniji
+	no clip under the playhead	Nema klipa ispod glave za reprodukciju
+	a preset needs a name	Predložak postavki mora imati naziv
+	the project has not been saved yet	Projekat još nije spremljen
+	the clip's media is offline	Medij klipa je van mreže
+	no tracks to delete	Nema traka za brisanje
+	there are no render files	Nema datoteka renderovanja
+	select clips or edit points	Odaberite klipove ili tačke montaže
+	no transition could be applied to the selection	Na odabir se nije mogao primijeniti nijedan prijelaz
+	the history is empty	Historija je prazna
+	the frame is still loading; export it again in a moment	Kadar se još učitava; izvezite ga ponovo za koji trenutak
+	save the project first: extracted audio is written next to it	Prvo spremite projekat: izdvojeni zvuk se zapisuje pored njega
+	cancelled	Otkazano
+	select a clip with a media file	Odaberite klip s medijskom datotekom
+	select a nested sequence clip	Odaberite klip ugniježđene sekvence
+	use Find… first	Prvo upotrijebite „Pronađi…”
+	Operating system	Operativni sistem
+	GPU acceleration	GPU ubrzanje
+	{n} hardware threads	Hardverske niti: {n}

@@ -14,7 +14,7 @@ use toma_project::{CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, Cap
 use toma_time::{Tick, TimeDisplay, format_time};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, f64_p, has_seq, str_p, time_p, u64_p};
-use crate::{EngineError, Result, Session};
+use crate::{EditorState, EngineError, Result, Session};
 
 type Run = fn(&mut Session, &Value) -> Result<Value>;
 type Enabled = fn(&Session) -> std::result::Result<(), String>;
@@ -361,7 +361,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Caption Track Style",
             &[],
             None,
-            r##"{"track":id|"C1","font":str?,"fontStyle":str="SemiBold" (Regular, Medium, Bold…)?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45 (fraction of frame height)?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"reset":bool?}"##,
+            r##"{"track":id|"C1","font":str?,"fontStyle":str="SemiBold" (Regular, Medium, Bold…)?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45 (fraction of frame height)?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"reset":bool?,"merge":bool? (one undo step with the change before it, as in a drag),"begin":bool?}"##,
             has_caption_track,
             |s, p| {
                 let tid = track_param(s, p).ok_or_else(|| {
@@ -374,7 +374,11 @@ pub fn commands() -> Vec<CommandSpec> {
                     )
                 })?;
                 let p = p.clone();
-                s.edit("Caption Style", |pr, st| {
+                let merge = bool_p(&p, "merge").unwrap_or(false).then(|| format!("captionStyle:{}", tid.0));
+                if bool_p(&p, "begin").unwrap_or(false) {
+                    s.history.merge_key = None;
+                }
+                let change = |pr: &mut toma_project::Project, st: &mut EditorState| -> Result<()> {
                     let seq = st.active_sequence.ok_or(EngineError::NoSequence)?;
                     let t = pr.sequence_mut(seq).and_then(|q| q.caption_track_mut(tid)).ok_or(EngineError::NoSequence)?;
                     let y = &mut t.style;
@@ -426,7 +430,11 @@ pub fn commands() -> Vec<CommandSpec> {
                         None => {}
                     }
                     Ok(())
-                })?;
+                };
+                match merge {
+                    Some(key) => s.edit_merged("Caption Style", &key, change)?,
+                    None => s.edit("Caption Style", change)?,
+                }
                 Ok(Value::Null)
             },
         ),

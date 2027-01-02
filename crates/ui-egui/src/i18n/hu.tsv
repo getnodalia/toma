@@ -988,7 +988,6 @@
 	Remove Media Cache Files	Médiagyorsítótár-fájlok eltávolítása
 	Deleted {n} file(s), {size}.	{n} fájl törölve, {size}.
 	Reset…	Visszaállítás…
-	Source · {name}	Forrás · {name}
 	Reset Effect	Effektus visszaállítása
 	Reset Parameter	Paraméter visszaállítása
 	Save Preset…	Előbeállítás mentése…
@@ -1111,7 +1110,9 @@
 	Show All	Összes megjelenítése
 	Post-Fader	Fader után
 	Remove Effect	Effektus eltávolítása
-	Fill the slots above first	Először töltse ki a fenti foglalatokat
+	Sends	Küldések
+	Add Effect	Effektus hozzáadása
+	Add Send	Küldés hozzáadása
 	pre 	előtte
 	Pre-Fader	Fader előtt
 	Mute Send	Küldés némítása
@@ -3876,3 +3877,56 @@
 	Still Images	Állóképek
 	Projects and Interchange	Projektek és cserefájlok
 	Caption	Felirat
+	Move Up	Fel
+	Move Down	Le
+	Retry	Újra
+	Undock Panel Group	Panelcsoport leválasztása
+	Close Panel Group	Panelcsoport bezárása
+	Refreshed {n} media item(s) changed on disk	Frissített, a lemezen módosult médiaelemek: {n}
+	Source audio stopped responding: playing without sound	A forráshang nem válaszol: lejátszás hang nélkül
+	Source audio failed: {e}	A forráshang hibája: {e}
+	no clips selected	Nincs kijelölt klip
+	select a clip	Jelöljön ki egy klipet
+	select a clip with audio	Jelöljön ki egy hangot tartalmazó klipet
+	select clips in the Project panel	Jelöljön ki klipeket a Projekt panelen
+	select a clip in the Project panel	Jelöljön ki egy klipet a Projekt panelen
+	no clip in the Source monitor	Nincs klip a forrásmonitorban
+	no multi-camera clip at the playhead	Nincs többkamerás klip a lejátszófejnél
+	nothing selected	Nincs kijelölés
+	nothing to undo	Nincs mit visszavonni
+	nothing to redo	Nincs mit újra végrehajtani
+	clipboard is empty	A vágólap üres
+	mark an In and an Out point first	Előbb jelöljön ki kezdő- és végpontot
+	mark an In or Out point first	Előbb jelöljön ki kezdő- vagy végpontot
+	no edit points selected	Nincs kijelölt vágáspont
+	there are no guides to save	Nincs menthető segédvonal
+	the sequence is empty	A szekvencia üres
+	no active sequence	Nincs aktív szekvencia
+	no clip at the playhead	Nincs klip a lejátszófejnél
+	no matches	Nincs találat
+	there are no captions	Nincsenek feliratok
+	the sequence has no caption track	A szekvenciának nincs feliratsávja
+	select a graphic clip	Jelöljön ki egy grafikai klipet
+	no targeted tracks	Nincs célsáv
+	copy a clip first	Előbb másoljon egy klipet
+	select an offline clip	Jelöljön ki egy nem elérhető klipet
+	there are no through edits to join	Nincs összekapcsolható átmenő vágás
+	select clips in the Project panel or the Timeline	Jelöljön ki klipeket a Projekt panelen vagy az idővonalon
+	no clip under the playhead	Nincs klip a lejátszófej alatt
+	a preset needs a name	A készletnek nevet kell adni
+	the project has not been saved yet	A projekt még nincs mentve
+	the clip's media is offline	A klip médiafájlja nem érhető el
+	no tracks to delete	Nincs törölhető sáv
+	there are no render files	Nincsenek renderelt fájlok
+	select clips or edit points	Jelöljön ki klipeket vagy vágáspontokat
+	no transition could be applied to the selection	Nem sikerült átmenetet alkalmazni a kijelölésre
+	the history is empty	Az előzmények üresek
+	the frame is still loading; export it again in a moment	A képkocka még töltődik; exportálja újra egy kis idő múlva
+	save the project first: extracted audio is written next to it	Előbb mentse a projektet: a kinyert hang mellé kerül
+	cancelled	Megszakítva
+	select a clip with a media file	Jelöljön ki egy médiafájllal rendelkező klipet
+	select a nested sequence clip	Jelöljön ki egy beágyazott szekvenciaklipet
+	use Find… first	Előbb használja a Keresés… parancsot
+	Operating system	Operációs rendszer
+	GPU acceleration	GPU-gyorsítás
+	{n} hardware threads	{n} hardveres szál

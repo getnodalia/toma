@@ -3,7 +3,8 @@
 //! keyframe lane on the right. Also hosts the Color Grading panel body (same editor, grouped).
 
 use crate::own::Controls as _;
-use crate::own::Spot;
+use crate::own::Drawn as _;
+use crate::own::{Spot, Swatch};
 use egui::{Align2, Color32, Pos2, Rect, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_project::{ClipId, EffectInstance, ParamKind, ParamValue, TrackItem, TrackKind};
@@ -25,7 +26,7 @@ const ROW_H: f32 = 22.0;
 /// laid out for at least 260 points (values from 150 points in, the reset button at the end).
 const MIN_LIST_W: f32 = 260.0;
 const MIN_LANE_W: f32 = 60.0;
-/// Keyframe lane header: the time ruler (beside the Source / Sequence pills) and the clip's bar.
+/// Keyframe lane header: the time ruler (beside the clip's name) and the clip's bar.
 const RULER_H: f32 = 24.0;
 const CLIP_BAR_H: f32 = 18.0;
 /// Distance between the keyframe navigator's buttons (◀ ◆ ▶).
@@ -209,15 +210,14 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let list_w = list_w.clamp(MIN_LIST_W, max_list);
     let split = rect.min.x + list_w;
     let head = Rect::from_min_size(rect.min + vec2(8.0, 4.0), vec2(split - rect.min.x - 12.0, 24.0));
-    // Premiere: two pill tabs — "Source · clip" and "Sequence · clip" (active)
-    let pill = |ui: &mut egui::Ui, r: Rect, text: &str, active: bool| {
-        ui.painter().rect_filled(r, t.radius_sm, if active { t.pill_active_bg } else { t.field_bg });
-        let cp = ui.painter().with_clip_rect(r.shrink(2.0));
-        cp.text(pos2(r.min.x + 8.0, r.center().y), Align2::LEFT_CENTER, text, Tokens::ui(11.5), if active { t.text } else { t.text_dim });
-    };
-    let half = (head.width() - 6.0) / 2.0;
-    pill(ui, Rect::from_min_size(head.min, vec2(half, 24.0)), &tlf!("Source · {name}", name = it.name), false);
-    pill(ui, Rect::from_min_size(head.min + vec2(half + 6.0, 0.0), vec2(half, 24.0)), &format!("{} · {}", seq_name(app), it.name), true);
+    // what is edited: the clip, and the sequence it is in
+    let called = super::project_views::elided_name(ui, &it.name, Tokens::semibold(13.0), t.text, head.width());
+    let left = head.width() - called.size().x - 8.0;
+    ui.painter().galley(pos2(head.min.x, head.center().y - called.size().y / 2.0), called.clone(), t.text);
+    if left > 40.0 {
+        let within = super::project_views::elided_name(ui, &seq_name(app), Tokens::ui(12.0), t.text_dim, left);
+        ui.painter().galley(pos2(head.min.x + called.size().x + 8.0, head.center().y - within.size().y / 2.0), within, t.text_dim);
+    }
     // keyframe lane header, as Premiere's: a time ruler over the clip's stretch of the sequence,
     // which the playhead's handle rides on, and the clip's bar under it
     let lane = Rect::from_min_max(pos2(split + 4.0, rect.min.y + 4.0), pos2(rect.max.x - 6.0, rect.max.y - 26.0));
@@ -238,7 +238,7 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     // scrollbar sits at the panel's right edge (#643)
     let mut bui = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(body.min, pos2(lane.max.x, body.max.y))).id_salt("ec-body"));
     bui.set_clip_rect(Rect::from_min_max(body.min, pos2(rect.max.x, body.max.y)));
-    let scroll_out = egui::ScrollArea::vertical().id_salt("ec-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
+    let scroll_out = crate::own::Area::vertical().id_salt("ec-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
         for (clip, it, kind) in &clips {
             let clip = *clip;
             let (hr, _) = bui.allocate_exact_size(vec2(body.width(), 18.0), Sense::hover());
@@ -282,9 +282,9 @@ pub fn show(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                 let selected = app.session.state.selected_effect.as_ref().is_some_and(|s| s.clip == clip && s.index(&it.effects) == Some(idx));
                 let (r, resp) = bui.allocate_exact_size(vec2(body.width(), ROW_H), Sense::click());
                 if selected {
-                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.row_selected);
+                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.row_selected);
                 } else if resp.hovered() {
-                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), 0.0, t.hover);
+                    bui.painter().rect_filled(crate::panels::effect_controls::row_fill(r), t.radius_sm, t.hover);
                 }
                 row_line(bui, r, &lane, &t);
                 if first_added {
@@ -858,10 +858,10 @@ fn param_value_widget(
             // and writing it as `Color32` keeps the swatch, the picker and the hex field agreed.
             let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-            let sw = egui::color_picker::color_edit_button_srgba(vui, &mut srgb, egui::color_picker::Alpha::Opaque);
+            let sw = Swatch::new(id.with("swatch"), crate::i18n::t(pd.label)).show(vui, &mut srgb).response;
             app.auto.add(&format!("effectControls.{}.{}.swatch", e.effect, pkey), sw.rect, pd.label);
             if sw.changed() {
-                // `Alpha::Opaque` doesn't edit alpha, so the parameter keeps the one it had.
+                // the swatch leaves the opacity alone, so the parameter keeps the one it had
                 set = Some(json!([srgb.r() as f32 / 255.0, srgb.g() as f32 / 255.0, srgb.b() as f32 / 255.0, c[3]]));
             }
             // Eyedropper: arm it, then click a pixel in the Program monitor (Esc cancels)
@@ -1061,7 +1061,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let ph = app.session.playhead();
     let mt = it.effect_time_at(ph.clamp(it.start, it.end() - Tick(1)));
     let mut actions = Vec::new();
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(&mut bui, |ui| {
+    crate::own::Area::vertical().beside().auto_shrink([false, false]).show(&mut bui, |ui| {
         let mut groups: Vec<&str> = Vec::new();
         for p in &def.params {
             if let Some(g) = p.group
@@ -1113,7 +1113,7 @@ pub fn lumetri_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         // colour parameter, so they must not be read through egui's linear `Rgba`.
                         let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
                         let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-                        if egui::color_picker::color_edit_button_srgba(ui, &mut srgb, egui::color_picker::Alpha::Opaque).changed() {
+                        if Swatch::new(("lum", pd.id), crate::i18n::t(pd.label)).show(ui, &mut srgb).response.changed() {
                             let v = [srgb.r() as f32 / 255.0, srgb.g() as f32 / 255.0, srgb.b() as f32 / 255.0, 1.0];
                             actions.push(json!({"clip": clip.0, "effect": idx, "param": pd.id, "value": v}));
                         }
@@ -1204,7 +1204,7 @@ pub fn properties_panel(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     };
     let mut open_speed = false;
     // the sections scroll: a short panel would otherwise cut Audio and the speed button off (#1322)
-    egui::ScrollArea::vertical().id_salt("props-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
+    crate::own::Area::vertical().id_salt("props-scroll").auto_shrink([false, false]).show(&mut bui, |bui| {
         // keep the rows (and their keyframe arrows) clear of the scrollbar at the panel edge
         bui.set_max_width((bui.available_width() - 14.0).max(1.0));
         let eff_idx = |id: &str| it.effects.iter().position(|e| e.effect == id);
@@ -1437,10 +1437,10 @@ fn capsule_row(
     Capsule::new(label, value, range).reset(Some(reset)).show(ui, egui::Id::unique(id), rect, t).change.map(|c| c.value)
 }
 
-/// Where a row's highlight (hover, selection) is painted: the row less its first point, which is
-/// where the focused panel's outline runs, so the highlight doesn't cut through the outline.
+/// Where a row's highlight (hover, selection) is painted: inside the row, clear of the focused
+/// panel's outline and of the highlight of the next row.
 pub(crate) fn row_fill(r: Rect) -> Rect {
-    Rect::from_min_max(pos2(r.min.x + 1.0, r.min.y), r.max)
+    r.shrink2(vec2(3.0, 1.0))
 }
 
 /// Run the panel's actions (also the Color Grading panel's). Parameter changes made

@@ -100,7 +100,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
                 browse = r.clicked();
                 ui.add_space(4.0);
                 ui.label(egui::RichText::new(tl!("Preset")).color(t.text_dim).size(11.5));
-                egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+                crate::own::Area::vertical().max_height(220.0).show(ui, |ui| {
                     for name in &presets {
                         let r = list_row(ui, &t, preset_key(name) == preset_key(&q.quick_preset), crate::i18n::t(name), 320.0);
                         reg.add(format!("quickExport.preset.{name}"), r.rect, name.clone());
@@ -146,7 +146,7 @@ pub fn quick_export(app: &mut TomaApp, ctx: &egui::Context, anchor: egui::Pos2) 
         }
         close = true;
     }
-    if close || crate::widgets::escape_closes(ctx) || (clicked_elsewhere && !toggled) {
+    if close || crate::own::escape_closes(ctx) || (clicked_elsewhere && !toggled) {
         app.ui.export.quick_open = false;
     }
 }

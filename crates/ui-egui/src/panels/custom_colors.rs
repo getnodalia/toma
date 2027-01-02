@@ -52,7 +52,7 @@ pub fn available(app: &TomaApp) -> Vec<HexColor> {
 
 pub fn menu(app: &mut TomaApp, ui: &mut egui::Ui, params: Value, prefix: &str) {
     ui.separator();
-    egui::ScrollArea::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
+    crate::own::Area::vertical().id_salt(format!("{prefix}.customScroll")).max_height(140.0).show(ui, |ui| {
         for color in available(app) {
             let hex = color.hex();
             let response = ui
@@ -97,24 +97,22 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
     }
     let mut apply = false;
     let mut cancel = false;
-    let modal = egui::Modal::new(egui::Id::unique("custom-clip-color")).show(ctx, |ui| {
-        ui.set_width(360.0);
-        ui.heading(tl!("Add Custom Color"));
+    let left = crate::own::Dialog::new(egui::Id::unique("custom-clip-color"), tl!("Add Custom Color")).width(360.0).over().show(ctx, app.tokens, |ui| {
         color_picker::show(ui, &mut app.auto, &mut app.hooks, "labelColor", &mut draft.color);
         if !draft.error.is_empty() {
-            ui.colored_label(ui.visuals().error_fg_color, &draft.error);
+            crate::widgets::dialog_error(ui, &draft.error);
         }
-        ui.separator();
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let response = ui.add_enabled(draft.color.value().is_some(), crate::own::Button::new(tl!("Add and apply")));
-            app.auto.add_response("labelColor.apply", &response, tl!("Add and apply"));
-            apply = response.clicked();
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
             let response = ui.press(tl!("Cancel"));
             app.auto.add_response("labelColor.cancel", &response, tl!("Cancel"));
             cancel = response.clicked();
+            let response = ui.add_enabled(draft.color.value().is_some(), crate::widgets::primary_button(tl!("Add and apply"), &app.tokens));
+            app.auto.add_response("labelColor.apply", &response, tl!("Add and apply"));
+            apply = response.clicked();
         });
     });
-    if cancel || modal.should_close() {
+    if cancel || left {
         return;
     }
     if apply && let Some(color) = draft.color.value() {

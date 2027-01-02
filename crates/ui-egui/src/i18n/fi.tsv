@@ -988,7 +988,6 @@
 	Remove Media Cache Files	Poista mediavälimuistin tiedostot
 	Deleted {n} file(s), {size}.	Poistettu {n} tiedostoa, {size}.
 	Reset…	Palauta…
-	Source · {name}	Lähde · {name}
 	Reset Effect	Palauta tehoste
 	Reset Parameter	Palauta parametri
 	Save Preset…	Tallenna esiasetus…
@@ -1111,7 +1110,9 @@
 	Show All	Näytä kaikki
 	Post-Fader	Vaimentimen jälkeen
 	Remove Effect	Poista tehoste
-	Fill the slots above first	Täytä ensin yllä olevat paikat
+	Sends	Lähetykset
+	Add Effect	Lisää tehoste
+	Add Send	Lisää lähetys
 	pre 	esi
 	Pre-Fader	Ennen vaimenninta
 	Mute Send	Mykistä lähetys
@@ -3876,3 +3877,56 @@
 	Still Images	Pysäytyskuvat
 	Projects and Interchange	Projektit ja vaihtotiedostot
 	Caption	Tekstitys
+	Move Up	Ylös
+	Move Down	Alas
+	Retry	Yritä uudelleen
+	Undock Panel Group	Irrota paneeliryhmä
+	Close Panel Group	Sulje paneeliryhmä
+	Refreshed {n} media item(s) changed on disk	Päivitetyt, levyllä muuttuneet mediakohteet: {n}
+	Source audio stopped responding: playing without sound	Lähteen ääni ei vastaa: toistetaan ilman ääntä
+	Source audio failed: {e}	Lähteen ääni epäonnistui: {e}
+	no clips selected	Leikkeitä ei ole valittu
+	select a clip	Valitse leike
+	select a clip with audio	Valitse ääntä sisältävä leike
+	select clips in the Project panel	Valitse leikkeitä Projekti-paneelista
+	select a clip in the Project panel	Valitse leike Projekti-paneelista
+	no clip in the Source monitor	Lähdemonitorissa ei ole leikettä
+	no multi-camera clip at the playhead	Ei monikameraleikettä toistopään kohdalla
+	nothing selected	Mitään ei ole valittu
+	nothing to undo	Ei kumottavaa
+	nothing to redo	Ei tehtävää uudelleen
+	clipboard is empty	Leikepöytä on tyhjä
+	mark an In and an Out point first	Merkitse ensin alku- ja loppupiste
+	mark an In or Out point first	Merkitse ensin alku- tai loppupiste
+	no edit points selected	Leikkauskohtia ei ole valittu
+	there are no guides to save	Ei tallennettavia apuviivoja
+	the sequence is empty	Sekvenssi on tyhjä
+	no active sequence	Ei aktiivista sekvenssiä
+	no clip at the playhead	Ei leikettä toistopään kohdalla
+	no matches	Ei tuloksia
+	there are no captions	Tekstityksiä ei ole
+	the sequence has no caption track	Sekvenssissä ei ole tekstitysraitaa
+	select a graphic clip	Valitse grafiikkaleike
+	no targeted tracks	Ei kohderaitoja
+	copy a clip first	Kopioi ensin leike
+	select an offline clip	Valitse offline-leike
+	there are no through edits to join	Ei yhdistettäviä läpileikkauksia
+	select clips in the Project panel or the Timeline	Valitse leikkeitä Projekti-paneelista tai aikajanalta
+	no clip under the playhead	Ei leikettä toistopään alla
+	a preset needs a name	Esiasetus tarvitsee nimen
+	the project has not been saved yet	Projektia ei ole vielä tallennettu
+	the clip's media is offline	Leikkeen media on offline-tilassa
+	no tracks to delete	Ei poistettavia raitoja
+	there are no render files	Renderöintitiedostoja ei ole
+	select clips or edit points	Valitse leikkeitä tai leikkauskohtia
+	no transition could be applied to the selection	Valintaan ei voitu lisätä siirtymää
+	the history is empty	Historia on tyhjä
+	the frame is still loading; export it again in a moment	Kuvaa ladataan vielä; vie se hetken kuluttua uudelleen
+	save the project first: extracted audio is written next to it	Tallenna projekti ensin: erotettu ääni kirjoitetaan sen viereen
+	cancelled	Peruutettu
+	select a clip with a media file	Valitse leike, jolla on mediatiedosto
+	select a nested sequence clip	Valitse sisäkkäinen sekvenssileike
+	use Find… first	Käytä ensin Etsi…-toimintoa
+	Operating system	Käyttöjärjestelmä
+	GPU acceleration	GPU-kiihdytys
+	{n} hardware threads	{n} laitteistosäiettä

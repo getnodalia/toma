@@ -187,7 +187,7 @@ fn escape_takes_back_a_color_picker_drag() {
     d.ok("ui.set", json!({"focused": "Properties"}));
     d.ok("ui.menu.invoke", json!({"id": "window.maximizeFrame"}));
     d.frames(4);
-    // the picker's popup, and in it the saturation / value square under the RGB row and swatch
+    // the picker's popup, which begins with the surface of the saturation and the brightness
     // scroll the Fill color up into the window, with room under it for the picker
     for _ in 0..10 {
         if d.rect("graphics.prop.fill_color")[1] < 500.0 {

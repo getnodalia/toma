@@ -184,7 +184,7 @@ impl Ed<'_> {
         let reset = self.inst.def().and_then(|d| d.param(pid)).and_then(|p| p.default.as_f64());
         let id = ui.scope_id().with(("fx-slider", pid));
         let text = format!("{label} {unit}");
-        let shown = slider.reset(reset).text(text.trim()).show(ui, id, &mut v, &self.t);
+        let shown = slider.reset(reset).text(text.trim()).show(ui, id, &mut v, self.t);
         self.auto(format!("fxEditor.{}.param.{pid}", self.fx), shown.response.rect, label);
         if shown.held || shown.released {
             self.drafts.insert(pid.to_string(), v);
@@ -243,31 +243,24 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
         let drafts: HashMap<String, f64> = ctx.data(|d| d.get_temp(drafts_id)).unwrap_or_default();
         let fx_id = inst.effect.clone();
         let mut ed = Ed { t: app.tokens, fx: &fx_id, target: &target, inst, mt, drafts, acts: Vec::new(), autos: Vec::new() };
-        let mut open = true;
-        let mut closed = false;
-        egui::Window::new(title.clone()).title_bar(false).open(&mut { open }).id(egui::Id::unique(("fx-editor", &k))).collapsible(false).resizable(false).show(
-            ctx,
-            |ui| {
-                if crate::widgets::dialog_header(ui, &app.tokens, &title) {
-                    open = false;
+        let mut done = false;
+        let closed = crate::own::Dialog::new(egui::Id::unique(("fx-editor", &k)), &title).show(ctx, app.tokens, |ui| {
+            match ed.fx {
+                "parametric_eq" => parametric(ui, &mut ed),
+                "graphic_eq" | "graphic_eq_20" | "graphic_eq_30" => graphic(ui, &mut ed),
+                "multiband_compressor" => multiband(ui, &mut ed),
+                "dynamics_rack" => dynamics(ui, &mut ed),
+                _ => generic(ui, &mut ed),
+            }
+            ui.add_space(6.0);
+            crate::widgets::dialog_buttons(ui, |ui| {
+                let r = ui.press(tl!("Close"));
+                ed.auto(format!("fxEditor.{}.close", ed.fx), r.rect, "Close");
+                if r.clicked() {
+                    done = true;
                 }
-                match ed.fx {
-                    "parametric_eq" => parametric(ui, &mut ed),
-                    "graphic_eq" | "graphic_eq_20" | "graphic_eq_30" => graphic(ui, &mut ed),
-                    "multiband_compressor" => multiband(ui, &mut ed),
-                    "dynamics_rack" => dynamics(ui, &mut ed),
-                    _ => generic(ui, &mut ed),
-                }
-                ui.separator();
-                ui.horizontal(|ui| {
-                    let r = ui.press(tl!("Close"));
-                    ed.auto(format!("fxEditor.{}.close", ed.fx), r.rect, "Close");
-                    if r.clicked() {
-                        closed = true;
-                    }
-                });
-            },
-        );
+            });
+        });
         // drafts that were committed are dropped once the project shows them
         let committed: Vec<String> = ed
             .acts
@@ -293,7 +286,7 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) {
                 app.ui.status = e.to_string();
             }
         }
-        if !open || closed {
+        if done || closed {
             close.push(target);
         }
     }

@@ -82,44 +82,36 @@ pub fn show_failed(app: &mut crate::TomaApp, ctx: &egui::Context) {
     let Some(link) = app.ui.failed_link.clone() else { return };
     let mut close = false;
     let mut elems: Vec<(&str, egui::Rect, String)> = Vec::new();
-    egui::Window::new(tl!("Couldn't open your web browser"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("failed-link"))
-        .collapsible(false)
-        .resizable(false)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(ctx.content_rect().center())
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Couldn't open your web browser")) {
-                close = true;
+    let closed = crate::own::Dialog::new(egui::Id::unique("failed-link"), tl!("Couldn't open your web browser")).show(ctx, app.tokens, |ui| {
+        ui.set_max_width(460.0);
+        if !link.error.is_empty() {
+            ui.label(egui::RichText::new(&link.error).small());
+        }
+        ui.label(tl!("Open this address in your browser yourself:"));
+        ui.horizontal(|ui| {
+            let mut text = link.url.as_str();
+            let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut text).desired_width(340.0)), "Link address");
+            elems.push(("failedLink.url", r.rect, link.url.clone()));
+            let c = ui.press(tl!("Copy"));
+            elems.push(("failedLink.copy", c.rect, "Copy".into()));
+            if c.clicked() {
+                ui.ctx().copy_text(link.url.clone());
             }
-            ui.set_max_width(460.0);
-            if !link.error.is_empty() {
-                ui.label(egui::RichText::new(&link.error).small());
-            }
-            ui.label(tl!("Open this address in your browser yourself:"));
-            ui.horizontal(|ui| {
-                let mut text = link.url.as_str();
-                let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut text).desired_width(340.0)), "Link address");
-                elems.push(("failedLink.url", r.rect, link.url.clone()));
-                let c = ui.press(tl!("Copy"));
-                elems.push(("failedLink.copy", c.rect, "Copy".into()));
-                if c.clicked() {
-                    ui.ctx().copy_text(link.url.clone());
-                }
-            });
-            ui.add_space(6.0);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let r = ui.press(tl!("Close"));
-                elems.push(("failedLink.close", r.rect, "Close".into()));
-                close |= r.clicked();
-            });
         });
+        ui.add_space(6.0);
+        crate::widgets::dialog_buttons(ui, |ui| {
+            let r = ui.press(tl!("Close"));
+            elems.push(("failedLink.close", r.rect, "Close".into()));
+            close |= r.clicked();
+        });
+    });
+    if closed {
+        close = true;
+    }
     for (id, r, label) in elems {
         app.auto.add(id, r, &label);
     }
-    if close || ctx.input(|i| i.key_pressed(egui::Key::Escape) && !i.pointer.any_down()) {
+    if close {
         app.ui.failed_link = None;
     }
 }

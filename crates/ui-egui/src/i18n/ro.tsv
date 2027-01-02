@@ -988,7 +988,6 @@
 	Remove Media Cache Files	Elimină fișierele din memoria cache media
 	Deleted {n} file(s), {size}.	Au fost șterse {n} fișier(e), {size}.
 	Reset…	Resetează…
-	Source · {name}	Sursă · {name}
 	Reset Effect	Resetează efectul
 	Reset Parameter	Resetează parametrul
 	Save Preset…	Salvează presetarea…
@@ -1111,7 +1110,9 @@
 	Show All	Afișează tot
 	Post-Fader	După fader
 	Remove Effect	Elimină efectul
-	Fill the slots above first	Umpleți mai întâi sloturile de mai sus
+	Sends	Trimiteri
+	Add Effect	Adaugă un efect
+	Add Send	Adaugă o trimitere
 	pre 	pre
 	Pre-Fader	Înainte de fader
 	Mute Send	Dezactivează sunetul trimiterii
@@ -3876,3 +3877,56 @@
 	Still Images	Imagini statice
 	Projects and Interchange	Proiecte și fișiere de schimb
 	Caption	Subtitrare
+	Move Up	Sus
+	Move Down	Jos
+	Retry	Reîncearcă
+	Undock Panel Group	Detașează grupul de panouri
+	Close Panel Group	Închide grupul de panouri
+	Refreshed {n} media item(s) changed on disk	Elemente media reîmprospătate, modificate pe disc: {n}
+	Source audio stopped responding: playing without sound	Sunetul sursei nu mai răspunde: redare fără sunet
+	Source audio failed: {e}	Eroare la sunetul sursei: {e}
+	no clips selected	Niciun clip selectat
+	select a clip	Selectează un clip
+	select a clip with audio	Selectează un clip cu sunet
+	select clips in the Project panel	Selectează clipuri în panoul Proiect
+	select a clip in the Project panel	Selectează un clip în panoul Proiect
+	no clip in the Source monitor	Niciun clip în monitorul sursă
+	no multi-camera clip at the playhead	Niciun clip multicameră la capul de redare
+	nothing selected	Nimic selectat
+	nothing to undo	Nimic de anulat
+	nothing to redo	Nimic de refăcut
+	clipboard is empty	Clipboardul este gol
+	mark an In and an Out point first	Marchează întâi un punct de intrare și unul de ieșire
+	mark an In or Out point first	Marchează întâi un punct de intrare sau de ieșire
+	no edit points selected	Niciun punct de editare selectat
+	there are no guides to save	Niciun ghidaj de salvat
+	the sequence is empty	Secvența este goală
+	no active sequence	Nicio secvență activă
+	no clip at the playhead	Niciun clip la capul de redare
+	no matches	Niciun rezultat
+	there are no captions	Nu există subtitrări
+	the sequence has no caption track	Secvența nu are pistă de subtitrări
+	select a graphic clip	Selectează un clip grafic
+	no targeted tracks	Nicio pistă țintă
+	copy a clip first	Copiază întâi un clip
+	select an offline clip	Selectează un clip offline
+	there are no through edits to join	Nicio editare continuă de unit
+	select clips in the Project panel or the Timeline	Selectează clipuri în panoul Proiect sau în cronologie
+	no clip under the playhead	Niciun clip sub capul de redare
+	a preset needs a name	Presetarea are nevoie de un nume
+	the project has not been saved yet	Proiectul nu a fost încă salvat
+	the clip's media is offline	Fișierul media al clipului este offline
+	no tracks to delete	Nicio pistă de șters
+	there are no render files	Nu există fișiere de randare
+	select clips or edit points	Selectează clipuri sau puncte de editare
+	no transition could be applied to the selection	Nu s-a putut aplica nicio tranziție selecției
+	the history is empty	Istoricul este gol
+	the frame is still loading; export it again in a moment	Cadrul încă se încarcă; exportă-l din nou peste o clipă
+	save the project first: extracted audio is written next to it	Salvează întâi proiectul: sunetul extras se scrie lângă el
+	cancelled	Anulat
+	select a clip with a media file	Selectează un clip cu fișier media
+	select a nested sequence clip	Selectează un clip de secvență imbricată
+	use Find… first	Folosește întâi „Găsire…”
+	Operating system	Sistem de operare
+	GPU acceleration	Accelerare GPU
+	{n} hardware threads	{n} fire de execuție hardware

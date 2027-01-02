@@ -14,7 +14,7 @@ impl TomaApp {
             match r {
                 Ok(r) => {
                     if let Some(n) = r["refreshed"].as_array().map(Vec::len).filter(|n| *n > 0) {
-                        self.status(format!("Refreshed {n} media item(s) changed on disk"));
+                        self.status(tlf!("Refreshed {n} media item(s) changed on disk", n));
                     }
                 }
                 Err(e) => self.status(e.to_string()),
@@ -57,6 +57,7 @@ impl TomaApp {
     /// Top-level UI pass: set the language, honor the injected panic test hook, lay out header, body and status bar, and dispatch the active mode.
     pub(super) fn frame(&mut self, ui: &mut egui::Ui) {
         i18n::set_current(self.ui.language);
+        crate::own::dress(ui.ctx(), &self.tokens);
         if std::mem::take(&mut self.panic_next_frame) {
             crash::injected_fault("injected UI fault");
         }
@@ -103,38 +104,74 @@ impl TomaApp {
         panels::dialogs::show(self, &ctx);
         panels::file_dialogs::show_overwrite(self, &ctx);
         updates_ui::show(self, &ctx);
-        // Without its bar, a message or a running job still shows: a pill over the bottom edge.
+        // Without its bar, a message or a running job still shows, in a pill.
         let toast = !self.ui.show_status_bar && (!self.ui.status.is_empty() || self.control_notice.is_some() || self.running_job().is_some());
         if !self.ui.show_status_bar && !toast {
             return;
         }
-        // Status / hint bar
-        let sb = if toast {
-            let w = 640.0_f32.min(full.width() - 32.0);
-            egui::Rect::from_center_size(egui::pos2(full.center().x, full.max.y - 30.0), egui::vec2(w, 32.0))
-        } else {
-            egui::Rect::from_min_max(egui::pos2(full.min.x, full.max.y - status_h), full.max)
-        };
-        let toast_painter;
-        let mut floating;
-        let ui = if toast {
-            let layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("status-toast"));
-            floating = ui.new_child(egui::UiBuilder::new().max_rect(sb).layer_id(layer));
-            toast_painter = floating.painter();
-            toast_painter.rect_filled(sb, 16.0, t.pill_active_bg);
-            &mut floating
-        } else {
-            ui.painter().rect_filled(sb, 0.0, t.app_bg);
-            ui
-        };
-        let now = ui.input(|i| i.time);
+        self.age_status(ui.ctx());
+        if toast {
+            return self.status_pill(ui, full, header);
+        }
+        let sb = egui::Rect::from_min_max(egui::pos2(full.min.x, full.max.y - status_h), full.max);
+        ui.painter().rect_filled(sb, 0.0, t.app_bg);
+        let hint = if self.ui.status.is_empty() { self.hint_text() } else { crate::i18n::said(&self.ui.status) };
+        // the bar goes under the text and the job's controls, so they get their own clicks
+        if ui.interact(sb, egui::Id::unique("status-bar"), egui::Sense::click()).clicked() {
+            self.ui.status.clear();
+        }
+        let right = self.job_status(ui, sb, &t).unwrap_or_else(|| self.sequence_status(ui, sb, &t));
+        let text = egui::Rect::from_min_max(egui::pos2(sb.min.x + 14.0, sb.min.y), egui::pos2((right - 10.0).max(sb.min.x + 14.0), sb.max.y));
+        self.status_text(ui, text, &hint, t.text_dim);
+    }
+
+    /// The message or the running job over the middle of the top, as wide as what it says: under
+    /// the header, where only the titles of the panels are, or on it while a dialog is open, over
+    /// the dialog's own title row. It never covers the playback controls or a dialog's buttons.
+    fn status_pill(&mut self, ui: &mut egui::Ui, full: egui::Rect, header: egui::Rect) {
+        const HEIGHT: f32 = 30.0;
+        let t = self.tokens;
+        let said = crate::i18n::said(&self.ui.status);
+        let width = |said: &str| ui.painter().layout_no_wrap(said.to_owned(), Tokens::ui(12.0), t.text).size().x;
+        let words = if said.is_empty() { 0.0 } else { width(&said).ceil() + 2.0 };
+        // a job's bar, its button and its text, which keeps the room of its longest
+        let job = self.running_job().map_or(0.0, |_| 152.0 + self.job_text.as_ref().map_or(150.0, |j| j.width));
+        let between = if words > 0.0 && job > 0.0 { 14.0 } else { 0.0 };
+        let w = (28.0 + words + between + job).min(640.0).min(full.width() - 32.0);
+        let middle = if crate::own::dialog_open(ui.ctx()) { full.min.y + 22.0 } else { header.max.y + 17.0 };
+        let sb = egui::Rect::from_center_size(egui::pos2(full.center().x, middle), egui::vec2(w, HEIGHT));
+        let layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("status-toast"));
+        let mut floating = ui.new_child(egui::UiBuilder::new().max_rect(sb).layer_id(layer));
+        let ui = &mut floating;
+        ui.painter().rect_filled(sb, HEIGHT / 2.0, t.pill_active_bg);
+        if ui.interact(sb, egui::Id::unique("status-bar"), egui::Sense::click()).clicked() {
+            self.ui.status.clear();
+        }
+        let right = self.job_status(ui, sb.shrink2(egui::vec2(6.0, 0.0)), &t).map_or(sb.max.x - 12.0, |x| x - 10.0);
+        if !said.is_empty() {
+            let text = egui::Rect::from_min_max(egui::pos2(sb.min.x + 14.0, sb.min.y), egui::pos2(right.max(sb.min.x + 14.0), sb.max.y));
+            self.status_text(ui, text, &said, t.text);
+        }
+    }
+
+    /// The status as a label, not painted text, so a path or an error can be selected and copied
+    /// (#2295); too long a message ends in "…" and shows in full on hover.
+    fn status_text(&mut self, ui: &mut egui::Ui, rect: egui::Rect, said: &str, ink: egui::Color32) {
+        let mut row = ui.new_child(egui::UiBuilder::new().max_rect(rect).id_salt("status-text").layout(egui::Layout::left_to_right(egui::Align::Center)));
+        let shown = row.add(egui::Label::new(egui::RichText::new(said).font(Tokens::ui(12.0)).color(ink)).selectable(true).truncate());
+        self.auto.add("status.text", shown.rect, said);
+    }
+
+    /// Lets a message go after a while, and brings back the notice that has to stay.
+    fn age_status(&mut self, ctx: &egui::Context) {
+        let now = ctx.input(|i| i.time);
         if self.ui.status != self.status_seen.0 {
             self.status_seen = (self.ui.status.clone(), now);
         } else if !self.ui.status.is_empty() {
             if now - self.status_seen.1 > 8.0 {
                 self.ui.status.clear();
             } else {
-                ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+                ctx.request_repaint_after(std::time::Duration::from_secs(1));
             }
         }
         // The control server's startup notice (#3436): a session that asked for `--control` must
@@ -151,19 +188,6 @@ impl TomaApp {
                 }
             }
         }
-        let hint = if !self.ui.status.is_empty() { self.ui.status.clone() } else { self.hint_text() };
-        // the bar goes under the text and the job's controls, so they get their own clicks
-        let resp = ui.interact(sb, egui::Id::unique("status-bar"), egui::Sense::click());
-        if resp.clicked() {
-            self.ui.status.clear();
-        }
-        let right = self.job_status(ui, sb, &t).unwrap_or_else(|| self.sequence_status(ui, sb, &t));
-        // A label, not painted text, so a path or an error can be selected and copied (#2295);
-        // too long a message ends in "…" before the job's progress and shows in full on hover.
-        let text = egui::Rect::from_min_max(egui::pos2(sb.min.x + 14.0, sb.min.y), egui::pos2((right - 10.0).max(sb.min.x + 14.0), sb.max.y));
-        let mut row = ui.new_child(egui::UiBuilder::new().max_rect(text).id_salt("status-text").layout(egui::Layout::left_to_right(egui::Align::Center)));
-        let shown = row.add(egui::Label::new(egui::RichText::new(&hint).font(Tokens::ui(11.5)).color(t.text_dim)).selectable(true).truncate());
-        self.auto.add("status.text", shown.rect, &hint);
     }
 
     /// The running job (export / render previews), if any; plays the rendered range when a preview
@@ -287,38 +311,26 @@ impl TomaApp {
     pub(super) fn error_window(&mut self, ctx: &egui::Context) {
         let Some(msg) = self.ui_error.clone() else { return };
         let mut close = false;
-        egui::Window::new(tl!("Toma hit an error"))
-            // NDL: its own header (the title and the round close button) instead of egui's title bar.
-            .title_bar(false)
-            .id(egui::Id::unique("Toma hit an error"))
-            .collapsible(false)
-            .resizable(false)
-            .pivot(egui::Align2::CENTER_CENTER)
-            .default_pos(crate::widgets::dialog_center(ctx))
-            .show(ctx, |ui| {
-                if crate::widgets::dialog_header(ui, &self.tokens, &*tl!("Toma hit an error")) {
-                    close = true;
+        let closed = crate::own::Dialog::new(egui::Id::unique("Toma hit an error"), tl!("Toma hit an error")).width(460.0).show(ctx, self.tokens, |ui| {
+            ui.label(tl!("Something went wrong while drawing the window. Your project is still open; save it to be safe."));
+            ui.add_space(6.0);
+            ui.label(egui::RichText::new(&msg).monospace().small());
+            if let Some(p) = crash::log_path() {
+                ui.label(egui::RichText::new(tlf!("Details: {path}", path = p.display())).small());
+            }
+            ui.add_space(8.0);
+            crate::widgets::dialog_buttons(ui, |ui| {
+                let d = ui.press(tl!("Continue"));
+                self.auto.add("error.dismiss", d.rect, "Continue");
+                close |= d.clicked();
+                let s = ui.add(crate::widgets::primary_button(tl!("Save Project"), &self.tokens));
+                self.auto.add("error.save", s.rect, "Save Project");
+                if s.clicked() {
+                    let _ = crate::menus::invoke(self, ctx, "file.save", serde_json::json!({}));
                 }
-                ui.set_max_width(460.0);
-                ui.label(tl!("Something went wrong while drawing the window. Your project is still open; save it to be safe."));
-                ui.add_space(6.0);
-                ui.label(egui::RichText::new(&msg).monospace().small());
-                if let Some(p) = crash::log_path() {
-                    ui.label(egui::RichText::new(tlf!("Details: {path}", path = p.display())).small());
-                }
-                ui.add_space(8.0);
-                ui.horizontal(|ui| {
-                    let s = ui.press(tl!("Save Project"));
-                    self.auto.add("error.save", s.rect, "Save Project");
-                    if s.clicked() {
-                        let _ = crate::menus::invoke(self, ctx, "file.save", serde_json::json!({}));
-                    }
-                    let d = ui.press(tl!("Continue"));
-                    self.auto.add("error.dismiss", d.rect, "Continue");
-                    close |= d.clicked();
-                });
             });
-        if close {
+        });
+        if close || closed {
             self.ui_error = None;
         }
     }

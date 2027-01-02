@@ -18,8 +18,7 @@
 //! The UI state (`UiState::gfx_templates`) is serde, so agents can read and set it.
 
 use crate::own::Controls as _;
-use crate::own::Slider;
-use crate::widgets::CenteredDialog as _;
+use crate::own::{Slider, Swatch};
 use std::sync::Arc;
 
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
@@ -86,6 +85,9 @@ type Elems = Vec<(String, Rect, String)>;
 
 #[derive(Clone)]
 struct Lib(Arc<(f64, Vec<LibraryEntry>)>);
+
+/// The corners of a template's card.
+const CARD_RADIUS: f32 = 10.0;
 
 fn lib_id() -> egui::Id {
     egui::Id::unique("gfx-template-library")
@@ -215,7 +217,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
     let card = vec2(card_w, thumb_h + 5.0 + 38.0);
     let mut new_sel: Option<String> = None;
     let mut apply: Option<String> = None;
-    egui::ScrollArea::vertical().id_salt("gfx-browse-scroll").max_height((rect.max.y - b.cursor().min.y - 40.0).max(60.0)).auto_shrink([false, false]).show(
+    crate::own::Area::vertical().id_salt("gfx-browse-scroll").max_height((rect.max.y - b.cursor().min.y - 40.0).max(60.0)).auto_shrink([false, false]).show(
         &mut b,
         |ui| {
             if shown.is_empty() {
@@ -228,7 +230,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let on = selected.as_deref() == Some(e.template.id.as_str());
                         ui.painter().rect_filled(
                             r,
-                            4.0,
+                            CARD_RADIUS,
                             if on {
                                 t.row_selected
                             } else if resp.hovered() {
@@ -239,7 +241,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         );
                         let ir = Rect::from_min_size(r.min + vec2(5.0, 5.0), vec2(card.x - 10.0, thumb_h));
                         // dark checker-free backdrop so white titles read
-                        ui.painter().rect_filled(ir, 2.0, Color32::from_rgb(0x2a, 0x30, 0x3a));
+                        ui.painter().rect_filled(ir, CARD_RADIUS - 4.0, Color32::from_rgb(0x2a, 0x30, 0x3a));
                         let tex = thumb_texture(ui.ctx(), e);
                         let sz = tex.size_vec2();
                         let k = (ir.width() / sz.x).min(ir.height() / sz.y);
@@ -255,7 +257,7 @@ fn browse(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect) {
                         let sub = if e.path.is_some() { tlf!("{category} · My Template", category) } else { category.to_string() };
                         line(sub, Tokens::ui(10.0), t.text_faint, ir.max.y + 21.0);
                         if on {
-                            ui.painter().rect_stroke(r, 4.0, Stroke::new(1.5, t.accent), StrokeKind::Inside);
+                            ui.painter().rect_stroke(r, CARD_RADIUS, Stroke::new(1.5, t.accent), StrokeKind::Inside);
                         }
                         elems.push((format!("gfxTemplates.item.{}", e.template.id), r, e.template.name.clone()));
                         let (name, about) = (crate::i18n::t(&e.template.name), crate::i18n::t(&e.template.description));
@@ -411,7 +413,7 @@ pub fn template_controls(
                 let col = pv.and_then(|v| v.as_color()).unwrap_or([1.0; 4]);
                 let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
                 let mut c32 = Color32::from_rgb(q(col[0]), q(col[1]), q(col[2]));
-                let r = egui::color_picker::color_edit_button_srgba(&mut vui, &mut c32, egui::color_picker::Alpha::Opaque);
+                let r = Swatch::new(("template-color", &c.id), &c.name).show(&mut vui, &mut c32).response;
                 autos.push((id, r.rect, c.name.clone()));
                 if r.changed() {
                     let [a, b2, cc, _] = c32.to_srgba_unmultiplied();
@@ -422,7 +424,7 @@ pub fn template_controls(
                 let mut v = pv.and_then(|v| v.as_f64()).unwrap_or(0.0);
                 let (lo, hi) = (c.min.unwrap_or(0.0), c.max.unwrap_or(100.0));
                 let decimals = if hi - lo > 10.0 { 1 } else { 2 };
-                let r = Slider::new(&c.name, (lo, hi), decimals).show(&mut vui, egui::Id::unique(("template-slider", clip.0, &c.id)), &mut v, &t);
+                let r = Slider::new(&c.name, (lo, hi), decimals).show(&mut vui, egui::Id::unique(("template-slider", clip.0, &c.id)), &mut v, t);
                 autos.push((id, r.response.rect, c.name.clone()));
                 if r.change.is_some() {
                     set(json!(v), actions);
@@ -659,18 +661,10 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     let Some(mut d) = app.ui.gfx_templates.export.clone() else { return };
     let mut elems: Elems = Vec::new();
     let mut action: Option<bool> = None;
-    egui::Window::new(tl!("Export As Motion Graphics Template"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Export As Motion Graphics Template"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(420.0)
-        .centered(ctx)
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Export As Motion Graphics Template")) {
-                action = Some(false);
-            }
+    let closed = crate::own::Dialog::new(egui::Id::unique("Export As Motion Graphics Template"), tl!("Export As Motion Graphics Template")).width(420.0).show(
+        ctx,
+        app.tokens,
+        |ui| {
             egui::Grid::new("gfx-export-grid").num_columns(2).show(ui, |ui| {
                 ui.label(tl!("Name:"));
                 let r = crate::widgets::accessible_name(ui.add(crate::widgets::text_line(&mut d.name).desired_width(260.0)), "Name");
@@ -685,9 +679,9 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 elems.push(("exportTemplate.description".into(), r.rect, "Description".into()));
                 ui.end_row();
             });
-            ui.separator();
+            ui.add_space(6.0);
             ui.label(tl!("Editable properties:"));
-            egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+            crate::own::Area::vertical().max_height(220.0).show(ui, |ui| {
                 for (n, c) in d.controls.iter_mut().enumerate() {
                     ui.horizontal(|ui| {
                         let r = ui.check(&mut c.on, "");
@@ -702,13 +696,14 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
             });
             ui.label(egui::RichText::new(tl!("Saved as a Toma graphics template (.fcgt) in your templates folder.")).weak().size(11.0));
             if !d.error.is_empty() {
-                ui.colored_label(Color32::from_rgb(0xff, 0x80, 0x80), &d.error);
+                crate::widgets::dialog_error(ui, &d.error);
             }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let ok = ui.add(crate::widgets::primary_button(tl!("Export"), &app.tokens));
-                elems.push(("exportTemplate.ok".into(), ok.rect, "Export".into()));
+            ui.add_space(6.0);
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let cancel = ui.press(tl!("Cancel"));
                 elems.push(("exportTemplate.cancel".into(), cancel.rect, "Cancel".into()));
+                let ok = ui.add(crate::widgets::primary_button(tl!("Export"), &app.tokens));
+                elems.push(("exportTemplate.ok".into(), ok.rect, "Export".into()));
                 if ok.clicked() {
                     action = Some(true);
                 }
@@ -716,7 +711,11 @@ fn export_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                     action = Some(false);
                 }
             });
-        });
+        },
+    );
+    if closed {
+        action = Some(false);
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }
@@ -746,20 +745,10 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
     let used = toma_engine::graphic_templates::fonts_used(&app.session);
     let mut elems: Elems = Vec::new();
     let mut action: Option<bool> = None;
-    egui::Window::new(tl!("Replace Fonts in Projects"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .id(egui::Id::unique("Replace Fonts in Projects"))
-        .collapsible(false)
-        .resizable(false)
-        .default_width(440.0)
-        .centered(ctx)
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Replace Fonts in Projects")) {
-                action = Some(false);
-            }
+    let closed =
+        crate::own::Dialog::new(egui::Id::unique("Replace Fonts in Projects"), tl!("Replace Fonts in Projects")).width(440.0).show(ctx, app.tokens, |ui| {
             ui.label(tl!("Fonts used in the project:"));
-            egui::Grid::new("gfx-fonts-used").striped(true).num_columns(3).show(ui, |ui| {
+            egui::Grid::new("gfx-fonts-used").num_columns(3).show(ui, |ui| {
                 for (f, st, n) in &used {
                     let missing = toma_text::resolve(f, st).missing;
                     ui.label(if missing {
@@ -772,7 +761,7 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                     ui.end_row();
                 }
             });
-            ui.separator();
+            ui.add_space(6.0);
             let mut fams: Vec<String> = used.iter().map(|u| u.0.clone()).collect();
             fams.dedup();
             ui.horizontal(|ui| {
@@ -792,13 +781,14 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 elems.push(("replaceFonts.to".into(), r.response.rect, "With".into()));
             });
             if !d.error.is_empty() {
-                ui.colored_label(Color32::from_rgb(0xff, 0x80, 0x80), &d.error);
+                crate::widgets::dialog_error(ui, &d.error);
             }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let ok = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("replaceFonts.ok".into(), ok.rect, "OK".into()));
+            ui.add_space(6.0);
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let cancel = ui.press(tl!("Cancel"));
                 elems.push(("replaceFonts.cancel".into(), cancel.rect, "Cancel".into()));
+                let ok = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+                elems.push(("replaceFonts.ok".into(), ok.rect, "OK".into()));
                 if ok.clicked() {
                     action = Some(true);
                 }
@@ -807,6 +797,9 @@ fn replace_dialog(app: &mut TomaApp, ctx: &egui::Context) {
                 }
             });
         });
+    if closed {
+        action = Some(false);
+    }
     for (id, r, l) in elems {
         app.auto.add(&id, r, &l);
     }

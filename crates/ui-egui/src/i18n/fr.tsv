@@ -993,7 +993,6 @@
 	Remove Media Cache Files	Supprimer les fichiers du cache des médias
 	Deleted {n} file(s), {size}.	{n} fichier(s) supprimé(s), {size}.
 	Reset…	Réinitialiser…
-	Source · {name}	Source · {name}
 	Reset Effect	Réinitialiser l'effet
 	Reset Parameter	Réinitialiser le paramètre
 	Save Preset…	Enregistrer le préréglage…
@@ -1116,7 +1115,9 @@
 	Show All	Tout afficher
 	Post-Fader	Post-fader
 	Remove Effect	Retirer l'effet
-	Fill the slots above first	Remplissez d'abord les emplacements ci-dessus
+	Sends	Envois
+	Add Effect	Ajouter un effet
+	Add Send	Ajouter un envoi
 	pre 	pré 
 	Pre-Fader	Pré-fader
 	Mute Send	Couper le son de l'envoi
@@ -3912,3 +3913,56 @@
 	Still Images	Images fixes
 	Projects and Interchange	Projets et fichiers d'échange
 	Caption	Sous-titre
+	Move Up	Monter
+	Move Down	Descendre
+	Retry	Réessayer
+	Undock Panel Group	Détacher le groupe de panneaux
+	Close Panel Group	Fermer le groupe de panneaux
+	Refreshed {n} media item(s) changed on disk	Éléments multimédias actualisés après modification sur le disque : {n}
+	Source audio stopped responding: playing without sound	L’audio source ne répond plus : lecture sans son
+	Source audio failed: {e}	Échec de l’audio source : {e}
+	no clips selected	Aucun clip sélectionné
+	select a clip	Sélectionnez un clip
+	select a clip with audio	Sélectionnez un clip avec audio
+	select clips in the Project panel	Sélectionnez des clips dans le panneau Projet
+	select a clip in the Project panel	Sélectionnez un clip dans le panneau Projet
+	no clip in the Source monitor	Aucun clip dans le moniteur source
+	no multi-camera clip at the playhead	Aucun clip multicaméra à la tête de lecture
+	nothing selected	Rien n'est sélectionné
+	nothing to undo	Rien à annuler
+	nothing to redo	Rien à rétablir
+	clipboard is empty	Le presse-papiers est vide
+	mark an In and an Out point first	Marquez d'abord un point d'entrée et un point de sortie
+	mark an In or Out point first	Marquez d'abord un point d'entrée ou de sortie
+	no edit points selected	Aucun point de montage sélectionné
+	there are no guides to save	Aucun repère à enregistrer
+	the sequence is empty	La séquence est vide
+	no active sequence	Aucune séquence active
+	no clip at the playhead	Aucun clip à la tête de lecture
+	no matches	Aucun résultat
+	there are no captions	Aucun sous-titre
+	the sequence has no caption track	La séquence n'a pas de piste de sous-titres
+	select a graphic clip	Sélectionnez un clip graphique
+	no targeted tracks	Aucune piste ciblée
+	copy a clip first	Copiez d'abord un clip
+	select an offline clip	Sélectionnez un clip hors ligne
+	there are no through edits to join	Aucun point de montage traversant à joindre
+	select clips in the Project panel or the Timeline	Sélectionnez des clips dans le panneau Projet ou la timeline
+	no clip under the playhead	Aucun clip sous la tête de lecture
+	a preset needs a name	Le préréglage a besoin d'un nom
+	the project has not been saved yet	Le projet n'a pas encore été enregistré
+	the clip's media is offline	Le média du clip est hors ligne
+	no tracks to delete	Aucune piste à supprimer
+	there are no render files	Aucun fichier de rendu
+	select clips or edit points	Sélectionnez des clips ou des points de montage
+	no transition could be applied to the selection	Aucune transition n'a pu être appliquée à la sélection
+	the history is empty	L'historique est vide
+	the frame is still loading; export it again in a moment	L'image est encore en cours de chargement ; exportez-la à nouveau dans un instant
+	save the project first: extracted audio is written next to it	Enregistrez d'abord le projet : l'audio extrait est écrit à côté
+	cancelled	Annulé
+	select a clip with a media file	Sélectionnez un clip avec un fichier multimédia
+	select a nested sequence clip	Sélectionnez un clip de séquence imbriquée
+	use Find… first	Utilisez d'abord « Rechercher… »
+	Operating system	Système d'exploitation
+	GPU acceleration	Accélération GPU
+	{n} hardware threads	{n} threads matériels

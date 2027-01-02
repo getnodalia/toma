@@ -163,6 +163,8 @@ fn choice_and_stroke_width_accessible_names_follow_language() {
     d.ok("ui.set", json!({"workspace": "Captions and Graphics"}));
     let clip = d.exec("graphics.newShape", json!({"shape": "rectangle", "position": [800, 500], "size": [500, 300]}))["clip"].as_u64().unwrap();
     d.exec("graphics.selectLayer", json!({"clip": clip, "layers": [0]}));
+    // a stroke shows its type and width while it is on
+    d.exec("graphics.set", json!({"clip": clip, "layer": 0, "props": {"stroke": true, "stroke2": true}}));
     d.frames(4);
 
     assert_eq!(d.harness.get_by_role_and_label(Role::ComboBox, "Shape").value().as_deref(), Some("Rectangle"));
@@ -192,7 +194,7 @@ fn choice_and_stroke_width_accessible_names_follow_language() {
     // Each stroke width opens its editor under the complete translated catalog entry, not an
     // English " width" suffix appended to a translated label.
     for _ in 0..20 {
-        if d.rect("graphics.prop.stroke_width")[1] < 900.0 {
+        if d.rect("graphics.prop.stroke2_width")[1] < 900.0 {
             break;
         }
         d.ok("ui.scroll", json!({"id": "graphics.prop.shape", "dy": -200.0}));
@@ -292,27 +294,28 @@ fn shadow_color_drag_is_one_undo_step() {
     d.exec("graphics.selectLayer", json!({"clip": clip, "layers": [0]}));
     d.frames(4);
     let color = |d: &mut Driver| text_param(d, clip, "shadow_color").and_then(|v| v.as_color());
-    // scroll the properties panel so the shadow row is visible, then open the picker
-    d.ok("ui.scroll", json!({"x": 1400.0, "y": 500.0, "dx": 0.0, "dy": -400.0}));
-    d.frames(3);
-    let sw = d.rect("graphics.prop.shadow_color");
-    d.ok("ui.click", json!({"x": sw[0] + sw[2] / 2.0, "y": sw[1] + sw[3] / 2.0}));
-    d.frames(3);
-    // the popup flips above the swatch (it does not fit below); find a point in its 2D picker
-    let undo0 = d.exec("history.list", json!({}))["undo"].as_array().unwrap().len();
-    let mut hit = None;
-    for (dx, dy) in [(30.0, 30.0), (150.0, 30.0), (30.0, 150.0), (150.0, 150.0)] {
-        let (px, py) = (sw[0] + dx, sw[1] - dy);
-        let before = color(&mut d);
-        d.ok("ui.drag", json!({"from": {"x": px, "y": py}, "to": {"x": px + 60.0, "y": py + 40.0}, "steps": 4}));
-        d.frames(3);
-        let after = color(&mut d);
-        if after != before {
-            hit = Some((before, after));
+    // scroll the properties panel until the whole shadow row is in the window, then open the picker
+    let bottom = f64::from(d.harness.ctx.content_rect().max.y) - 4.0;
+    for _ in 0..20 {
+        let row = d.rect("graphics.prop.shadow_color");
+        if row[1] + row[3] < bottom {
             break;
         }
+        d.ok("ui.scroll", json!({"x": 1400.0, "y": 500.0, "dx": 0.0, "dy": -100.0}));
+        d.frames(3);
     }
-    let (before, after) = hit.expect("no drag point hit the color picker");
+    let sw = d.rect("graphics.prop.shadow_color");
+    assert!(sw[1] + sw[3] < bottom, "the shadow row can be scrolled into the window: {sw:?}");
+    d.ok("ui.click", json!({"x": sw[0] + sw[2] / 2.0, "y": sw[1] + sw[3] / 2.0}));
+    d.frames(3);
+    // the 2D picker is above the number of the colour, wherever the popup found room
+    let number = d.harness.get_by_role_and_label(Role::TextInput, "Hex color").rect();
+    let undo0 = d.exec("history.list", json!({}))["undo"].as_array().unwrap().len();
+    let (x, y) = (number.min.x + 40.0, number.min.y - 110.0);
+    let before = color(&mut d);
+    d.ok("ui.drag", json!({"from": {"x": x, "y": y}, "to": {"x": x + 60.0, "y": y + 20.0}, "steps": 4}));
+    d.frames(3);
+    let after = color(&mut d);
     assert_ne!(after, before, "the drag changed the shadow color");
     let undo1 = d.exec("history.list", json!({}))["undo"].as_array().unwrap().len();
     assert_eq!(undo1, undo0 + 1, "a color drag is one undo step");
@@ -350,8 +353,10 @@ fn stroke_colour_pickers_edit_only_the_type_tool_selection() {
         let undo0 = d.exec("history.list", json!({}))["undo"].as_array().unwrap().len();
         d.ok("ui.click", json!({"id": format!("graphics.prop.{id}")}));
         d.frames(3);
-        let red = d.harness.get_by_role_and_label(Role::SpinButton, "R").rect().center();
-        d.ok("ui.drag", json!({"from": {"x": red.x, "y": red.y}, "to": {"x": red.x + 120.0, "y": red.y}, "steps": 4}));
+        // a drag in the surface, which is above the number of the colour
+        let number = d.harness.get_by_role_and_label(Role::TextInput, "Hex color").rect();
+        let (x, y) = (number.min.x + 40.0, number.min.y - 110.0);
+        d.ok("ui.drag", json!({"from": {"x": x, "y": y}, "to": {"x": x + 60.0, "y": y + 20.0}, "steps": 4}));
         d.frames(3);
         let after = styles(&mut d);
         assert_ne!(after[0][key], before[0][key], "the {id} picker edits the selected characters");

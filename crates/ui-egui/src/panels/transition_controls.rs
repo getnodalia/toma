@@ -29,7 +29,7 @@
 //! `.timeline.playhead`; `effectControls.divider`;
 //! the dialog's `transitionDuration.value`, `.ok`, `.cancel`.
 
-use crate::own::Controls as _;
+use crate::own::{ColorChange, Controls as _, Swatch};
 use egui::{Align2, Pos2, Rect, RichText, Sense, Stroke, pos2, vec2};
 use serde_json::{Value, json};
 use toma_edit::Edge;
@@ -81,7 +81,7 @@ fn duration_field(ui: &mut egui::Ui, frames: &mut i64, max: i64, rate: FrameRate
     let parse = move |s: &str, was: f64| match s.trim().parse::<i64>() {
         Ok(n) => Some(n as f64),
         // timecode first: `1.00` is a second there, not one
-        Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| crate::calc::eval(s, was)),
+        Err(_) => toma_time::parse_timecode(s, rate, drop_frame, 0).ok().map(|n| n as f64).or_else(|| nodui_controls::sum::read(s, was)),
     };
     ui.add(crate::own::Number::new(frames).range(1..=max.max(1)).speed(0.25).reads(move |v| timecode(v, rate, drop_frame), parse))
 }
@@ -120,7 +120,7 @@ pub fn effect_controls(app: &mut TomaApp, ui: &mut egui::Ui, rect: Rect, id: Tra
         let y = ui.cursor().top() - 4.0;
         ui.painter().line_segment([pos2(list.min.x, y), pos2(list.max.x, y)], Stroke::new(1.0, t.separator));
     };
-    egui::ScrollArea::vertical().id_salt(("tr-ec-scroll", id.0)).auto_shrink([false, false]).show(&mut child, |ui| {
+    crate::own::Area::vertical().beside().id_salt(("tr-ec-scroll", id.0)).auto_shrink([false, false]).show(&mut child, |ui| {
         egui::Grid::new(("tr-ec-grid", id.0)).num_columns(2).spacing([14.0, 8.0]).show(ui, |ui| {
             ui.label(tl!("Duration"));
             let mut frames = rate.frame_at(x.duration).max(1);
@@ -525,11 +525,11 @@ fn param_widget(ui: &mut egui::Ui, elems: &mut Elems, pid: &str, label: &str, ki
             // (`render/src/transitions`), so it must not be read through egui's linear colours
             let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
             let mut srgb = egui::Color32::from_rgb(q(c[0]), q(c[1]), q(c[2]));
-            let r = egui::color_picker::color_edit_button_srgba(ui, &mut srgb, egui::color_picker::Alpha::Opaque);
-            elems.push((eid, r.rect, format!("{c:?}")));
+            let picked = Swatch::new(pid, label).show(ui, &mut srgb);
+            elems.push((eid, picked.response.rect, format!("{c:?}")));
             let alpha = c[3];
-            r.changed().then(|| {
-                let mut v = drag(&r);
+            picked.response.changed().then(|| {
+                let mut v = json!({"merge": true, "begin": picked.change == ColorChange::Begins});
                 v["params"] = json!({ pid: [f32::from(srgb.r()) / 255.0, f32::from(srgb.g()) / 255.0, f32::from(srgb.b()) / 255.0, alpha] });
                 v
             })
@@ -579,40 +579,28 @@ pub fn duration_dialog(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let (rate, drop_frame) = (seq.settings.frame_rate.sane(), seq.settings.drop_frame);
     let (mut keep, mut apply) = (true, false);
     let mut elems: Elems = Vec::new();
-    egui::Window::new(tl!("Set Transition Duration"))
-        // NDL: its own header (the title and the round close button) instead of egui's title bar.
-        .title_bar(false)
-        .collapsible(false)
-        .resizable(false)
-        .default_width(260.0)
-        .pivot(egui::Align2::CENTER_CENTER)
-        .default_pos(crate::widgets::dialog_center(ctx))
-        .show(ctx, |ui| {
-            if crate::widgets::dialog_header(ui, &app.tokens, &*tl!("Set Transition Duration")) {
-                keep = false;
-            }
+    let closed =
+        crate::own::Dialog::new(egui::Id::unique(tl!("Set Transition Duration")), tl!("Set Transition Duration")).width(260.0).show(ctx, app.tokens, |ui| {
             ui.horizontal(|ui| {
                 ui.label(tl!("Duration:"));
                 let r = duration_field(ui, &mut d.frames, max_frames, rate, drop_frame);
                 elems.push(("transitionDuration.value".into(), r.rect, timecode(d.frames as f64, rate, drop_frame)));
             });
             ui.add_space(8.0);
-            // one row high: a right-to-left layout would otherwise take the window's whole height
-            let row = egui::vec2(ui.available_width().max(220.0), ui.spacing().interact_size.y);
-            ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
-                elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
-                apply |= o.clicked();
+            crate::widgets::dialog_buttons(ui, |ui| {
                 let c = ui.press(tl!("Cancel"));
                 elems.push(("transitionDuration.cancel".into(), c.rect, "Cancel".into()));
                 keep &= !c.clicked();
+                let o = ui.add(crate::widgets::primary_button(tl!("OK"), &app.tokens));
+                elems.push(("transitionDuration.ok".into(), o.rect, "OK".into()));
+                apply |= o.clicked();
             });
         });
+    if closed {
+        keep = false;
+    }
     for (eid, r, l) in elems {
         app.auto.add(&eid, r, &l);
-    }
-    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-        keep = false;
     }
     if ctx.input(|i| i.key_pressed(egui::Key::Enter)) && !ctx.egui_wants_keyboard_input() {
         apply = true;

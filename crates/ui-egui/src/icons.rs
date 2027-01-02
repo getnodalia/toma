@@ -1,6 +1,7 @@
 //! Vector icons drawn in code on a 16×16 design grid (crisp at any DPI, recolourable, no
 //! third-party or Adobe artwork). Shapes follow NLE conventions (ripple brackets, razor blade…).
 
+use crate::own::Drawn as _;
 use egui::epaint::{PathShape, PathStroke};
 use egui::{Color32, Painter, Pos2, Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};

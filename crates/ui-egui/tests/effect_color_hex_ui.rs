@@ -158,20 +158,16 @@ fn color_parameters_are_stored_srgb_encoded() {
 
 #[test]
 fn the_picker_opens_on_the_parameter_read_as_srgb() {
-    // The swatch and its picker go through `color_edit_button_srgba`, so they must open on the
-    // stored components read as sRGB. Ultra Key's default `[0.0, 0.8, 0.2]` is 0 / 204 / 51;
-    // reading it as linear, as egui's `Rgba` does, would show 0 / 231 / 124 instead.
+    // The swatch and its picker must open on the stored components read as sRGB. Ultra Key's
+    // default `[0.0, 0.8, 0.2]` is 0 / 204 / 51, which is `#00cc33`; reading it as linear would
+    // show `#00e77c` instead.
     let (mut d, clip) = Driver::demo();
     d.exec("effects.apply", json!({"clips": [clip], "effect": "ultra_key"}));
     d.frames(3);
     d.click("effectControls.ultra_key.key_color.swatch");
     let shown = d.popup_text();
-    for n in ["204", "51"] {
-        assert!(shown.contains(n), "the picker should show {n}: {shown:?}");
-    }
-    for n in ["231", "124"] {
-        assert!(!shown.contains(n), "the picker read the parameter as linear ({n}): {shown:?}");
-    }
+    assert!(shown.contains("#00cc33"), "the picker should show the stored colour: {shown:?}");
+    assert!(!shown.contains("#00e77c"), "the picker read the parameter as linear: {shown:?}");
 }
 
 #[test]
