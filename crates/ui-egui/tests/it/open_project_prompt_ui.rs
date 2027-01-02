@@ -390,3 +390,30 @@ fn a_save_prompt_closes_when_a_script_replaces_its_project() {
     assert!(d.app().session.is_dirty());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_home_sheet_asks_about_unsaved_changes_then_starts_a_sequence_of_its_size() {
+    let mut d = Driver::new();
+    let (dir, current, _) = projects(&mut d, "homeSheet");
+    d.edit();
+    d.click("header.home");
+    d.click("import.sheet.3"); // Vertical
+    assert_eq!((d.path(), d.app().ui.mode), (Some(current), Mode::Import), "nothing is replaced before an answer");
+    d.click("newProject.dontSave");
+    assert_eq!((d.path(), d.app().ui.mode), (None, Mode::Edit));
+    let size = d.app().session.active_sequence().map(|q| (q.settings.width, q.settings.height));
+    assert_eq!(size, Some((1080, 1920)));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_home_custom_sheet_asks_for_the_sequence_settings() {
+    let mut d = Driver::new();
+    let (dir, _, _) = projects(&mut d, "homeCustom");
+    d.click("header.home");
+    d.click("import.file.newProject");
+    assert!(d.app().ui.clip_dialog.is_none(), "a saved project needs no question");
+    assert_eq!((d.path(), d.app().ui.mode), (None, Mode::Edit));
+    assert!(d.has("sequenceSettings.name"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -68,6 +68,7 @@ impl TomaApp {
             control_rx: None,
             control_notice: None,
             recent_thumbs: Default::default(),
+            home_start: Default::default(),
             looks: Default::default(),
             clips: Default::default(),
             icon_views: Default::default(),
