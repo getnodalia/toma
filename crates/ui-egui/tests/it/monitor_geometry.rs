@@ -121,9 +121,15 @@ fn project_and_timeline_tools_stay_visible_after_the_pointer_leaves() {
     let mut session = Session::default();
     session.execute("file.openDemoProject", json!({})).unwrap();
     session.execute("project.view.set", json!({"view": "icon"})).unwrap();
+    let mut ready = false;
     let mut h = Harness::builder().with_size(vec2(1000.0, 680.0)).build_ui_state(
-        |ui, app: &mut TomaApp| {
-            app.set_theme(ui.ctx(), ThemeKind::Light);
+        move |ui, app: &mut TomaApp| {
+            // Clip labels need the named font families, available on the pass after installation.
+            if !std::mem::replace(&mut ready, true) {
+                app.set_theme(ui.ctx(), ThemeKind::Light);
+                theme::install(ui.ctx(), &app.tokens);
+                return;
+            }
             app.auto.begin_frame();
             let origin = ui.max_rect().min;
             toma_ui_egui::panels::project::show(app, ui, Rect::from_min_size(origin, vec2(300.0, 310.0)));
@@ -131,7 +137,6 @@ fn project_and_timeline_tools_stay_visible_after_the_pointer_leaves() {
         },
         TomaApp::new(session),
     );
-    theme::install(&h.ctx, &h.state().tokens);
     h.run_steps(4);
     h.event(Event::PointerMoved(pos2(980.0, 30.0)));
     h.run_steps(2);
