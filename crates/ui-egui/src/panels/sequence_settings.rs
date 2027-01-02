@@ -496,16 +496,18 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
     let mut keep = true;
     let mut apply = false;
     let mut elems: Elems = Vec::new();
-    let max_h = ctx.content_rect().height() * 0.8;
+    let max_h = (ctx.content_rect().height() - 180.0).clamp(96.0, 504.0);
     let title = if new_sequence { tl!("New Sequence") } else { tl!("Sequence Settings") };
     let tabs: &[(&str, &str)] = if new_sequence {
         &[("general", "General"), ("tracks", "Tracks")]
     } else {
         &[("general", "General"), ("color", "Color Management"), ("vr", "VR Properties")]
     };
-    let closed = crate::own::Dialog::new(egui::Id::unique("Sequence Settings"), title).width(620.0).show(ctx, app.tokens, |ui| {
-        ui.set_width(620.0);
-        ui.horizontal(|ui| {
+    let width = (ctx.content_rect().width() - 64.0).clamp(280.0, 620.0);
+    let dialog = crate::own::Dialog::new(egui::Id::unique(("Sequence Settings", new_sequence)), title).width(width);
+    let closed = dialog.show(ctx, app.tokens, |ui| {
+        ui.set_width(width);
+        ui.horizontal_wrapped(|ui| {
             for &(id, label) in tabs {
                 let r = ui.add(crate::own::Button::tab(app.tokens, d.tab == id, t(label)));
                 if r.clicked() {
@@ -515,11 +517,15 @@ pub fn show(app: &mut TomaApp, ctx: &egui::Context) -> bool {
             }
         });
         ui.add_space(6.0);
-        crate::own::Area::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| match d.tab.as_str() {
-            "color" if !new_sequence => color(ui, &mut d, &mut elems),
-            "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
-            "vr" if !new_sequence => vr(ui, &mut elems),
-            _ => general(ui, &mut d, &cur, audio_samples, &mut elems),
+        let area = crate::own::Area::both().id_salt(("sequence-page", d.tab.as_str())).max_height(max_h).min_scrolled_height(max_h);
+        area.auto_shrink([false, false]).show(ui, |ui| {
+            ui.set_width(604.0);
+            match d.tab.as_str() {
+                "color" if !new_sequence => color(ui, &mut d, &mut elems),
+                "tracks" if new_sequence => tracks(ui, &mut d, &mut elems),
+                "vr" if !new_sequence => vr(ui, &mut elems),
+                _ => general(ui, &mut d, &cur, audio_samples, &mut elems),
+            }
         });
         ui.add_space(10.0);
         crate::widgets::dialog_buttons(ui, |ui| {
